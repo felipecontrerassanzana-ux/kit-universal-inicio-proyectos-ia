@@ -99,3 +99,7 @@ Por solicitud de Felipe, añadidas exclusiones, atributos Git, guía de colabora
 ## 2026-10-05 — repositorio privado creado
 
 Felipe confirmó cuenta y visibilidad privada. Creado kit-universal-inicio-proyectos-ia con rama main y contenido vigente. Historico, logs y temporales excluidos. Identidad Git local basada en la cuenta autorizada y correo noreply público de GitHub; no cambia configuración global. Recursos de colaboración incluidos, sin CI ni ejecución del núcleo. Licencia de redistribución abierta permanece pendiente.
+
+## 2026-10-05 — portada explicativa de GitHub
+
+Por observación de Felipe, reescrito README para explicar propósito, problemas abordados, inicio práctico, resultados de recepción, ocho componentes, métodos, cinco módulos, ejemplos neutros, diez plantillas, estructura evolutiva y continuidad. Conservados límites de evidencia, autorizaciones y derechos. Se mantiene versión metodológica 2.4.4: cambio editorial de presentación, sin modificación de métodos o código. Respaldo local previo excluido de Git.

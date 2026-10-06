@@ -1,59 +1,170 @@
 # Kit Universal de Inicio de Proyectos con IA
 
-Versión 2.4.4 · 2026-10-05. Metodología neutral e independiente de proveedor, modelo y disciplina. Incluye una referencia ejecutable Windows seleccionable; la metodología no obliga a utilizar esa plataforma. No contiene datos operativos privados de otros proyectos.
+**Una metodología para iniciar, organizar, desarrollar y retomar proyectos con inteligencia artificial, conservando evidencia, decisiones y contexto fuera del chat.**
 
-## Puerta de entrada
+El kit ayuda a convertir una idea o una carpeta de antecedentes en un proyecto definido: propósito, alcance, fuentes, preguntas pendientes, organización documental y próximo paso. A medida que el trabajo crece, permite revisar su estructura, registrar cambios y mantener una continuidad comprensible para otra sesión, otra persona o una IA diferente.
 
-El kit es autónomo respecto de otros proyectos: documentación y [núcleo técnico con pruebas](04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/README.md) viajan en esta carpeta. Para distribuir la biblioteca completa, conservar las rutas de sus componentes vigentes. El código Windows requiere Windows PowerShell, no carpetas del proyecto de origen.
+Se puede utilizar en trabajos documentales, investigaciones, evaluación de soluciones, sitios y portales, análisis de procesos e intervenciones técnicas. Cada proyecto selecciona las herramientas que necesita; la metodología no obliga a usar una tecnología, una plataforma ni todos los módulos.
 
-Abrir [el iniciador](00_INICIADOR_PARA_ORQUESTADOR.md), reemplazar la ruta y copiar su bloque al chat. El kit puede permanecer como referencia externa de solo lectura.
+**Versión metodológica: 2.4.4 · Fecha: 2026-10-05 · Repositorio privado.**
 
-## Organización por función
+[Comenzar un proyecto](00_INICIADOR_PARA_ORQUESTADOR.md) · [Elegir módulos](03_Modulos_Especializados/README.md) · [Ver plantillas](04_Recursos_Reutilizables/Plantillas/README.md) · [Consultar cambios](CHANGELOG.md)
 
-| Espacio | Función | Uso |
+## Qué problemas aborda
+
+Cuando un proyecto se desarrolla principalmente en conversaciones, sus decisiones pueden quedar dispersas. Es fácil confundir una idea con un requisito aprobado, reutilizar información antigua, perder los fundamentos después de una compresión de contexto o acumular archivos sin una ubicación clara.
+
+Este kit propone una forma de trabajar para:
+
+- Revisar lo que realmente existe antes de escribir o implementar.
+- Definir objetivos, usuarios, límites y resultados de cada etapa.
+- Separar hechos comprobados, declaraciones, inferencias, candidatos y decisiones.
+- Aprovechar fuentes previas sin asumir que están vigentes o aprobadas.
+- Construir una estructura de carpetas propia y mantenerla adecuada al crecimiento.
+- Relacionar fuentes, análisis, propuestas, decisiones, artefactos y verificaciones.
+- Diferenciar documentación, prototipo, implementación, prueba y aprobación.
+- Preparar pausas y traspasos conservando el historial sustantivo.
+
+El resultado depende de aplicar y validar estos métodos en cada proyecto. El kit aporta procedimientos y recursos; no garantiza resultados comerciales, técnicos ni ausencia de pérdida de contexto.
+
+## Cómo comenzar
+
+No hace falta leer toda la biblioteca ni copiar todas sus carpetas a un proyecto.
+
+1. **Prepara una carpeta para el proyecto** o identifica la carpeta existente. Si ya hay documentos, se revisan antes de proponer cambios.
+2. **Abre el [iniciador para el orquestador](00_INICIADOR_PARA_ORQUESTADOR.md).** Reemplaza `[RUTA DEL PROYECTO NUEVO]` y `[RUTA_DEL_KIT]`. Si conoces el propósito, inclúyelo.
+3. **Copia el bloque completo al chat de la IA.** Debe leer el núcleo universal y las instrucciones del proyecto, inventariar y presentar el diagnóstico antes de escribir.
+4. **Revisa el diagnóstico.** Debe explicar estado real, fuentes, vacíos, riesgos, árbol de carpetas recomendado y primera acción. Resuelve las decisiones que bloqueen el avance.
+5. **Autoriza el alcance siguiente.** La IA instancia la documentación necesaria y selecciona los módulos pertinentes. Autorizar documentación no equivale a autorizar instalaciones, publicación o intervención de producción.
+6. **Continúa con trazabilidad.** Mantén memoria, decisiones, preguntas, roadmap, esquema organizacional y evidencia coherentes con el trabajo real.
+
+Aquí «orquestador» significa la IA que conduce el trabajo. El kit no exige delegación ni varios agentes.
+
+Una IA que no puede acceder a archivos puede trabajar con documentos aportados o bloques para guardado humano, pero debe declarar la limitación. Navegación, lectura visual, ejecución y persistencia dependen de las capacidades de la aplicación utilizada; no deben darse por supuestas.
+
+## Qué debe quedar después de la recepción
+
+La primera etapa produce una definición comprobable, no una implementación automática:
+
+| Resultado | Qué contiene |
+|---|---|
+| Diagnóstico de recepción | Material existente, estado real, cobertura, evidencia y límites |
+| Matriz inicial | Propósito, audiencia, alcance, autoridad, restricciones y pendientes |
+| Esquema organizacional propio | Árbol de carpetas, funciones y ubicaciones vigentes |
+| Memoria persistente | Estado vigente, fundamentos, autorizaciones, riesgos y retoma |
+| Registro de decisiones | Decisiones identificadas y sustituciones sin reescribir el pasado |
+| Preguntas y candidatos | Vacíos e ideas que todavía requieren evaluación o validación |
+| Roadmap | Secuencia y siguiente paso dentro del alcance autorizado |
+| Reglas e iniciador del proyecto | Orden de lectura y límites para futuras sesiones |
+
+Se utilizan registros existentes cuando corresponda. No se crean archivos duplicados ni se inventan respuestas para completar una plantilla.
+
+## Cómo está organizada la biblioteca
+
+```text
+KitUniversalInicioProyectosIA/
+├── README.md                         explicación y recorrido de uso
+├── 00_INICIADOR_PARA_ORQUESTADOR.md   mensaje listo para copiar
+├── 01_Inicio_Universal/               núcleo común de recepción y continuidad
+├── 02_Metodos_Transversales/          investigación, análisis y organización
+├── 03_Modulos_Especializados/        métodos seleccionables por necesidad
+├── 04_Recursos_Reutilizables/         plantillas y código técnico opcional
+├── .github/                          plantillas de colaboración
+├── CONTRIBUTING.md                   cómo proponer y comprobar cambios
+├── SECURITY.md                       tratamiento seguro de información
+└── CHANGELOG.md                      evolución de la metodología
+```
+
+**Este árbol organiza el kit. Cada proyecto debe formular su propio árbol**, adaptado a su naturaleza, fase, contenido y restricciones.
+
+Los respaldos locales `Historico/` no se suben a este repositorio. Los cambios publicados se conservan en CHANGELOG y en el historial Git; logs y temporales también están excluidos.
+
+## 1. Núcleo universal
+
+Los ocho componentes de [Inicio Universal](01_Inicio_Universal/README.md) establecen el arranque y la continuidad:
+
+| Componente | Función |
+|---|---|
+| [01 · Prompt de inicio](01_Inicio_Universal/01_PROMPT_INICIO_UNIVERSAL.md) | Encargo, recepción y condiciones en bloques copiables |
+| [02 · Matriz inicial](01_Inicio_Universal/02_MATRIZ_INICIAL_PROYECTO.md) | Definir el proyecto y reconocer pendientes |
+| [03 · Estructura de carpetas](01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md) | Formular y revisar el esquema propio del proyecto |
+| [04 · Memoria persistente](01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md) | Conservar contexto, fundamentos y estado vigente |
+| [05 · Reglas para agentes](01_Inicio_Universal/05_AGENTS_PLANTILLA.md) | Adaptar instrucciones persistentes del proyecto |
+| [06 · Reanudación y traspaso](01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md) | Continuar desde archivos y evidencia |
+| [07 · Checklist de recepción](01_Inicio_Universal/07_CHECKLIST_ARRANQUE_Y_RECEPCION.md) | Comprobar definición, estructura y coherencia |
+| [08 · Pausa y continuidad](01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md) | Registrar el corte y las condiciones de retoma |
+
+La memoria incluye el contexto sustantivo, con acceso al historial completo y un corte vigente claro. No se reemplaza toda la experiencia por un resumen ni se mantienen prioridades antiguas como si siguieran activas.
+
+## 2. Métodos transversales
+
+Los [métodos transversales](02_Metodos_Transversales/README.md) se eligen por la pregunta que se necesita resolver:
+
+- **Investigación:** formular preguntas, seleccionar fuentes y decidir cuándo la evidencia es suficiente.
+- **Análisis documental:** revisar textos, tablas y material visual por tramos, registrando cobertura y oportunidades.
+- **Comparación:** contrastar alternativas contra criterios explícitos y explicar sus límites.
+- **Diagramas y modelos:** representar pertenencia, navegación, tareas, entidades y relaciones sin mezclar sus significados.
+- **Organización y trazabilidad:** mantener fuentes, contenidos, versiones, decisiones y evidencias relacionadas.
+- **Capacidades y autoridad:** declarar qué se puede comprobar y distinguir origen, vigencia y alcance de la información.
+
+Estos métodos pueden apoyar distintos tipos de proyectos sin imponer una solución sectorial.
+
+## 3. Módulos especializados
+
+| Necesidad | Módulo | Resultados que ayuda a formular |
 |---|---|---|
-| [01_Inicio_Universal](01_Inicio_Universal/README.md) | Recepción, alcance, reglas, memoria y pausa | Núcleo común |
-| [02_Metodos_Transversales](02_Metodos_Transversales/README.md) | Investigación, análisis, comparación y organización | Selección por pregunta |
-| [03_Modulos_Especializados](03_Modulos_Especializados/README.md) | Documentación, productos y soluciones, web, procesos y montaje recuperable de sistemas | Selección por requerimiento |
-| [04_Recursos_Reutilizables](04_Recursos_Reutilizables/README.md) | Plantillas, código de referencia y pruebas | Selección según necesidad |
-| Historico/ | Versiones anteriores y respaldo | Consulta para comparación o recuperación |
+| Preparar documentación para una decisión | [Proyectos documentales](03_Modulos_Especializados/Proyectos_Documentales/README.md) | Índice argumental, borradores, evidencias y revisión editorial/visual |
+| Evaluar productos o soluciones completas | [Productos y soluciones](03_Modulos_Especializados/Evaluacion_de_Productos_y_Soluciones/README.md) | Requisitos, configuraciones, operación, costos y aceptación |
+| Estructurar un sitio o portal | [Sitios y portales web](03_Modulos_Especializados/Sitios_y_Portales_Web/README.md) | Levantamiento público, arquitectura, contenidos y prototipo autorizado |
+| Comprender o formular un proceso | [Procesos y flujos](03_Modulos_Especializados/Procesos_y_Flujos/README.md) | Actores, tareas, decisiones, excepciones y validación |
+| Montar o mantener sistemas con recuperación | [Instalación y mantenimiento recuperable](03_Modulos_Especializados/Instalacion_y_Mantenimiento_Recuperable/README.md) | Diagnóstico, dependencias, checkpoints, reanudación y reversión |
 
-## Secuencia
+Cada módulo explica qué produce, dónde puede guardarse y cuándo crear sus carpetas. Los módulos se combinan dentro de una organización única; no generan memorias, decisiones ni fuentes independientes por duplicado.
 
-1. Leer el núcleo universal y las reglas propias del proyecto. Diagnosticar en solo lectura e inventariar.
-2. Presentar propósito, alcance, fuentes, vacíos, estructura recomendada y primera acción; no crear carpetas antes de esa respuesta.
-3. Identificar módulos y métodos pertinentes. Un proyecto puede combinar módulos; no tiene que leerlos todos.
-4. Dentro de autorización documental disponible, instanciar matriz, memoria, decisiones y demás documentos necesarios, con pendientes explícitos.
-5. Completar recepción persistida. No confundirla con autorización de diseño, desarrollo o publicación.
-6. Mantener coherencia y continuidad; aplicar protocolo de pausa/retoma cuando corresponda.
+### Ejemplos de selección
 
-## Adaptación
+- **Informe de investigación:** núcleo + investigación + análisis de fuentes + módulo documental. No requiere HTML.
+- **Propuesta de portal:** núcleo + investigación + módulo web; diagramas y prototipo si ayudan y están autorizados. No publica el sitio.
+- **Evaluación de una solución técnica:** núcleo + módulo de productos + comparación; módulo documental para el informe. No autoriza compra.
+- **Revisión de un procedimiento:** núcleo + procesos + diagramas. No implica automatizarlo.
+- **Intervención técnica autorizada:** núcleo + módulo recuperable + fichas de configuración y aceptación. Las pruebas se adaptan al entorno real.
 
-La biblioteca del kit no es la estructura de carpetas del proyecto. Adaptar el componente 03 del núcleo, escogiendo una única organización. No copiar toda la biblioteca, respaldos o módulos innecesarios a cada proyecto. Puede conservarse una referencia al kit y registrar versión y módulos utilizados.
+## 4. Recursos reutilizables
 
-### Dos modalidades de distribución
+Hay [diez plantillas vacías](04_Recursos_Reutilizables/Plantillas/README.md): fuentes y cobertura; investigación; tramos y candidatos; mapas y flujos; prototipos y pruebas; contenidos y coherencia; producto y evidencia; configuración y operación; presupuesto; implementación y aceptación.
 
-- **Biblioteca completa:** compartir los componentes vigentes manteniendo su árbol y rutas relativas. Historico es opcional para una distribución de uso; no forma parte de las instrucciones actuales. Conservar atribuciones/licencias del código incluido.
-- **Paquete seleccionado para un proyecto:** incluir el núcleo y los módulos, métodos, recursos y documentos enlazados que necesite. Mantener rutas relativas o adaptarlas y comprobarlas. Preparar un índice propio de lo incluido para que los selectores generales no apunten a módulos ausentes. Si se incluye la referencia Windows, incorporar sus scripts, pruebas, documentación, huellas y metadatos necesarios; no basta copiar un README.
+Se copian únicamente las necesarias al expediente del proyecto. Los recursos maestros permanecen neutrales: no se completan con datos de empresas, sitios o proyectos particulares.
 
-En ambos casos registrar versión, selección y dependencias. Una copia seleccionada no es toda la biblioteca; comprobar que pueda utilizarse sin el proyecto de origen. No sobrescribir una estructura existente ni migrarla por estética.
+También se incluye una [referencia técnica Windows](04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/README.md) con 14 scripts PowerShell y cinco suites. Es un recurso opcional; **la metodología universal no depende de Windows**. Su ejecución requiere el entorno declarado y revisión de efectos y permisos.
 
-La conversación no es la única fuente de verdad. Preservar fundamentos y fuentes, con corte vigente y estado verificable. Históricos son consultables, pero no instrucciones vigentes. La reorganización del kit no actualiza automáticamente proyectos existentes.
+La [validación registrada](04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/VALIDACION.md) corresponde al núcleo aislado. No acredita instalación completa, restauración real, interfaz completa ni funcionamiento de un proyecto nuevo. Las atribuciones y procedencia del código se conservan en metadatos separados.
 
-El [módulo de instalación, configuración y mantenimiento recuperable](03_Modulos_Especializados/Instalacion_y_Mantenimiento_Recuperable/README.md) aporta criterios de ejecución técnica, no una garantía de funcionamiento ni un método completo de desarrollo de software. Utiliza las fichas existentes y exige validar cada sistema en su entorno.
+## Cómo evoluciona la organización de un proyecto
 
-## Organización de resultados por módulo
+La estructura no se fija una vez y se olvida. Debe revisarse cuando crezcan los contenidos, aparezcan nuevos tipos de información, cambien relaciones o alcance, o se alcance un hito de entrega, pausa o traspaso.
 
-Los cinco módulos describen dónde guardar sus resultados y cuándo crear las carpetas. Integrarlos con el [mapa único de ubicación](01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md), sin crear cinco proyectos dentro de uno. La selección queda registrada en la matriz y el checklist; la creación sigue dependiendo del alcance autorizado.
+La revisión compara el árbol físico con el esquema vigente y concluye mantener, ampliar, subdividir o combinar ubicaciones con fundamento. Reorganizar exige preservar originales, comprobar dependencias y actualizar índices, memoria y referencias. Revisar no obliga a mover archivos ni a crear carpetas vacías.
 
-## Estructura propia y crecimiento del proyecto
+## Pausar o continuar con otra IA
 
-Cada recepción debe proponer un árbol propio completo para el alcance conocido y explicar sus carpetas, sin confundirlo con la biblioteca del kit. La creación es progresiva y autorizada. Al crecer o cambiar la información, evaluar si el esquema sigue siendo adecuado; mantener o ajustar con fundamento y reflejarlo en fuentes de continuidad. Aplicar el componente 03 para la revisión evolutiva.
+Para continuar, usar el iniciador propio del proyecto y el [protocolo de reanudación](01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md). Comparar memoria, decisiones y artefactos con el estado real; repetir verificaciones cuando cambios, vigencia o riesgo lo justifiquen.
 
-## Distribución y colaboración mediante Git
+Si se solicita pausa, registrar trabajo terminado y parcial, límites, pendientes, evidencias y próximo paso no ejecutado. Consultar el estado no reactiva el desarrollo. Una nueva IA debe poder comprender desde los archivos qué está autorizado y qué falta, sin reconstruir decisiones únicamente desde el chat.
 
-El contenido versionable conserva núcleo, métodos, módulos y recursos. `Historico/` permanece solo como respaldo local y está excluido junto con logs y temporales. El historial de cambios distribuido está en CHANGELOG y en los commits que se creen.
+## Usar o distribuir una copia
 
-Para comenzar, usar el iniciador y reemplazar las rutas del proyecto y del kit por las del entorno actual. Revisar [colaboración](CONTRIBUTING.md) y [seguridad](SECURITY.md) antes de contribuir. Las plantillas de GitHub están en `.github/`.
+- **Referencia local:** el kit permanece separado y en solo lectura; el proyecto registra versión y módulos utilizados.
+- **Biblioteca completa:** mantener el árbol de componentes vigentes y sus rutas relativas. No hace falta incluir respaldos locales.
+- **Paquete seleccionado:** incluir núcleo, módulos elegidos y todas sus dependencias. Adaptar el índice para no apuntar a módulos ausentes y comprobar enlaces.
 
-Licencia de distribución pendiente: no se otorgan permisos nuevos sobre el código incluido. Conservar atribuciones y comprobar derechos antes de publicar como código abierto. Repositorio privado autorizado: [kit-universal-inicio-proyectos-ia](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia), en la cuenta seleccionada por el responsable. Rama principal: `main`. La distribución pública y licencia permanecen pendientes.
+Actualizar esta biblioteca no actualiza automáticamente proyectos ya iniciados. Cada uno evalúa si adopta los cambios y registra su alcance.
+
+## Estado, colaboración y derechos
+
+El repositorio es privado y utiliza la rama `main`. La preparación incluye plantillas de incidencias y solicitudes de revisión; no configura CI ni ejecuta automáticamente el código técnico.
+
+Las revisiones realizadas de documentación, enlaces, sintaxis y huellas tienen un alcance acotado. No equivalen a probar toda la metodología con distintos usuarios, aplicaciones de IA o entornos. Los nuevos usos deben aportar evidencia y correcciones trazables.
+
+Consultar [CONTRIBUTING](CONTRIBUTING.md) antes de proponer cambios y [SECURITY](SECURITY.md) para tratamiento de información. Registrar resultados, limitaciones y cambios materiales en [CHANGELOG](CHANGELOG.md).
+
+**Licencia de distribución abierta pendiente.** No se otorgan permisos nuevos sobre aportes ajenos ni se asume dominio público. Conservar atribuciones y comprobar derechos antes de una redistribución pública.
