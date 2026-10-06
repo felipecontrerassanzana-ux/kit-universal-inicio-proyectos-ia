@@ -123,3 +123,7 @@ Enlazar el plan organizacional vigente; no duplicar su árbol completo como otra
 Modalidad y alcance vigente: [ ]. Propuestas que no deben materializarse todavía: [ ]. Acuerdos humanos y evidencia: [ ]. Decisiones reservadas: [ ].
 
 La persistencia de contexto se realiza dentro de la autorización de escritura. Si se pidió solo conversar, no registrar autónomamente una propuesta como decisión; conservar la distinción al documentar después.
+
+## Selección metodológica y cambios
+
+Registro vigente de módulos/métodos y entregables acordados: [enlace, sin duplicar tabla]. Último cambio de selección y fundamento: [ ]. Alcance conservado y ampliación pendiente: [ ]. Resultados/evidencia reutilizables o invalidados: [ ]. Referencias afectadas y comprobación: [ ]. No reiniciar el proyecto por cambiar de módulo; documentar solo dentro del permiso de escritura.

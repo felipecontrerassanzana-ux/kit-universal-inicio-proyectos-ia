@@ -11,7 +11,7 @@ Declarar qué puede hacer la aplicación actual: leer archivos, consultar web p�
 | Leer DOCX | Texto y tablas exportados | No se verificó paginación |
 | Ejecutar HTML | Entregar archivo para apertura por responsable | No se probó interacción |
 | Escribir | Entregar bloques y estructura para guardado humano | Persistencia no comprobada |
-| Dibujar Mermaid | Lista de nodos/enlaces o tabla equivalente | Render no verificado |
+| Dibujar Mermaid | Otra representación compatible o lista/tabla para revisión provisional; acordar sustitución si se exigía entrega visual | Render no verificado; alternativa no equivale a validación visual |
 
 No solicitar credenciales por falta de información pública. El acceso privado necesita alcance específico; se puede avanzar con preguntas y evidencia exportada por el responsable.
 

@@ -1,5 +1,31 @@
 # Cambios del kit
 
+## 2026-10-06 — sincronización GitHub de v2.4.9
+
+Felipe autoriza mantener GitHub actualizado. Se prepara publicación e integración de los ajustes locales v2.4.8 y v2.4.9 mediante rama y solicitud de revisión. Esta autorización posterior amplía el alcance de publicación descrito en las entradas anteriores; sus límites históricos se conservan. Sin cambios al código técnico ni a Web Tecno.
+
+## 2026-10-06 — v2.4.9 — selección y continuidad proporcional de módulos
+
+Revisión autorizada de activación, aceptación, integración, proporcionalidad y continuidad. La organización compartida existente se conserva. Se añade acuerdo común en el índice de módulos y enlaces desde los cinco módulos; se distinguen pasos sugeridos de entregables acordados, se condicionan costos y planificación operativa al encargo y se aclara permiso de escritura en checkpoints. Matriz, memoria, checklist, índice de métodos, plantillas y manual se correlacionan. El cambio de módulo revisa impactos y evidencia sin reiniciar recepción ni duplicar expedientes. No se incorporan casos, compañías ni decisiones de otros proyectos a las guías.
+
+Respaldo previo con manifiesto SHA-256 en `Historico/ANTES_REVISION_MODULOS_2026-10-06/`. Cambios anteriores conservados. Alcance documental local; sin publicación, instalación ni modificación de Web Tecno.
+
+Validación de v2.4.9: 53 Markdown activos, 129 enlaces locales sin rutas faltantes, 15 respaldos íntegros comprobados por SHA-256 y comparación Git sin errores de formato. Los cinco módulos enlazan el acuerdo común; revisión semántica de selección, aceptación, proporcionalidad, registros compartidos y cambios de módulo. Sin pruebas de comportamiento con otras IAs ni ejecución del código técnico.
+
+## 2026-10-06 — v2.4.8 — representaciones según necesidad y acuerdo
+
+Por instrucción explícita de Felipe, se sustituye la obligación universal de diagramas por evaluación y propuesta del orquestador al definir entregables o detectar mayor complejidad. Los módulos orientan formatos; ampliaciones esperan aprobación y autorizaciones vigentes no se consultan de nuevo. Se correlacionan iniciadores, plantilla de agentes, checklist, capacidades, métodos, módulos web/procesos/soluciones, revisión documental, fichas y manual. La etapa 0 y solicitudes de opinión no activan producción automática. La aceptación visual corresponde únicamente a criterios acordados y no acredita pruebas operativas.
+
+Se preserva el registro anterior de la regla obligatoria como antecedente sustituido, junto con los cambios previos ajenos a esta corrección. Respaldo previo con manifiesto SHA-256 en `Historico/ANTES_REPRESENTACIONES_ACORDADAS_2026-10-06/`. Alcance: documentación local del kit; no modifica Web Tecno ni autoriza publicación o integración en GitHub.
+
+Validación de v2.4.8: 53 Markdown activos revisados por enlaces, 120 enlaces locales sin rutas faltantes, 19 respaldos verificados contra SHA-256 y comparación Git sin errores de formato. Regla presente en los cuatro bloques copiables de inicio/retoma y plantilla de agentes; obligación universal sustituida en las seis ubicaciones afectadas. No se ejecutaron pruebas de comportamiento con otras IAs ni validaciones operativas de proyectos.
+
+## 2026-10-06 — corrección integral del requisito de diagramas
+
+Por instrucción del usuario, se exige presentar estructuras propuestas mediante diagramas visibles. Se corrige la sustitución por texto y se conecta la regla con estructura base, evaluación, revisión editorial y fichas 08 y 10. Se exige cobertura de alternativas, operación y recuperación pertinentes, coherencia presupuestaria y comprobación antes del cierre. Se preservan cambios previos y versión vigente del kit. Siete archivos anteriores conservados con manifiesto SHA-256 en `Historico/ANTES_REGLA_DIAGRAMAS_2026-10-06/`. Sin datos del caso ni modificación de proyectos cerrados.
+
+Validación: 116 enlaces locales sin rutas faltantes y siete respaldos comprobados; coherencia de las seis guías y fichas revisada. No se generaron ni certificaron visualmente informes de proyectos.
+
 ## 2026-10-05 — versión 2.4, autonomía de la referencia técnica
 
 Corrección autorizada: enlaces hacia otro proyecto no cumplían la autonomía exigida. Snapshot interno de núcleo PowerShell, cinco suites, verificador sin descargas y procedencia/huellas incluidos. Asesor y capacidades acopladas excluidos. Adaptadas rutas de logs y agregador; corregida resolución de rutas predeterminadas tras fallo de primera ejecución. Validación aislada final: 14 scripts con sintaxis/BOM correctos y cinco suites correctas. Enlaces internos, sin port Python ni cambios de origen. Límites de simulación y pruebas del equipo principal conservados.

@@ -13,3 +13,19 @@ Los módulos pueden combinarse. Registrar en la matriz del proyecto cuáles se e
 ## Organización al combinar módulos
 
 Cada README de módulo incluye «Organización documental del módulo»: resultados, árbol orientativo, condiciones de creación y registros compartidos. Integrar sus propuestas mediante el [mapa único de ubicación](../01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md), adaptándolo a las carpetas reales del proyecto. No ejecutar los árboles como instrucciones de creación automática ni multiplicar memorias, decisiones, fuentes o presupuestos por módulo.
+
+## Acuerdo de trabajo por módulo
+
+Seleccionar un módulo orienta el método; no activa todos sus pasos, fichas, carpetas, entregables o pruebas. Aplicar solo lo pertinente a la pregunta y al alcance autorizado. Distinguir recomendación metodológica, resultado acordado y criterio obligatorio de aceptación. Una exclusión pertinente se explica brevemente; no exigir rellenar campos ajenos al objeto.
+
+Al definir el trabajo, reutilizar la matriz o el registro vigente para identificar: necesidad, módulo/método elegido, resultado y formato acordados, acciones autorizadas, ubicación compartida, criterio de aceptación, validación y responsable. No crear un contrato separado por módulo. Una aprobación documental no acredita implementación ni autoriza publicación.
+
+Los resultados sugeridos en cada módulo son candidatos hasta que se acuerdan. Para un trabajo pequeño, bastan secciones en archivos existentes y controles proporcionales; ampliar cuando volumen, relaciones, riesgo o dificultad de continuidad lo justifiquen. La simplificación conserva fuentes, estados, límites y decisiones, sin sustituir el historial sustantivo por un resumen.
+
+## Cambiar o combinar módulos durante el proyecto
+
+Detectar nuevas necesidades no cancela el trabajo vigente. Proponer incorporación, sustitución o desactivación con fundamento; consultar si cambia alcance, entregables o decisiones reservadas. Si ya está autorizado, proceder sin repetir permisos rutinarios.
+
+Revisar solo lo afectado: requisitos, resultados, ubicaciones, fuentes/modelos compartidos, evidencia, autorizaciones y próximo paso. Reutilizar comprobaciones todavía válidas indicando versión y límites; repetirlas cuando el cambio invalide su alcance. Preservar resultados anteriores y marcar los sustituidos como históricos. Actualizar matriz, índice, memoria y roadmap dentro del permiso de escritura; no reiniciar recepción ni copiar árboles completos por cambiar de módulo.
+
+El cierre se evalúa por entregable y fase acordados, no por completar toda la biblioteca. Un pendiente bloquea cuando incumple su criterio o dependencia necesaria; otros pueden transferirse con responsable, destino y condición de avance.

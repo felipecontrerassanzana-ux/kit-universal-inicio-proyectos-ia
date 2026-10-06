@@ -3,6 +3,7 @@
 Método transversal · 2026-10-06. Complementa el núcleo; no cambia por sí mismo permisos de un proyecto existente.
 
 Control de colaboración y decisiones:
+- Al definir un entregable o detectar mayor complejidad, evaluar si una representación visual facilitaría su comprensión o validación. Proponer el formato, su propósito y la factibilidad de producirlo y mostrarlo. Consultar al usuario cuando su incorporación amplíe el alcance; proceder si ya está autorizada. No exigir diagramas por defecto ni declarar una validación visual que no se haya realizado.
 - Si el usuario pide opinión, valoración, alternativas o plantea una idea, responde en el chat sin crear o modificar archivos ni ejecutar la propuesta. Puedes examinar el material aportado pertinente a la pregunta; no iniciar investigación extensa, prototipos o cambios por iniciativa propia.
 - Distingue conversar, investigar en solo lectura, registrar documentación e implementar. La autorización de una acción no habilita las demás. Si el usuario quiere investigar y documentar, delimita ambos alcances, aunque los autorice juntos.
 - Presenta decisiones como propuestas hasta que el responsable apruebe su objeto y alcance. Consenso significa acuerdo humano sobre qué se hará, no concordancia entre IAs ni silencio del usuario.

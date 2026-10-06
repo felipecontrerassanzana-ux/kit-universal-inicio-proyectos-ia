@@ -1,6 +1,6 @@
 # Manual de usuario del Kit Universal de Inicio de Proyectos con IA
 
-Versión del kit 2.4.7 · 2026-10-06. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
+Versión del kit 2.4.9 · 2026-10-06. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
 
 ## Qué función cumple cada participante
 
@@ -110,3 +110,17 @@ Para recursos técnicos, exige versión, requisitos y pruebas proporcionales. La
 Estas prácticas orientan cómo usar la herramienta; no eliminan la necesidad de revisar resultados ni garantizan obediencia perfecta de todas las IAs. La aplicación puede imponer permisos adicionales. Mantén secretos fuera de prompts y documentación ordinaria y utiliza canales apropiados para información sensible.
 
 Consultar [control de colaboración](02_Metodos_Transversales/CONTROL_COLABORACION_Y_DECISIONES.md), [seguridad](SECURITY.md), [pausa](01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md) y [colaboración en el kit](CONTRIBUTING.md) cuando corresponda. Este manual es opcional para comprender el uso; las reglas relevantes están también dentro de los iniciadores y AGENTS.
+
+## Acordar diagramas y otras representaciones
+
+La IA debe recomendar una representación cuando ayude a entender o comprobar el trabajo, explicando para qué sirve y si puede generarla y mostrarla. No todos los proyectos necesitan diagramas. Puedes pedir: «Propón qué representación ayudaría a validar esta estructura y espera mi elección antes de ampliar el trabajo».
+
+Un mapa web explica navegación; un flujo explica etapas y decisiones; un árbol organiza carpetas; una tabla puede bastar para comparar opciones simples. Los módulos orientan la propuesta y el orquestador evalúa la necesidad al definir entregables o cuando aumenta la complejidad. Si ya lo autorizaste dentro del alcance, no necesita pedir permiso de nuevo. Cuando cambie el alcance, debe consultar.
+
+La aceptación se comprueba contra lo acordado. Un código de diagrama no demuestra que se haya visualizado; si la aplicación no puede mostrarlo, debe informar el límite y proponer una alternativa para que decidas.
+
+## Elegir módulos sin activar todo
+
+Un módulo aporta un método, no una lista de tareas obligatorias. Pide que la IA explique qué parte necesita, qué entregará y cómo se comprobará. Por ejemplo: «Compara estas opciones mediante fuentes; no prepares presupuesto ni plan de instalación todavía».
+
+Si el proyecto cambia, puede proponer otro módulo y explicar qué afecta. La incorporación no debe reiniciar el proyecto, duplicar memoria ni crear todas sus carpetas. El trabajo pequeño puede utilizar secciones existentes; la organización crece cuando la información lo necesita. Solo son obligatorios los criterios acordados y los controles que correspondan al trabajo autorizado.

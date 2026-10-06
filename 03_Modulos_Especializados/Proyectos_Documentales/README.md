@@ -40,3 +40,7 @@ deliverables/                           documentos aprobados e índice de entreg
 Si el informe contiene evaluación, flujos o arquitectura web, enlazar sus registros del módulo correspondiente; no reproducirlos como fuentes independientes. Conservar como evidencia las capturas necesarias antes de limpiar renders temporales.
 
 Fuentes, memoria, decisiones, preguntas, roadmap y evidencias compartidas tienen una ubicación vigente por materia. No crear registros de gobierno por cada módulo. Un trabajo pequeño puede usar secciones en archivos existentes, conservando separación de estados y trazabilidad.
+
+## Alcance y aceptación adaptados
+
+Aplicar el [acuerdo común de trabajo por módulo](../README.md). No activar automáticamente investigación externa, diagramas, prototipos ni exportación a todos los formatos. Acordar el documento, cobertura y validaciones pertinentes. Los árboles y tablas de resultados son orientativos: reutilizar ubicaciones y registros comunes, sin producir todo por defecto. Verificar el entregable acordado y declarar límites; si surge otra necesidad, revisar únicamente sus efectos dentro de la autorización vigente.

@@ -35,3 +35,7 @@ Completar una evaluación no equivale a aprobar compra; completar montaje no acr
 Fecha de corte: [ ]. Índice principal actualizado: [ ]. Versiones sustituidas identificadas: [ ]. Correspondencia de alias o copias finales comprobada, si existen: [ ]. Registrar por separado revisión de contenido, cálculos, enlaces y presentación visual. No declarar aceptación por ausencia de errores detectados; registrar la decisión y sus condiciones.
 
 Aprendizaje generalizable: [problema → causa → regla preventiva → comprobación]. Resultado de aplicar la regla: [ ]. Mantener información particular en el expediente; solo proponer al kit criterios neutrales y sin datos del caso.
+
+## Aceptación de representaciones acordadas
+
+Representaciones incluidas en el alcance y criterio de aceptación: [ ]. Ubicación y versión: [ ]. Cobertura pertinente y concordancia con configuración, operación y presupuesto: [ ]. Revisión efectivamente realizada / evidencia / límites: [ ]. Pendientes y efecto sobre el criterio acordado: [ ]. Si no se requieren, indicar no aplica con fundamento. No imponer diagramas nuevos al cierre. Verificar un diagrama no acredita haber probado los equipos o procesos representados.

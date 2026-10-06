@@ -37,3 +37,7 @@ Referencia al presupuesto único: [ ]. Completo / parcial y partidas faltantes: 
 Enlazar registros existentes en vez de duplicar su contenido. Indicar «no aplica» con fundamento cuando no haya costo o prueba pertinente. Distinguir cumplimiento propuesto, verificado documentalmente y probado en uso.
 
 Último cambio: [ ]. Requisito o decisión sustituida: [ ]. Condiciones conservadas: [ ]. Texto, gráfico, presupuesto y pruebas afectados: [ ]. Conciliación realizada / pendiente: [ ].
+
+## Representaciones pertinentes y acordadas
+
+Necesidad detectada / propósito: [ ]. Formato recomendado y factibilidad: [ ]. Alcance autorizado / decisión pendiente / no necesario con fundamento: [ ]. Representaciones acordadas, ubicación y versión: [ ]. Alternativas y recorridos pertinentes cubiertos: [ ]. Concordancia con texto y presupuesto, si aplica: [ ]. Revisión visual efectuada y límites: [ ]. No rellenar por obligación ni desarrollar una ampliación pendiente. Código sin renderizar no acredita visualización cuando esta sea un criterio acordado.

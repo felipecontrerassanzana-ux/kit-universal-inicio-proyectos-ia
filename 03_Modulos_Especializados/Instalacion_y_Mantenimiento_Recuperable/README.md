@@ -112,3 +112,7 @@ deliverables/                           documentación/paquete aprobado
 Estas rutas describen el expediente y desarrollo; la instalación real puede requerir ubicaciones fuera del proyecto, que deben declararse y autorizarse por separado. No intervenir recursos existentes para ajustarlos al ejemplo. Si se adapta código del kit, conservar su versión, atribuciones y pruebas; no modificar la biblioteca maestra.
 
 Fuentes, memoria, decisiones, preguntas, roadmap y evidencias compartidas tienen una ubicación vigente por materia. No crear registros de gobierno por cada módulo. Un trabajo pequeño puede usar secciones en archivos existentes, conservando separación de estados y trazabilidad.
+
+## Alcance y aceptación adaptados
+
+Aplicar el [acuerdo común de trabajo por módulo](../README.md). Consultar este método puede limitarse a diagnóstico o planificación. Instalaciones, reparación, retiro y ensayos requieren alcance operativo autorizado; las garantías de recuperación necesitan evidencia correspondiente. Los árboles y tablas de resultados son orientativos: reutilizar ubicaciones y registros comunes, sin producir todo por defecto. Verificar el entregable acordado y declarar límites; si surge otra necesidad, revisar únicamente sus efectos dentro de la autorización vigente.
