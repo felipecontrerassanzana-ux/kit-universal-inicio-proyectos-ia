@@ -6,7 +6,7 @@ El kit ayuda a convertir una idea o una carpeta de antecedentes en un proyecto d
 
 Se puede utilizar en trabajos documentales, investigaciones, evaluación de soluciones, sitios y portales, análisis de procesos e intervenciones técnicas. Cada proyecto selecciona las herramientas que necesita; la metodología no obliga a usar una tecnología, una plataforma ni todos los módulos.
 
-**Versión metodológica: 2.4.10 · Fecha: 2026-10-06 · Repositorio privado.**
+**Versión metodológica: 2.4.11 · Fecha: 2026-10-06 · Repositorio privado.**
 
 [Manual de usuario](MANUAL_USUARIO.md) · [Comenzar un proyecto](00_INICIADOR_PARA_ORQUESTADOR.md) · [Elegir módulos](03_Modulos_Especializados/README.md) · [Ver plantillas](04_Recursos_Reutilizables/Plantillas/README.md) · [Consultar cambios](CHANGELOG.md)
 
@@ -113,6 +113,7 @@ Los [métodos transversales](02_Metodos_Transversales/README.md) se eligen por l
 - **Comparación:** contrastar alternativas contra criterios explícitos y explicar sus límites.
 - **Diagramas y modelos:** representar pertenencia, navegación, tareas, entidades y relaciones sin mezclar sus significados.
 - **Organización y trazabilidad:** mantener fuentes, contenidos, versiones, decisiones y evidencias relacionadas.
+- **Narrativa y continuidad:** adaptar respuestas al lector, conectar argumentos y comprobar el orden de lectura; [método](02_Metodos_Transversales/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md).
 - **Capacidades y autoridad:** declarar qué se puede comprobar y distinguir origen, vigencia y alcance de la información.
 
 Estos métodos pueden apoyar distintos tipos de proyectos sin imponer una solución sectorial.

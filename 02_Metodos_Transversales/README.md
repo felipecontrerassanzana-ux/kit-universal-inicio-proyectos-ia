@@ -8,9 +8,10 @@ Elegir según la pregunta, no según el nombre de un proyecto:
 - [Diagramas y modelos](DIAGRAMAS_Y_MODELOS.md).
 - [Organización, contenidos y continuidad](Organizacion_y_Trazabilidad/ORGANIZACION_CONTENIDOS_Y_CONTINUIDAD.md).
 
-Son métodos opcionales aplicables a distintas disciplinas. Los ejemplos de una interfaz o entidad son genéricos; no establecen que todo proyecto requiera esos elementos.
-
 - [Control de colaboración y decisiones](CONTROL_COLABORACION_Y_DECISIONES.md): distinguir conversación, investigación, documentación y ejecución con autoridad humana.
+- [Narrativa y continuidad de lectura](NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md): claridad de respuestas, argumentos y recorridos de lectura.
+
+Son métodos opcionales aplicables a distintas disciplinas. Los ejemplos de una interfaz o entidad son genéricos; no establecen que todo proyecto requiera esos elementos.
 
 ## Aplicación proporcional
 

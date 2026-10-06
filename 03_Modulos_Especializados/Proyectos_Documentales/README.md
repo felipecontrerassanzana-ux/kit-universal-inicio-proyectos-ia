@@ -8,7 +8,7 @@ Usar cuando el resultado principal sea un expediente, informe, procedimiento, in
 
 1. Definir destinatario, propósito del documento, decisiones que habilita y criterios de aceptación.
 2. Inventariar fuentes y vacíos con [análisis documental](../../02_Metodos_Transversales/Analisis_de_Fuentes/ANALISIS_DOCUMENTAL_Y_CONTRASTE.md).
-3. Formular índice argumental y mapa de evidencias: cada afirmación relevante debe tener sustento o estado pendiente.
+3. Formular índice argumental y mapa de evidencias aplicando [narrativa y continuidad de lectura](../../02_Metodos_Transversales/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md): cada afirmación relevante debe tener sustento o estado pendiente.
 4. Separar extracción, análisis, recomendaciones y decisiones; no llamar aprobado a un borrador.
 5. Preparar capítulos/fichas según destinatario; revisar consistencia de conceptos, referencias, tablas y versiones.
 6. Aplicar [lectura y validación de informes](LECTURA_Y_VALIDACION_DE_INFORMES.md). Validar contenido con responsables; revisar presentación según el formato entregado. Leer texto no acredita revisión visual de un PDF o DOCX.

@@ -1,5 +1,13 @@
 # Cambios del kit
 
+## 2026-10-06 — v2.4.11 — narrativa y continuidad de lectura
+
+Por encargo de Felipe se revisan narrativa y recorrido de los textos del kit. La guía de informes ya incluía hilo conductor; se preserva y enlaza con un método transversal nuevo para respuestas, informes y lectura entre archivos, sin imponer fórmula única. Reglas breves se integran en inicio, retoma y agentes; módulo documental, checklist, ficha de contenidos, README y manual quedan correlacionados. Se agrupan métodos en su índice y se desplaza el alcance del manual al cierre, después de sus orientaciones prácticas. Revisión editorial y validación de comprensión con personas se distinguen. No se eliminan fundamentos ni historial.
+
+Respaldo previo y manifiesto en `Historico/ANTES_NARRATIVA_2026-10-06/`. Alcance documental del kit; sin cambios en proyectos externos o código técnico. Publicación mediante PR; integración en main requiere aprobación correspondiente.
+
+Validación v2.4.11: 54 Markdown activos y 139 enlaces locales sin rutas faltantes; 12 respaldos SHA-256 íntegros y regla presente en los cuatro bloques copiables y plantilla de agentes. Revisión editorial del recorrido de entrada, índice de métodos, manual y guía documental; sin validación con lectores reales ni prueba de conducta con otras IAs.
+
 ## 2026-10-06 — v2.4.10 — bandeja inicial de aportes y autoridad explícita
 
 Integración autorizada de una ubicación única para aportes del usuario, prevista en recepción y habilitada con la primera organización documental autorizada, incluso sin aportes. Se reutiliza una equivalente existente y se comunica su ruta. README y registro permiten preservar originales, clasificar intención/autoridad y enlazar análisis. Los aportes no son reglas ni decisiones por defecto; solo el responsable humano delimita autoridad explícita, sin atribuir ese poder a la IA orquestadora. Se correlacionan README de orientación, manual, estructura, iniciadores, agentes, matriz, memoria, checklist y análisis de fuentes. Sin creación de bandejas en otros proyectos ni modificación de Web Tecno.
