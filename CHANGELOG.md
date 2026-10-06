@@ -95,3 +95,7 @@ Aclaración de Felipe incorporada: la estructura se refiere al árbol organizaci
 ## 2026-10-05 — preparación de repositorio GitHub
 
 Por solicitud de Felipe, añadidas exclusiones, atributos Git, guía de colaboración, política de seguridad y plantillas de incidencias/revisión. Iniciador portátil con ruta del kit editable. Respaldo previo local conservado y excluido de Git. No se añade licencia sin confirmar derechos ni ejecución automática. No se ejecuta código ni se publica en esta preparación; cuenta/visibilidad remotas pendientes.
+
+## 2026-10-05 — repositorio privado creado
+
+Felipe confirmó cuenta y visibilidad privada. Creado kit-universal-inicio-proyectos-ia con rama main y contenido vigente. Historico, logs y temporales excluidos. Identidad Git local basada en la cuenta autorizada y correo noreply público de GitHub; no cambia configuración global. Recursos de colaboración incluidos, sin CI ni ejecución del núcleo. Licencia de redistribución abierta permanece pendiente.

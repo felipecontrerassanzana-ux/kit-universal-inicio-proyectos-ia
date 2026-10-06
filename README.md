@@ -56,4 +56,4 @@ El contenido versionable conserva núcleo, métodos, módulos y recursos. `Histo
 
 Para comenzar, usar el iniciador y reemplazar las rutas del proyecto y del kit por las del entorno actual. Revisar [colaboración](CONTRIBUTING.md) y [seguridad](SECURITY.md) antes de contribuir. Las plantillas de GitHub están en `.github/`.
 
-Licencia de distribución pendiente: no se otorgan permisos nuevos sobre el código incluido. Conservar atribuciones y comprobar derechos antes de publicar como código abierto. La visibilidad y cuenta del repositorio remoto se definen con el responsable. Esta preparación no acredita publicación.
+Licencia de distribución pendiente: no se otorgan permisos nuevos sobre el código incluido. Conservar atribuciones y comprobar derechos antes de publicar como código abierto. Repositorio privado autorizado: [kit-universal-inicio-proyectos-ia](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia), en la cuenta seleccionada por el responsable. Rama principal: `main`. La distribución pública y licencia permanecen pendientes.
