@@ -83,3 +83,9 @@ Seleccionar antes de crear; reutilizar el mapa de ubicación del componente 03 o
 Ubicación única del árbol y funciones de carpetas: [ ]. Versión/fecha: [ ]. Existentes, necesarias ahora y previstas: [ ]. Revisión frente al árbol físico: [ ]. Disparadores y próximos hitos de evaluación: [ ]. Responsable de mantenerlo: [ ].
 
 El proyecto recibe su propia estructura completa para el alcance conocido, integrando módulos y fuentes sin copiar automáticamente el kit. La revisión evolutiva puede concluir mantener el esquema; aplicar componente 03 para ajustes fundados.
+
+## Modalidad y decisiones reservadas
+
+Modalidad actual (conversación / investigación de solo lectura / documentación / ejecución): [ ]. Acciones autorizadas por separado o conjuntamente: [ ]. Evidencia del acuerdo humano y alcance: [ ]. Decisiones reservadas al responsable: [ ]. Cambios que requieren nueva consulta: [ ].
+
+No activar escritura por una solicitud de opinión. No inferir aprobación por silencio ni por coincidencia entre IAs. Reutilizar el registro de autorizaciones existente.

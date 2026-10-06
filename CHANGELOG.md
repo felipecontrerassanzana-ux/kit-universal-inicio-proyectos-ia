@@ -113,3 +113,7 @@ Revisión cruzada solicitada por Felipe: iniciador respeta reglas del proyecto y
 ## 2026-10-05 — versión 2.4.6, definición previa al diagnóstico
 
 Primer uso evidenció una respuesta sobredimensionada ante carpeta vacía y propósito desconocido. Incorporada etapa 0: comprobación breve y pregunta sobre objeto, destinatarios y primer resultado, sin módulos, árbol detallado ni solicitud de crear documentación. Definición suficiente habilita diagnóstico completo; detalles secundarios pueden permanecer pendientes. Alineados iniciador, prompt, AGENTS, matriz, estructura, checklist y portada. No se impone una fase documental por defecto. Respaldo de nueve documentos; sin datos del caso, cambios de código ni escritura en proyectos ajenos.
+
+## 2026-10-06 — versión 2.4.7, control de colaboración y manual
+
+Solicitud de Felipe: impedir que una opinión o idea se convierta en desarrollo autónomo antes del acuerdo. Incorporadas modalidades de conversación, investigación, documentación y ejecución; alcances independientes o conjuntos; autoridad humana y persistencia de permisos delimitados. Reglas dentro del iniciador, dos prompts universales, reanudación y AGENTS. Matriz, MP y checklist alineados. Añadido manual neutral con ejemplos de solicitudes, acuerdos, correcciones, organización y evidencia; método transversal enlazado. Respaldo de once documentos. Sin modificación de scripts ni pruebas operativas. No se incorpora la información particular de la conversación usada para detectar la necesidad.

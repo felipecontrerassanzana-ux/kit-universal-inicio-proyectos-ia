@@ -6,9 +6,9 @@ El kit ayuda a convertir una idea o una carpeta de antecedentes en un proyecto d
 
 Se puede utilizar en trabajos documentales, investigaciones, evaluación de soluciones, sitios y portales, análisis de procesos e intervenciones técnicas. Cada proyecto selecciona las herramientas que necesita; la metodología no obliga a usar una tecnología, una plataforma ni todos los módulos.
 
-**Versión metodológica: 2.4.6 · Fecha: 2026-10-05 · Repositorio privado.**
+**Versión metodológica: 2.4.7 · Fecha: 2026-10-06 · Repositorio privado.**
 
-[Comenzar un proyecto](00_INICIADOR_PARA_ORQUESTADOR.md) · [Elegir módulos](03_Modulos_Especializados/README.md) · [Ver plantillas](04_Recursos_Reutilizables/Plantillas/README.md) · [Consultar cambios](CHANGELOG.md)
+[Manual de usuario](MANUAL_USUARIO.md) · [Comenzar un proyecto](00_INICIADOR_PARA_ORQUESTADOR.md) · [Elegir módulos](03_Modulos_Especializados/README.md) · [Ver plantillas](04_Recursos_Reutilizables/Plantillas/README.md) · [Consultar cambios](CHANGELOG.md)
 
 ## Qué problemas aborda
 
@@ -168,3 +168,9 @@ Las revisiones realizadas de documentación, enlaces, sintaxis y huellas tienen 
 Consultar [CONTRIBUTING](CONTRIBUTING.md) antes de proponer cambios y [SECURITY](SECURITY.md) para tratamiento de información. Registrar resultados, limitaciones y cambios materiales en [CHANGELOG](CHANGELOG.md).
 
 **Licencia de distribución abierta pendiente.** No se otorgan permisos nuevos sobre aportes ajenos ni se asume dominio público. Conservar atribuciones y comprobar derechos antes de una redistribución pública.
+
+## Conversar antes de ejecutar
+
+Pedir opinión o presentar una idea no autoriza crear archivos ni desarrollar una solución. El kit distingue conversación, investigación de solo lectura, documentación y ejecución; las decisiones requieren acuerdo humano con alcance definido. Las autorizaciones previas persisten y permiten realizar pasos rutinarios sin confirmaciones repetidas.
+
+El [manual de usuario](MANUAL_USUARIO.md) explica cómo explorar, comparar, aprobar, delimitar permisos, mantener organización y detectar excesos. Las reglas operativas también están en los bloques copiables y en AGENTS, para que no dependan de leer el manual.

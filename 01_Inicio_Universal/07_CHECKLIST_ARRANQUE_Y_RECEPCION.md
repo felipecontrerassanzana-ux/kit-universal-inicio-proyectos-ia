@@ -99,3 +99,11 @@ Estos controles no requieren repetir todo por rutina: aplicarlos al alcance afec
 - [ ] Disparadores de revisión incluyen crecimiento de información, nuevas relaciones, cambios de alcance y hitos pertinentes.
 - [ ] Última revisión compara esquema y árbol real, con conclusión fundada de mantener o ajustar.
 - [ ] Ajustes conservan fuentes y validan rutas/dependencias; índices, memoria y esquema quedan alineados.
+
+## Opinión, acuerdo y ejecución
+
+- [ ] Solicitud de opinión no se interpreta como autorización de archivos, investigación extensa o implementación.
+- [ ] Investigación, documentación y ejecución tienen alcances identificables; pueden autorizarse juntos sin confundirse.
+- [ ] Decisiones aprobadas corresponden a acuerdo humano y objeto concreto, no a silencio o asentimiento ambiguo.
+- [ ] Propuestas adicionales esperan aprobación; pasos rutinarios del trabajo autorizado no exigen permisos repetidos.
+- [ ] MP respeta autorización de escritura y conserva estados de candidatos/propuestas.

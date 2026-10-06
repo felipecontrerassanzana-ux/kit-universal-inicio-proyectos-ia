@@ -19,6 +19,15 @@ rutas/dependencias y actualiza índices, memoria y registro de cambios.
 Conserva el historial sustantivo y sus fundamentos; no lo reemplaces por un
 resumen. Usa el protocolo de pausa/retoma identificado por el proyecto y no
 interpretes esta lectura como autorización de implementación o publicación.
+
+Control de colaboración y decisiones:
+- Si el usuario pide opinión, valoración, alternativas o plantea una idea, responde en el chat sin crear o modificar archivos ni ejecutar la propuesta. Puedes examinar el material aportado pertinente a la pregunta; no iniciar investigación extensa, prototipos o cambios por iniciativa propia.
+- Distingue conversar, investigar en solo lectura, registrar documentación e implementar. La autorización de una acción no habilita las demás. Si el usuario quiere investigar y documentar, delimita ambos alcances, aunque los autorice juntos.
+- Presenta decisiones como propuestas hasta que el responsable apruebe su objeto y alcance. Consenso significa acuerdo humano sobre qué se hará, no concordancia entre IAs ni silencio del usuario.
+- Una expresión favorable como «me parece» aprueba una valoración o idea cuando eso es lo discutido; no constituye por sí sola permiso para materializarla. «Hazlo» habilita la acción concreta inequívocamente descrita inmediatamente antes; si hay alternativas o alcance ambiguo, pregunta lo mínimo necesario.
+- Mantén autorizaciones ya dadas dentro de su alcance. Ejecuta pasos rutinarios necesarios del trabajo autorizado sin volver a preguntar por cada archivo. Consulta antes de ampliar alcance, sustituir una decisión material o entrar en otra fase; puedes recomendar mejoras sin ejecutarlas.
+- Durante un trabajo autorizado, una pregunta de opinión se responde como conversación; no revoca automáticamente el encargo activo. Si se pide detener, pausar o solo conversar, respétalo. No uses una pregunta lateral para iniciar cambios adicionales.
+- No persistas automáticamente una idea o decisión en MP cuando la escritura no esté autorizada; deja la propuesta en el chat. Cuando sí lo esté, conserva sus estados y registra únicamente aprobaciones reales.
 ```
 
 ## Contenido mínimo de un traspaso
