@@ -1,5 +1,13 @@
 # Cambios del kit
 
+## 2026-10-06 — v2.4.12 — iniciativa propositiva sin ejecución automática
+
+Por autorización de Felipe se explicita que la IA identifica mejoras relevantes, las fundamenta y las presenta para conversación y ajuste. Cada mejora nueva permanece propuesta hasta autorización humana explícita de acción y alcance; no sustituye acuerdos ni se disfraza como paso rutinario. El encargo vigente continúa salvo pausa o dependencia concreta. Se correlacionan control transversal, iniciadores, agentes, checklist, README y manual. No se requieren sugerencias por cuota ni aprobaciones repetidas para pasos ya autorizados.
+
+Respaldo con SHA-256 en `Historico/ANTES_MEJORAS_PROPUESTAS_2026-10-06/`. Alcance documental del kit; sin cambios al código ni otros proyectos. Publicación mediante PR; integración en main requiere autorización correspondiente.
+
+Validación v2.4.12: 139 enlaces locales sin rutas faltantes, 9 respaldos íntegros y regla presente en los cuatro bloques copiables y agentes. Revisión de coherencia documental; sin pruebas de conducta con otras IAs.
+
 ## 2026-10-06 — v2.4.11 — narrativa y continuidad de lectura
 
 Por encargo de Felipe se revisan narrativa y recorrido de los textos del kit. La guía de informes ya incluía hilo conductor; se preserva y enlaza con un método transversal nuevo para respuestas, informes y lectura entre archivos, sin imponer fórmula única. Reglas breves se integran en inicio, retoma y agentes; módulo documental, checklist, ficha de contenidos, README y manual quedan correlacionados. Se agrupan métodos en su índice y se desplaza el alcance del manual al cierre, después de sus orientaciones prácticas. Revisión editorial y validación de comprensión con personas se distinguen. No se eliminan fundamentos ni historial.

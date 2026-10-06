@@ -1,6 +1,6 @@
 # Manual de usuario del Kit Universal de Inicio de Proyectos con IA
 
-Versión del kit 2.4.11 · 2026-10-06. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
+Versión del kit 2.4.12 · 2026-10-06. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
 
 ## Qué función cumple cada participante
 
@@ -134,6 +134,12 @@ Indica quién leerá el texto, qué sabe y qué necesita comprender o decidir. P
 La IA adapta extensión y formato: una respuesta corta no necesita todas las secciones de un diagnóstico. Listas y tablas ayudan cuando facilitan comparación o pasos; no sustituyen relaciones entre ideas. Si algo cuesta entender, pide identificar el salto y corregir la explicación sin perder fundamentos.
 
 Consultar [narrativa y continuidad de lectura](02_Metodos_Transversales/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md). Revisar la redacción no demuestra que personas reales la comprendan; esa validación, cuando se necesite, se acuerda aparte.
+
+## Recibir mejoras sin ejecución automática
+
+Puedes pedir: «Sé propositivo: si encuentras una mejora relevante, explica qué aporta y qué cambiaría. Conversemos y ajustemos la propuesta antes de autorizar su ejecución. Continúa mientras tanto lo ya acordado».
+
+La IA debe distinguir una oportunidad nueva de los pasos necesarios del encargo vigente. Aceptar conversar sobre una mejora no permite modificar archivos ni sustituir decisiones. Cuando quieras materializarla, indica acción y alcance; un «hazlo» referido a una propuesta concreta es suficiente. Si solo autorizaste conversación, tampoco debe guardarla automáticamente en memoria.
 
 ## Alcance del manual
 
