@@ -1,5 +1,13 @@
 # Cambios del kit
 
+## 2026-10-06 — v2.4.10 — bandeja inicial de aportes y autoridad explícita
+
+Integración autorizada de una ubicación única para aportes del usuario, prevista en recepción y habilitada con la primera organización documental autorizada, incluso sin aportes. Se reutiliza una equivalente existente y se comunica su ruta. README y registro permiten preservar originales, clasificar intención/autoridad y enlazar análisis. Los aportes no son reglas ni decisiones por defecto; solo el responsable humano delimita autoridad explícita, sin atribuir ese poder a la IA orquestadora. Se correlacionan README de orientación, manual, estructura, iniciadores, agentes, matriz, memoria, checklist y análisis de fuentes. Sin creación de bandejas en otros proyectos ni modificación de Web Tecno.
+
+Respaldo SHA-256 en `Historico/ANTES_APORTES_USUARIO_2026-10-06/`. Publicación del kit mediante rama y PR conforme a la instrucción de mantener GitHub actualizado; integración en main sujeta a autorización correspondiente.
+
+Validación v2.4.10: 131 enlaces locales sin rutas faltantes, 12 respaldos íntegros y regla correlacionada en iniciador, dos bloques de inicio, retoma y agentes. Revisión documental; no prueba de comportamiento con otras IAs ni creación en proyectos externos.
+
 ## 2026-10-06 — sincronización GitHub de v2.4.9
 
 Felipe autoriza mantener GitHub actualizado. Se prepara publicación e integración de los ajustes locales v2.4.8 y v2.4.9 mediante rama y solicitud de revisión. Esta autorización posterior amplía el alcance de publicación descrito en las entradas anteriores; sus límites históricos se conservan. Sin cambios al código técnico ni a Web Tecno.

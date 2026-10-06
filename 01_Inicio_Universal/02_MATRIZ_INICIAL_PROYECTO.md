@@ -91,3 +91,7 @@ Modalidad actual (conversación / investigación de solo lectura / documentació
 No activar escritura por una solicitud de opinión. No inferir aprobación por silencio ni por coincidencia entre IAs. Reutilizar el registro de autorizaciones existente.
 
 Al incorporar o cambiar módulos, aplicar el [acuerdo común](../03_Modulos_Especializados/README.md) y actualizar este registro o su equivalente vigente. No completar pasos ajenos al encargo ni duplicar criterios ya registrados; enlazarlos.
+
+## Recepción de aportes
+
+Bandeja prevista / existente y ruta comunicada al usuario: [ ]. Creación autorizada / pendiente: [ ]. README y registro de recepción vigente: [ ]. Intención y autoridad declaradas de los aportes: [ ]. Cobertura de revisión y pendientes: [ ]. Reutilizar el inventario existente; aplicar la regla del componente 03.

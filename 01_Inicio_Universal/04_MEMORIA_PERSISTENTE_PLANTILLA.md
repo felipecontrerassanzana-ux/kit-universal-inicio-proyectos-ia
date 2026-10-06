@@ -127,3 +127,7 @@ La persistencia de contexto se realiza dentro de la autorización de escritura. 
 ## Selección metodológica y cambios
 
 Registro vigente de módulos/métodos y entregables acordados: [enlace, sin duplicar tabla]. Último cambio de selección y fundamento: [ ]. Alcance conservado y ampliación pendiente: [ ]. Resultados/evidencia reutilizables o invalidados: [ ]. Referencias afectadas y comprobación: [ ]. No reiniciar el proyecto por cambiar de módulo; documentar solo dentro del permiso de escritura.
+
+## Continuidad de aportes del usuario
+
+Ruta única comunicada: [ ]. Registro vigente enlazado: [ ]. Última revisión y cobertura: [ ]. Archivos nuevos o pendientes: [ ]. Indicaciones humanas de autoridad y alcance: [enlace a decisiones/autorizaciones]. No duplicar el inventario ni convertir pendientes en aprobaciones.
