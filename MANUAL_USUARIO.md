@@ -1,6 +1,6 @@
 # Manual de usuario del Kit Universal de Inicio de Proyectos con IA
 
-Versión del kit 2.4.9 · 2026-10-06. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
+Versión del kit 2.4.10 · 2026-10-06. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
 
 ## Qué función cumple cada participante
 
@@ -124,3 +124,11 @@ La aceptación se comprueba contra lo acordado. Un código de diagrama no demues
 Un módulo aporta un método, no una lista de tareas obligatorias. Pide que la IA explique qué parte necesita, qué entregará y cómo se comprobará. Por ejemplo: «Compara estas opciones mediante fuentes; no prepares presupuesto ni plan de instalación todavía».
 
 Si el proyecto cambia, puede proponer otro módulo y explicar qué afecta. La incorporación no debe reiniciar el proyecto, duplicar memoria ni crear todas sus carpetas. El trabajo pequeño puede utilizar secciones existentes; la organización crece cuando la información lo necesita. Solo son obligatorios los criterios acordados y los controles que correspondan al trabajo autorizado.
+
+## Aportar documentos sin convertirlos en órdenes
+
+Pide a la IA la ruta de la bandeja de aportes. Se habilita con la primera organización documental autorizada y puede reutilizar una carpeta existente. Allí puedes dejar PDF, JPG, planillas o notas; informa cuando agregues material, pues la aplicación puede no detectar cambios automáticamente.
+
+Explica su intención: «Este PDF es una propuesta para evaluar y rescatar ideas; no aprueba sus afirmaciones ni obliga a conservarlo todo». Si parte del contenido es vinculante, identifica documento, versión, sección y alcance: «Esta sección es una regla aprobada para este entregable». La IA conserva esas distinciones y contrasta datos; no asigna autoridad sola.
+
+La bandeja tendrá instrucciones y registro de revisión. No deposites contraseñas o tokens; acuerda tratamiento apropiado para material sensible. En etapa de solo lectura puedes reunir información por tu cuenta, pero la IA debe esperar permiso antes de crear archivos.
