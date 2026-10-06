@@ -117,3 +117,9 @@ Pendientes transferidos al cerrar fase: [ID, responsable, destino, motivo por el
 - Próxima revisión por hito/evento: [ ].
 
 Enlazar el plan organizacional vigente; no duplicar su árbol completo como otra fuente editable. Conservar historial y revisar organización cuando cambie contenido, relaciones o alcance.
+
+## Control de trabajo autorizado
+
+Modalidad y alcance vigente: [ ]. Propuestas que no deben materializarse todavía: [ ]. Acuerdos humanos y evidencia: [ ]. Decisiones reservadas: [ ].
+
+La persistencia de contexto se realiza dentro de la autorización de escritura. Si se pidió solo conversar, no registrar autónomamente una propuesta como decisión; conservar la distinción al documentar después.

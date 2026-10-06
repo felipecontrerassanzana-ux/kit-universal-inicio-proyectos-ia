@@ -1,0 +1,112 @@
+# Manual de usuario del Kit Universal de Inicio de Proyectos con IA
+
+Versión del kit 2.4.7 · 2026-10-06. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
+
+## Qué función cumple cada participante
+
+El usuario define propósito, prioridades, restricciones y decisiones reservadas. La IA ayuda a investigar, analizar, comparar, formular y ejecutar el trabajo autorizado. Puede recomendar; no obtiene autoridad para aprobar su propia propuesta.
+
+No hace falta saber todo desde el inicio. Es útil explicar qué se quiere conseguir y para quién; los detalles se desarrollan por etapas. La organización y documentación apoyan ese objetivo, sin convertirse automáticamente en el producto principal.
+
+## Comenzar con una idea todavía abierta
+
+Abre [el iniciador](00_INICIADOR_PARA_ORQUESTADOR.md), reemplaza rutas y copia el bloque. Si no sabes aún qué construir, indícalo. Ante propósito desconocido, la IA debe preguntar brevemente antes de presentar un árbol o expediente.
+
+Ejemplo para explorar:
+
+> Quiero conversar sobre una idea para [problema o necesidad]. Todavía no autorices una solución como definitiva. Ayúdame a entender alternativas; por ahora responde en el chat, sin crear archivos, investigar extensamente ni implementar.
+
+Una carpeta vacía no exige producir quince documentos. Cuando la definición permita orientar el trabajo, se propone una estructura adaptada y un alcance siguiente.
+
+## Elegir cómo quieres trabajar
+
+| Lo que necesitas | Cómo pedirlo | Qué debes recibir |
+|---|---|---|
+| Opinión | «¿Qué opinas de esta idea? Solo conversemos.» | Valoración, límites y alternativas, sin desarrollo autónomo |
+| Comparación inicial | «Compara estas opciones con lo que te entregué; no escribas archivos.» | Comparación en pantalla y dudas relevantes |
+| Investigación | «Investiga fuentes públicas para responder estas preguntas, sin guardar documentos todavía.» | Fuentes, cobertura y hallazgos en el chat |
+| Propuesta concreta | «Presenta una propuesta para revisar, todavía sin ejecutarla.» | Alcance, fundamento, resultado y pendientes |
+| Documentación | «Crea estos documentos en esta carpeta y conserva los pendientes como pendientes.» | Archivos delimitados y continuidad actualizada |
+| Prototipo | «Implementa esta maqueta local aprobada, sin conectar servicios ni publicar.» | Artefacto auxiliar y verificaciones dentro del alcance |
+| Pausa | «Detén el trabajo y registra la continuidad de la pausa, sin avances nuevos.» | Corte de retoma y estado pausado dentro del permiso dado |
+
+Investigar y guardar resultados son dos acciones distintas. Puedes autorizar ambas juntas: «Investiga estas preguntas y guarda fuentes, análisis y pendientes en las ubicaciones acordadas». Delimita aparte cualquier implementación o publicación.
+
+Si prohíbes toda escritura, la IA debe declarar antes cualquier necesidad de archivos temporales para analizar material; puedes permitirlos específicamente sin autorizar cambios del proyecto.
+
+## Llegar a un acuerdo antes de materializar
+
+Trabaja con esta secuencia flexible: necesidad → opciones → comparación → propuesta concreta → decisión humana → ejecución autorizada → comprobación. No obliga a múltiples turnos si ya sabes lo que quieres y das un encargo claro.
+
+Una aprobación debe permitir entender qué se acepta. «Me gusta» o «me parece» puede aceptar una idea para seguir conversando; no determina automáticamente qué archivos modificar. «Hazlo» es suficiente cuando se refiere inequívocamente a una acción concreta que acaba de describirse. Si había varias alternativas, identifica cuál.
+
+Ejemplo:
+
+> Apruebo la alternativa B para la estructura inicial. Crea las carpetas necesarias ahora y los documentos indicados; conserva las demás como previstas. No redactes contenidos finales ni programes. Después informa lo creado y los pendientes.
+
+No necesitas aprobar cada archivo de una operación ya autorizada. El permiso persiste dentro de su alcance; debe consultarse una ampliación material o cambio de decisión, no cada detalle rutinario.
+
+## Explicar el encargo con seis datos
+
+Cuando estén disponibles, indica:
+
+1. Objetivo: qué problema resolver o decisión habilitar.
+2. Destinatario: quién utilizará el resultado.
+3. Insumos: material propio, fuentes y lo que falta.
+4. Modalidad: conversar, investigar, documentar o ejecutar.
+5. Límites: acciones, cuentas, datos o espacios excluidos.
+6. Resultado y verificación: qué entregar y cómo comprobarlo.
+
+Puedes dejar datos como pendientes. La IA debe preguntar solo los que bloqueen el siguiente paso, no transformar cada solicitud en un cuestionario completo.
+
+## Cómo manejar las propuestas de la IA
+
+Pide explicar por qué recomienda una opción, qué evidencia la apoya, qué asume y qué falta validar. Distingue hechos, declaraciones, inferencias, candidatos y decisiones.
+
+Frases útiles:
+
+> Eso es una propuesta, no una decisión. Compárala con la alternativa anterior antes de cambiar lo acordado.
+
+> ¿Qué parte comprobaste y cuál estás infiriendo? Indica las fuentes y la cobertura.
+
+> Mantén el alcance aprobado. Deja esta mejora como candidata para conversar, sin ejecutarla.
+
+Una respuesta extensa no demuestra rigor ni necesidad de todos sus entregables. La IA no debe tomar el silencio como aprobación, ni apoyar una decisión solo en que varias IAs coincidan.
+
+## Organización sin perder control
+
+La estructura de carpetas pertenece al proyecto, no se copia íntegramente del kit. Pide árbol propio, función de espacios y distinción entre existente, necesario ahora y previsto. Una vez aprobado el alcance, la creación puede ser progresiva.
+
+Al crecer el contenido, solicita una revisión de adecuación: ¿sigue siendo fácil encontrar fuentes, distinguir borradores y retomar? La conclusión puede ser mantener el esquema. Si se propone reorganizar, revisar motivo, dependencias y protección de originales antes del cambio.
+
+No aceptar memorias o registros de decisiones duplicados por módulo. Los resultados específicos deben integrarse en un expediente único.
+
+## Memoria y autorizaciones
+
+La MP debe conservar fundamentos, cambios, pendientes y corte vigente. No basta un resumen breve, pero tampoco una acumulación de prioridades incompatibles.
+
+La escritura de memoria también necesita estar dentro del alcance. Si solo se pidió opinión sin archivos, la IA no debe registrar automáticamente esa idea como decisión. Cuando la documentación esté autorizada, puede persistir lo discutido manteniendo estados: candidato, propuesta, aprobado o pendiente.
+
+Solicita antes de pausar o cambiar de sesión una revisión de documentos de entrada, decisiones, roadmap y ubicaciones reales. El próximo paso propuesto no debe aparecer como ya ejecutado.
+
+## Qué hacer si la IA se adelanta
+
+Indica:
+
+> Detén los cambios. Yo había pedido una opinión. Informa qué leíste, qué creaste o modificaste y qué autorización interpretaste. No hagas una reversión automática; primero presenta cómo recuperar el estado previo sin perder otros cambios.
+
+Revisar el exceso antes de revertir evita daños adicionales. La IA debe reconocer la diferencia entre permiso real y supuesto, y preservar cambios ajenos. Que una acción sea reversible no la convierte en autorizada.
+
+Durante un trabajo ya autorizado, una pregunta lateral no cancela por sí misma ese encargo. Si quieres pasar a conversación exclusivamente, dilo: «Pausa la ejecución; ahora solo quiero evaluar esta alternativa».
+
+## Comprobar una entrega
+
+Pide separar contenido producido, comprobaciones realizadas, resultados y límites. Abrir un archivo no acredita revisión visual; contar enlaces no prueba coherencia; una simulación no demuestra funcionamiento real. Las afirmaciones deben reflejar el método y entorno de evidencia.
+
+Para recursos técnicos, exige versión, requisitos y pruebas proporcionales. La biblioteca incluye una referencia Windows opcional; no ejecutarla por el solo hecho de encontrarla en el kit.
+
+## Alcance del manual
+
+Estas prácticas orientan cómo usar la herramienta; no eliminan la necesidad de revisar resultados ni garantizan obediencia perfecta de todas las IAs. La aplicación puede imponer permisos adicionales. Mantén secretos fuera de prompts y documentación ordinaria y utiliza canales apropiados para información sensible.
+
+Consultar [control de colaboración](02_Metodos_Transversales/CONTROL_COLABORACION_Y_DECISIONES.md), [seguridad](SECURITY.md), [pausa](01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md) y [colaboración en el kit](CONTRIBUTING.md) cuando corresponda. Este manual es opcional para comprender el uso; las reglas relevantes están también dentro de los iniciadores y AGENTS.
