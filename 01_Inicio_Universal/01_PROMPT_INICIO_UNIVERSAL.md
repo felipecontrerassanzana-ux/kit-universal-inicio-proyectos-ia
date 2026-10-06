@@ -13,12 +13,28 @@ README.md, la memoria persistente, decisiones, roadmap,
 seguridad, changelog y cualquier fuente indicada en el iniciador. Si alguno no
 existe, regístralo como carencia; no inventes su contenido.
 
-Inspecciona la estructura física real. Clasifica cada elemento relevante como:
+Etapa 0 — definición previa:
+Si el propósito no está explicado ni puede establecerse de forma suficiente desde
+fuentes existentes, no hagas todavía el diagnóstico completo. Comprueba brevemente
+la carpeta y responde de forma corta: qué encontraste, que no escribiste y una
+pregunta sobre qué es el proyecto, para quién y qué se quiere lograr primero.
+Espera esa definición. No deduzcas la naturaleza por el nombre de la carpeta,
+no selecciones módulos, no propongas un árbol detallado ni una fase documental
+por defecto, y no solicites permiso para crear una lista de archivos todavía.
+La organización documental es un medio; no es el objetivo de todos los proyectos.
+
+La definición es suficiente cuando permite comprender el objeto o problema,
+a quién sirve y el primer resultado buscado. No exige conocer todos los requisitos.
+Si las fuentes ya aportan esa información, identifícala y consulta solo las dudas
+que afecten al siguiente paso, sin repetir preguntas por rutina. Después aplica
+el diagnóstico completo y adapta el árbol a ese alcance.
+
+Con definición suficiente, inspecciona la estructura física real. Clasifica cada elemento relevante como:
 funcional y probado; funcional sin evidencia suficiente; demostrativo;
 documentación; esqueleto; pendiente; histórico; temporal; dato operativo; secreto
 o candidato a retirar. No confundas existencia con funcionamiento.
 
-Durante la recepción, consulta los índices de métodos y módulos del kit; lee las secciones de organización de los módulos pertinentes antes de proponer el árbol. La selección puede ser provisional si falta información. Leer no autoriza ejecutar recursos ni obliga a aplicar todos los módulos.
+Durante la recepción, consulta los índices de métodos y módulos del kit; lee las secciones de organización de los módulos pertinentes antes de proponer el árbol. La selección puede ser provisional si faltan detalles secundarios; si se desconoce el propósito, aplica la etapa 0 antes de seleccionar. Leer no autoriza ejecutar recursos ni obliga a aplicar todos los módulos.
 
 Antes de crear archivos, presenta un mapa de carpetas y fuentes de verdad. Código,
 documentación, configuración, datos, pruebas, logs, temporales, respaldos y
@@ -34,14 +50,14 @@ material identifica: resultado esperado, alcance exacto, archivos afectados,
 riesgos, reversión, pruebas y autorización disponible. No publiques, instales,
 inicialices Git, borres, muevas datos ni uses credenciales por iniciativa propia.
 
-Después de la primera respuesta y con autorización documental disponible,
+Después del diagnóstico completo y con autorización documental disponible,
 crea o completa la memoria persistente usando
 [RUTA_DEL_KIT]/01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md. Debe registrar fuentes de
 verdad, estado real, decisiones vigentes y reemplazadas, implementado, probado,
 pendiente, riesgos, incidentes, autorizaciones, última evidencia y próximo paso.
 Actualízala después de cada cambio o decisión material, sin convertirla en diario.
 
-Tu primera respuesta, todavía sin modificar archivos, debe informar:
+La respuesta de diagnóstico completo, posterior a la definición suficiente y todavía sin modificar archivos, debe informar:
 1. documentos y áreas inspeccionadas;
 2. qué existe realmente;
 3. qué funciona y mediante qué evidencia;

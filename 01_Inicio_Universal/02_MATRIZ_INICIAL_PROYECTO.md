@@ -1,6 +1,6 @@
 # Matriz inicial del proyecto
 
-Completar antes de autorizar implementación. `PENDIENTE` es una respuesta válida;
+Usar tras conocer suficientemente propósito, destinatarios y primer resultado. Si esa definición falta, preguntar primero; no presentar toda la matriz como cuestionario inicial. Completar antes de autorizar implementación. `PENDIENTE` es una respuesta válida;
 obliga a limitar el trabajo, no a rellenar por suposición.
 
 | Materia | Definición del proyecto | Estado |

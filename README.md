@@ -6,7 +6,7 @@ El kit ayuda a convertir una idea o una carpeta de antecedentes en un proyecto d
 
 Se puede utilizar en trabajos documentales, investigaciones, evaluación de soluciones, sitios y portales, análisis de procesos e intervenciones técnicas. Cada proyecto selecciona las herramientas que necesita; la metodología no obliga a usar una tecnología, una plataforma ni todos los módulos.
 
-**Versión metodológica: 2.4.5 · Fecha: 2026-10-05 · Repositorio privado.**
+**Versión metodológica: 2.4.6 · Fecha: 2026-10-05 · Repositorio privado.**
 
 [Comenzar un proyecto](00_INICIADOR_PARA_ORQUESTADOR.md) · [Elegir módulos](03_Modulos_Especializados/README.md) · [Ver plantillas](04_Recursos_Reutilizables/Plantillas/README.md) · [Consultar cambios](CHANGELOG.md)
 
@@ -29,12 +29,12 @@ El resultado depende de aplicar y validar estos métodos en cada proyecto. El ki
 
 ## Cómo comenzar
 
-No hace falta leer toda la biblioteca ni copiar todas sus carpetas a un proyecto.
+No hace falta leer toda la biblioteca ni copiar todas sus carpetas a un proyecto. Si solo se aporta una ruta y no se explica el proyecto, el primer intercambio debe ser breve: conocer qué se quiere hacer antes de organizarlo.
 
 1. **Prepara una carpeta para el proyecto** o identifica la carpeta existente. Si ya hay documentos, se revisan antes de proponer cambios.
 2. **Abre el [iniciador para el orquestador](00_INICIADOR_PARA_ORQUESTADOR.md).** Reemplaza `[RUTA DEL PROYECTO NUEVO]` y `[RUTA_DEL_KIT]`. Si conoces el propósito, inclúyelo.
-3. **Copia el bloque completo al chat de la IA.** Debe respetar las instrucciones del proyecto, leer el núcleo universal, inventariar y consultar los módulos pertinentes antes de presentar el diagnóstico y árbol propuesto, sin escribir.
-4. **Revisa el diagnóstico.** Debe explicar estado real, fuentes, vacíos, riesgos, árbol de carpetas recomendado y primera acción. Resuelve las decisiones que bloqueen el avance.
+3. **Copia el bloque completo al chat de la IA.** Debe respetar las instrucciones del proyecto y leer el núcleo. Si falta propósito, comprobar brevemente y preguntar qué se quiere hacer, para quién y qué resultado se busca primero. Todavía no propone módulos ni carpetas.
+4. **Define el proyecto y revisa el diagnóstico.** Con información suficiente, la IA selecciona los métodos pertinentes y presenta el diagnóstico completo sin escribir. Debe explicar estado real, fuentes, vacíos, riesgos, árbol de carpetas recomendado y primera acción. Resuelve las decisiones que bloqueen el avance.
 5. **Autoriza el alcance siguiente.** La IA instancia la documentación necesaria y selecciona los módulos pertinentes. Autorizar documentación no equivale a autorizar instalaciones, publicación o intervención de producción.
 6. **Continúa con trazabilidad.** Mantén memoria, decisiones, preguntas, roadmap, esquema organizacional y evidencia coherentes con el trabajo real.
 
@@ -44,7 +44,7 @@ Una IA que no puede acceder a archivos puede trabajar con documentos aportados o
 
 ## Qué debe quedar después de la recepción
 
-La primera etapa produce una definición comprobable, no una implementación automática:
+Después de la definición previa, la recepción completa y su persistencia autorizada producen los siguientes registros adaptados al proyecto, no una implementación automática. La pregunta inicial de la etapa 0 no exige generar estos documentos:
 
 | Resultado | Qué contiene |
 |---|---|

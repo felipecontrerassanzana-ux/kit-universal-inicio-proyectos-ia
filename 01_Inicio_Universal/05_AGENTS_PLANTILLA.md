@@ -40,8 +40,9 @@ de contexto. Comparar memoria, árbol físico, decisiones y pruebas antes de esc
 
 ## Primera respuesta
 
-Informar identidad/rol, fuentes leídas, estado comprobado, riesgos, permisos y
-próxima acción antes de modificar.
+Si no se conoce el propósito tras una comprobación breve de fuentes, responder de forma corta y preguntar qué es el proyecto, para quién y qué se quiere lograr primero. No proponer aún módulos, árbol detallado ni lista de documentos a crear.
+
+Con definición suficiente, informar identidad/rol, fuentes leídas, estado comprobado, riesgos, permisos, organización propuesta y próxima acción antes de modificar.
 
 ## Continuidad y autoridad
 
@@ -55,7 +56,7 @@ próxima acción antes de modificar.
 
 ## Organización propia y evolutiva
 
-- Proponer en la recepción un árbol completo adaptado al alcance del proyecto, explicando funciones y creación progresiva; no copiar el árbol del kit ni crear expedientes independientes por módulo.
+- Proponer en el diagnóstico completo, después de contar con definición suficiente, un árbol completo adaptado al alcance del proyecto, explicando funciones y creación progresiva; no copiar el árbol del kit ni crear expedientes independientes por módulo.
 - Mantener una ubicación vigente del esquema y contrastarla con el árbol físico al crecer contenidos, cambiar relaciones/alcance o alcanzar hitos relevantes.
 - Evaluar mantener, ampliar, subdividir o combinar espacios con fundamento. Revisar no exige modificar.
 - Ajustar dentro de permisos vigentes, preservando fuentes y comprobando dependencias; actualizar esquema, índices, MP y registro de cambios cuando corresponda.

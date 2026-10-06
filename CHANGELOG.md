@@ -109,3 +109,7 @@ Corrección de selección de portada: GitHub priorizaba el README breve dentro d
 ## 2026-10-05 — versión 2.4.5, correlación de iniciadores
 
 Revisión cruzada solicitada por Felipe: iniciador respeta reglas del proyecto y consulta módulos pertinentes durante recepción, antes de presentar árbol. Prompt de inicio alineado; plantilla AGENTS exige resolver versión y rutas de referencia/pausa al instanciarla. Bloque breve de reanudación incluye contraste del esquema propio frente al árbol real, crecimiento y conservación de historial. README actualizado. Se mantienen recepción sin escritura, límites de autorización y selección opcional. Respaldo de seis archivos; sin cambios ni ejecución del código.
+
+## 2026-10-05 — versión 2.4.6, definición previa al diagnóstico
+
+Primer uso evidenció una respuesta sobredimensionada ante carpeta vacía y propósito desconocido. Incorporada etapa 0: comprobación breve y pregunta sobre objeto, destinatarios y primer resultado, sin módulos, árbol detallado ni solicitud de crear documentación. Definición suficiente habilita diagnóstico completo; detalles secundarios pueden permanecer pendientes. Alineados iniciador, prompt, AGENTS, matriz, estructura, checklist y portada. No se impone una fase documental por defecto. Respaldo de nueve documentos; sin datos del caso, cambios de código ni escritura en proyectos ajenos.

@@ -1,5 +1,13 @@
 # Checklist de arranque y recepción
 
+## Etapa 0 — antes del diagnóstico completo
+
+- [ ] Propósito, destinatarios y primer resultado buscado conocidos desde la indicación humana o fuentes identificadas.
+- [ ] Si faltan, se hizo una pregunta breve y se espera definición, sin árbol detallado, módulos o lista de documentos a crear.
+- [ ] No se asume naturaleza del proyecto por el nombre de la carpeta ni se impone una fase documental.
+
+Los apartados siguientes se aplican cuando la definición permite orientar el trabajo. Una carpeta vacía no obliga a un diagnóstico extenso antes de saber qué se quiere hacer.
+
 ## Definición
 
 - [ ] Nombre, propósito y fase confirmados.
@@ -29,7 +37,7 @@
 - [ ] Escrituras autorizadas con alcance, reversión y prueba.
 - [ ] Publicación, instalación y Git tratados como decisiones independientes.
 
-## Acuse obligatorio de la IA
+## Acuse del diagnóstico completo
 
 ```text
 PROYECTO:
@@ -46,6 +54,8 @@ ESTADO: LISTO_PARA_PROPONER | SOLO_LECTURA | BLOQUEADO
 No autorizar implementación si el acuse omite fuentes, pruebas, riesgos o límites.
 
 ## Dos momentos de recepción
+
+Después de la definición suficiente:
 
 **A — diagnóstico sin escritura:** inventario, lectura, clasificación de fuentes, matriz provisional, riesgos y estructura propuesta se presentan en pantalla. Los documentos inexistentes se informan como pendientes de creación, no como incumplimientos reparables sin autorización.
 

@@ -1,5 +1,7 @@
 # Estructura base de carpetas
 
+Aplicar después de la etapa 0 de definición suficiente. Si solo se conoce una carpeta vacía y un nombre, preguntar qué se quiere hacer antes de proponer este árbol.
+
 Esta estructura es un punto de partida. Un proyecto puramente documental puede
 omitir `src/`; uno sin datos puede omitir `data/`. Las responsabilidades no deben
 mezclarse aunque se reduzca el número de carpetas.
