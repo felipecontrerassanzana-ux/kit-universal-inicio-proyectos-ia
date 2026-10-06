@@ -1,6 +1,8 @@
 # Ficha de arquitectura y diagramas
 
-Pregunta: [ ] · tipo de representación: [ ] · versión/estado: [ ]
+Pregunta: [ ] · propósito: [ ] · tipo de representación: [ ] · versión/estado: [ ]
+
+Necesidad y alcance acordado: [ ]. Factibilidad de generación y visualización: [ ]. Autorización vigente / ampliación pendiente: [ ]. Alternativa aceptada y límites, si corresponde: [ ]. No activar la ficha por defecto; utilizarla cuando ayude al entregable autorizado.
 
 | ID nodo | Tipo página/bloque/acción/entidad | Nombre | Pertenencia | Estado | Fuente |
 |---|---|---|---|---|---|

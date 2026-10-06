@@ -118,3 +118,7 @@ Mantener el esquema vigente en una ubicación única acordada: README o plan org
 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 
 Si se mantiene la estructura, registrar por qué sigue siendo adecuada. Si cambia, conservar correspondencia de rutas anteriores y vigentes cuando ayude a recuperar referencias. No ocultar pendientes de organización ni mover archivos solo para variar el árbol.
+
+## Representación de la organización propia
+
+Presentar el árbol adaptado al proyecto y explicar funciones y creación progresiva según el diagnóstico completo autorizado. Un árbol textual legible puede expresar la jerarquía; no hace falta generar otra imagen. El árbol genérico de esta guía no sustituye la propuesta particular. Si también se necesita explicar arquitectura u operación, el orquestador evalúa y propone representaciones específicas según [diagramas y modelos](../02_Metodos_Transversales/DIAGRAMAS_Y_MODELOS.md). No activar estructuras detalladas antes de contar con definición suficiente.

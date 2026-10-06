@@ -6,7 +6,7 @@ El kit ayuda a convertir una idea o una carpeta de antecedentes en un proyecto d
 
 Se puede utilizar en trabajos documentales, investigaciones, evaluación de soluciones, sitios y portales, análisis de procesos e intervenciones técnicas. Cada proyecto selecciona las herramientas que necesita; la metodología no obliga a usar una tecnología, una plataforma ni todos los módulos.
 
-**Versión metodológica: 2.4.7 · Fecha: 2026-10-06 · Repositorio privado.**
+**Versión metodológica: 2.4.9 · Fecha: 2026-10-06 · Repositorio privado.**
 
 [Manual de usuario](MANUAL_USUARIO.md) · [Comenzar un proyecto](00_INICIADOR_PARA_ORQUESTADOR.md) · [Elegir módulos](03_Modulos_Especializados/README.md) · [Ver plantillas](04_Recursos_Reutilizables/Plantillas/README.md) · [Consultar cambios](CHANGELOG.md)
 
@@ -126,7 +126,7 @@ Cada módulo explica qué produce, dónde puede guardarse y cuándo crear sus ca
 - **Informe de investigación:** núcleo + investigación + análisis de fuentes + módulo documental. No requiere HTML.
 - **Propuesta de portal:** núcleo + investigación + módulo web; diagramas y prototipo si ayudan y están autorizados. No publica el sitio.
 - **Evaluación de una solución técnica:** núcleo + módulo de productos + comparación; módulo documental para el informe. No autoriza compra.
-- **Revisión de un procedimiento:** núcleo + procesos + diagramas. No implica automatizarlo.
+- **Revisión de un procedimiento:** núcleo + procesos; representaciones según necesidad y acuerdo. No implica automatizarlo.
 - **Intervención técnica autorizada:** núcleo + módulo recuperable + fichas de configuración y aceptación. Las pruebas se adaptan al entorno real.
 
 ## 4. Recursos reutilizables
@@ -174,3 +174,9 @@ Consultar [CONTRIBUTING](CONTRIBUTING.md) antes de proponer cambios y [SECURITY]
 Pedir opinión o presentar una idea no autoriza crear archivos ni desarrollar una solución. El kit distingue conversación, investigación de solo lectura, documentación y ejecución; las decisiones requieren acuerdo humano con alcance definido. Las autorizaciones previas persisten y permiten realizar pasos rutinarios sin confirmaciones repetidas.
 
 El [manual de usuario](MANUAL_USUARIO.md) explica cómo explorar, comparar, aprobar, delimitar permisos, mantener organización y detectar excesos. Las reglas operativas también están en los bloques copiables y en AGENTS, para que no dependan de leer el manual.
+
+## Representaciones según el entregable
+
+El orquestador evalúa y propone diagramas, árboles, tablas o maquetas cuando aportan comprensión o validación. Los módulos orientan formatos según la necesidad; no existe obligación universal de generar diagramas. Consultar ampliaciones de alcance y verificar únicamente las representaciones acordadas, declarando límites de generación y visualización. Véanse el [método de representaciones](02_Metodos_Transversales/DIAGRAMAS_Y_MODELOS.md) y el [manual de usuario](MANUAL_USUARIO.md).
+
+Los módulos se aplican con un [acuerdo común de alcance y aceptación](03_Modulos_Especializados/README.md): seleccionar uno no activa todos sus pasos. Cambiar de selección exige revisar lo afectado y preservar resultados válidos, sin reiniciar el expediente ni ampliar permisos automáticamente.

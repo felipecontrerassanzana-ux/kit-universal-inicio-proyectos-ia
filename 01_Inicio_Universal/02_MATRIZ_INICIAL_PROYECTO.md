@@ -72,7 +72,7 @@ Estados de ideas: CANDIDATO, EN_EVALUACION, PROPUESTO, APROBADO, DESCARTADO o SU
 
 ## Módulos y organización seleccionados
 
-| Módulo | Necesidad / resultado | Ubicaciones acordadas o mapa enlazado | Dependencias / registros compartidos | Alcance autorizado |
+| Módulo / método y estado | Necesidad / resultado y formato acordados | Ubicaciones acordadas o mapa enlazado | Dependencias / registros compartidos | Alcance autorizado / criterio de aceptación / responsable |
 |---|---|---|---|---|
 | [ ] | [ ] | [ ] | [ ] | [ ] |
 
@@ -89,3 +89,5 @@ El proyecto recibe su propia estructura completa para el alcance conocido, integ
 Modalidad actual (conversación / investigación de solo lectura / documentación / ejecución): [ ]. Acciones autorizadas por separado o conjuntamente: [ ]. Evidencia del acuerdo humano y alcance: [ ]. Decisiones reservadas al responsable: [ ]. Cambios que requieren nueva consulta: [ ].
 
 No activar escritura por una solicitud de opinión. No inferir aprobación por silencio ni por coincidencia entre IAs. Reutilizar el registro de autorizaciones existente.
+
+Al incorporar o cambiar módulos, aplicar el [acuerdo común](../03_Modulos_Especializados/README.md) y actualizar este registro o su equivalente vigente. No completar pasos ajenos al encargo ni duplicar criterios ya registrados; enlazarlos.

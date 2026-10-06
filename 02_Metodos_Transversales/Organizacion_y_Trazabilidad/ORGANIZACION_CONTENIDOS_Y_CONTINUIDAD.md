@@ -82,7 +82,7 @@ Convertir correcciones recurrentes en aprendizaje verificable: problema observad
 
 ## Checkpoints, trazabilidad y nivel de evidencia
 
-No esperar al cierre para persistir una aprobación, alternativa descartada con fundamento, causa raíz, contradicción, cambio de alcance o unidad verificable terminada. Antes de cambiar de tema o comenzar una intervención extensa, dejar objetivo, autorización, criterio de aceptación y próximo paso en los registros existentes. Después de cada hito comprobar que otra persona pueda continuar sin el chat.
+Dentro de la autorización de escritura, no esperar al cierre para persistir una aprobación, alternativa descartada con fundamento, causa raíz, contradicción, cambio de alcance o unidad verificable terminada. Antes de cambiar de tema o comenzar una intervención extensa, dejar objetivo, autorización, criterio de aceptación y próximo paso en los registros existentes. Después de cada hito comprobar que otra persona pueda continuar sin el chat.
 
 Si se recibe contexto resumido, releer el contrato, corte vigente, decisiones e historial relevante completo; contrastar los artefactos y cambios pendientes. No reconstruir aprobaciones desde el resumen ni tratar una propuesta como trabajo autorizado. Si falta una decisión material, aclarar su autoridad antes de implementar.
 
@@ -95,3 +95,7 @@ Cada resultado debe identificar fecha, entorno, versión, procedimiento, resulta
 Identificar en el índice principal una única versión vigente por entregable y relacionar informe, planilla, diagramas y anexos compatibles. Los archivos pueden tener versiones distintas si se explica esa relación. Una versión más alta no vuelve vigente a un archivo por sí sola.
 
 Registrar ubicación, estado, fechas de datos y de revisión, verificaciones realizadas y pendientes con su efecto. Retirar versiones sustituidas del recorrido principal conservándolas como historial. Si hay un alias de entrega, comprobar que corresponde al archivo final y que sus enlaces funcionan; no mantener dos copias editables como fuentes independientes.
+
+## Cambio de método o módulo
+
+Aplicar el [acuerdo de trabajo por módulo](../../03_Modulos_Especializados/README.md). Registrar motivo, alcance conservado y afectado, resultados reutilizables, evidencia vigente o invalidada y siguiente paso. Actualizar únicamente referencias y artefactos afectados; no reiniciar el expediente ni sustituir decisiones por la nueva preferencia metodológica. En conversación o solo lectura, presentar hallazgos en pantalla y no persistirlos autónomamente.

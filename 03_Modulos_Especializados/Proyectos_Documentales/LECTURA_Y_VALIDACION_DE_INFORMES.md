@@ -53,3 +53,7 @@ Antes de la revisión visual, comprobar que los requisitos vigentes coincidan co
 En el cierre, registrar qué archivos forman la entrega vigente, sus versiones compatibles y las comprobaciones realizadas. Separar revisión de contenido, conciliación numérica, enlaces y revisión visual; no sustituir una por otra. Un pendiente debe indicar efecto sobre la decisión y destino de resolución.
 
 Si se detecta un error recurrente, añadir al proceso existente una comprobación concreta que permita encontrarlo antes de entregar. Preferir controles observables, como verificar límites de rótulos y concordancia de cantidades, frente a instrucciones vagas de «mejorar calidad».
+
+## Revisión de representaciones acordadas
+
+Comprobar las representaciones incluidas en el alcance y criterios de aceptación del informe. Un documento no requiere diagramas por defecto. Para los acordados, revisar cobertura de alternativas pertinentes, concordancia con texto y presupuesto si aplica, flechas, leyenda, legibilidad y ausencia de recortes; ubicarlos junto a su explicación. Código sin renderizar o imágenes decorativas no acreditan una representación visible. Registrar revisión real, límites y faltantes; estos afectan la aceptación del criterio correspondiente, sin imponer requisitos nuevos al cierre.

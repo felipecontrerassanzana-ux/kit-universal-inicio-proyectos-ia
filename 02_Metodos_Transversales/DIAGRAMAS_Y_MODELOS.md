@@ -10,7 +10,7 @@
 | Modelo conceptual | ¿Qué entidades se relacionan? | Entidades, relaciones y cardinalidad justificada |
 | Bloques de página | ¿Qué se muestra y en qué orden? | Regiones y prioridades, sin suponer estilo final |
 
-Rotular fecha, versión, estado, alcance, leyenda y origen. Mermaid es una opción portable, no un estándar universal obligatorio. Si no puede renderizarse, adjuntar tabla de nodos/enlaces o recorrido textual equivalente. No llamar BPMN a un diagrama que no sigue esa notación.
+Rotular fecha, versión, estado, alcance, leyenda y origen. Mermaid es una opción portable, no un estándar universal obligatorio. Si no puede renderizarse, declarar el límite y proponer otra representación compatible o una alternativa textual/tabular; acordar su aceptación cuando cambie el entregable previsto. No llamar BPMN a un diagrama que no sigue esa notación.
 
 
 ## Crecimiento por niveles
@@ -36,3 +36,11 @@ Antes de formular un catálogo definir entidad, atributos, relaciones y autor ed
 ## Control
 
 Comprobar elementos sin relación, etiquetas coherentes y entidades compartidas. En procesos revisar responsables, condiciones y salidas; en documentos, relación entre argumentos y evidencias; en interfaces, retornos, entradas directas y rutas alternativas. Registrar qué está aprobado y qué permanece reserva. Un diagrama coherente todavía requiere contraste con responsables y usuarios.
+
+## Representaciones según necesidad y alcance
+
+Al definir un entregable o detectar mayor complejidad, evaluar si una representación visual facilitaría su comprensión o validación. Proponer el formato, su propósito y la factibilidad de producirlo y mostrarlo. Consultar al usuario cuando su incorporación amplíe el alcance; proceder si ya está autorizada. No exigir diagramas por defecto ni declarar una validación visual que no se haya realizado.
+
+No activar esta evaluación como requisito de la etapa 0 ni producir gráficos ante una mera solicitud de opinión. Los módulos ofrecen criterios; el orquestador recomienda y el usuario valida ampliaciones. Una tabla puede bastar para una comparación simple; un árbol expresa jerarquía, sin sustituir recorridos operativos cuando estos sean el objeto acordado.
+
+Cuando se acuerde una representación visible, revisar cobertura pertinente de alternativas, flechas, leyenda, legibilidad, recortes y concordancia con texto, requisitos y presupuesto si aplica. Separar secuencia de operaciones paralelas; representar dependencias, fallos y recuperación solo cuando correspondan. Conservar fuente editable. Código sin renderizar e imágenes decorativas no acreditan la entrega visual acordada. Si no es posible mostrarla, declarar el límite, proponer alternativa y acordar su aceptación; no certificar completitud visual. Los faltantes afectan únicamente los criterios acordados.

@@ -11,3 +11,7 @@ Elegir según la pregunta, no según el nombre de un proyecto:
 Son métodos opcionales aplicables a distintas disciplinas. Los ejemplos de una interfaz o entidad son genéricos; no establecen que todo proyecto requiera esos elementos.
 
 - [Control de colaboración y decisiones](CONTROL_COLABORACION_Y_DECISIONES.md): distinguir conversación, investigación, documentación y ejecución con autoridad humana.
+
+## Aplicación proporcional
+
+Elegir métodos por preguntas concretas y capacidades disponibles, dentro del alcance autorizado. No ejecutar la biblioteca completa ni generar fichas por rutina. Los métodos recomiendan procedimientos; los entregables y criterios obligatorios se acuerdan para el proyecto. Reutilizar registros y evidencia vigentes. Para cambios de selección e integración, aplicar el [acuerdo de trabajo y cambio de módulos](../03_Modulos_Especializados/README.md), sin convertir una necesidad nueva en permiso para ampliar el encargo.

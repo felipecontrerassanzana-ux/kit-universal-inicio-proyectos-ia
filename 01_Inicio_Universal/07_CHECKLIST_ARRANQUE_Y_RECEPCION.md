@@ -107,3 +107,17 @@ Estos controles no requieren repetir todo por rutina: aplicarlos al alcance afec
 - [ ] Decisiones aprobadas corresponden a acuerdo humano y objeto concreto, no a silencio o asentimiento ambiguo.
 - [ ] Propuestas adicionales esperan aprobación; pasos rutinarios del trabajo autorizado no exigen permisos repetidos.
 - [ ] MP respeta autorización de escritura y conserva estados de candidatos/propuestas.
+
+## Representaciones según necesidad
+
+- [ ] Al definir entregables o aumentar su complejidad, se evaluó si una representación aporta valor, sin activarla por defecto en la etapa 0.
+- [ ] Formato, propósito y factibilidad propuestos; ampliaciones de alcance esperan decisión humana.
+- [ ] Solo se verifica como obligatorio lo acordado; límites de visualización y alternativas aceptadas quedan declarados.
+
+## Selección y cambio proporcional de módulos
+
+- [ ] Selección identifica necesidad y no activa todos los pasos, recursos o carpetas.
+- [ ] Entregables, formato, alcance, aceptación y responsables acordados están en registros existentes.
+- [ ] Métodos recomendados se distinguen de criterios obligatorios; campos no pertinentes no se rellenan por rutina.
+- [ ] Cambios revisan impactos y evidencia afectada sin reiniciar recepción ni duplicar gobierno.
+- [ ] Persistencia respeta permiso de escritura; pendientes bloquean solo criterios o dependencias pertinentes.

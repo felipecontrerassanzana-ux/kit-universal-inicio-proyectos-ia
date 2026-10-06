@@ -15,3 +15,5 @@ Copiar únicamente la ficha necesaria al lugar vigente del proyecto, después de
 10. [Implementación y aceptación](10_IMPLEMENTACION_Y_ACEPTACION.md).
 
 Las fichas 7–10 apoyan el módulo de evaluación de productos y soluciones; no son obligatorias para otros proyectos.
+
+Las fichas 7–10 tampoco son un paquete obligatorio del módulo de evaluación. Adaptar campos al entregable acordado, enlazar registros vigentes y justificar brevemente lo no pertinente. Usar secciones existentes para tareas pequeñas; seleccionar una plantilla no autoriza ejecutar las acciones que describe.
