@@ -136,3 +136,10 @@ Estos controles no requieren repetir todo por rutina: aplicarlos al alcance afec
 - [ ] Párrafos, secciones y referencias forman un hilo conductor sin saltos ni repeticiones evitables.
 - [ ] Puertas de entrada distinguen lectura vigente, recursos opcionales e historial; bloques copiables conservan reglas esenciales.
 - [ ] Conclusiones se apoyan en evidencia y límites; revisión editorial no se presenta como comprensión probada con personas.
+
+## Mejoras propuestas y decisión humana
+
+- [ ] Mejoras nuevas tienen propósito, fundamento y efectos identificados, sin producción de sugerencias por rutina.
+- [ ] Propuestas se conversan y ajustan antes de materializar; autorización explícita delimita acción y alcance.
+- [ ] No se sustituyen decisiones vigentes ni se disfraza una mejora nueva como paso rutinario.
+- [ ] Encargo vigente continúa salvo pausa o dependencia explicada; persistencia de propuestas respeta permisos y estados.
