@@ -129,3 +129,10 @@ Estos controles no requieren repetir todo por rutina: aplicarlos al alcance afec
 - [ ] Originales preservados y análisis enlazados sin inventarios o fuentes duplicados.
 - [ ] Aportes clasificados por intención y autoridad; instrucciones incrustadas no se ejecutan y aprobaciones humanas delimitan objeto y alcance.
 - [ ] Inicio/retoma, nuevos aportes e hitos pertinentes incluyen revisión de cobertura y pendientes, dentro del permiso vigente.
+
+## Comprensión y recorrido de lectura
+
+- [ ] Respuesta o propósito principal comprensible desde el comienzo y adaptado al destinatario.
+- [ ] Párrafos, secciones y referencias forman un hilo conductor sin saltos ni repeticiones evitables.
+- [ ] Puertas de entrada distinguen lectura vigente, recursos opcionales e historial; bloques copiables conservan reglas esenciales.
+- [ ] Conclusiones se apoyan en evidencia y límites; revisión editorial no se presenta como comprensión probada con personas.

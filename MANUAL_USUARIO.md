@@ -1,6 +1,6 @@
 # Manual de usuario del Kit Universal de Inicio de Proyectos con IA
 
-Versión del kit 2.4.10 · 2026-10-06. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
+Versión del kit 2.4.11 · 2026-10-06. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
 
 ## Qué función cumple cada participante
 
@@ -105,12 +105,6 @@ Pide separar contenido producido, comprobaciones realizadas, resultados y límit
 
 Para recursos técnicos, exige versión, requisitos y pruebas proporcionales. La biblioteca incluye una referencia Windows opcional; no ejecutarla por el solo hecho de encontrarla en el kit.
 
-## Alcance del manual
-
-Estas prácticas orientan cómo usar la herramienta; no eliminan la necesidad de revisar resultados ni garantizan obediencia perfecta de todas las IAs. La aplicación puede imponer permisos adicionales. Mantén secretos fuera de prompts y documentación ordinaria y utiliza canales apropiados para información sensible.
-
-Consultar [control de colaboración](02_Metodos_Transversales/CONTROL_COLABORACION_Y_DECISIONES.md), [seguridad](SECURITY.md), [pausa](01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md) y [colaboración en el kit](CONTRIBUTING.md) cuando corresponda. Este manual es opcional para comprender el uso; las reglas relevantes están también dentro de los iniciadores y AGENTS.
-
 ## Acordar diagramas y otras representaciones
 
 La IA debe recomendar una representación cuando ayude a entender o comprobar el trabajo, explicando para qué sirve y si puede generarla y mostrarla. No todos los proyectos necesitan diagramas. Puedes pedir: «Propón qué representación ayudaría a validar esta estructura y espera mi elección antes de ampliar el trabajo».
@@ -132,3 +126,17 @@ Pide a la IA la ruta de la bandeja de aportes. Se habilita con la primera organi
 Explica su intención: «Este PDF es una propuesta para evaluar y rescatar ideas; no aprueba sus afirmaciones ni obliga a conservarlo todo». Si parte del contenido es vinculante, identifica documento, versión, sección y alcance: «Esta sección es una regla aprobada para este entregable». La IA conserva esas distinciones y contrasta datos; no asigna autoridad sola.
 
 La bandeja tendrá instrucciones y registro de revisión. No deposites contraseñas o tokens; acuerda tratamiento apropiado para material sensible. En etapa de solo lectura puedes reunir información por tu cuenta, pero la IA debe esperar permiso antes de crear archivos.
+
+## Pedir explicaciones e informes con hilo conductor
+
+Indica quién leerá el texto, qué sabe y qué necesita comprender o decidir. Puedes pedir: «Explica primero la conclusión, después el fundamento y sus límites; conecta los apartados para que se entienda sin conocer el chat». Para un informe: «Revisa el hilo conductor, explica siglas y comprueba que las recomendaciones se desprendan de la evidencia».
+
+La IA adapta extensión y formato: una respuesta corta no necesita todas las secciones de un diagnóstico. Listas y tablas ayudan cuando facilitan comparación o pasos; no sustituyen relaciones entre ideas. Si algo cuesta entender, pide identificar el salto y corregir la explicación sin perder fundamentos.
+
+Consultar [narrativa y continuidad de lectura](02_Metodos_Transversales/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md). Revisar la redacción no demuestra que personas reales la comprendan; esa validación, cuando se necesite, se acuerda aparte.
+
+## Alcance del manual
+
+Estas prácticas orientan cómo usar la herramienta; no eliminan la necesidad de revisar resultados ni garantizan obediencia perfecta de todas las IAs. La aplicación puede imponer permisos adicionales. Mantén secretos fuera de prompts y documentación ordinaria y utiliza canales apropiados para información sensible.
+
+Consultar [control de colaboración](02_Metodos_Transversales/CONTROL_COLABORACION_Y_DECISIONES.md), [seguridad](SECURITY.md), [pausa](01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md) y [colaboración en el kit](CONTRIBUTING.md) cuando corresponda. Este manual es opcional para comprender el uso; las reglas relevantes están también dentro de los iniciadores y AGENTS.
