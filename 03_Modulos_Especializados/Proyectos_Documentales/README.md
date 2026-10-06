@@ -1,0 +1,42 @@
+# Módulo de proyectos documentales
+
+## Activación
+
+Usar cuando el resultado principal sea un expediente, informe, procedimiento, investigación documentada o conjunto de contenidos. No presupone interfaz ni desarrollo web.
+
+## Secuencia específica
+
+1. Definir destinatario, propósito del documento, decisiones que habilita y criterios de aceptación.
+2. Inventariar fuentes y vacíos con [análisis documental](../../02_Metodos_Transversales/Analisis_de_Fuentes/ANALISIS_DOCUMENTAL_Y_CONTRASTE.md).
+3. Formular índice argumental y mapa de evidencias: cada afirmación relevante debe tener sustento o estado pendiente.
+4. Separar extracción, análisis, recomendaciones y decisiones; no llamar aprobado a un borrador.
+5. Preparar capítulos/fichas según destinatario; revisar consistencia de conceptos, referencias, tablas y versiones.
+6. Aplicar [lectura y validación de informes](LECTURA_Y_VALIDACION_DE_INFORMES.md). Validar contenido con responsables; revisar presentación según el formato entregado. Leer texto no acredita revisión visual de un PDF o DOCX.
+7. Registrar entrega, aprobación concreta, pendientes y continuidad.
+
+Usar [organización y contenidos](../../02_Metodos_Transversales/Organizacion_y_Trazabilidad/ORGANIZACION_CONTENIDOS_Y_CONTINUIDAD.md). Para diagramar procesos dentro de un documento, seleccionar también el módulo de procesos. Para evaluaciones de productos y presupuestos combinar, si corresponde, con [productos y soluciones](../Evaluacion_de_Productos_y_Soluciones/README.md). No activar HTML salvo que una propuesta interactiva tenga una función explícita.
+
+## Organización documental del módulo
+
+Antes de crear carpetas, aplicar la [estructura base e integración de módulos](../../01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md). Este árbol muestra ubicaciones candidatas dentro de un único proyecto, no otro expediente completo. Reutilizar rutas existentes mediante un mapa de equivalencias; crear solo espacios que recibirán resultados del trabajo autorizado.
+
+```text
+docs/
+├── 00-contexto/fuentes/                 originales e inventario compartidos
+├── 02-diseno/documentos/                índice, borradores y capítulos
+└── 07-evidencias/documental/            revisiones de contenido y presentación
+temp/renders/                           vistas temporales regenerables
+deliverables/                           documentos aprobados e índice de entrega
+```
+
+| Resultado | Ubicación candidata | Cuándo crear / control |
+|---|---|---|
+| Índice argumental y borradores | `docs/02-diseno/documentos/` | Crear cuando se redacte; separar estados en cabecera |
+| Fuentes, citas y anexos de soporte | Ubicación compartida de fuentes y referencias desde el borrador | Preservar original y evitar copias por capítulo |
+| Revisiones editorial/visual | `docs/07-evidencias/documental/` | Registrar método, fecha, versión y límites |
+| Renders de trabajo | `temp/renders/` | Solo al generar vistas; no confundir con evidencia a conservar |
+| Entregables aprobados | `deliverables/` | Solo con estado de aprobación identificado |
+
+Si el informe contiene evaluación, flujos o arquitectura web, enlazar sus registros del módulo correspondiente; no reproducirlos como fuentes independientes. Conservar como evidencia las capturas necesarias antes de limpiar renders temporales.
+
+Fuentes, memoria, decisiones, preguntas, roadmap y evidencias compartidas tienen una ubicación vigente por materia. No crear registros de gobierno por cada módulo. Un trabajo pequeño puede usar secciones en archivos existentes, conservando separación de estados y trazabilidad.

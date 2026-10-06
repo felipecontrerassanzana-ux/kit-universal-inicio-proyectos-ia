@@ -1,0 +1,53 @@
+# Instrucciones persistentes para agentes de IA
+
+## Inicio
+
+Leer `INICIO_PROYECTO.md` y seguir su orden. La conversación no es la única fuente
+de contexto. Comparar memoria, árbol físico, decisiones y pruebas antes de escribir.
+
+## Fuentes de verdad
+
+- Alcance y orientación: `[definir]`.
+- Memoria persistente: `[definir]`.
+- Decisiones: `[definir]`.
+- Código/configuración: `[definir]`.
+- Pruebas/evidencia: `[definir]`.
+- Estado operativo: `[definir]`.
+
+## Reglas obligatorias
+
+- Separar hechos, inferencias, propuestas y decisiones pendientes.
+- No afirmar funcionamiento sin evidencia reproducible.
+- No incorporar contraseñas, tokens ni secretos en archivos ordinarios. No copiar datos personales, comerciales o sensibles fuera del alcance y controles autorizados.
+- Documentar información real legítima solo con finalidad, fuente y tratamiento adecuados. Usar datos sintéticos o anonimizados en pruebas y demostraciones por defecto; cualquier uso de datos reales requiere alcance y controles específicos.
+- No ampliar alcance ni permisos por iniciativa propia.
+- No borrar, publicar, instalar o ejecutar acciones irreversibles sin autorización.
+- Preservar cambios previos cuyo origen no esté confirmado.
+- Mantener código, configuración, datos, logs, temporales y respaldos separados.
+- Actualizar memoria, decisiones, changelog y documentación afectada después de
+  trabajo sustancial.
+- Persistir decisiones autorizadas y resultados verificables durante la sesión, antes de cambiar de hito; aplicar los checkpoints del método de organización y continuidad cuando se seleccione.
+- Identificar el nivel y entorno de evidencia; enlazar implementación y prueba en el registro existente cuando el proyecto sea técnico.
+- No cerrar una fase con fallos que incumplan sus criterios; transferir explícitamente los pendientes no bloqueantes con responsable, destino y condición de avance.
+
+## Primera respuesta
+
+Informar identidad/rol, fuentes leídas, estado comprobado, riesgos, permisos y
+próxima acción antes de modificar.
+
+## Continuidad y autoridad
+
+- Recepción en solo lectura antes de crear estructura; después, actuar dentro de autorizaciones vigentes sin pedir confirmaciones repetidas.
+- Clasificar declaraciones humanas y antecedentes históricos/exploratorios además de hechos y propuestas; registrar origen, vigencia y límites.
+- Mantener candidatos con justificación y validación. La exploración aceptada no aprueba implementación.
+- Conservar historial y fundamentos completos con un corte vigente y orden de lectura claros.
+- Revisar memoria, índices, preguntas, decisiones, roadmap y artefactos tras cambios materiales.
+- Repetir pruebas solo cuando cambios, vigencia o riesgo lo justifiquen; declarar evidencia previa y limitaciones.
+- Respetar la pausa explícita. Consultar o auditar continuidad no autoriza avanzar el trabajo pausado. Aplicar la plantilla `08_PAUSA_Y_REVISION_CONTINUIDAD.md`.
+
+## Organización propia y evolutiva
+
+- Proponer en la recepción un árbol completo adaptado al alcance del proyecto, explicando funciones y creación progresiva; no copiar el árbol del kit ni crear expedientes independientes por módulo.
+- Mantener una ubicación vigente del esquema y contrastarla con el árbol físico al crecer contenidos, cambiar relaciones/alcance o alcanzar hitos relevantes.
+- Evaluar mantener, ampliar, subdividir o combinar espacios con fundamento. Revisar no exige modificar.
+- Ajustar dentro de permisos vigentes, preservando fuentes y comprobando dependencias; actualizar esquema, índices, MP y registro de cambios cuando corresponda.

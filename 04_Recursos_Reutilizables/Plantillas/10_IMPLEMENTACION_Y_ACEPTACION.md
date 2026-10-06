@@ -1,0 +1,37 @@
+# Implementación y aceptación
+
+Solución / versión: [ ] · estado y autorización: [ ] · responsable: [ ] · alcance: [ ]
+
+## Preparación y tiempos
+
+| Etapa | Tarea | Dependencias | Horas efectivas estimadas | Esperas / procesos automáticos | Evidencia de finalización |
+|---|---|---|---|---|---|
+| [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+
+Total de trabajo efectivo: [ ]. Plazo calendario y fundamento: [ ]. Incertidumbre y factores que pueden ampliar plazo: [ ]. Distinguir estimación, medición y costo; valorizar trabajo solo si está dentro del alcance.
+
+## Pruebas aplicables
+
+| Prueba / escenario | Datos y entorno | Procedimiento autorizado | Resultado esperado / criterio | Evidencia | Resultado real / incidencia | Estado |
+|---|---|---|---|---|---|---|
+| [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+
+Considerar uso normal, carga concurrente, consistencia, permisos, reinicio, dependencias externas, fallos y recuperación cuando correspondan. Ajustar condiciones a cada modalidad: una prueba local y una recuperación desde nube pueden requerir recursos diferentes. Utilizar datos de prueba y entorno controlado para ensayos de fallos. No ejecutar pruebas destructivas ni intervenir producción sin autorización propia.
+
+## Entrega
+
+Guía de operación: [ ]. Procedimiento de recuperación: [ ]. Responsable de mantenimiento: [ ]. Recursos seguros de contingencia: [ ]. Pendientes y efecto sobre aceptación: [ ].
+
+Revisión documental y visual efectuada: [ ]. Pruebas efectivamente realizadas: [ ]. Pruebas solo propuestas: [ ]. Decisión de aceptación y autoridad: [ ]. Entregables / versiones / ubicación: [ ]. Próximo paso autorizado, si existe: [ ].
+
+Completar una evaluación no equivale a aprobar compra; completar montaje no acredita las pruebas; entregar documentación no equivale a haber implementado.
+
+## Cierre verificable del conjunto
+
+| Entregable vigente / ubicación | Versión | Relación con configuración y presupuesto | Comprobaciones realizadas / evidencia | Pendientes y efecto |
+|---|---|---|---|---|
+| [ ] | [ ] | [ ] | [ ] | [ ] |
+
+Fecha de corte: [ ]. Índice principal actualizado: [ ]. Versiones sustituidas identificadas: [ ]. Correspondencia de alias o copias finales comprobada, si existen: [ ]. Registrar por separado revisión de contenido, cálculos, enlaces y presentación visual. No declarar aceptación por ausencia de errores detectados; registrar la decisión y sus condiciones.
+
+Aprendizaje generalizable: [problema → causa → regla preventiva → comprobación]. Resultado de aplicar la regla: [ ]. Mantener información particular en el expediente; solo proponer al kit criterios neutrales y sin datos del caso.

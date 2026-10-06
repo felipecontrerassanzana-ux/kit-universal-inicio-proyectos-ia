@@ -1,0 +1,97 @@
+# Cambios del kit
+
+## 2026-10-05 — versión 2.4, autonomía de la referencia técnica
+
+Corrección autorizada: enlaces hacia otro proyecto no cumplían la autonomía exigida. Snapshot interno de núcleo PowerShell, cinco suites, verificador sin descargas y procedencia/huellas incluidos. Asesor y capacidades acopladas excluidos. Adaptadas rutas de logs y agregador; corregida resolución de rutas predeterminadas tras fallo de primera ejecución. Validación aislada final: 14 scripts con sintaxis/BOM correctos y cinco suites correctas. Enlaces internos, sin port Python ni cambios de origen. Límites de simulación y pruebas del equipo principal conservados.
+
+## 2026-10-05 — versión 2.3.1, referencias técnicas y límites
+
+Ampliación autorizada: guía conectada al núcleo ejecutable existente, funciones y pruebas asociadas, ejemplos comentados en su fuente y adaptación a otros lenguajes. No se duplican scripts ni se crea un port Python. Referencia Windows opcional; enlaces externos dependen de la distribución local. Simulación, cobertura parcial y validaciones reales pendientes permanecen explícitas. Comprobación documental conjunta: 42 Markdown vigentes del kit y mapa de origen, 107 enlaces locales válidos, cero rotos. No se ejecutó regresión ni instalación.
+
+## 2026-10-05 — versión 2.3, montaje y mantenimiento recuperable
+
+Autorización: incorporación solicitada después de un cruce documental y discusión de alcance. La intervención anterior fue revertida; esta entrega aplica únicamente la propuesta posterior aprobada.
+
+- Añadido módulo seleccionable de instalación, configuración y mantenimiento recuperable: inventario, verificación por niveles, diagnóstico, reparación, estado, reanudación, propiedad y reversión.
+- Complementado el método existente de continuidad con checkpoints, vínculo hasta implementación y nivel/entorno de evidencia; reglas de agentes alineadas.
+- Reutilizadas las fichas 08 y 10, sin crear nuevas plantillas ni un método completo de desarrollo de software.
+- Actualizados versión, navegación y selector del iniciador.
+
+Los criterios requieren validación en cada entorno; no presentan simulaciones como operación real. No se transfieren código, marcas, hardware ni datos particulares. No actualiza automáticamente proyectos existentes ni autoriza instalaciones. Verificación documental: 41 Markdown vigentes, 57 enlaces locales comprobados, cero rotos y versión 2.3 visible. No se realizaron instalaciones ni pruebas operativas.
+
+## 2026-10-05 — versión 2.2, controles de coherencia y cierre
+
+Autorización: el usuario pidió incorporar los cinco refuerzos propuestos. Se conservan ocho archivos anteriores en `Historico/ANTES_CONTROLES_EVALUACION_2026-10-05/`, con manifiesto SHA-256.
+
+- Control de requisitos sustituidos y revisión de efectos en documentos, gráficos, costos y pruebas.
+- Trazabilidad de requisito, evidencia, configuración, partida y aceptación en la ficha existente.
+- Explicación de factores de costo y consecuencias de variantes, separando precio y alcance.
+- Corte único de entrega con versiones compatibles, verificaciones y pendientes explícitos.
+- Aprendizajes convertidos en reglas preventivas verificables, sin trasladar información del caso ni imponer preferencias universales.
+
+Se refuerzan recursos existentes sin añadir plantillas ni modificar proyectos cerrados. No se han anonimizado registros o respaldos históricos anteriores. Validación: 50 enlaces locales vigentes comprobados sin rutas faltantes; ocho respaldos verificados contra el manifiesto SHA-256. Las seis guías y fichas reforzadas no incluyen nombres, marcas ni precios del caso. Revisión estructural de los cambios realizada; no se generaron archivos de presentación para revisión visual.
+
+## 2026-10-05 — versión 2.1, evaluación de productos y entrega documental
+
+Autorización: Felipe pidió integrar el módulo, recursos y guía editorial propuestos. Se conservaron los siete archivos modificados en `Historico/ANTES_MODULO_PRODUCTOS_2026-10-05/`, con manifiesto SHA-256.
+
+- Añadido módulo Evaluacion_de_Productos_y_Soluciones, conectado a investigación, fuentes, comparación y diagramas existentes.
+- Añadida guía de lectura completa y revisión visual al módulo documental.
+- Añadidas cuatro plantillas neutrales: producto/evidencia, configuración/operación, presupuesto por solución e implementación/aceptación.
+- Actualizados README, selector de módulos, iniciador y recursos. Se conserva el núcleo universal y no se obliga a utilizar las fichas en todos los proyectos.
+- Separados costos completos/parciales, opcionales, importación, servicios recurrentes, horas efectivas y pruebas propuestas/realizadas.
+- No se trasladan marcas, precios, información empresarial ni decisiones del caso de origen. No se modifica el proyecto cerrado ni se ejecuta ninguna compra o implementación.
+
+Validación: comprobados los 49 enlaces locales de los documentos vigentes, sin rutas faltantes; verificados los siete respaldos contra su manifiesto SHA-256. La integración afecta futuras instancias; no actualiza automáticamente proyectos existentes.
+
+
+## 2026-10-05 — revisión de iniciación y continuidad
+
+Autorización: Felipe pidió aplicar los ajustes recomendados al kit. Se conservaron los ocho documentos originales en `Historico/` con manifiesto SHA-256.
+
+- Unificado el arranque en diagnóstico sin escritura y recepción documental autorizada.
+- Incorporada autoridad por materia, declaraciones humanas y registro de candidatos.
+- Reforzada memoria con corte vigente, historial íntegro y fundamentos.
+- Añadidas revisiones de coherencia y estructura adaptable al crecimiento.
+- Diferenciadas autorizaciones de exploración, documentación, prototipo e implementación.
+- Aclarado cierre por criterios con transferencia explícita de pendientes no bloqueantes.
+- Ajustada reanudación para repetir pruebas según cambios, vigencia o riesgo.
+- Añadida plantilla 08 de pausa, auditoría de continuidad y retoma.
+
+Aplicación: estas mejoras rigen futuras instancias del kit; no actualizan automáticamente proyectos existentes. Web Tecno permanece pausado y no fue modificado en esta revisión.
+
+## 2026-10-05 — iniciador listo para copiar
+
+A petición de Felipe, añadido `00_INICIADOR_PARA_ORQUESTADOR.md` con un mensaje completo para iniciar la recepción de un proyecto indicando su ruta. README actualizado como acceso principal. Aclarado que Historico es consultable para trazabilidad y recuperación, aunque no constituye instrucciones vigentes. No se modifica el respaldo anterior ni ningún otro proyecto.
+
+## 2026-10-05 — guía transversal de experiencia
+
+Por encargo de Felipe, incorporada `Guias_Complementarias/`: índice, seis módulos metodológicos, caso documentado de Web Tecno y seis plantillas prácticas con su índice. Se aborda levantamiento sin contenido, investigación con propósito, documentos extensos, diagramas, HTML, validación, estructura adaptable y continuidad. Se distingue portabilidad del método de capacidades de cada aplicación de IA. README e iniciador enlazan la consulta opcional. Web Tecno fue consultado en solo lectura, conserva pausa y no se modificó. No se realizó nueva investigación web ni se certificaron resultados del portal.
+
+## 2026-10-05 — neutralización de guías complementarias
+
+Por instrucción de Felipe, retirados del conjunto vigente el caso particular y su manifiesto de fuentes externas. Eliminadas referencias de origen y ejemplos numéricos heredados; índice, README e iniciador actualizados para uso neutral. El estado previo se conserva únicamente en Historico, fuera del recorrido de las guías. Los módulos mantienen métodos generales de investigación, navegación, análisis, diagramas y prototipos sin identificar organizaciones o sitios reales. No se modifica ningún proyecto ajeno al kit.
+
+## 2026-10-05 — versión 2.0, separación funcional
+
+Por instrucción de Felipe, reorganizado el núcleo en 01_Inicio_Universal, métodos en 02_Metodos_Transversales, módulos en 03_Modulos_Especializados y plantillas en 04_Recursos_Reutilizables. Separadas secciones de investigación general y levantamiento web; diagramas generales y arquitectura web. Añadidas guías breves documentales y de procesos, selección por necesidad y comparación transversal. Retirada Guias_Complementarias como ubicación vigente. Actualizados iniciador, README y referencias del núcleo; respaldo íntegro previo en Historico. No modifica otros proyectos.
+
+## 2026-10-05 — versión 2.4.1, neutralidad y distribución
+
+Corrección solicitada por Felipe: separadas atribuciones históricas en metadatos del recurso técnico; retiradas de instrucciones generales las referencias a personas y pendientes particulares. Aclaradas distribución completa y selección con dependencias, índice propio y comprobación de enlaces. Tabla principal de recursos actualizada para incluir código y pruebas. Preservados registros de procedencia, atribuciones y respaldo íntegro. No se modifica código ni se ejecutan suites; revisión documental y de enlaces únicamente. No se modifican otros proyectos.
+
+## 2026-10-05 — versión 2.4.2, coherencia de instrucciones
+
+Correcciones solicitadas tras auditoría: regla de datos delimita secretos y sensibilidad permitiendo documentación legítima; los dos bloques del prompt universal incluyen sus condiciones de autoridad, historial, pausa, evidencia y cierre. Iniciador incorpora declaración de capacidades y tratamiento de información. Ejemplos transversales equilibrados entre documentos, procesos, sistemas e interfaces. Checklist reforzado con controles de bloques copiables y coherencia, sin confundirlos con enlaces o integridad. Respaldo previo de diez documentos; código sin cambios y sin ejecutar regresiones o instaladores. Los métodos son neutrales, sin datos de proyectos particulares.
+
+## 2026-10-05 — versión 2.4.3, organización por módulo
+
+Por encargo de Felipe, los cinco módulos incluyen resultados, árbol candidato, condiciones de creación y reglas para registros compartidos. Núcleo de estructura incorpora integración y mapa único de ubicación; matriz, checklist, selector e iniciador alineados. Se distinguen expediente, datos, prototipo, código, evidencia y entrega, evitando carpetas vacías y gobierno duplicado. Respaldo previo de doce documentos. No se crean carpetas en proyectos ni se modifica o ejecuta código de referencia.
+
+## 2026-10-05 — versión 2.4.4, estructura propia y evolutiva
+
+Aclaración de Felipe incorporada: la estructura se refiere al árbol organizacional completo de cada proyecto, adaptado al alcance, no solo a ubicaciones por módulo. Recepción, prompts, matriz, reglas, MP y checklist alineados. Definidos disparadores de revisión por crecimiento de contenidos/relaciones e hitos, criterio de mantener o ajustar, protección de fuentes y comprobación de rutas. Organización se crea progresivamente con autorización; no se reorganiza ningún proyecto existente. Respaldo previo de nueve documentos, sin cambios al código.
+
+## 2026-10-05 — preparación de repositorio GitHub
+
+Por solicitud de Felipe, añadidas exclusiones, atributos Git, guía de colaboración, política de seguridad y plantillas de incidencias/revisión. Iniciador portátil con ruta del kit editable. Respaldo previo local conservado y excluido de Git. No se añade licencia sin confirmar derechos ni ejecución automática. No se ejecuta código ni se publica en esta preparación; cuenta/visibilidad remotas pendientes.

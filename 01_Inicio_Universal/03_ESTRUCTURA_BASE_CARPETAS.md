@@ -1,0 +1,118 @@
+# Estructura base de carpetas
+
+Esta estructura es un punto de partida. Un proyecto puramente documental puede
+omitir `src/`; uno sin datos puede omitir `data/`. Las responsabilidades no deben
+mezclarse aunque se reduzca el número de carpetas.
+
+```text
+proyecto/
+├── AGENTS.md
+├── INICIO_PROYECTO.md
+├── README.md
+├── ROADMAP.md
+├── CHANGELOG.md
+├── SECURITY.md
+├── 00_INICIO_IA/
+│   └── documentos de inicio del proyecto o referencia al núcleo del kit
+├── docs/
+│   ├── 00-contexto/
+│   ├── 01-requisitos/
+│   ├── 02-diseno/
+│   ├── 03-arquitectura/
+│   ├── 04-operacion/
+│   ├── 05-decisiones/
+│   │   ├── MEMORIA_PERSISTENTE.md
+│   │   ├── DECISIONES.md
+│   │   └── PREGUNTAS_ABIERTAS.md
+│   └── 06-versiones/
+├── src/                 código del producto
+├── tests/               pruebas y datos sintéticos
+├── config/              configuración sin secretos
+├── schemas/             contratos versionados
+├── scripts/             automatización mantenible
+├── data/                estado o datos locales, normalmente excluidos de Git
+│   ├── input/
+│   ├── state/
+│   ├── output/
+│   └── backups/
+├── logs/                registros regenerables
+├── temp/                temporales eliminables
+└── deliverables/        entregables aprobados, no borradores
+```
+
+## Reglas de orden
+
+- La raíz contiene puertas de entrada, no artefactos sueltos.
+- Cada tipo de información tiene una ubicación única y una fuente vigente.
+- Los secretos nunca se guardan en documentación, ejemplos, logs o repositorio.
+- Los datos reales no se usan como fixtures ni demostraciones.
+- Un entregable aprobado se separa de borradores y renders temporales.
+- Respaldar no equivale a versionar; versionar no equivale a publicar.
+- Antes de mover archivos existentes se revisan referencias, automatizaciones y
+  rutas configuradas.
+
+## Crecimiento y continuidad
+
+Proponer la estructura después de inventariar; crearla después de la recepción y dentro del alcance autorizado. No crear todas las carpetas del ejemplo por defecto.
+
+Prever responsabilidades para fuentes originales preservadas, análisis, candidatos, borradores, recursos y derechos, validaciones, evidencia y entregables aprobados. Pueden ser secciones o carpetas según volumen, sin imponer el esquema de otro proyecto.
+
+En `docs/05-decisiones/` ubicar o enlazar la guía de lectura, registro de fuentes/candidatos y actas de pausa. En `docs/06-versiones/` conservar cortes históricos identificados cuando corresponda. El historial nunca debe competir como fuente vigente.
+
+Revisar organización cuando se agregue una línea de trabajo, cambie la arquitectura o autorización, crezca el inventario de contenidos o se prepare pausa/traspaso. Comprobar enlaces y evitar expedientes paralelos para la misma materia. No mover originales por estética.
+
+## Integración organizacional de módulos
+
+Los cinco módulos especializados incluyen una sección de organización documental. Sus árboles son extensiones candidatas de este esquema, no organizaciones que deban crearse en paralelo. La biblioteca del kit y las carpetas del proyecto cumplen funciones distintas.
+
+1. Inventariar la organización real y seleccionar módulos por necesidad.
+2. Reunir sus resultados previstos en un mapa único de ubicaciones; resolver las coincidencias antes de escribir.
+3. Elegir rutas equivalentes a las existentes o a este esquema. Una estructura numerada alternativa es válida si queda documentada y no duplica la anterior.
+4. Presentar el mapa en la recepción. Crear únicamente las ubicaciones necesarias dentro del alcance autorizado, de forma progresiva.
+5. Actualizar índice, matriz y memoria con ubicaciones vigentes. Comprobar enlaces al cambiar rutas.
+
+### Ubicaciones compartidas
+
+| Responsabilidad | Ubicación candidata | Regla |
+|---|---|---|
+| Originales e inventario de fuentes | `docs/00-contexto/fuentes/` | Preservar y enlazar; tratamiento privado si corresponde |
+| Requisitos y criterios | `docs/01-requisitos/` | Una versión vigente por objeto |
+| Borradores y propuestas | `docs/02-diseno/` | Separar por objeto/módulo solo cuando ayude |
+| Diagramas y modelos | `docs/03-arquitectura/` | Modelo fuente único, vistas relacionadas |
+| Procedimientos | `docs/04-operacion/` | Versiones y responsables explícitos |
+| Memoria y decisiones | `docs/05-decisiones/` | Gobierno común de todo el proyecto |
+| Cortes anteriores | `docs/06-versiones/` | Historial fuera del recorrido vigente |
+| Evidencia de validación | `docs/07-evidencias/` | Documento/versión/método/resultado vinculados |
+| Maquetas auxiliares | `prototypes/` | Solo si se necesitan y autorizan; distinto de producción |
+| Entregables aprobados | `deliverables/` | Aprobación identificada; fuente editable referenciada |
+
+Las carpetas de fuentes no habilitan guardar información sensible: aplicar permisos, minimización y ubicaciones controladas según el proyecto. No duplicar archivos por comodidad; cuando se genere un derivado, registrar su relación con el original.
+
+### Mapa de ubicación para el proyecto
+
+| Módulo / resultado | Ruta candidata del kit | Ubicación real acordada | Compartida con | Crear / reutilizar / no aplica | Estado y responsable |
+|---|---|---|---|---|---|
+| [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+
+Ejemplos de integración: un informe de evaluación conserva configuraciones y presupuesto como fuentes únicas y los referencia; una propuesta web utiliza mapas y flujos comunes con el módulo de procesos; una intervención técnica enlaza su informe a evidencia y código, sin una segunda MP.
+
+## Estructura propia del proyecto y revisión evolutiva
+
+Cada proyecto debe tener un esquema organizacional propio, completo para su alcance conocido: árbol de carpetas, función de cada espacio, ubicación de fuentes vigentes y reglas de crecimiento. No basta enumerar resultados de módulos ni copiar la biblioteca del kit. Presentarlo como resultado de la recepción; después crearlo o adaptar lo existente dentro del alcance autorizado. Completo no significa crear todas las carpetas ni anticipar ramas sin necesidad: distinguir existentes, necesarias ahora y previstas para más adelante.
+
+La estructura evoluciona con el contenido y las relaciones reales. Revisarla cuando se incorpore un conjunto importante de información, una nueva línea o tipo de recurso, cambie la fase/alcance, aparezcan duplicaciones o dificultad de localización, o se prepare un hito de entrega, pausa o traspaso. Revisar también en los hitos definidos por el proyecto; no imponer frecuencia universal.
+
+En cada revisión:
+1. Comparar árbol real, inventario y esquema vigente; identificar dónde está cada contenido y qué relaciones mantiene.
+2. Evaluar si la organización permite localizar fuentes, interpretar estados y continuar el trabajo sin depender del chat.
+3. Decidir mantener, ampliar, subdividir, combinar o ajustar ubicaciones con motivo explícito. Revisar no obliga a reorganizar.
+4. Para cambios de rutas, comprobar enlaces, scripts, configuraciones y referencias afectadas; preservar originales y preparar reversión proporcional. Actuar con la autorización vigente, sin pedir aprobación rutinaria para cada carpeta ni ejecutar cambios fuera del alcance.
+5. Actualizar árbol, índice, guía de lectura, matriz y MP; registrar el cambio material en decisiones/changelog. Verificar correspondencia física y referencias después del ajuste.
+
+Mantener el esquema vigente en una ubicación única acordada: README o plan organizacional del proyecto. Usar la tabla siguiente allí o en un registro equivalente, no crear otra fuente paralela.
+
+| Revisión / fecha / disparador | Esquema y árbol examinados | Hallazgo | Mantener o ajustar / fundamento | Alcance y referencias afectadas | Resultado / pendiente | Próxima revisión por hito o evento |
+|---|---|---|---|---|---|---|
+| [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+
+Si se mantiene la estructura, registrar por qué sigue siendo adecuada. Si cambia, conservar correspondencia de rutas anteriores y vigentes cuando ayude a recuperar referencias. No ocultar pendientes de organización ni mover archivos solo para variar el árbol.

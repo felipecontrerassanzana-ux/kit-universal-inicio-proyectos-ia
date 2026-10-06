@@ -1,0 +1,119 @@
+# Memoria persistente
+
+## Identidad y fotografía
+
+| Campo | Valor |
+|---|---|
+| Proyecto | [ ] |
+| Propósito | [ ] |
+| Versión o fase | [ ] |
+| Fecha de fotografía | [ ] |
+| Responsable humano | [ ] |
+| Estado global | [ ] |
+| Git/publicación | [ ] |
+
+## Cómo tomar control desde cero
+
+Orden completo de lectura, validaciones iniciales y condiciones que bloquean la
+escritura: [ ].
+
+## Fuentes de verdad
+
+| Materia | Fuente vigente | Versión/fecha | Autoridad |
+|---|---|---|---|
+| Propósito y alcance | [ ] | [ ] | [ ] |
+| Arquitectura/diseño | [ ] | [ ] | [ ] |
+| Estado operativo | [ ] | [ ] | [ ] |
+| Decisiones | [ ] | [ ] | [ ] |
+| Código/configuración | [ ] | [ ] | [ ] |
+| Pruebas/evidencia | [ ] | [ ] | [ ] |
+| Datos/contratos | [ ] | [ ] | [ ] |
+
+## Estado real
+
+- Implementado y probado: [evidencia reproducible].
+- Implementado sin prueba suficiente: [ ].
+- Documentado o diseñado: [ ].
+- Esqueleto/demostración: [ ].
+- Pendiente: [ ].
+- Fuera de alcance: [ ].
+
+## Decisiones vigentes y reemplazadas
+
+| ID | Estado | Decisión | Evidencia | Reemplaza a |
+|---|---|---|---|---|
+| [ ] | [ ] | [ ] | [ ] | [ ] |
+
+## Autorizaciones y límites
+
+| Acción o lote | Autoridad | Alcance/versión | Vigencia | Evidencia |
+|---|---|---|---|---|
+| [ ] | [ ] | [ ] | [ ] | [ ] |
+
+## Riesgos, incidentes y contradicciones
+
+| ID | Estado | Impacto | Evidencia | Tratamiento |
+|---|---|---|---|---|
+| [ ] | [ ] | [ ] | [ ] | [ ] |
+
+## Pruebas y última verificación
+
+Comandos, entorno, fecha, resultados exactos y limitaciones: [ ].
+
+## Trabajo activo y próximo paso
+
+- Trabajo autorizado: [ ].
+- Archivos afectados: [ ].
+- Criterio de aceptación: [ ].
+- Próxima acción exacta: [ ].
+- Decisión o autorización necesaria: [ ].
+
+## Cambios desde la fotografía anterior
+
+Registrar únicamente cambios de contexto materiales, evidencia asociada y qué
+afirmación anterior quedó reemplazada. El historial detallado vive en CHANGELOG y
+las decisiones no se reescriben.
+
+## Corte vigente e historial íntegro
+
+- Estado: [ACTIVO / PAUSADO por indicación humana / BLOQUEADO con causa / CERRADO con evidencia].
+- Fecha y decisión que sustentan el estado: [ ].
+- Qué documentos constituyen el corte vigente: [ ].
+- Dónde está el historial íntegro y sus fundamentos: [ ].
+- Qué cortes anteriores quedan como históricos: [ ].
+
+Conservar contexto sustantivo: motivo de decisiones, alternativas evaluadas, límites, cambios de alcance, evidencias y pendientes. No sustituirlo por un resumen al comprimir el chat. Usar capas e índices cuando crezca; no acumular prioridades antiguas como si fueran simultáneamente vigentes. CHANGELOG enumera cambios; no reemplaza su análisis o fundamento.
+
+## Autoridad, candidatos y validación
+
+- Registro de fuentes y clasificación por materia: [ ].
+- Declaraciones humanas todavía no verificadas: [ ].
+- Candidatos exploratorios, justificación y ubicación: [ ].
+- Propuestas aceptadas solo para explorar / prototipar: [ ].
+- Decisiones aprobadas y autorización efectiva: [ ].
+- Validaciones pendientes y responsables: [ ].
+
+## Revisión de coherencia
+
+| Documento / referencia | Versión y estado comprobado | Desfase encontrado | Corrección / pendiente |
+|---|---|---|---|
+| Memoria, iniciador e índice | [ ] | [ ] | [ ] |
+| Decisiones, roadmap y preguntas | [ ] | [ ] | [ ] |
+| Artefactos y evidencias | [ ] | [ ] | [ ] |
+
+## Pausa y cierre de fase
+
+Acta de pausa / retoma: [ ]. Una siguiente acción propuesta no es trabajo activo durante una pausa. Registrar autorización de retoma antes de avanzar.
+
+Pendientes transferidos al cerrar fase: [ID, responsable, destino, motivo por el que no impiden el cierre y condición para la fase siguiente]. Los fallos que incumplen el criterio de aceptación impiden declarar esa fase terminada.
+
+## Estado de la organización del proyecto
+
+- Esquema propio vigente y ubicación: [ ].
+- Árbol físico contrastado / fecha / alcance: [ ].
+- Última revisión organizacional y conclusión: [mantener o ajustar con fundamento].
+- Crecimiento o información nueva pendiente de integrar: [ ].
+- Correspondencia de rutas y referencias actualizadas: [ ].
+- Próxima revisión por hito/evento: [ ].
+
+Enlazar el plan organizacional vigente; no duplicar su árbol completo como otra fuente editable. Conservar historial y revisar organización cuando cambie contenido, relaciones o alcance.

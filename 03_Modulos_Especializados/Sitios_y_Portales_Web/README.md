@@ -1,0 +1,41 @@
+# Módulo de sitios y portales web
+
+## Activación
+
+Seleccionar cuando el proyecto incluya estructura de un sitio, portal o navegación web. No usar por defecto en un expediente documental.
+
+Orden según necesidad:
+1. [Levantamiento público](LEVANTAMIENTO_PUBLICO.md): información existente o ausente.
+2. [Arquitectura y navegación](ARQUITECTURA_Y_NAVEGACION.md): páginas, bloques, vistas, etiquetas y accesos.
+3. [Prototipos HTML y validación](PROTOTIPOS_HTML_Y_VALIDACION.md): hipótesis navegable cuando esté autorizada.
+
+Complementar con investigación, análisis de fuentes, diagramas y contenidos de los métodos transversales. Elegir plataforma y funcionalidades después de definir necesidades, operación y límites. Este módulo no establece CMS, hosting, colores, áreas ni servicios de una organización.
+
+## Organización documental del módulo
+
+Antes de crear carpetas, aplicar la [estructura base e integración de módulos](../../01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md). Este árbol muestra ubicaciones candidatas dentro de un único proyecto, no otro expediente completo. Reutilizar rutas existentes mediante un mapa de equivalencias; crear solo espacios que recibirán resultados del trabajo autorizado.
+
+```text
+docs/
+├── 00-contexto/fuentes/                 levantamiento y fuentes compartidas
+├── 02-diseno/web/
+│   ├── contenidos/                     inventario y borradores por ubicación
+│   └── recursos/                       inventario de imágenes y derechos
+├── 03-arquitectura/web/                 jerarquía, navegación y flujos
+└── 07-evidencias/web/                   cobertura y pruebas de tareas
+prototypes/web/                         HTML auxiliar y sus instrucciones
+deliverables/                           briefs y propuestas aprobados
+```
+
+| Resultado | Ubicación candidata | Cuándo crear / control |
+|---|---|---|
+| Levantamiento público y cobertura | `docs/00-contexto/fuentes/` y análisis enlazado | Separar extracción de interpretación |
+| Mapas y flujos | `docs/03-arquitectura/web/` | Identificadores coherentes con prototipo |
+| Textos y recursos | `docs/02-diseno/web/` | Inventarios, borradores, créditos y derechos |
+| HTML auxiliar | `prototypes/web/` | Solo cuando esté autorizado; incluir README de alcance |
+| Pruebas y observaciones | `docs/07-evidencias/web/` | Separar controles estáticos, visuales y con usuarios |
+| Briefs y propuesta aprobada | `deliverables/` | Identificar versión y objeto de aprobación |
+
+No ubicar la maqueta auxiliar como producto de producción en `src/`. Si se autoriza desarrollo, definir `src/`, configuración y pruebas según la tecnología elegida. Los originales gráficos tienen ubicación única; los derivados usados por el prototipo deben indicar origen y versión.
+
+Fuentes, memoria, decisiones, preguntas, roadmap y evidencias compartidas tienen una ubicación vigente por materia. No crear registros de gobierno por cada módulo. Un trabajo pequeño puede usar secciones en archivos existentes, conservando separación de estados y trazabilidad.

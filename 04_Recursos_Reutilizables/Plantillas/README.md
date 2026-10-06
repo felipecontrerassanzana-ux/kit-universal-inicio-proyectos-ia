@@ -1,0 +1,17 @@
+# Plantillas complementarias
+
+Copiar únicamente la ficha necesaria al lugar vigente del proyecto, después de la recepción y dentro del alcance autorizado. Reemplazar campos; PENDIENTE es válido. No sobrescribir estas plantillas para registrar un caso particular ni crear registros paralelos si ya existe uno.
+
+1. [Fuente y cobertura](01_FICHA_FUENTE_Y_COBERTURA.md).
+2. [Investigación y referentes](02_PLAN_INVESTIGACION_Y_REFERENTES.md).
+3. [Tramos, candidatos y contraste](03_TRAMOS_CANDIDATOS_Y_CONTRASTE.md).
+4. [Mapas, flujos y modelo](04_MAPAS_FLUJOS_Y_MODELO.md).
+5. [Prototipo y pruebas](05_CONTRATO_PROTOTIPO_Y_PRUEBAS.md).
+6. [Contenido, recursos y coherencia](06_CONTENIDO_RECURSOS_Y_COHERENCIA.md).
+
+7. [Producto y evidencia](07_FICHA_PRODUCTO_Y_EVIDENCIA.md).
+8. [Configuración y operación](08_CONFIGURACION_Y_OPERACION.md).
+9. [Presupuesto por solución](09_PRESUPUESTO_POR_SOLUCION.md).
+10. [Implementación y aceptación](10_IMPLEMENTACION_Y_ACEPTACION.md).
+
+Las fichas 7–10 apoyan el módulo de evaluación de productos y soluciones; no son obligatorias para otros proyectos.

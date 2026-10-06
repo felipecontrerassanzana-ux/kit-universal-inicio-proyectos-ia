@@ -1,0 +1,85 @@
+# Matriz inicial del proyecto
+
+Completar antes de autorizar implementación. `PENDIENTE` es una respuesta válida;
+obliga a limitar el trabajo, no a rellenar por suposición.
+
+| Materia | Definición del proyecto | Estado |
+|---|---|---|
+| Nombre e identificador | [ ] | [CONFIRMADO/PENDIENTE] |
+| Propósito y problema | [ ] | [ ] |
+| Resultado de la primera fase | [ ] | [ ] |
+| Incluido y excluido | [ ] | [ ] |
+| Audiencia y usuarios | [ ] | [ ] |
+| Autoridad humana | [ ] | [ ] |
+| Rol inicial de la IA | [ ] | [ ] |
+| Accesos disponibles | [ ] | [ ] |
+| Acciones autorizadas | [ ] | [ ] |
+| Acciones prohibidas | [ ] | [ ] |
+| Fuentes de verdad | [ ] | [ ] |
+| Datos sensibles y secretos | [ ] | [ ] |
+| Plataforma y entorno | [ ] | [ ] |
+| Tecnología prevista | [ ] | [ ] |
+| Estructura de carpetas y mapa único de ubicación | [ ] | [ ] |
+| Memoria persistente | [ ] | [ ] |
+| Registro de decisiones | [ ] | [ ] |
+| Pruebas y criterios de aceptación | [ ] | [ ] |
+| Reversión y recuperación | [ ] | [ ] |
+| Versionado y Git | [ ] | [ ] |
+| Publicación y licencia | [ ] | [ ] |
+| Entregables y ubicación | [ ] | [ ] |
+| Dependencias externas | [ ] | [ ] |
+| Riesgos principales | [ ] | [ ] |
+| Condición de cierre de fase | [ ] | [ ] |
+
+## Preguntas de recepción — resolver las que bloquean la escritura prevista
+
+1. ¿La primera fase es diagnóstico, diseño, implementación o migración?
+2. ¿Qué evidencia permitirá afirmar que terminó correctamente?
+3. ¿Qué decisiones quedan reservadas a Felipe?
+4. ¿Qué información no puede entrar en archivos ordinarios ni prompts?
+5. ¿Existe material previo que debe preservarse sin reescribir?
+6. ¿Qué acciones serían difíciles de revertir?
+7. ¿Qué debe poder comprender una IA nueva sin consultar el chat?
+
+## Recepción y evolución
+
+La matriz provisional se presenta en pantalla durante la recepción. Su persistencia requiere alcance documental autorizado. Resolver solo las preguntas que bloquean la siguiente acción; las demás permanecen identificadas.
+
+| Materia adicional | Definición / fuente / fecha | Estado |
+|---|---|---|
+| Proyecto nuevo, existente o traspaso | [ ] | [ ] |
+| Orden de lectura y ubicación vigente por materia | [ ] | [ ] |
+| Autoridad y vigencia de antecedentes | [ ] | [ ] |
+| Inventario de candidatos y criterio de promoción | [ ] | [ ] |
+| Dependencias que bloquean la etapa siguiente | [ ] | [ ] |
+| Responsable de validación por materia | [ ] | [ ] |
+| Historial íntegro y corte vigente | [ ] | [ ] |
+| Frecuencia / disparadores de revisión de coherencia | [ ] | [ ] |
+| Protocolo de pausa y retoma | [ ] | [ ] |
+| Pendientes transferibles al cerrar fase | [ ] | [ ] |
+
+## Registro de fuentes y candidatos
+
+| ID fuente | Ubicación | Origen / fecha | Autoridad por materia | Vigencia / límites |
+|---|---|---|---|---|
+| [ ] | [ ] | [ ] | [ ] | [ ] |
+
+| ID candidato | Fuente / localizador | Idea y justificación | Destino posible | Validación / responsable | Estado / decisión vinculada |
+|---|---|---|---|---|---|
+| [ ] | [ ] | [ ] | [ ] | [ ] | CANDIDATO |
+
+Estados de ideas: CANDIDATO, EN_EVALUACION, PROPUESTO, APROBADO, DESCARTADO o SUSTITUIDO. La aprobación debe delimitar objeto y alcance: documentar, prototipar o implementar no son equivalentes. No duplicar registros si ya tienen ubicación vigente; enlazarlos.
+
+## Módulos y organización seleccionados
+
+| Módulo | Necesidad / resultado | Ubicaciones acordadas o mapa enlazado | Dependencias / registros compartidos | Alcance autorizado |
+|---|---|---|---|---|
+| [ ] | [ ] | [ ] | [ ] | [ ] |
+
+Seleccionar antes de crear; reutilizar el mapa de ubicación del componente 03 o un registro equivalente existente. No duplicar tablas si ya hay una fuente vigente.
+
+## Esquema organizacional propio
+
+Ubicación única del árbol y funciones de carpetas: [ ]. Versión/fecha: [ ]. Existentes, necesarias ahora y previstas: [ ]. Revisión frente al árbol físico: [ ]. Disparadores y próximos hitos de evaluación: [ ]. Responsable de mantenerlo: [ ].
+
+El proyecto recibe su propia estructura completa para el alcance conocido, integrando módulos y fuentes sin copiar automáticamente el kit. La revisión evolutiva puede concluir mantener el esquema; aplicar componente 03 para ajustes fundados.

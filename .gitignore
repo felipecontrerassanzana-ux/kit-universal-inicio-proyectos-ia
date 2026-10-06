@@ -1,0 +1,18 @@
+# Respaldos locales: pueden contener datos de proyectos particulares
+/Historico/
+# Registros y temporales de verificación
+**/logs/
+**/temp/
+**/__pycache__/
+*.log
+*.tmp
+*.bak
+# Configuración privada de entorno
+.env
+.env.*
+!.env.example
+# Ajustes personales de editor y sistema
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

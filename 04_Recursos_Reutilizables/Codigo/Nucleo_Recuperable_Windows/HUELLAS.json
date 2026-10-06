@@ -1,0 +1,62 @@
+{
+  "fecha": "2026-10-05",
+  "versionKit": "2.4",
+  "codigo": [
+    {
+      "ruta": "_verificar-sintaxis.ps1",
+      "sha256": "8E9C1DBBB741FE973D065F72179D1C3C097F4BAB86C4BB67993366EADEDC01B3"
+    },
+    {
+      "ruta": "exportar-diagnostico.ps1",
+      "sha256": "BFE011E91F67FC7B71081155E47D1FF22D5DEE56C35EAD491F816B73D4AA5601"
+    },
+    {
+      "ruta": "motor-instalacion.ps1",
+      "sha256": "D5CF2C0616AB1A6E36234D9BA175E7BC1A0C18AB3ADCF45C6B52B347F57BBEA7"
+    },
+    {
+      "ruta": "modulos/clasificacion-diagnostico.ps1",
+      "sha256": "C9357B663DB38773B60EEE91DD6FCA1A45208B28410B8D80A3C9810B81FF08FE"
+    },
+    {
+      "ruta": "modulos/estado-instalacion.ps1",
+      "sha256": "F84F7E741FED7A2DBE370F29E4B6D59744380543B9F9DD9F7DA537B84ABC2F3B"
+    },
+    {
+      "ruta": "modulos/proteccion-secretos.ps1",
+      "sha256": "1DE7DDB835034C5D8B1FA58D5D4DDCCDD24D38AD878AEB4099F6212BE489B245"
+    },
+    {
+      "ruta": "modulos/recuperacion-interfaz.ps1",
+      "sha256": "758F829B4D9A741E136BA5BF4BF83143C8B4BB476E68BD90A9E9EC7C5DC4B2F8"
+    },
+    {
+      "ruta": "pruebas/ejecutar-regresion-nucleo.ps1",
+      "sha256": "3977B9CCE96BDC22BCA91F6F97BEEF8BFDC8F15B5CB7E209F1F804D32DED6144"
+    },
+    {
+      "ruta": "pruebas/probar-clasificacion-diagnostico.ps1",
+      "sha256": "7143863AFC6BED0D245908763192EE3BF6104B725833EBA7A253D82E26283F03"
+    },
+    {
+      "ruta": "pruebas/probar-flujo-integral-simulado.ps1",
+      "sha256": "A596284E9A43CBAF7AF7CE0B6699C5D97509D20876E37F6FE171A2EF6DEECAAA"
+    },
+    {
+      "ruta": "pruebas/probar-migracion-estado.ps1",
+      "sha256": "EFED46EF0D94F1C1EE25AE515FD89ECCE33A310F65A0E6C758BBBB68E42AC657"
+    },
+    {
+      "ruta": "pruebas/probar-proteccion-secretos.ps1",
+      "sha256": "53C4C286315045444F42485D3744486CBDDF8E804FDEF0726EB7D9B3DA8BB0B7"
+    },
+    {
+      "ruta": "pruebas/probar-recuperacion-interfaz.ps1",
+      "sha256": "6A96E1ABB127FFC022C402F3504B3C1DB0A7D8539CC3B109263EDDA7F850970F"
+    },
+    {
+      "ruta": "verificadores/_comun.ps1",
+      "sha256": "07134DB25C4E697485C6E9F05A8ED8A8845FF5E9C1D3926F9739781192E290A6"
+    }
+  ]
+}

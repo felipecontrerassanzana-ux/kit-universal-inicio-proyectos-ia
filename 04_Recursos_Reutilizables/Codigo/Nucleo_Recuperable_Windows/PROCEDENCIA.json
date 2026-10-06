@@ -1,0 +1,72 @@
+{
+  "fecha": "2026-10-05",
+  "versionKit": "2.4",
+  "origen": "Nucleo de ia-local, snapshot interno autorizado D-055; no dependencia de ejecucion ni sincronizacion automatica.",
+  "archivos": [
+    {
+      "ruta": "motor-instalacion.ps1",
+      "sha256Origen": "D5CF2C0616AB1A6E36234D9BA175E7BC1A0C18AB3ADCF45C6B52B347F57BBEA7",
+      "adaptacion": "Sin cambios funcionales; BOM y finales de linea normalizados"
+    },
+    {
+      "ruta": "exportar-diagnostico.ps1",
+      "sha256Origen": "AAD322554495F660EE63EDDBB9A96FA317B09FCE0B2FF5E90A07541B8030EDA6",
+      "adaptacion": "Sin cambios funcionales; BOM y finales de linea normalizados"
+    },
+    {
+      "ruta": "modulos/estado-instalacion.ps1",
+      "sha256Origen": "F84F7E741FED7A2DBE370F29E4B6D59744380543B9F9DD9F7DA537B84ABC2F3B",
+      "adaptacion": "Sin cambios funcionales; BOM y finales de linea normalizados"
+    },
+    {
+      "ruta": "modulos/clasificacion-diagnostico.ps1",
+      "sha256Origen": "C9357B663DB38773B60EEE91DD6FCA1A45208B28410B8D80A3C9810B81FF08FE",
+      "adaptacion": "Sin cambios funcionales; BOM y finales de linea normalizados"
+    },
+    {
+      "ruta": "modulos/proteccion-secretos.ps1",
+      "sha256Origen": "1DE7DDB835034C5D8B1FA58D5D4DDCCDD24D38AD878AEB4099F6212BE489B245",
+      "adaptacion": "Sin cambios funcionales; BOM y finales de linea normalizados"
+    },
+    {
+      "ruta": "modulos/recuperacion-interfaz.ps1",
+      "sha256Origen": "758F829B4D9A741E136BA5BF4BF83143C8B4BB476E68BD90A9E9EC7C5DC4B2F8",
+      "adaptacion": "Sin cambios funcionales; BOM y finales de linea normalizados"
+    },
+    {
+      "ruta": "verificadores/_comun.ps1",
+      "sha256Origen": "07134DB25C4E697485C6E9F05A8ED8A8845FF5E9C1D3926F9739781192E290A6",
+      "adaptacion": "Sin cambios funcionales; BOM y finales de linea normalizados"
+    },
+    {
+      "ruta": "pruebas/probar-clasificacion-diagnostico.ps1",
+      "sha256Origen": "B450A7BC9CFF60BD63C6FCB0ABE31FC757C423D80BCA626ECEA63E47F6656390",
+      "adaptacion": "Logs dentro del nucleo"
+    },
+    {
+      "ruta": "pruebas/probar-migracion-estado.ps1",
+      "sha256Origen": "E8B284BD092E9612B220602A183E32644311E4E52A95B24BE9CC7D1825515B21",
+      "adaptacion": "Logs dentro del nucleo"
+    },
+    {
+      "ruta": "pruebas/probar-proteccion-secretos.ps1",
+      "sha256Origen": "3D4ADE7EF01E29C1254F4B229A350A9BB7A64E4C0C6415ABA93FC34DDFBC4074",
+      "adaptacion": "Logs dentro del nucleo"
+    },
+    {
+      "ruta": "pruebas/probar-recuperacion-interfaz.ps1",
+      "sha256Origen": "70B739B8F78078796610FA15720B99C91E9C58C7EE6C4F2DC63D8A5C6C1865EF",
+      "adaptacion": "Logs dentro del nucleo"
+    },
+    {
+      "ruta": "pruebas/probar-flujo-integral-simulado.ps1",
+      "sha256Origen": "5FA2EBD0E6735DE716E03C6AA38956AC560B82138FB848D6BD98AFEB23702CD3",
+      "adaptacion": "Logs dentro del nucleo"
+    },
+    {
+      "ruta": "pruebas/ejecutar-regresion-nucleo.ps1",
+      "sha256Origen": "C837DC03A8781F15146C18CD78CDD143D0FA8E80CD0103B2E2FB47B64382A59B",
+      "adaptacion": "Cinco suites; asesor excluido"
+    }
+  ]
+}

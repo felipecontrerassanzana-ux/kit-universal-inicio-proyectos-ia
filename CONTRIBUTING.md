@@ -1,0 +1,24 @@
+# Colaboración en el kit
+
+## Alcance
+
+Mejorar métodos y recursos neutrales. No incorporar nombres, información, decisiones o permisos de proyectos particulares en las instrucciones generales. Conservar atribuciones del código en sus metadatos cuando corresponda.
+
+## Flujo de cambios
+
+1. Explicar necesidad, alcance y archivos afectados antes de una ampliación.
+2. Elegir ubicación por función: núcleo, método, módulo o recurso. Reutilizar registros en vez de duplicar plantillas.
+3. Trabajar en una rama de cambio; preservar el núcleo común y la selección opcional de módulos.
+4. Revisar instrucciones copiables, coherencia de permisos, tratamiento de datos, rutas y efecto sobre otros documentos.
+5. Actualizar CHANGELOG y versión cuando corresponda. No alterar el historial como si decisiones anteriores no hubieran existido.
+6. Presentar cambios y comprobaciones en una solicitud de revisión antes de integrar.
+
+## Verificaciones
+
+Comprobar enlaces relativos, bloques Markdown, separación de estados y ausencia de dependencias de otros proyectos. Para scripts, conservar requisitos de plataforma, hacer análisis estático y ejecutar pruebas proporcionales en entorno controlado y autorizado. Documentar resultados y límites; no presentar simulación como operación real.
+
+Si cambia el código Windows, actualizar huellas tras probar la versión nueva; no modificar hashes solo para ocultar discrepancias. Las reglas de bytes/BOM deben conservarse. No subir logs, temporales, secretos ni Historico.
+
+## Derechos
+
+No añadir una licencia o declarar permisos sobre contribuciones ajenas sin confirmar autoridad. La falta de LICENSE no equivale a dominio público. Antes de una redistribución abierta, resolver los permisos del código y documentación.

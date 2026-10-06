@@ -1,0 +1,91 @@
+# Checklist de arranque y recepción
+
+## Definición
+
+- [ ] Nombre, propósito y fase confirmados.
+- [ ] Alcance, exclusiones y autoridad definidos.
+- [ ] Datos sensibles y secretos identificados.
+- [ ] Entregable y criterio de aceptación definidos.
+
+## Estructura
+
+- [ ] Raíz ordenada y sin nuevos artefactos sueltos.
+- [ ] Código, documentación, configuración, datos, pruebas y temporales separados.
+- [ ] `AGENTS.md`, `INICIO_PROYECTO.md`, README, roadmap, seguridad y changelog creados o justificados.
+- [ ] Memoria, decisiones y preguntas abiertas tienen ubicación única.
+
+## Estado y evidencia
+
+- [ ] Inventario físico realizado.
+- [ ] Componentes clasificados por estado real.
+- [ ] Pruebas reproducibles identificadas y ejecutadas cuando corresponde.
+- [ ] Resultados históricos distinguidos de resultados vigentes.
+- [ ] Git, dependencias y entorno comprobados.
+
+## Seguridad y autorización
+
+- [ ] No se copiaron secretos a archivos ordinarios.
+- [ ] Datos reales excluidos de fixtures y demostraciones.
+- [ ] Escrituras autorizadas con alcance, reversión y prueba.
+- [ ] Publicación, instalación y Git tratados como decisiones independientes.
+
+## Acuse obligatorio de la IA
+
+```text
+PROYECTO:
+IDENTIDAD / APLICACIÓN / ROL:
+FUENTES LEÍDAS:
+ESTADO REAL COMPROBADO:
+PRUEBAS EJECUTADAS Y RESULTADOS:
+CONTRADICCIONES O RIESGOS:
+PERMISOS DISPONIBLES:
+PRÓXIMA ACCIÓN:
+ESTADO: LISTO_PARA_PROPONER | SOLO_LECTURA | BLOQUEADO
+```
+
+No autorizar implementación si el acuse omite fuentes, pruebas, riesgos o límites.
+
+## Dos momentos de recepción
+
+**A — diagnóstico sin escritura:** inventario, lectura, clasificación de fuentes, matriz provisional, riesgos y estructura propuesta se presentan en pantalla. Los documentos inexistentes se informan como pendientes de creación, no como incumplimientos reparables sin autorización.
+
+**B — recepción persistida:** dentro del alcance autorizado, crear/adaptar los documentos necesarios, comprobar sus referencias y registrar el acuse. El checklist de estructura se completa en este momento. Solo entonces declarar recepción completada; ello no autoriza implementación por sí mismo.
+
+## Continuidad, fuentes y cierre
+
+- [ ] Fuentes primarias, declaraciones humanas y antecedentes históricos/exploratorios separados.
+- [ ] Candidatos tienen origen, justificación, destino y validación pendiente.
+- [ ] Aprobaciones distinguen exploración, documentación, prototipo e implementación.
+- [ ] Corte vigente y acceso al historial íntegro comprobados.
+- [ ] Índices, memoria, roadmap, decisiones y preguntas son coherentes.
+- [ ] Pruebas repetidas o evidencia conservada tienen justificación y límites.
+- [ ] Pausa/retoma respetada y registrada cuando corresponda.
+- [ ] Cierre satisface criterios; pendientes transferidos tienen responsable y destino.
+
+El estado BLOQUEADO del acuse requiere causa concreta y alcance afectado. Un dato pendiente no bloquea automáticamente todo el proyecto. Un acuse de lectura tampoco equivale a aprobación humana.
+
+## Comprobación de instrucciones y recursos reutilizables
+
+- [ ] Cada bloque listo para copiar conserva por sí mismo las condiciones relevantes, o indica de forma inequívoca los documentos que deben leerse.
+- [ ] Reglas de datos distinguen información legítima, sensibilidad y secretos; no impiden documentar hechos dentro del alcance autorizado.
+- [ ] Métodos transversales ofrecen ejemplos de distintos objetos y no convierten una solución sectorial en requisito universal.
+- [ ] Selección documental no activa HTML; selección web no activa publicación; selección técnica no activa instalación o pruebas reales sin alcance.
+- [ ] Verificación de enlaces e integridad se informa separada de coherencia semántica, revisión visual y prueba operativa.
+
+Estos controles no requieren repetir todo por rutina: aplicarlos al alcance afectado y ampliar la revisión ante cambios transversales o contradicciones.
+
+## Integración de la estructura por módulos
+
+- [ ] Módulos elegidos tienen resultados y ubicaciones identificados.
+- [ ] Existe un mapa organizacional único; rutas candidatas se adaptaron a las existentes.
+- [ ] No se duplican fuentes, gobierno, presupuestos o modelos al combinar módulos.
+- [ ] Se crean carpetas solo cuando tendrán contenido autorizado, no por completar árboles.
+- [ ] Prototipo, código, datos, resultados de prueba y entregables mantienen funciones diferenciadas.
+
+## Estructura propia y crecimiento
+
+- [ ] Recepción presenta árbol completo para el alcance conocido y función de cada carpeta, distinguiendo existentes, necesarias ahora y previstas.
+- [ ] Se identifica ubicación única del esquema y responsable de mantenerlo.
+- [ ] Disparadores de revisión incluyen crecimiento de información, nuevas relaciones, cambios de alcance y hitos pertinentes.
+- [ ] Última revisión compara esquema y árbol real, con conclusión fundada de mantener o ajustar.
+- [ ] Ajustes conservan fuentes y validan rutas/dependencias; índices, memoria y esquema quedan alineados.
