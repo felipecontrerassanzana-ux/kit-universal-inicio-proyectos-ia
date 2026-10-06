@@ -105,3 +105,7 @@ Felipe confirmó cuenta y visibilidad privada. Creado kit-universal-inicio-proye
 Por observación de Felipe, reescrito README para explicar propósito, problemas abordados, inicio práctico, resultados de recepción, ocho componentes, métodos, cinco módulos, ejemplos neutros, diez plantillas, estructura evolutiva y continuidad. Conservados límites de evidencia, autorizaciones y derechos. Se mantiene versión metodológica 2.4.4: cambio editorial de presentación, sin modificación de métodos o código. Respaldo local previo excluido de Git.
 
 Corrección de selección de portada: GitHub priorizaba el README breve dentro de .github. Renombrado a COLABORACION.md para que la portada efectiva sea README.md de raíz; conservar documentación de colaboración sin competir como entrada principal.
+
+## 2026-10-05 — versión 2.4.5, correlación de iniciadores
+
+Revisión cruzada solicitada por Felipe: iniciador respeta reglas del proyecto y consulta módulos pertinentes durante recepción, antes de presentar árbol. Prompt de inicio alineado; plantilla AGENTS exige resolver versión y rutas de referencia/pausa al instanciarla. Bloque breve de reanudación incluye contraste del esquema propio frente al árbol real, crecimiento y conservación de historial. README actualizado. Se mantienen recepción sin escritura, límites de autorización y selección opcional. Respaldo de seis archivos; sin cambios ni ejecución del código.

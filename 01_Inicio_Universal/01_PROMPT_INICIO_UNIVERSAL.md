@@ -18,6 +18,8 @@ funcional y probado; funcional sin evidencia suficiente; demostrativo;
 documentación; esqueleto; pendiente; histórico; temporal; dato operativo; secreto
 o candidato a retirar. No confundas existencia con funcionamiento.
 
+Durante la recepción, consulta los índices de métodos y módulos del kit; lee las secciones de organización de los módulos pertinentes antes de proponer el árbol. La selección puede ser provisional si falta información. Leer no autoriza ejecutar recursos ni obliga a aplicar todos los módulos.
+
 Antes de crear archivos, presenta un mapa de carpetas y fuentes de verdad. Código,
 documentación, configuración, datos, pruebas, logs, temporales, respaldos y
 entregables deben vivir separados. No dejes nuevos borradores o scripts sueltos en

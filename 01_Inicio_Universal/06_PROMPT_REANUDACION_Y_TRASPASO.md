@@ -10,6 +10,15 @@ vigencia o riesgo lo justifiquen y explica qué evidencia previa sigue siendo v�
 Comprueba si existe pausa: sin indicación humana de retoma, limita la acción a
 la consulta autorizada. Explica discrepancias y limita el trabajo dependiente. Después informa
 qué trabajo está realmente habilitado y cuál es su criterio de cierre.
+
+Localiza el esquema organizacional propio vigente y compáralo con el árbol real.
+Evalúa si los contenidos, relaciones, alcance o hitos cambiaron desde la última
+revisión. Mantén o propone ajustar la estructura con fundamento, sin crear un
+expediente por módulo. Ante ajustes autorizados, preserva fuentes, comprueba
+rutas/dependencias y actualiza índices, memoria y registro de cambios.
+Conserva el historial sustantivo y sus fundamentos; no lo reemplaces por un
+resumen. Usa el protocolo de pausa/retoma identificado por el proyecto y no
+interpretes esta lectura como autorización de implementación o publicación.
 ```
 
 ## Contenido mínimo de un traspaso

@@ -1,5 +1,13 @@
 # Instrucciones persistentes para agentes de IA
 
+## Adaptación de esta plantilla
+
+Antes de guardarla como AGENTS.md del proyecto, resolver todos los campos entre corchetes. Registrar la referencia del kit y componentes empleados con rutas accesibles o sus ubicaciones adaptadas en una copia seleccionada. No conservar referencias que dependan de la ubicación de esta plantilla.
+
+- Ruta del kit o referencia metodológica vigente: `[RUTA_DEL_KIT]`.
+- Versión utilizada: `[VERSION_DEL_KIT]`.
+- Protocolo de pausa y continuidad: `[RUTA_PROTOCOLO_PAUSA]` (componente 08 del núcleo o ubicación adaptada).
+
 ## Inicio
 
 Leer `INICIO_PROYECTO.md` y seguir su orden. La conversación no es la única fuente
@@ -43,7 +51,7 @@ próxima acción antes de modificar.
 - Conservar historial y fundamentos completos con un corte vigente y orden de lectura claros.
 - Revisar memoria, índices, preguntas, decisiones, roadmap y artefactos tras cambios materiales.
 - Repetir pruebas solo cuando cambios, vigencia o riesgo lo justifiquen; declarar evidencia previa y limitaciones.
-- Respetar la pausa explícita. Consultar o auditar continuidad no autoriza avanzar el trabajo pausado. Aplicar la plantilla `08_PAUSA_Y_REVISION_CONTINUIDAD.md`.
+- Respetar la pausa explícita. Consultar o auditar continuidad no autoriza avanzar el trabajo pausado. Aplicar el protocolo de pausa identificado en `[RUTA_PROTOCOLO_PAUSA]`.
 
 ## Organización propia y evolutiva
 
