@@ -29,3 +29,14 @@ Comparar criterios pertinentes al objeto: cobertura y rigor en documentos; tiemp
 Una investigación es suficiente para una decisión acotada cuando cubre las preguntas prioritarias con evidencia pertinente, explicita desacuerdos y deja incertidumbres tratables. No fijar un número universal de fuentes o referentes. Ampliar cuando las alternativas siguen sin distinguirse, faltan segmentos importantes o aparecen riesgos nuevos; detenerse cuando más referentes solo repiten hallazgos.
 
 Entregar recomendaciones con vínculo fuente → observación → utilidad → límites → aplicación candidata. Investigar no garantiza el éxito del producto; después hacen falta validación y medición.
+
+
+## De la investigación a una propuesta verificable
+
+Para cada recomendación material, relacionar pregunta, fuente/localizador, observación, interpretación, alternativas, aplicación candidata y comprobación pendiente. Explicar por qué el hallazgo favorece esa alternativa y qué incertidumbre conserva; una referencia general no acredita una posición concreta ni eficacia local.
+
+| Pregunta | Evidencia localizada | Interpretación y límites | Alternativas / propuesta | Comprobación y estado |
+|---|---|---|---|---|
+| [ ] | [ ] | [ ] | [ ] | [ ] |
+
+Trabajar por unidades acotadas cuando ayude: pregunta a resolver, cobertura prevista, resultado, criterio de suficiencia y próximo paso. Consolidar al terminar una unidad antes de ampliar la investigación. Reutilizar el plan y registros existentes; no abrir un expediente por búsqueda.

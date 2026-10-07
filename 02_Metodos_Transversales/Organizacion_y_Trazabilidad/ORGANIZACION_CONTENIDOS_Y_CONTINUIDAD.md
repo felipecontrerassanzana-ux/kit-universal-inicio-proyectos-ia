@@ -99,3 +99,16 @@ Registrar ubicación, estado, fechas de datos y de revisión, verificaciones rea
 ## Cambio de método o módulo
 
 Aplicar el [acuerdo de trabajo por módulo](../../03_Modulos_Especializados/README.md). Registrar motivo, alcance conservado y afectado, resultados reutilizables, evidencia vigente o invalidada y siguiente paso. Actualizar únicamente referencias y artefactos afectados; no reiniciar el expediente ni sustituir decisiones por la nueva preferencia metodológica. En conversación o solo lectura, presentar hallazgos en pantalla y no persistirlos autónomamente.
+
+
+## Comprobación práctica del corte vigente
+
+Ante cambios materiales, contrastar en conjunto entrada, índice, memoria, roadmap, preguntas, entregables y evidencia: estado, versión, autoridad, prioridad y próximo paso deben ser compatibles. Registrar discrepancias y su corrección en el gobierno existente. Una cabecera histórica que diga vigente debe quedar inequívocamente situada en su corte anterior.
+
+Preparar progresivamente la entrega acordada enlazando resultados, fundamentos, diagramas y anexos desde sus fuentes únicas. Antes de entregarla, identificar versiones compatibles, objeto de aceptación, exclusiones y pendientes con destino/responsable. Un manifiesto organiza una entrega; no la aprueba ni exige copiar sus fuentes.
+
+## Temas emergentes y recursos de operación
+
+Cuando surjan asuntos que todavía no sean decisiones, usar candidatos o una sección del registro existente: identificador, origen, problema, relevancia, tratamiento, estado y vínculos. Distinguir identificado, en análisis, propuesto, diferido, descartado e incorporado. Incorporado no significa aprobado; registrar autoridad y alcance de la aceptación por separado.
+
+Si un resultado acordado necesita operación repetible, proponer una guía y plantilla proporcional: campos, formatos, ejemplos sintéticos, errores frecuentes, validación, recuperación y límites. Distinguir plantilla vacía, demostración y archivo real autorizado. Una plantilla revisada no acredita importación o funcionamiento en el sistema destino. No activar manuales por seleccionar un módulo.

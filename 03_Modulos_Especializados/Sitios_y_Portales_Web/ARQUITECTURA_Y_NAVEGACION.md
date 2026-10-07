@@ -16,3 +16,14 @@ Un área puede tener navegación local extensa dentro de un único sitio; no imp
 ## Representaciones para validar la arquitectura
 
 Al formular el entregable, el orquestador propone mapa del sitio para jerarquías y recorridos por tareas para accesos, destinos y retornos, según las necesidades y el alcance acordado. Un inventario pequeño puede bastar durante el levantamiento; no producir mapas por una consulta de opinión. Para validar distribución de bloques e interacción, proponer una maqueta o prototipo auxiliar si aporta valor y está autorizado; esto no habilita diseño final, programación productiva ni publicación. Aplicar [diagramas y modelos](../../02_Metodos_Transversales/DIAGRAMAS_Y_MODELOS.md), declarar factibilidad y verificar únicamente las representaciones acordadas.
+
+
+## Modelo funcional de la plataforma elegida
+
+Si existe una plataforma acordada, contrastar el inventario con sus objetos y capacidades mediante documentación oficial vigente: página, entidad de contenido, categoría, atributo, filtro, enlace de menú y acción son objetos diferentes. Una ficha de producto es un destino de detalle, no necesariamente una entrada del menú.
+
+Separar estructura prevista, objeto creado en la plataforma, exposición pública y disponibilidad. En tiendas, la existencia de productos asociados, su publicación y su stock son condiciones distintas. Una categoría prevista no está creada por figurar en un mapa; ocultarla en un listado no demuestra que desaparezca de un menú manual.
+
+Registrar por objeto: identificador, tipo, relaciones, condición de exposición, mecanismo nativo o extensión propuesta, fuente/versión, estado y prueba pendiente. Definir qué ocurre con agrupadores sin destinos utilizables, búsquedas sin resultados y accesos directos. No elegir extensiones ni configurar servicios por documentar una capacidad.
+
+Relacionar mapa, inventario y prototipo con identificadores comunes; la prueba local de navegación no acredita funcionamiento del motor real. Arquitectura futura y navegación visible pueden diferir, con reglas explícitas y decisiones comerciales pendientes.

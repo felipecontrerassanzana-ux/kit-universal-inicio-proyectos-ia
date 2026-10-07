@@ -6,7 +6,7 @@ El kit ayuda a convertir una idea o una carpeta de antecedentes en un proyecto d
 
 Se puede utilizar en trabajos documentales, investigaciones, evaluación de soluciones, sitios y portales, análisis de procesos e intervenciones técnicas. Cada proyecto selecciona las herramientas que necesita; la metodología no obliga a usar una tecnología, una plataforma ni todos los módulos.
 
-**Versión metodológica: 2.4.12 · Fecha: 2026-10-06 · Repositorio privado.**
+**Versión metodológica: 2.4.13 · Fecha: 2026-10-06 · Repositorio privado.**
 
 [Manual de usuario](MANUAL_USUARIO.md) · [Comenzar un proyecto](00_INICIADOR_PARA_ORQUESTADOR.md) · [Elegir módulos](03_Modulos_Especializados/README.md) · [Ver plantillas](04_Recursos_Reutilizables/Plantillas/README.md) · [Consultar cambios](CHANGELOG.md)
 
@@ -191,3 +191,7 @@ La IA debe ser propositiva: detectar mejoras relevantes y explicar su fundamento
 El orquestador evalúa y propone diagramas, árboles, tablas o maquetas cuando aportan comprensión o validación. Los módulos orientan formatos según la necesidad; no existe obligación universal de generar diagramas. Consultar ampliaciones de alcance y verificar únicamente las representaciones acordadas, declarando límites de generación y visualización. Véanse el [método de representaciones](02_Metodos_Transversales/DIAGRAMAS_Y_MODELOS.md) y el [manual de usuario](MANUAL_USUARIO.md).
 
 Los módulos se aplican con un [acuerdo común de alcance y aceptación](03_Modulos_Especializados/README.md): seleccionar uno no activa todos sus pasos. Cambiar de selección exige revisar lo afectado y preservar resultados válidos, sin reiniciar el expediente ni ampliar permisos automáticamente.
+
+## Mejora continua del kit
+
+[Registro de mejoras](REGISTRO_MEJORAS_KIT.md): criterios generalizables, estado de integración y comprobaciones; no transfiere decisiones ni permisos entre proyectos.

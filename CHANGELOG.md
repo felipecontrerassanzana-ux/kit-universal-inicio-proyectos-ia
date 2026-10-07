@@ -1,5 +1,12 @@
 # Cambios del kit
 
+## 2026-10-06 — v2.4.13 — aprendizaje aplicado y controles prácticos
+
+Por indicación humana se prepara un paquete de mejoras generalizables: puente entre investigación y propuesta, unidades verificables, modelo funcional de plataforma, anatomía de antecedentes visuales, control del corte vigente, temas emergentes, entrega progresiva y recursos operativos proporcionales. Se refuerzan métodos existentes sin imponer nuevos expedientes ni plataformas. Registro único de mejoras enlazado desde README y CONTRIBUTING.
+
+Preparación en rama local de revisión; no integración en main ni publicación. Sin cambios o adopción en proyectos pausados. Respaldo byte a byte con manifiesto SHA-256 en Historico/ANTES_APRENDIZAJE_2_4_13_2026-10-06/. Validación documental: 141 enlaces locales sin rutas faltantes, 7 respaldos SHA-256 íntegros y git diff --check sin errores. Sin prueba de conducta con IAs, usuarios o motores de tienda.
+
+
 ## 2026-10-06 — v2.4.12 — iniciativa propositiva sin ejecución automática
 
 Por autorización de Felipe se explicita que la IA identifica mejoras relevantes, las fundamenta y las presenta para conversación y ajuste. Cada mejora nueva permanece propuesta hasta autorización humana explícita de acción y alcance; no sustituye acuerdos ni se disfraza como paso rutinario. El encargo vigente continúa salvo pausa o dependencia concreta. Se correlacionan control transversal, iniciadores, agentes, checklist, README y manual. No se requieren sugerencias por cuota ni aprobaciones repetidas para pasos ya autorizados.
