@@ -22,3 +22,7 @@ Si cambia el código Windows, actualizar huellas tras probar la versión nueva; 
 ## Derechos
 
 No añadir una licencia o declarar permisos sobre contribuciones ajenas sin confirmar autoridad. La falta de LICENSE no equivale a dominio público. Antes de una redistribución abierta, resolver los permisos del código y documentación.
+
+## Seguimiento de mejoras
+
+Usar [REGISTRO_MEJORAS_KIT.md](REGISTRO_MEJORAS_KIT.md) para relacionar problema, regla existente, brecha, propuesta, archivos y comprobación. Conservar estados y fundamentos. Separar preparación local, integración y publicación; la adopción en cada proyecto requiere su propio alcance y autorización.
