@@ -1,6 +1,6 @@
 # Registro de mejoras del kit
 
-Corte vigente: 2026-10-08 · kit 2.5.11 local, bloque web con commit local autorizado. Unidad anterior e1bf148 (2.5.10); historial local en MP/changelog. Base remota conocida 2.5.6 en PR10. Publicación pendiente, sin adopción ni intervención de proyectos. Cartera actualizada por MK-026; entradas previas conservan su corte histórico.
+Corte vigente: 2026-10-08 · kit 2.5.12 local, bloque de procesos con commit local autorizado. Unidad anterior 8f131a0 (2.5.11); historial local en MP/changelog. Base remota conocida 2.5.6 en PR10. Publicación pendiente, sin adopción ni intervención de proyectos. Cartera actualizada por MK-027; entradas previas conservan su corte histórico.
 
 ## Antecedente íntegro del paquete2.4.13
 
@@ -243,3 +243,19 @@ Fuentes: [WAI Easy Checks](https://www.w3.org/WAI/test-evaluate/preliminary/), c
 Estado: C-10/C-11 aplicadas documentalmente; C-01 avanza con guías/fichas web; C-05 incorpora ejemplos sintéticos. C-12–15 por profundizar, C-17 recepción real pendiente. No atribuir eficacia con usuarios, accesibilidad integral o funcionamiento real al método editado. Diez originales íntegros en Historico/ANTES_EVIDENCIA_Y_TAREAS_WEB_2_5_11_2026-10-08/ con manifest SHA-256; commit local autorizado, publicación pendiente.
 
 Comprobación MK-026, 2026-10-08: 205 enlaces locales con destino, bloques Markdown equilibrados, diez originales SHA-256 íntegros y diferencias sin errores de espacios. Secciones anteriores conservadas y versión 2.5.11 alineada. Contraste editorial de casos sintéticos: etiqueta observada queda candidata; vacío dibujado no demuestra búsqueda del motor; acceso/foco necesitan recorrido observado; controles iniciales no acreditan conformidad integral. Revisión textual y consulta de fuentes WAI, sin renderizar HTML, pruebas con personas, envío de formularios ni pruebas de tecnologías de apoyo.
+
+## MK-027 — escenarios y evidencia del proceso, 2026-10-08
+
+Autoridad: mejoras/commits locales autorizados y «continua». Bloque C-12/C-13, ejemplos C-05 y contraste C-01. Lectura íntegra de módulo de procesos, métodos de diagramas y colaboración, ficha 04 y memoria. No levantamiento real, entrevistas o automatización.
+
+| Documento / localizador | Base y brecha comprobadas | Tratamiento |
+|---|---|---|
+| Procesos / Secuencia específica 3–6 | Ya exige responsables y casos, sin definir entrega entre actores o condiciones de reingreso/espera | Añadir preguntas por escenario y emisor/receptor/entrada/aceptación/salida, con criterio pendiente visible |
+| Procesos / Alcance y aceptación | Ya separa documentar e intervenir; observado/propuesto no basta para distinguir aprobado de utilizado | Añadir evidencia por fragmento/versión, uso declarado frente a observado y discrepancia sin cambio operativo inferido |
+| Diagramas / Control y Representaciones según necesidad | Ya cubre condiciones, responsables, leyenda y visualización | Mantener método transversal sin repetir el procedimiento específico |
+| Colaboración / Estados y Control verificable | Ya exige autoridad humana por objeto/alcance | Mantener: el proceso no crea permiso paralelo |
+| Ficha 04 / Flujo por tarea y Fundamento | Ya enlaza preguntas, fuentes y estados; faltan campos de recepción/responsable y nivel de uso | Añadir sección seleccionable vinculada al módulo, sin activar otra ficha |
+
+Estado: C-12/C-13 aplicadas documentalmente; C-01 avanza en proceso y sus dependencias; C-05 incorpora devolución incompleta y discrepancia de práctica declarada. C-14/C-15 pendientes; C-17 recepción real pendiente. No se acredita comprensión con responsables, uso efectivo ni mejora operacional por editar el método. Siete originales íntegros en Historico/ANTES_ESCENARIOS_Y_ESTADOS_PROCESOS_2_5_12_2026-10-08/ con manifest SHA-256; commit local autorizado, publicación pendiente.
+
+Comprobación MK-027, 2026-10-08: 207 enlaces locales con destino, bloques Markdown equilibrados, siete originales SHA-256 íntegros y diferencias sin errores de espacios. Secciones previas del módulo/ficha conservadas; entradas alineadas a 2.5.12. Contraste editorial de casos: devolución incompleta exige receptor y reingreso; espera tiene responsable/condición o pendiente visible; aprobación no prueba uso; uso declarado no acredita observación ni sustituye proceso aprobado. Revisión textual, sin diagramas renderizados, entrevistas, observación operacional ni automatización.

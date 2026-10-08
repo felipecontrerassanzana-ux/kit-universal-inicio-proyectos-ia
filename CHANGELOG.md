@@ -1,5 +1,11 @@
 # Cambios del kit
 
+## 2026-10-08 — v2.5.12 — escenarios y evidencia de procesos
+
+Bloque C-12/C-13 autorizado: recorridos habituales/alternativos/fallo y entrega entre responsables con condiciones, salida y resolución; distinguir descrito/propuesto/aprobado/uso declarado/observado por fragmento y versión. Ficha 04 ampliada proporcionalmente; métodos de diagramas y colaboración mantenidos tras contraste. C-01/C-05 avanzan, sin uso real acreditado. Siete originales preservados; base local 8f131a0, commit local autorizado, publicación pendiente. Sin entrevistas, automatización ni cambios en proyectos usuarios.
+
+Comprobación MK-027, 2026-10-08: 207 enlaces locales con destino, bloques Markdown equilibrados, siete originales SHA-256 íntegros y diferencias sin errores de espacios. Secciones previas del módulo/ficha conservadas; entradas alineadas a 2.5.12. Contraste editorial de casos: devolución incompleta exige receptor y reingreso; espera tiene responsable/condición o pendiente visible; aprobación no prueba uso; uso declarado no acredita observación ni sustituye proceso aprobado. Revisión textual, sin diagramas renderizados, entrevistas, observación operacional ni automatización.
+
 ## 2026-10-08 — v2.5.11 — decisiones y validación web
 
 Bloque C-10/C-11 autorizado: necesidad/evidencia a decisión de estructura y criterio pendiente, tareas con entrada directa/error/retorno y comprobación esperada/observada; accesibilidad inicial con referencias W3C/WAI y límites explícitos. README web y fichas 04/05 alineados; levantamiento mantenido tras revisión. C-01/C-05 avanzan en alcance web, sin eficacia o conformidad acreditadas. Diez originales preservados; base local e1bf148, commit local autorizado, publicación pendiente. No HTML nuevo, pruebas en proyectos ni retoma de usuarios pausados.
