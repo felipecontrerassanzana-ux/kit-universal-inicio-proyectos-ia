@@ -10,6 +10,8 @@ Publicación autorizada el 2026-10-08 mediante «publica»: lote 2.5.7–14, con
 
 Resultado de publicación comprobado: rama subida y [PR11](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/11) abierta (2026-10-08), base main, sin conflictos informados ni checks automáticos configurados. Commit de preparación 15b76eb, consolidación 02b1cc4; registro final posterior. Integración en main y recepción real pendientes, fuentes/cortes históricos preservados.
 
+Integración autorizada y comprobada: PR11 MERGED el 2026-10-08, commit ec5f260902186ca7a653dc195e4fe04c62c752f7; main local sincronizado. Registro de cierre alinea entradas/MP y conserva antecedentes, sin incremento de versión ni cambios en proyectos. Recepción real pendiente.
+
 ## 2026-10-08 — v2.5.13 — compatibilidad y recuperación delimitadas
 
 Bloque C-14/C-15 autorizado: referencia prevista/observada del entorno y cambios que afectan evidencia; cadena de ensayo y niveles de recuperación/reversión por escenario. Referencias técnicas y ficha 10 alineadas, preservando límites del núcleo opcional. C-01/C-05 avanzan con alcance declarado; consolidación documental y recepción real pendientes. Ocho originales preservados; base local 29f375d, commit local autorizado, publicación pendiente. Sin cambios de scripts/huellas, ejecución de suites, instalación ni intervención en proyectos usuarios.
