@@ -41,3 +41,15 @@ Autorización humana explícita para aplicar cinco mejoras generalizables. Prepa
 | MK-013, refuerza MK-002 | Elaboración realizada sigue pendiente; conciliar elaboración/comprobación/aceptación/entrega | Pendientes accionables; no responder decisiones humanas por inferencia |
 
 Archivos afectados: método de organización/continuidad, plantilla MP, checklist, pausa, módulo web, README, CHANGELOG y este registro. Estado: preparado localmente. Registros 2.4.13 mantienen su fecha y condiciones originales; no describen por sí solos el estado Git remoto actual.
+
+## MK-014 — migración entre proveedores, 2026-10-08
+
+Autorización humana para formular módulo independiente. Brecha: componente06 cubre contexto/retoma, pero no explicita compatibilidad de aplicaciones, adaptadores, transferencia autorizada, recepción piloto y recuperación. Resultado: módulo neutral y enlaces en06/índices. Utilidad: evaluar traspasos existentes sin rehacerlos ni mezclar permisos; esfuerzo documental acotado, pruebas reales pendientes. Fuentes oficiales y límites en módulo. Preparado localmente2.5.0; integración/publicación/adopción independientes. Sin datos de proyectos.
+
+## Ampliación MK-014 — perfiles documentales, 2026-10-08
+
+Felipe delimita capacidad buscada: escribir archivos en carpetas y ejecutar comandos; autoriza investigar aplicaciones individualmente para fundamentar módulo. Base con siete perfiles (uno condicionado),16fuentes oficiales y12casos candidatos de comprobación. Distinguir aplicación/modelo, local/remoto, reglas/controles técnicos y paquetes/automatizaciones. Tres originales anteriores preservados. Sin pilotos, instalación, transferencia de proyectos, publicación o adopción. Estado preparado documentalmente; límites por perfil en base enlazada desde módulo.
+
+## Consolidación MK-014, 2026-10-08
+
+Autorización humana de acción/alcance y excepción explícita: escritura exclusivamente en el kit, como tarea independiente. Consolidados procedimiento, selección universal, iniciador opcional y referencias. Núcleo multipropósito, pausas intactas; nueve originales previos preservados. Sin cambio de paquetes ni proyectos, publicación o prueba real. Estado preparado localmente2.5.0.

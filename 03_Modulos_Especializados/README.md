@@ -8,6 +8,8 @@
 | Actividades, responsables y excepciones | [Procesos](Procesos_y_Flujos/README.md) | Automatizar |
 | Montar, configurar, actualizar o retirar componentes con recuperación | [Instalación y mantenimiento recuperable](Instalacion_y_Mantenimiento_Recuperable/README.md) | Ejecutar instalaciones, reparar o intervenir producción |
 
+| Cambio de proveedor/aplicación de IA y recepción de contexto | [Migración y continuidad entre proveedores de IA](Migracion_y_Continuidad_entre_Proveedores_IA/README.md) | Subir archivos, instalar herramientas o retomar proyectos pausados |
+
 Los módulos pueden combinarse. Registrar en la matriz del proyecto cuáles se eligieron, por qué, resultado esperado y autorización. No crear categorías vacías para disciplinas futuras.
 
 ## Organización al combinar módulos
@@ -29,3 +31,9 @@ Detectar nuevas necesidades no cancela el trabajo vigente. Proponer incorporaci�
 Revisar solo lo afectado: requisitos, resultados, ubicaciones, fuentes/modelos compartidos, evidencia, autorizaciones y próximo paso. Reutilizar comprobaciones todavía válidas indicando versión y límites; repetirlas cuando el cambio invalide su alcance. Preservar resultados anteriores y marcar los sustituidos como históricos. Actualizar matriz, índice, memoria y roadmap dentro del permiso de escritura; no reiniciar recepción ni copiar árboles completos por cambiar de módulo.
 
 El cierre se evalúa por entregable y fase acordados, no por completar toda la biblioteca. Un pendiente bloquea cuando incumple su criterio o dependencia necesaria; otros pueden transferirse con responsable, destino y condición de avance.
+
+## Selección desde el propósito
+
+Con definición suficiente, Selecciona métodos y módulos a partir del propósito, destinatarios y primer resultado, no por el proveedor de IA ni por archivos presentes. Para cada selección explica necesidad, resultado pertinente, límites y comprobación. Si hay varias opciones, propone una combinación proporcional; no activa todos sus pasos. Si el propósito es traspasar contexto entre aplicaciones, considera el módulo de migración como una opción especializada, sin privilegiarlo sobre los demás.
+
+Distinguir proyecto nuevo, proyecto existente y coordinación de varios proyectos. Seleccionar un módulo no reinicia recepción ni cambia fuentes responsables. Iniciadores específicos son accesos opcionales al núcleo, no metodologías independientes ni requisito por cada módulo.

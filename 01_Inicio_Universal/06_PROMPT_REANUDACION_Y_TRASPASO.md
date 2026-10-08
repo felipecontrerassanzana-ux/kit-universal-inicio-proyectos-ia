@@ -59,3 +59,9 @@ Comprobar estado global, último corte, autoridad de fuentes, pendientes por mat
 Un proyecto pausado requiere indicación humana de retoma. Una vez recibida, revisar su acta según `08_PAUSA_Y_REVISION_CONTINUIDAD.md`; conservarla como antecedente y registrar el nuevo estado. No dar por autorizadas acciones de otra fase.
 
 El paquete por capas debe conducir desde el corte vigente al historial íntegro y sus evidencias, sin reemplazarlo por una selección abreviada. Documentar excepciones y pendientes transferidos, con responsables y condiciones.
+
+## Cambio de proveedor o aplicación
+
+Para compatibilidad, adaptación y recepción verificable, seleccionar cuando corresponda el [módulo de migración y continuidad entre proveedores](../03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md). Este componente sigue como entrada universal de retoma. El módulo no activa cargas a terceros, adaptadores o pruebas por defecto ni levanta pausas.
+
+Para un traspaso ya definido puede usarse el [iniciador específico opcional](../03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/INICIADOR_TRASPASO.md). Distingue proyecto existente de coordinación de varios; remite al núcleo y no reinicia recepción ni autoriza cambios por seleccionar módulo.

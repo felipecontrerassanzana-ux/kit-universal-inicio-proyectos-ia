@@ -6,7 +6,7 @@ El kit ayuda a convertir una idea o una carpeta de antecedentes en un proyecto d
 
 Se puede utilizar en trabajos documentales, investigaciones, evaluación de soluciones, sitios y portales, análisis de procesos e intervenciones técnicas. Cada proyecto selecciona las herramientas que necesita; la metodología no obliga a usar una tecnología, una plataforma ni todos los módulos.
 
-**Versión metodológica: 2.4.14 · Fecha: 2026-10-08 · Repositorio privado.**
+**Versión metodológica: 2.5.0 · Fecha: 2026-10-08 · Repositorio privado.**
 
 [Manual de usuario](MANUAL_USUARIO.md) · [Comenzar un proyecto](00_INICIADOR_PARA_ORQUESTADOR.md) · [Elegir módulos](03_Modulos_Especializados/README.md) · [Ver plantillas](04_Recursos_Reutilizables/Plantillas/README.md) · [Consultar cambios](CHANGELOG.md)
 
@@ -195,3 +195,9 @@ Los módulos se aplican con un [acuerdo común de alcance y aceptación](03_Modu
 ## Mejora continua del kit
 
 [Registro de mejoras](REGISTRO_MEJORAS_KIT.md): criterios generalizables, estado de integración y comprobaciones; no transfiere decisiones ni permisos entre proyectos.
+
+## Migración entre aplicaciones de IA
+
+El [módulo opcional de migración y continuidad](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md) complementa el componente06: diagnosticar paquetes, comprobar capacidades, adaptar instrucciones y validar recepción. Preparación local2.5.0, sin adopción automática ni migraciones ejecutadas.
+
+Acceso opcional: [iniciador de traspaso](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/INICIADOR_TRASPASO.md). El universal selecciona módulos por propósito y resultado; migración no es su fin por defecto. Paquete2.5.0 preparado localmente, manual correlacionado.
