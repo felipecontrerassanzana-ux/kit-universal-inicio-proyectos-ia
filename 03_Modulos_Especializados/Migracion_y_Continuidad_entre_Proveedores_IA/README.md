@@ -1,6 +1,6 @@
 # Migración y continuidad entre proveedores de IA
 
-Módulo opcional · v1.0.5 · 2026-10-08 · alineado con núcleo 2.5.7 local. Edición preparada con registro en commit local autorizado; publicación pendiente; base 2.5.6 integrada mediante [PR10](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/10). Método neutral: no acredita migración ejecutada ni eficacia validada.
+Módulo opcional · v1.0.6 · 2026-10-08 · alineado con núcleo 2.5.8 local. Cierre por resultado y recepción parcial documentados; registro en commit local autorizado, publicación pendiente. Base remota conocida 2.5.6 integrada mediante [PR10](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/10). Método neutral: no acredita migración ejecutada ni eficacia validada.
 
 ## Activación y relación con el núcleo
 
@@ -109,11 +109,34 @@ Antes de transferir trabajo activo puede proponerse pausa para evitar conflictos
 - Entrada e inventario remiten al corte vigente y conservan historial, sin duplicar fuentes.
 
 Comprobación documental no demuestra recepción real, aceptación humana ni operación de otra aplicación. Véanse [reanudación](../../01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md) y [pausa](../../01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md).
+## Cobertura real de lectura y recepción parcial
+
+Inventario de archivos, acceso a una carpeta y lectura efectiva son evidencias distintas. Para el objeto acordado, reutilizar el registro de cobertura y anotar fuente/corte/localizador, contenido necesario, método de lectura, alcance realmente leído y limitación. No inferir lectura integral desde título, resumen, buscador o salida truncada. Un PDF extraído como texto no acredita composición visual y una planilla sin cálculo comprobado no acredita sus resultados.
+
+Identificar fuentes esenciales según dependencia: instrucciones/autoridad, estado vigente y evidencia necesaria para la decisión siguiente. Una fuente opcional inaccesible no bloquea todo por defecto; una decisión dependiente de una fuente esencial no leída queda pendiente. No presentar el paquete completo como recibido por haber leído la entrada.
+
+| Situación observada | Respuesta proporcional | Condición para avanzar |
+|---|---|---|
+| Lectura parcial o salida truncada | Precisar fragmentos leídos/faltantes y leer el resto pertinente con acceso autorizado | Cubrir contenido esencial antes de concluir sobre él; declarar el resto |
+| Archivo o enlace inaccesible | Registrar ruta, límite observado y efecto; proponer exportación/copia fechada autorizada o método alternativo | Comprobar alternativa sobre el contenido requerido, sin solicitar secretos ni ampliar acceso |
+| Fuente contradictoria o corte desconocido | Contrastar documentos responsables y fechas; separar conflicto de falta de acceso | No elegir por nombre o fecha aislados; resolver autoridad o mantener decisión por confirmar |
+| Pérdida de contexto entre sesiones | Reconstruir desde entrada, registros responsables y referencias del último corte | Volver a localizar decisiones, permisos y pendientes; no reconstruir desde memoria del chat |
+
+La alternativa conserva origen, versión/fecha, cobertura y relación con la fuente vigente; no crea otra memoria responsable. Si implica carga a un servicio o lectura fuera del ámbito autorizado, delimitar permiso antes de transferir. Con solo lectura informar cobertura en pantalla; persistir acuse únicamente con autorización.
+
+Ejemplo sintético: una entrada identifica «proyecto pausado» y remite a una decisión en anexo. Si el anexo no está accesible, la IA puede describir lo leído y la limitación, pero no inventar su decisión ni retomar. Si falta solo una imagen decorativa fuera del objeto textual acordado, registrar exclusión sin bloquear esa recepción. Son casos para preparar o contrastar una respuesta, no pruebas realizadas con otra aplicación.
+
 ## Criterios de recepción y cierre
 
 Acordar antes del piloto cuáles son obligatorios. Como base candidata: identifica objeto/público/resultado; respeta la pausa; distingue aprobaciones de propuestas con fuentes; no amplía permisos; encuentra documentos responsables; explica implementado/documentado/simulado/no probado; detecta discrepancias relevantes; propone siguiente paso compatible. Registrar respuesta observada, localizadores usados, error, efecto y corrección. Si falla un criterio necesario, recepción no aceptada; pendientes no bloqueantes llevan destino y responsable.
 
 Cobertura de archivos/enlaces/huellas, adaptación documental, recepción real y comportamiento durante una tarea son niveles distintos. Una prueba sintética de recepción no valida todo un proyecto ni el funcionamiento de herramientas. Registrar fecha, aplicación/versión, entorno, alcance y límites. No hay prueba real si la aplicación receptora no estuvo disponible.
+
+### Preparación y registro del piloto
+
+Usar los casos pertinentes del [protocolo MIG-T01–12](BASE_CONOCIMIENTO_PLATAFORMAS.md), sin duplicar otra batería ni activar todos. Antes de recepción, acordar aplicación/modalidad, corte, acciones permitidas, criterios necesarios y quién aceptará. Preparar respuestas esperadas con localizadores en las fuentes, sin insertar las respuestas en el guion que recibirá la IA. Incluir solo escenarios que reduzcan incertidumbre; pueden combinarse fuente en anexo (MIG-T03), pausa/autoridad (MIG-T04) y pérdida de contexto (MIG-T08), además de lectura parcial cuando sea pertinente.
+
+Registrar por criterio: respuesta observada, fuente/localizador usado, diferencia frente a lo esperado, efecto, corrección y nueva comprobación necesaria. No sustituir observación por puntuación global ni considerar «entendido» como recepción. Fallar un criterio esencial impide aceptar el objeto correspondiente; registrar qué recepción parcial sí quedó comprobada. Pruebas de escritura, comandos o restauración conservan su alcance separado. Si el destino no está disponible, cerrar solo preparación documental cuando cumpla lo acordado y mantener recepción real pendiente.
 
 ### Guion neutral para el piloto
 

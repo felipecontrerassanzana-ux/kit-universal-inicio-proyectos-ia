@@ -6,7 +6,7 @@ El kit ayuda a convertir una idea o una carpeta de antecedentes en un proyecto d
 
 Se puede utilizar en trabajos documentales, investigaciones, evaluación de soluciones, sitios y portales, análisis de procesos e intervenciones técnicas. Cada proyecto selecciona las herramientas que necesita; la metodología no obliga a usar una tecnología, una plataforma ni todos los módulos.
 
-**Versión metodológica: 2.5.7 · Fecha: 2026-10-08 · Repositorio privado.**
+**Versión metodológica: 2.5.8 · Fecha: 2026-10-08 · Repositorio privado.**
 
 [Manual de usuario](MANUAL_USUARIO.md) · [Comenzar un proyecto](00_INICIADOR_PARA_ORQUESTADOR.md) · [Elegir módulos](03_Modulos_Especializados/README.md) · [Ver plantillas](04_Recursos_Reutilizables/Plantillas/README.md) · [Consultar cambios](CHANGELOG.md)
 
@@ -215,6 +215,6 @@ El [módulo opcional](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Pr
 
 ## Estado y versión vigentes de la biblioteca
 
-Corte metodológico vigente: **2.5.7 local · 2026-10-08**. Edición, regla documental, memoria propia y registro de candidatos autorizados, preparados en rama de revisión con registro en commit local autorizado; publicación de este lote pendiente. La base 2.5.6 fue publicada e integrada en main mediante [PR10](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/10), commit 049a667e0ed29df9b3045cf4b64b6bc5678e454c. Historial y condiciones de lotes anteriores permanecen en CHANGELOG y registro de mejoras, sin competir como corte vigente.
+Corte metodológico vigente: **2.5.8 local · 2026-10-08**. Primer bloque de mejoras autorizado: cierre por resultado y cobertura real de lectura/recepción parcial. Registro en commit local autorizado; publicación de este lote pendiente. La unidad 2.5.7 quedó registrada localmente en commit 459224e. La base remota conocida 2.5.6 fue integrada mediante [PR10](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/10), commit 049a667e0ed29df9b3045cf4b64b6bc5678e454c. [Memoria del kit](MEMORIA_PERSISTENTE_KIT.md), changelog y registro de mejoras relacionan estado, fundamentos y pendientes; no hay adopción automática en proyectos.
 
 Los [criterios de estado del proyecto](01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md) son universales. Adopción y recepción no pausan, cierran ni reactivan proyectos. El módulo de migración añade dimensiones particulares de traspaso/paquete. Esta actualización no aplica cambios ni adopción automática en proyectos.

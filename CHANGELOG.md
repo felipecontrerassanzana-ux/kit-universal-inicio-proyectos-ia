@@ -1,5 +1,11 @@
 # Cambios del kit
 
+## 2026-10-08 — v2.5.8 — cierre por resultado y recepción parcial
+
+Primer bloque autorizado de mejoras: índice común concreta elaboración/comprobación/aceptación/entrega por resultado, pendientes y cambios de criterio. Migración v1.0.6 incorpora cobertura real de lectura, inaccesibles, pérdida de contexto y registro de piloto reutilizando MIG-T01–12. Condición esencial en bloques 06 e iniciador; checklist y entradas alineados. C-01 parcial; C-02/C-16 aplicadas documentalmente; C-17 preparación ampliada con recepción real pendiente. Diez originales íntegros respaldados; sin nuevas afirmaciones sobre plataformas, pruebas en destino ni cambios en proyectos. Registro local autorizado, publicación pendiente; base 2.5.7 en commit 459224e.
+
+Comprobación MK-023, 2026-10-08: 196 enlaces locales con destino, bloques Markdown equilibrados, diez originales SHA-256 íntegros y diferencias sin errores de espacios. Condición de cobertura real presente dentro de los bloques copiables 06 e iniciador. Contraste textual de casos sintéticos: PDF sin revisión visual conserva criterio pendiente; proyecto pausado con anexo inaccesible no permite inferir decisión/retoma; recurso decorativo excluido no bloquea objeto textual; destino no disponible permite cerrar preparación acordada, no recepción real. Son comprobaciones editoriales de las reglas, no ejecución de piloto, revisión visual ni prueba de conducta.
+
 ## 2026-10-08 — v2.5.7 — edición y continuidad documental transversal
 
 Edición autorizada sobre base 2.5.6 publicada: manual reordenado con cierre final, recorrido común antes de métodos específicos, iniciador agrupado y migración con procedimiento principal y controles complementarios. Regla existente reforzada para toda creación/actualización y crecimiento del conjunto documental, cualquiera sea formato o destino, sin exigir GitHub, otro módulo, plantillas o expedientes. Núcleo, guías, índices y registros alineados; bloques copiables conservan condiciones. Diecisiete originales íntegros en Historico/ANTES_EDICION_CONTINUIDAD_2_5_7_2026-10-08/. Preparación local, sin commit/publicación ni cambios/adopción en proyectos.

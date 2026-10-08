@@ -17,6 +17,8 @@ Comprueba si existe pausa: sin indicación humana de retoma, ejecuta solo la rev
 o ajuste excepcional expresamente autorizado y mantén el resto suspendido. Explica discrepancias y limita el trabajo dependiente. Después informa
 qué trabajo está realmente habilitado y cuál es su criterio de cierre.
 
+Identifica la cobertura real de lectura: fuente/corte/localizador, fragmentos leídos, inaccesibles y efecto. Inventario o resumen no acredita lectura integral. Si falta autoridad, estado o evidencia esencial para una decisión, limita ese paso y declara pendiente; continúa solo unidades independientes autorizadas. Reconstruye desde fuentes responsables tras pérdida de contexto, sin inventar desde el chat. Alternativas de copia/exportación requieren alcance autorizado y conservan origen/corte; no amplían transferencia ni retoman proyectos pausados.
+
 Localiza el esquema organizacional propio vigente y compáralo con el árbol real.
 Evalúa si los contenidos, relaciones, alcance o hitos cambiaron desde la última
 revisión. Mantén o propone ajustar la estructura con fundamento, sin crear un

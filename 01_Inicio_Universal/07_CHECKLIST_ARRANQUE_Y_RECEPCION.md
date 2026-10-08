@@ -168,3 +168,12 @@ Estos controles no requieren repetir todo por rutina: aplicarlos al alcance afec
 - [ ] Comprobación del estado final distingue rutas, fragmentos, coherencia, revisión visual y operación; límites declarados.
 
 Aplicar a los resultados y alcance acordados; no activa entregables adicionales.
+
+## Cobertura y cierre del resultado acordado
+
+- [ ] Fuentes necesarias tienen corte/localizador, método y cobertura real; lectura parcial, truncada e inaccesible declaradas con efecto.
+- [ ] Falta esencial limita la decisión dependiente; unidades independientes continúan solo si están autorizadas.
+- [ ] Elaboración, comprobación, aceptación y entrega se distinguen por objeto/versión y evidencia, sin transición automática.
+- [ ] Criterios incumplidos permanecen visibles; pendientes transferidos tienen responsable/destino y condición; cambios materiales de criterio conservan acuerdo y fundamento.
+
+Aplicar según [cierre por resultado](../03_Modulos_Especializados/README.md); no crea pruebas ni expedientes obligatorios.

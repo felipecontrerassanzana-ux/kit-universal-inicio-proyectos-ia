@@ -1,6 +1,6 @@
 # Registro de mejoras del kit
 
-Corte vigente: 2026-10-08 · kit 2.5.7 local. Felipe autoriza registro en commits locales y comienzo de mejoras por bloques; publicación remota pendiente. Base 2.5.6 integrada por PR10 (049a667). Las notas anteriores conservan su fecha y alcance históricos. No adopción ni cambios automáticos en proyectos.
+Corte vigente: 2026-10-08 · kit 2.5.8 local, primer bloque de mejoras documentales aplicado con registro en commit local autorizado. Unidad 2.5.7 registrada en 459224e; base remota conocida 2.5.6 integrada por PR10 (049a667). Publicación nueva pendiente. Las notas anteriores conservan su fecha y alcance históricos; no adopción ni cambios automáticos en proyectos.
 
 ## Antecedente íntegro del paquete2.4.13
 
@@ -158,3 +158,29 @@ Comprobación MK-022, 2026-10-08: 18 filas con IDs únicos C-01–18; 193 enlace
 ## Autorización de avance y registro local — 2026-10-08
 
 Felipe solicita generar commits locales para conservar avances y «comienza a hacer las mejoras». Registrar primero unidad 2.5.7 (MK-020/021/022); después ajustes documentales por bloques con contraste y comprobación. Actualiza el estado candidato al seleccionar y aplicar cada objeto, sin declarar toda la cartera implementada. Subida a GitHub/integración remota pendientes; la mención de alternativas de frecuencia no ordena publicación inmediata. No migra proyectos, interviene sistemas ni prueba otro destino.
+
+## MK-023 — cierre por resultado y cobertura real de lectura, 2026-10-08
+
+Autoridad: Felipe autoriza «comienza a hacer las mejoras» y commits locales. Primer bloque sobre C-01/C-02/C-16 y preparación documental C-17. Necesidad comprobada: el índice común ya diferenciaba aceptación y cierre, pero no explicaba dimensiones coexistentes por tipo de resultado; módulo/iniciador de migración ya declaraban límites, pero faltaba tratamiento operativo de lectura truncada/inaccesible y del paso dependiente. Se concretan controles existentes, sin imponer otro expediente ni modificar decisiones de proyectos.
+
+### Contraste de coherencia y decisión de ajuste
+
+| Alcance revisado | Localizador | Hallazgo / decisión |
+|---|---|---|
+| Índice común | Acuerdo de trabajo y Cambiar o combinar módulos | Permisos/aceptación ya coherentes; ampliar con Cierre según resultado y evidencia, reutilizado por todos |
+| README de documental | Secuencia específica y Alcance y aceptación | Mantener: extracción/análisis/aprobación ya separados; no duplicar control común |
+| Guía documental | Entrega y memoria; Comprobación de coherencia entre archivos | Mantener: entrega, aprobación y revisión real ya diferenciadas |
+| README de productos | Secuencia 7–8 y Controles de coherencia | Mantener: evaluación no habilita compra/operación; incertidumbre profunda sigue P2 |
+| README y guías web | Correspondencia de maqueta; Modelo funcional; Contrato del prototipo y Entrega | Mantener: objeto previsto, simulado y operativo separados; accesibilidad profunda sigue P2 |
+| README de procesos | Secuencia específica y Alcance y aceptación | Mantener: mapa no implementa ni autoriza contacto/automatización |
+| README técnico | Pruebas, versiones y entrega; Cierre del módulo | Mantener: recuperación exige evidencia del entorno; referencias y código no auditados íntegramente en este bloque |
+| Migración y protocolo | Criterios de recepción; Guion; MIG-T01–12 | Ampliar cobertura real y registro de contraste; reutilizar protocolo existente sin crear otra batería |
+| Entradas 06 e iniciador | Bloques copiables | Añadir condición breve de lectura parcial y límite dependiente dentro del bloque |
+
+Este contraste combina README leídos durante revisión previa y guías pertinentes leídas para este bloque. No equivale a auditoría de todas las fichas, código o perfiles de plataformas. No se revalidaron capacidades de productos ni fuentes web; cambios neutrales no introducen hechos nuevos sobre proveedores.
+
+Estado actualizado de la cartera: **C-01 parcialmente revisada** (alcance anterior, plantilla y resto de guías pendientes); **C-02 y C-16 aplicadas documentalmente**; **C-17 preparación reforzada, recepción real pendiente**. El resto sigue candidato salvo mantenimiento ya aplicado C-18. Aceptación/eficacia práctica no acreditadas. Los criterios comunes orientan cierre según encargo, no activan pruebas en proyectos por su incorporación.
+
+Archivos: índice común, módulo/iniciador de migración, componente 06, checklist 07, README/manual y registros/MP. Diez originales íntegros en Historico/ANTES_CIERRE_Y_LECTURA_PARCIAL_2_5_8_2026-10-08/. Commit local autorizado; sin publicación, transferencias, pruebas en destino o escritura en proyectos usuarios.
+
+Comprobación MK-023, 2026-10-08: 196 enlaces locales con destino, bloques Markdown equilibrados, diez originales SHA-256 íntegros y diferencias sin errores de espacios. Condición de cobertura real presente dentro de los bloques copiables 06 e iniciador. Contraste textual de casos sintéticos: PDF sin revisión visual conserva criterio pendiente; proyecto pausado con anexo inaccesible no permite inferir decisión/retoma; recurso decorativo excluido no bloquea objeto textual; destino no disponible permite cerrar preparación acordada, no recepción real. Son comprobaciones editoriales de las reglas, no ejecución de piloto, revisión visual ni prueba de conducta.
