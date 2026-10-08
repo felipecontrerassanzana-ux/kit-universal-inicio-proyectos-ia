@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-10-08 — v2.5.1 — precisión de traspaso
+
+Corrección autorizada de lectura por modalidad, rutas/objetos, permisos humanos aplicables sin reiteración y recepción documental frente a capacidad operativa. Base2.5.0 integrada por PR8 (c295ba8); notas anteriores de preparación son históricas. Ajuste2.5.1 local, sin publicación. Seis originales preservados en Historico/ANTES_CORRECCIONES_TRASPASO_2_5_1_2026-10-08/. No proyectos modificados ni pilotos ejecutados.
+
 ## 2026-10-08 — v2.5.0 — módulo de migración y continuidad entre proveedores de IA
 
 Nuevo módulo opcional: diagnóstico de paquetes, compatibilidad, correspondencia de instrucciones, recepción por capas, transferencia autorizada, piloto, aceptación y recuperación. Complementa06 sin sustituirlo. Enlaces en índice de módulos y README; MK-014 registra fundamento. Incremento menor por nueva capacidad metodológica compatible; sin ruptura del núcleo. Cinco originales respaldados en Historico/ANTES_MIGRACION_2_5_0_2026-10-08/. Preparación local, sin publicación o adopción; ningún proyecto retomado ni paquete modificado. Investigación oficial acotada, no revisión exhaustiva de prácticas ni prueba Claude.
@@ -196,3 +200,13 @@ Control del corte ampliado2.5.0: 149 enlaces locales sin rutas faltantes; tres r
 Consolidación autorizada2.5.0: selección universal después de definición suficiente, iniciador opcional, recorrido por etapas y aceptación, referencias en06/índices/README/manual. Manual anterior2.4.12 actualizado. Nueve originales conservados en Historico/ANTES_CONSOLIDACION_MIGRACION_2026-10-08/. Sin publicación, adopción en proyectos o pruebas reales de destino.
 
 Validación del conjunto consolidado: 155 enlaces locales sin destinos faltantes, bloques cercados Markdown balanceados y nueve respaldos íntegrosSHA-256. Revisión documental/de límites; sin pruebas de conducta, lectores o aplicación destino. Revisión de diferencias sin errores de espacios.
+
+Validación2.5.1: 155 enlaces locales sin rutas faltantes, seis respaldos íntegros y bloques Markdown balanceados. Revisión editorial de alcance y diferencias sin errores de espacios; sin prueba de aplicación destino.
+
+Ampliación del ajuste2.5.1 autorizada: controles aprendidos de prearmados (estados/autoridad, script antes de ejecución, integridad por nivel, fuente viva/snapshot/derivado y acuse). MK-015 registra fundamento y límites sin datos de casos. Conservados cuatro originales en Historico/ANTES_APRENDIZAJES_TRASPASO_2026-10-08/. El lote reúne correcciones previas autorizadas y estos aprendizajes para commit local; sin publicación ni adopción en proyectos.
+
+Control2.5.1 para commit local: 155 enlaces sin destinos faltantes, bloques cercados balanceados, cuatro nuevos respaldos íntegros y revisión de diferencias sin errores de espacios. No scripts de proyectos ejecutados, pilotos, consultas remotas nuevas o pruebas operativas. Estado: preparado y autorizado para commit local.
+
+Ampliación autorizada del ajuste2.5.1: universo elegido, selección y cobertura completa/parcial por proyecto, exclusiones/dependencias, coordinador condicionado, destino pendiente en inventario y piloto opcional. Integrado recorrido de ocho pasos y resultado inicial de inventario/diagnóstico, sin prometer piloto. Cinco originales preservados en Historico/ANTES_ALCANCE_PARCIAL_MIGRACION_2026-10-08/. Sin publicación, pilotos o cambios de proyectos.
+
+Comprobación de alcance ampliado: 155 enlaces locales sin faltantes, cinco respaldos íntegros y bloques Markdown balanceados; diferencias sin errores de espacios. Revisión documental, no piloto ni prueba de conducta.
