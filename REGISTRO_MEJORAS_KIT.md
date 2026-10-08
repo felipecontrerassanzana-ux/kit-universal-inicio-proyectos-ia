@@ -65,3 +65,7 @@ Autorización humana para incorporar aprendizajes generales y crear commit local
 Brechas: estados de negocio/paquete/recepción mezclados; acción recomendada y autorizada indistintas; verificador ejecutado antes de riesgos; huellas de fuentes confundidas con integridad/semántica del paquete; copias completas sin rol de snapshot inequívoco. Cambio: reglas prácticas en módulo e iniciador, reutilizando matrices existentes. Utilidad: aprovechar paquetes existentes sin certificar migración por presencia/hashes. Esfuerzo documental acotado; validación de comprensión/conducta pendiente. Cuatro originales preservadosSHA-256. Estado preparado para commit local; no publicación ni retoma/adopción en proyectos.
 
 Autorizaciones de este lote: documentación y commit local en kit. GitHub/main fueron autorizados para lote2.5.0 ya publicado; no se extiende ese acto retrospectivamente a este ajuste. Publicación de2.5.1 y adopción en proyectos son pasos posteriores con alcance propio.
+
+## Precisión MK-015 — selección/cobertura y recorrido, 2026-10-08
+
+Felipe autoriza integrar recorrido y precisiones: inventario elegido, selección de proyectos, cobertura completa/parcial, coordinador existente condicionado, diagnóstico, piloto opcional, preparación, recepción autorizada y extensión por prioridad. Destino no bloquea inventario neutral; cierre por objeto acordado. Cinco originales preservados; tablas/iniciador/manual correlacionados. Ajuste documental sobre2.5.1, sin proyectos/paquetes modificados, pilotos o publicación. No nuevo expediente obligatorio.

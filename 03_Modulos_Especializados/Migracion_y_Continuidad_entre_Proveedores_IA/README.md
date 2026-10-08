@@ -10,13 +10,13 @@ Definir proyectos incluidos, origen/destino, responsable, propósito, primer res
 
 ## Secuencia y resultados proporcionales
 
-1. Inventariar los proyectos incluidos y paquetes existentes sin mover originales. Fecha de preparación y fecha de comparación distintas; conciliar proyectos nuevos, ausencias, cambios y dependencias. Una ausencia puede ser temporal, deliberada o desconocida: registrar fundamento humano o evidencia, no inferirlo del nombre.
+1. Delimitar carpeta contenedora o lista elegida; inventariar posibles proyectos y paquetes sin asumir que cada carpeta es proyecto. Registrar incluidos, excluidos y pendientes, y cobertura completa/parcial por proyecto. Inventariar no autoriza modificar ni transferir. Reutilizar coordinador si existe, conciliando su índice con el universo elegido; no crearlo obligatoriamente. Fecha de preparación y fecha de comparación distintas; conciliar proyectos nuevos, ausencias, cambios y dependencias. Una ausencia puede ser temporal, deliberada o desconocida: registrar fundamento humano o evidencia, no inferirlo del nombre.
 2. Diagnosticar cada paquete contra sus fuentes responsables: propósito, estado, instrucciones, decisiones, autorizaciones, riesgos, datos, evidencia, versiones, cambios locales y siguiente paso. Un índice global no acredita estados de los proyectos. Reutilizar resultados válidos, corregir desfases dentro del alcance y preservar historia.
-3. Identificar producto/aplicación/modalidad de destino, versión y entorno. Verificar capacidades disponibles mediante documentación oficial y comprobación autorizada: archivos locales o subidos, referencias/importaciones, persistencia, lectura visual, ejecución, conectores y permisos. Declarar no probado cuando no se pueda comprobar. El nombre de un proveedor no identifica estas capacidades.
+3. Identificar producto/aplicación/modalidad de destino, versión y entorno cuando sea necesario adaptar o validar. Puede quedar pendiente durante inventario y diagnóstico neutral. Verificar capacidades disponibles mediante documentación oficial y comprobación autorizada: archivos locales o subidos, referencias/importaciones, persistencia, lectura visual, ejecución, conectores y permisos. Declarar no probado cuando no se pueda comprobar. El nombre de un proveedor no identifica estas capacidades.
 4. Preparar correspondencia de instrucciones: regla neutral y fuente responsable → mecanismo de destino → efecto conservado → diferencia/limitación → comprobación. No traducir nombres de herramientas como si fueran compatibles ni suponer que AGENTS.md, CLAUDE.md, memoria automática o instrucciones de proyecto se cargan igual. No generar archivos específicos si el destino ya lee la fuente única; si requiere adaptador, mantenerlo breve y enlazado, sin otra memoria editable.
 5. Organizar recepción por capas: entrada breve con estado/autoridad/orden de lectura; documentos responsables; historial íntegro y evidencias accesibles según necesidad. No resumir como sustitución del expediente ni cargar todo automáticamente. Si el destino no accede a enlaces locales, proponer una exportación o copia controlada con origen/versión/fecha y procedimiento de actualización; identificarla como snapshot, no fuente vigente independiente.
 6. Revisar datos y derechos antes de transferir. Excluir secretos y contenido no autorizado; no pegar credenciales en prompts. La autorización para leer una carpeta no autoriza subirla a un tercero. Revisar alcance y políticas oficiales pertinentes del producto/cuenta si se acuerda transferencia; no prometer privacidad o retención por el nombre del proveedor. Mantener exclusiones y motivo sin exponer datos sensibles.
-7. Ejecutar recepción piloto en el destino solo con acceso y alcance autorizados. Antes de modificar el proyecto, la IA receptora debe identificar fuentes/localizadores, decisiones/propuestas, estado/pausa, límites y siguiente acción. Contrastar su respuesta con el corte: una declaración de «entendido» no acredita comprensión. No pedir que implemente para probar recepción.
+7. Proponer un piloto cuando reduzca incertidumbre: proyecto representativo, de riesgo acotado y documentación suficiente. No es requisito de toda migración. Ejecutar recepción en destino solo si está identificado y hay acceso y alcance autorizados. Antes de modificar el proyecto, la IA receptora debe identificar fuentes/localizadores, decisiones/propuestas, estado/pausa, límites y siguiente acción. Contrastar su respuesta con el corte: una declaración de «entendido» no acredita comprensión. No pedir que implemente para probar recepción.
 8. Corregir discrepancias y repetir lo afectado. Registrar recepción preparada, comprobada o aceptada con evidencia y responsable. La aceptación del traspaso no aprueba diseño ni retoma proyectos. Escalar a otros proyectos por riesgo/dependencia y aprendizaje del piloto, no por copia ciega.
 9. Cerrar la unidad acordada con pendientes transferidos y recuperación. Preservar originales, cambios/adaptadores identificados y punto de reversión; no borrar cuentas, paquetes o archivos del origen por completar el traspaso. Registrar próximo paso exacto y autoridad necesaria.
 
@@ -30,7 +30,7 @@ Definir proyectos incluidos, origen/destino, responsable, propósito, primer res
 |---|---|---|---|---|
 | Permisos, pausa y lectura | Ubicación vigente | Con fundamento | No cambia autoridad humana | Evidencia o pendiente |
 
-| Proyecto | Corte de origen | Paquete y fecha | Estado de migración | Pendiente/responsable | Próximo paso autorizado |
+| Proyecto / selección | Corte de origen | Paquete y fecha | Estado del paquete/recepción | Cobertura / exclusiones / dependencias | Pendiente/responsable / próximo paso |
 |---|---|---|---|---|---|
 | Identidad única | Activo/pausado/cerrado según fuente | Rutas/versiones | Preparado/comprobado/aceptado | No mezclar estados de negocio | Transferir no es retomar |
 
@@ -134,3 +134,31 @@ Los resultados deben decir qué se comprobó: por ejemplo, fuentes presentes y h
 Documentos completos incorporados al paquete son snapshots fechados, no otra memoria vigente. Cada derivado remite a fuente/corte/localizador y declara cobertura. Ante cambio de fuente, actualizar los derivados afectados con permiso; no mantener dos copias editables responsables del mismo estado. El historial íntegro sigue accesible por capas sin convertir toda lectura en un monolito obligatorio.
 
 Acuse de recepción: fuentes leídas/no accesibles, resultados reales de controles, estado/pausa, aprobaciones/propuestas, límites y próxima acción permitida. El acuse no acepta automáticamente el paquete ni retoma el proyecto. Probar primero un alcance delimitado; ampliar después según riesgos/dependencias y resultados, no por copiar la estructura de otro caso.
+
+## Recorrido por proyectos y cobertura seleccionada
+
+Este recorrido concreta la secuencia anterior; no es otro procedimiento obligatorio ni exige todos los resultados en una sola autorización.
+
+1. Delimitar e inventariar carpetas elegidas: universo observado, posibles proyectos, fuentes y paquetes existentes. Confirmar identidad con evidencia; registrar desconocidos.
+2. Seleccionar incluidos/excluidos/pendientes y cobertura completa o parcial de cada proyecto. Indicar qué documentos, datos, código/configuración u otros componentes se consideran; no incluirlos todos por defecto.
+3. Revisar coordinador si existe: conciliar índice y proyectos creados después del corte; conservar exclusiones justificadas. Sin coordinador, trabajar en el paquete/registro apropiado; proponer uno solo si escala/dependencias lo justifican.
+4. Diagnosticar paquetes frente a fuentes vivas: versiones, autoridad, decisiones, permisos, evidencia, pendientes y diferencias. Revisar dependencias externas o excluidas sin extender acceso por inferencia.
+5. Proponer piloto si resulta útil para reducir incertidumbre. Acordar objeto, criterio y responsable; destino no necesario para inventario, sí para adaptación específica/recepción real.
+6. Preparar dentro del permiso: reutilizar ubicación de traspaso existente; un archivo con secciones para alcance pequeño, varios si complejidad lo justifica. Identificar fuentes responsables, snapshot, límites y recuperación.
+7. Validar recepción si hay destino/acceso/autorización. Comprensión documental y capacidades operativas tienen alcance y evidencia distintos.
+8. Ajustar y extender a proyectos seleccionados por prioridad, dependencias y resultados. No actualizar todas las carpetas automáticamente ni retomar proyectos por transferencia.
+
+Resultado inicial candidato: inventario del universo elegido y diagnóstico de cobertura. Piloto comprobado es resultado posterior acordado, no promesa de recepción inicial. Migración parcial puede cerrarse cuando cumple cobertura/criterios acordados y deja pendientes con efecto/responsable; no exige trasladar todo.
+
+| Campo de alcance | Registro en índice/plan existente |
+|---|---|
+| Universo | Carpeta contenedora o lista y límites de acceso |
+| Selección | Incluido/excluido/pendiente, fundamento y responsable |
+| Cobertura | Completa/parcial según objeto definido; componentes incluidos |
+| Exclusiones | Lo que permanece en origen y fundamento |
+| Dependencias | Relación necesaria, acceso autorizado y efecto de omitirla |
+| Destino | Pendiente o producto/modalidad/versión confirmados |
+| Acción | Inventario/análisis/preparación/copia/transferencia/prueba y permiso aplicable |
+| Cierre | Criterios acordados por cobertura, evidencia y pendientes transferidos |
+
+Cobertura completa significa completa respecto del objeto acordado; no licencia para copiar secretos, credenciales, datos ajenos o todas las carpetas. Mantener un corte compatible al cambiar selección/cobertura/destino y revisar únicamente artefactos afectados.

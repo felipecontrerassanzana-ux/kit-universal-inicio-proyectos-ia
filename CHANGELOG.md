@@ -206,3 +206,7 @@ Validación2.5.1: 155 enlaces locales sin rutas faltantes, seis respaldos ínteg
 Ampliación del ajuste2.5.1 autorizada: controles aprendidos de prearmados (estados/autoridad, script antes de ejecución, integridad por nivel, fuente viva/snapshot/derivado y acuse). MK-015 registra fundamento y límites sin datos de casos. Conservados cuatro originales en Historico/ANTES_APRENDIZAJES_TRASPASO_2026-10-08/. El lote reúne correcciones previas autorizadas y estos aprendizajes para commit local; sin publicación ni adopción en proyectos.
 
 Control2.5.1 para commit local: 155 enlaces sin destinos faltantes, bloques cercados balanceados, cuatro nuevos respaldos íntegros y revisión de diferencias sin errores de espacios. No scripts de proyectos ejecutados, pilotos, consultas remotas nuevas o pruebas operativas. Estado: preparado y autorizado para commit local.
+
+Ampliación autorizada del ajuste2.5.1: universo elegido, selección y cobertura completa/parcial por proyecto, exclusiones/dependencias, coordinador condicionado, destino pendiente en inventario y piloto opcional. Integrado recorrido de ocho pasos y resultado inicial de inventario/diagnóstico, sin prometer piloto. Cinco originales preservados en Historico/ANTES_ALCANCE_PARCIAL_MIGRACION_2026-10-08/. Sin publicación, pilotos o cambios de proyectos.
+
+Comprobación de alcance ampliado: 155 enlaces locales sin faltantes, cinco respaldos íntegros y bloques Markdown balanceados; diferencias sin errores de espacios. Revisión documental, no piloto ni prueba de conducta.
