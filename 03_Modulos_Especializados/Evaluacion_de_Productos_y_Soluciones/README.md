@@ -30,6 +30,30 @@ Una evaluación trazable que permita distinguir qué resuelve cada alternativa, 
 - Si hay importación, separar producto, flete, seguro si corresponde, tributos aplicables y cargos. Comprobar el régimen vigente para el caso concreto, sin fijar tasas universales ni duplicar impuestos ya cobrados.
 - Compra, contratación, publicación, conexión de cuentas o intervención de equipos y redes requieren autorización propia. La evaluación no las ejecuta ni las autoriza.
 
+## Equivalencia de soluciones y decisión condicionada
+
+Antes de comparar, acordar base de uso: tarea, capacidad útil requerida, contexto, restricciones y criterios obligatorios. Cuando se incluya costo, mantener moneda, período, impuestos informados, configuración y condiciones comerciales comparables, o explicar diferencias. No igualar cantidades de componentes como sustituto de igualar el resultado necesario; dos configuraciones pueden usar piezas distintas y cumplir el mismo alcance.
+
+Clasificar cada alternativa respecto de la base acordada, con fundamento:
+
+| Situación | Tratamiento de comparación | Efecto sobre selección |
+|---|---|---|
+| Cubre requisitos necesarios con evidencia suficiente para el encargo | Comparar preferencias, costos y límites pertinentes | Puede recomendarse dentro del nivel realmente comprobado |
+| Omite un requisito obligatorio | Mostrar brecha; identificar qué complemento/cambio requeriría y si está permitido | No presentarla como equivalente ni ganadora por menor subtotal |
+| Requisito esencial o compatibilidad del conjunto pendientes | Identificar evidencia/documentación o prueba faltante | Mantener recomendación condicionada; no afirmar conjunto verificado |
+| Mayor capacidad u opcionales que no se necesitan | Separar ventaja candidata y costo/dependencia adicional | No considerarlos beneficio obligatorio ni multiplicarlos sin necesidad |
+| Alcance o condiciones comerciales diferentes | Normalizar si puede hacerse con datos legítimos; si no, declarar diferencia | Evitar conclusión directa de mejor precio o desempeño |
+
+Una corrección de configuración modifica comparación, presupuesto, operación y recomendación solo donde corresponda. Aplicar [impacto de cambios](../../02_Metodos_Transversales/Organizacion_y_Trazabilidad/ORGANIZACION_CONTENIDOS_Y_CONTINUIDAD.md); no adoptar el complemento ni contratarlo por incluirlo en el análisis.
+
+## Incertidumbre que puede modificar la recomendación
+
+Reutilizar la [comparación de alternativas](../../02_Metodos_Transversales/Comparacion_de_Alternativas/COMPARACION_DE_ALTERNATIVAS.md). Identificar los pocos factores materiales que pueden cambiar elección o viabilidad: requisito de uso no confirmado, compatibilidad, dependencia de servicio, precio/costo parcial o condición de mantenimiento, según el encargo. Para cada uno registrar evidencia, efecto, comprobación útil, responsable y condición de decisión. No abrir investigaciones sobre todos los factores posibles.
+
+Distinguir recomendación condicionada de decisión aprobada. Una declaración de compatibilidad con una pieza no acredita todo el conjunto. Si una condición esencial permanece desconocida, explicar qué puede recomendarse documentalmente y qué elección no puede cerrarse. No asignar una confianza porcentual sin método y datos; no resolver la incertidumbre omitiéndola del resumen.
+
+Ejemplo sintético: A muestra un subtotal menor, pero no incluye un componente obligatorio; B cubre el alcance documentado. A no es equivalente hasta identificar complemento, compatibilidad y costo pertinente. Si ese costo no existe, mantenerlo parcial y describir qué dato podría cambiar la recomendación; no completar con cero ni concluir que B es siempre superior. Investigación o ensayo posteriores conservan autorización propia.
+
 ## Recursos seleccionables
 
 - [Ficha de producto y evidencia](../../04_Recursos_Reutilizables/Plantillas/07_FICHA_PRODUCTO_Y_EVIDENCIA.md).

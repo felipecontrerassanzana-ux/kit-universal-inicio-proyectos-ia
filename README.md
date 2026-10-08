@@ -6,7 +6,7 @@ El kit ayuda a convertir una idea o una carpeta de antecedentes en un proyecto d
 
 Se puede utilizar en trabajos documentales, investigaciones, evaluación de soluciones, sitios y portales, análisis de procesos e intervenciones técnicas. Cada proyecto selecciona las herramientas que necesita; la metodología no obliga a usar una tecnología, una plataforma ni todos los módulos.
 
-**Versión metodológica: 2.5.9 · Fecha: 2026-10-08 · Repositorio privado.**
+**Versión metodológica: 2.5.10 · Fecha: 2026-10-08 · Repositorio privado.**
 
 [Manual de usuario](MANUAL_USUARIO.md) · [Comenzar un proyecto](00_INICIADOR_PARA_ORQUESTADOR.md) · [Elegir módulos](03_Modulos_Especializados/README.md) · [Ver plantillas](04_Recursos_Reutilizables/Plantillas/README.md) · [Consultar cambios](CHANGELOG.md)
 
@@ -215,6 +215,6 @@ El [módulo opcional](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Pr
 
 ## Estado y versión vigentes de la biblioteca
 
-Corte metodológico vigente: **2.5.9 local · 2026-10-08**. Segundo bloque autorizado: suficiencia de investigación, impacto de cambios, argumentos/contradicciones y correspondencia de exportaciones; plantillas seleccionables alineadas. Registro en commit local autorizado, publicación pendiente. Unidades previas: 2.5.7 en 459224e y 2.5.8 en 3e8d484. Base remota conocida 2.5.6 integrada mediante [PR10](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/10), commit 049a667e0ed29df9b3045cf4b64b6bc5678e454c. [Memoria del kit](MEMORIA_PERSISTENTE_KIT.md) y registros conservan fundamentos, cobertura y pendientes; sin adopción automática en proyectos.
+Corte metodológico vigente: **2.5.10 local · 2026-10-08**. Tercer bloque autorizado: equivalencia de alternativas, requisitos necesarios e incertidumbre que puede cambiar recomendaciones; método común, módulo de evaluación y fichas pertinentes alineados. Registro en commit local autorizado, publicación pendiente. Unidades previas 2.5.7/8/9: 459224e, 3e8d484 y 450b884. Base remota conocida 2.5.6 integrada mediante [PR10](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/10), commit 049a667e0ed29df9b3045cf4b64b6bc5678e454c. [Memoria del kit](MEMORIA_PERSISTENTE_KIT.md) y registros conservan fundamentos, cobertura y pendientes; sin adopción automática en proyectos.
 
 Los [criterios de estado del proyecto](01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md) son universales. Adopción y recepción no pausan, cierran ni reactivan proyectos. El módulo de migración añade dimensiones particulares de traspaso/paquete. Esta actualización no aplica cambios ni adopción automática en proyectos.

@@ -1,5 +1,11 @@
 # Cambios del kit
 
+## 2026-10-08 — v2.5.10 — incertidumbre y equivalencia de soluciones
+
+Tercer bloque autorizado C-08/C-09: comparar por base de uso, requisitos necesarios y evidencia; distinguir alternativas incompletas o no equivalentes; expresar condiciones que pueden cambiar recomendación sin puntuaciones/probabilidades inventadas. Método de comparación y módulo de evaluación ampliados; fichas 07/08 alineadas, 09 mantenida tras contraste. C-01/C-05 avanzan en alcance definido. Nueve originales preservados; base anterior 450b884, commit local autorizado, publicación pendiente. No evaluación de productos reales, compra, ensayo ni cambios en proyectos usuarios.
+
+Comprobación MK-025, 2026-10-08: 202 enlaces locales con destino, bloques Markdown equilibrados, nueve originales SHA-256 íntegros y diferencias sin errores de espacios. Secciones anteriores conservadas y versión 2.5.10 alineada en entradas. Contraste editorial de casos sintéticos: requisito pendiente no se compensa con menos pasos; subtotal sin componente obligatorio no es equivalente; condición de cambio no autoriza compra/ensayo; dato desconocido no se convierte en cero o probabilidad inventada. No se probaron productos, presupuestos reales, comprensión con personas ni eficacia de recomendaciones.
+
 ## 2026-10-08 — v2.5.9 — suficiencia y continuidad de entrega
 
 Segundo bloque autorizado: salidas de investigación con dependencia/criterio, tratamiento de contradicciones y paso de fuentes a argumentos, impacto de cambios con evidencia vigente/histórica y control de derivados/exportaciones. Plantillas 01/02/06 ampliadas proporcionalmente; índice de recursos explica selección y cierre. Contraste de diez plantillas sin cambios innecesarios en las demás. C-03/04/06/07 aplicadas documentalmente; C-01/C-05 parciales; recepción real pendiente. Trece originales preservados, commit local autorizado y publicación pendiente. Base local anterior 3e8d484; sin cambios en proyectos usuarios.

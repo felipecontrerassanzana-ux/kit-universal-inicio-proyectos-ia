@@ -1,6 +1,6 @@
 # Registro de mejoras del kit
 
-Corte vigente: 2026-10-08 · kit 2.5.9 local, segundo bloque documental aplicado con commit local autorizado. Unidades previas 459224e (2.5.7) y 3e8d484 (2.5.8); base remota conocida 2.5.6 en PR10. Publicación pendiente, sin adopción ni intervención de proyectos. Entradas anteriores conservan su estado histórico; actualización de cartera en MK-024.
+Corte vigente: 2026-10-08 · kit 2.5.10 local, tercer bloque documental con commit local autorizado. Unidades previas 459224e (2.5.7), 3e8d484 (2.5.8), 450b884 (2.5.9); base remota conocida 2.5.6 en PR10. Publicación pendiente, sin adopción ni intervención de proyectos. Cartera actualizada por MK-025; entradas previas conservan su corte histórico.
 
 ## Antecedente íntegro del paquete2.4.13
 
@@ -208,3 +208,21 @@ Estado actualizado: C-03/C-04/C-06/C-07 aplicadas documentalmente; C-05 parcial 
 Trece originales íntegros preservados en Historico/ANTES_SUFICIENCIA_Y_ENTREGA_2_5_9_2026-10-08/ con manifest SHA-256. Registro en commit local autorizado; sin publicación, creación de expedientes de usuarios, renderizado o recepción real.
 
 Comprobación MK-024, 2026-10-08: 200 enlaces locales con destino, bloques Markdown equilibrados, trece originales SHA-256 íntegros y diferencias sin errores de espacios. Secciones previas de métodos/guía/plantillas conservadas y versión 2.5.9 alineada en entradas. Contraste editorial de ejemplos: referentes repetidos no acreditan eficacia; presentación sin evidencia no acredita aprobación; cambio documental no actualiza HTML por inferencia; PDF anterior no se entrega como derivado del corte nuevo. Revisión textual de reglas y referencias, sin renderizado, pruebas con personas ni recepción en otra IA.
+
+## MK-025 — incertidumbre y equivalencia de alternativas, 2026-10-08
+
+Autoridad: permiso de mejoras/commits locales y «continua». Bloque C-08/C-09, método transversal pertinente, ejemplos C-05 y contraste C-01. Alcance: método de comparación, README de evaluación, plantillas 07/08 y 09 leídas íntegramente, además de reglas de mantenimiento. No investigación comercial, normativa ni prueba de productos.
+
+| Documento / localizador | Base y brecha comprobadas | Tratamiento |
+|---|---|---|
+| Comparación / secuencia 1–5 | Ya separa evidencia/pesos; no concreta requisito necesario pendiente frente a preferencia | Añadir filtro por requisitos y condiciones cualitativas de cambio, sin ranking obligatorio |
+| Evaluación / Secuencia 3/5/6; Controles de coherencia | Ya compara configuración y costo completos; faltaba clasificación operativa de alternativas no equivalentes y factores que cambian elección | Añadir equivalencia por uso/alcance/nivel de evidencia e incertidumbre material, conservando permiso separado de compra/ensayo |
+| Ficha 07 / Evaluación | Ya separa hechos/declaraciones; faltaban condición de selección y efecto del requisito pendiente | Añadir campos seleccionables, enlazados a comparación/configuración vigente |
+| Ficha 08 / Componentes y equivalencia; Costo y selección | Ya hay diferencias y límites, sin base acordada o condición explícita de cambio | Añadir base y recomendación condicionada, sin duplicar presupuesto |
+| Ficha 09 / Vista de alternativas; Factores de costo | Ya separa total parcial, opcionales, condiciones y pérdida de capacidad | Mantener sin modificaciones ni repetir sensibilidad en otro registro |
+
+Estado: C-08/C-09 aplicadas documentalmente; C-05 ampliada con ejemplos neutrales de requisito pendiente y subtotal incompleto; C-01 avanza en estas guías/fichas, mantiene pendiente cobertura web/procesos/técnica. La revisión no acredita mejor selección con personas ni resultados comerciales. C-10–15 y recepción real C-17 siguen pendientes de su unidad pertinente.
+
+Nueve originales íntegros en Historico/ANTES_INCERTIDUMBRE_Y_EQUIVALENCIA_2_5_10_2026-10-08/ con manifest SHA-256. Método neutral, registro local autorizado; sin publicar ni escribir en proyectos usuarios.
+
+Comprobación MK-025, 2026-10-08: 202 enlaces locales con destino, bloques Markdown equilibrados, nueve originales SHA-256 íntegros y diferencias sin errores de espacios. Secciones anteriores conservadas y versión 2.5.10 alineada en entradas. Contraste editorial de casos sintéticos: requisito pendiente no se compensa con menos pasos; subtotal sin componente obligatorio no es equivalente; condición de cambio no autoriza compra/ensayo; dato desconocido no se convierte en cero o probabilidad inventada. No se probaron productos, presupuestos reales, comprensión con personas ni eficacia de recomendaciones.

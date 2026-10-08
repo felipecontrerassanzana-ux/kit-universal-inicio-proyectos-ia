@@ -10,6 +10,12 @@ Nombre comprensible / ID: [ ] · versión: [ ] · estado: [ ] · requisitos de o
 
 Capacidad útil o alcance: [ ]. Condiciones de uso: [ ]. Instalación y mantenimiento necesarios: [ ]. Diferencias frente a alternativas y efecto en la comparación: [ ].
 
+## Base de comparación y condiciones de recomendación
+
+Base acordada de uso / requisitos obligatorios / contexto: [ ]. Alternativa comparable y versión: [ ]. Nivel de evidencia disponible por alternativa: [ ]. Diferencias de capacidad útil, alcance o condiciones y su efecto: [ ]. Complementos necesarios, compatibilidad y costo pendientes: [ ]. Enlazar presupuesto existente; no repetir precios aquí.
+
+Factor material de incertidumbre: [ ]. Dato observado/declarado/supuesto/estimado y fuente: [ ]. Condición para mantener o cambiar recomendación: [ ]. Comprobación útil y responsable: [ ]. Estado de selección y autoridad, si existe: [ ]. Si el análisis ya registra estas condiciones, enlazarlo en vez de copiarlo. No exigir rangos o puntuación; incumplir requisito obligatorio no se compensa con ventajas optativas.
+
 ## Operación
 
 Acción del usuario e interfaz: [ ]. Qué ocurre automáticamente: [ ]. Origen, procesamiento y destino: [ ]. Operaciones que dependen de proveedor, red, cuenta o licencia: [ ].
