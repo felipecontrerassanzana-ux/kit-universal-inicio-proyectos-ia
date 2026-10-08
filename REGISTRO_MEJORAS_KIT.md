@@ -1,6 +1,6 @@
 # Registro de mejoras del kit
 
-Corte vigente: 2026-10-08 · kit 2.5.14 local, revisión documental delimitada concluida y registrada por bloques; consolidación con commit local autorizado. Unidad anterior ba7b18d (2.5.13); base remota conocida 2.5.6 en PR10. Publicación y recepción real pendientes. Estado vigente de cartera en MK-029; no aceptación global, adopción ni intervención de proyectos.
+Corte vigente: 2026-10-08 · kit 2.5.14 local, revisión documental delimitada concluida y registrada por bloques; consolidación con commit local autorizado. Unidad anterior ba7b18d (2.5.13); base remota conocida 2.5.6 en PR10. Publicación de rama autorizada y en preparación; integración en main y recepción real pendientes. Estado vigente de cartera en MK-029; no aceptación global, adopción ni intervención de proyectos.
 
 ## Antecedente íntegro del paquete2.4.13
 
@@ -315,3 +315,7 @@ Exclusiones: guías/métodos no seleccionados, auditoría completa de perfiles d
 Diez originales íntegros en Historico/ANTES_CONSOLIDACION_DOCUMENTAL_2_5_14_2026-10-08/ con manifest SHA-256. Próximo paso recomendado: definir una recepción piloto acotada; preparar publicación cuando se autorice. No seguir ampliando reglas por llenar la biblioteca.
 
 Comprobación final MK-029, 2026-10-08: 211 enlaces locales con destino, bloques Markdown equilibrados y diferencias sin errores de espacios. Diez originales íntegros del cierre y 98 respaldos SHA-256 verificados en once lotes 2.5.7–14. Regla esencial comprobada dentro de 00, ambos bloques 01 y plantilla AGENTS; versiones de README/manual/MP alineadas, cierre del manual al final. Contraste de estado/cobertura/autoridad/prioridad/próximo paso; cartera consolidada sin eliminar sus antecedentes. Verificación documental, sin fragmentos internos nuevos, renderizado, comprensión con personas, ejecución técnica o recepción real en otra IA.
+
+## Publicación autorizada del lote 2.5.7–14 — 2026-10-08
+
+Felipe indica «publica»: subir rama y abrir solicitud de revisión según CONTRIBUTING; integración en main pendiente. Consolidación local 02b1cc4, ocho commits documentales y 40 archivos Markdown frente a origin/main. Remoto privado y main 049a667 comprobados mediante GitHub/Git; sin solicitudes abiertas al preparar. No código técnico modificado, proyectos usuarios, Historico, secretos ni logs incluidos. Cuatro originales previos a esta publicación preservados en Historico/ANTES_PUBLICACION_2_5_14_2026-10-08/ con SHA-256. Resultado remoto se registra tras comprobarlo.
