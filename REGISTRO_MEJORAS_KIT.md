@@ -1,6 +1,6 @@
 # Registro de mejoras del kit
 
-Corte vigente: 2026-10-08 · kit 2.5.8 local, primer bloque de mejoras documentales aplicado con registro en commit local autorizado. Unidad 2.5.7 registrada en 459224e; base remota conocida 2.5.6 integrada por PR10 (049a667). Publicación nueva pendiente. Las notas anteriores conservan su fecha y alcance históricos; no adopción ni cambios automáticos en proyectos.
+Corte vigente: 2026-10-08 · kit 2.5.9 local, segundo bloque documental aplicado con commit local autorizado. Unidades previas 459224e (2.5.7) y 3e8d484 (2.5.8); base remota conocida 2.5.6 en PR10. Publicación pendiente, sin adopción ni intervención de proyectos. Entradas anteriores conservan su estado histórico; actualización de cartera en MK-024.
 
 ## Antecedente íntegro del paquete2.4.13
 
@@ -184,3 +184,27 @@ Estado actualizado de la cartera: **C-01 parcialmente revisada** (alcance anteri
 Archivos: índice común, módulo/iniciador de migración, componente 06, checklist 07, README/manual y registros/MP. Diez originales íntegros en Historico/ANTES_CIERRE_Y_LECTURA_PARCIAL_2_5_8_2026-10-08/. Commit local autorizado; sin publicación, transferencias, pruebas en destino o escritura en proyectos usuarios.
 
 Comprobación MK-023, 2026-10-08: 196 enlaces locales con destino, bloques Markdown equilibrados, diez originales SHA-256 íntegros y diferencias sin errores de espacios. Condición de cobertura real presente dentro de los bloques copiables 06 e iniciador. Contraste textual de casos sintéticos: PDF sin revisión visual conserva criterio pendiente; proyecto pausado con anexo inaccesible no permite inferir decisión/retoma; recurso decorativo excluido no bloquea objeto textual; destino no disponible permite cerrar preparación acordada, no recepción real. Son comprobaciones editoriales de las reglas, no ejecución de piloto, revisión visual ni prueba de conducta.
+
+## MK-024 — suficiencia, impacto y entrega documental, 2026-10-08
+
+Autoridad: permiso persistente de comenzar mejoras/commits y posterior «continua». Segundo bloque C-03/C-04/C-06/C-07, ejemplos C-05 y contraste pertinente C-01. Regla y recursos existentes conservados: no añadir otro módulo, árbol, registro o plantilla.
+
+### Contraste y ajuste
+
+| Documento / localizador revisado | Base comprobada / brecha de aplicación | Tratamiento |
+|---|---|---|
+| Investigación / Comparación y suficiencia; De investigación a propuesta | Ya describe suficiencia, pero no desarrolla salidas y dependencia de la decisión | Añadir cierre/ampliación/transferencia/pendiente con criterio, consulta útil y ejemplo neutral |
+| Análisis de fuentes / Matriz de contraste; Históricos | Ya registra diferencias e incidentes; falta secuencia para distinguir contexto, autoridad y efecto | Añadir fuente → interpretación → consecuencia y tratamiento de contradicción sin decisión humana inferida |
+| Organización / Control de cambios; Corte de entrega | Ya enumera afectados; falta criterio concreto para conservar evidencia o revalidarla | Añadir preguntas por dependencia, válidos con fundamento y efecto de cambios no implementados |
+| Guía documental / Entrega y memoria; Coherencia entre archivos | Ya separa formato/aceptación; correspondencia de exportación poco desarrollada | Añadir fuente responsable, corte/fecha/cobertura, estado de derivado y revisión real |
+| Plantillas 01/02/06 | Cobertura/suficiencia/continuidad ya presentes; campos no concretaban los ajustes anteriores | Añadir campos proporcionales con enlaces y sin duplicar gobierno |
+| Plantillas 03/04/05 | Localizadores, estados, alcance y pruebas diferenciadas ya presentes | Mantener: sin omisión contradictoria que justifique copiar controles comunes |
+| Plantillas 07/08/09/10 | Evidencia, requisitos, costos y aceptación diferenciados; varios controles ya profundos | Mantener en este bloque; sensibilidad/equivalencia de recomendaciones siguen C-08/C-09 |
+
+Cobertura: lectura íntegra de tres métodos, guía documental y las diez plantillas Markdown con su índice; no auditoría de todos los módulos/código ni ejecución de archivos de otros formatos. C-01 avanza en este alcance, no queda cerrada para toda la biblioteca. Cambios neutrales sin afirmaciones nuevas sobre normativa, productos o proveedores.
+
+Estado actualizado: C-03/C-04/C-06/C-07 aplicadas documentalmente; C-05 parcial (ejemplos en investigación, análisis, cambios y exportaciones, no toda la biblioteca). C-02/C-16 conservan resultado MK-023; C-17 recepción real pendiente; C-08–15 continúan por profundizar. No llamar eficacia comprobada a ejemplos revisados por IA. Plantillas optativas y actualización solo dentro del permiso.
+
+Trece originales íntegros preservados en Historico/ANTES_SUFICIENCIA_Y_ENTREGA_2_5_9_2026-10-08/ con manifest SHA-256. Registro en commit local autorizado; sin publicación, creación de expedientes de usuarios, renderizado o recepción real.
+
+Comprobación MK-024, 2026-10-08: 200 enlaces locales con destino, bloques Markdown equilibrados, trece originales SHA-256 íntegros y diferencias sin errores de espacios. Secciones previas de métodos/guía/plantillas conservadas y versión 2.5.9 alineada en entradas. Contraste editorial de ejemplos: referentes repetidos no acreditan eficacia; presentación sin evidencia no acredita aprobación; cambio documental no actualiza HTML por inferencia; PDF anterior no se entrega como derivado del corte nuevo. Revisión textual de reglas y referencias, sin renderizado, pruebas con personas ni recepción en otra IA.

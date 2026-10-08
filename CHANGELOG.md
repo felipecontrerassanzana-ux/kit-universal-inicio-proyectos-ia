@@ -1,5 +1,11 @@
 # Cambios del kit
 
+## 2026-10-08 — v2.5.9 — suficiencia y continuidad de entrega
+
+Segundo bloque autorizado: salidas de investigación con dependencia/criterio, tratamiento de contradicciones y paso de fuentes a argumentos, impacto de cambios con evidencia vigente/histórica y control de derivados/exportaciones. Plantillas 01/02/06 ampliadas proporcionalmente; índice de recursos explica selección y cierre. Contraste de diez plantillas sin cambios innecesarios en las demás. C-03/04/06/07 aplicadas documentalmente; C-01/C-05 parciales; recepción real pendiente. Trece originales preservados, commit local autorizado y publicación pendiente. Base local anterior 3e8d484; sin cambios en proyectos usuarios.
+
+Comprobación MK-024, 2026-10-08: 200 enlaces locales con destino, bloques Markdown equilibrados, trece originales SHA-256 íntegros y diferencias sin errores de espacios. Secciones previas de métodos/guía/plantillas conservadas y versión 2.5.9 alineada en entradas. Contraste editorial de ejemplos: referentes repetidos no acreditan eficacia; presentación sin evidencia no acredita aprobación; cambio documental no actualiza HTML por inferencia; PDF anterior no se entrega como derivado del corte nuevo. Revisión textual de reglas y referencias, sin renderizado, pruebas con personas ni recepción en otra IA.
+
 ## 2026-10-08 — v2.5.8 — cierre por resultado y recepción parcial
 
 Primer bloque autorizado de mejoras: índice común concreta elaboración/comprobación/aceptación/entrega por resultado, pendientes y cambios de criterio. Migración v1.0.6 incorpora cobertura real de lectura, inaccesibles, pérdida de contexto y registro de piloto reutilizando MIG-T01–12. Condición esencial en bloques 06 e iniciador; checklist y entradas alineados. C-01 parcial; C-02/C-16 aplicadas documentalmente; C-17 preparación ampliada con recepción real pendiente. Diez originales íntegros respaldados; sin nuevas afirmaciones sobre plataformas, pruebas en destino ni cambios en proyectos. Registro local autorizado, publicación pendiente; base 2.5.7 en commit 459224e.

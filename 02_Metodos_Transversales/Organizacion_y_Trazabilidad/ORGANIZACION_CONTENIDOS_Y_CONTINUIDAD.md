@@ -86,6 +86,23 @@ En proyectos pequeños, añadir al registro existente una fila por cambio:
 
 Convertir correcciones recurrentes en aprendizaje verificable: problema observado → causa → regla preventiva → comprobación que lo detecta. Registrar el resultado de aplicar la regla antes de afirmar que evita el problema. Mantener aprendizajes específicos en el proyecto; incorporar al kit solo criterios generalizables, autorizados y sin nombres, cifras, archivos, capturas ni datos del caso. No convertir una preferencia particular en requisito universal.
 
+## Delimitar impacto y revalidar lo afectado
+
+Para un cambio material, partir del requisito, dato, decisión o fuente que cambió y recorrer dependencias relevantes: dónde se interpreta, representa, calcula o entrega. Registrar afectados y, cuando haya duda razonable, lo que permanece válido con fundamento. No repetir todas las pruebas ni afirmar conciliación del conjunto por editar un archivo.
+
+| Dependencia revisada | Pregunta de impacto | Tratamiento proporcional |
+|---|---|---|
+| Fuente o dato | ¿Cambió origen, cobertura, valor o vigencia? | Preservar corte/localizador; revisar conclusiones dependientes |
+| Análisis o requisito | ¿Cambió el fundamento, alternativa o criterio acordado? | Conciliar propuesta/decisión y mantener aprobación pendiente si corresponde |
+| Modelo, contenido o cálculo | ¿Usa el elemento cambiado, directa o indirectamente? | Actualizar lo afectado o declarar desfase; verificar unidades, relaciones y resultados pertinentes |
+| Evidencia previa | ¿Aún representa el objeto y condiciones revisados? | Conservar como válida para alcance delimitado, histórica o pendiente de revalidación; no borrar fallo |
+| Exportación o entrega | ¿Deriva del corte corregido? | Regenerar solo si autorizado y comprobar formato; identificar lo todavía no actualizado |
+| Entradas y gobierno | ¿Permiten encontrar el corte y próximo paso correctos? | Conciliar versiones, referencias, autoridad y pendientes |
+
+Distinguir evidencia inválida para la conclusión actual de evidencia histórica auténtica. Un cambio editorial que no altera criterio ni artefacto puede conservar una prueba operativa previa; un cambio de configuración puede exigir repetirla. Explicar la relación en lugar de decidir por antigüedad solamente. Completar estas preguntas en la fila de cambio existente o [ficha de continuidad](../../04_Recursos_Reutilizables/Plantillas/06_CONTENIDO_RECURSOS_Y_COHERENCIA.md), sin activar otra tabla por rutina.
+
+Ejemplo sintético: corregir una etiqueta en un mapa no acredita actualizar el HTML que la reproduce. Si el encargo solo permite documentación, dejar la representación desfasada y su efecto visible; no implementarla para completar el registro.
+
 ## Checkpoints, trazabilidad y nivel de evidencia
 
 Dentro de la autorización de escritura, no esperar al cierre para persistir una aprobación, alternativa descartada con fundamento, causa raíz, contradicción, cambio de alcance o unidad verificable terminada. Antes de cambiar de tema o comenzar una intervención extensa, dejar objetivo, autorización, criterio de aceptación y próximo paso en los registros existentes. Después de cada hito comprobar que otra persona pueda continuar sin el chat.

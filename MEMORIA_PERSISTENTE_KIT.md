@@ -2,17 +2,17 @@
 
 ## Corte vigente — 2026-10-08
 
-**Kit Universal de Inicio de Proyectos con IA · versión local 2.5.8 · mantenimiento documental en curso.** La unidad 2.5.7 quedó registrada en commit local 459224e. El primer bloque 2.5.8 está aplicado documentalmente con registro local autorizado; publicación pendiente. Felipe autoriza comenzar mejoras por bloques. Recepción real, transferencias y pruebas operativas no están habilitadas por ese permiso.
+**Kit Universal de Inicio de Proyectos con IA · versión local 2.5.9 · mantenimiento documental en curso.** La unidad 2.5.7 quedó registrada en commit local 459224e. El primer bloque 2.5.8 quedó registrado en 3e8d484. Segundo bloque 2.5.9 aplicado documentalmente con commit local autorizado; publicación pendiente. Felipe autoriza comenzar mejoras por bloques. Recepción real, transferencias y pruebas operativas no están habilitadas por ese permiso.
 
 Esta memoria permite retomar el mantenimiento del kit sin reconstruir el chat. Resume el estado vigente y remite a fuentes responsables: no reemplaza métodos, decisiones fundamentadas, historial ni evidencia. No es la memoria de un proyecto usuario del kit ni la plantilla del componente 04.
 
 | Elemento | Estado comprobado o fuente |
 |---|---|
-| Contenido local | 2.5.8, cierre por resultado y lectura parcial; conserva edición, memoria y cartera |
+| Contenido local | 2.5.9, suficiencia, impacto, argumentos/contradicciones y exportaciones; conserva cierre/recepción y memoria |
 | Rama de trabajo | `edicion-continuidad-2.5.7` |
 | Base integrada | 2.5.6; commit de integración `049a667e0ed29df9b3045cf4b64b6bc5678e454c` |
 | Publicación conocida | 2.5.6 integrada mediante [PR10](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/10), según comprobación del lote anterior; no nueva consulta remota en esta tarea |
-| Registro local | MK-020/021/022 en 459224e; MK-023 unidad 2.5.8 con commit autorizado; no integrada en main |
+| Registro local | 2.5.7 en 459224e; 2.5.8 en 3e8d484; MK-024 unidad 2.5.9 con commit autorizado; sin integración nueva en main |
 | Adopción en proyectos | Independiente; este lote no modifica ni reactiva proyectos |
 
 ## Propósito, alcance y autoridad
@@ -42,7 +42,7 @@ Git conserva revisiones registradas, pero no sustituye el registro de permisos h
 | Recorrido transversal, estados y capacidades | Base 2.5.6 integrada; MK-016–019 y precisión de capacidades en registro/changelog | Seleccionar por encargo; reutilizar comprobación inicial y revisar diferencias por cambios, fallos o necesidad no cubierta |
 | Edición y continuidad documental | MK-020 preparada en 2.5.7 local | Mantener hilo dentro y entre documentos; integrar cambios, revisar crecimiento y preservar fundamentos sin imponer formatos |
 | Memoria propia del kit | MK-021 autorizada y preparada en este archivo | Concentrar corte operativo y retoma aquí, sin duplicar el historial de mejoras |
-| Cartera de mejoras | MK-022 y actualización MK-023: C-01 revisión parcial, C-02/C-16 aplicadas documentalmente, C-17 preparación reforzada/recepción pendiente, C-18 mantenimiento | Completar contraste pertinente y profundizaciones P2 sin declarar toda la biblioteca afinada |
+| Cartera de mejoras | MK-022 actualizada por MK-023/024: C-02/03/04/06/07/16 aplicadas documentalmente; C-01/C-05 parciales; C-17 preparación/recepción pendiente; C-18 mantenimiento | Completar contraste pertinente y profundizaciones P2 sin declarar toda la biblioteca afinada |
 | Relación con proyectos usuarios | Sin adopción o modificaciones por este lote | Cualquier revisión/adopción se delimita por proyecto; conservar sus pausas |
 
 El manual conserva sus 21 secciones con cierre final; el método general presenta primero el recorrido común y el módulo de migración mantiene una secuencia principal de nueve pasos con controles complementarios. Estas correcciones son documentales; no acreditan eficacia con usuarios ni conducta de otras IAs.
@@ -51,12 +51,12 @@ El manual conserva sus 21 secciones con cierre final; el método general present
 
 | Pendiente | Estado / responsable | Condición y efecto |
 |---|---|---|
-| Registro local y publicación | 2.5.7 en 459224e; 2.5.8 y bloques siguientes con commit local autorizado; publicación e integración remotas pendientes | Conservar cambios comprobados por unidad; no interpretar commit como publicación o adopción |
-| Revisión de coherencia y profundidad | Mejoras documentales autorizadas para comenzar por bloques; IA revisa y aplica dentro del alcance, Felipe conserva decisiones materiales | MK-023 concreta primer bloque; completar C-01 en guías/plantillas pertinentes y avanzar P2 por riesgo/utilidad |
+| Registro local y publicación | 2.5.7 en 459224e y 2.5.8 en 3e8d484; 2.5.9 y bloques siguientes con commit local autorizado; publicación e integración remotas pendientes | Conservar cambios comprobados por unidad; no interpretar commit como publicación o adopción |
+| Revisión de coherencia y profundidad | Mejoras documentales autorizadas para comenzar por bloques; IA revisa y aplica dentro del alcance, Felipe conserva decisiones materiales | MK-024 contrasta métodos/documental y diez plantillas; profundizar C-08–15 y completar cobertura pendiente C-01 |
 | Validación práctica pequeña | Propuesta, no ejecutada; Felipe define/autoriza objeto y destino | Elegir un caso acotado y criterios de comprensión; no probar en proyectos pausados ni exigir implementación |
 | Adopciones futuras | Fuera de este encargo; responsable de cada proyecto | Revisar necesidad, impacto y permiso por proyecto; no propagación automática |
 
-**Próxima acción:** completar contraste C-01 de guías/plantillas pertinentes y profundizar P2 por unidades comprobables. Para recepción C-17 se necesita concretar destino, objeto y alcance de prueba; no se simula ni usa un proyecto pausado como ensayo. Registrar cada unidad terminada en commit local, como Felipe autorizó, y mantener publicación remota pendiente.
+**Próxima acción:** profundizar por unidades C-08/C-09 (incertidumbre/equivalencia de soluciones), después controles pertinentes web/procesos/técnicos, contrastando lo ya existente antes de editar. C-01/C-05 se amplían según esos resultados. Para C-17 definir destino/objeto/permiso antes de recepción real; no usar proyectos pausados como ensayo. Mantener commits locales por bloque y publicación pendiente.
 
 ## Capacidades, comprobaciones y límites
 
@@ -64,7 +64,7 @@ En esta tarea hay acceso de lectura al kit y ejecución local para contrastar ar
 
 MK-020 registra 185 enlaces locales con destino, bloques Markdown equilibrados, 17 originales íntegros comprobados por SHA-256 y diferencias sin errores de espacios. También registra preservación de las 21 secciones del manual, nueve pasos principales de migración y reglas esenciales copiables. Son resultados del corte anterior a esta memoria, no cifras del conjunto después de añadirla.
 
-MK-021 registra 193 enlaces locales con destino, cuatro respaldos íntegros y contraste de rama/HEAD. MK-022 registra 18 filas, 193 enlaces y cuatro respaldos íntegros. MK-023 conserva el contraste de este bloque y sus comprobaciones finales. No presentar extracción textual como revisión visual, enlaces válidos como comprensión ni referencias a plataformas como compatibilidad probada.
+MK-021 registra 193 enlaces locales con destino, cuatro respaldos íntegros y contraste de rama/HEAD. MK-022 registra 18 filas, 193 enlaces y cuatro respaldos íntegros. MK-023 registra 196 enlaces, diez originales y condiciones copiables. MK-024 conserva contraste y comprobaciones del segundo bloque. No presentar extracción textual como revisión visual, enlaces válidos como comprensión ni referencias a plataformas como compatibilidad probada.
 
 ## Regla de mantenimiento de esta memoria
 

@@ -17,3 +17,9 @@ Copiar únicamente la ficha necesaria al lugar vigente del proyecto, después de
 Las fichas 7–10 apoyan el módulo de evaluación de productos y soluciones; no son obligatorias para otros proyectos.
 
 Las fichas 7–10 tampoco son un paquete obligatorio del módulo de evaluación. Adaptar campos al entregable acordado, enlazar registros vigentes y justificar brevemente lo no pertinente. Usar secciones existentes para tareas pequeñas; seleccionar una plantilla no autoriza ejecutar las acciones que describe.
+
+## Coherencia con métodos y resultados
+
+Las fichas 01/02/06 permiten registrar interpretación/discrepancias, suficiencia de investigación e impacto de cambios/derivados. Son campos seleccionables según pregunta y riesgo, no nuevos expedientes. Si el registro vigente ya cubre el dato, enlazarlo. Los campos no sustituyen la lectura del método pertinente ni autorizan búsquedas, generación, exportación o pruebas.
+
+Comprobar [cierre por resultado](../../03_Modulos_Especializados/README.md) sobre lo acordado: completar una ficha no acredita comprobación, aceptación ni entrega. Las fichas 03–05 y 07–10 conservan sus controles específicos; no repetir en ellas todas las reglas transversales.

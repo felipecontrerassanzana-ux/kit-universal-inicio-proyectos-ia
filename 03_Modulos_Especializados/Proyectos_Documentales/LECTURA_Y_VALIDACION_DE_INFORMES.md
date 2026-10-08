@@ -58,6 +58,16 @@ En el cierre, registrar qué archivos forman la entrega vigente, sus versiones c
 
 Si se detecta un error recurrente, añadir al proceso existente una comprobación concreta que permita encontrarlo antes de entregar. Preferir controles observables, como verificar límites de rótulos y concordancia de cantidades, frente a instrucciones vagas de «mejorar calidad».
 
+## Fuente editable, derivados y exportaciones
+
+El archivo editable responsable y sus exportaciones tienen funciones distintas. Identificar por derivado: fuente/versión o corte, fecha de generación, cobertura, ubicación y comprobaciones realmente realizadas. No mantener dos documentos editables responsables de la misma materia; una corrección sobre el derivado debe conciliarse con la fuente o quedar como incidencia pendiente.
+
+Después de un cambio material, localizar exportaciones, tablas, imágenes o anexos que dependan de él. Reutilizar el índice de entrega o registro de continuidad para marcar actualizado, desfasado o histórico, con fundamento. Generar una exportación nueva no acredita contenido, cálculos ni presentación comprobados. Revisar el formato final según lo acordado; si no puede abrirse o renderizarse, declarar la limitación y su efecto sobre aceptación.
+
+Antes de entregar, comprobar que el recorrido principal enlace los derivados del corte correcto y conserve versiones sustituidas fuera de la lectura vigente. No renombrar o mover archivos por rutina ni exigir exportaciones adicionales. Una copia fechada puede conservar un evento histórico aunque haya una fuente más nueva; identificarla como tal, no sustituirla silenciosamente.
+
+Ejemplo sintético: se actualiza una conclusión en el documento fuente y permanece un PDF anterior. No entregarlos como versiones compatibles; regenerar y revisar el PDF dentro del permiso o indicar cuál está vigente y qué exportación sigue pendiente.
+
 ## Revisión de representaciones acordadas
 
 Comprobar las representaciones incluidas en el alcance y criterios de aceptación del informe. Un documento no requiere diagramas por defecto. Para los acordados, revisar cobertura de alternativas pertinentes, concordancia con texto y presupuesto si aplica, flechas, leyenda, legibilidad y ausencia de recortes; ubicarlos junto a su explicación. Código sin renderizar o imágenes decorativas no acreditan una representación visible. Registrar revisión real, límites y faltantes; estos afectan la aceptación del criterio correspondiente, sin imponer requisitos nuevos al cierre.
