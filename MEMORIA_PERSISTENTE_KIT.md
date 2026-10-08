@@ -2,7 +2,7 @@
 
 ## Corte vigente — 2026-10-08
 
-**Kit Universal de Inicio de Proyectos con IA · versión local 2.5.14 · revisión documental delimitada concluida; recepción real pendiente; publicación de rama autorizada en preparación.** Consolidación registrada en commit local 02b1cc4; publicación autorizada mediante indicación «publica». El cierre corresponde a elaboración/comprobación del alcance MK-029, sin aceptación humana global, eficacia operativa ni adopción en proyectos. Historial sustantivo en registro/changelog y Git.
+**Kit Universal de Inicio de Proyectos con IA · versión local 2.5.14 · revisión documental delimitada concluida; recepción real pendiente; rama publicada mediante PR11; integración en main pendiente.** Consolidación registrada en commit local 02b1cc4; publicación autorizada mediante indicación «publica». El cierre corresponde a elaboración/comprobación del alcance MK-029, sin aceptación humana global, eficacia operativa ni adopción en proyectos. Historial sustantivo en registro/changelog y Git.
 
 Esta memoria permite retomar el mantenimiento del kit sin reconstruir el chat. Resume el estado vigente y remite a fuentes responsables: no reemplaza métodos, decisiones fundamentadas, historial ni evidencia. No es la memoria de un proyecto usuario del kit ni la plantilla del componente 04.
 
@@ -11,8 +11,8 @@ Esta memoria permite retomar el mantenimiento del kit sin reconstruir el chat. R
 | Contenido local | 2.5.14, consolidación del corte y cierre documental delimitado; conserva mejoras por módulo |
 | Rama de trabajo | `edicion-continuidad-2.5.7` |
 | Base integrada | 2.5.6; commit de integración `049a667e0ed29df9b3045cf4b64b6bc5678e454c` |
-| Publicación conocida | 2.5.6 integrada mediante [PR10](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/10), según comprobación del lote anterior; no nueva consulta remota en esta tarea |
-| Registro local | Unidad 2.5.14 en 02b1cc4; registro de publicación en curso; antecedentes en Git/changelog |
+| Publicación conocida | Lote 2.5.7–14 publicado en rama y [PR11](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/11) abierta, comprobado en GitHub 2026-10-08; main conserva base integrada 2.5.6 |
+| Registro local | Unidad 2.5.14 en 02b1cc4; publicación verificada en PR11; registro de resultado en esta unidad; antecedentes en Git/changelog |
 | Adopción en proyectos | Independiente; este lote no modifica ni reactiva proyectos |
 
 ## Propósito, alcance y autoridad
@@ -51,12 +51,12 @@ El manual conserva sus 21 secciones con cierre final; el método general present
 
 | Pendiente | Estado / responsable | Condición y efecto |
 |---|---|---|
-| Registro local y publicación | Unidades 2.5.7–14 registradas; subida y solicitud de revisión autorizadas; integración remota pendiente | Conservar cambios comprobados por unidad; no interpretar commit como publicación o adopción |
+| Registro local y publicación | Unidades 2.5.7–14 registradas; rama subida y PR11 abierta/verificada; integración en main pendiente | Conservar cambios comprobados por unidad; no interpretar commit como publicación o adopción |
 | Revisión de coherencia y profundidad | Mejoras documentales autorizadas para comenzar por bloques; IA revisa y aplica dentro del alcance, Felipe conserva decisiones materiales | Cierre documental delimitado MK-029 concluido; no exige ampliar otros métodos por rutina |
 | Validación práctica pequeña | Propuesta, no ejecutada; Felipe define/autoriza objeto y destino | Elegir un caso acotado y criterios de comprensión; no probar en proyectos pausados ni exigir implementación |
 | Adopciones futuras | Fuera de este encargo; responsable de cada proyecto | Revisar necesidad, impacto y permiso por proyecto; no propagación automática |
 
-**Próxima acción propuesta:** acordar recepción piloto C-17: aplicación/modalidad de destino, proyecto o caso sintético, cobertura, permisos y criterios necesarios. Seleccionar primero el objeto y revisar perfil pertinente; no ejecutar traspaso, transferir ni retomar por este cierre. Publicación de rama/solicitud de revisión autorizada; integración en main pendiente. La revisión documental autorizada quedó completada; no quedan ajustes candidatos prometidos sin tratar dentro de su alcance.
+**Próxima acción propuesta:** acordar recepción piloto C-17: aplicación/modalidad de destino, proyecto o caso sintético, cobertura, permisos y criterios necesarios. Seleccionar primero el objeto y revisar perfil pertinente; no ejecutar traspaso, transferir ni retomar por este cierre. Publicación de rama y PR11 comprobadas; integración en main pendiente. La revisión documental autorizada quedó completada; no quedan ajustes candidatos prometidos sin tratar dentro de su alcance.
 
 ## Capacidades, comprobaciones y límites
 

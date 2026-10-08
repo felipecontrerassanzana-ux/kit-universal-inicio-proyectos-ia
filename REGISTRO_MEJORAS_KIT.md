@@ -1,6 +1,6 @@
 # Registro de mejoras del kit
 
-Corte vigente: 2026-10-08 · kit 2.5.14 local, revisión documental delimitada concluida y registrada por bloques; consolidación con commit local autorizado. Unidad anterior ba7b18d (2.5.13); base remota conocida 2.5.6 en PR10. Publicación de rama autorizada y en preparación; integración en main y recepción real pendientes. Estado vigente de cartera en MK-029; no aceptación global, adopción ni intervención de proyectos.
+Corte vigente: 2026-10-08 · kit 2.5.14 local, revisión documental delimitada concluida y registrada por bloques; consolidación con commit local autorizado. Unidad anterior ba7b18d (2.5.13); base remota conocida 2.5.6 en PR10. Rama publicada y PR11 abierta/verificada; integración en main y recepción real pendientes. Estado vigente de cartera en MK-029; no aceptación global, adopción ni intervención de proyectos.
 
 ## Antecedente íntegro del paquete2.4.13
 
@@ -319,3 +319,5 @@ Comprobación final MK-029, 2026-10-08: 211 enlaces locales con destino, bloques
 ## Publicación autorizada del lote 2.5.7–14 — 2026-10-08
 
 Felipe indica «publica»: subir rama y abrir solicitud de revisión según CONTRIBUTING; integración en main pendiente. Consolidación local 02b1cc4, ocho commits documentales y 40 archivos Markdown frente a origin/main. Remoto privado y main 049a667 comprobados mediante GitHub/Git; sin solicitudes abiertas al preparar. No código técnico modificado, proyectos usuarios, Historico, secretos ni logs incluidos. Cuatro originales previos a esta publicación preservados en Historico/ANTES_PUBLICACION_2_5_14_2026-10-08/ con SHA-256. Resultado remoto se registra tras comprobarlo.
+
+Resultado remoto comprobado el 2026-10-08: [PR11](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/11) abierta, base main y rama edicion-continuidad-2.5.7, head 15b76eb160be4eb2470f806c0ca087d407d34fc0 antes del commit de este registro. GitHub informa CLEAN y ninguna comprobación automática configurada; no equivalen a recepción o aceptación. Se actualizan entradas/MP/registros y cabecera migratoria con resultado efectivo. Cinco originales de este corte preservados en Historico/ANTES_REGISTRO_PR11_2_5_14_2026-10-08/. Integración en main no ejecutada.
