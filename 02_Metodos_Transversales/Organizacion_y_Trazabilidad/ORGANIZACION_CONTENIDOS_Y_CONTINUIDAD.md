@@ -1,5 +1,11 @@
 # Organización documental, contenidos y continuidad
 
+## Lectura y crecimiento del conjunto documental
+
+Aplicar [narrativa y continuidad de lectura](../NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md) al generar e integrar documentos de cualquier tipo, locales o publicados. El esquema organizacional debe permitir saber dónde empezar, qué es vigente y cómo se relacionan fuentes, análisis, decisiones y resultados. Integrar ampliaciones en su lugar argumental; no acumular anexos operativos después de cierres ni procedimientos principales en competencia.
+
+Dentro del permiso, revisar lo afectado por crecimiento, nuevas relaciones, cambios de alcance o hitos. Corregir saltos y referencias, conservar originales y fundamentos y actualizar entradas si cambia el recorrido. Registrar cobertura y límites en gobierno existente cuando sea material; no crear otro expediente editorial.
+
 ## Dos estructuras diferentes
 
 Esta guía vive en el kit con módulos y plantillas. La siguiente estructura es una referencia para el proyecto que la utilice. No debe coexistir como segundo expediente paralelo al esquema base del componente 03: elegir una adaptación única según fase y volumen.
@@ -79,6 +85,23 @@ En proyectos pequeños, añadir al registro existente una fila por cambio:
 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 
 Convertir correcciones recurrentes en aprendizaje verificable: problema observado → causa → regla preventiva → comprobación que lo detecta. Registrar el resultado de aplicar la regla antes de afirmar que evita el problema. Mantener aprendizajes específicos en el proyecto; incorporar al kit solo criterios generalizables, autorizados y sin nombres, cifras, archivos, capturas ni datos del caso. No convertir una preferencia particular en requisito universal.
+
+## Delimitar impacto y revalidar lo afectado
+
+Para un cambio material, partir del requisito, dato, decisión o fuente que cambió y recorrer dependencias relevantes: dónde se interpreta, representa, calcula o entrega. Registrar afectados y, cuando haya duda razonable, lo que permanece válido con fundamento. No repetir todas las pruebas ni afirmar conciliación del conjunto por editar un archivo.
+
+| Dependencia revisada | Pregunta de impacto | Tratamiento proporcional |
+|---|---|---|
+| Fuente o dato | ¿Cambió origen, cobertura, valor o vigencia? | Preservar corte/localizador; revisar conclusiones dependientes |
+| Análisis o requisito | ¿Cambió el fundamento, alternativa o criterio acordado? | Conciliar propuesta/decisión y mantener aprobación pendiente si corresponde |
+| Modelo, contenido o cálculo | ¿Usa el elemento cambiado, directa o indirectamente? | Actualizar lo afectado o declarar desfase; verificar unidades, relaciones y resultados pertinentes |
+| Evidencia previa | ¿Aún representa el objeto y condiciones revisados? | Conservar como válida para alcance delimitado, histórica o pendiente de revalidación; no borrar fallo |
+| Exportación o entrega | ¿Deriva del corte corregido? | Regenerar solo si autorizado y comprobar formato; identificar lo todavía no actualizado |
+| Entradas y gobierno | ¿Permiten encontrar el corte y próximo paso correctos? | Conciliar versiones, referencias, autoridad y pendientes |
+
+Distinguir evidencia inválida para la conclusión actual de evidencia histórica auténtica. Un cambio editorial que no altera criterio ni artefacto puede conservar una prueba operativa previa; un cambio de configuración puede exigir repetirla. Explicar la relación en lugar de decidir por antigüedad solamente. Completar estas preguntas en la fila de cambio existente o [ficha de continuidad](../../04_Recursos_Reutilizables/Plantillas/06_CONTENIDO_RECURSOS_Y_COHERENCIA.md), sin activar otra tabla por rutina.
+
+Ejemplo sintético: corregir una etiqueta en un mapa no acredita actualizar el HTML que la reproduce. Si el encargo solo permite documentación, dejar la representación desfasada y su efecto visible; no implementarla para completar el registro.
 
 ## Checkpoints, trazabilidad y nivel de evidencia
 

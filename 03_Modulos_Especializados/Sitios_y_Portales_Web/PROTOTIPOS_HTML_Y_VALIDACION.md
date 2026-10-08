@@ -28,6 +28,29 @@ Revisar archivos y recursos locales, IDs duplicados, enlaces rotos, rutas, consi
 
 Si puede abrirse, recorrer tareas y verificar foco, teclado, tamaños de pantalla, legibilidad y movimiento. Si no puede abrirse, declarar esa limitación y entregar instrucciones de revisión. Nunca afirmar QA visual a partir del código.
 
+## Comprobar tareas y recuperación ante errores
+
+Antes del recorrido, acordar tarea, condición inicial, criterio observable y nivel de comprobación: revisión del modelo, navegación simulada o funcionamiento real. Seleccionar casos que reduzcan incertidumbre, no todas las pantallas por defecto. Para la tarea prioritaria incluir acceso habitual y, si importa, entrada directa, alternativa/error y retorno o siguiente paso.
+
+Registrar esperado frente a observado, versión, método, entorno y evidencia localizada. La severidad depende del efecto sobre una tarea y criterio acordados: bloqueo sin alternativa, desvío recuperable o dificultad menor son descripciones, no puntuaciones universales. Un enlace válido no demuestra comprensión de la etiqueta. Corregir dentro del alcance y repetir lo afectado; cambios generales de menú pueden requerir otros recorridos dependientes.
+
+Ejemplo sintético: una búsqueda local no encuentra contenido. Comprobar que declara el estado y ofrece una salida coherente hacia contenido disponible, si ese comportamiento se acordó. Si la maqueta solo dibuja el mensaje, registrar representación, no búsqueda del motor probada. No enviar formularios ni conectar servicios para demostrar la tarea.
+
+## Accesibilidad inicial y alcance de evaluación
+
+Como referencia primaria, [W3C/WAI Easy Checks](https://www.w3.org/WAI/test-evaluate/preliminary/) propone revisión inicial de títulos, alternativas textuales, encabezados, contraste, ampliación, teclado/foco, formularios y contenido multimedia y en movimiento. Consulta: 2026-10-08, introducción, alcance y lista de controles; la página enlaza una actualización en borrador. No adoptar instrucciones de herramientas antiguas como requisitos. Esta primera revisión puede pasar por alto barreras y no acredita conformidad completa.
+
+Adaptar al artefacto y tareas acordados:
+
+| Aspecto pertinente | Comprobación candidata | Límite a registrar |
+|---|---|---|
+| Orientación y contenido | Títulos, encabezados y alternativas textuales pertinentes | Código leído no acredita experiencia con tecnologías de apoyo |
+| Interacción | Acceso por teclado, foco y salida de controles | Requiere recorrido observado, no inferido de atributos |
+| Presentación | Legibilidad, contraste y ampliación | Declarar método y condiciones; una captura no cubre todos los estados |
+| Formularios, errores o movimiento | Etiquetas, información de error y control pertinente | No exige enviar datos ni ejecutar servicios |
+
+Registrar no aplicable con fundamento y no comprobado por falta de acceso/capacidad. Herramientas automáticas, revisión manual y pruebas con personas tienen coberturas distintas; combinarlas según necesidad. Si el encargo exige evaluación formal de conformidad, acordar estándar/versión, alcance, método y evidencia con apoyo de [WAI Evaluating Web Accessibility](https://www.w3.org/WAI/test-evaluate/) (consulta 2026-10-08, alcance de evaluación). No atribuir cumplimiento legal ni certificación a estos controles.
+
 ## Pruebas con personas
 
 Definir escenarios realistas y neutrales sin revelar el menú esperado. Pedir encontrar información o un canal, observar primer destino, desvíos, comprensión y finalización. Registrar contexto, participantes, dispositivo, criterio y observaciones necesarias, evitando datos personales innecesarios.

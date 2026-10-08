@@ -18,6 +18,14 @@ Total de trabajo efectivo: [ ]. Plazo calendario y fundamento: [ ]. Incertidumbr
 
 Considerar uso normal, carga concurrente, consistencia, permisos, reinicio, dependencias externas, fallos y recuperación cuando correspondan. Ajustar condiciones a cada modalidad: una prueba local y una recuperación desde nube pueden requerir recursos diferentes. Utilizar datos de prueba y entorno controlado para ensayos de fallos. No ejecutar pruebas destructivas ni intervenir producción sin autorización propia.
 
+## Entorno, revalidación y recuperación, cuando correspondan
+
+Referencia prevista / observada y fecha: [ ]. Versiones, intérprete/modalidad, configuración, contratos/esquemas y dependencias pertinentes: [ ]. Diferencia detectada: [ ]. Efecto sobre criterio y evidencia: [ ]. Evidencia todavía válida y fundamento: [ ]. Comprobación a repetir o pendiente y alcance autorizado: [ ]. Enlazar inventario/registro vigente, sin guardar secretos ni recopilar entorno ajeno.
+
+Ensayo acordado de recuperación/reversión: [ ]. Fallo/cambio y recursos delimitados: [ ]. Estado anterior y protección recuperable: [ ]. Criterio observable / detención segura: [ ]. Estado previo → fallo observado → diagnóstico → acción → verificación posterior y evidencia: [ ]. Resultado real/limitaciones/pendiente y responsable: [ ].
+
+Nivel demostrado: [preparado / simulado / recuperación comprobada en alcance / reversión comprobada en alcance]. Integridad de una copia no acredita restauración. Enlazar [mantenimiento recuperable](../../03_Modulos_Especializados/Instalacion_y_Mantenimiento_Recuperable/README.md); no completar por obligación ni ejecutar pruebas por seleccionar la ficha.
+
 ## Entrega
 
 Guía de operación: [ ]. Procedimiento de recuperación: [ ]. Responsable de mantenimiento: [ ]. Recursos seguros de contingencia: [ ]. Pendientes y efecto sobre aceptación: [ ].

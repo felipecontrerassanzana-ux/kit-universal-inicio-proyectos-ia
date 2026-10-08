@@ -15,6 +15,40 @@ Usar cuando se necesite comprender o formular tareas, responsables, decisiones, 
 
 Usar la [ficha de mapas y flujos](../../04_Recursos_Reutilizables/Plantillas/04_MAPAS_FLUJOS_Y_MODELO.md). Mermaid es una opción, no una exigencia; una alternativa textual puede servir para revisión provisional. Si sustituye una entrega visual acordada, declarar el límite y acordar su aceptación. No adoptar una notación especializada sin cumplir sus convenciones.
 
+## Recorrer escenarios y traspasos de responsabilidad
+
+Seleccionar escenarios según propósito, dependencias y riesgo, sin exigir una cantidad universal. Para cada recorrido acordado registrar condición inicial, entradas disponibles, acciones y decisiones, responsable de cada paso, salida observable y evidencia del recorrido. Indicar si se recorrió sobre el modelo, mediante declaración de un responsable o en operación real; no confundirlos.
+
+En cada entrega entre actores o sistemas, identificar emisor/receptor, información mínima, condición para aceptar, confirmación o evidencia de recepción y qué ocurre si se rechaza o no puede continuar. No asignar un responsable por nombre de carpeta, herramienta o puesto supuesto; dejarlo pendiente y señalar la tarea afectada. Si se usan roles, acordar su significado sin exigir una matriz de responsabilidades específica.
+
+| Caso pertinente | Pregunta para recorrer | Vacío que debe quedar visible |
+|---|---|---|
+| Habitual | ¿Cada paso tiene entrada, responsable y salida suficientes? | Acción sin dueño, condición desconocida o cierre no observable |
+| Entrada incompleta o inválida | ¿Quién detecta, informa y solicita corrección? | Devolución sin destinatario o información necesaria indefinida |
+| Decisión alternativa | ¿La condición selecciona una rama y todas tienen salida? | Regla ambigua, decisión humana disfrazada de automatismo o camino sin fin |
+| Dependencia no disponible o espera | ¿Quién conoce el impedimento y cuál es la condición de avance? | Espera indefinida, recurso supuesto o escalamiento no acordado |
+| Reintento o reanudación | ¿Qué trabajo sigue válido y qué evita repetir acciones con efecto? | Duplicación, pérdida de evidencia o reinicio sin punto conocido |
+
+Reutilizar la ficha o registro del proceso: caso → pasos/condiciones → esperado/observado → fuente/evidencia → hallazgo/efecto → ajuste y comprobación pendiente. Si se acordó un mapa visual, recorrer también correspondencia de ramas y leyenda; texto sin renderizar no acredita su presentación. Consultar cambios materiales de operación y conservar modelo anterior; el recorrido documental no autoriza experimentar con recursos reales.
+
+Ejemplo sintético: una revisión devuelve una solicitud incompleta. «Devolver» no basta: identificar quién recibe, qué dato falta y cómo reingresa. Si no está definido, el mapa puede estar elaborado, pero el criterio de ese recorrido queda pendiente. Si se propone un aviso automático, sigue siendo una propuesta hasta comprobar capacidad y autorización.
+
+## Evidencia de descripción, aprobación y uso
+
+Registrar por versión y parte del proceso; pueden coexistir distintos niveles de evidencia, sin un estado global que oculte excepciones:
+
+| Afirmación | Evidencia necesaria para sostenerla | Límite |
+|---|---|---|
+| Proceso descrito | Documento/modelo localizado con fuentes, alcance y fecha | No acredita aprobación ni práctica real |
+| Cambio propuesto | Diferencias y motivo respecto del proceso de referencia | No sustituye operación ni decisión vigente |
+| Proceso o fragmento aprobado | Indicación de responsable competente, fecha, objeto y versión/condiciones aceptadas | No demuestra implementación o uso efectivo |
+| Uso declarado | Fuente identificada que informa la práctica, contexto y período | Es declaración hasta contrastarla; no etiquetar observado |
+| Uso observado | Evidencia autorizada del recorrido real, contexto/período y cobertura | No generalizar a todos los casos ni tomarlo como aprobación normativa |
+
+Un procedimiento aprobado puede no estar utilizado; uno utilizado puede diferir del aprobado. Ante discrepancia, localizar ambos, identificar efecto y proponer resolución al responsable; no corregir la operación por inferencia ni ocultar la diferencia en el mapa. Preservar fuentes y evitar datos personales innecesarios. Recoger evidencia, entrevistar o contactar personas requiere alcance propio.
+
+Ejemplo sintético: la guía aprobada incluye revisión previa, pero una fuente declara que a veces se omite. Registrar práctica declarada y pregunta de contraste; no eliminar la revisión aprobada ni afirmar observación real sin evidencia. El cierre documental se evalúa por el [resultado acordado](../README.md), no por completar todas las formas de evidencia.
+
 ## Organización documental del módulo
 
 Antes de crear carpetas, aplicar la [estructura base e integración de módulos](../../01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md). Este árbol muestra ubicaciones candidatas dentro de un único proyecto, no otro expediente completo. Reutilizar rutas existentes mediante un mapa de equivalencias; crear solo espacios que recibirán resultados del trabajo autorizado.

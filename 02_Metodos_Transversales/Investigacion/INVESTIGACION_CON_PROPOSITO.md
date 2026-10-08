@@ -31,6 +31,23 @@ Una investigación es suficiente para una decisión acotada cuando cubre las pre
 Entregar recomendaciones con vínculo fuente → observación → utilidad → límites → aplicación candidata. Investigar no garantiza el éxito del producto; después hacen falta validación y medición.
 
 
+## Decidir cierre, ampliación o transferencia
+
+Al definir una unidad de investigación, identificar pregunta prioritaria, decisión que habilita y evidencia necesaria para distinguir las alternativas pertinentes. No confundir acumular referencias con resolver la pregunta. Antes de ampliar, registrar qué incertidumbre concreta podría cambiar la decisión y qué consulta podría reducirla; si no hay una consulta útil disponible, declarar ese límite.
+
+Al consolidar, elegir y fundamentar una salida en el plan existente:
+
+| Salida | Condición observable | Registro mínimo |
+|---|---|---|
+| Cerrar la unidad | Preguntas prioritarias cubiertas al nivel acordado; límites compatibles con la decisión siguiente | Conclusión sustentada, alcance y pendientes transferidos |
+| Ampliar de forma acotada | Falta evidencia que puede cambiar la elección, cubrir un requisito necesario o resolver discrepancia material | Vacío, consulta prevista, resultado buscado y criterio de detención |
+| Transferir incertidumbre no bloqueante | No impide el criterio de esta unidad; requiere otra fuente, responsable o fase | Efecto, destinatario/responsable y condición de resolución |
+| Mantener decisión pendiente | Falta evidencia esencial o autoridad; no puede sostenerse la decisión todavía | Dependencia afectada, límite y alternativa viable; otras unidades independientes pueden continuar |
+
+La suficiencia se acuerda por objeto y riesgo; no establecer cuotas de fuentes, horas o referentes por defecto. Una incertidumbre pendiente no autoriza asumir el dato, rebajar un requisito ni ejecutar la siguiente fase. Ante cambio del propósito o criterios, revisar alcance y acuerdo humano en vez de prolongar búsquedas indefinidamente.
+
+Ejemplo sintético: comparar dos formatos de una guía no exige medir rendimiento de una aplicación. Si el propósito cambia a demostrar cuál entiende mejor un público, una revisión editorial ya no basta: proponer comprobación con destinatarios, con alcance propio. Varios referentes que repiten la misma organización pueden cerrar exploración de patrones, pero no demostrar eficacia de una propuesta concreta.
+
 ## De la investigación a una propuesta verificable
 
 Para cada recomendación material, relacionar pregunta, fuente/localizador, observación, interpretación, alternativas, aplicación candidata y comprobación pendiente. Explicar por qué el hallazgo favorece esa alternativa y qué incertidumbre conserva; una referencia general no acredita una posición concreta ni eficacia local.

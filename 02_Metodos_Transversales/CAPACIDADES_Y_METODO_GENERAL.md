@@ -1,5 +1,25 @@
 # Capacidades, autoridad y método general
 
+Este método permite elegir el recorrido según el encargo, comprobar capacidades inicialmente y analizar evidencia dentro del alcance autorizado. La generación documental mantiene el criterio transversal de [continuidad de lectura](NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md).
+
+## Recorrido común según el encargo
+
+Este recorrido articula el núcleo y los métodos; no obliga a crear un proyecto ni a seleccionar módulos para cada consulta.
+
+| Paso | Acción y condición de avance |
+|---|---|
+| Identificar el encargo | Distinguir conversación, revisión/investigación, documentación o ejecución; y proyecto nuevo, existente o coordinación. Identificar resultado, límites y permisos humanos aplicables; declarar capacidades relevantes y accesos aún no comprobados antes de trabajo dependiente. |
+| Comprender la definición | Objeto/problema, destinatarios y primer resultado. Si faltan en una recepción nueva, revisar brevemente la carpeta y sus instrucciones aplicables y preguntar; no hacer diagnóstico extenso ni seleccionar módulos. En trabajo existente, reutilizar definición vigente y consultar solo cambios que afecten al paso. |
+| Revisar fuentes y estado | Con definición suficiente, recepción nueva: leer README/CHANGELOG del kit y componentes 01–08 íntegros en orden, además de fuentes del proyecto. Proyecto existente: seguir su iniciador y reglas; componente 06 y el componente 08 si corresponde, más cambios pertinentes del kit. Conversación/revisión acotada: leer solo lo necesario respetando instrucciones aplicables. |
+| Seleccionar método | Consultar índices vigentes y justificar métodos/módulos por pregunta y resultado; el núcleo y métodos transversales pueden bastar sin módulo especializado. No seleccionar por nombre de carpeta, proveedor o formato de aporte. |
+| Delimitar trabajo | Proponer resultado, alcance, ubicación, criterios, responsables y pendientes. En recepción nueva, presentar diagnóstico y esquema propio antes de escribir; en trabajo existente, revisar solo impactos necesarios, sin reiniciar recepción. |
+| Actuar dentro del permiso | Materializar el objeto autorizado. Completar pasos rutinarios sin reiterar permisos; consultar ampliaciones materiales o decisiones reservadas. Selección metodológica no autoriza acciones. |
+| Comprobar y conservar continuidad | Verificar criterios acordados y declarar evidencia/límites. Actualizar registros afectados únicamente con escritura autorizada; reutilizar fuentes responsables. |
+| Cerrar, pausar o continuar | Cierre por alcance/criterios y aceptación aplicable; pausa/retoma por indicación humana. Transferir pendientes con destino/responsable/efecto. Cambios de necesidad revisan selección e impactos, no reinician el expediente. |
+
+La modalidad puede cambiar durante la conversación mediante un encargo claro. Una pregunta lateral no cancela trabajo autorizado ni autoriza otra rama. Si la fuente disponible ya resuelve una pregunta, no repetirla por rutina. Coordinación de varios proyectos no extiende permisos a todas sus carpetas; definir universo, selección y rutas de lectura/escritura. Migración es una opción especializada entre otras, no el fin del kit.
+
+Durante pausa puede haber una revisión o ajuste documental excepcional expresamente autorizado: ejecutar solo ese objeto, mantener el resto suspendido y no declararlo retoma. Mantener separados estado del proyecto y bloqueos concretos según el [componente 04](../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md); aplicar [06](../01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md) y [08](../01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md) para continuidad.
 ## Antes de elegir herramientas
 
 Declarar inicialmente solo capacidades relevantes al encargo: lectura de archivos, consulta pública, interpretación visual, extracción de documentos, generación/visualización de artefactos, escritura, comandos o persistencia cuando correspondan. Una capacidad del modelo no asegura que la aplicación la exponga. No hacer inventario completo ni pruebas ajenas al objeto.
@@ -18,7 +38,7 @@ Un control técnico puede bloquear una acción autorizada. Informar esa restricc
 
 ### Cuándo declarar y actualizar
 
-1. Inicio: declaración breve de lo necesario para el primer paso, con límites y accesos aún no comprobados. En etapa0 puede ocupar una frase; no convertirla en diagnóstico completo.
+1. Inicio: declaración breve de lo necesario para el primer paso, con límites y accesos aún no comprobados. En etapa 0 puede ocupar una frase; no convertirla en diagnóstico completo.
 2. Comprobación inicial: confirmar requisitos concretos del alcance (por ejemplo extracción textual frente a inspección visual de PDF, o generación frente a navegación de HTML). Reutilizar evidencia vigente en tareas rutinarias, sin comprobar capacidades por cada ejecución. Una necesidad no cubierta exige revisar únicamente esa diferencia dentro del permiso.
 3. Cambios: revisar si cambia aplicación/sesión/entorno, rutas/permisos, formato, configuración o necesidad. Actualizar únicamente lo afectado; las declaraciones antiguas quedan fechadas, no transferidas automáticamente a otra IA.
 4. Entrega: explicar qué se hizo realmente, con qué cobertura y qué quedó sin comprobar. Si falta capacidad imprescindible, limitar esa rama y continuar trabajo independiente autorizado.
@@ -33,6 +53,10 @@ Usar la matriz o memoria existente cuando haya escritura autorizada; en conversa
 
 Ejemplos sintéticos: PDF leído como texto, composición visual pendiente; HTML generado, navegación sin probar; archivo entregado en chat, guardado humano pendiente. La ausencia de escritura directa permite producir contenido revisable sin afirmar persistencia. Estas reglas son transversales, no requieren seleccionar migración.
 
+### Alternativas cuando falta una capacidad
+
+Usar la alternativa pertinente y declarar su límite; no equivale a haber realizado la acción original.
+
 | Capacidad necesaria | Alternativa si falta | Qué debe declararse |
 |---|---|---|
 | Navegar | Exportación de páginas, enlaces con contenido aportado, capturas | Sitio no recorrido directamente |
@@ -44,7 +68,9 @@ Ejemplos sintéticos: PDF leído como texto, composición visual pendiente; HTML
 
 No solicitar credenciales por falta de información pública. El acceso privado necesita alcance específico; se puede avanzar con preguntas y evidencia exportada por el responsable.
 
-## Secuencia de trabajo
+## Secuencia para investigar y analizar
+
+Esta secuencia desarrolla la rama de investigación del recorrido común; no sustituye su orientación ni obliga a investigar cada encargo.
 
 1. Formular la pregunta: qué decisión o incertidumbre queremos resolver.
 2. Definir insumos y cobertura: qué fuentes, actores, periodos y espacios se examinarán.
@@ -76,22 +102,3 @@ Para cada afirmación relevante conservar origen, fecha, localizador, tipo de af
 «Analiza [objeto] para responder [pregunta]. Declara capacidades y cobertura. Separa extracción fiel, interpretación y propuesta. Registra fuentes/localizadores, vacíos y contradicciones. No completes datos faltantes por suposición. Entrega [resultado] y validaciones necesarias dentro de [alcance].»
 
 «Contrasta [alternativas] contra [criterios]. Explica evidencia, incertidumbre y consecuencias. No uses popularidad ni la repetición entre IAs como prueba. Recomienda el siguiente paso que reduzca la incertidumbre más relevante.»
-
-## Recorrido común según el encargo
-
-Este recorrido articula el núcleo y los métodos; no obliga a crear un proyecto ni a seleccionar módulos para cada consulta.
-
-| Paso | Acción y condición de avance |
-|---|---|
-| Identificar el encargo | Distinguir conversación, revisión/investigación, documentación o ejecución; y proyecto nuevo, existente o coordinación. Identificar resultado, límites y permisos humanos aplicables; declarar capacidades relevantes y accesos aún no comprobados antes de trabajo dependiente. |
-| Comprender la definición | Objeto/problema, destinatarios y primer resultado. Si faltan en una recepción nueva, revisar brevemente la carpeta y sus instrucciones aplicables y preguntar; no hacer diagnóstico extenso ni seleccionar módulos. En trabajo existente, reutilizar definición vigente y consultar solo cambios que afecten al paso. |
-| Revisar fuentes y estado | Con definición suficiente, recepción nueva: leer README/CHANGELOG del kit y componentes01–08 íntegros en orden, además de fuentes del proyecto. Proyecto existente: seguir su iniciador y reglas; componente06 y08 si corresponde, más cambios pertinentes del kit. Conversación/revisión acotada: leer solo lo necesario respetando instrucciones aplicables. |
-| Seleccionar método | Consultar índices vigentes y justificar métodos/módulos por pregunta y resultado; el núcleo y métodos transversales pueden bastar sin módulo especializado. No seleccionar por nombre de carpeta, proveedor o formato de aporte. |
-| Delimitar trabajo | Proponer resultado, alcance, ubicación, criterios, responsables y pendientes. En recepción nueva, presentar diagnóstico y esquema propio antes de escribir; en trabajo existente, revisar solo impactos necesarios, sin reiniciar recepción. |
-| Actuar dentro del permiso | Materializar el objeto autorizado. Completar pasos rutinarios sin reiterar permisos; consultar ampliaciones materiales o decisiones reservadas. Selección metodológica no autoriza acciones. |
-| Comprobar y conservar continuidad | Verificar criterios acordados y declarar evidencia/límites. Actualizar registros afectados únicamente con escritura autorizada; reutilizar fuentes responsables. |
-| Cerrar, pausar o continuar | Cierre por alcance/criterios y aceptación aplicable; pausa/retoma por indicación humana. Transferir pendientes con destino/responsable/efecto. Cambios de necesidad revisan selección e impactos, no reinician el expediente. |
-
-La modalidad puede cambiar durante la conversación mediante un encargo claro. Una pregunta lateral no cancela trabajo autorizado ni autoriza otra rama. Si la fuente disponible ya resuelve una pregunta, no repetirla por rutina. Coordinación de varios proyectos no extiende permisos a todas sus carpetas; definir universo, selección y rutas de lectura/escritura. Migración es una opción especializada entre otras, no el fin del kit.
-
-Durante pausa puede haber una revisión o ajuste documental excepcional expresamente autorizado: ejecutar solo ese objeto, mantener el resto suspendido y no declararlo retoma. Mantener separados estado del proyecto y bloqueos concretos según el [componente04](../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md); aplicar [06](../01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md) y [08](../01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md) para continuidad.

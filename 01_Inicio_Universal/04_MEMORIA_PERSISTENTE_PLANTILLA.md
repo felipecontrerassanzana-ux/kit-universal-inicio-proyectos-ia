@@ -154,6 +154,8 @@ Ruta única comunicada: [ ]. Registro vigente enlazado: [ ]. Última revisión y
 
 ## Mantenimiento del corte y pendientes
 
+Recorrido documental revisado: [entrada/versión, documentos afectados, fecha, cobertura, cambios y límites; reutilizar registro existente]. Al integrar ampliaciones, aplicar [continuidad de lectura](../02_Metodos_Transversales/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md) dentro de escritura autorizada. No registrar cada frase ni confundir revisión editorial con comprensión validada.
+
 Actualizar los campos vigentes, no acumular cortes activos. Contrastar cabecera y cuerpo: estado, versiones, tablas, instrucciones y próximo paso. Conservar fundamentos anteriores enlazados, fechados y fuera del recorrido operativo; las reglas persistentes aplicables siguen accesibles.
 
 Conciliación de pendientes: [resultado elaborado / comprobado / aceptado / entregado, responsable y efecto]. No confundir aceptación pendiente con elaboración pendiente.

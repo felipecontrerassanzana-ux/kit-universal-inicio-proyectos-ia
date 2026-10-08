@@ -25,6 +25,8 @@ Definir términos y siglas al primer uso pertinente, sin convertir cada página 
 
 ## Revisión editorial completa
 
+La regla transversal cubre cualquier creación documental, no solo informes finales o archivos publicados. En cada actualización, releer lo afectado e integrar cambios en el hilo conductor. Ampliar al conjunto cuando cambien dependencias o recorrido; verificar según el formato realmente acordado sin exigir exportaciones adicionales.
+
 Leer desde la portada hasta el cierre en el orden del destinatario, incluyendo notas, tablas, gráficos y referencias. Comprobar:
 
 1. Propósito, audiencia y decisión comprensibles desde el comienzo.
@@ -55,6 +57,16 @@ Antes de la revisión visual, comprobar que los requisitos vigentes coincidan co
 En el cierre, registrar qué archivos forman la entrega vigente, sus versiones compatibles y las comprobaciones realizadas. Separar revisión de contenido, conciliación numérica, enlaces y revisión visual; no sustituir una por otra. Un pendiente debe indicar efecto sobre la decisión y destino de resolución.
 
 Si se detecta un error recurrente, añadir al proceso existente una comprobación concreta que permita encontrarlo antes de entregar. Preferir controles observables, como verificar límites de rótulos y concordancia de cantidades, frente a instrucciones vagas de «mejorar calidad».
+
+## Fuente editable, derivados y exportaciones
+
+El archivo editable responsable y sus exportaciones tienen funciones distintas. Identificar por derivado: fuente/versión o corte, fecha de generación, cobertura, ubicación y comprobaciones realmente realizadas. No mantener dos documentos editables responsables de la misma materia; una corrección sobre el derivado debe conciliarse con la fuente o quedar como incidencia pendiente.
+
+Después de un cambio material, localizar exportaciones, tablas, imágenes o anexos que dependan de él. Reutilizar el índice de entrega o registro de continuidad para marcar actualizado, desfasado o histórico, con fundamento. Generar una exportación nueva no acredita contenido, cálculos ni presentación comprobados. Revisar el formato final según lo acordado; si no puede abrirse o renderizarse, declarar la limitación y su efecto sobre aceptación.
+
+Antes de entregar, comprobar que el recorrido principal enlace los derivados del corte correcto y conserve versiones sustituidas fuera de la lectura vigente. No renombrar o mover archivos por rutina ni exigir exportaciones adicionales. Una copia fechada puede conservar un evento histórico aunque haya una fuente más nueva; identificarla como tal, no sustituirla silenciosamente.
+
+Ejemplo sintético: se actualiza una conclusión en el documento fuente y permanece un PDF anterior. No entregarlos como versiones compatibles; regenerar y revisar el PDF dentro del permiso o indicar cuál está vigente y qué exportación sigue pendiente.
 
 ## Revisión de representaciones acordadas
 

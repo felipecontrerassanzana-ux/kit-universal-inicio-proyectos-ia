@@ -25,3 +25,9 @@ Precio publicado, oferta confirmada o cotización: [ ]. Si no hay precio verific
 ## Evaluación
 
 Hechos verificados: [ ]. Declaraciones: [ ]. Inferencias: [ ]. Ventajas y límites para la necesidad: [ ]. Propuesta y condiciones: [ ]. Decisión y autorización, si existen: [ ].
+
+## Incertidumbre relevante para la selección
+
+Requisito obligatorio / preferencia / supuesto y origen del acuerdo: [ ]. Cumplimiento, incumplimiento o verificación pendiente y evidencia: [ ]. Factor que podría cambiar la propuesta: [ ]. Efecto sobre viabilidad/selección: [ ]. Comprobación útil, responsable y condición para avanzar: [ ].
+
+Referenciar configuración y comparación vigentes, sin duplicarlas. No valorar dato desconocido como cero ni declarar probado un requisito solo por una afirmación comercial. Una ficha completa no autoriza adquirir, contratar o probar el producto.

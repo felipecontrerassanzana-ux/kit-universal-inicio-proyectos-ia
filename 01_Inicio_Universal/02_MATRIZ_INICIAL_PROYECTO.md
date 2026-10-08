@@ -101,3 +101,9 @@ Al incorporar o cambiar módulos, aplicar el [acuerdo común](../03_Modulos_Espe
 Bandeja prevista / existente y ruta comunicada al usuario: [ ]. Creación autorizada / pendiente: [ ]. README y registro de recepción vigente: [ ]. Intención y autoridad declaradas de los aportes: [ ]. Cobertura de revisión y pendientes: [ ]. Reutilizar el inventario existente; aplicar la regla del componente 03.
 
 Para capacidades, enlazar o adaptar el [método común](../02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md). Mantener permiso humano separado; no duplicar la tabla si ya hay registro vigente. Declaración inicial proporcional y actualización por necesidades/cambios, sin pruebas ajenas al encargo.
+
+## Corte del resultado y condición de cierre
+
+Objeto/versión y resultado acordados: [ ]. Elaboración real: [ ]. Comprobaciones y evidencia/localizador: [ ]. Aceptación y autoridad humana, si existe: [ ]. Entrega y destinatario/ubicación, si ocurrió: [ ]. Criterios satisfechos/pendientes y efecto: [ ]. Pendientes transferidos con responsable/destino/condición: [ ]. No duplicar si ya lo conserva el registro de aceptación.
+
+Aplicar [cierre por resultado](../03_Modulos_Especializados/README.md): dimensiones independientes, sin atribuir aceptación a elaboración ni pruebas a aprobación. El criterio propuesto no es obligatorio hasta acordarlo; cambiar criterios materiales exige fundamento y decisión humana, sin ocultar fallos. Preparación de migración y recepción real se cierran por separado.

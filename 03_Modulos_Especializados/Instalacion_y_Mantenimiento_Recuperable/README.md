@@ -18,6 +18,24 @@ Separar requisitos para abrir una herramienta de los necesarios para instalar su
 
 Usar la [ficha de configuración y operación](../../04_Recursos_Reutilizables/Plantillas/08_CONFIGURACION_Y_OPERACION.md). El inventario y el estado observado no autorizan cambios.
 
+## Compatibilidad y cambios del entorno
+
+Fijar referencia del entorno para el alcance necesario: componente/versión, intérprete o modalidad, configuración pertinente, contratos/esquemas, dependencias y permisos efectivos. Separar entorno previsto y observado con fecha/evidencia; no guardar secretos ni inventariar recursos ajenos. Una versión admitida en documentación no acredita integración comprobada en ese equipo.
+
+Al reanudar o cambiar un componente, comparar con esa referencia y registrar efecto sobre la comprobación previa:
+
+| Cambio pertinente | Pregunta de impacto | Tratamiento de evidencia |
+|---|---|---|
+| Versión, esquema o contrato | ¿Conserva entradas, salidas y comportamiento requeridos? | Revisar compatibilidad y repetir controles afectados; no aceptar esquema futuro por inferencia |
+| Configuración, ruta o dependencia | ¿El resultado anterior representa el recurso actual? | Reobservar lo necesario; delimitar evidencia aún válida y pruebas dependientes pendientes |
+| Permiso, cuenta o modalidad | ¿La acción sigue habilitada y accesible? | Contrastar autorización y acceso efectivo, sin restaurar permisos ni conectar servicios automáticamente |
+| Solo texto/documentación | ¿Cambió criterio o efecto operativo, o solo explicación? | Mantener pruebas no afectadas con fundamento; no repetir ensayo por edición menor |
+| Diferencia desconocida | ¿Puede identificarse el entorno/corte suficiente? | Limitar conclusión dependiente y proponer comprobación útil; no declarar correcto lo no verificable |
+
+Reutilizar inventario, configuración y evidencia del proyecto, sin matriz obligatoria nueva. Revalidar solo lo que cambio, vigencia o riesgo justifique; un resultado histórico auténtico puede no cubrir el estado actual. No invalidar toda evidencia por defecto ni actualizar huellas para ocultar diferencias. Si la compatibilidad no está resuelta, mantener esa acción pendiente y continuar únicamente unidades independientes autorizadas.
+
+Ejemplo sintético: cambia el intérprete, pero el procedimiento anterior se probó en otro. La presencia de ambos no demuestra equivalencia; identificar contrato y prueba mínima pertinente, con permiso propio antes de ejecutarla. Actualizar la guía por sí solo no acredita esa prueba.
+
 ## 2. Detectar, instalar/configurar y verificar
 
 Separar responsabilidades: la interfaz u orquestador coordina; cada operación modifica un componente delimitado; el verificador observa y entrega evidencia. Reutilizar la misma comprobación antes y después de instalar o reparar.
@@ -70,6 +88,23 @@ Las regresiones aisladas pueden automatizarse con permisos mínimos y registros 
 Mostrar versión y revisión ejecutadas; distinguir versión de la aplicación y esquema del estado. Registrar cambios entregables y compatibilidad, sin incrementar versión por cada edición menor ni declarar estable una entrega sin su criterio de cierre.
 
 La entrega identifica componentes correctos, bloqueados, manuales y fallidos, pruebas realizadas, pendientes, riesgos, responsable y siguiente acción autorizada. Un informe exportable debe ser comprensible y excluir secretos.
+
+## Preparar y documentar recuperación o reversión
+
+Antes de un ensayo acordado, definir fallo/cambio a cubrir, entorno y recursos delimitados, estado anterior recuperable, datos a proteger, criterio observable y detención segura. Identificar dependencias, herramientas de restauración, evidencia necesaria y responsable de intervención; comprobar acceso a recursos sin escribir secretos en el expediente. Si el procedimiento depende de una copia, registrar su corte y condiciones de consistencia: tener archivos o hashes no demuestra restauración utilizable.
+
+Durante un ensayo autorizado, conservar secuencia: estado anterior → fallo/cambio observado → diagnóstico → acción aplicada → comprobación posterior. Registrar comportamiento real, no el esperado como resultado. Si falla o se interrumpe, mantener evidencia, recursos protegidos y próximo paso; no limpiar lo que permite diagnosticar ni reiniciar todas las unidades sanas.
+
+| Afirmación de entrega | Evidencia proporcional | Límite que debe conservarse |
+|---|---|---|
+| Recuperación preparada | Procedimiento, recursos, criterios y pendientes identificados | No se ha demostrado ejecución |
+| Comportamiento simulado | Escenario/fixture y salida de simulación identificados | No prueba servicios, datos ni condiciones reales |
+| Recuperación comprobada en entorno delimitado | Fallo observado, corrección y retorno al criterio con protección de recursos contrastada | Solo el escenario, versión y entorno cubiertos |
+| Reversión comprobada | Cambio identificado y estado anterior restaurado/ausencia de lo creado verificados según criterio | No sustituir restauración por borrado ni generalizar a otros recursos |
+
+No afirmar restauración exacta, ausencia de pérdida, tiempo de recuperación o estabilidad sin evidencia pertinente. Acordar límites y pendientes antes de aceptar; si faltan recursos o autorización para probar, entregar preparación con validación pendiente. No exigir un ensayo de fallo cuando el encargo es solo documental.
+
+Ejemplo sintético: un respaldo pasa comprobación de integridad, pero no se intentó recuperar el contenido. Registrar integridad comprobada y restauración pendiente; no declarar «recuperación exitosa». Una simulación de interrupción que conserva un punto de avance no acredita durabilidad ante un fallo físico.
 
 ## Cierre del módulo en un proyecto
 

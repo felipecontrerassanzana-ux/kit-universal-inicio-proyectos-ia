@@ -1,6 +1,6 @@
 # Registro de mejoras del kit
 
-Corte vigente:2026-10-08 · kit2.5.6. Lote MK-016–019 y corrección de capacidades publicado en [PR10](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/10), commit de contenido c0a9d2c; integración en main autorizada, estado efectivo en PR/historial Git. Notas anteriores de preparación conservan su fecha histórica. Sin adopción ni cambios automáticos en proyectos.
+Corte vigente: 2026-10-08 · kit 2.5.14 local, revisión documental delimitada concluida y registrada por bloques; consolidación con commit local autorizado. Unidad anterior ba7b18d (2.5.13); base remota conocida 2.5.6 en PR10. Rama publicada y PR11 abierta/verificada; integración en main y recepción real pendientes. Estado vigente de cartera en MK-029; no aceptación global, adopción ni intervención de proyectos.
 
 ## Antecedente íntegro del paquete2.4.13
 
@@ -101,3 +101,223 @@ Comprobación documental2.5.5: 179 enlaces locales sin destinos faltantes, bloqu
 Felipe aclara que las capacidades se comprueban inicialmente, no por cada ejecución rutinaria. Se reutiliza evidencia y revisa solo lo afectado ante necesidad no cubierta, cambio/fallo o insuficiencia. Autoriza commits, README/registros, subida a GitHub y cambio de main. Lote2.5.2–2.5.6 consolidado, con diez originales anteriores a corrección preservadosSHA-256. Sin adopción, modificación o retoma de proyectos; publicación no acredita compatibilidad operativa con otras aplicaciones.
 
 Comprobación final del lote2.5.6:179 enlaces locales sin destinos faltantes, bloques Markdown equilibrados y53 respaldos SHA-256 íntegros de los cinco lotes. git diff --check sin errores. Corrección de comprobación inicial presente en entradas copiables. Sin pruebas de conducta en otras aplicaciones ni cambios en proyectos.
+
+## MK-020 — continuidad documental transversal y edición, 2026-10-08
+
+Autoridad: Felipe solicita edición y regla aplicable a futuras creaciones de cualquier tipo, locales o publicadas. Se refuerza método existente, sin otro módulo: continuidad dentro de documentos y entre archivos, integración por propósito/destinatario, revisión por crecimiento/cambios/hitos, historial preservado y comprobación proporcional. Correcciones editoriales: manual con cierre final, recorrido común al comienzo del método, secuencia de investigación diferenciada, iniciador agrupado, migración con procedimiento principal y controles enlazados, siglas y referencias legibles. Entradas copiables mantienen reglas esenciales.
+
+Estado: preparado local 2.5.7. Originales de 17 documentos preservados íntegros con SHA-256 en Historico/ANTES_EDICION_CONTINUIDAD_2_5_7_2026-10-08/. Sustituciones conservan fundamentos en respaldo e historial Git; no cambian permisos ni criterios comerciales. Sin escritura/adopción en proyectos, retoma, commit o publicación. Revisión editorial no acredita comprensión con personas ni presentación visual de otros formatos.
+
+Comprobación final 2.5.7: 185 enlaces locales sin destinos faltantes; bloques Markdown equilibrados y diferencias sin errores de espacios. Diecisiete respaldos SHA-256 íntegros, 21 secciones del manual conservadas y nueve pasos principales de migración preservados. Regla comprobada en iniciador, ambos bloques del componente 01, plantilla AGENTS y componente 06. Revisión textual y de coherencia del alcance editado; no prueba de comprensión con personas, renderizado visual ni conducta en aplicaciones de destino.
+
+## MK-021 — memoria propia de mantenimiento, 2026-10-08
+
+Problema: el kit conserva mejoras e historial, pero carecía de una entrada propia de retoma que reuniera corte, alcance y pendientes. Autoridad: Felipe indica «hazlo» sobre la propuesta de memoria del kit, enlace desde README y separación de proyectos usuarios. Cambio: MEMORIA_PERSISTENTE_KIT.md como síntesis operativa enlazada a fuentes responsables; README y CONTRIBUTING guían acceso/mantenimiento. Utilidad: retomar sin reconstruir el chat ni duplicar fundamentos. Esfuerzo: documentación local acotada. Regla de actualización por cambios materiales, autorización, publicación, pausa o cierre, no por respuesta.
+
+Estado: preparada dentro del lote local 2.5.7, aún sin commit/publicación. No cambia la metodología ni exige una memoria de kit en proyectos usuarios. Cuatro originales previos a esta unidad preservados íntegros con SHA-256 en Historico/ANTES_MEMORIA_PROPIA_KIT_2_5_7_2026-10-08/. No modifica/adopta/retoma proyectos ni prueba otra IA. Verificación final registrada a continuación.
+
+Comprobación MK-021 del 2026-10-08: 193 enlaces locales con destino, bloques Markdown equilibrados, cuatro respaldos SHA-256 íntegros y diferencias sin errores de espacios. Rama y HEAD locales contrastados con la memoria. Corte y permisos revisados en README, memoria y registros. Revisión documental; sin nueva consulta remota, renderizado, recepción en otra IA ni prueba de comprensión con personas.
+
+## MK-022 — cartera de mejoras recomendables, 2026-10-08
+
+Autoridad: Felipe indica «hazlo» sobre el listado de mejoras y su incorporación al registro existente. Se autoriza registrar y priorizar candidatos, actualizar continuidad y comprobar documentos afectados; no ejecutar todos los ajustes, probar aplicaciones, publicar o cambiar proyectos. Esta unidad queda preparada localmente en el lote 2.5.7; no cambia la metodología vigente.
+
+Fundamento y cobertura: revisión previa del índice común, iniciador de traspaso, controles del módulo de migración y los README de los otros cinco módulos. Las guías internas y recursos aún no se han auditado íntegramente para esta cartera. Las filas son inferencias de oportunidades, no carencias demostradas. Antes de proponer edición, contrastar contenido real y decidir mantener, aclarar, ampliar, combinar o descartar con fundamento. Una mejora favorable no equivale a aprobación de su ejecución ni eficacia probada.
+
+Prioridades propuestas: P1 para coherencia, cierre y recepción de migración; P2 para profundización posterior según hallazgos; Seguimiento para el mecanismo de MP ya preparado. Esfuerzo relativo orientativo, no estimación de horas ni compromiso. Felipe decide cambios materiales y aceptación; la IA realiza revisión/preparación dentro del alcance que se autorice. IDs C-01 a C-18 son filas de esta cartera, no otros expedientes ni registros duplicados.
+
+| ID | Prioridad / área | Mejora y utilidad | Base existente y contraste pendiente | Documentos a revisar | Comprobación propuesta | Esfuerzo |
+|---|---|---|---|---|---|---|
+| C-01 | P1 · Transversal | Coherencia entre núcleo, métodos, módulos y plantillas | La selección y los permisos comunes ya están en el índice; contrastar guías internas por omisiones, contradicciones o duplicación. | 01_Inicio_Universal/; 02_Metodos_Transversales/; 03_Modulos_Especializados/; 04_Recursos_Reutilizables/Plantillas/ | Relación regla → ubicación → diferencia → efecto; justificar también mantener sin cambios. | Medio |
+| C-02 | P1 · Transversal | Criterios de cierre por resultado | El acuerdo común ya separa fases y aceptación; comprobar cómo se concretan preparado, comprobado, aceptado y entregado. | 03_Modulos_Especializados/README.md; 01_Inicio_Universal/07_CHECKLIST_ARRANQUE_Y_RECEPCION.md; guías pertinentes | Casos de cierre documental, recepción y operación sin equipararlos ni exigir toda la biblioteca. | Medio |
+| C-03 | P2 · Transversal | Suficiencia y detención de investigación | Existe investigación con propósito; revisar criterios para detener, ampliar o transferir incertidumbres. | 02_Metodos_Transversales/Investigacion/INVESTIGACION_CON_PROPOSITO.md; 02_Metodos_Transversales/Analisis_de_Fuentes/ANALISIS_DOCUMENTAL_Y_CONTRASTE.md | Caso sintético con pregunta, evidencia suficiente, límites y motivo de cierre, sin cuota universal de fuentes. | Medio |
+| C-04 | P2 · Transversal | Impacto de cambios documentales | Organización ya controla cambios; evaluar propagación a fuentes, propuestas, representaciones y entregas. | 02_Metodos_Transversales/Organizacion_y_Trazabilidad/ORGANIZACION_CONTENIDOS_Y_CONTINUIDAD.md; 01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md | Un cambio sintético identifica afectados y no afectados, versiones y comprobaciones reutilizables. | Medio |
+| C-05 | P2 · Transversal | Ejemplos sintéticos breves | Las reglas son neutrales; revisar dónde un ejemplo aclara una decisión difícil sin convertirse en plantilla obligatoria. | 02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md; guías seleccionadas según brechas | Ejemplo explica aplicación, límite y alternativa, sin datos de proyectos ni estructura obligatoria. | Bajo/medio |
+| C-06 | P2 · Documental | De fuentes a argumento | La secuencia ya separa extracción y análisis; evaluar desarrollo práctico de contraste, interpretación y recomendación. | 03_Modulos_Especializados/Proyectos_Documentales/README.md; LECTURA_Y_VALIDACION_DE_INFORMES.md del mismo módulo; método de análisis de fuentes | Afirmación sintética enlazada a fuente/localizador, interpretación, límite y consecuencia. | Medio |
+| C-07 | P2 · Documental | Contradicciones y exportaciones | Ya hay fuentes únicas y revisión según formato; comprobar manejo de discrepancias y correspondencia de derivados. | 03_Modulos_Especializados/Proyectos_Documentales/LECTURA_Y_VALIDACION_DE_INFORMES.md; método de organización | Contradicción no resuelta visible; exportación identifica fuente/versión y cambios no incorporados; revisión visual solo si realizada. | Medio |
+| C-08 | P2 · Productos y soluciones | Incertidumbre y sensibilidad de recomendaciones | El módulo contempla supuestos y límites; evaluar cómo explicar qué dato cambiaría la elección. | 03_Modulos_Especializados/Evaluacion_de_Productos_y_Soluciones/README.md; plantillas 07 a 10 pertinentes | Caso con alternativas y condición de cambio; datos faltantes no equivalen a cero ni se inventan puntuaciones. | Medio |
+| C-09 | P2 · Productos y soluciones | Equivalencia entre alternativas | Ya distingue configuración y costo completos; revisar ejemplos de exclusiones y dependencias relevantes. | 03_Modulos_Especializados/Evaluacion_de_Productos_y_Soluciones/README.md; plantillas 08 y 09 | Comparación sintética mantiene alcance equivalente o explica diferencia y efecto en recomendación. | Medio |
+| C-10 | P2 · Web | Investigación a decisiones de estructura | Las guías separan levantamiento y arquitectura; comprobar trazabilidad de necesidades hacia menús, contenidos y recorridos. | 03_Modulos_Especializados/Sitios_y_Portales_Web/LEVANTAMIENTO_PUBLICO.md; ARQUITECTURA_Y_NAVEGACION.md | Decisión de navegación enlaza pregunta, evidencia, interpretación, alternativa y validación pendiente. | Medio |
+| C-11 | P2 · Web | Tareas y accesibilidad | Existe validación de prototipos; revisar cobertura de búsqueda, comprensión, navegación y recuperación ante errores. | 03_Modulos_Especializados/Sitios_y_Portales_Web/PROTOTIPOS_HTML_Y_VALIDACION.md; ARQUITECTURA_Y_NAVEGACION.md | Casos pertinentes con resultado y límite; revisión estática, visual, con usuarios y operación distinguidas. | Medio/alto |
+| C-12 | P2 · Procesos | Escenarios normales, excepcionales y de fallo | El módulo ya recorre casos; evaluar detalle utilizable para dueños, condiciones, dependencias y salidas. | 03_Modulos_Especializados/Procesos_y_Flujos/README.md; 04_Recursos_Reutilizables/Plantillas/04_MAPAS_FLUJOS_Y_MODELO.md | Recorrido sintético detecta transición sin responsable o salida indefinida y registra corrección propuesta. | Medio |
+| C-13 | P2 · Procesos | Descrito, aprobado y utilizado | Ya distingue observado y propuesto; revisar evidencia necesaria para afirmar aprobación y uso efectivo. | 03_Modulos_Especializados/Procesos_y_Flujos/README.md; método de control de colaboración y decisiones | Mapa no acredita operación; aprobación y uso tienen objeto, responsable y evidencia separados. | Bajo/medio |
+| C-14 | P2 · Instalación y mantenimiento | Compatibilidad y cambios de entorno | Ya hay versiones y revalidación; revisar cuándo reutilizar una comprobación y cuándo repetirla. | 03_Modulos_Especializados/Instalacion_y_Mantenimiento_Recuperable/README.md; REFERENCIAS_TECNICAS.md del mismo módulo | Escenario de cambio identifica contratos afectados y controles a repetir, sin intervención automática. | Medio/alto |
+| C-15 | P2 · Instalación y mantenimiento | Recuperación y reversión | Ya exige evidencia operativa; evaluar suficiencia de ejemplos y pruebas de recuperación existentes. | 03_Modulos_Especializados/Instalacion_y_Mantenimiento_Recuperable/REFERENCIAS_TECNICAS.md; recursos técnicos enlazados | Plan o ensayo autorizado diferencia diagnóstico, restauración e integridad; simulación no equivale a recuperación real. | Alto si requiere ensayo |
+| C-16 | P1 · Migración | Lectura parcial, inaccesibles y pérdida de contexto | Ya contempla límites y recepción por capas; revisar respuestas esperadas ante lectura incompleta. | 03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md; INICIADOR_TRASPASO.md | Caso sintético identifica lo no leído, su efecto y alternativa; no sustituye fuentes completas por resumen ni afirma comprensión total. | Medio |
+| C-17 | P1 · Migración | Adaptación de instrucciones y recepción | Ya existen correspondencias, perfiles y guion; falta comprobar recepción real, no otra regla por defecto. | 03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md; BASE_CONOCIMIENTO_PLATAFORMAS.md; INICIADOR_TRASPASO.md | Piloto autorizado en destino identificado localiza fuentes, distingue estados/permisos y propone acción compatible; registra fallos y corrección. | Medio/alto |
+| C-18 | Seguimiento · Mantenimiento del kit | Pendientes y resultados en MP | MK-021 ya creó la memoria; mantener prioridades y resultados enlazados, sin volver a crearla. | MEMORIA_PERSISTENTE_KIT.md; REGISTRO_MEJORAS_KIT.md; CHANGELOG.md; README.md | Corte único congruente por versión, autoridad, estado y próximo paso; historial conserva fundamentos. | Bajo |
+
+Estado de C-01 a C-17: **candidatas registradas, ejecución no aprobada**. C-18: mecanismo MP preparado por MK-021; su mantenimiento se aplica dentro de autorizaciones vigentes, no constituye otra mejora ejecutada. Los criterios de la tabla también son propuestas hasta acordarlos para el resultado concreto. No repetir en cada módulo las reglas transversales ni convertir particularidades de uno en obligaciones universales.
+
+Orden propuesto: contrastar C-01/C-02 y preparación documental C-16; acordar alcance, destino y criterios de C-17; efectuar piloto si existe autorización y acceso; corregir lo que demuestre necesario; revisar P2 por utilidad/riesgo. Para una migración concreta basta satisfacer criterios acordados y transferir pendientes no bloqueantes: no exige agotar C-01 a C-18. Falta de acceso al destino deja recepción real pendiente, sin simularla. Proyectos pausados quedan excluidos de pruebas de negocio salvo indicación humana propia.
+
+Para cada fila seleccionada, añadir aquí alcance revisado, hallazgo con localizador, decisión de ajuste o mantenimiento, autoridad, archivos efectivamente afectados y resultado/límite de comprobación. No generar archivos por candidato. Los documentos de la tabla son ubicaciones candidatas, no autorización para editarlos. Cuatro originales de los registros afectados preservados en Historico/ANTES_CARTERA_MEJORAS_KIT_2_5_7_2026-10-08/ con manifest SHA-256.
+
+Comprobación MK-022, 2026-10-08: 18 filas con IDs únicos C-01–18; 193 enlaces locales con destino y bloques Markdown equilibrados. Cuatro originales SHA-256 íntegros; diferencias sin errores de espacios y rama/base sin cambio. Contraste del corte, alcance y próximo paso entre memoria, README, registro y changelog. No se auditaron íntegramente las guías técnicas, ejecutaron candidatos/pilotos ni comprobó recepción en otra IA.
+
+## Autorización de avance y registro local — 2026-10-08
+
+Felipe solicita generar commits locales para conservar avances y «comienza a hacer las mejoras». Registrar primero unidad 2.5.7 (MK-020/021/022); después ajustes documentales por bloques con contraste y comprobación. Actualiza el estado candidato al seleccionar y aplicar cada objeto, sin declarar toda la cartera implementada. Subida a GitHub/integración remota pendientes; la mención de alternativas de frecuencia no ordena publicación inmediata. No migra proyectos, interviene sistemas ni prueba otro destino.
+
+## MK-023 — cierre por resultado y cobertura real de lectura, 2026-10-08
+
+Autoridad: Felipe autoriza «comienza a hacer las mejoras» y commits locales. Primer bloque sobre C-01/C-02/C-16 y preparación documental C-17. Necesidad comprobada: el índice común ya diferenciaba aceptación y cierre, pero no explicaba dimensiones coexistentes por tipo de resultado; módulo/iniciador de migración ya declaraban límites, pero faltaba tratamiento operativo de lectura truncada/inaccesible y del paso dependiente. Se concretan controles existentes, sin imponer otro expediente ni modificar decisiones de proyectos.
+
+### Contraste de coherencia y decisión de ajuste
+
+| Alcance revisado | Localizador | Hallazgo / decisión |
+|---|---|---|
+| Índice común | Acuerdo de trabajo y Cambiar o combinar módulos | Permisos/aceptación ya coherentes; ampliar con Cierre según resultado y evidencia, reutilizado por todos |
+| README de documental | Secuencia específica y Alcance y aceptación | Mantener: extracción/análisis/aprobación ya separados; no duplicar control común |
+| Guía documental | Entrega y memoria; Comprobación de coherencia entre archivos | Mantener: entrega, aprobación y revisión real ya diferenciadas |
+| README de productos | Secuencia 7–8 y Controles de coherencia | Mantener: evaluación no habilita compra/operación; incertidumbre profunda sigue P2 |
+| README y guías web | Correspondencia de maqueta; Modelo funcional; Contrato del prototipo y Entrega | Mantener: objeto previsto, simulado y operativo separados; accesibilidad profunda sigue P2 |
+| README de procesos | Secuencia específica y Alcance y aceptación | Mantener: mapa no implementa ni autoriza contacto/automatización |
+| README técnico | Pruebas, versiones y entrega; Cierre del módulo | Mantener: recuperación exige evidencia del entorno; referencias y código no auditados íntegramente en este bloque |
+| Migración y protocolo | Criterios de recepción; Guion; MIG-T01–12 | Ampliar cobertura real y registro de contraste; reutilizar protocolo existente sin crear otra batería |
+| Entradas 06 e iniciador | Bloques copiables | Añadir condición breve de lectura parcial y límite dependiente dentro del bloque |
+
+Este contraste combina README leídos durante revisión previa y guías pertinentes leídas para este bloque. No equivale a auditoría de todas las fichas, código o perfiles de plataformas. No se revalidaron capacidades de productos ni fuentes web; cambios neutrales no introducen hechos nuevos sobre proveedores.
+
+Estado actualizado de la cartera: **C-01 parcialmente revisada** (alcance anterior, plantilla y resto de guías pendientes); **C-02 y C-16 aplicadas documentalmente**; **C-17 preparación reforzada, recepción real pendiente**. El resto sigue candidato salvo mantenimiento ya aplicado C-18. Aceptación/eficacia práctica no acreditadas. Los criterios comunes orientan cierre según encargo, no activan pruebas en proyectos por su incorporación.
+
+Archivos: índice común, módulo/iniciador de migración, componente 06, checklist 07, README/manual y registros/MP. Diez originales íntegros en Historico/ANTES_CIERRE_Y_LECTURA_PARCIAL_2_5_8_2026-10-08/. Commit local autorizado; sin publicación, transferencias, pruebas en destino o escritura en proyectos usuarios.
+
+Comprobación MK-023, 2026-10-08: 196 enlaces locales con destino, bloques Markdown equilibrados, diez originales SHA-256 íntegros y diferencias sin errores de espacios. Condición de cobertura real presente dentro de los bloques copiables 06 e iniciador. Contraste textual de casos sintéticos: PDF sin revisión visual conserva criterio pendiente; proyecto pausado con anexo inaccesible no permite inferir decisión/retoma; recurso decorativo excluido no bloquea objeto textual; destino no disponible permite cerrar preparación acordada, no recepción real. Son comprobaciones editoriales de las reglas, no ejecución de piloto, revisión visual ni prueba de conducta.
+
+## MK-024 — suficiencia, impacto y entrega documental, 2026-10-08
+
+Autoridad: permiso persistente de comenzar mejoras/commits y posterior «continua». Segundo bloque C-03/C-04/C-06/C-07, ejemplos C-05 y contraste pertinente C-01. Regla y recursos existentes conservados: no añadir otro módulo, árbol, registro o plantilla.
+
+### Contraste y ajuste
+
+| Documento / localizador revisado | Base comprobada / brecha de aplicación | Tratamiento |
+|---|---|---|
+| Investigación / Comparación y suficiencia; De investigación a propuesta | Ya describe suficiencia, pero no desarrolla salidas y dependencia de la decisión | Añadir cierre/ampliación/transferencia/pendiente con criterio, consulta útil y ejemplo neutral |
+| Análisis de fuentes / Matriz de contraste; Históricos | Ya registra diferencias e incidentes; falta secuencia para distinguir contexto, autoridad y efecto | Añadir fuente → interpretación → consecuencia y tratamiento de contradicción sin decisión humana inferida |
+| Organización / Control de cambios; Corte de entrega | Ya enumera afectados; falta criterio concreto para conservar evidencia o revalidarla | Añadir preguntas por dependencia, válidos con fundamento y efecto de cambios no implementados |
+| Guía documental / Entrega y memoria; Coherencia entre archivos | Ya separa formato/aceptación; correspondencia de exportación poco desarrollada | Añadir fuente responsable, corte/fecha/cobertura, estado de derivado y revisión real |
+| Plantillas 01/02/06 | Cobertura/suficiencia/continuidad ya presentes; campos no concretaban los ajustes anteriores | Añadir campos proporcionales con enlaces y sin duplicar gobierno |
+| Plantillas 03/04/05 | Localizadores, estados, alcance y pruebas diferenciadas ya presentes | Mantener: sin omisión contradictoria que justifique copiar controles comunes |
+| Plantillas 07/08/09/10 | Evidencia, requisitos, costos y aceptación diferenciados; varios controles ya profundos | Mantener en este bloque; sensibilidad/equivalencia de recomendaciones siguen C-08/C-09 |
+
+Cobertura: lectura íntegra de tres métodos, guía documental y las diez plantillas Markdown con su índice; no auditoría de todos los módulos/código ni ejecución de archivos de otros formatos. C-01 avanza en este alcance, no queda cerrada para toda la biblioteca. Cambios neutrales sin afirmaciones nuevas sobre normativa, productos o proveedores.
+
+Estado actualizado: C-03/C-04/C-06/C-07 aplicadas documentalmente; C-05 parcial (ejemplos en investigación, análisis, cambios y exportaciones, no toda la biblioteca). C-02/C-16 conservan resultado MK-023; C-17 recepción real pendiente; C-08–15 continúan por profundizar. No llamar eficacia comprobada a ejemplos revisados por IA. Plantillas optativas y actualización solo dentro del permiso.
+
+Trece originales íntegros preservados en Historico/ANTES_SUFICIENCIA_Y_ENTREGA_2_5_9_2026-10-08/ con manifest SHA-256. Registro en commit local autorizado; sin publicación, creación de expedientes de usuarios, renderizado o recepción real.
+
+Comprobación MK-024, 2026-10-08: 200 enlaces locales con destino, bloques Markdown equilibrados, trece originales SHA-256 íntegros y diferencias sin errores de espacios. Secciones previas de métodos/guía/plantillas conservadas y versión 2.5.9 alineada en entradas. Contraste editorial de ejemplos: referentes repetidos no acreditan eficacia; presentación sin evidencia no acredita aprobación; cambio documental no actualiza HTML por inferencia; PDF anterior no se entrega como derivado del corte nuevo. Revisión textual de reglas y referencias, sin renderizado, pruebas con personas ni recepción en otra IA.
+
+## MK-025 — incertidumbre y equivalencia de alternativas, 2026-10-08
+
+Autoridad: permiso de mejoras/commits locales y «continua». Bloque C-08/C-09, método transversal pertinente, ejemplos C-05 y contraste C-01. Alcance: método de comparación, README de evaluación, plantillas 07/08 y 09 leídas íntegramente, además de reglas de mantenimiento. No investigación comercial, normativa ni prueba de productos.
+
+| Documento / localizador | Base y brecha comprobadas | Tratamiento |
+|---|---|---|
+| Comparación / secuencia 1–5 | Ya separa evidencia/pesos; no concreta requisito necesario pendiente frente a preferencia | Añadir filtro por requisitos y condiciones cualitativas de cambio, sin ranking obligatorio |
+| Evaluación / Secuencia 3/5/6; Controles de coherencia | Ya compara configuración y costo completos; faltaba clasificación operativa de alternativas no equivalentes y factores que cambian elección | Añadir equivalencia por uso/alcance/nivel de evidencia e incertidumbre material, conservando permiso separado de compra/ensayo |
+| Ficha 07 / Evaluación | Ya separa hechos/declaraciones; faltaban condición de selección y efecto del requisito pendiente | Añadir campos seleccionables, enlazados a comparación/configuración vigente |
+| Ficha 08 / Componentes y equivalencia; Costo y selección | Ya hay diferencias y límites, sin base acordada o condición explícita de cambio | Añadir base y recomendación condicionada, sin duplicar presupuesto |
+| Ficha 09 / Vista de alternativas; Factores de costo | Ya separa total parcial, opcionales, condiciones y pérdida de capacidad | Mantener sin modificaciones ni repetir sensibilidad en otro registro |
+
+Estado: C-08/C-09 aplicadas documentalmente; C-05 ampliada con ejemplos neutrales de requisito pendiente y subtotal incompleto; C-01 avanza en estas guías/fichas, mantiene pendiente cobertura web/procesos/técnica. La revisión no acredita mejor selección con personas ni resultados comerciales. C-10–15 y recepción real C-17 siguen pendientes de su unidad pertinente.
+
+Nueve originales íntegros en Historico/ANTES_INCERTIDUMBRE_Y_EQUIVALENCIA_2_5_10_2026-10-08/ con manifest SHA-256. Método neutral, registro local autorizado; sin publicar ni escribir en proyectos usuarios.
+
+Comprobación MK-025, 2026-10-08: 202 enlaces locales con destino, bloques Markdown equilibrados, nueve originales SHA-256 íntegros y diferencias sin errores de espacios. Secciones anteriores conservadas y versión 2.5.10 alineada en entradas. Contraste editorial de casos sintéticos: requisito pendiente no se compensa con menos pasos; subtotal sin componente obligatorio no es equivalente; condición de cambio no autoriza compra/ensayo; dato desconocido no se convierte en cero o probabilidad inventada. No se probaron productos, presupuestos reales, comprensión con personas ni eficacia de recomendaciones.
+
+## MK-026 — evidencia, tareas y accesibilidad web, 2026-10-08
+
+Autoridad: mejoras/commits locales autorizados y «continua». Bloque C-10/C-11, ejemplos C-05 y contraste C-01. Lectura íntegra del README web y tres guías, fichas 04/05. Investigación puntual primaria W3C/WAI, sin navegación de competidores ni intervención en proyectos usuarios.
+
+| Documento / localizador | Base y brecha comprobadas | Tratamiento |
+|---|---|---|
+| Levantamiento público / secuencia y cobertura | Ya separa observado, eficacia y ausencia; derechos y accesos delimitados | Mantener, sin duplicar inventario |
+| Arquitectura / Partir de necesidades; Modelo funcional | Ya distingue objetos y exposición, sin relación operativa explícita entre evidencia y decisión material | Añadir fundamento, criterio por objeto y estados/retornos relevantes |
+| Validación / Controles técnicos; Personas; Entrega | Ya separa revisión, navegación y eficacia; falta detalle de casos/errores y alcance accesible | Añadir esperado/observado/efecto, accesibilidad inicial y límites, sin declaración de conformidad |
+| Fichas 04/05 | Ya conservan fuentes, tarea y pruebas, pero no concretan decisión/estado ni cobertura accesible | Añadir campos seleccionables, remisión a fuente responsable y exclusiones |
+
+Fuentes: [WAI Easy Checks](https://www.w3.org/WAI/test-evaluate/preliminary/), consulta 2026-10-08, introducción/alcance/lista de controles (actualización enlazada en borrador); [WAI evaluación](https://www.w3.org/WAI/test-evaluate/), consulta 2026-10-08. Lectura textual de fuentes públicas; no prueba visual/funcional de sus sitios ni auditoría normativa. Guía propia adapta controles proporcionalmente, sin equivaler a evaluación formal.
+
+Estado: C-10/C-11 aplicadas documentalmente; C-01 avanza con guías/fichas web; C-05 incorpora ejemplos sintéticos. C-12–15 por profundizar, C-17 recepción real pendiente. No atribuir eficacia con usuarios, accesibilidad integral o funcionamiento real al método editado. Diez originales íntegros en Historico/ANTES_EVIDENCIA_Y_TAREAS_WEB_2_5_11_2026-10-08/ con manifest SHA-256; commit local autorizado, publicación pendiente.
+
+Comprobación MK-026, 2026-10-08: 205 enlaces locales con destino, bloques Markdown equilibrados, diez originales SHA-256 íntegros y diferencias sin errores de espacios. Secciones anteriores conservadas y versión 2.5.11 alineada. Contraste editorial de casos sintéticos: etiqueta observada queda candidata; vacío dibujado no demuestra búsqueda del motor; acceso/foco necesitan recorrido observado; controles iniciales no acreditan conformidad integral. Revisión textual y consulta de fuentes WAI, sin renderizar HTML, pruebas con personas, envío de formularios ni pruebas de tecnologías de apoyo.
+
+## MK-027 — escenarios y evidencia del proceso, 2026-10-08
+
+Autoridad: mejoras/commits locales autorizados y «continua». Bloque C-12/C-13, ejemplos C-05 y contraste C-01. Lectura íntegra de módulo de procesos, métodos de diagramas y colaboración, ficha 04 y memoria. No levantamiento real, entrevistas o automatización.
+
+| Documento / localizador | Base y brecha comprobadas | Tratamiento |
+|---|---|---|
+| Procesos / Secuencia específica 3–6 | Ya exige responsables y casos, sin definir entrega entre actores o condiciones de reingreso/espera | Añadir preguntas por escenario y emisor/receptor/entrada/aceptación/salida, con criterio pendiente visible |
+| Procesos / Alcance y aceptación | Ya separa documentar e intervenir; observado/propuesto no basta para distinguir aprobado de utilizado | Añadir evidencia por fragmento/versión, uso declarado frente a observado y discrepancia sin cambio operativo inferido |
+| Diagramas / Control y Representaciones según necesidad | Ya cubre condiciones, responsables, leyenda y visualización | Mantener método transversal sin repetir el procedimiento específico |
+| Colaboración / Estados y Control verificable | Ya exige autoridad humana por objeto/alcance | Mantener: el proceso no crea permiso paralelo |
+| Ficha 04 / Flujo por tarea y Fundamento | Ya enlaza preguntas, fuentes y estados; faltan campos de recepción/responsable y nivel de uso | Añadir sección seleccionable vinculada al módulo, sin activar otra ficha |
+
+Estado: C-12/C-13 aplicadas documentalmente; C-01 avanza en proceso y sus dependencias; C-05 incorpora devolución incompleta y discrepancia de práctica declarada. C-14/C-15 pendientes; C-17 recepción real pendiente. No se acredita comprensión con responsables, uso efectivo ni mejora operacional por editar el método. Siete originales íntegros en Historico/ANTES_ESCENARIOS_Y_ESTADOS_PROCESOS_2_5_12_2026-10-08/ con manifest SHA-256; commit local autorizado, publicación pendiente.
+
+Comprobación MK-027, 2026-10-08: 207 enlaces locales con destino, bloques Markdown equilibrados, siete originales SHA-256 íntegros y diferencias sin errores de espacios. Secciones previas del módulo/ficha conservadas; entradas alineadas a 2.5.12. Contraste editorial de casos: devolución incompleta exige receptor y reingreso; espera tiene responsable/condición o pendiente visible; aprobación no prueba uso; uso declarado no acredita observación ni sustituye proceso aprobado. Revisión textual, sin diagramas renderizados, entrevistas, observación operacional ni automatización.
+
+## MK-028 — compatibilidad y evidencia de recuperación, 2026-10-08
+
+Autoridad: mejoras/commits locales autorizados y «continua». Bloque C-14/C-15, ejemplos C-05 y contraste C-01. Lectura íntegra de README y referencias técnicas del módulo, ficha 10 y README del núcleo Windows; consulta parcial de procedencia para identificar snapshot y corte. No revisión íntegra ni ejecución de los scripts; no modificar código o hashes técnicos.
+
+| Documento / localizador | Base y brecha comprobadas | Tratamiento |
+|---|---|---|
+| Módulo / Inventario; Pruebas, versiones y entrega | Ya requiere entorno/versión, sin criterio por tipo de cambio para reutilizar evidencia | Añadir referencia prevista/observada, impacto y revalidación proporcional |
+| Módulo / Datos y reversión; Cierre | Ya exige restauración suficiente y pruebas reales, sin registro operativo compacto del ensayo | Añadir estado previo/fallo/diagnóstico/acción/posterior y niveles de afirmación por alcance |
+| Referencias / Adaptar; Vigencia | Ya separa pruebas heredadas/simulación y límites del núcleo | Añadir correspondencia contrato/adaptación/entorno/prueba y conservación de evidencia heredada |
+| Ficha 10 / Pruebas aplicables; Cierre verificable | Ya separa esperado/real; no concreta referencia de entorno o cadena de recuperación | Añadir campos opcionales con fuentes únicas y sin permiso implícito de ensayo |
+| Núcleo Windows / Omisiones y límites; Verificar | Declara cinco suites aisladas y ausencia de motor inverso/protección/inventario propios | Mantener; ningún resultado nuevo de código o restauración se atribuye a esta edición |
+
+Estado: C-14/C-15 aplicadas documentalmente; C-01 avanza en referencias/recursos técnicos seleccionados, sin auditoría de código; C-05 incorpora ejemplos de cambio de intérprete e integridad sin restauración. C-02–04/C-06–16 tienen ajustes documentales registrados; falta consolidar alcance C-01/C-05 y condiciones de cierre del conjunto. C-17 recepción real sigue pendiente. Ocho originales íntegros en Historico/ANTES_COMPATIBILIDAD_Y_RECUPERACION_2_5_13_2026-10-08/ con manifest SHA-256; commit local autorizado, publicación pendiente.
+
+Comprobación MK-028, 2026-10-08: 210 enlaces locales con destino, bloques Markdown equilibrados, ocho originales SHA-256 íntegros y diferencias sin errores de espacios. Secciones previas conservadas y versión 2.5.13 alineada; ocho cambios exclusivamente Markdown, sin código/huellas técnicas editados. Contraste editorial de casos: cambio de intérprete requiere evidencia pertinente, copia íntegra no prueba restauración, simulación no acredita fallo físico, cambio editorial no invalida automáticamente pruebas operativas. No se ejecutaron suites, recuperaciones/reversiones reales, instalaciones ni pruebas en proyectos usuarios.
+
+## MK-029 — consolidación y cierre documental delimitado, 2026-10-08
+
+Autoridad: mejoras/commits locales y «continua» para consolidación. Unidad: contraste de reglas de alcance, fuentes, evidencia, continuidad y cierre en documentos revisados por MK-020–028, con ajuste de entradas y registro de pendientes. No pretende revisar toda la biblioteca ni completar una migración real.
+
+Corrección concreta: estados elaborado/comprobado/aceptado/entregado estaban desarrollados en índice común y checklist, pero no explícitos en todas las entradas copiables. Se incorporan en 00, ambos bloques 01 y plantilla AGENTS; matriz 02 recibe referencia y campos de corte. Encabezado del módulo migratorio distingue modelo v1.0.6 incorporado en 2.5.8 de correspondencia con kit 2.5.14, sin presentar toda versión del recurso como nueva implementación. Decisiones anteriores y originales conservados.
+
+### Corte de la cartera
+
+| IDs | Resultado documental y fundamento | Pendiente y efecto |
+|---|---|---|
+| C-01 | Contraste concluido para alcance MK-023–029: seis README de módulos, guías pertinentes descritas en cada acta, métodos seleccionados, diez plantillas y entradas afectadas | No auditoría íntegra de todos los métodos/perfiles/código; ampliar solo ante cambio o necesidad concreta |
+| C-02 | Cierre por resultado desarrollado en índice común, checklist y entradas; MK-023/029 | Aplicación y aceptación por proyecto conservan criterios propios |
+| C-03/C-04 | Suficiencia e impacto aplicados, MK-024 | Eficacia práctica no medida |
+| C-05 | Ejemplos sintéticos incorporados en unidades pertinentes de MK-023–028, cobertura documental suficiente para esta revisión | No exigir ejemplo en cada archivo; comprensión con personas pendiente si se acuerda |
+| C-06/C-07 | Argumentos, contradicciones y exportaciones aplicados, MK-024 | Revisión de formatos finales depende de cada entrega |
+| C-08/C-09 | Equivalencia e incertidumbre aplicadas, MK-025 | No evaluación de productos reales |
+| C-10/C-11 | Decisiones/tareas/accesibilidad inicial aplicadas, MK-026 | No prueba de sitio ni conformidad completa |
+| C-12/C-13 | Escenarios y evidencia de proceso aplicados, MK-027 | No uso operativo observado |
+| C-14/C-15 | Compatibilidad y evidencia de recuperación aplicadas, MK-028 | No regresión nueva de código ni restauración real |
+| C-16 | Cobertura de lectura aplicada, MK-023 | Recepción parcial debe comprobarse en destino |
+| C-17 | Guion y registro de piloto preparados, MIG-T01–12 reutilizados | Recepción real pendiente: requiere destino/modalidad, objeto, permisos y criterios acordados; no simular aceptación |
+| C-18 | MP propia y mantenimiento aplicados, MK-021 y cortes posteriores | Mantener ante cambios materiales dentro del permiso |
+
+El cierre aquí afirma elaboración y comprobación documental del alcance registrado, no aceptación humana global ni comprensión con personas. Condiciones: originales preservados; reglas esenciales copiables; referencias locales válidas; versiones/coberturas/autoridad/pendientes compatibles; historial y próximo paso accesibles. Las comprobaciones finales se registran abajo.
+
+Exclusiones: guías/métodos no seleccionados, auditoría completa de perfiles de aplicaciones y código, ensayos operativos, renderizado de formatos, proyectos usuarios, datos reales y publicación remota. Fuentes oficiales de plataforma se revalidan al elegir destino por versión/configuración, no por consolidar un lote neutral. No convertir C-17 pendiente en motivo para declarar toda la preparación fallida ni llamar migración validada al cierre documental.
+
+### Pendientes transferidos
+
+| Pendiente | Responsable / destino | Condición / efecto |
+|---|---|---|
+| Recepción real del piloto | Felipe define destino/objeto y permisos; IA receptora/evaluador registra evidencia en encargo delimitado | Bloquea afirmar recepción comprobada, no el cierre de preparación documental |
+| Publicación e integración remotas | Felipe decide alcance; IA prepara revisión según CONTRIBUTING | Commits locales conservados; GitHub no contiene este lote por inferencia |
+| Adopción o ajuste de proyectos | Responsable humano de cada proyecto y sus registros | No automática; pausa y alcance propios conservados |
+| Otras pruebas fuera de esta revisión | Encargo específico y recursos disponibles | Se requieren antes de afirmar eficacia, conformidad o recuperación operativa |
+
+Diez originales íntegros en Historico/ANTES_CONSOLIDACION_DOCUMENTAL_2_5_14_2026-10-08/ con manifest SHA-256. Próximo paso recomendado: definir una recepción piloto acotada; preparar publicación cuando se autorice. No seguir ampliando reglas por llenar la biblioteca.
+
+Comprobación final MK-029, 2026-10-08: 211 enlaces locales con destino, bloques Markdown equilibrados y diferencias sin errores de espacios. Diez originales íntegros del cierre y 98 respaldos SHA-256 verificados en once lotes 2.5.7–14. Regla esencial comprobada dentro de 00, ambos bloques 01 y plantilla AGENTS; versiones de README/manual/MP alineadas, cierre del manual al final. Contraste de estado/cobertura/autoridad/prioridad/próximo paso; cartera consolidada sin eliminar sus antecedentes. Verificación documental, sin fragmentos internos nuevos, renderizado, comprensión con personas, ejecución técnica o recepción real en otra IA.
+
+## Publicación autorizada del lote 2.5.7–14 — 2026-10-08
+
+Felipe indica «publica»: subir rama y abrir solicitud de revisión según CONTRIBUTING; integración en main pendiente. Consolidación local 02b1cc4, ocho commits documentales y 40 archivos Markdown frente a origin/main. Remoto privado y main 049a667 comprobados mediante GitHub/Git; sin solicitudes abiertas al preparar. No código técnico modificado, proyectos usuarios, Historico, secretos ni logs incluidos. Cuatro originales previos a esta publicación preservados en Historico/ANTES_PUBLICACION_2_5_14_2026-10-08/ con SHA-256. Resultado remoto se registra tras comprobarlo.
+
+Resultado remoto comprobado el 2026-10-08: [PR11](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/11) abierta, base main y rama edicion-continuidad-2.5.7, head 15b76eb160be4eb2470f806c0ca087d407d34fc0 antes del commit de este registro. GitHub informa CLEAN y ninguna comprobación automática configurada; no equivalen a recepción o aceptación. Se actualizan entradas/MP/registros y cabecera migratoria con resultado efectivo. Cinco originales de este corte preservados en Historico/ANTES_REGISTRO_PR11_2_5_14_2026-10-08/. Integración en main no ejecutada.

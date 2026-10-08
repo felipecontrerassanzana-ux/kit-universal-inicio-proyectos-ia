@@ -33,6 +33,21 @@ Comparar situación existente, antecedente y propuesta nueva contra objetivos, u
 
 Justificar el tratamiento. Descartar una afirmación no obliga a descartar su patrón visual. Mantener una oportunidad en reserva puede ser mejor que imponer una funcionalidad sin datos o capacidad operativa.
 
+## De la fuente al argumento y tratamiento de contradicciones
+
+Para una conclusión relevante, separar contenido localizado de la fuente, interpretación, supuesto necesario y consecuencia para la pregunta. Explicar por qué la evidencia permite esa consecuencia; no convertir la cita en conclusión automática. Cuando varias fuentes apoyen una afirmación, distinguir aportes independientes de copias del mismo origen. Adaptar profundidad al encargo y reutilizar la matriz de investigación o el registro de análisis, sin otra cadena de fichas obligatoria.
+
+Ante discrepancia material:
+
+1. Localizar ambas afirmaciones con fecha/versión, materia y autoridad declarada; verificar que hablen del mismo objeto, período, unidad y alcance.
+2. Determinar si es diferencia de contexto, actualización, contradicción real o información insuficiente. No elegir por cantidad de menciones, fecha de archivo o apariencia del documento.
+3. Aplicar la precedencia de fuentes definida por el proyecto. Si falta una decisión humana, no asignarla la IA; consultar solo cuando afecte al siguiente paso.
+4. Registrar tratamiento, fundamento y efecto sobre conclusiones o entregables. Mantener visible lo no resuelto y conservar originales/localizadores.
+
+Usar una sección o fila existente: afirmaciones/localizadores → diferencia → interpretación y límites → tratamiento/autoridad → conclusión afectada → pendiente. Discrepancias normativas o técnicas requieren contraste pertinente cuando el alcance lo demande; esta guía no adjudica validez por sí sola.
+
+Ejemplo sintético: una guía de trabajo dice «propuesta» y una presentación derivada dice «aprobado». La presentación no acredita aprobación: localizar decisión humana y alcance. Si no existe evidencia suficiente, conservar aceptación pendiente y corregir el derivado solo con escritura autorizada, sin borrar el antecedente discrepante.
+
 ## Documentos históricos
 
 Registrar fecha declarada por el responsable separada de metadatos y comprobación externa. Una fecha de modificación no prueba autoría o aprobación. Un archivo antiguo puede recuperar vocabulario, tareas y referencias; no acredita vigencia normativa ni comercial.

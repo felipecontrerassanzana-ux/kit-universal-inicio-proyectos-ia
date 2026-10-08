@@ -6,7 +6,7 @@ El kit ayuda a convertir una idea o una carpeta de antecedentes en un proyecto d
 
 Se puede utilizar en trabajos documentales, investigaciones, evaluación de soluciones, sitios y portales, análisis de procesos e intervenciones técnicas. Cada proyecto selecciona las herramientas que necesita; la metodología no obliga a usar una tecnología, una plataforma ni todos los módulos.
 
-**Versión metodológica: 2.5.6 · Fecha: 2026-10-08 · Repositorio privado.**
+**Versión metodológica: 2.5.14 · Fecha: 2026-10-08 · Repositorio privado.**
 
 [Manual de usuario](MANUAL_USUARIO.md) · [Comenzar un proyecto](00_INICIADOR_PARA_ORQUESTADOR.md) · [Elegir módulos](03_Modulos_Especializados/README.md) · [Ver plantillas](04_Recursos_Reutilizables/Plantillas/README.md) · [Consultar cambios](CHANGELOG.md)
 
@@ -29,9 +29,9 @@ El resultado depende de aplicar y validar estos métodos en cada proyecto. El ki
 
 ## Elegir el recorrido
 
-Identifica encargo y situación: conversar, revisar/investigar, documentar o ejecutar; proyecto nuevo, existente o coordinación. Conversación no obliga a carpeta ni expediente. Proyecto existente sigue iniciador propio y06/08 pertinentes, sin recepción nueva. Coordinación delimita universo y permisos por carpeta. El [recorrido común](02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md) relaciona definición, fuentes, selección, autorización, comprobación y continuidad.
+Identifica encargo y situación: conversar, revisar/investigar, documentar o ejecutar; proyecto nuevo, existente o coordinación. Conversación no obliga a carpeta ni expediente. Proyecto existente sigue iniciador propio y los componentes 06 y 08 pertinentes, sin recepción nueva. Coordinación delimita universo y permisos por carpeta. El [recorrido común](02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md) relaciona definición, fuentes, selección, autorización, comprobación y continuidad.
 
-El núcleo y métodos transversales pueden bastar sin módulo especializado. Si falta propósito en recepción nueva, comprobación breve y pregunta antes de lectura extensa; con definición suficiente, completar lectura01–08 en orden. Las instrucciones aplicables del proyecto se respetan siempre.
+El núcleo y métodos transversales pueden bastar sin módulo especializado. Si falta propósito en recepción nueva, comprobación breve y pregunta antes de lectura extensa; con definición suficiente, completar lectura 01–08 en orden. Las instrucciones aplicables del proyecto se respetan siempre.
 
 ## Cómo comenzar un proyecto nuevo
 
@@ -193,6 +193,10 @@ El [manual de usuario](MANUAL_USUARIO.md) explica cómo explorar, comparar, apro
 
 La IA debe ser propositiva: detectar mejoras relevantes y explicar su fundamento y efectos. Cada mejora nueva se conversa y ajusta; no se ejecuta ni sustituye acuerdos sin autorización humana explícita sobre la acción y su alcance. Mientras tanto, continúa el encargo vigente salvo pausa. Los pasos rutinarios ya autorizados no necesitan permisos repetidos.
 
+## Continuidad de toda la documentación
+
+Cada creación o actualización documental mantiene un recorrido claro dentro del archivo y entre documentos relacionados: propósito, contexto necesario, desarrollo, evidencia y siguiente paso. Integrar ampliaciones donde corresponden, explicar términos y conservar fuentes e historial. Revisar entradas e índices al crecer el proyecto; aplicar proporcionalmente sin crear expedientes ni formatos por defecto. Esta regla vale para cualquier documento local o publicado, no depende de GitHub. El [método transversal](02_Metodos_Transversales/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md) desarrolla criterios y límites.
+
 ## Representaciones según el entregable
 
 El orquestador evalúa y propone diagramas, árboles, tablas o maquetas cuando aportan comprensión o validación. Los módulos orientan formatos según la necesidad; no existe obligación universal de generar diagramas. Consultar ampliaciones de alcance y verificar únicamente las representaciones acordadas, declarando límites de generación y visualización. Véanse el [método de representaciones](02_Metodos_Transversales/DIAGRAMAS_Y_MODELOS.md) y el [manual de usuario](MANUAL_USUARIO.md).
@@ -201,14 +205,16 @@ Los módulos se aplican con un [acuerdo común de alcance y aceptación](03_Modu
 
 ## Mejora continua del kit
 
+[Memoria persistente del kit](MEMORIA_PERSISTENTE_KIT.md): corte de mantenimiento, alcance autorizado, pendientes y orden de retoma. Se mantiene separada de las memorias de los proyectos usuarios.
+
 [Registro de mejoras](REGISTRO_MEJORAS_KIT.md): criterios generalizables, estado de integración y comprobaciones; no transfiere decisiones ni permisos entre proyectos.
 
 ## Migración entre aplicaciones de IA
 
-El [módulo opcional](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md) complementa06 con diagnóstico, adaptación, recepción e historial por objeto/destino. El [iniciador opcional](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/INICIADOR_TRASPASO.md) facilita ese encargo; no prioriza migración ni activa coordinación multi-IA.
+El [módulo opcional](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md) complementa el componente 06 con diagnóstico, adaptación, recepción e historial por objeto/destino. El [iniciador opcional](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/INICIADOR_TRASPASO.md) facilita ese encargo; no prioriza migración ni activa coordinación multi-IA.
 
 ## Estado y versión vigentes de la biblioteca
 
-Corte metodológico vigente: **2.5.6 · 2026-10-08**. Consolida historial de traspasos, estados, recorrido universal y capacidades iniciales reutilizables. Lote publicado mediante [PR10](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/10), con integración en main autorizada por Felipe. El estado efectivo de integración y commit final se consultan en esa solicitud y el historial Git. Commit de contenido:c0a9d2c1a6b7a549a3a7942717181fae05c2069f. Historial y condiciones de lotes anteriores permanecen en CHANGELOG y registro de mejoras, sin competir como corte vigente.
+Corte metodológico vigente: **2.5.14 local · 2026-10-08**. Consolidación de la revisión documental delimitada: mejoras por módulo, criterios de cierre en entradas copiables y matriz, cobertura/exclusiones y pendientes de recepción real. Consolidación en commit local 02b1cc4; rama publicada mediante [PR11](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/11), integración en main pendiente. Unidad anterior 2.5.13 en ba7b18d; [memoria del kit](MEMORIA_PERSISTENTE_KIT.md) y MK-029 del registro orientan retoma. Base remota conocida 2.5.6 integrada mediante [PR10](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/10), commit 049a667e0ed29df9b3045cf4b64b6bc5678e454c. Revisión documental no acredita funcionamiento universal ni adopción en proyectos.
 
 Los [criterios de estado del proyecto](01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md) son universales. Adopción y recepción no pausan, cierran ni reactivan proyectos. El módulo de migración añade dimensiones particulares de traspaso/paquete. Esta actualización no aplica cambios ni adopción automática en proyectos.

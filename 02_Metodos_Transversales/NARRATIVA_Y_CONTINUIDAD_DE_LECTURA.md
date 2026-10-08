@@ -4,6 +4,14 @@
 
 Ayudar a que una persona comprenda una respuesta o documento sin reconstruir el chat: qué se plantea, por qué importa, qué lo sustenta y qué permite decidir o hacer. Aplicar proporcionalmente a respuestas, informes y otros textos; no exigir un informe para una pregunta breve ni una plantilla narrativa universal. La claridad no sustituye evidencia, revisión visual ni aprobación humana.
 
+## Regla transversal de generación y mantenimiento documental
+
+Toda creación o actualización documental debe mantener continuidad de lectura dentro del documento y entre sus archivos relacionados, según destinatario y propósito. Ordena contexto, desarrollo, evidencia y siguiente paso; explica términos al primer uso, integra cambios donde corresponden y evita repeticiones o instrucciones contradictorias. Al crecer el conjunto, revisa entradas, índices, referencias, versiones y distinción entre vigente e histórico sin duplicar fuentes ni imponer carpetas o formatos. Aplica proporcionalmente a cualquier documento o representación, esté o no en GitHub, y solo dentro de la escritura autorizada; conserva fundamentos y reglas esenciales de bloques copiables. Relee el alcance afectado antes de entregar; declara límites de revisión editorial, visual y comprensión con personas.
+
+La regla se aplica a informes, guías, planes, memorias, fichas, tablas, planillas, presentaciones, maquetas y conjuntos documentales según su forma. No depende de repositorio, publicación, módulo o proveedor. En una planilla, continuidad incluye nombres de hojas, instrucciones, unidades y relaciones; en una presentación, secuencia y transiciones; en una guía, requisitos, pasos y resultado esperado. No exigir convertirlos en informes ni revisar formatos que no están en el alcance.
+
+En cada creación o cambio material, integrar contenido en su ubicación argumental; no añadirlo automáticamente después del cierre ni mantener varios procedimientos aparentemente principales. Revisar por crecimiento de contenidos, cambios de alcance, nuevos vínculos, dificultad de comprensión o hitos de entrega/pausa/traspaso. Releer solo lo afectado y ampliar cuando cambie el argumento o recorrido general; no revisar toda la biblioteca en cada edición ni repetir comprobaciones de capacidades.
+
 ## Antes de redactar
 
 Identificar lector, conocimiento previo, pregunta o propósito, modalidad autorizada y resultado que necesita. Elegir qué debe comprender primero y qué contexto necesita después. Si falta un dato secundario, declarar el límite sin detener toda la explicación; consultar solo incertidumbres que bloquean el siguiente paso.
@@ -56,5 +64,7 @@ Leer como el destinatario desde el comienzo hasta el cierre, incluidos cuadros y
 8. ¿Se entiende el siguiente paso o decisión pendiente, cuando corresponde?
 
 Corregir el alcance afectado y volver a leerlo; ampliar revisión si cambia el argumento global. Registrar revisión editorial, versión, cobertura y límites en el registro existente para entregables documentales. Una lectura de la IA es revisión editorial, no prueba de comprensión con personas. Si se acuerda validar con destinatarios, pedirles explicar el mensaje y decisión con sus palabras y registrar los resultados dentro del alcance autorizado, sin exigir entrevistas por defecto.
+
+La revisión se conserva en el registro vigente solo cuando la escritura esté autorizada: objeto/versión, fecha, cobertura, hallazgo o corrección y límites. No crear un acta por cada párrafo. Historial conserva fundamentos; entrada vigente guía al lector sin reconstruir la conversación.
 
 Aplicar con [control de colaboración](CONTROL_COLABORACION_Y_DECISIONES.md) y la [guía de informes](../03_Modulos_Especializados/Proyectos_Documentales/LECTURA_Y_VALIDACION_DE_INFORMES.md).

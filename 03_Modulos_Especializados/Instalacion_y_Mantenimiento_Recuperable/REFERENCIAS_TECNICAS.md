@@ -54,6 +54,14 @@ El núcleo no incluye inventario de recursos, reparaciones especializadas, prote
 
 El [agregador](../../04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/pruebas/ejecutar-regresion-nucleo.ps1) contiene cinco suites: clasificación, migración, secretos, recuperación de interfaz y flujo simulado. No cubre todo el módulo. El resultado de la comprobación aislada se registra en el changelog y en la procedencia interna. Algunas pruebas conservan parámetros/nombres heredados como fixtures; revisarlos antes de adoptar.
 
+## Correspondencia entre adaptación y evidencia
+
+Para cada pieza seleccionada, enlazar contrato/versión de referencia → adaptación propia → entorno objetivo → comprobación previa y prueba necesaria. La matriz existente de código/pruebas identifica puntos para estudiar, no resultados del proyecto que la reutiliza. Revalidar efectos de cambios según [compatibilidad y recuperación](README.md); no exigir otra copia editable de los registros.
+
+Antes de afirmar una capacidad, contrastar qué cubre realmente su prueba: análisis estático, fixture, flujo simulado o recursos del entorno objetivo. Por ejemplo, un ensayo ficticio de estado puede apoyar persistencia en sus condiciones, sin demostrar recuperación de un servicio externo. Los límites de [la biblioteca interna](../../04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/README.md) se conservan al adaptar: inventario de propiedad, reparadores concretos y operación inversa requieren definición e implementación propias cuando se autoricen.
+
+Si cambia código, revisar y ejecutar pruebas proporcionales en entorno permitido antes de actualizar evidencia/huellas. Si solo cambia esta guía, no declarar nueva validación del código ni repetir scripts por rutina. Mantener el resultado heredado con fecha/corte y la prueba nueva pendiente donde corresponda.
+
 ## Python u otro lenguaje
 
 El aprendizaje transferible es el contrato y sus escenarios, no la extensión del archivo. Un port es implementación nueva: adaptar persistencia, procesos, permisos y verificadores; probar éxito, fallo, interrupción, esquema futuro y seguridad. No declarar equivalencia sin pruebas. No se creó un port Python.

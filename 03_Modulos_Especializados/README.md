@@ -19,11 +19,30 @@ Cada README de módulo incluye «Organización documental del módulo»: resulta
 
 ## Acuerdo de trabajo por módulo
 
+Todos los módulos aplican [continuidad de lectura](../02_Metodos_Transversales/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md) al producir documentos y al integrar cambios en el esquema propio. Es una regla transversal, no un entregable nuevo, una exigencia de GitHub ni una activación automática del módulo documental.
+
 Seleccionar un módulo orienta el método; no activa todos sus pasos, fichas, carpetas, entregables o pruebas. Aplicar solo lo pertinente a la pregunta y al alcance autorizado. Distinguir recomendación metodológica, resultado acordado y criterio obligatorio de aceptación. Una exclusión pertinente se explica brevemente; no exigir rellenar campos ajenos al objeto.
 
 Al definir el trabajo, reutilizar la matriz o el registro vigente para identificar: necesidad, módulo/método elegido, resultado y formato acordados, acciones autorizadas, ubicación compartida, criterio de aceptación, validación y responsable. No crear un contrato separado por módulo. Una aprobación documental no acredita implementación ni autoriza publicación.
 
 Los resultados sugeridos en cada módulo son candidatos hasta que se acuerdan. Para un trabajo pequeño, bastan secciones en archivos existentes y controles proporcionales; ampliar cuando volumen, relaciones, riesgo o dificultad de continuidad lo justifiquen. La simplificación conserva fuentes, estados, límites y decisiones, sin sustituir el historial sustantivo por un resumen.
+
+## Cierre según resultado y evidencia
+
+Antes de trabajar, identificar el objeto/versión que se cerrará, los criterios acordados, evidencia necesaria y responsable de aceptación. Al concluir, registrar en el gobierno existente qué se elaboró, qué se comprobó, qué se aceptó y qué se entregó. Son dimensiones que pueden coexistir, no una secuencia automática: una entrega puede estar pendiente de aceptación; una aprobación no demuestra pruebas que no se realizaron.
+
+| Resultado acordado | Qué permite cerrar la unidad | Qué no acredita |
+|---|---|---|
+| Investigación o evaluación | Preguntas cubiertas con evidencia y límites; alternativas y recomendación coherentes cuando correspondan | Compra, instalación ni certeza sobre datos pendientes |
+| Documento | Cobertura, fuentes, coherencia y revisión del formato acordado; discrepancias y aceptación según lo convenido | Comprensión con personas, aprobación o revisión visual no realizadas |
+| Arquitectura o prototipo | Modelo/cobertura declarados y recorridos acordados comprobados al nivel disponible | Funcionamiento del motor, publicación ni eficacia comercial |
+| Proceso | Actores, entradas/salidas y excepciones pertinentes definidos y recorridos acordados contrastados | Uso efectivo, aceptación de responsables o automatización no comprobados |
+| Intervención técnica | Alcance autorizado verificado en entorno identificado; evidencia y recuperación/reversión exigidas por el encargo | Estabilidad universal ni restauración demostrada solo por simulación |
+| Preparación o recepción de traspaso | Paquete/corte y cobertura acordados; recepción contrastada solo si ese era el resultado y estuvo disponible el destino | Retoma, aceptación de otros resultados ni capacidades operativas no probadas |
+
+Para cada pendiente indicar criterio afectado, efecto, responsable/destino y condición de resolución. Si impide un criterio necesario, no declarar ese resultado cerrado; puede cerrarse otra unidad independiente con fundamento. Si no bloquea, transferirlo explícitamente. No reducir criterios al final para ocultar un fallo: renegociar cambios materiales con el responsable y conservar motivo/corte anterior. No exigir todas las filas ni nuevos registros cuando una sección existente baste.
+
+Ejemplos sintéticos: un informe revisado textualmente puede cerrar un encargo textual; si se acordó revisión visual del PDF y no se abrió, ese criterio sigue pendiente. Un mapa de navegación aceptado no acredita una tienda operativa. Un paquete de proyecto pausado puede estar listo para recepción y conservar la pausa.
 
 ## Cambiar o combinar módulos durante el proyecto
 

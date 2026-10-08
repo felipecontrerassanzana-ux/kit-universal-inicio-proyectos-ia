@@ -56,6 +56,8 @@ proyecto/
 
 ## Crecimiento y continuidad
 
+El crecimiento se evalúa también por el recorrido de lectura: entradas, índices, función de cada documento y enlaces deben permitir entender el conjunto. Aplicar [continuidad de lectura](../02_Metodos_Transversales/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md) al integrar contenido; revisar no obliga a mover archivos ni crear carpetas.
+
 Proponer la estructura después de inventariar; crearla después de la recepción y dentro del alcance autorizado. No crear todas las carpetas del ejemplo por defecto.
 
 Prever responsabilidades para fuentes originales preservadas, análisis, candidatos, borradores, recursos y derechos, validaciones, evidencia y entregables aprobados. Pueden ser secciones o carpetas según volumen, sin imponer el esquema de otro proyecto.

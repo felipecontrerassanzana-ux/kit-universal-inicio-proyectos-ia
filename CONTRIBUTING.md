@@ -26,3 +26,9 @@ No añadir una licencia o declarar permisos sobre contribuciones ajenas sin conf
 ## Seguimiento de mejoras
 
 Usar [REGISTRO_MEJORAS_KIT.md](REGISTRO_MEJORAS_KIT.md) para relacionar problema, regla existente, brecha, propuesta, archivos y comprobación. Conservar estados y fundamentos. Separar preparación local, integración y publicación; la adopción en cada proyecto requiere su propio alcance y autorización.
+
+## Memoria de mantenimiento
+
+Consultar [MEMORIA_PERSISTENTE_KIT.md](MEMORIA_PERSISTENTE_KIT.md) al retomar mantenimiento y contrastar su corte con los archivos y Git reales. Actualizarla ante cambios materiales, autorizaciones, publicación, pausa o cierre de unidad; no por cada edición menor. El registro de mejoras conserva fundamentos y comprobaciones, el changelog la evolución de versiones y la memoria el estado operativo enlazado. Mantener coherencia sin duplicar estos registros ni modificar memorias de proyectos usuarios por adoptar cambios en el kit.
+
+Cuando exista autorización de registro local, guardar bloques coherentes y comprobados en commits descriptivos, con documentos de continuidad alineados. Un commit no acredita aceptación ni publicación. Enlazar su identificador al preparar la unidad siguiente o el corte de entrega, sin intentar insertar en un commit su propia huella. Subir o integrar remotamente según alcance humano vigente, sin imponer una frecuencia universal.
