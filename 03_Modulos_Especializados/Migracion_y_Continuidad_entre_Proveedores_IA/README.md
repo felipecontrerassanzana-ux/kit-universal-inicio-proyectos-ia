@@ -1,6 +1,6 @@
 # Migración y continuidad entre proveedores de IA
 
-Módulo opcional · v1.0.4 · 2026-10-08 · historial y control de estados alineados con núcleo local2.5.4. Base2.5.1 integrada por PR9; esta mejora no publicada. Método neutral, no migración ejecutada ni eficacia validada.
+Módulo opcional · v1.0.4 · 2026-10-08 · historial y control de estados alineados con núcleo2.5.6. Base2.5.1 integrada por PR9; lote publicado mediante [PR10](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/10), estado de integración en esa solicitud. Método neutral, no migración ejecutada ni eficacia validada.
 
 ## Activación y relación con el núcleo
 

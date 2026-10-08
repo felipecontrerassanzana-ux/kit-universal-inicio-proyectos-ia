@@ -209,6 +209,6 @@ El [módulo opcional](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Pr
 
 ## Estado y versión vigentes de la biblioteca
 
-Corte metodológico vigente: **2.5.6 · 2026-10-08**. Consolida historial de traspasos, estados, recorrido universal y capacidades iniciales reutilizables. Felipe autoriza commit, publicación en GitHub e integración en main de este lote. La distribución e integración efectivas se comprueban en el historial Git y la solicitud de revisión; autorización no equivale a publicación realizada. Historial y condiciones de lotes anteriores permanecen en CHANGELOG y registro de mejoras, sin competir como corte vigente.
+Corte metodológico vigente: **2.5.6 · 2026-10-08**. Consolida historial de traspasos, estados, recorrido universal y capacidades iniciales reutilizables. Lote publicado mediante [PR10](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/10), con integración en main autorizada por Felipe. El estado efectivo de integración y commit final se consultan en esa solicitud y el historial Git. Commit de contenido:c0a9d2c1a6b7a549a3a7942717181fae05c2069f. Historial y condiciones de lotes anteriores permanecen en CHANGELOG y registro de mejoras, sin competir como corte vigente.
 
 Los [criterios de estado del proyecto](01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md) son universales. Adopción y recepción no pausan, cierran ni reactivan proyectos. El módulo de migración añade dimensiones particulares de traspaso/paquete. Esta actualización no aplica cambios ni adopción automática en proyectos.

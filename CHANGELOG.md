@@ -2,7 +2,7 @@
 
 ## 2026-10-08 — v2.5.6 — comprobación inicial reutilizable y publicación autorizada
 
-Corrección humana: comprobar capacidades inicialmente y reutilizar evidencia en ejecuciones rutinarias; revisar solo diferencias por necesidad no cubierta, cambios, fallo o insuficiencia. Entradas copiables, método, checklist, manual y README conciliados. Diez originales preservados en Historico/ANTES_PUBLICACION_2_5_6_2026-10-08/. Felipe autoriza commits, publicación e integración en main del lote2.5.2–2.5.6; el resultado efectivo se identifica mediante Git/PR. Sin cambios en proyectos, pilotos o adopción automática.
+Corrección humana: comprobar capacidades inicialmente y reutilizar evidencia en ejecuciones rutinarias; revisar solo diferencias por necesidad no cubierta, cambios, fallo o insuficiencia. Entradas copiables, método, checklist, manual y README conciliados. Diez originales preservados en Historico/ANTES_PUBLICACION_2_5_6_2026-10-08/. Felipe autoriza commits, publicación e integración en main del lote2.5.2–2.5.6. Publicación mediante [PR10](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/10), commit de contenido c0a9d2c; estado efectivo de integración y commit final en Git/PR. Sin cambios en proyectos, pilotos o adopción automática.
 
 Comprobación final del lote2.5.6:179 enlaces locales sin destinos faltantes, bloques Markdown equilibrados y53 respaldos SHA-256 íntegros de los cinco lotes. git diff --check sin errores. Corrección de comprobación inicial presente en entradas copiables. Sin pruebas de conducta en otras aplicaciones ni cambios en proyectos.
 

@@ -1,6 +1,6 @@
 # Registro de mejoras del kit
 
-Corte vigente:2026-10-08 · kit2.5.6. Lote MK-016–019 y corrección de capacidades autorizado para commit, publicación e integración en main; resultado efectivo mediante historial Git y solicitud de revisión. Notas anteriores de preparación conservan su fecha histórica. Sin adopción ni cambios automáticos en proyectos.
+Corte vigente:2026-10-08 · kit2.5.6. Lote MK-016–019 y corrección de capacidades publicado en [PR10](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/10), commit de contenido c0a9d2c; integración en main autorizada, estado efectivo en PR/historial Git. Notas anteriores de preparación conservan su fecha histórica. Sin adopción ni cambios automáticos en proyectos.
 
 ## Antecedente íntegro del paquete2.4.13
 
