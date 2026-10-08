@@ -1,6 +1,6 @@
 # Manual de usuario del Kit Universal de Inicio de Proyectos con IA
 
-Versión del kit 2.5.6 · 2026-10-08. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
+Versión del kit 2.5.7 · 2026-10-08. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
 
 ## Qué función cumple cada participante
 
@@ -10,7 +10,7 @@ No hace falta saber todo desde el inicio. Es útil explicar qué se quiere conse
 
 ## Elegir el recorrido antes de comenzar
 
-Distingue modalidad (conversar, revisar/investigar, documentar o ejecutar) y situación (proyecto nuevo, existente o coordinación). Una conversación no exige crear carpeta; uno existente utiliza su iniciador y06/08 sin reiniciar. Para coordinación, delimita proyectos y permisos por ruta. Sigue el [recorrido común](02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md): definición, fuentes/estado, selección pertinente, trabajo autorizado, comprobación y continuidad. Núcleo y métodos transversales pueden bastar sin módulo.
+Distingue modalidad (conversar, revisar/investigar, documentar o ejecutar) y situación (proyecto nuevo, existente o coordinación). Una conversación no exige crear carpeta; uno existente utiliza su iniciador y los componentes 06 y 08 sin reiniciar. Para coordinación, delimita proyectos y permisos por ruta. Sigue el [recorrido común](02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md): definición, fuentes/estado, selección pertinente, trabajo autorizado, comprobación y continuidad. Núcleo y métodos transversales pueden bastar sin módulo.
 
 En recepción nueva sin propósito, la revisión es breve antes de preguntar. Con definición suficiente se leen los ocho componentes y se presenta diagnóstico. Selección y estructura no habilitan escritura; autorizaciones vigentes permiten pasos rutinarios sin reiteración.
 
@@ -40,24 +40,6 @@ Investigar y guardar resultados son dos acciones distintas. Puedes autorizar amb
 
 Si prohíbes toda escritura, la IA debe declarar antes cualquier necesidad de archivos temporales para analizar material; puedes permitirlos específicamente sin autorizar cambios del proyecto.
 
-## Llegar a un acuerdo antes de materializar
-
-Trabaja con esta secuencia flexible: necesidad → opciones → comparación → propuesta concreta → decisión humana → ejecución autorizada → comprobación. No obliga a múltiples turnos si ya sabes lo que quieres y das un encargo claro.
-
-Una aprobación debe permitir entender qué se acepta. «Me gusta» o «me parece» puede aceptar una idea para seguir conversando; no determina automáticamente qué archivos modificar. «Hazlo» es suficiente cuando se refiere inequívocamente a una acción concreta que acaba de describirse. Si había varias alternativas, identifica cuál.
-
-Ejemplo:
-
-> Apruebo la alternativa B para la estructura inicial. Crea las carpetas necesarias ahora y los documentos indicados; conserva las demás como previstas. No redactes contenidos finales ni programes. Después informa lo creado y los pendientes.
-
-No necesitas aprobar cada archivo de una operación ya autorizada. El permiso persiste dentro de su alcance; debe consultarse una ampliación material o cambio de decisión, no cada detalle rutinario.
-
-## Capacidades declaradas desde el inicio
-
-La IA debe decir brevemente qué puede hacer para el primer paso, qué acceso comprobó y qué permanece pendiente. Son tres preguntas diferentes: ¿la herramienta existe?, ¿accede al recurso concreto?, ¿está autorizada esa acción? No se necesita repetir todo en cada respuesta.
-
-La comprobación se hace inicialmente y se reutiliza en tareas rutinarias. Revisa únicamente diferencias ante una necesidad no cubierta, cambio de entorno/acceso, fallo o evidencia insuficiente. Leer un PDF como texto no acredita su composición visual; crear un HTML no prueba su navegación; entregar contenido en chat no acredita guardado. Si falta una capacidad, explica alternativa y efecto. No escribir ni ejecutar comandos solo para probar acceso sin permiso. Estas reglas se aplican en cualquier módulo y también sin módulo; consulta el [método común](02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md).
-
 ## Explicar el encargo con seis datos
 
 Cuando estén disponibles, indica:
@@ -70,6 +52,24 @@ Cuando estén disponibles, indica:
 6. Resultado y verificación: qué entregar y cómo comprobarlo.
 
 Puedes dejar datos como pendientes. La IA debe preguntar solo los que bloqueen el siguiente paso, no transformar cada solicitud en un cuestionario completo.
+
+## Capacidades declaradas desde el inicio
+
+La IA debe decir brevemente qué puede hacer para el primer paso, qué acceso comprobó y qué permanece pendiente. Son tres preguntas diferentes: ¿la herramienta existe?, ¿accede al recurso concreto?, ¿está autorizada esa acción? No se necesita repetir todo en cada respuesta.
+
+La comprobación se hace inicialmente y se reutiliza en tareas rutinarias. Revisa únicamente diferencias ante una necesidad no cubierta, cambio de entorno/acceso, fallo o evidencia insuficiente. Leer un PDF como texto no acredita su composición visual; crear un HTML no prueba su navegación; entregar contenido en chat no acredita guardado. Si falta una capacidad, explica alternativa y efecto. No escribir ni ejecutar comandos solo para probar acceso sin permiso. Estas reglas se aplican en cualquier módulo y también sin módulo; consulta el [método común](02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md).
+
+## Llegar a un acuerdo antes de materializar
+
+Trabaja con esta secuencia flexible: necesidad → opciones → comparación → propuesta concreta → decisión humana → ejecución autorizada → comprobación. No obliga a múltiples turnos si ya sabes lo que quieres y das un encargo claro.
+
+Una aprobación debe permitir entender qué se acepta. «Me gusta» o «me parece» puede aceptar una idea para seguir conversando; no determina automáticamente qué archivos modificar. «Hazlo» es suficiente cuando se refiere inequívocamente a una acción concreta que acaba de describirse. Si había varias alternativas, identifica cuál.
+
+Ejemplo:
+
+> Apruebo la alternativa B para la estructura inicial. Crea las carpetas necesarias ahora y los documentos indicados; conserva las demás como previstas. No redactes contenidos finales ni programes. Después informa lo creado y los pendientes.
+
+No necesitas aprobar cada archivo de una operación ya autorizada. El permiso persiste dentro de su alcance; debe consultarse una ampliación material o cambio de decisión, no cada detalle rutinario.
 
 ## Cómo manejar las propuestas de la IA
 
@@ -85,6 +85,12 @@ Frases útiles:
 
 Una respuesta extensa no demuestra rigor ni necesidad de todos sus entregables. La IA no debe tomar el silencio como aprobación, ni apoyar una decisión solo en que varias IAs coincidan.
 
+## Elegir módulos sin activar todo
+
+Un módulo aporta un método, no una lista de tareas obligatorias. Pide que la IA explique qué parte necesita, qué entregará y cómo se comprobará. Por ejemplo: «Compara estas opciones mediante fuentes; no prepares presupuesto ni plan de instalación todavía».
+
+Si el proyecto cambia, puede proponer otro módulo y explicar qué afecta. La incorporación no debe reiniciar el proyecto, duplicar memoria ni crear todas sus carpetas. El trabajo pequeño puede utilizar secciones existentes; la organización crece cuando la información lo necesita. Solo son obligatorios los criterios acordados y los controles que correspondan al trabajo autorizado.
+
 ## Organización sin perder control
 
 La estructura de carpetas pertenece al proyecto, no se copia íntegramente del kit. Pide árbol propio, función de espacios y distinción entre existente, necesario ahora y previsto. Una vez aprobado el alcance, la creación puede ser progresiva.
@@ -92,44 +98,6 @@ La estructura de carpetas pertenece al proyecto, no se copia íntegramente del k
 Al crecer el contenido, solicita una revisión de adecuación: ¿sigue siendo fácil encontrar fuentes, distinguir borradores y retomar? La conclusión puede ser mantener el esquema. Si se propone reorganizar, revisar motivo, dependencias y protección de originales antes del cambio.
 
 No aceptar memorias o registros de decisiones duplicados por módulo. Los resultados específicos deben integrarse en un expediente único.
-
-## Memoria y autorizaciones
-
-La MP debe conservar fundamentos, cambios, pendientes y corte vigente. No basta un resumen breve, pero tampoco una acumulación de prioridades incompatibles.
-
-La escritura de memoria también necesita estar dentro del alcance. Si solo se pidió opinión sin archivos, la IA no debe registrar automáticamente esa idea como decisión. Cuando la documentación esté autorizada, puede persistir lo discutido manteniendo estados: candidato, propuesta, aprobado o pendiente.
-
-Solicita antes de pausar o cambiar de sesión una revisión de documentos de entrada, decisiones, roadmap y ubicaciones reales. El próximo paso propuesto no debe aparecer como ya ejecutado.
-
-## Qué hacer si la IA se adelanta
-
-Indica:
-
-> Detén los cambios. Yo había pedido una opinión. Informa qué leíste, qué creaste o modificaste y qué autorización interpretaste. No hagas una reversión automática; primero presenta cómo recuperar el estado previo sin perder otros cambios.
-
-Revisar el exceso antes de revertir evita daños adicionales. La IA debe reconocer la diferencia entre permiso real y supuesto, y preservar cambios ajenos. Que una acción sea reversible no la convierte en autorizada.
-
-Durante un trabajo ya autorizado, una pregunta lateral no cancela por sí misma ese encargo. Si quieres pasar a conversación exclusivamente, dilo: «Pausa la ejecución; ahora solo quiero evaluar esta alternativa».
-
-## Comprobar una entrega
-
-Pide separar contenido producido, comprobaciones realizadas, resultados y límites. Abrir un archivo no acredita revisión visual; contar enlaces no prueba coherencia; una simulación no demuestra funcionamiento real. Las afirmaciones deben reflejar el método y entorno de evidencia.
-
-Para recursos técnicos, exige versión, requisitos y pruebas proporcionales. La biblioteca incluye una referencia Windows opcional; no ejecutarla por el solo hecho de encontrarla en el kit.
-
-## Acordar diagramas y otras representaciones
-
-La IA debe recomendar una representación cuando ayude a entender o comprobar el trabajo, explicando para qué sirve y si puede generarla y mostrarla. No todos los proyectos necesitan diagramas. Puedes pedir: «Propón qué representación ayudaría a validar esta estructura y espera mi elección antes de ampliar el trabajo».
-
-Un mapa web explica navegación; un flujo explica etapas y decisiones; un árbol organiza carpetas; una tabla puede bastar para comparar opciones simples. Los módulos orientan la propuesta y el orquestador evalúa la necesidad al definir entregables o cuando aumenta la complejidad. Si ya lo autorizaste dentro del alcance, no necesita pedir permiso de nuevo. Cuando cambie el alcance, debe consultar.
-
-La aceptación se comprueba contra lo acordado. Un código de diagrama no demuestra que se haya visualizado; si la aplicación no puede mostrarlo, debe informar el límite y proponer una alternativa para que decidas.
-
-## Elegir módulos sin activar todo
-
-Un módulo aporta un método, no una lista de tareas obligatorias. Pide que la IA explique qué parte necesita, qué entregará y cómo se comprobará. Por ejemplo: «Compara estas opciones mediante fuentes; no prepares presupuesto ni plan de instalación todavía».
-
-Si el proyecto cambia, puede proponer otro módulo y explicar qué afecta. La incorporación no debe reiniciar el proyecto, duplicar memoria ni crear todas sus carpetas. El trabajo pequeño puede utilizar secciones existentes; la organización crece cuando la información lo necesita. Solo son obligatorios los criterios acordados y los controles que correspondan al trabajo autorizado.
 
 ## Aportar documentos sin convertirlos en órdenes
 
@@ -139,26 +107,19 @@ Explica su intención: «Este PDF es una propuesta para evaluar y rescatar ideas
 
 La bandeja tendrá instrucciones y registro de revisión. No deposites contraseñas o tokens; acuerda tratamiento apropiado para material sensible. En etapa de solo lectura puedes reunir información por tu cuenta, pero la IA debe esperar permiso antes de crear archivos.
 
-## Pedir explicaciones e informes con hilo conductor
+## Memoria y autorizaciones
 
-Indica quién leerá el texto, qué sabe y qué necesita comprender o decidir. Puedes pedir: «Explica primero la conclusión, después el fundamento y sus límites; conecta los apartados para que se entienda sin conocer el chat». Para un informe: «Revisa el hilo conductor, explica siglas y comprueba que las recomendaciones se desprendan de la evidencia».
+La memoria persistente (MP) debe conservar fundamentos, cambios, pendientes y corte vigente. No basta un resumen breve, pero tampoco una acumulación de prioridades incompatibles.
 
-La IA adapta extensión y formato: una respuesta corta no necesita todas las secciones de un diagnóstico. Listas y tablas ayudan cuando facilitan comparación o pasos; no sustituyen relaciones entre ideas. Si algo cuesta entender, pide identificar el salto y corregir la explicación sin perder fundamentos.
+La escritura de memoria también necesita estar dentro del alcance. Si solo se pidió opinión sin archivos, la IA no debe registrar automáticamente esa idea como decisión. Cuando la documentación esté autorizada, puede persistir lo discutido manteniendo estados: candidato, propuesta, aprobado o pendiente.
 
-Consultar [narrativa y continuidad de lectura](02_Metodos_Transversales/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md). Revisar la redacción no demuestra que personas reales la comprendan; esa validación, cuando se necesite, se acuerda aparte.
+Solicita antes de pausar o cambiar de sesión una revisión de documentos de entrada, decisiones, roadmap y ubicaciones reales. El próximo paso propuesto no debe aparecer como ya ejecutado.
 
-## Recibir mejoras sin ejecución automática
+## Revisar estados y, cuando corresponda, un traspaso
 
-Puedes pedir: «Sé propositivo: si encuentras una mejora relevante, explica qué aporta y qué cambiaría. Conversemos y ajustemos la propuesta antes de autorizar su ejecución. Continúa mientras tanto lo ya acordado».
+Los criterios comunes pertenecen al [núcleo 04](01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md), no exclusivamente a migración. Selecciona los proyectos y acciones: revisar, adoptar cambios pertinentes del kit, pausar, cerrar, preparar o retomar. Son decisiones distintas. Primero se comprueban fuentes y autorizaciones en cada carpeta; si el estado no se sostiene, queda por confirmar. Pausa requiere indicación explícita; terminación requiere criterios de cierre y aceptación aplicable. La inactividad no define pausa y una fase terminada no significa proyecto terminado.
 
-La IA debe distinguir una oportunidad nueva de los pasos necesarios del encargo vigente. Aceptar conversar sobre una mejora no permite modificar archivos ni sustituir decisiones. Cuando quieras materializarla, indica acción y alcance; un «hazlo» referido a una propuesta concreta es suficiente. Si solo autorizaste conversación, tampoco debe guardarla automáticamente en memoria.
-
-## Alcance del manual
-
-Estas prácticas orientan cómo usar la herramienta; no eliminan la necesidad de revisar resultados ni garantizan obediencia perfecta de todas las IAs. La aplicación puede imponer permisos adicionales. Mantén secretos fuera de prompts y documentación ordinaria y utiliza canales apropiados para información sensible.
-
-Consultar [control de colaboración](02_Metodos_Transversales/CONTROL_COLABORACION_Y_DECISIONES.md), [seguridad](SECURITY.md), [pausa](01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md) y [colaboración en el kit](CONTRIBUTING.md) cuando corresponda. Este manual es opcional para comprender el uso; las reglas relevantes están también dentro de los iniciadores y AGENTS.
-
+El estado del proyecto, avance del traspaso y vigencia del paquete se registran por separado: un proyecto puede seguir pausado aunque la recepción esté validada. Adoptar el kit no obliga a pausar ni a retomar. Un inventario coordinador enlaza estado, fecha, fundamento, versión adoptada y situación del traspaso; no sustituye la memoria de cada proyecto. Consulta el [control del módulo](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md) y los componentes [06](01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md) y [08](01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md).
 ## Elegir método y preparar un traspaso
 
 Partir del objetivo, destinatarios y resultado, luego consultar módulos pertinentes. Para migración decidida, el [iniciador opcional](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/INICIADOR_TRASPASO.md) facilita diagnóstico sin reemplazar núcleo. Permite un proyecto existente o coordinación de varios. El módulo distingue preparación, recepción, capacidad y aceptación; cargas a terceros y comandos requieren alcance propio. No crea un iniciador por cada disciplina ni prioriza migración frente a otros fines del kit.
@@ -171,8 +132,48 @@ En migraciones elegir universo de carpetas, proyectos incluidos y cobertura comp
 
 El módulo de migración conserva eventos con corte, cobertura, aplicaciones, autoridad y evidencia. Preparación previa no equivale a recepción comprobada; aceptación histórica no garantiza vigencia actual. Reutilizar paquetes tras contraste, actualizar entrada vigente por objeto/destino y preservar historia. Varios receptores pueden coexistir; coordinación de trabajo es otro alcance. Depurar vigencia no autoriza borrar originales.
 
-## Revisar estados y, cuando corresponda, un traspaso
+## Pedir explicaciones e informes con hilo conductor
 
-Los criterios comunes pertenecen al [núcleo04](01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md), no exclusivamente a migración. Selecciona los proyectos y acciones: revisar, adoptar cambios pertinentes del kit, pausar, cerrar, preparar o retomar. Son decisiones distintas. Primero se comprueban fuentes y autorizaciones en cada carpeta; si el estado no se sostiene, queda por confirmar. Pausa requiere indicación explícita; terminación requiere criterios de cierre y aceptación aplicable. La inactividad no define pausa y una fase terminada no significa proyecto terminado.
+Indica quién leerá el texto, qué sabe y qué necesita comprender o decidir. Puedes pedir: «Explica primero la conclusión, después el fundamento y sus límites; conecta los apartados para que se entienda sin conocer el chat». Para un informe: «Revisa el hilo conductor, explica siglas y comprueba que las recomendaciones se desprendan de la evidencia».
 
-El estado del proyecto, avance del traspaso y vigencia del paquete se registran por separado: un proyecto puede seguir pausado aunque la recepción esté validada. Adoptar el kit no obliga a pausar ni a retomar. Un inventario coordinador enlaza estado, fecha, fundamento, versión adoptada y situación del traspaso; no sustituye la memoria de cada proyecto. Consulta el [control del módulo](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md) y los componentes [06](01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md) y [08](01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md).
+La IA adapta extensión y formato: una respuesta corta no necesita todas las secciones de un diagnóstico. Listas y tablas ayudan cuando facilitan comparación o pasos; no sustituyen relaciones entre ideas. Si algo cuesta entender, pide identificar el salto y corregir la explicación sin perder fundamentos.
+
+Esta continuidad se mantiene al crear documentos y al integrar cambios, tanto dentro de cada archivo como entre los que forman una entrega. No se limita a informes ni a publicaciones en GitHub; la forma se adapta al tipo de documento, sin añadir registros por rutina.
+
+Consultar [narrativa y continuidad de lectura](02_Metodos_Transversales/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md). Revisar la redacción no demuestra que personas reales la comprendan; esa validación, cuando se necesite, se acuerda aparte.
+
+## Acordar diagramas y otras representaciones
+
+La IA debe recomendar una representación cuando ayude a entender o comprobar el trabajo, explicando para qué sirve y si puede generarla y mostrarla. No todos los proyectos necesitan diagramas. Puedes pedir: «Propón qué representación ayudaría a validar esta estructura y espera mi elección antes de ampliar el trabajo».
+
+Un mapa web explica navegación; un flujo explica etapas y decisiones; un árbol organiza carpetas; una tabla puede bastar para comparar opciones simples. Los módulos orientan la propuesta y el orquestador evalúa la necesidad al definir entregables o cuando aumenta la complejidad. Si ya lo autorizaste dentro del alcance, no necesita pedir permiso de nuevo. Cuando cambie el alcance, debe consultar.
+
+La aceptación se comprueba contra lo acordado. Un código de diagrama no demuestra que se haya visualizado; si la aplicación no puede mostrarlo, debe informar el límite y proponer una alternativa para que decidas.
+
+## Comprobar una entrega
+
+Pide separar contenido producido, comprobaciones realizadas, resultados y límites. Abrir un archivo no acredita revisión visual; contar enlaces no prueba coherencia; una simulación no demuestra funcionamiento real. Las afirmaciones deben reflejar el método y entorno de evidencia.
+
+Para recursos técnicos, exige versión, requisitos y pruebas proporcionales. La biblioteca incluye una referencia Windows opcional; no ejecutarla por el solo hecho de encontrarla en el kit.
+
+## Qué hacer si la IA se adelanta
+
+Indica:
+
+> Detén los cambios. Yo había pedido una opinión. Informa qué leíste, qué creaste o modificaste y qué autorización interpretaste. No hagas una reversión automática; primero presenta cómo recuperar el estado previo sin perder otros cambios.
+
+Revisar el exceso antes de revertir evita daños adicionales. La IA debe reconocer la diferencia entre permiso real y supuesto, y preservar cambios ajenos. Que una acción sea reversible no la convierte en autorizada.
+
+Durante un trabajo ya autorizado, una pregunta lateral no cancela por sí misma ese encargo. Si quieres pasar a conversación exclusivamente, dilo: «Pausa la ejecución; ahora solo quiero evaluar esta alternativa».
+
+## Recibir mejoras sin ejecución automática
+
+Puedes pedir: «Sé propositivo: si encuentras una mejora relevante, explica qué aporta y qué cambiaría. Conversemos y ajustemos la propuesta antes de autorizar su ejecución. Continúa mientras tanto lo ya acordado».
+
+La IA debe distinguir una oportunidad nueva de los pasos necesarios del encargo vigente. Aceptar conversar sobre una mejora no permite modificar archivos ni sustituir decisiones. Cuando quieras materializarla, indica acción y alcance; un «hazlo» referido a una propuesta concreta es suficiente. Si solo autorizaste conversación, tampoco debe guardarla automáticamente en memoria.
+
+## Alcance del manual
+
+Estas prácticas orientan cómo usar la herramienta; no eliminan la necesidad de revisar resultados ni garantizan obediencia perfecta de todas las IAs. La aplicación puede imponer permisos adicionales. Mantén secretos fuera de prompts y documentación ordinaria y utiliza canales apropiados para información sensible.
+
+Consultar [control de colaboración](02_Metodos_Transversales/CONTROL_COLABORACION_Y_DECISIONES.md), [seguridad](SECURITY.md), [pausa](01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md) y [colaboración en el kit](CONTRIBUTING.md) cuando corresponda. Este manual es opcional para comprender el uso; las reglas relevantes están también dentro de los iniciadores y AGENTS.

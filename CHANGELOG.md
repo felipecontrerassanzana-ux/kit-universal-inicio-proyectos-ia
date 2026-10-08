@@ -1,5 +1,21 @@
 # Cambios del kit
 
+## 2026-10-08 — v2.5.7 — edición y continuidad documental transversal
+
+Edición autorizada sobre base 2.5.6 publicada: manual reordenado con cierre final, recorrido común antes de métodos específicos, iniciador agrupado y migración con procedimiento principal y controles complementarios. Regla existente reforzada para toda creación/actualización y crecimiento del conjunto documental, cualquiera sea formato o destino, sin exigir GitHub, otro módulo, plantillas o expedientes. Núcleo, guías, índices y registros alineados; bloques copiables conservan condiciones. Diecisiete originales íntegros en Historico/ANTES_EDICION_CONTINUIDAD_2_5_7_2026-10-08/. Preparación local, sin commit/publicación ni cambios/adopción en proyectos.
+
+Comprobación final 2.5.7: 185 enlaces locales sin destinos faltantes; bloques Markdown equilibrados y diferencias sin errores de espacios. Diecisiete respaldos SHA-256 íntegros, 21 secciones del manual conservadas y nueve pasos principales de migración preservados. Regla comprobada en iniciador, ambos bloques del componente 01, plantilla AGENTS y componente 06. Revisión textual y de coherencia del alcance editado; no prueba de comprensión con personas, renderizado visual ni conducta en aplicaciones de destino.
+
+Ampliación de mantenimiento del mismo lote local 2.5.7 — MK-021: memoria propia autorizada por Felipe para reunir corte, alcance y pendientes del kit, enlazada desde README y CONTRIBUTING. Registro de mejoras y changelog conservan sus funciones. Cuatro originales íntegros en Historico/ANTES_MEMORIA_PROPIA_KIT_2_5_7_2026-10-08/. No altera métodos, publica el lote ni modifica proyectos usuarios.
+
+Comprobación MK-021 del 2026-10-08: 193 enlaces locales con destino, bloques Markdown equilibrados, cuatro respaldos SHA-256 íntegros y diferencias sin errores de espacios. Rama y HEAD locales contrastados con la memoria. Corte y permisos revisados en README, memoria y registros. Revisión documental; sin nueva consulta remota, renderizado, recepción en otra IA ni prueba de comprensión con personas.
+
+Ampliación de mantenimiento 2.5.7 — MK-022: listado autorizado de 18 mejoras recomendables registrado con IDs, prioridad propuesta, base existente, documentos por revisar, esfuerzo y criterio candidato. C-01–17 no aprobadas para ejecución; C-18 seguimiento del mecanismo MP ya creado. Memoria y README conciliados; sin editar métodos, ejecutar piloto, publicar o modificar proyectos. Cuatro originales preservados en Historico/ANTES_CARTERA_MEJORAS_KIT_2_5_7_2026-10-08/.
+
+Comprobación MK-022, 2026-10-08: 18 filas con IDs únicos C-01–18; 193 enlaces locales con destino y bloques Markdown equilibrados. Cuatro originales SHA-256 íntegros; diferencias sin errores de espacios y rama/base sin cambio. Contraste del corte, alcance y próximo paso entre memoria, README, registro y changelog. No se auditaron íntegramente las guías técnicas, ejecutaron candidatos/pilotos ni comprobó recepción en otra IA.
+
+Registro local autorizado el 2026-10-08: lote 2.5.7 consolidado como unidad de commit local; publicación pendiente. Felipe autoriza comenzar mejoras documentales por bloques y registrar avances, sin activar migraciones ni modificar proyectos usuarios.
+
 ## 2026-10-08 — v2.5.6 — comprobación inicial reutilizable y publicación autorizada
 
 Corrección humana: comprobar capacidades inicialmente y reutilizar evidencia en ejecuciones rutinarias; revisar solo diferencias por necesidad no cubierta, cambios, fallo o insuficiencia. Entradas copiables, método, checklist, manual y README conciliados. Diez originales preservados en Historico/ANTES_PUBLICACION_2_5_6_2026-10-08/. Felipe autoriza commits, publicación e integración en main del lote2.5.2–2.5.6. Publicación mediante [PR10](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/10), commit de contenido c0a9d2c; estado efectivo de integración y commit final en Git/PR. Sin cambios en proyectos, pilotos o adopción automática.

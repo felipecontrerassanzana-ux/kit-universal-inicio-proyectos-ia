@@ -19,6 +19,8 @@ Cada README de módulo incluye «Organización documental del módulo»: resulta
 
 ## Acuerdo de trabajo por módulo
 
+Todos los módulos aplican [continuidad de lectura](../02_Metodos_Transversales/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md) al producir documentos y al integrar cambios en el esquema propio. Es una regla transversal, no un entregable nuevo, una exigencia de GitHub ni una activación automática del módulo documental.
+
 Seleccionar un módulo orienta el método; no activa todos sus pasos, fichas, carpetas, entregables o pruebas. Aplicar solo lo pertinente a la pregunta y al alcance autorizado. Distinguir recomendación metodológica, resultado acordado y criterio obligatorio de aceptación. Una exclusión pertinente se explica brevemente; no exigir rellenar campos ajenos al objeto.
 
 Al definir el trabajo, reutilizar la matriz o el registro vigente para identificar: necesidad, módulo/método elegido, resultado y formato acordados, acciones autorizadas, ubicación compartida, criterio de aceptación, validación y responsable. No crear un contrato separado por módulo. Una aprobación documental no acredita implementación ni autoriza publicación.

@@ -25,6 +25,8 @@ Definir términos y siglas al primer uso pertinente, sin convertir cada página 
 
 ## Revisión editorial completa
 
+La regla transversal cubre cualquier creación documental, no solo informes finales o archivos publicados. En cada actualización, releer lo afectado e integrar cambios en el hilo conductor. Ampliar al conjunto cuando cambien dependencias o recorrido; verificar según el formato realmente acordado sin exigir exportaciones adicionales.
+
 Leer desde la portada hasta el cierre en el orden del destinatario, incluyendo notas, tablas, gráficos y referencias. Comprobar:
 
 1. Propósito, audiencia y decisión comprensibles desde el comienzo.

@@ -1,5 +1,11 @@
 # Organización documental, contenidos y continuidad
 
+## Lectura y crecimiento del conjunto documental
+
+Aplicar [narrativa y continuidad de lectura](../NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md) al generar e integrar documentos de cualquier tipo, locales o publicados. El esquema organizacional debe permitir saber dónde empezar, qué es vigente y cómo se relacionan fuentes, análisis, decisiones y resultados. Integrar ampliaciones en su lugar argumental; no acumular anexos operativos después de cierres ni procedimientos principales en competencia.
+
+Dentro del permiso, revisar lo afectado por crecimiento, nuevas relaciones, cambios de alcance o hitos. Corregir saltos y referencias, conservar originales y fundamentos y actualizar entradas si cambia el recorrido. Registrar cobertura y límites en gobierno existente cuando sea material; no crear otro expediente editorial.
+
 ## Dos estructuras diferentes
 
 Esta guía vive en el kit con módulos y plantillas. La siguiente estructura es una referencia para el proyecto que la utilice. No debe coexistir como segundo expediente paralelo al esquema base del componente 03: elegir una adaptación única según fase y volumen.

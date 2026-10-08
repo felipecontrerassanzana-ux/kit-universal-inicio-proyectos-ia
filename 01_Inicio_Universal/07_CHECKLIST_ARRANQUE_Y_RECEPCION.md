@@ -3,7 +3,7 @@
 ## Modalidad y recorrido
 
 - [ ] Encargo y situación identificados; conversación/revisión no activan recepción nueva por defecto.
-- [ ] Lectura breve de etapa0 antecede revisión extensa cuando falta propósito, respetando instrucciones aplicables.
+- [ ] Lectura breve de etapa 0 antecede revisión extensa cuando falta propósito, respetando instrucciones aplicables.
 - [ ] Selección puede concluir núcleo y métodos transversales sin módulo.
 - [ ] Estado del proyecto y bloqueos separados según04; pausa conserva solo excepciones expresamente autorizadas.
 
@@ -144,6 +144,9 @@ Estos controles no requieren repetir todo por rutina: aplicarlos al alcance afec
 
 ## Comprensión y recorrido de lectura
 
+- [ ] Creación y actualización documental mantienen continuidad dentro de archivos y entre ellos, cualquiera sea el formato o destino de publicación.
+- [ ] Ampliaciones integradas donde el lector las necesita; cierre al final y un procedimiento principal identificable.
+- [ ] Revisión ampliada por crecimiento/relaciones/alcance/hitos cuando corresponde; cobertura y límites registrados solo con permiso.
 - [ ] Respuesta o propósito principal comprensible desde el comienzo y adaptado al destinatario.
 - [ ] Párrafos, secciones y referencias forman un hilo conductor sin saltos ni repeticiones evitables.
 - [ ] Puertas de entrada distinguen lectura vigente, recursos opcionales e historial; bloques copiables conservan reglas esenciales.
