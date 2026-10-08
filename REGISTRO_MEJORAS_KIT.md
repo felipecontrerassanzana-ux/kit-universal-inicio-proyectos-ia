@@ -1,6 +1,6 @@
 # Registro de mejoras del kit
 
-Corte vigente: 2026-10-08 · kit 2.5.12 local, bloque de procesos con commit local autorizado. Unidad anterior 8f131a0 (2.5.11); historial local en MP/changelog. Base remota conocida 2.5.6 en PR10. Publicación pendiente, sin adopción ni intervención de proyectos. Cartera actualizada por MK-027; entradas previas conservan su corte histórico.
+Corte vigente: 2026-10-08 · kit 2.5.13 local, bloque técnico con commit local autorizado. Unidad anterior 29f375d (2.5.12); historial local en MP/changelog. Base remota conocida 2.5.6 en PR10. Publicación pendiente, sin adopción ni intervención de proyectos. Cartera actualizada por MK-028; entradas previas conservan su corte histórico.
 
 ## Antecedente íntegro del paquete2.4.13
 
@@ -259,3 +259,19 @@ Autoridad: mejoras/commits locales autorizados y «continua». Bloque C-12/C-13,
 Estado: C-12/C-13 aplicadas documentalmente; C-01 avanza en proceso y sus dependencias; C-05 incorpora devolución incompleta y discrepancia de práctica declarada. C-14/C-15 pendientes; C-17 recepción real pendiente. No se acredita comprensión con responsables, uso efectivo ni mejora operacional por editar el método. Siete originales íntegros en Historico/ANTES_ESCENARIOS_Y_ESTADOS_PROCESOS_2_5_12_2026-10-08/ con manifest SHA-256; commit local autorizado, publicación pendiente.
 
 Comprobación MK-027, 2026-10-08: 207 enlaces locales con destino, bloques Markdown equilibrados, siete originales SHA-256 íntegros y diferencias sin errores de espacios. Secciones previas del módulo/ficha conservadas; entradas alineadas a 2.5.12. Contraste editorial de casos: devolución incompleta exige receptor y reingreso; espera tiene responsable/condición o pendiente visible; aprobación no prueba uso; uso declarado no acredita observación ni sustituye proceso aprobado. Revisión textual, sin diagramas renderizados, entrevistas, observación operacional ni automatización.
+
+## MK-028 — compatibilidad y evidencia de recuperación, 2026-10-08
+
+Autoridad: mejoras/commits locales autorizados y «continua». Bloque C-14/C-15, ejemplos C-05 y contraste C-01. Lectura íntegra de README y referencias técnicas del módulo, ficha 10 y README del núcleo Windows; consulta parcial de procedencia para identificar snapshot y corte. No revisión íntegra ni ejecución de los scripts; no modificar código o hashes técnicos.
+
+| Documento / localizador | Base y brecha comprobadas | Tratamiento |
+|---|---|---|
+| Módulo / Inventario; Pruebas, versiones y entrega | Ya requiere entorno/versión, sin criterio por tipo de cambio para reutilizar evidencia | Añadir referencia prevista/observada, impacto y revalidación proporcional |
+| Módulo / Datos y reversión; Cierre | Ya exige restauración suficiente y pruebas reales, sin registro operativo compacto del ensayo | Añadir estado previo/fallo/diagnóstico/acción/posterior y niveles de afirmación por alcance |
+| Referencias / Adaptar; Vigencia | Ya separa pruebas heredadas/simulación y límites del núcleo | Añadir correspondencia contrato/adaptación/entorno/prueba y conservación de evidencia heredada |
+| Ficha 10 / Pruebas aplicables; Cierre verificable | Ya separa esperado/real; no concreta referencia de entorno o cadena de recuperación | Añadir campos opcionales con fuentes únicas y sin permiso implícito de ensayo |
+| Núcleo Windows / Omisiones y límites; Verificar | Declara cinco suites aisladas y ausencia de motor inverso/protección/inventario propios | Mantener; ningún resultado nuevo de código o restauración se atribuye a esta edición |
+
+Estado: C-14/C-15 aplicadas documentalmente; C-01 avanza en referencias/recursos técnicos seleccionados, sin auditoría de código; C-05 incorpora ejemplos de cambio de intérprete e integridad sin restauración. C-02–04/C-06–16 tienen ajustes documentales registrados; falta consolidar alcance C-01/C-05 y condiciones de cierre del conjunto. C-17 recepción real sigue pendiente. Ocho originales íntegros en Historico/ANTES_COMPATIBILIDAD_Y_RECUPERACION_2_5_13_2026-10-08/ con manifest SHA-256; commit local autorizado, publicación pendiente.
+
+Comprobación MK-028, 2026-10-08: 210 enlaces locales con destino, bloques Markdown equilibrados, ocho originales SHA-256 íntegros y diferencias sin errores de espacios. Secciones previas conservadas y versión 2.5.13 alineada; ocho cambios exclusivamente Markdown, sin código/huellas técnicas editados. Contraste editorial de casos: cambio de intérprete requiere evidencia pertinente, copia íntegra no prueba restauración, simulación no acredita fallo físico, cambio editorial no invalida automáticamente pruebas operativas. No se ejecutaron suites, recuperaciones/reversiones reales, instalaciones ni pruebas en proyectos usuarios.

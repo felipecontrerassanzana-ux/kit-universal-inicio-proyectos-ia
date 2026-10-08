@@ -1,5 +1,11 @@
 # Cambios del kit
 
+## 2026-10-08 — v2.5.13 — compatibilidad y recuperación delimitadas
+
+Bloque C-14/C-15 autorizado: referencia prevista/observada del entorno y cambios que afectan evidencia; cadena de ensayo y niveles de recuperación/reversión por escenario. Referencias técnicas y ficha 10 alineadas, preservando límites del núcleo opcional. C-01/C-05 avanzan con alcance declarado; consolidación documental y recepción real pendientes. Ocho originales preservados; base local 29f375d, commit local autorizado, publicación pendiente. Sin cambios de scripts/huellas, ejecución de suites, instalación ni intervención en proyectos usuarios.
+
+Comprobación MK-028, 2026-10-08: 210 enlaces locales con destino, bloques Markdown equilibrados, ocho originales SHA-256 íntegros y diferencias sin errores de espacios. Secciones previas conservadas y versión 2.5.13 alineada; ocho cambios exclusivamente Markdown, sin código/huellas técnicas editados. Contraste editorial de casos: cambio de intérprete requiere evidencia pertinente, copia íntegra no prueba restauración, simulación no acredita fallo físico, cambio editorial no invalida automáticamente pruebas operativas. No se ejecutaron suites, recuperaciones/reversiones reales, instalaciones ni pruebas en proyectos usuarios.
+
 ## 2026-10-08 — v2.5.12 — escenarios y evidencia de procesos
 
 Bloque C-12/C-13 autorizado: recorridos habituales/alternativos/fallo y entrega entre responsables con condiciones, salida y resolución; distinguir descrito/propuesto/aprobado/uso declarado/observado por fragmento y versión. Ficha 04 ampliada proporcionalmente; métodos de diagramas y colaboración mantenidos tras contraste. C-01/C-05 avanzan, sin uso real acreditado. Siete originales preservados; base local 8f131a0, commit local autorizado, publicación pendiente. Sin entrevistas, automatización ni cambios en proyectos usuarios.
