@@ -12,7 +12,8 @@ obliga a limitar el trabajo, no a rellenar por suposición.
 | Audiencia y usuarios | [ ] | [ ] |
 | Autoridad humana | [ ] | [ ] |
 | Rol inicial de la IA | [ ] | [ ] |
-| Accesos disponibles | [ ] | [ ] |
+| Capacidades pertinentes y entorno | [ ] | [ ] |
+| Acceso efectivo, evidencia/fecha y no comprobado | [ ] | [ ] |
 | Acciones autorizadas | [ ] | [ ] |
 | Acciones prohibidas | [ ] | [ ] |
 | Fuentes de verdad | [ ] | [ ] |
@@ -47,7 +48,7 @@ La matriz provisional se presenta en pantalla durante la recepción. Su persiste
 
 | Materia adicional | Definición / fuente / fecha | Estado |
 |---|---|---|
-| Proyecto nuevo, existente o traspaso | [ ] | [ ] |
+| Situación: proyecto nuevo, existente o coordinación; traspaso si pertinente | [ ] | [ ] |
 | Orden de lectura y ubicación vigente por materia | [ ] | [ ] |
 | Autoridad y vigencia de antecedentes | [ ] | [ ] |
 | Inventario de candidatos y criterio de promoción | [ ] | [ ] |
@@ -55,6 +56,7 @@ La matriz provisional se presenta en pantalla durante la recepción. Su persiste
 | Responsable de validación por materia | [ ] | [ ] |
 | Historial íntegro y corte vigente | [ ] | [ ] |
 | Frecuencia / disparadores de revisión de coherencia | [ ] | [ ] |
+| Estado del proyecto y fundamento; impedimentos separados | [ ] | [ ] |
 | Protocolo de pausa y retoma | [ ] | [ ] |
 | Pendientes transferibles al cerrar fase | [ ] | [ ] |
 
@@ -76,6 +78,8 @@ Estados de ideas: CANDIDATO, EN_EVALUACION, PROPUESTO, APROBADO, DESCARTADO o SU
 |---|---|---|---|---|
 | [ ] | [ ] | [ ] | [ ] | [ ] |
 
+El núcleo y métodos transversales pueden bastar sin seleccionar un módulo especializado. Consultar índices vigentes y justificar solo necesidades pertinentes; la selección no activa todos sus pasos.
+
 Seleccionar antes de crear; reutilizar el mapa de ubicación del componente 03 o un registro equivalente existente. No duplicar tablas si ya hay una fuente vigente.
 
 ## Esquema organizacional propio
@@ -95,3 +99,5 @@ Al incorporar o cambiar módulos, aplicar el [acuerdo común](../03_Modulos_Espe
 ## Recepción de aportes
 
 Bandeja prevista / existente y ruta comunicada al usuario: [ ]. Creación autorizada / pendiente: [ ]. README y registro de recepción vigente: [ ]. Intención y autoridad declaradas de los aportes: [ ]. Cobertura de revisión y pendientes: [ ]. Reutilizar el inventario existente; aplicar la regla del componente 03.
+
+Para capacidades, enlazar o adaptar el [método común](../02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md). Mantener permiso humano separado; no duplicar la tabla si ya hay registro vigente. Declaración inicial proporcional y actualización por necesidades/cambios, sin pruebas ajenas al encargo.

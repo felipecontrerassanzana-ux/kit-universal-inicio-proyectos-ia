@@ -1,6 +1,6 @@
 # Migración y continuidad entre proveedores de IA
 
-Módulo opcional · v1.0.1 · 2026-10-08 · correcciones locales. Base2.5.0 publicada/integrada por PR8; ajuste2.5.1 no publicado. Método neutral, no migración ejecutada ni eficacia validada.
+Módulo opcional · v1.0.4 · 2026-10-08 · historial y control de estados alineados con núcleo local2.5.4. Base2.5.1 integrada por PR9; esta mejora no publicada. Método neutral, no migración ejecutada ni eficacia validada.
 
 ## Activación y relación con el núcleo
 
@@ -162,3 +162,76 @@ Resultado inicial candidato: inventario del universo elegido y diagnóstico de c
 | Cierre | Criterios acordados por cobertura, evidencia y pendientes transferidos |
 
 Cobertura completa significa completa respecto del objeto acordado; no licencia para copiar secretos, credenciales, datos ajenos o todas las carpetas. Mantener un corte compatible al cambiar selección/cobertura/destino y revisar únicamente artefactos afectados.
+
+## Historial y vigencia de traspasos
+
+Cada traspaso conserva un corte identificable, alcance, autoridad y evidencia. El proyecto mantiene fuentes responsables vigentes y una entrada que identifica qué paquete corresponde utilizar para cada destino/objeto. Un evento histórico acredita lo ocurrido en su corte, no vigencia actual, permisos persistentes por sí solos ni compatibilidad instalada.
+
+### Registro proporcional de eventos
+
+Usar sección del registro/índice existente con ID estable y enlaces. No exigir archivo nuevo ni carpeta por evento. Cuando volumen o riesgo justifiquen respaldar un paquete, identificar snapshot y preservar su contenido; la huella no sustituye el original. Los enlaces al proyecto vivo no bastan para reproducir contenido que cambió después de una recepción: conservar el corte necesario mediante versión, commit o snapshot accesible y autorizado.
+
+| Campo | Contenido y criterio |
+|---|---|
+| Identidad | ID, fecha de preparación/recepción/revisión cuando difieran, proyecto y motivo |
+| Origen/destino | Aplicación/modalidad/versión conocida; destino pendiente permitido durante preparación |
+| Corte/cobertura | Fuentes/versiones, objetos incluidos, completo/parcial, exclusiones y dependencias |
+| Autoridad | Evidencia humana por acción y alcance; aceptación distinta de autorización para preparar |
+| Resultado observado | Preparación, recepción documental/capacidad comprobadas, aceptación o cancelación; evidencia y límites |
+| Vigencia del paquete | Vigente para destino/objeto, por revisar, histórico o sustituido; fundamento y fecha |
+| Continuidad | Pendientes/responsable, evento antecesor/sucesor, paquete utilizado y condición de reutilización |
+
+No mezclar resultado histórico con vigencia: una recepción aceptada sigue siendo un hecho registrado aunque su paquete resulte sustituido. Si se descubre un error, añadir corrección fechada y efecto sobre lo comprobado; no reescribir el evento como si nunca ocurrió. Preparado/comprobado/aceptado deben indicar objeto y evidencia, no una certificación global.
+
+### Eventos sucesivos y simultáneos
+
+En migración sucesiva, enlazar evento anterior y sucesor y actualizar la entrada vigente sin sobrescribir la evidencia previa. Un traspaso completo/parcial no obliga a desactivar al origen. Varios destinos pueden coexistir; identificar paquete/corte y alcance por receptor, sin imponer una única herramienta vigente para todo el proyecto. La fuente responsable por materia permanece única.
+
+El historial registra contexto recibido, no coordina escrituras concurrentes. Para colaboración multi-IA, acordar responsables, reservas/propiedad de trabajo cuando corresponda, cambios, integración y resolución de conflictos mediante el método de coordinación aplicable y el [control de decisiones](../../02_Metodos_Transversales/CONTROL_COLABORACION_Y_DECISIONES.md). No activar multiagentes ni trasladar identidad/tickets/permisos de una instancia a otra por registrar recepción.
+
+### Reutilizar paquetes anteriores
+
+Antes de reutilizar, contrastar fuente viva con corte, reglas/autorizaciones vigentes, selección/cobertura y versión/configuración del destino. Registrar qué evidencia sigue válida y qué debe repetirse por cambio/vigencia/riesgo. No ejecutar próximos pasos históricos ni asumir permisos desde la aceptación anterior. Si solo se preparó documentación, registrar preparación histórica, no migración terminada; si evidencia no permite determinar recepción, dejarla no acreditada.
+
+### Depuración de vigencia del preproceso
+
+Dentro del alcance de escritura acordado: inventariar relaciones y clasificar materiales como reutilizables, por actualizar, sustituidos o prescindibles con fundamento. Retirar instrucciones sustituidas del recorrido principal y marcar/enlazar historia, conservando originales. Revisar índices/rutas antes de mover o renombrar; eliminación requiere autorización concreta, no se deduce de «limpieza». Evitar dos planes operativos en competencia.
+
+Coordinador: índice transversal de eventos y dependencias, enlazado a evidencia particular en proyectos. No copiar memorias, decisiones o permisos al índice. Proyecto pequeño: tabla con enlaces; complejo: snapshots/eventos cuando reciban contenido autorizado. La organización se adapta al esquema propio sin crear expedientes paralelos.
+
+Cierre del evento: objeto/criterios acordados, corte recuperable, evidencia/autoridad identificadas, pendientes y vigencia del paquete claras. La aceptación de traspaso no retoma negocio ni aprueba otros resultados; la pausa se conserva hasta indicación humana.
+
+## Control del estado del proyecto antes, durante y después del traspaso
+
+Adoptar una versión del kit, comprobar el estado, preparar un traspaso, pausarlo y retomarlo son acciones independientes. La actualización del kit no cambia proyectos automáticamente. Revisar cada proyecto seleccionado siguiendo su iniciador y sus fuentes responsables; no exigir adopción previa para inventariar ni reiniciar proyectos organizados.
+
+### Tres dimensiones independientes
+
+| Dimensión | Estados y fundamento |
+|---|---|
+| Proyecto | En ejecución, pausado, terminado o por confirmar según criterios comunes del [componente04](../../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md). No requieren seleccionar migración. |
+| Traspaso | Preparación; listo para recepción conforme a criterios de preparación acordados; recepción en revisión; validado para objeto y criterios concretos; cerrado con pendientes explícitos. Registrar cancelación si ocurre y conservar su fundamento. Preparación no acredita recepción. |
+| Paquete | Vigente para alcance/destino declarado; pendiente de actualización; sustituido; histórico. Registrar corte, fundamento y fecha de revisión. Una recepción histórica validada no hace vigente su paquete indefinidamente. |
+
+Conservar vocabulario propio si ya existe, documentando correspondencia: activo puede corresponder a en ejecución; cerrado requiere comprobar qué alcance cerró. Archivado indica conservación o ubicación, no prueba por sí mismo pausa o terminación. Bloqueos y riesgos se registran aparte: no equivalen automáticamente a pausa. No inferir pausa por inactividad, ejecución por actividad reciente ni cierre por ausencia de pendientes registrados. Distinguir fase terminada de proyecto terminado.
+
+### Procedimiento y autoridad
+
+1. Leer instrucciones, memoria, decisiones, alcance, autorizaciones y evidencia pertinente; localizar último corte y cambios posteriores. Registrar estado declarado y estado comprobable, fuente/localizador/fecha y límites; dejar por confirmar si no puede conciliarse.
+2. Evaluar versión del kit adoptada y cambios pertinentes como revisión separada. Proponer o adoptar únicamente dentro de autorización humana aplicable; conservar decisiones y resultados válidos.
+3. Presentar discrepancias y decisión necesaria: revisión, adopción, pausa, cierre, preparación o retoma. No exigir permisos repetidos para pasos ya autorizados, ni interpretar recepción/adopción como cambio de estado.
+4. Aplicar pausa o retoma solo con indicación humana explícita sobre proyectos y alcance. Cierre requiere criterios comprobados y aceptación prevista; si falta, registrar cierre propuesto o por confirmar. Reutilizar acta y registros de gobierno; no crear un expediente por módulo.
+5. Con escritura autorizada, conciliar entradas, memoria, decisiones, preguntas, roadmap y referencias afectadas. Conservar corte recuperable, trabajo concluido/parcial, pendientes con responsable y efecto, límites y próximo paso propuesto o autorizado. Si es solo lectura, informar sin persistir.
+6. Validar recepción documental por separado de pruebas operativas y retoma de negocio. Un proyecto pausado puede tener traspaso validado y paquete vigente sin reactivarse. La revisión excepcional durante pausa debe tener objeto autorizado y preservar el resto suspendido.
+
+Antes de transferir trabajo activo puede proponerse pausa para evitar conflictos; no imponerla a todos ni ejecutarla por selección del módulo. Continuidad simultánea requiere acuerdo propio de coordinación. El inventario central, cuando exista, registra proyecto, estado, fecha de comprobación, fundamento enlazado, versión adoptada y situación del traspaso/paquete; la evidencia particular permanece en cada proyecto. El coordinador no otorga permisos de escritura en sus carpetas.
+
+### Comprobación del control
+
+- Cada estado tiene alcance, fecha y fundamento localizado, o incertidumbre explícita.
+- Adopción, recepción y vigencia no alteran automáticamente ejecución/pausa/cierre.
+- Cierre de fase no se presenta como cierre global; aceptación pendiente permanece visible.
+- Pendientes indican responsable asignado o por confirmar, destino y efecto sobre continuidad.
+- Entrada e inventario remiten al corte vigente y conservan historial, sin duplicar fuentes.
+
+Comprobación documental no demuestra recepción real, aceptación humana ni operación de otra aplicación. Véanse [reanudación](../../01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md) y [pausa](../../01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md).

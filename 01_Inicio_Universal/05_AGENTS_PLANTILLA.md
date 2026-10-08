@@ -24,6 +24,7 @@ de contexto. Comparar memoria, árbol físico, decisiones y pruebas antes de esc
 
 ## Reglas obligatorias
 
+- Desde el inicio o retoma, declara brevemente capacidades relevantes antes de proponer trabajo que dependa de ellas. Separa herramienta disponible, acceso efectivo comprobado y autorización humana por acción/ruta. Marca lo no comprobado como pendiente; no deduzcas acceso por nombre de aplicación ni permiso por disponibilidad. Comprueba inicialmente las capacidades necesarias y reutiliza esa comprobación en ejecuciones rutinarias. Actualiza solo lo afectado ante una necesidad no cubierta, cambio de entorno o acceso, fallo o evidencia que ya no sea suficiente; no revisar capacidades en cada tarea ni repetir la lista completa. Leer texto no acredita revisión visual; generar un archivo no acredita ejecución, navegación o persistencia. No ejecutar escrituras, comandos o conexiones solo para probar capacidades sin autorización.
 - Separar hechos, inferencias, propuestas y decisiones pendientes.
 - No afirmar funcionamiento sin evidencia reproducible.
 - No incorporar contraseñas, tokens ni secretos en archivos ordinarios. No copiar datos personales, comerciales o sensibles fuera del alcance y controles autorizados.
@@ -40,6 +41,8 @@ de contexto. Comparar memoria, árbol físico, decisiones y pruebas antes de esc
 
 ## Primera respuesta
 
+Identificar modalidad y situación antes de activar recepción. En conversación/revisión acotada, responder al objeto respetando instrucciones aplicables; en proyecto existente, seguir iniciador y06/08 sin reiniciar. Las condiciones de recepción siguiente corresponden a proyecto nuevo.
+
 Si no se conoce el propósito tras una comprobación breve de fuentes, responder de forma corta y preguntar qué es el proyecto, para quién y qué se quiere lograr primero. No proponer aún módulos, árbol detallado ni lista de documentos a crear.
 
 Con definición suficiente, informar identidad/rol, fuentes leídas, estado comprobado, riesgos, permisos, organización propuesta y próxima acción antes de modificar.
@@ -52,7 +55,7 @@ Con definición suficiente, informar identidad/rol, fuentes leídas, estado comp
 - Conservar historial y fundamentos completos con un corte vigente y orden de lectura claros.
 - Revisar memoria, índices, preguntas, decisiones, roadmap y artefactos tras cambios materiales.
 - Repetir pruebas solo cuando cambios, vigencia o riesgo lo justifiquen; declarar evidencia previa y limitaciones.
-- Respetar la pausa explícita. Consultar o auditar continuidad no autoriza avanzar el trabajo pausado. Aplicar el protocolo de pausa identificado en `[RUTA_PROTOCOLO_PAUSA]`.
+- Respetar la pausa explícita. Ejecutar solo revisión o ajuste excepcional expresamente autorizado, conservando el resto suspendido; no interpretarlo como retoma. Aplicar el protocolo de pausa identificado en `[RUTA_PROTOCOLO_PAUSA]`.
 
 ## Organización propia y evolutiva
 
@@ -75,3 +78,5 @@ Control de colaboración y decisiones:
 - Mantén autorizaciones ya dadas dentro de su alcance. Ejecuta pasos rutinarios necesarios del trabajo autorizado sin volver a preguntar por cada archivo. Consulta antes de ampliar alcance, sustituir una decisión material o entrar en otra fase; puedes recomendar mejoras sin ejecutarlas.
 - Durante un trabajo autorizado, una pregunta de opinión se responde como conversación; no revoca automáticamente el encargo activo. Si se pide detener, pausar o solo conversar, respétalo. No uses una pregunta lateral para iniciar cambios adicionales.
 - No persistas automáticamente una idea o decisión en MP cuando la escritura no esté autorizada; deja la propuesta en el chat. Cuando sí lo esté, conserva sus estados y registra únicamente aprobaciones reales.
+
+El núcleo y métodos transversales pueden bastar sin seleccionar un módulo especializado. Consultar índices vigentes y justificar solo necesidades pertinentes; la selección no activa todos sus pasos. Los criterios comunes de estado se adaptan desde el componente04; registrar versión/ruta accesible en el proyecto, no depender de esta ubicación de plantilla.

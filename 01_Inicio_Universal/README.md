@@ -1,6 +1,6 @@
 # Inicio universal
 
-Núcleo común para cualquier proyecto. Leer los componentes 01–08 en orden para recepción inicial. Para una retoma, seguir el iniciador del proyecto y los componentes 06/08 según estado.
+Núcleo común para cualquier proyecto. Leer los componentes01–08 íntegros en orden para recepción inicial con definición suficiente; antes, respetar instrucciones aplicables y etapa0 breve cuando falte propósito. Para una retoma, seguir el iniciador del proyecto y los componentes 06/08 según estado.
 
 Los módulos especializados y recursos se seleccionan después de identificar necesidades; no son una segunda recepción obligatoria. Una autorización documental no habilita implementación o publicación.
 
@@ -11,3 +11,5 @@ Sin propósito definido: comprobación breve y pregunta sobre objeto, destinatar
 ## Control humano del trabajo
 
 Pedir opinión no autoriza desarrollo ni escritura. Los bloques copiables y AGENTS incluyen control de colaboración; no hace falta leer el manual para que esas reglas se apliquen. Para orientar el uso, consultar [manual de usuario](../MANUAL_USUARIO.md). No convertir el núcleo en una prohibición de ejecutar encargos claros y ya autorizados.
+
+Para distinguir modalidades y situaciones, aplicar el [recorrido común](../02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md). El núcleo y métodos transversales pueden bastar sin seleccionar un módulo especializado. Consultar índices vigentes y justificar solo necesidades pertinentes; la selección no activa todos sus pasos.
