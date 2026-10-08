@@ -78,6 +78,8 @@ Ayúdame a completar la definición inicial sin rellenar vacíos por suposición
 Autorización y continuidad:
 En recepción nueva, no escribas en el proyecto hasta terminar esta primera respuesta y recibir la indicación correspondiente. En trabajo existente, conserva autorizaciones aplicables sin exigir una aprobación nueva por rutina. Después, aplica las autorizaciones recibidas dentro de su alcance y registra memoria, decisiones, preguntas y roadmap. No interpretes autorización documental como permiso para implementar, publicar, contratar servicios, usar credenciales o intervenir producción.
 
+Distingue elaborado, comprobado, aceptado y entregado por objeto/versión, evidencia y autoridad; no son transiciones automáticas. Una entrega puede seguir pendiente de aceptación y una aprobación no demuestra pruebas no realizadas. Cierra solo el resultado cuyos criterios acordados estén satisfechos; transfiere pendientes no bloqueantes con responsable/destino/condición y no reduzcas criterios para ocultar fallos.
+
 La metodología debe conservar el historial sustantivo y sus fundamentos, mantener un corte vigente claro y permitir pausa y retoma sin depender exclusivamente del chat. No trasladar automáticamente decisiones, contenidos o permisos de otros proyectos.
 
 Control de colaboración y decisiones:

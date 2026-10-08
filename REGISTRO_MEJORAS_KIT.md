@@ -1,6 +1,6 @@
 # Registro de mejoras del kit
 
-Corte vigente: 2026-10-08 · kit 2.5.13 local, bloque técnico con commit local autorizado. Unidad anterior 29f375d (2.5.12); historial local en MP/changelog. Base remota conocida 2.5.6 en PR10. Publicación pendiente, sin adopción ni intervención de proyectos. Cartera actualizada por MK-028; entradas previas conservan su corte histórico.
+Corte vigente: 2026-10-08 · kit 2.5.14 local, revisión documental delimitada concluida y registrada por bloques; consolidación con commit local autorizado. Unidad anterior ba7b18d (2.5.13); base remota conocida 2.5.6 en PR10. Publicación y recepción real pendientes. Estado vigente de cartera en MK-029; no aceptación global, adopción ni intervención de proyectos.
 
 ## Antecedente íntegro del paquete2.4.13
 
@@ -275,3 +275,43 @@ Autoridad: mejoras/commits locales autorizados y «continua». Bloque C-14/C-15,
 Estado: C-14/C-15 aplicadas documentalmente; C-01 avanza en referencias/recursos técnicos seleccionados, sin auditoría de código; C-05 incorpora ejemplos de cambio de intérprete e integridad sin restauración. C-02–04/C-06–16 tienen ajustes documentales registrados; falta consolidar alcance C-01/C-05 y condiciones de cierre del conjunto. C-17 recepción real sigue pendiente. Ocho originales íntegros en Historico/ANTES_COMPATIBILIDAD_Y_RECUPERACION_2_5_13_2026-10-08/ con manifest SHA-256; commit local autorizado, publicación pendiente.
 
 Comprobación MK-028, 2026-10-08: 210 enlaces locales con destino, bloques Markdown equilibrados, ocho originales SHA-256 íntegros y diferencias sin errores de espacios. Secciones previas conservadas y versión 2.5.13 alineada; ocho cambios exclusivamente Markdown, sin código/huellas técnicas editados. Contraste editorial de casos: cambio de intérprete requiere evidencia pertinente, copia íntegra no prueba restauración, simulación no acredita fallo físico, cambio editorial no invalida automáticamente pruebas operativas. No se ejecutaron suites, recuperaciones/reversiones reales, instalaciones ni pruebas en proyectos usuarios.
+
+## MK-029 — consolidación y cierre documental delimitado, 2026-10-08
+
+Autoridad: mejoras/commits locales y «continua» para consolidación. Unidad: contraste de reglas de alcance, fuentes, evidencia, continuidad y cierre en documentos revisados por MK-020–028, con ajuste de entradas y registro de pendientes. No pretende revisar toda la biblioteca ni completar una migración real.
+
+Corrección concreta: estados elaborado/comprobado/aceptado/entregado estaban desarrollados en índice común y checklist, pero no explícitos en todas las entradas copiables. Se incorporan en 00, ambos bloques 01 y plantilla AGENTS; matriz 02 recibe referencia y campos de corte. Encabezado del módulo migratorio distingue modelo v1.0.6 incorporado en 2.5.8 de correspondencia con kit 2.5.14, sin presentar toda versión del recurso como nueva implementación. Decisiones anteriores y originales conservados.
+
+### Corte de la cartera
+
+| IDs | Resultado documental y fundamento | Pendiente y efecto |
+|---|---|---|
+| C-01 | Contraste concluido para alcance MK-023–029: seis README de módulos, guías pertinentes descritas en cada acta, métodos seleccionados, diez plantillas y entradas afectadas | No auditoría íntegra de todos los métodos/perfiles/código; ampliar solo ante cambio o necesidad concreta |
+| C-02 | Cierre por resultado desarrollado en índice común, checklist y entradas; MK-023/029 | Aplicación y aceptación por proyecto conservan criterios propios |
+| C-03/C-04 | Suficiencia e impacto aplicados, MK-024 | Eficacia práctica no medida |
+| C-05 | Ejemplos sintéticos incorporados en unidades pertinentes de MK-023–028, cobertura documental suficiente para esta revisión | No exigir ejemplo en cada archivo; comprensión con personas pendiente si se acuerda |
+| C-06/C-07 | Argumentos, contradicciones y exportaciones aplicados, MK-024 | Revisión de formatos finales depende de cada entrega |
+| C-08/C-09 | Equivalencia e incertidumbre aplicadas, MK-025 | No evaluación de productos reales |
+| C-10/C-11 | Decisiones/tareas/accesibilidad inicial aplicadas, MK-026 | No prueba de sitio ni conformidad completa |
+| C-12/C-13 | Escenarios y evidencia de proceso aplicados, MK-027 | No uso operativo observado |
+| C-14/C-15 | Compatibilidad y evidencia de recuperación aplicadas, MK-028 | No regresión nueva de código ni restauración real |
+| C-16 | Cobertura de lectura aplicada, MK-023 | Recepción parcial debe comprobarse en destino |
+| C-17 | Guion y registro de piloto preparados, MIG-T01–12 reutilizados | Recepción real pendiente: requiere destino/modalidad, objeto, permisos y criterios acordados; no simular aceptación |
+| C-18 | MP propia y mantenimiento aplicados, MK-021 y cortes posteriores | Mantener ante cambios materiales dentro del permiso |
+
+El cierre aquí afirma elaboración y comprobación documental del alcance registrado, no aceptación humana global ni comprensión con personas. Condiciones: originales preservados; reglas esenciales copiables; referencias locales válidas; versiones/coberturas/autoridad/pendientes compatibles; historial y próximo paso accesibles. Las comprobaciones finales se registran abajo.
+
+Exclusiones: guías/métodos no seleccionados, auditoría completa de perfiles de aplicaciones y código, ensayos operativos, renderizado de formatos, proyectos usuarios, datos reales y publicación remota. Fuentes oficiales de plataforma se revalidan al elegir destino por versión/configuración, no por consolidar un lote neutral. No convertir C-17 pendiente en motivo para declarar toda la preparación fallida ni llamar migración validada al cierre documental.
+
+### Pendientes transferidos
+
+| Pendiente | Responsable / destino | Condición / efecto |
+|---|---|---|
+| Recepción real del piloto | Felipe define destino/objeto y permisos; IA receptora/evaluador registra evidencia en encargo delimitado | Bloquea afirmar recepción comprobada, no el cierre de preparación documental |
+| Publicación e integración remotas | Felipe decide alcance; IA prepara revisión según CONTRIBUTING | Commits locales conservados; GitHub no contiene este lote por inferencia |
+| Adopción o ajuste de proyectos | Responsable humano de cada proyecto y sus registros | No automática; pausa y alcance propios conservados |
+| Otras pruebas fuera de esta revisión | Encargo específico y recursos disponibles | Se requieren antes de afirmar eficacia, conformidad o recuperación operativa |
+
+Diez originales íntegros en Historico/ANTES_CONSOLIDACION_DOCUMENTAL_2_5_14_2026-10-08/ con manifest SHA-256. Próximo paso recomendado: definir una recepción piloto acotada; preparar publicación cuando se autorice. No seguir ampliando reglas por llenar la biblioteca.
+
+Comprobación final MK-029, 2026-10-08: 211 enlaces locales con destino, bloques Markdown equilibrados y diferencias sin errores de espacios. Diez originales íntegros del cierre y 98 respaldos SHA-256 verificados en once lotes 2.5.7–14. Regla esencial comprobada dentro de 00, ambos bloques 01 y plantilla AGENTS; versiones de README/manual/MP alineadas, cierre del manual al final. Contraste de estado/cobertura/autoridad/prioridad/próximo paso; cartera consolidada sin eliminar sus antecedentes. Verificación documental, sin fragmentos internos nuevos, renderizado, comprensión con personas, ejecución técnica o recepción real en otra IA.

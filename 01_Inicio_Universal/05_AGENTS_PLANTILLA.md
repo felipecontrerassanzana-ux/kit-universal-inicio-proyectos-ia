@@ -37,7 +37,7 @@ de contexto. Comparar memoria, árbol físico, decisiones y pruebas antes de esc
   trabajo sustancial.
 - Persistir decisiones autorizadas y resultados verificables durante la sesión, antes de cambiar de hito; aplicar los checkpoints del método de organización y continuidad cuando se seleccione.
 - Identificar el nivel y entorno de evidencia; enlazar implementación y prueba en el registro existente cuando el proyecto sea técnico.
-- No cerrar una fase con fallos que incumplan sus criterios; transferir explícitamente los pendientes no bloqueantes con responsable, destino y condición de avance.
+- Distingue elaborado, comprobado, aceptado y entregado por objeto/versión, evidencia y autoridad; no son transiciones automáticas. Una entrega puede seguir pendiente de aceptación y una aprobación no demuestra pruebas no realizadas. Cierra solo el resultado cuyos criterios acordados estén satisfechos; transfiere pendientes no bloqueantes con responsable/destino/condición y no reduzcas criterios para ocultar fallos.
 
 ## Primera respuesta
 

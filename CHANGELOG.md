@@ -1,5 +1,11 @@
 # Cambios del kit
 
+## 2026-10-08 — v2.5.14 — consolidación documental delimitada
+
+Cierre de revisión MK-020–029 por cobertura explícita; estados de elaboración/comprobación/aceptación/entrega dentro de 00, ambos bloques 01 y AGENTS, matriz 02 alineada. Relación de módulo migratorio v1.0.6 con corte actual aclarada, sin cambio de modelo. Cartera consolidada con pendientes y responsables: recepción real/publicación/adopciones independientes. Diez originales preservados; base local ba7b18d, commit local autorizado, publicación pendiente. No auditoría universal, validación humana, operación o migración ejecutada.
+
+Comprobación final MK-029, 2026-10-08: 211 enlaces locales con destino, bloques Markdown equilibrados y diferencias sin errores de espacios. Diez originales íntegros del cierre y 98 respaldos SHA-256 verificados en once lotes 2.5.7–14. Regla esencial comprobada dentro de 00, ambos bloques 01 y plantilla AGENTS; versiones de README/manual/MP alineadas, cierre del manual al final. Contraste de estado/cobertura/autoridad/prioridad/próximo paso; cartera consolidada sin eliminar sus antecedentes. Verificación documental, sin fragmentos internos nuevos, renderizado, comprensión con personas, ejecución técnica o recepción real en otra IA.
+
 ## 2026-10-08 — v2.5.13 — compatibilidad y recuperación delimitadas
 
 Bloque C-14/C-15 autorizado: referencia prevista/observada del entorno y cambios que afectan evidencia; cadena de ensayo y niveles de recuperación/reversión por escenario. Referencias técnicas y ficha 10 alineadas, preservando límites del núcleo opcional. C-01/C-05 avanzan con alcance declarado; consolidación documental y recepción real pendientes. Ocho originales preservados; base local 29f375d, commit local autorizado, publicación pendiente. Sin cambios de scripts/huellas, ejecución de suites, instalación ni intervención en proyectos usuarios.

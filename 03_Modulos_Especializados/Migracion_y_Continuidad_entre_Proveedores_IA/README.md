@@ -1,6 +1,6 @@
 # Migración y continuidad entre proveedores de IA
 
-Módulo opcional · v1.0.6 · 2026-10-08 · alineado con núcleo 2.5.8 local. Cierre por resultado y recepción parcial documentados; registro en commit local autorizado, publicación pendiente. Base remota conocida 2.5.6 integrada mediante [PR10](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/10). Método neutral: no acredita migración ejecutada ni eficacia validada.
+Módulo opcional · v1.0.6 · 2026-10-08. Modelo de traspaso con cobertura parcial incorporado en 2.5.8; correspondencia documental revisada con kit 2.5.14 local. Registro en commits locales, publicación nueva pendiente. Base remota conocida 2.5.6 integrada mediante [PR10](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/10). Preparación documental no acredita recepción ejecutada ni eficacia validada.
 
 ## Activación y relación con el núcleo
 
