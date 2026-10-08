@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-10-08 — v2.4.14 — continuidad de campos, cobertura y pendientes
+
+Preparación local autorizada: corte operativo sin cabeceras acumuladas, revisión de cuerpo/metadata, correspondencia de representaciones, niveles de comprobación y conciliación de pendientes. Refuerzo de MK-001/007 y registros existentes, sin nuevos expedientes ni adopción en proyectos pausados. Ocho originales respaldados con SHA-256 en Historico/ANTES_CONTINUIDAD_2_4_14_2026-10-08/. Sin publicación o integración; ver registro de mejoras para alcance y comprobaciones.
+
 ## 2026-10-06 — v2.4.13 — aprendizaje aplicado y controles prácticos
 
 Por indicación humana se prepara un paquete de mejoras generalizables: puente entre investigación y propuesta, unidades verificables, modelo funcional de plataforma, anatomía de antecedentes visuales, control del corte vigente, temas emergentes, entrega progresiva y recursos operativos proporcionales. Se refuerzan métodos existentes sin imponer nuevos expedientes ni plataformas. Registro único de mejoras enlazado desde README y CONTRIBUTING.
@@ -174,3 +178,5 @@ Primer uso evidenció una respuesta sobredimensionada ante carpeta vacía y prop
 ## 2026-10-06 — versión 2.4.7, control de colaboración y manual
 
 Solicitud de Felipe: impedir que una opinión o idea se convierta en desarrollo autónomo antes del acuerdo. Incorporadas modalidades de conversación, investigación, documentación y ejecución; alcances independientes o conjuntos; autoridad humana y persistencia de permisos delimitados. Reglas dentro del iniciador, dos prompts universales, reanudación y AGENTS. Matriz, MP y checklist alineados. Añadido manual neutral con ejemplos de solicitudes, acuerdos, correcciones, organización y evidencia; método transversal enlazado. Respaldo de once documentos. Sin modificación de scripts ni pruebas operativas. No se incorpora la información particular de la conversación usada para detectar la necesidad.
+
+Validación 2.4.14: 141 enlaces locales sin rutas faltantes, ocho respaldos SHA-256 íntegros y revisión de diferencias sin errores de espacios. Revisión documental; sin pruebas de conducta con IAs, comprensión con lectores, render o motores. No verificación remota nueva.

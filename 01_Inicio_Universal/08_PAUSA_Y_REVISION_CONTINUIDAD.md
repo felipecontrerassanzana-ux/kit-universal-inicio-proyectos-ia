@@ -52,3 +52,7 @@ La pausa de un proyecto no autoriza escribir en otro. La revisión de continuida
 - [ ] Próximo paso distingue propuesta de autorización.
 - [ ] No se declara funcionamiento, aprobación o cierre sin evidencia.
 - [ ] Estado PAUSADO visible y ruta de retoma completa.
+
+## Claridad del corte al pausar
+
+Actualizar el estado operativo en campos, tablas e instrucciones de entrada, no solo añadir un aviso de pausa sobre prioridades activas. Mantener próximas acciones como propuestas suspendidas y separar los cortes anteriores. Si se estudian mejoras metodológicas mientras un proyecto está pausado, conservar esa conversación fuera de sus resultados de negocio; no equivale a retoma ni autorización de escritura en otra carpeta. Referencias y representaciones mantienen su cobertura, no se vuelven comprobadas por registrar el acta.

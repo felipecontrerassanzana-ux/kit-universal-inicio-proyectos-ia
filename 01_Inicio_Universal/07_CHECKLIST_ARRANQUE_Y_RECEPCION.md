@@ -143,3 +143,13 @@ Estos controles no requieren repetir todo por rutina: aplicarlos al alcance afec
 - [ ] Propuestas se conversan y ajustan antes de materializar; autorización explícita delimita acción y alcance.
 - [ ] No se sustituyen decisiones vigentes ni se disfraza una mejora nueva como paso rutinario.
 - [ ] Encargo vigente continúa salvo pausa o dependencia explicada; persistencia de propuestas respeta permisos y estados.
+
+## Control proporcional de continuidad
+
+- [ ] Entrada vigente única; estados/versiones/prioridades del cuerpo compatibles, no solo cabecera nueva.
+- [ ] Cortes sustituidos fechados o reubicados, fundamentos preservados y reglas persistentes accesibles.
+- [ ] Pendientes concilian elaboración, comprobación, aceptación y entrega.
+- [ ] Representaciones existentes declaran cobertura y diferencias respecto de especificaciones posteriores.
+- [ ] Comprobación del estado final distingue rutas, fragmentos, coherencia, revisión visual y operación; límites declarados.
+
+Aplicar a los resultados y alcance acordados; no activa entregables adicionales.

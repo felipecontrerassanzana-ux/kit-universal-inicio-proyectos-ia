@@ -43,3 +43,9 @@ Fuentes, memoria, decisiones, preguntas, roadmap y evidencias compartidas tienen
 ## Alcance y aceptación adaptados
 
 Aplicar el [acuerdo común de trabajo por módulo](../README.md). Levantamiento, arquitectura, contenidos, prototipo y desarrollo son alcances distinguibles; seleccionar solo los necesarios. No activar diseño final, programación, formularios reales, servicios ni publicación por seleccionar este módulo. Los árboles y tablas de resultados son orientativos: reutilizar ubicaciones y registros comunes, sin producir todo por defecto. Verificar el entregable acordado y declarar límites; si surge otra necesidad, revisar únicamente sus efectos dentro de la autorización vigente.
+
+## Correspondencia de maqueta y especificación
+
+Una maqueta auxiliar puede cubrir solo parte de la especificación vigente. Declarar modelo y versión representados, pantallas/estados incluidos, exclusiones y cambios posteriores no incorporados. Actualizar su guía al cambiar ejemplos o navegación; identificar origen, condición referencial y derechos de recursos. No afirmar sincronización total por compartir un modelo de categorías.
+
+Separar elaboración, verificación visual, prueba de navegación simulada, aceptación y funcionamiento del motor. Un estado de compra dibujado no acredita pago, inventario o política real. Aplicar el método de organización y continuidad para actualizar pendientes y límites, sin exigir otra maqueta ni un registro adicional.
