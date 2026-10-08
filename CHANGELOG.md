@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-10-08 — v2.5.0 — módulo de migración y continuidad entre proveedores de IA
+
+Nuevo módulo opcional: diagnóstico de paquetes, compatibilidad, correspondencia de instrucciones, recepción por capas, transferencia autorizada, piloto, aceptación y recuperación. Complementa06 sin sustituirlo. Enlaces en índice de módulos y README; MK-014 registra fundamento. Incremento menor por nueva capacidad metodológica compatible; sin ruptura del núcleo. Cinco originales respaldados en Historico/ANTES_MIGRACION_2_5_0_2026-10-08/. Preparación local, sin publicación o adopción; ningún proyecto retomado ni paquete modificado. Investigación oficial acotada, no revisión exhaustiva de prácticas ni prueba Claude.
+
 ## 2026-10-08 — v2.4.14 — continuidad de campos, cobertura y pendientes
 
 Preparación local autorizada: corte operativo sin cabeceras acumuladas, revisión de cuerpo/metadata, correspondencia de representaciones, niveles de comprobación y conciliación de pendientes. Refuerzo de MK-001/007 y registros existentes, sin nuevos expedientes ni adopción en proyectos pausados. Ocho originales respaldados con SHA-256 en Historico/ANTES_CONTINUIDAD_2_4_14_2026-10-08/. Sin publicación o integración; ver registro de mejoras para alcance y comprobaciones.
@@ -180,3 +184,15 @@ Primer uso evidenció una respuesta sobredimensionada ante carpeta vacía y prop
 Solicitud de Felipe: impedir que una opinión o idea se convierta en desarrollo autónomo antes del acuerdo. Incorporadas modalidades de conversación, investigación, documentación y ejecución; alcances independientes o conjuntos; autoridad humana y persistencia de permisos delimitados. Reglas dentro del iniciador, dos prompts universales, reanudación y AGENTS. Matriz, MP y checklist alineados. Añadido manual neutral con ejemplos de solicitudes, acuerdos, correcciones, organización y evidencia; método transversal enlazado. Respaldo de once documentos. Sin modificación de scripts ni pruebas operativas. No se incorpora la información particular de la conversación usada para detectar la necesidad.
 
 Validación 2.4.14: 141 enlaces locales sin rutas faltantes, ocho respaldos SHA-256 íntegros y revisión de diferencias sin errores de espacios. Revisión documental; sin pruebas de conducta con IAs, comprensión con lectores, render o motores. No verificación remota nueva.
+
+Validación2.5.0: 148 enlaces locales sin destinos faltantes, cinco respaldos SHA-256 íntegros, revisión estática de permisos/cobertura y diferencias sin errores de espacios. Sin prueba de conducta o ejecución en aplicación receptora.
+
+Ampliación del paquete2.5.0: OpenCode incluido por indicación humana como plataforma a perfilar; documentación oficial consultada y diferencias de versiones declaradas. Sin instalación, perfil operativo probado, publicación o cambios en proyectos.
+
+Ampliación2.5.0 por investigación autorizada: base de conocimiento de aplicaciones con archivos/comandos, siete perfiles documentales (Microsoft Copilot condicionado), fuentes oficiales/localizadores y protocolo de comprobación candidato. Se separan producto/modelo, instrucciones/controles y entorno Windows/WSL/remoto. Sin prueba instalada ni actualización de paquetes de proyectos. Respaldo previo en Historico/ANTES_PERFILES_MIGRACION_2026-10-08/.
+
+Control del corte ampliado2.5.0: 149 enlaces locales sin rutas faltantes; tres respaldos íntegrosSHA-256 y revisión de diferencias sin errores de espacios. Investigación textual/documental; sin pilotos ni verificación visual/operativa de aplicaciones destino.
+
+Consolidación autorizada2.5.0: selección universal después de definición suficiente, iniciador opcional, recorrido por etapas y aceptación, referencias en06/índices/README/manual. Manual anterior2.4.12 actualizado. Nueve originales conservados en Historico/ANTES_CONSOLIDACION_MIGRACION_2026-10-08/. Sin publicación, adopción en proyectos o pruebas reales de destino.
+
+Validación del conjunto consolidado: 155 enlaces locales sin destinos faltantes, bloques cercados Markdown balanceados y nueve respaldos íntegrosSHA-256. Revisión documental/de límites; sin pruebas de conducta, lectores o aplicación destino. Revisión de diferencias sin errores de espacios.

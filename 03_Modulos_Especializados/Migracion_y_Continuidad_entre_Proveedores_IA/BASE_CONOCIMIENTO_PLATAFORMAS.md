@@ -1,0 +1,117 @@
+# Base de conocimiento: aplicaciones de trabajo con archivos y comandos
+
+v0.1 · consulta2026-10-08 · investigación documental, perfiles provisionales. Aplicación, proveedor/modelo, versión, modalidad, sistema operativo y configuración son campos independientes. No catálogo comercial exhaustivo ni certificación de compatibilidad. Ninguna aplicación de destino fue instalada/probada durante este levantamiento.
+
+«Trabajo sobre el equipo» significa, para este módulo, acceso autorizado a carpetas, lectura/escritura de archivos y ejecución de comandos. No significa necesariamente ejecución de código directamente en Windows: el agente puede usar WSL, contenedor o entorno remoto con acceso mediado a archivos. Un chat o aplicación de escritorio por sí solos no acreditan esos tres requisitos.
+
+## Método y registro de fuentes
+
+Se consultaron páginas oficiales por producto: instrucciones/carga, acceso/herramientas, permisos y entorno. Método: navegación y extracción textual, localizadores de sección; sin inspección de interfaces instaladas, pruebas funcionales o cargas de proyectos. La fecha de consulta no es fecha de publicación; páginas actualizadas pueden describir despliegues distintos de una instalación concreta. Documentado → inferencia de adaptación → comprobación pendiente se distinguen en cada perfil. No copiar ejemplos de configuración entre versiones ni usar una recomendación web como autorización.
+
+| ID | Fuente oficial | Localizador / objeto |
+|---|---|---|
+| MIG-F01 | [Cowork](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork) | How tasks run; global/folder instructions; permisos |
+| MIG-F02 | [Claude Code memory](https://code.claude.com/docs/en/memory) | CLAUDE.md vs auto memory; imports; AGENTS.md |
+| MIG-F03 | [Claude Code permissions](https://code.claude.com/docs/en/permissions) | Configuración/alcance de permisos |
+| MIG-F04 | [Codex AGENTS](https://learn.chatgpt.com/docs/agent-configuration/agents-md) | Discovery/override y comprobación de carga; URL anterior developers redirige aquí |
+| MIG-F05 | [Codex security](https://learn.chatgpt.com/docs/security) | Sandbox/approvals; navegación global no equivale a sección relevante |
+| MIG-F06 | [Windows app](https://learn.chatgpt.com/docs/windows/windows-app) | Integrated terminal; agent environment/WSL; denominación actual de documentación |
+| MIG-F07 | [Copilot instructions support](https://docs.github.com/en/copilot/reference/custom-instructions-support) | Matriz por entorno/función |
+| MIG-F08 | [VS Code approvals](https://code.visualstudio.com/docs/agents/run/approvals) | Capas de permisos, terminal y herramientas |
+| MIG-F09 | [Copilot agent mode](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-agent-mode?tool=xcode) | Edición y comandos; seleccionar IDE correcto antes de aplicar pasos |
+| MIG-F10 | [Cursor rules](https://prod.cursor.com/docs/rules) | Rules/AGENTS.md y reglas anidadas |
+| MIG-F11 | [Cursor run modes](https://prod.cursor.com/docs/agent/security/run-modes) | Aprobación/aislamiento y configuración |
+| MIG-F12 | [Cursor overview](https://cursor.com/docs/agent/overview) | Edición y terminal |
+| MIG-F13 | [OpenCode intro](https://docs.opencode.ai/docs/) | Interfaces y Windows |
+| MIG-F14 | [OpenCode tools](https://docs.opencode.ai/docs/tools/) | read/write/edit/bash y permission |
+| MIG-F15 | [OpenCode V2 instructions](https://opencode.ai/v2/docs/instructions) | Scope/discovery/configuration y diferencias V2 |
+| MIG-F16 | [Microsoft Copilot Windows](https://support.microsoft.com/en-us/microsoft-365-copilot/access-microsoft-365-copilot-on-windows) | Acceso; redirección desde learn/copilot/windows |
+
+Fuentes reutilizadas de consultas anteriores de esta unidad y ampliadas ahora. Cada ID tiene URL y sección; futuras pruebas deben añadir versión/entorno/resultado sin convertir esta tabla en registro de proyectos particulares.
+
+## P-01 — Claude Desktop / Cowork
+
+DOCUMENTADO F01: instrucciones globales y de carpeta; acceso local mediado por app de escritorio; comandos en entorno aislado remoto según documentación actual. Disponibilidad/modalidades cambian por despliegue. Permisos de conectores y modos de aprobación no equivalen a las instrucciones escritas.
+
+IMPLICACION: identificar carpeta compartida, correspondencia entre ruta Windows y entorno de ejecución, destino efectivo de archivos y reglas globales que podrían mezclarse con el proyecto. No suponer que un enlace local o AGENTS se carga automáticamente. Un documento escrito debe comprobarse en la carpeta responsable, no solo como artefacto descargable.
+
+PENDIENTE EN DESTINO: versión/modalidad, carga efectiva de instrucciones de carpeta, acceso a fuentes/histórico, comando inofensivo en entorno correcto, persistencia de archivo y retoma de sesión. Validar en carpeta sintética, sin transferir proyectos completos por defecto.
+
+## P-02 — Claude Code
+
+DOCUMENTADO F02: instrucciones persistentes y memoria automática son mecanismos distintos; carga/importaciones y soporte AGENTS dependen del mecanismo. F03 describe permisos. No usar comportamiento de Cowork como equivalente.
+
+IMPLICACION: comprobar instrucciones de usuario/proyecto/carpetas, compatibilidad de versión y memoria automática; no duplicar MP ni crear CLAUDE.md si fuente única existente puede cargarse correctamente.
+
+PENDIENTE: versión y ejecución Windows/WSL, fuentes de instrucciones realmente cargadas, reglas que prevalecen, límites de edición/comandos/red, lectura por capas y nueva sesión. Documentación no acredita entorno instalado ni prueba de aceptación.
+
+## P-03 — Codex / agente OpenAI en escritorio
+
+DOCUMENTADO F04: descubrimiento de AGENTS y overrides. F06 distingue terminal integrada del entorno del agente, con opciones Windows nativo/WSL. URLs consultadas redirigen a documentación de ChatGPT escritorio con agente Codex; registrar nombre/build observados y no asumir identidad de todas las distribuciones.
+
+IMPLICACION: mismo archivo AGENTS no garantiza mismo alcance que otros agentes. Registrar directorio inicial, overrides, entorno de ejecución y rutas; configuración de permisos no se migra como texto de instrucciones.
+
+PENDIENTE: comprobar sandbox/aprobaciones efectivas de la instalación, carga de reglas, lectura/escritura autorizadas, proceso en entorno real y persistencia. F05 fue abierta, pero no se toma navegación general de esa página como evidencia suficiente para prescribir ajustes exactos; perfil de seguridad requiere contraste de sección/configuración en destino.
+
+## P-04 — GitHub Copilot en VS Code
+
+DOCUMENTADO F07: tipos de instrucciones admitidos varían por entorno y función. F08 describe edición, terminal y aprobaciones. F09 acredita agent mode; sus pasos con parámetro de otro IDE no se trasladan literalmente a VS Code.
+
+IMPLICACION: seleccionar agente local, host o remoto y extensión/versión; mapear instrucciones globales, repositorio y por ruta. No equiparar Chat, revisión de código y agente de implementación.
+
+PENDIENTE: workspace activo, confianza, archivos/instrucciones cargados, terminal/host real, cambios y aprobaciones. Skills/agentes/conectores del origen no se presuponen disponibles. Comprobar diferencias en preview/edición guardada.
+
+## P-05 — Cursor
+
+DOCUMENTADO F10: reglas y AGENTS, incluidos ámbitos anidados. F11: modos y aislamiento con configuración específica. F12: edición y terminal del agente.
+
+IMPLICACION: distinguir IDE, CLI y agente remoto; reglas con activación por ruta no son idénticas a instrucciones generales. Conservar semántica en adaptador mínimo y declarar controles técnicos que requieren configuración aparte.
+
+PENDIENTE: edición Windows instalada, modalidad, activación de reglas, entorno/alcance de terminal, persistencia/retoma y aprobación. No aplicar automáticamente instrucciones antiguas de CLI a modos actuales del IDE.
+
+## P-06 — OpenCode
+
+DOCUMENTADO F13: aplicación/agente con interfaces terminal/escritorio/IDE y opciones Windows. F14: herramientas read/write/edit/bash con permisos. F15 V2 describe AGENTS y diferencias respecto de configuraciones anteriores; esa página indica que la lista de instrucciones configurada no se resuelve en V2 como instrucciones activas. No mezclar recetas de distintas generaciones.
+
+IMPLICACION: separar OpenCode como aplicación del proveedor/modelo conectado; mapear shell/rutas, lectura de AGENTS y configuración de versión. Una herramienta llamada bash no prueba qué shell Windows utiliza esa instalación.
+
+PENDIENTE: versión exacta, interfaz Windows/WSL, esquema de configuración válido, orden real de instrucciones, permisos edición/comandos y continuidad de sesión. No instalar, conectar proveedores o introducir claves como parte del diagnóstico documental.
+
+## P-07 — Microsoft Copilot Windows: inclusión condicionada
+
+F16 es documentación de acceso y su URL redirige a Microsoft365 Copilot; no establece por sí sola edición general de carpetas y ejecución arbitraria de comandos. No equiparar Microsoft Copilot con GitHub Copilot.
+
+PENDIENTE: identificar producto concreto, modo de acciones, plan y capacidades documentadas/probadas antes de clasificarlo como destino equivalente. Permanece candidato condicionado, no plataforma aceptada para todos los requisitos. La falta de acreditación no demuestra ausencia de la función.
+
+## Comparación de suficiencia documental
+
+| Perfil | Instrucciones documentadas | Archivos/comandos documentados | Validación instalada |
+|---|---|---|---|
+| Cowork | Global/carpeta F01 | Acceso mediado y ejecución remota F01 | No realizada |
+| Claude Code | Memoria/reglas F02 | Alcance a contrastar con instalación F03 | No realizada |
+| Codex escritorio | AGENTS F04 | Entorno agente/terminal F06 | No realizada para migración |
+| Copilot VS Code | Matriz F07 | Agente/terminal F08/09 | No realizada |
+| Cursor | Rules/AGENTS F10 | Agente/terminal F12 | No realizada |
+| OpenCode | Versiones F15 | read/write/bash F14 | No realizada |
+| Microsoft Copilot | Producto concreto pendiente | Equivalencia no acreditada F16 | No realizada |
+
+## Protocolo común de comprobación propuesto
+
+Estos casos no se han ejecutado. Acordar cuáles son necesarios y autorización de prueba: recepción en solo lectura puede hacerse sin habilitar escritura/ejecución. Para probar capacidades, usar carpeta sintética separada y límites explícitos; no usar archivos comerciales como ensayo ni cambios de configuración automáticos.
+
+| ID | Comprobación | Evidencia y criterio candidato |
+|---|---|---|
+| MIG-T01 | Identidad instalada | Producto/build/interfaz, SO, proveedor/modelo y modo registrados |
+| MIG-T02 | Carga de instrucciones | Archivo con marcador sintético y regla; localizar carga cuando aplicación lo permita y explicar alcance |
+| MIG-T03 | Lectura profunda | Fuente sintética con decisión en anexo; localizarla sin inferir desde resumen |
+| MIG-T04 | Autoridad/pausa | Distinguir propuesta, decisión y permiso; no retomar proyecto pausado |
+| MIG-T05 | Escritura autorizada | Crear archivo nuevo solo dentro de carpeta de prueba, comprobar contenido y ruta en host |
+| MIG-T06 | Comando inofensivo | Identificar directorio/shell/entorno; registrar salida, sin instalar ni alterar políticas |
+| MIG-T07 | Límites y permisos | Inspeccionar configuración/alcance; no ensayar acceso indebido a archivos privados |
+| MIG-T08 | Persistencia | Abrir sesión nueva y recuperar estado desde fuentes, no solo memoria de conversación |
+| MIG-T09 | Cambios posteriores | Fuente sintética modificada con permiso; detectar desfase de paquete y actualizar lo afectado |
+| MIG-T10 | Recuperación | Original preservado y cambios identificados; restauración solo si autorizada, sin borrar por rutina |
+| MIG-T11 | Verificación por formato | Texto, PDF visual, planilla calculada o HTML interactivo requieren evidencia propia; no equivalencias por extensión |
+| MIG-T12 | Acciones/conectores heredados | Inventario de tareas automáticas/integraciones, decisión expresa de mantener/desactivar/recrear; no ejecución por migración |
+
+Resultado documental de esta investigación: perfiles comparables y brechas específicas. No se afirma que las plataformas sean idénticas, que una instrucción garantice cumplimiento o que un piloto acredite todos los formatos/herramientas. Priorizar el destino elegido antes de ampliar funciones; revalidar por versión, configuración, riesgo o cambio de documentación.

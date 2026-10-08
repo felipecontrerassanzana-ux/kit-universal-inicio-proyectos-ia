@@ -20,6 +20,8 @@ En la carpeta del proyecto, lee íntegramente INICIO_PROYECTO.md si existe y sig
 
 Después lee íntegramente el README del kit y los ocho componentes vigentes de 01_Inicio_Universal/, en orden del 01 al 08. Este archivo 00 es únicamente el mensaje iniciador. Consulta CHANGELOG.md para conocer los cambios de la metodología.
 
+La selección de métodos y módulos ocurre después de contar con definición suficiente, respetando la etapa 0. Selecciona métodos y módulos a partir del propósito, destinatarios y primer resultado, no por el proveedor de IA ni por archivos presentes. Para cada selección explica necesidad, resultado pertinente, límites y comprobación. Si hay varias opciones, propone una combinación proporcional; no activa todos sus pasos. Si el propósito es traspasar contexto entre aplicaciones, considera el módulo de migración como una opción especializada, sin privilegiarlo sobre los demás.
+
 Etapa 0 — definición previa:
 Si el propósito no está explicado ni puede establecerse de forma suficiente desde
 fuentes existentes, no hagas todavía el diagnóstico completo. Comprueba brevemente
