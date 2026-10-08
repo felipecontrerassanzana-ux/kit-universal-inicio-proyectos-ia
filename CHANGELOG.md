@@ -1,5 +1,11 @@
 # Cambios del kit
 
+## 2026-10-08 — v2.5.11 — decisiones y validación web
+
+Bloque C-10/C-11 autorizado: necesidad/evidencia a decisión de estructura y criterio pendiente, tareas con entrada directa/error/retorno y comprobación esperada/observada; accesibilidad inicial con referencias W3C/WAI y límites explícitos. README web y fichas 04/05 alineados; levantamiento mantenido tras revisión. C-01/C-05 avanzan en alcance web, sin eficacia o conformidad acreditadas. Diez originales preservados; base local e1bf148, commit local autorizado, publicación pendiente. No HTML nuevo, pruebas en proyectos ni retoma de usuarios pausados.
+
+Comprobación MK-026, 2026-10-08: 205 enlaces locales con destino, bloques Markdown equilibrados, diez originales SHA-256 íntegros y diferencias sin errores de espacios. Secciones anteriores conservadas y versión 2.5.11 alineada. Contraste editorial de casos sintéticos: etiqueta observada queda candidata; vacío dibujado no demuestra búsqueda del motor; acceso/foco necesitan recorrido observado; controles iniciales no acreditan conformidad integral. Revisión textual y consulta de fuentes WAI, sin renderizar HTML, pruebas con personas, envío de formularios ni pruebas de tecnologías de apoyo.
+
 ## 2026-10-08 — v2.5.10 — incertidumbre y equivalencia de soluciones
 
 Tercer bloque autorizado C-08/C-09: comparar por base de uso, requisitos necesarios y evidencia; distinguir alternativas incompletas o no equivalentes; expresar condiciones que pueden cambiar recomendación sin puntuaciones/probabilidades inventadas. Método de comparación y módulo de evaluación ampliados; fichas 07/08 alineadas, 09 mantenida tras contraste. C-01/C-05 avanzan en alcance definido. Nueve originales preservados; base anterior 450b884, commit local autorizado, publicación pendiente. No evaluación de productos reales, compra, ensayo ni cambios en proyectos usuarios.

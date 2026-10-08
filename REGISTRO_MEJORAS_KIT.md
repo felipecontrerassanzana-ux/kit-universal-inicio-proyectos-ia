@@ -1,6 +1,6 @@
 # Registro de mejoras del kit
 
-Corte vigente: 2026-10-08 · kit 2.5.10 local, tercer bloque documental con commit local autorizado. Unidades previas 459224e (2.5.7), 3e8d484 (2.5.8), 450b884 (2.5.9); base remota conocida 2.5.6 en PR10. Publicación pendiente, sin adopción ni intervención de proyectos. Cartera actualizada por MK-025; entradas previas conservan su corte histórico.
+Corte vigente: 2026-10-08 · kit 2.5.11 local, bloque web con commit local autorizado. Unidad anterior e1bf148 (2.5.10); historial local en MP/changelog. Base remota conocida 2.5.6 en PR10. Publicación pendiente, sin adopción ni intervención de proyectos. Cartera actualizada por MK-026; entradas previas conservan su corte histórico.
 
 ## Antecedente íntegro del paquete2.4.13
 
@@ -226,3 +226,20 @@ Estado: C-08/C-09 aplicadas documentalmente; C-05 ampliada con ejemplos neutrale
 Nueve originales íntegros en Historico/ANTES_INCERTIDUMBRE_Y_EQUIVALENCIA_2_5_10_2026-10-08/ con manifest SHA-256. Método neutral, registro local autorizado; sin publicar ni escribir en proyectos usuarios.
 
 Comprobación MK-025, 2026-10-08: 202 enlaces locales con destino, bloques Markdown equilibrados, nueve originales SHA-256 íntegros y diferencias sin errores de espacios. Secciones anteriores conservadas y versión 2.5.10 alineada en entradas. Contraste editorial de casos sintéticos: requisito pendiente no se compensa con menos pasos; subtotal sin componente obligatorio no es equivalente; condición de cambio no autoriza compra/ensayo; dato desconocido no se convierte en cero o probabilidad inventada. No se probaron productos, presupuestos reales, comprensión con personas ni eficacia de recomendaciones.
+
+## MK-026 — evidencia, tareas y accesibilidad web, 2026-10-08
+
+Autoridad: mejoras/commits locales autorizados y «continua». Bloque C-10/C-11, ejemplos C-05 y contraste C-01. Lectura íntegra del README web y tres guías, fichas 04/05. Investigación puntual primaria W3C/WAI, sin navegación de competidores ni intervención en proyectos usuarios.
+
+| Documento / localizador | Base y brecha comprobadas | Tratamiento |
+|---|---|---|
+| Levantamiento público / secuencia y cobertura | Ya separa observado, eficacia y ausencia; derechos y accesos delimitados | Mantener, sin duplicar inventario |
+| Arquitectura / Partir de necesidades; Modelo funcional | Ya distingue objetos y exposición, sin relación operativa explícita entre evidencia y decisión material | Añadir fundamento, criterio por objeto y estados/retornos relevantes |
+| Validación / Controles técnicos; Personas; Entrega | Ya separa revisión, navegación y eficacia; falta detalle de casos/errores y alcance accesible | Añadir esperado/observado/efecto, accesibilidad inicial y límites, sin declaración de conformidad |
+| Fichas 04/05 | Ya conservan fuentes, tarea y pruebas, pero no concretan decisión/estado ni cobertura accesible | Añadir campos seleccionables, remisión a fuente responsable y exclusiones |
+
+Fuentes: [WAI Easy Checks](https://www.w3.org/WAI/test-evaluate/preliminary/), consulta 2026-10-08, introducción/alcance/lista de controles (actualización enlazada en borrador); [WAI evaluación](https://www.w3.org/WAI/test-evaluate/), consulta 2026-10-08. Lectura textual de fuentes públicas; no prueba visual/funcional de sus sitios ni auditoría normativa. Guía propia adapta controles proporcionalmente, sin equivaler a evaluación formal.
+
+Estado: C-10/C-11 aplicadas documentalmente; C-01 avanza con guías/fichas web; C-05 incorpora ejemplos sintéticos. C-12–15 por profundizar, C-17 recepción real pendiente. No atribuir eficacia con usuarios, accesibilidad integral o funcionamiento real al método editado. Diez originales íntegros en Historico/ANTES_EVIDENCIA_Y_TAREAS_WEB_2_5_11_2026-10-08/ con manifest SHA-256; commit local autorizado, publicación pendiente.
+
+Comprobación MK-026, 2026-10-08: 205 enlaces locales con destino, bloques Markdown equilibrados, diez originales SHA-256 íntegros y diferencias sin errores de espacios. Secciones anteriores conservadas y versión 2.5.11 alineada. Contraste editorial de casos sintéticos: etiqueta observada queda candidata; vacío dibujado no demuestra búsqueda del motor; acceso/foco necesitan recorrido observado; controles iniciales no acreditan conformidad integral. Revisión textual y consulta de fuentes WAI, sin renderizar HTML, pruebas con personas, envío de formularios ni pruebas de tecnologías de apoyo.

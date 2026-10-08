@@ -9,6 +9,8 @@ Orden según necesidad:
 2. [Arquitectura y navegación](ARQUITECTURA_Y_NAVEGACION.md): páginas, bloques, vistas, etiquetas y accesos.
 3. [Prototipos HTML y validación](PROTOTIPOS_HTML_Y_VALIDACION.md): hipótesis navegable cuando esté autorizada.
 
+Relacionar decisiones de agrupación, etiquetas y recorridos con necesidades/evidencia y comprobación pendiente en [arquitectura](ARQUITECTURA_Y_NAVEGACION.md). La [guía de validación](PROTOTIPOS_HTML_Y_VALIDACION.md) concreta tareas, estados de error y accesibilidad inicial; aplicarlos solo al resultado y nivel de prueba acordados, sin afirmar eficacia o conformidad por observar referentes.
+
 Complementar con investigación, análisis de fuentes, diagramas y contenidos de los métodos transversales. Elegir plataforma y funcionalidades después de definir necesidades, operación y límites. Este módulo no establece CMS, hosting, colores, áreas ni servicios de una organización.
 
 ## Organización documental del módulo
