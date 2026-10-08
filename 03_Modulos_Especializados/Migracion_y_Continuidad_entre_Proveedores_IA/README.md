@@ -1,12 +1,16 @@
 # Migración y continuidad entre proveedores de IA
 
-Módulo opcional · v1.0.6 · 2026-10-08. Modelo de traspaso con cobertura parcial incorporado en 2.5.8; correspondencia documental revisada con kit 2.5.14 local. Publicado e integrado en main mediante [PR11](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/11), commit ec5f260; 2.5.6/PR10 es antecedente. Preparación documental no acredita recepción ejecutada ni eficacia validada.
+Módulo opcional · v1.0.7 · 2026-10-08 · kit 2.5.15 preparado localmente. Recepción operativa del iniciador aclarada; modelo de cobertura parcial incorporado en 2.5.8 conservado. Kit 2.5.14 integrado mediante [PR11](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/11), commit ec5f260, es el antecedente publicado. Preparación documental no acredita recepción ejecutada ni eficacia validada.
 
 ## Activación y relación con el núcleo
 
 Aplicar cuando cambien proveedor, aplicación, equipo o mecanismos de contexto y sea necesario conservar continuidad verificable. Una retoma ordinaria utiliza el [componente 06](../../01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md); este módulo añade diagnóstico de compatibilidad, adaptación y aceptación de recepción. Elegir solo resultados necesarios según el [acuerdo común](../README.md). Cambiar el modelo dentro de la misma aplicación no exige por sí solo una migración completa.
 
 Definir proyectos incluidos, origen/destino, responsable, propósito, primer resultado, permisos de lectura/escritura/transferencia y criterio de cierre. No deducir permisos de paquetes antiguos. Preparación local, carga a otro servicio, instalación, credenciales, configuración, publicación y retoma son acciones distintas. Los proyectos pausados permanecen pausados; verificar su acta y autorización humana de retoma.
+
+### Entrada y lectura metodológica
+
+Al pedir aplicar el [iniciador](INICIADOR_TRASPASO.md), la IA conduce su procedimiento de recepción: consulta las referencias necesarias sin recordatorios humanos y recupera lecturas truncadas accesibles. Se puede activar por ruta o copiando el bloque. Los campos se completan progresivamente; no exigir destino para inventario neutral. La falta de documentos en un coordinador nuevo no elimina un propósito ya declarado. Falta de universo autorizado bloquea inventariar carpetas, pero permite completar las lecturas metodológicas independientes pertinentes. Diagnóstico exige lecturas y evidencia suficientes, no un mero acuse ni una declaración de truncamiento.
 
 ## Secuencia y resultados proporcionales
 

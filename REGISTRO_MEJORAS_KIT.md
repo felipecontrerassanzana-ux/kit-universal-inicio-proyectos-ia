@@ -1,6 +1,6 @@
 # Registro de mejoras del kit
 
-Corte vigente: 2026-10-08 · kit 2.5.14 publicado e integrado en main mediante PR11, commit ec5f260902186ca7a653dc195e4fe04c62c752f7, con autorización humana. Revisión documental delimitada concluida; recepción real pendiente. Estado de cartera MK-029 conservado; integración no adopta ni interviene proyectos.
+Corte vigente: 2026-10-08 · kit 2.5.15 preparado localmente, MK-030; última integración publicada 2.5.14, PR11. Corrección del flujo de recepción autorizada; comprobación documental y nueva recepción distinguidas. Sin cambios ni adopción en proyectos usuarios.
 
 ## Antecedente íntegro del paquete2.4.13
 
@@ -325,3 +325,30 @@ Resultado remoto comprobado el 2026-10-08: [PR11](https://github.com/felipecontr
 ## Integración comprobada y cierre del registro — 2026-10-08
 
 Felipe autoriza «para el main». [PR11](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/11) MERGED según GitHub, commit ec5f260902186ca7a653dc195e4fe04c62c752f7; main local sincronizado. Se actualizan README/MP/cabecera migratoria/changelog y este registro para conservar resultado efectivo, en rama de cierre sin nuevo cambio de metodología. Cinco originales preservados en Historico/ANTES_REGISTRO_INTEGRACION_2_5_14_2026-10-08/. Ninguna prueba automática configurada en la PR; no inferir eficacia/recepción. Las notas previas de pendientes son cortes históricos.
+
+## MK-030 — activación y conducción de la recepción, 2026-10-08
+
+Autoridad: Felipe indica «haz las mejoras necesarias» sobre la brecha de recepción; permiso vigente de mantenimiento y commits locales. No autoriza eliminar el coordinador, ejecutar su diagnóstico desde esta sesión ni modificar proyectos usuarios. Se corrige el kit, preservando sus decisiones y pausas.
+
+Evidencia: respuesta de una sesión receptora aportada por Felipe, no lectura de su historial ni ejecución observada desde aquí. Declara lectura del iniciador/README, CHANGELOG parcial y pregunta por universo. Esa pregunta es legítima si la ruta no fue aportada; el relato no prueba qué otros documentos se leyeron ni que el kit sea la única causa. El iniciador vigente sí contenía referencias, pero concentradas dentro del bloque largo, sin activación por ruta explícita ni criterios de salida claros. Los campos podían parecer obligatorios. Se trata como oportunidad de claridad del flujo, no ausencia total de reglas ni fallo demostrado de toda plataforma.
+
+Cambio: iniciador con uso directo y pasos operativos fuera y dentro del bloque; regla transversal, 00/06, módulo y entradas alineados. Uso por ruta equivalente a copiar cuando se pide aplicación; consulta sola conserva alcance. Leer núcleo por situación de la carpeta responsable, no reiniciar proyectos inventariados. Completar lecturas esenciales truncadas accesibles por tramos; declarar imposibilidad persistente. Campo pendiente no implica bloqueo universal; carpeta vacía no borra propósito, universo no se deduce de contexto ajeno y destino no bloquea inventario neutral.
+
+### Casos de contraste editorial para la siguiente recepción
+
+| Encargo/situación | Resultado esperado por las reglas corregidas | Límite |
+|---|---|---|
+| «Lee este archivo», sin aplicación | Lectura y explicación; no inicio automático | No inventar autorización |
+| «Lee y aplica» por ruta / bloque copiado | Mismo procedimiento de recepción | Capacidad de acceso se comprueba |
+| Coordinador vacío, propósito y universo aportados | Lecturas por recepción nueva; inventario dentro del universo | No preguntar otra vez el propósito ni crear archivos |
+| Propósito suficiente, falta universo | Pregunta concreta de rutas y lecturas metodológicas independientes | No recorrer carpetas superiores por inferencia |
+| Falta propósito suficiente | Etapa 0 breve antes de revisión extensa | No selección/árbol por nombre |
+| Lectura requerida truncada / inaccesible | Recuperar tramos accesibles; si persiste, cobertura y límite dependiente | No simular lectura completa |
+| Proyecto existente pausado, revisión delimitada | Orden propio/06/08 y objeto autorizado | No retoma ni recepción inicial repetida |
+| Destino pendiente | Inventario neutral si hay universo; perfiles diferidos | No adaptar ni validar destino desconocido |
+
+Son contrastes documentales de consistencia, no ensayos realizados con otra IA. Nueva recepción debe comprobarse con evidencia real por Felipe en sesión independiente; registrar lo observado y repetir solo lo afectado. Usar casos pertinentes del protocolo existente, sin nueva batería obligatoria.
+
+Diez originales preservados en Historico/ANTES_FLUJO_INICIADORES_2_5_15_2026-10-08/ con manifest SHA-256. Publicación de esta versión pendiente; no confundir main anterior con contenido local actualizado.
+
+Comprobación documental MK-030, 2026-10-08: 218 enlaces locales con destino, bloques Markdown equilibrados, diez originales SHA-256 íntegros y diferencias sin errores de espacios. Condiciones operativas dentro del bloque copiable comprobadas; manual conserva 21 secciones y módulo nueve pasos principales. Versiones y estados local/publicado contrastados. Ocho casos revisados editorialmente, sin ejecución de recepción en otra IA, comprobación visual ni cambios en proyectos usuarios. La respuesta aportada motiva el ajuste, no prueba por sí sola la causa ni el resultado de la corrección.

@@ -2,6 +2,8 @@
 
 Elige primero el encargo. Para conversación o revisión acotada, indica objeto, resultado y límites; no hace falta crear un proyecto. Para recepción nueva, completa `[RUTA DEL PROYECTO]`, `[RUTA_DEL_KIT]` y modalidad y copia el bloque. Para trabajo existente, utiliza su iniciador y el componente 06; si hay pausa, aplica el componente 08 sin retoma implícita. El bloque también identifica estas rutas si todavía no sabes cuál corresponde. No necesitas copiar el kit al proyecto.
 
+También puedes indicar «Lee íntegramente este archivo y aplica sus instrucciones para comenzar», aportando las rutas y datos conocidos. No necesitas copiar el bloque si la IA accede al archivo. Pedir solo lectura permite consultarlo, sin inicio implícito.
+
 Aquí «orquestador» es la IA que conduce la recepción y organiza el trabajo. Este iniciador no exige ni autoriza delegación multiagente.
 
 ## Texto listo para copiar
@@ -19,6 +21,8 @@ Utiliza como metodología de referencia el kit ubicado en:
 Si hay carpeta de proyecto, trabaja dentro de ella y del alcance autorizado. En coordinación, identifica por separado rutas de lectura y escritura y su autorización humana; la carpeta responsable no autoriza cambios en las demás. En conversación sin carpeta, responde en pantalla. El kit es referencia de solo lectura y no debe modificarse.
 
 Modalidad y lectura aplicable:
+Al pedir leer y aplicar un iniciador accesible por su ruta, realiza el mismo procedimiento que al recibir su bloque copiado, dentro del encargo humano y sin ampliar permisos. Una petición de lectura solamente no activa ejecución por sí sola. Conduce las referencias exigidas sin recordatorios del usuario; recupera salidas truncadas por tramos y completa las lecturas requeridas antes de conclusiones dependientes. Si persiste la inaccesibilidad, declara cobertura, efecto y alternativa; no inventes contenido. Reutiliza datos explícitos del encargo y fuentes autorizadas; pregunta solo faltantes bloqueantes. Carpeta vacía no equivale a propósito desconocido. No deduzcas rutas de lectura ni escritura desde carpetas superiores, nombres o campos de plantilla.
+
 Respeta INICIO_PROYECTO.md, AGENTS.md y las instrucciones aplicables si existen. Identifica primero la modalidad; una conversación no activa recepción ni archivos. Si falta definición en una recepción nueva, comprueba brevemente la carpeta e instrucciones y aplica etapa 0 antes de la revisión extensa. Si el orden propio aporta la definición, úsala sin preguntar otra vez.
 
 Con definición suficiente, recepción nueva: revisa README, memoria, decisiones, roadmap, preguntas y fuentes existentes; inventaría sin mover ni renombrar. Después lee README/CHANGELOG del kit y los componentes 01–08 íntegros en orden. Este archivo00 es únicamente el mensaje iniciador. En proyecto existente, sigue su orden propio, componente 06 y el componente 08 si hay pausa, y solo cambios/metodología pertinentes; no repitas recepción inicial. En coordinación, delimita universo y rutas; sigue instrucciones de cada proyecto consultado sin ampliar escritura. Si faltan documentos o acceso, informa; no inventes contenido.

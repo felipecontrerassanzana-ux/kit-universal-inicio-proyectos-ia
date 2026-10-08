@@ -1,5 +1,13 @@
 # Cambios del kit
 
+## 2026-10-08 — v2.5.15 — recepción conducida por el iniciador
+
+MK-030, autorizado por Felipe: activación por ruta equivalente al bloque copiado cuando se pide aplicar; lectura sola no amplía encargo. Iniciador migratorio v1.0.7 con secuencia numerada autónoma, campos progresivos, propósito declarado independiente de carpeta vacía, universo autorizado separado y recuperación de truncamientos requeridos. Regla común, entrada 00, componente 06, README y manual alineados. No exigir aplicación de destino para inventario neutral ni repetir recepción de cada proyecto desde el coordinador.
+
+Diez originales preservados; base main local d76aa544958185802374b552ad5689842333ac84. Preparación local y commit dentro de autorización de mantenimiento; publicación de esta versión pendiente. Se contrastan reglas editorialmente, no recepción real en otra sesión. No cambios en proyectos usuarios, eliminación de carpetas, transferencias, instalación ni retomas.
+
+Comprobación documental MK-030, 2026-10-08: 218 enlaces locales con destino, bloques Markdown equilibrados, diez originales SHA-256 íntegros y diferencias sin errores de espacios. Condiciones operativas dentro del bloque copiable comprobadas; manual conserva 21 secciones y módulo nueve pasos principales. Versiones y estados local/publicado contrastados. Ocho casos revisados editorialmente, sin ejecución de recepción en otra IA, comprobación visual ni cambios en proyectos usuarios. La respuesta aportada motiva el ajuste, no prueba por sí sola la causa ni el resultado de la corrección.
+
 ## 2026-10-08 — v2.5.14 — consolidación documental delimitada
 
 Cierre de revisión MK-020–029 por cobertura explícita; estados de elaboración/comprobación/aceptación/entrega dentro de 00, ambos bloques 01 y AGENTS, matriz 02 alineada. Relación de módulo migratorio v1.0.6 con corte actual aclarada, sin cambio de modelo. Cartera consolidada con pendientes y responsables: recepción real/publicación/adopciones independientes. Diez originales preservados; base local ba7b18d, commit local autorizado, publicación pendiente. No auditoría universal, validación humana, operación o migración ejecutada.

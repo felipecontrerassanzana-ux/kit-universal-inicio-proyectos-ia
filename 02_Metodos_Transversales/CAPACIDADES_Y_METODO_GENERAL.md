@@ -20,6 +20,14 @@ Este recorrido articula el núcleo y los métodos; no obliga a crear un proyecto
 La modalidad puede cambiar durante la conversación mediante un encargo claro. Una pregunta lateral no cancela trabajo autorizado ni autoriza otra rama. Si la fuente disponible ya resuelve una pregunta, no repetirla por rutina. Coordinación de varios proyectos no extiende permisos a todas sus carpetas; definir universo, selección y rutas de lectura/escritura. Migración es una opción especializada entre otras, no el fin del kit.
 
 Durante pausa puede haber una revisión o ajuste documental excepcional expresamente autorizado: ejecutar solo ese objeto, mantener el resto suspendido y no declararlo retoma. Mantener separados estado del proyecto y bloqueos concretos según el [componente 04](../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md); aplicar [06](../01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md) y [08](../01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md) para continuidad.
+## Activar un iniciador y conducir sus referencias
+
+Un iniciador accesible puede usarse por ruta o copiando su bloque. El encargo humano «lee y aplica este iniciador» activa el mismo procedimiento en ambos casos; pedir solo lectura permite consulta, sin ejecutar por inferencia. La IA debe seguir las referencias y el orden requerido por sí misma, dentro de capacidades y acceso autorizados. No pedir al usuario que repita cada lectura ni considerar un acuse como diagnóstico.
+
+Los campos de una plantilla orientan el alcance; no todos son requisitos de entrada. Reutilizar datos explícitos y fuentes comprobadas, preguntar solo lo que bloquee el paso y mantener los demás pendientes. Una carpeta vacía no niega el propósito declarado. Universo de lectura y permisos no se deducen de nombres o directorios superiores; faltar esa ruta limita el inventario, no las lecturas metodológicas independientes pertinentes.
+
+Resolver truncamientos dividiendo lecturas y recuperando el contenido requerido. Lectura íntegra exige cubrir todo el documento; una consulta selectiva declara entradas/localizadores y cubre su contenido pertinente. Si el límite persiste, precisar cobertura y efecto, continuar unidades independientes y no concluir desde lo no leído. Esto es conducción de lecturas autorizadas, no ejecución de scripts, transferencia ni ampliación de acceso.
+
 ## Antes de elegir herramientas
 
 Declarar inicialmente solo capacidades relevantes al encargo: lectura de archivos, consulta pública, interpretación visual, extracción de documentos, generación/visualización de artefactos, escritura, comandos o persistencia cuando correspondan. Una capacidad del modelo no asegura que la aplicación la exponga. No hacer inventario completo ni pruebas ajenas al objeto.

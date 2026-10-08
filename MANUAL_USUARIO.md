@@ -1,6 +1,6 @@
 # Manual de usuario del Kit Universal de Inicio de Proyectos con IA
 
-Versión del kit 2.5.14 · 2026-10-08. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
+Versión del kit 2.5.15 · 2026-10-08. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
 
 ## Qué función cumple cada participante
 
@@ -16,7 +16,7 @@ En recepción nueva sin propósito, la revisión es breve antes de preguntar. Co
 
 ## Comenzar con una idea todavía abierta
 
-Abre [el iniciador](00_INICIADOR_PARA_ORQUESTADOR.md), reemplaza rutas y copia el bloque. Si no sabes aún qué construir, indícalo. Ante propósito desconocido, la IA debe preguntar brevemente antes de presentar un árbol o expediente.
+Abre [el iniciador](00_INICIADOR_PARA_ORQUESTADOR.md), reemplaza rutas y copia el bloque, o pide «Lee íntegramente este archivo y aplica sus instrucciones para comenzar» e indica los datos conocidos. La IA conduce las referencias requeridas sin que debas recordarlas. Pedir únicamente lectura no activa el proceso por sí solo. Si no sabes aún qué construir, indícalo. Ante propósito desconocido, la IA debe preguntar brevemente antes de presentar un árbol o expediente.
 
 Ejemplo para explorar:
 
@@ -50,6 +50,8 @@ Cuando estén disponibles, indica:
 4. Modalidad: conversar, investigar, documentar o ejecutar.
 5. Límites: acciones, cuentas, datos o espacios excluidos.
 6. Resultado y verificación: qué entregar y cómo comprobarlo.
+
+No es obligatorio rellenar cada campo del iniciador. La IA reutiliza datos explícitos y fuentes autorizadas; no deduce permisos desde nombres o ubicación. Debe recuperar lecturas truncadas necesarias cuando tenga acceso y declarar lo que siga inaccesible. Una carpeta vacía no invalida un objetivo ya explicado.
 
 Puedes dejar datos como pendientes. La IA debe preguntar solo los que bloqueen el siguiente paso, no transformar cada solicitud en un cuestionario completo.
 
