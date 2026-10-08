@@ -1,6 +1,6 @@
 # Migración y continuidad entre proveedores de IA
 
-Módulo opcional · v1.0 · 2026-10-08 · preparado para revisión. Método neutral, no migración ejecutada ni eficacia validada.
+Módulo opcional · v1.0.1 · 2026-10-08 · correcciones locales. Base2.5.0 publicada/integrada por PR8; ajuste2.5.1 no publicado. Método neutral, no migración ejecutada ni eficacia validada.
 
 ## Activación y relación con el núcleo
 
@@ -100,3 +100,37 @@ Puede usarse el [iniciador opcional](INICIADOR_TRASPASO.md). El universal conser
 Antes de aceptar: comprobar fuentes accesibles, carga de reglas con evidencia disponible, pausa/autoridad entendidas, diferencias de entorno declaradas, pendientes conciliados y archivo final comprobable cuando se autorizó escritura. Si falta capacidad imprescindible, limitar el paso dependiente y proponer alternativa. No compensar falta de acceso con «entendido» ni fijar cuotas universales de pruebas.
 
 Una recepción válida en un proyecto o sesión no acredita todas las aplicaciones/versiones ni elimina la comprobación de persistencia. Cambios materiales del expediente o configuración exigen revisar solo lo afectado. Preparado/comprobado/aceptado se registran por objeto, con fecha, entorno y responsable.
+
+## Precisión de alcance y aceptación
+
+Separar rutas de consulta de rutas/objetos modificables. Conservar permisos humanos aplicables a la misma tarea sin reiteración; acceso técnico no otorga autoridad. El coordinador no habilita escritura en proyectos consultados.
+
+Recepción documental y capacidad operativa tienen criterios separados. Puede aceptarse recepción documental sin ejecutar comandos cuando ese es el resultado acordado; no declararla prueba operativa. Pruebas sintéticas requieren alcance propio. Registrar qué se aceptó, entorno, evidencia, límites y pendientes. El iniciador explicita lectura01–08 para recepción nueva y orden propio/06/08 para existente.
+
+## Aprendizajes de paquetes preexistentes
+
+La evaluación de prearmados puede aportar controles antes del piloto sin validar su contenido integral. Preservar lo útil: entrada por capas, estado localizado, riesgos, historial accesible, fuentes y acuse de recepción. No convertir sus nombres de archivos, número de capítulos, scripts o reglas particulares en requisitos universales.
+
+### Estados y autoridad separados
+
+Registrar por separado estado del proyecto (activo/pausado/cerrado/archivado según fuente), estado del paquete (borrador/preparado/desactualizado/comprobado) y aceptación de recepción (pendiente/aceptada con objeto y evidencia). No usar «estado de migración: activo» para los tres. Una acción recomendada no se etiqueta autorizada: identificar evidencia humana y alcance, o dejarla como propuesta. Contrastar vigencia contra fuentes originales; el paquete no amplía permisos.
+
+### Manifiesto e integridad proporcionales
+
+Usar manifiesto cuando volumen, riesgo o transferencias lo justifiquen. Identificar proyecto/corte/fecha, fuentes responsables y rutas relativas, archivos que componen el paquete, versiones y huellas necesarias, exclusiones y motivo. Rutas resueltas deben permanecer dentro de ámbitos autorizados; no seguir enlaces simbólicos ni rutas externas por inferencia.
+
+Distinguir presencia de componentes, huellas de fuentes, integridad de copias/derivados y coherencia semántica. Un componente existente pudo ser modificado: si importa su integridad, comprobar también su huella. Un verificador que solo acredita fuentes no demuestra que el paquete reproduzca bien esas fuentes.
+
+Si una huella cambió, registrar cambio detectado y revisar su efecto; puede ser actualización legítima, error, cambio no pertinente o pendiente. No declarar pérdida ni aceptar la actualización por el mero hash. No regenerar manifiestos solo para ocultar desfases. Conservar corte anterior y autoridad antes de producir nuevo paquete.
+
+### Ejecución de verificadores
+
+Antes de ejecutar un script recibido, leer entrada, instrucciones aplicables, riesgos y código; verificar qué lee/escribe, rutas, dependencias y acceso de red. La autorización de recepción documental no implica ejecutar scripts. Si falta acceso/capacidad o permiso, usar revisión estática o comprobación manual y declarar diferencia. No instalar dependencias por rutina ni afirmar que se ejecutó el verificador si se reprodujeron solo algunos controles.
+
+Los resultados deben decir qué se comprobó: por ejemplo, fuentes presentes y huellas coincidentes. «MIGRACION_OK» o equivalente no acredita comprensión, compatibilidad, vigencia de autorizaciones o aceptación. Mantener capas de validación separadas.
+
+### Fuente viva, snapshot y derivado
+
+Documentos completos incorporados al paquete son snapshots fechados, no otra memoria vigente. Cada derivado remite a fuente/corte/localizador y declara cobertura. Ante cambio de fuente, actualizar los derivados afectados con permiso; no mantener dos copias editables responsables del mismo estado. El historial íntegro sigue accesible por capas sin convertir toda lectura en un monolito obligatorio.
+
+Acuse de recepción: fuentes leídas/no accesibles, resultados reales de controles, estado/pausa, aprobaciones/propuestas, límites y próxima acción permitida. El acuse no acepta automáticamente el paquete ni retoma el proyecto. Probar primero un alcance delimitado; ampliar después según riesgos/dependencias y resultados, no por copiar la estructura de otro caso.

@@ -1,6 +1,6 @@
 # Manual de usuario del Kit Universal de Inicio de Proyectos con IA
 
-Versión del kit 2.5.0 · 2026-10-08. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
+Versión del kit 2.5.1 · 2026-10-08. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
 
 ## Qué función cumple cada participante
 
@@ -150,3 +150,5 @@ Consultar [control de colaboración](02_Metodos_Transversales/CONTROL_COLABORACI
 ## Elegir método y preparar un traspaso
 
 Partir del objetivo, destinatarios y resultado, luego consultar módulos pertinentes. Para migración decidida, el [iniciador opcional](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/INICIADOR_TRASPASO.md) facilita diagnóstico sin reemplazar núcleo. Permite un proyecto existente o coordinación de varios. El módulo distingue preparación, recepción, capacidad y aceptación; cargas a terceros y comandos requieren alcance propio. No crea un iniciador por cada disciplina ni prioriza migración frente a otros fines del kit.
+
+En traspasos separar carpetas consultadas de modificables, conservar autorizaciones aplicables sin reiteración y distinguir recepción documental de prueba operativa. El iniciador concreta orden de lectura por proyecto nuevo/existente; validación documental no obliga a ejecutar comandos.

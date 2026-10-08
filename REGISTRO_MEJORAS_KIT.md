@@ -53,3 +53,15 @@ Felipe delimita capacidad buscada: escribir archivos en carpetas y ejecutar coma
 ## Consolidación MK-014, 2026-10-08
 
 Autorización humana de acción/alcance y excepción explícita: escritura exclusivamente en el kit, como tarea independiente. Consolidados procedimiento, selección universal, iniciador opcional y referencias. Núcleo multipropósito, pausas intactas; nueve originales previos preservados. Sin cambio de paquetes ni proyectos, publicación o prueba real. Estado preparado localmente2.5.0.
+
+## Estado actual y corrección MK-014 — 2026-10-08
+
+Base2.5.0 publicada/integrada en PR8, merge c295ba80de9582bd49cbefa0eaccbf9f78fa0bfd, comprobado en unidad anterior. Notas de preparación previas conservan fecha histórica. Felipe autoriza corregir orden de lectura, rutas lectura/escritura, permisos persistentes, recepción documental/capacidad y estado publicado. Ajuste2.5.1 local, seis respaldos íntegros; sin cambio de proyectos, pilotos o adopción automática.
+
+## MK-015 — evaluación de prearmados y límites de integridad, 2026-10-08
+
+Autorización humana para incorporar aprendizajes generales y crear commit local. Evidencia de origen: revisión parcial en solo lectura de prearmados, entradas y controles; no auditoría integral ni piloto. No se incorporan nombres, datos, decisiones, rutas o permisos de casos al kit.
+
+Brechas: estados de negocio/paquete/recepción mezclados; acción recomendada y autorizada indistintas; verificador ejecutado antes de riesgos; huellas de fuentes confundidas con integridad/semántica del paquete; copias completas sin rol de snapshot inequívoco. Cambio: reglas prácticas en módulo e iniciador, reutilizando matrices existentes. Utilidad: aprovechar paquetes existentes sin certificar migración por presencia/hashes. Esfuerzo documental acotado; validación de comprensión/conducta pendiente. Cuatro originales preservadosSHA-256. Estado preparado para commit local; no publicación ni retoma/adopción en proyectos.
+
+Autorizaciones de este lote: documentación y commit local en kit. GitHub/main fueron autorizados para lote2.5.0 ya publicado; no se extiende ese acto retrospectivamente a este ajuste. Publicación de2.5.1 y adopción en proyectos son pasos posteriores con alcance propio.
