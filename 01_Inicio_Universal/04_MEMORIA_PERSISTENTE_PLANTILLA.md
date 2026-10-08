@@ -131,3 +131,11 @@ Registro vigente de módulos/métodos y entregables acordados: [enlace, sin dupl
 ## Continuidad de aportes del usuario
 
 Ruta única comunicada: [ ]. Registro vigente enlazado: [ ]. Última revisión y cobertura: [ ]. Archivos nuevos o pendientes: [ ]. Indicaciones humanas de autoridad y alcance: [enlace a decisiones/autorizaciones]. No duplicar el inventario ni convertir pendientes en aprobaciones.
+
+## Mantenimiento del corte y pendientes
+
+Actualizar los campos vigentes, no acumular cortes activos. Contrastar cabecera y cuerpo: estado, versiones, tablas, instrucciones y próximo paso. Conservar fundamentos anteriores enlazados, fechados y fuera del recorrido operativo; las reglas persistentes aplicables siguen accesibles.
+
+Conciliación de pendientes: [resultado elaborado / comprobado / aceptado / entregado, responsable y efecto]. No confundir aceptación pendiente con elaboración pendiente.
+
+Representaciones autorizadas: [artefacto, modelo/versión cubierta, exclusiones, ampliaciones no reflejadas y fecha/tipo de comprobación]. Enlazar su registro responsable, sin duplicarlo. Ver el método de organización y continuidad.

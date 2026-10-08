@@ -112,3 +112,19 @@ Preparar progresivamente la entrega acordada enlazando resultados, fundamentos, 
 Cuando surjan asuntos que todavía no sean decisiones, usar candidatos o una sección del registro existente: identificador, origen, problema, relevancia, tratamiento, estado y vínculos. Distinguir identificado, en análisis, propuesto, diferido, descartado e incorporado. Incorporado no significa aprobado; registrar autoridad y alcance de la aceptación por separado.
 
 Si un resultado acordado necesita operación repetible, proponer una guía y plantilla proporcional: campos, formatos, ejemplos sintéticos, errores frecuentes, validación, recuperación y límites. Distinguir plantilla vacía, demostración y archivo real autorizado. Una plantilla revisada no acredita importación o funcionamiento en el sistema destino. No activar manuales por seleccionar un módulo.
+
+## Actualizar el corte sin acumular instrucciones contradictorias
+
+Mantener una entrada operativa breve y un único corte vigente. Al cambiar estado, prioridad o versión, actualizar sus campos y el recorrido de lectura; no limitarse a anteponer otra cabecera. Revisar también metadata, tablas, instrucciones y próximos pasos del cuerpo. Un aviso general de historial no convierte automáticamente una instrucción antigua en inequívoca: fechar o reubicar el tramo sustituido y mantener accesibles sus fundamentos íntegros. Conservar reglas persistentes todavía aplicables; no enviar todas las instrucciones al histórico.
+
+En proyectos existentes, evitar reorganizaciones por rutina. Consolidar cuando la acumulación dificulte distinguir autoridad o retoma, dentro del permiso de escritura. Preservar el contenido anterior antes de una sustitución amplia; enlazar el historial sin mantenerlo como otra fuente editable vigente. La memoria resume el presente y conduce a los fundamentos; no los reemplaza.
+
+## Conciliar pendientes y alcance de representaciones
+
+Cuando termine un resultado, revisar los pendientes que lo mencionan. Separar elaboración, comprobación, aceptación y entrega: una especificación terminada puede seguir pendiente de aprobación. Registrar sustitución o avance con fecha, destino, responsable y efecto; no conservar como activa una tarea ya realizada ni resolver por inferencia datos humanos pendientes.
+
+Para cada maqueta, diagrama o demostración autorizada, indicar qué versión/modelo representa, qué partes cubre y qué ampliaciones posteriores todavía no incorpora. Versiones distintas pueden coexistir si su relación es explícita. Revisar guía, ejemplos, origen/derechos y descripción de navegación después de cambios; el documento actualizado no acredita que se haya renderizado o probado el artefacto. No generar representaciones nuevas para completar una tabla.
+
+## Alcance de una comprobación documental
+
+Distinguir inventario físico, existencia de destinos, fragmentos internos, compatibilidad de versiones, coherencia de instrucciones y verificación visual u operativa. Contar enlaces o comprobar huellas no demuestra los demás niveles. Ejecutar la comprobación sobre el estado final, después de generar sus destinos; si se corrige algo, repetir únicamente lo afectado. Registrar alcance, resultado y límites reales, sin afirmar revisión exhaustiva por un control parcial.

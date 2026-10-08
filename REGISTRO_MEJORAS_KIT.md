@@ -27,3 +27,17 @@ La incorporación al kit y la adopción por un proyecto son actos separados. Man
 Añadir ID, fecha/origen y evidencia, problema, regla existente, brecha, cambio propuesto, utilidad/esfuerzo, archivos afectados, autoridad, criterio/resultado de comprobación y estado. Usar candidata, propuesta, autorizada, preparada, integrada o descartada; registrar sustituciones y razones. No afirmar eficacia preventiva hasta observar resultados.
 
 Comprobación realizada el 2026-10-06: 141 enlaces locales sin destinos faltantes, siete respaldos SHA-256 íntegros y revisión de diferencias sin errores de espacios. Paquete preparado en rama mejoras-aprendizaje-2.4.13; integración y publicación pendientes.
+
+## Paquete 2.4.14 — 2026-10-08
+
+Autorización humana explícita para aplicar cinco mejoras generalizables. Preparación local en rama de revisión; sin publicación, integración o adopción automática. No se incorporan datos ni decisiones de los proyectos de origen.
+
+| ID / relación | Brecha observada y cambio | Utilidad / esfuerzo / comprobación |
+|---|---|---|
+| MK-009, refuerza MK-001 | Nuevas cabeceras dejan cuerpo desactualizado; actualizar campos y recorrido, conservar historial íntegro | Claridad de retoma; esfuerzo documental acotado; comprobar entrada y cuerpo |
+| MK-010, refuerza MK-001 | Avisos históricos genéricos no siempre resuelven instrucciones incompatibles; delimitar tramos y conservar reglas aplicables | Evitar prioridades contradictorias; revisión editorial, conducta no probada |
+| MK-011, refuerza MK-007 | Maqueta puede quedar por detrás de especificación; declarar cobertura y exclusiones | Entrega interpretable; sin exigir representación nueva ni pruebas operativas |
+| MK-012, refuerza MK-001/007 | Enlaces y hashes se confunden con coherencia integral; separar niveles y comprobar estado final | Afirmaciones verificables; controles proporcionales, sin eficacia demostrada |
+| MK-013, refuerza MK-002 | Elaboración realizada sigue pendiente; conciliar elaboración/comprobación/aceptación/entrega | Pendientes accionables; no responder decisiones humanas por inferencia |
+
+Archivos afectados: método de organización/continuidad, plantilla MP, checklist, pausa, módulo web, README, CHANGELOG y este registro. Estado: preparado localmente. Registros 2.4.13 mantienen su fecha y condiciones originales; no describen por sí solos el estado Git remoto actual.
