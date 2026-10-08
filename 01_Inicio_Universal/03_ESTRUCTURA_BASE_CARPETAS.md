@@ -66,7 +66,7 @@ Revisar organización cuando se agregue una línea de trabajo, cambie la arquite
 
 ## Integración organizacional de módulos
 
-Los cinco módulos especializados incluyen una sección de organización documental. Sus árboles son extensiones candidatas de este esquema, no organizaciones que deban crearse en paralelo. La biblioteca del kit y las carpetas del proyecto cumplen funciones distintas.
+Los módulos del índice vigente incluyen una sección de organización documental. Sus árboles son extensiones candidatas de este esquema, no organizaciones que deban crearse en paralelo. La biblioteca del kit y las carpetas del proyecto cumplen funciones distintas.
 
 1. Inventariar la organización real y seleccionar módulos por necesidad.
 2. Reunir sus resultados previstos en un mapa único de ubicaciones; resolver las coincidencias antes de escribir.

@@ -3,12 +3,18 @@
 ## Prompt de reanudación
 
 ```text
-Retoma el proyecto desde sus archivos, no desde supuestos del chat. Lee el orden
+Retoma el proyecto desde sus archivos, no desde supuestos del chat.
+Desde el inicio o retoma, declara brevemente capacidades relevantes antes de proponer trabajo que dependa de ellas. Separa herramienta disponible, acceso efectivo comprobado y autorización humana por acción/ruta. Marca lo no comprobado como pendiente; no deduzcas acceso por nombre de aplicación ni permiso por disponibilidad. Comprueba inicialmente las capacidades necesarias y reutiliza esa comprobación en ejecuciones rutinarias. Actualiza solo lo afectado ante una necesidad no cubierta, cambio de entorno o acceso, fallo o evidencia que ya no sea suficiente; no revisar capacidades en cada tarea ni repetir la lista completa. Leer texto no acredita revisión visual; generar un archivo no acredita ejecución, navegación o persistencia. No ejecutar escrituras, comandos o conexiones solo para probar capacidades sin autorización.
+Lee el orden
 de INICIO_PROYECTO.md, verifica la memoria persistente contra el árbol físico,
 revisa decisiones, riesgos y autorizaciones. Repite pruebas cuando cambios,
 vigencia o riesgo lo justifiquen y explica qué evidencia previa sigue siendo válida.
-Comprueba si existe pausa: sin indicación humana de retoma, limita la acción a
-la consulta autorizada. Explica discrepancias y limita el trabajo dependiente. Después informa
+Comprueba estado y fundamento: en ejecución, pausado, terminado o por confirmar,
+respetando la terminología propia y distinguiendo cierre de fase de cierre global.
+Inactividad no acredita pausa; ausencia de pendientes no acredita terminación.
+Adoptar el kit o aceptar recepción no pausa ni reactiva el proyecto.
+Comprueba si existe pausa: sin indicación humana de retoma, ejecuta solo la revisión
+o ajuste excepcional expresamente autorizado y mantén el resto suspendido. Explica discrepancias y limita el trabajo dependiente. Después informa
 qué trabajo está realmente habilitado y cuál es su criterio de cierre.
 
 Localiza el esquema organizacional propio vigente y compáralo con el árbol real.
@@ -65,3 +71,5 @@ El paquete por capas debe conducir desde el corte vigente al historial íntegro 
 Para compatibilidad, adaptación y recepción verificable, seleccionar cuando corresponda el [módulo de migración y continuidad entre proveedores](../03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md). Este componente sigue como entrada universal de retoma. El módulo no activa cargas a terceros, adaptadores o pruebas por defecto ni levanta pausas.
 
 Para un traspaso ya definido puede usarse el [iniciador específico opcional](../03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/INICIADOR_TRASPASO.md). Distingue proyecto existente de coordinación de varios; remite al núcleo y no reinicia recepción ni autoriza cambios por seleccionar módulo.
+
+Criterios comunes de estado: [componente04](04_MEMORIA_PERSISTENTE_PLANTILLA.md). Revisión y retoma tienen objetos distintos; no usar el verbo retomar para activar trabajo cuando solo se pidió revisión. El núcleo y métodos transversales pueden bastar sin seleccionar un módulo especializado. Consultar índices vigentes y justificar solo necesidades pertinentes; la selección no activa todos sus pasos.

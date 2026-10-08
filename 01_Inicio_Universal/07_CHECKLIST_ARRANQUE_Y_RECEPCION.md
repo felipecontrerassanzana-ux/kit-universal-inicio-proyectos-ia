@@ -1,5 +1,12 @@
 # Checklist de arranque y recepción
 
+## Modalidad y recorrido
+
+- [ ] Encargo y situación identificados; conversación/revisión no activan recepción nueva por defecto.
+- [ ] Lectura breve de etapa0 antecede revisión extensa cuando falta propósito, respetando instrucciones aplicables.
+- [ ] Selección puede concluir núcleo y métodos transversales sin módulo.
+- [ ] Estado del proyecto y bloqueos separados según04; pausa conserva solo excepciones expresamente autorizadas.
+
 ## Etapa 0 — antes del diagnóstico completo
 
 - [ ] Propósito, destinatarios y primer resultado buscado conocidos desde la indicación humana o fuentes identificadas.
@@ -24,11 +31,15 @@ Los apartados siguientes se aplican cuando la definición permite orientar el tr
 
 ## Estado y evidencia
 
+- [ ] Declaración inicial proporcional de capacidades relevantes, acceso efectivo y autorización humana separados.
+- [ ] Capacidades necesarias comprobadas inicialmente y reutilizadas en ejecución rutinaria; actualizar solo ante necesidad no cubierta/cambio/fallo/evidencia insuficiente; extracción/generación no presentadas como visualización/operación/persistencia.
+- [ ] Cambios de necesidad/entorno actualizan solo lo afectado; pruebas sintéticas no se ejecutan sin alcance propio.
+- [ ] Alternativas y ramas dependientes pendientes identificadas; no repetir inventario en cada respuesta.
 - [ ] Inventario físico realizado.
 - [ ] Componentes clasificados por estado real.
 - [ ] Pruebas reproducibles identificadas y ejecutadas cuando corresponde.
 - [ ] Resultados históricos distinguidos de resultados vigentes.
-- [ ] Git, dependencias y entorno comprobados.
+- [ ] Git, dependencias y entorno comprobados cuando corresponden al objeto; ausencias o no aplicabilidad declaradas.
 
 ## Seguridad y autorización
 
@@ -48,7 +59,8 @@ PRUEBAS EJECUTADAS Y RESULTADOS:
 CONTRADICCIONES O RIESGOS:
 PERMISOS DISPONIBLES:
 PRÓXIMA ACCIÓN:
-ESTADO: LISTO_PARA_PROPONER | SOLO_LECTURA | BLOQUEADO
+ESTADO DEL DIAGNOSTICO: LISTO_PARA_PROPONER | SOLO_LECTURA | BLOQUEADO_CON_CAUSA
+ESTADO DEL PROYECTO / FUNDAMENTO: [SEGUN04; NO SE DEDUCE DEL DIAGNOSTICO]
 ```
 
 No autorizar implementación si el acuse omite fuentes, pruebas, riesgos o límites.

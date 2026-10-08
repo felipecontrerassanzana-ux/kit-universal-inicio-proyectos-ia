@@ -56,6 +56,12 @@ escritura: [ ].
 |---|---|---|---|---|
 | [ ] | [ ] | [ ] | [ ] | [ ] |
 
+## Capacidades pertinentes y acceso efectivo
+
+Registro responsable/enlace: [ ]. Aplicación/entorno y fecha: [ ]. Capacidades disponibles relevantes: [ ]. Recursos efectivamente accesibles y evidencia: [ ]. No comprobados/restricciones: [ ]. Permisos humanos: [enlace al registro de autorizaciones, sin duplicarlo]. Alternativa y efecto sobre siguiente paso: [ ]. Último cambio y motivo de revalidación: [ ].
+
+Conservar solo información pertinente; no crear otro inventario si matriz o registro existente es responsable. Aplicar el [método común](../02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md) con escritura autorizada. Una nueva aplicación no hereda acceso comprobado ni controles técnicos; autorizaciones humanas persisten solo dentro de su alcance aplicable.
+
 ## Pruebas y última verificación
 
 Comandos, entorno, fecha, resultados exactos y limitaciones: [ ].
@@ -76,13 +82,27 @@ las decisiones no se reescriben.
 
 ## Corte vigente e historial íntegro
 
-- Estado: [ACTIVO / PAUSADO por indicación humana / BLOQUEADO con causa / CERRADO con evidencia].
+- Estado del proyecto: [EN_EJECUCION / PAUSADO / TERMINADO / POR_CONFIRMAR; o denominación propia con correspondencia].
+- Impedimentos: [causa, alcance afectado, responsable y condición; no equivalen automáticamente a pausa].
 - Fecha y decisión que sustentan el estado: [ ].
 - Qué documentos constituyen el corte vigente: [ ].
 - Dónde está el historial íntegro y sus fundamentos: [ ].
 - Qué cortes anteriores quedan como históricos: [ ].
 
 Conservar contexto sustantivo: motivo de decisiones, alternativas evaluadas, límites, cambios de alcance, evidencias y pendientes. No sustituirlo por un resumen al comprimir el chat. Usar capas e índices cuando crezca; no acumular prioridades antiguas como si fueran simultáneamente vigentes. CHANGELOG enumera cambios; no reemplaza su análisis o fundamento.
+
+## Criterios comunes de estado del proyecto
+
+| Estado | Fundamento necesario |
+|---|---|
+| En ejecución | Encargo humano vigente, trabajo pendiente dentro del permiso y ninguna pausa posterior. No requiere actividad diaria. |
+| Pausado | Indicación humana explícita, corte y condiciones de retoma preservados. |
+| Terminado | Criterios de cierre del alcance satisfechos, aceptación cuando corresponda y pendientes resueltos, excluidos o transferidos explícitamente. |
+| Por confirmar | Evidencia insuficiente o contradictoria; registrar lo declarado y lo comprobable y consultar solo lo que bloquee. |
+
+Registrar alcance/fase, fecha, fuente/localizador, indicación humana aplicable y límites en registros responsables. No inferir pausa por inactividad ni terminación por falta de pendientes registrados. Distinguir cierre de fase de proyecto. ACTIVO puede corresponder a en ejecución; CERRADO exige identificar alcance y evidencia. ARCHIVADO indica conservación/ubicación, no prueba cierre o pausa. BLOQUEADO identifica un impedimento con causa y alcance, separado del estado; conservar etiquetas históricas y explicar correspondencia sin reescribirlas.
+
+Adopción del kit y aceptación de recepción no cambian estado. Pausa/retoma exigen indicación humana; cierre depende de criterios/aceptación. Durante pausa ejecutar solo revisión o ajuste excepcional expresamente autorizado, manteniendo el resto suspendido. El avance de un traspaso y vigencia de su paquete son dimensiones particulares del módulo de migración; no imponerlas a todos los proyectos.
 
 ## Autoridad, candidatos y validación
 

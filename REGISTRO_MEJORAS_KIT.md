@@ -1,6 +1,10 @@
 # Registro de mejoras del kit
 
-Corte: 2026-10-06 · paquete documental 2.4.13 · rama local de revisión.
+Corte vigente:2026-10-08 · kit2.5.6. Lote MK-016–019 y corrección de capacidades publicado en [PR10](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/10), commit de contenido c0a9d2c; integración en main autorizada, estado efectivo en PR/historial Git. Notas anteriores de preparación conservan su fecha histórica. Sin adopción ni cambios automáticos en proyectos.
+
+## Antecedente íntegro del paquete2.4.13
+
+Corte histórico: 2026-10-06 · paquete documental 2.4.13 · rama local de revisión.
 Autoridad: indicación humana explícita «hazlo», sobre la propuesta de integrar mejoras generalizables. Sin publicación ni adopción automática en proyectos. Se preservan sus pausas.
 
 Los antecedentes proceden de revisiones documentales de proyectos: no demuestran eficacia con usuarios ni causalidad atribuible al kit. Se generalizan problemas de continuidad y de transformación de evidencia en propuestas, sin trasladar datos, nombres o decisiones de los casos.
@@ -69,3 +73,31 @@ Autorizaciones de este lote: documentación y commit local en kit. GitHub/main f
 ## Precisión MK-015 — selección/cobertura y recorrido, 2026-10-08
 
 Felipe autoriza integrar recorrido y precisiones: inventario elegido, selección de proyectos, cobertura completa/parcial, coordinador existente condicionado, diagnóstico, piloto opcional, preparación, recepción autorizada y extensión por prioridad. Destino no bloquea inventario neutral; cierre por objeto acordado. Cinco originales preservados; tablas/iniciador/manual correlacionados. Ajuste documental sobre2.5.1, sin proyectos/paquetes modificados, pilotos o publicación. No nuevo expediente obligatorio.
+
+## MK-016 — historial y vigencia de traspasos, 2026-10-08
+
+Felipe autoriza formular e incorporar mejora en kit. Brecha: preprocesos y futuros receptores requieren memoria de eventos sin competir con plan vigente. Cambio: registro proporcional por corte/autoridad/cobertura/evidencia, vigencia distinta de resultado, antecesor/sucesor, reutilización y depuración controlada. Multi-IA registra contexto recibido pero coordinación permanece otro alcance. Seis originales íntegros preservados; módulo/iniciador/manual/README correlacionados. Utilidad: continuidad sucesiva sin pérdida de historia o permisos inferidos. Esfuerzo documental; comprobación de conducta pendiente. Estado preparado local2.5.2; sin reorganizar paquetes, proyectos, publicación o adopción.
+
+## MK-017 — control del estado previo y posterior al traspaso, 2026-10-08
+
+Autoridad: indicación humana «haz las mejoras» sobre propuesta concreta de control de estados en kit. Brecha: la separación existente no definía criterios y recorrido suficientes para clasificar cada proyecto. Cambio: tres dimensiones, estados con evidencia, vocabulario propio/correspondencia, revisión por proyecto, adopción independiente, pausa/retoma explícitas y cierre por criterios/aceptación. Coordinador enlaza fuentes; no obliga adopción, pausa colectiva ni expedientes nuevos. Utilidad: continuidad sin cambios de estado inferidos; esfuerzo documental acotado. Archivos: módulo, iniciador,06,08,manual,README,changelog y registro. Ocho originales preservados con SHA-256. Preparado local2.5.3; pruebas de conducta y recepción real pendientes. No proyectos/paquetes modificados, publicación, commit ni adopción.
+
+## MK-018 — consolidación del recorrido universal, 2026-10-08
+
+Autoridad: indicación humana «corrige y consolida» sobre revisión del flujo del kit. Brechas: entrada limitada a proyecto nuevo, lectura extensa antes de etapa0, listas fijas incompletas, estado común no alineado, excepción de pausa ambigua y cortes históricos con aspecto vigente. Cambio: recorrido común en método existente, entradas por modalidad/situación, lectura graduada, opción sin módulo, estado común en04, bloqueos aparte, excepción autorizada durante pausa y metadata consolidada. No crea módulo ni expediente nuevo. Utilidad: orientar el siguiente paso sin imponer recepción/documentación/migración; esfuerzo documental acotado. Archivos:17 documentos existentes;17 originales preservados con SHA-256 en Historico/ANTES_CONSOLIDACION_FLUJO_2_5_4_2026-10-08/. Preparado local2.5.4; sin commit/publicación ni cambios en proyectos o paquetes. Comprensión con usuarios y conducta con otras aplicaciones pendientes.
+
+Contraste editorial de cinco escenarios (no pruebas ejecutadas con otra IA): idea sin propósito → etapa0 breve; investigación documental definida → métodos pertinentes y posibilidad sin módulo; proyecto existente → iniciador propio/06 sin recepción nueva; revisión autorizada durante pausa → solo objeto excepcional, pausa conservada; coordinación de traspasos → universo/selección/permisos separados y módulo opcional pertinente. Resultado: reglas correspondientes localizadas en recorrido y entradas; eficacia real pendiente.
+
+Comprobación final2.5.4:175 enlaces locales sin destinos faltantes, bloques Markdown equilibrados y17 respaldos SHA-256 íntegros. Diferencias sin errores de formato. Referencias a cinco módulos conservadas únicamente en entradas históricas fechadas. Contraste editorial de recorridos, no prueba de comportamiento con otra aplicación.
+
+## MK-019 — capacidades iniciales y comprobación progresiva, 2026-10-08
+
+Autoridad: indicación humana «formulemos esa parte» sobre declaración inicial y actualización por necesidades. Brecha: declaración existente no concretaba momento, acceso efectivo ni revisión progresiva. Cambio transversal: capacidad disponible/acceso comprobado/permiso separados, controles específicos antes de tarea, actualización por cambios y alternativa proporcional. En etapa0 declaración breve; no activar diagnóstico completo, escrituras de prueba ni inventario ajeno al objeto. Reutilizar matriz/MP con permiso; conversación conserva resultado en pantalla. Doce documentos correlacionados, doce originales preservados con SHA-256 en Historico/ANTES_CAPACIDADES_PROGRESIVAS_2_5_5_2026-10-08/. Utilidad: propuestas realizables y afirmaciones verificables; esfuerzo documental acotado. Preparado local2.5.5, sin commit/publicación, cambios en proyectos, pruebas de aplicaciones ni adopción automática.
+
+Comprobación documental2.5.5: 179 enlaces locales sin destinos faltantes, bloques Markdown equilibrados y12 respaldos SHA-256 íntegros. Regla presente en iniciador, ambos bloques01, agentes y retoma06. Sin prueba de conducta, acceso a otra aplicación o capacidades operativas.
+
+## Precisión MK-019 y publicación autorizada — 2026-10-08
+
+Felipe aclara que las capacidades se comprueban inicialmente, no por cada ejecución rutinaria. Se reutiliza evidencia y revisa solo lo afectado ante necesidad no cubierta, cambio/fallo o insuficiencia. Autoriza commits, README/registros, subida a GitHub y cambio de main. Lote2.5.2–2.5.6 consolidado, con diez originales anteriores a corrección preservadosSHA-256. Sin adopción, modificación o retoma de proyectos; publicación no acredita compatibilidad operativa con otras aplicaciones.
+
+Comprobación final del lote2.5.6:179 enlaces locales sin destinos faltantes, bloques Markdown equilibrados y53 respaldos SHA-256 íntegros de los cinco lotes. git diff --check sin errores. Corrección de comprobación inicial presente en entradas copiables. Sin pruebas de conducta en otras aplicaciones ni cambios en proyectos.

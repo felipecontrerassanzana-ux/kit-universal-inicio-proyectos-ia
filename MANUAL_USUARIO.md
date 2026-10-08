@@ -1,12 +1,18 @@
 # Manual de usuario del Kit Universal de Inicio de Proyectos con IA
 
-Versión del kit 2.5.1 · 2026-10-08. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
+Versión del kit 2.5.6 · 2026-10-08. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
 
 ## Qué función cumple cada participante
 
 El usuario define propósito, prioridades, restricciones y decisiones reservadas. La IA ayuda a investigar, analizar, comparar, formular y ejecutar el trabajo autorizado. Puede recomendar; no obtiene autoridad para aprobar su propia propuesta.
 
 No hace falta saber todo desde el inicio. Es útil explicar qué se quiere conseguir y para quién; los detalles se desarrollan por etapas. La organización y documentación apoyan ese objetivo, sin convertirse automáticamente en el producto principal.
+
+## Elegir el recorrido antes de comenzar
+
+Distingue modalidad (conversar, revisar/investigar, documentar o ejecutar) y situación (proyecto nuevo, existente o coordinación). Una conversación no exige crear carpeta; uno existente utiliza su iniciador y06/08 sin reiniciar. Para coordinación, delimita proyectos y permisos por ruta. Sigue el [recorrido común](02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md): definición, fuentes/estado, selección pertinente, trabajo autorizado, comprobación y continuidad. Núcleo y métodos transversales pueden bastar sin módulo.
+
+En recepción nueva sin propósito, la revisión es breve antes de preguntar. Con definición suficiente se leen los ocho componentes y se presenta diagnóstico. Selección y estructura no habilitan escritura; autorizaciones vigentes permiten pasos rutinarios sin reiteración.
 
 ## Comenzar con una idea todavía abierta
 
@@ -45,6 +51,12 @@ Ejemplo:
 > Apruebo la alternativa B para la estructura inicial. Crea las carpetas necesarias ahora y los documentos indicados; conserva las demás como previstas. No redactes contenidos finales ni programes. Después informa lo creado y los pendientes.
 
 No necesitas aprobar cada archivo de una operación ya autorizada. El permiso persiste dentro de su alcance; debe consultarse una ampliación material o cambio de decisión, no cada detalle rutinario.
+
+## Capacidades declaradas desde el inicio
+
+La IA debe decir brevemente qué puede hacer para el primer paso, qué acceso comprobó y qué permanece pendiente. Son tres preguntas diferentes: ¿la herramienta existe?, ¿accede al recurso concreto?, ¿está autorizada esa acción? No se necesita repetir todo en cada respuesta.
+
+La comprobación se hace inicialmente y se reutiliza en tareas rutinarias. Revisa únicamente diferencias ante una necesidad no cubierta, cambio de entorno/acceso, fallo o evidencia insuficiente. Leer un PDF como texto no acredita su composición visual; crear un HTML no prueba su navegación; entregar contenido en chat no acredita guardado. Si falta una capacidad, explica alternativa y efecto. No escribir ni ejecutar comandos solo para probar acceso sin permiso. Estas reglas se aplican en cualquier módulo y también sin módulo; consulta el [método común](02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md).
 
 ## Explicar el encargo con seis datos
 
@@ -154,3 +166,13 @@ Partir del objetivo, destinatarios y resultado, luego consultar módulos pertine
 En traspasos separar carpetas consultadas de modificables, conservar autorizaciones aplicables sin reiteración y distinguir recepción documental de prueba operativa. El iniciador concreta orden de lectura por proyecto nuevo/existente; validación documental no obliga a ejecutar comandos.
 
 En migraciones elegir universo de carpetas, proyectos incluidos y cobertura completa/parcial por proyecto. Inventario no exige destino definido ni implica transferencia. Coordinador existente se reutiliza si corresponde; piloto se propone por utilidad y se acuerda por separado. Cerrar por cobertura/criterios acordados, con exclusiones y dependencias explícitas; no exigir traslado total.
+
+## Conservar traspasos anteriores
+
+El módulo de migración conserva eventos con corte, cobertura, aplicaciones, autoridad y evidencia. Preparación previa no equivale a recepción comprobada; aceptación histórica no garantiza vigencia actual. Reutilizar paquetes tras contraste, actualizar entrada vigente por objeto/destino y preservar historia. Varios receptores pueden coexistir; coordinación de trabajo es otro alcance. Depurar vigencia no autoriza borrar originales.
+
+## Revisar estados y, cuando corresponda, un traspaso
+
+Los criterios comunes pertenecen al [núcleo04](01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md), no exclusivamente a migración. Selecciona los proyectos y acciones: revisar, adoptar cambios pertinentes del kit, pausar, cerrar, preparar o retomar. Son decisiones distintas. Primero se comprueban fuentes y autorizaciones en cada carpeta; si el estado no se sostiene, queda por confirmar. Pausa requiere indicación explícita; terminación requiere criterios de cierre y aceptación aplicable. La inactividad no define pausa y una fase terminada no significa proyecto terminado.
+
+El estado del proyecto, avance del traspaso y vigencia del paquete se registran por separado: un proyecto puede seguir pausado aunque la recepción esté validada. Adoptar el kit no obliga a pausar ni a retomar. Un inventario coordinador enlaza estado, fecha, fundamento, versión adoptada y situación del traspaso; no sustituye la memoria de cada proyecto. Consulta el [control del módulo](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md) y los componentes [06](01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md) y [08](01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md).

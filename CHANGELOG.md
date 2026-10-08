@@ -1,5 +1,31 @@
 # Cambios del kit
 
+## 2026-10-08 — v2.5.6 — comprobación inicial reutilizable y publicación autorizada
+
+Corrección humana: comprobar capacidades inicialmente y reutilizar evidencia en ejecuciones rutinarias; revisar solo diferencias por necesidad no cubierta, cambios, fallo o insuficiencia. Entradas copiables, método, checklist, manual y README conciliados. Diez originales preservados en Historico/ANTES_PUBLICACION_2_5_6_2026-10-08/. Felipe autoriza commits, publicación e integración en main del lote2.5.2–2.5.6. Publicación mediante [PR10](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/10), commit de contenido c0a9d2c; estado efectivo de integración y commit final en Git/PR. Sin cambios en proyectos, pilotos o adopción automática.
+
+Comprobación final del lote2.5.6:179 enlaces locales sin destinos faltantes, bloques Markdown equilibrados y53 respaldos SHA-256 íntegros de los cinco lotes. git diff --check sin errores. Corrección de comprobación inicial presente en entradas copiables. Sin pruebas de conducta en otras aplicaciones ni cambios en proyectos.
+
+## 2026-10-08 — v2.5.5 — capacidades iniciales y comprobación progresiva
+
+Mejora transversal autorizada: declarar capacidades relevantes desde inicio/retoma antes de trabajo dependiente; distinguir disponibilidad, acceso comprobado y permiso humano. Comprobar requisitos específicos de tarea y actualizar solo por nuevas necesidades o cambios de entorno. Extracción/generación no acreditan visualización/operación/persistencia; alternativas y límites explícitos. Sin inventarios repetidos, pruebas ajenas ni escrituras de prueba automáticas. Método común, entradas copiables, agentes, matriz, MP, checklist, manual y registros alineados. Doce originales respaldados en Historico/ANTES_CAPACIDADES_PROGRESIVAS_2_5_5_2026-10-08/. Preparado localmente, sin commit/publicación ni aplicación a proyectos.
+
+Comprobación documental2.5.5: 179 enlaces locales sin destinos faltantes, bloques Markdown equilibrados y12 respaldos SHA-256 íntegros. Regla presente en iniciador, ambos bloques01, agentes y retoma06. Sin prueba de conducta, acceso a otra aplicación o capacidades operativas.
+
+## 2026-10-08 — v2.5.4 — consolidación del recorrido universal
+
+Corrección autorizada: entradas por modalidad/situación, etapa0 antes de lectura extensa cuando falta definición, selección desde índices vigentes y posibilidad sin módulo. Criterios comunes de estado en04, impedimentos separados y revisión excepcional autorizada durante pausa sin retoma. README/registro con corte vigente único; historial preservado, no reescrito. Recorrido en método existente y17 documentos correlacionados. Originales íntegros en Historico/ANTES_CONSOLIDACION_FLUJO_2_5_4_2026-10-08/. Preparado localmente sobre2.5.3; sin commit/publicación ni adopción, proyectos/paquetes intactos. Contraste editorial de escenarios no acredita conducta de otra IA.
+
+Comprobación final2.5.4:175 enlaces locales sin destinos faltantes, bloques Markdown equilibrados y17 respaldos SHA-256 íntegros. Diferencias sin errores de formato. Referencias a cinco módulos conservadas únicamente en entradas históricas fechadas. Contraste editorial de recorridos, no prueba de comportamiento con otra aplicación.
+
+## 2026-10-08 — v2.5.3 — control del estado en continuidad y traspaso
+
+Mejora autorizada: criterios de ejecución/pausa/terminación/por confirmar, separación de proyecto/traspaso/vigencia, cierre de fase frente a global y revisión individual. Adopción y recepción no cambian estado; pausa/retoma requieren indicación humana y cierre criterios/aceptación aplicables. Módulo/iniciador/06/08/manual/README/registro correlacionados; fuentes e inventario sin duplicación. Ocho originales preservados en Historico/ANTES_CONTROL_ESTADOS_2_5_3_2026-10-08/. Preparación local sobre2.5.2, sin commit/publicación ni cambios de proyectos o paquetes. Comprobación: 163 enlaces locales sin destinos faltantes, bloques Markdown equilibrados, ocho respaldos SHA-256 íntegros y diferencias sin errores de formato. Sin prueba de conducta o recepción real.
+
+## 2026-10-08 — v2.5.2 — historial y vigencia de traspasos
+
+Mejora autorizada: eventos recuperables con origen/destino/corte/cobertura/autoridad/evidencia; resultado histórico distinto de vigencia del paquete; traspasos sucesivos y receptores simultáneos sin activar coordinación. Depuración de preprocesos conserva originales y no autoriza eliminación. Módulo/iniciador/manual/README/registro correlacionados. Base2.5.1 publicada por PR9 (1ab2051); mejora2.5.2 local, sin publicación/adopción. Seis originales en Historico/ANTES_HISTORIAL_TRASPASOS_2_5_2_2026-10-08/. Sin cambios en proyectos o paquetes.
+
 ## 2026-10-08 — v2.5.1 — precisión de traspaso
 
 Corrección autorizada de lectura por modalidad, rutas/objetos, permisos humanos aplicables sin reiteración y recepción documental frente a capacidad operativa. Base2.5.0 integrada por PR8 (c295ba8); notas anteriores de preparación son históricas. Ajuste2.5.1 local, sin publicación. Seis originales preservados en Historico/ANTES_CORRECCIONES_TRASPASO_2_5_1_2026-10-08/. No proyectos modificados ni pilotos ejecutados.
@@ -210,3 +236,5 @@ Control2.5.1 para commit local: 155 enlaces sin destinos faltantes, bloques cerc
 Ampliación autorizada del ajuste2.5.1: universo elegido, selección y cobertura completa/parcial por proyecto, exclusiones/dependencias, coordinador condicionado, destino pendiente en inventario y piloto opcional. Integrado recorrido de ocho pasos y resultado inicial de inventario/diagnóstico, sin prometer piloto. Cinco originales preservados en Historico/ANTES_ALCANCE_PARCIAL_MIGRACION_2026-10-08/. Sin publicación, pilotos o cambios de proyectos.
 
 Comprobación de alcance ampliado: 155 enlaces locales sin faltantes, cinco respaldos íntegros y bloques Markdown balanceados; diferencias sin errores de espacios. Revisión documental, no piloto ni prueba de conducta.
+
+Validación2.5.2: 156 enlaces locales sin destinos faltantes, seis respaldos íntegrosSHA-256, bloques cercados balanceados y diferencias sin errores de espacios. Revisión documental, sin prueba de conducta/recepción o coordinación real.

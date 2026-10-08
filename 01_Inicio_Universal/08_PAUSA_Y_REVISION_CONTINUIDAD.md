@@ -1,6 +1,6 @@
 # Pausa y revisión de continuidad
 
-Plantilla universal — revisión 2026-10-05. Instanciar el acta en la ubicación de gobierno del proyecto, no modificar esta plantilla para registrar casos particulares.
+Plantilla universal — revisión 2026-10-08. Instanciar el acta en la ubicación de gobierno del proyecto, no modificar esta plantilla para registrar casos particulares.
 
 ## Reglas
 
@@ -41,7 +41,7 @@ La pausa de un proyecto no autoriza escribir en otro. La revisión de continuida
 1. Leer [iniciador] y sus reglas, [acta], [corte vigente MP], [decisiones], [roadmap], [preguntas], [evidencias y documentos de la tarea]. Completar rutas reales; no dejar referencias ambiguas.
 2. Verificar cambios desde el corte y explicar discrepancias. Repetir controles por cambios, vigencia o riesgo; no por rutina.
 3. Comprobar la indicación de retoma y el alcance de la tarea. Una autorización de documentación no habilita publicación o producción.
-4. Registrar ACTIVO y nueva prioridad en los documentos correspondientes, conservando el acta de pausa.
+4. Registrar EN_EJECUCION (o ACTIVO con correspondencia) y nueva prioridad en los documentos correspondientes, conservando el acta de pausa.
 5. Continuar la acción autorizada y actualizar la continuidad después del cambio material.
 
 ## Checklist de salida
@@ -56,3 +56,13 @@ La pausa de un proyecto no autoriza escribir en otro. La revisión de continuida
 ## Claridad del corte al pausar
 
 Actualizar el estado operativo en campos, tablas e instrucciones de entrada, no solo añadir un aviso de pausa sobre prioridades activas. Mantener próximas acciones como propuestas suspendidas y separar los cortes anteriores. Si se estudian mejoras metodológicas mientras un proyecto está pausado, conservar esa conversación fuera de sus resultados de negocio; no equivale a retoma ni autorización de escritura en otra carpeta. Referencias y representaciones mantienen su cobertura, no se vuelven comprobadas por registrar el acta.
+
+## Estado comprobado y acciones independientes
+
+Antes de pausar, comprobar estado, alcance y fundamento desde instrucciones, memoria, decisiones y evidencia. No inferir pausa por inactividad ni terminación por falta de pendientes registrados. Un cierre de fase no cierra todo el proyecto; terminación requiere criterios satisfechos y aceptación cuando corresponda, con pendientes explícitamente resueltos, excluidos o transferidos. Ante insuficiencia o contradicción, informar estado por confirmar y consultar únicamente lo que bloquee.
+
+Adopción del kit, revisión de continuidad, recepción de traspaso y cambio de estado son acciones independientes. Una pausa o retoma exige indicación humana explícita; adopción o recepción no la sustituyen. Revisión o ajuste documental excepcional durante pausa se limita al objeto autorizado. No pausar todas las carpetas ni retomar proyectos por inventario o actualización metodológica.
+
+Registrar estado, alcance/fase, fecha, indicación humana y fundamento localizado en documentos responsables existentes. Con permiso, conciliar entrada, memoria, decisiones, preguntas, roadmap y referencias; conservar historial y corte recuperable. Índices transversales remiten a esta evidencia sin duplicarla. Separar estado del proyecto, avance del traspaso y vigencia del paquete según el [módulo opcional](../03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md).
+
+Aplicar los [criterios comunes de estado](04_MEMORIA_PERSISTENTE_PLANTILLA.md) sin exigir módulo de migración. Su selección solo añade avance del traspaso y vigencia del paquete cuando ese sea el objeto.

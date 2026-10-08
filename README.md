@@ -6,7 +6,7 @@ El kit ayuda a convertir una idea o una carpeta de antecedentes en un proyecto d
 
 Se puede utilizar en trabajos documentales, investigaciones, evaluación de soluciones, sitios y portales, análisis de procesos e intervenciones técnicas. Cada proyecto selecciona las herramientas que necesita; la metodología no obliga a usar una tecnología, una plataforma ni todos los módulos.
 
-**Versión metodológica: 2.5.1 · Fecha: 2026-10-08 · Repositorio privado.**
+**Versión metodológica: 2.5.6 · Fecha: 2026-10-08 · Repositorio privado.**
 
 [Manual de usuario](MANUAL_USUARIO.md) · [Comenzar un proyecto](00_INICIADOR_PARA_ORQUESTADOR.md) · [Elegir módulos](03_Modulos_Especializados/README.md) · [Ver plantillas](04_Recursos_Reutilizables/Plantillas/README.md) · [Consultar cambios](CHANGELOG.md)
 
@@ -27,20 +27,26 @@ Este kit propone una forma de trabajar para:
 
 El resultado depende de aplicar y validar estos métodos en cada proyecto. El kit aporta procedimientos y recursos; no garantiza resultados comerciales, técnicos ni ausencia de pérdida de contexto.
 
-## Cómo comenzar
+## Elegir el recorrido
+
+Identifica encargo y situación: conversar, revisar/investigar, documentar o ejecutar; proyecto nuevo, existente o coordinación. Conversación no obliga a carpeta ni expediente. Proyecto existente sigue iniciador propio y06/08 pertinentes, sin recepción nueva. Coordinación delimita universo y permisos por carpeta. El [recorrido común](02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md) relaciona definición, fuentes, selección, autorización, comprobación y continuidad.
+
+El núcleo y métodos transversales pueden bastar sin módulo especializado. Si falta propósito en recepción nueva, comprobación breve y pregunta antes de lectura extensa; con definición suficiente, completar lectura01–08 en orden. Las instrucciones aplicables del proyecto se respetan siempre.
+
+## Cómo comenzar un proyecto nuevo
 
 No hace falta leer toda la biblioteca ni copiar todas sus carpetas a un proyecto. Si solo se aporta una ruta y no se explica el proyecto, el primer intercambio debe ser breve: conocer qué se quiere hacer antes de organizarlo.
 
 1. **Prepara una carpeta para el proyecto** o identifica la carpeta existente. Si ya hay documentos, se revisan antes de proponer cambios.
-2. **Abre el [iniciador para el orquestador](00_INICIADOR_PARA_ORQUESTADOR.md).** Reemplaza `[RUTA DEL PROYECTO NUEVO]` y `[RUTA_DEL_KIT]`. Si conoces el propósito, inclúyelo.
+2. **Abre el [iniciador para el orquestador](00_INICIADOR_PARA_ORQUESTADOR.md).** Reemplaza `[RUTA DEL PROYECTO]` y `[RUTA_DEL_KIT]`. Si conoces el propósito, inclúyelo.
 3. **Copia el bloque completo al chat de la IA.** Debe respetar las instrucciones del proyecto y leer el núcleo. Si falta propósito, comprobar brevemente y preguntar qué se quiere hacer, para quién y qué resultado se busca primero. Todavía no propone módulos ni carpetas.
 4. **Define el proyecto y revisa el diagnóstico.** Con información suficiente, la IA selecciona los métodos pertinentes y presenta el diagnóstico completo sin escribir. Debe explicar estado real, fuentes, vacíos, riesgos, árbol de carpetas recomendado y primera acción. Resuelve las decisiones que bloqueen el avance.
-5. **Autoriza el alcance siguiente.** La IA instancia la documentación necesaria y selecciona los módulos pertinentes. Autorizar documentación no equivale a autorizar instalaciones, publicación o intervención de producción.
+5. **Autoriza el alcance siguiente.** La IA instancia la documentación necesaria y aplica los métodos/módulos pertinentes seleccionados. Autorizar documentación no equivale a autorizar instalaciones, publicación o intervención de producción.
 6. **Continúa con trazabilidad.** Mantén memoria, decisiones, preguntas, roadmap, esquema organizacional y evidencia coherentes con el trabajo real.
 
 Aquí «orquestador» significa la IA que conduce el trabajo. El kit no exige delegación ni varios agentes.
 
-Una IA que no puede acceder a archivos puede trabajar con documentos aportados o bloques para guardado humano, pero debe declarar la limitación. Navegación, lectura visual, ejecución y persistencia dependen de las capacidades de la aplicación utilizada; no deben darse por supuestas.
+Desde el inicio, la IA declara capacidades pertinentes, acceso efectivo y permisos por separado, antes de proponer trabajo dependiente. Actualiza solo lo afectado al aparecer necesidades o cambios; no repite inventario ni prueba capacidades ajenas al encargo. Una IA sin acceso directo puede trabajar con material aportado y bloques para guardado humano, declarando persistencia pendiente. El [método común](02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md) distingue extracción textual, revisión visual, generación y operación; disponibilidad no acredita acceso ni autorización.
 
 ## Dónde entregar tus aportes
 
@@ -127,6 +133,7 @@ Estos métodos pueden apoyar distintos tipos de proyectos sin imponer una soluci
 | Estructurar un sitio o portal | [Sitios y portales web](03_Modulos_Especializados/Sitios_y_Portales_Web/README.md) | Levantamiento público, arquitectura, contenidos y prototipo autorizado |
 | Comprender o formular un proceso | [Procesos y flujos](03_Modulos_Especializados/Procesos_y_Flujos/README.md) | Actores, tareas, decisiones, excepciones y validación |
 | Montar o mantener sistemas con recuperación | [Instalación y mantenimiento recuperable](03_Modulos_Especializados/Instalacion_y_Mantenimiento_Recuperable/README.md) | Diagnóstico, dependencias, checkpoints, reanudación y reversión |
+| Traspasar contexto entre aplicaciones de IA | [Migración y continuidad](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md) | Diagnóstico de paquetes, adaptación y recepción autorizadas |
 
 Cada módulo explica qué produce, dónde puede guardarse y cuándo crear sus carpetas. Los módulos se combinan dentro de una organización única; no generan memorias, decisiones ni fuentes independientes por duplicado.
 
@@ -198,6 +205,10 @@ Los módulos se aplican con un [acuerdo común de alcance y aceptación](03_Modu
 
 ## Migración entre aplicaciones de IA
 
-El [módulo opcional de migración y continuidad](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md) complementa el componente06: diagnosticar paquetes, comprobar capacidades, adaptar instrucciones y validar recepción. Base2.5.0 publicada/integrada por PR8; ajuste2.5.1 local, sin adopción automática ni migraciones ejecutadas.
+El [módulo opcional](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md) complementa06 con diagnóstico, adaptación, recepción e historial por objeto/destino. El [iniciador opcional](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/INICIADOR_TRASPASO.md) facilita ese encargo; no prioriza migración ni activa coordinación multi-IA.
 
-Acceso opcional: [iniciador de traspaso](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/INICIADOR_TRASPASO.md). El universal selecciona módulos por propósito y resultado; migración no es su fin por defecto. Base2.5.0 integrada por PR8; ajuste2.5.1 local, manual correlacionado.
+## Estado y versión vigentes de la biblioteca
+
+Corte metodológico vigente: **2.5.6 · 2026-10-08**. Consolida historial de traspasos, estados, recorrido universal y capacidades iniciales reutilizables. Lote publicado mediante [PR10](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/10), con integración en main autorizada por Felipe. El estado efectivo de integración y commit final se consultan en esa solicitud y el historial Git. Commit de contenido:c0a9d2c1a6b7a549a3a7942717181fae05c2069f. Historial y condiciones de lotes anteriores permanecen en CHANGELOG y registro de mejoras, sin competir como corte vigente.
+
+Los [criterios de estado del proyecto](01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md) son universales. Adopción y recepción no pausan, cierran ni reactivan proyectos. El módulo de migración añade dimensiones particulares de traspaso/paquete. Esta actualización no aplica cambios ni adopción automática en proyectos.
