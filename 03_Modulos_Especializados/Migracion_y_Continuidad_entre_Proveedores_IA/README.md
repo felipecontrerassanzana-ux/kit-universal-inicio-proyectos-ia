@@ -1,6 +1,6 @@
 # Migración y continuidad entre proveedores de IA
 
-Módulo opcional · v1.0.7 · 2026-10-08 · kit 2.5.15 preparado localmente. Recepción operativa del iniciador aclarada; modelo de cobertura parcial incorporado en 2.5.8 conservado. Kit 2.5.14 integrado mediante [PR11](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/11), commit ec5f260, es el antecedente publicado. Preparación documental no acredita recepción ejecutada ni eficacia validada.
+Módulo opcional · v1.0.8 · 2026-10-08 · kit 2.5.16 preparado localmente. Recepción operativa y conducción de transiciones aclaradas; modelo de cobertura parcial incorporado en 2.5.8 conservado. Kit 2.5.14 integrado mediante [PR11](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/11), commit ec5f260, es el antecedente publicado. Preparación documental no acredita recepción ejecutada ni eficacia validada.
 
 ## Activación y relación con el núcleo
 
@@ -211,6 +211,10 @@ Dentro del alcance de escritura acordado: inventariar relaciones y clasificar ma
 Coordinador: índice transversal de eventos y dependencias, enlazado a evidencia particular en proyectos. No copiar memorias, decisiones o permisos al índice. Proyecto pequeño: tabla con enlaces; complejo: snapshots/eventos cuando reciban contenido autorizado. La organización se adapta al esquema propio sin crear expedientes paralelos.
 
 Cierre del evento: objeto/criterios acordados, corte recuperable, evidencia/autoridad identificadas, pendientes y vigencia del paquete claras. La aceptación de traspaso no retoma negocio ni aprueba otros resultados; la pausa se conserva hasta indicación humana.
+
+## Conducción entre unidades
+
+Aplicar el [acuerdo común de continuidad](../README.md) en todas las transiciones pertinentes. Después del inventario, recomendar selección/diagnóstico; después del diagnóstico, preparación delimitada si procede; después de preparar, preguntar destino/modalidad si falta para adaptar. Tras adaptación, proponer recepción pertinente con criterios/acceso; al cerrar, conservar pendientes y vigencia. No esperar «qué sigue» ni transferir, probar o retomar por esta secuencia. Comunicar el siguiente paso en la entrega, no solo guardarlo en archivos; proceder dentro del permiso vigente o pedir la decisión mínima antes de lo dependiente. No imponer todas las fases ni nuevas aprobaciones por rutina.
 
 ## Organización documental del módulo
 

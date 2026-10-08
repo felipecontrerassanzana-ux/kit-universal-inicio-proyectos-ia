@@ -44,6 +44,12 @@ Para cada pendiente indicar criterio afectado, efecto, responsable/destino y con
 
 Ejemplos sintéticos: un informe revisado textualmente puede cerrar un encargo textual; si se acordó revisión visual del PDF y no se abrió, ese criterio sigue pendiente. Un mapa de navegación aceptado no acredita una tienda operativa. Un paquete de proyecto pausado puede estar listo para recepción y conservar la pausa.
 
+## Continuidad entre unidades y fases
+
+Todos los módulos aplican la [conducción común](../02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md) durante definición, diagnóstico, propuesta, preparación/ejecución autorizada, comprobación, entrega, pausa, cierre y retoma según lo pertinente. No son fases obligatorias de todos los proyectos ni autorizaciones implícitas.
+
+Al entregar cada unidad, comunicar resultado/límites y recomendar siguiente acción con propósito, alcance y criterio. Continuar si ya está autorizada; si falta una decisión o dato necesario, plantearlo en esa misma entrega y esperar solo para lo dependiente. Persistir próximo paso no sustituye conducirlo en conversación. No dejar al usuario descubrir qué pregunta hacer para avanzar ni pedir permiso de nuevo por rutina. Esta regla no activa implementación, compras, transferencia o publicación por terminar documentación.
+
 ## Cambiar o combinar módulos durante el proyecto
 
 Detectar nuevas necesidades no cancela el trabajo vigente. Proponer incorporación, sustitución o desactivación con fundamento; consultar si cambia alcance, entregables o decisiones reservadas. Si ya está autorizado, proceder sin repetir permisos rutinarios.

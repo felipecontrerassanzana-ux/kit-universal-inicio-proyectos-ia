@@ -120,6 +120,8 @@ Mantener el esquema vigente en una ubicación única acordada: README o plan org
 |---|---|---|---|---|---|---|
 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 
+Al concluir la revisión, comunicar mantener o ajustar con fundamento y la siguiente acción concreta. Si los ajustes están autorizados, ejecutarlos; si amplían alcance, presentar ubicaciones/efectos y pedir esa decisión. No detener el encargo por registrar únicamente un próximo paso en la tabla. Aplicar el [recorrido común](../02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md), conservando pausa/cierre.
+
 Si se mantiene la estructura, registrar por qué sigue siendo adecuada. Si cambia, conservar correspondencia de rutas anteriores y vigentes cuando ayude a recuperar referencias. No ocultar pendientes de organización ni mover archivos solo para variar el árbol.
 
 ## Representación de la organización propia

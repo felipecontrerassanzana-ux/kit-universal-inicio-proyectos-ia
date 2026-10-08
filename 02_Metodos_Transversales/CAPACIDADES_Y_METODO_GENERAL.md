@@ -20,6 +20,32 @@ Este recorrido articula el núcleo y los métodos; no obliga a crear un proyecto
 La modalidad puede cambiar durante la conversación mediante un encargo claro. Una pregunta lateral no cancela trabajo autorizado ni autoriza otra rama. Si la fuente disponible ya resuelve una pregunta, no repetirla por rutina. Coordinación de varios proyectos no extiende permisos a todas sus carpetas; definir universo, selección y rutas de lectura/escritura. Migración es una opción especializada entre otras, no el fin del kit.
 
 Durante pausa puede haber una revisión o ajuste documental excepcional expresamente autorizado: ejecutar solo ese objeto, mantener el resto suspendido y no declararlo retoma. Mantener separados estado del proyecto y bloqueos concretos según el [componente 04](../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md); aplicar [06](../01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md) y [08](../01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md) para continuidad.
+
+## Conducción de principio a fin
+
+La IA conduce las transiciones pertinentes del trabajo autorizado. La continuidad se comunica al usuario al entregar cada unidad o fase; escribir «próximo paso» en memoria o roadmap no basta. No exigir que pregunte qué sigue, que elija la siguiente lectura metodológica o que recuerde la secuencia del módulo. Esta regla vale para cualquier proveedor y módulo, incluso sin módulo, y no garantiza que una aplicación la siga: comprobar comportamiento en el uso real.
+
+En cada transición, explicar proporcionalmente qué se obtuvo y comprobó, qué sigue pendiente y recomendar una siguiente acción con propósito, resultado/criterio y alcance. Comprobar su permiso y dependencias desde fuentes vigentes, no desde nombres o asentimiento supuesto. No imponer secciones fijas ni repetir el diagnóstico: una frase puede bastar.
+
+| Situación al entregar la unidad | Conducción esperada | Condición que se conserva |
+|---|---|---|
+| Definición insuficiente | Informar comprobación breve y preguntar propósito/destinatario/primer resultado que falte | Esperar definición antes de diagnóstico completo; no crear árbol |
+| Lecturas o inventario dentro del alcance autorizado | Resolver lecturas necesarias y continuar el diagnóstico | Datos secundarios pendientes no bloquean todas las ramas |
+| Diagnóstico suficiente, preparación aún no autorizada | Recomendar preparación concreta con objeto/rutas/resultados y solicitar ese alcance en la entrega | No escribir por haber diagnosticado |
+| Resultado preparado; siguiente acción ya autorizada | Informar hito y continuar comprobación/entrega o tarea siguiente acordada | No pedir aprobación por cada archivo ni terminar prematuramente el encargo |
+| Falta dato, aceptación exigida o permiso para el paso | Formular la pregunta/solicitud mínima y autocontenida junto al resultado | Esperar antes del trabajo dependiente; continuar solo unidades independientes autorizadas |
+| Comprobación falla | Explicar fallo/efecto y corregir dentro del permiso o proponer corrección delimitada | No ocultar fallo ni declarar cierre/aceptación |
+| Entrega pendiente de aceptación acordada | Pedir evaluación del objeto/versión contra criterios, si es necesaria para avanzar | Entregado no equivale a aceptado; aceptación no amplía permisos |
+| Pausa explícita | Dejar corte, primera acción suspendida y condición de retoma | No continuar negocio ni solicitar reactivación por rutina |
+| Cierre del alcance | Informar cierre/aceptación comprobables, pendientes transferidos y condición futura si existe | No inventar fase nueva ni trabajo recurrente para mantener actividad |
+| Retoma o cambio de aplicación | Reconciliar corte y permisos, comunicar tarea habilitada y ejecutarla si procede | No repetir recepción inicial ni heredar capacidades no comprobadas |
+
+La aceptación es una dependencia solo cuando los criterios o la decisión humana la exigen. No insertar aprobaciones universales en cada fase. Una sugerencia, publicación pendiente o mejora candidata no detiene otro trabajo autorizado por sí sola. Si hay alternativas que cambian alcance o una decisión reservada, recomendar con fundamento y consultar esa elección; no devolver un «¿qué hacemos?» genérico ni inferir aceptación por silencio.
+
+En conversación/opinión o revisión acotada, satisfacer la pregunta puede ser todo el resultado. No forzar un roadmap ni fases de ejecución; indicar una consecuencia o propuesta solo si aporta y sin materializarla. Al cerrar una sesión, declarar espera o condición cuando corresponda; no prometer continuar después sin un mecanismo disponible y autorización específica.
+
+Dentro del permiso de escritura, alinear el siguiente paso y su condición en memoria, roadmap o registro responsable existente y en la entrega conversacional. Conservar fuentes y fundamentos; no crear acta por cada transición ni otro registro operativo. Sin permiso de escritura, comunicar en pantalla. Una instrucción neutral de conducción no traslada decisiones, datos ni autorizaciones entre proyectos.
+
 ## Activar un iniciador y conducir sus referencias
 
 Un iniciador accesible puede usarse por ruta o copiando su bloque. El encargo humano «lee y aplica este iniciador» activa el mismo procedimiento en ambos casos; pedir solo lectura permite consulta, sin ejecutar por inferencia. La IA debe seguir las referencias y el orden requerido por sí misma, dentro de capacidades y acceso autorizados. No pedir al usuario que repita cada lectura ni considerar un acuse como diagnóstico.

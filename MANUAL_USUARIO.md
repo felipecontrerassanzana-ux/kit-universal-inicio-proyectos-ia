@@ -1,6 +1,6 @@
 # Manual de usuario del Kit Universal de Inicio de Proyectos con IA
 
-Versión del kit 2.5.15 · 2026-10-08. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
+Versión del kit 2.5.16 · 2026-10-08. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
 
 ## Qué función cumple cada participante
 
@@ -157,6 +157,8 @@ La aceptación se comprueba contra lo acordado. Un código de diagrama no demues
 Pide separar contenido producido, comprobaciones realizadas, resultados y límites. Abrir un archivo no acredita revisión visual; contar enlaces no prueba coherencia; una simulación no demuestra funcionamiento real. Las afirmaciones deben reflejar el método y entorno de evidencia.
 
 Para recursos técnicos, exige versión, requisitos y pruebas proporcionales. La biblioteca incluye una referencia Windows opcional; no ejecutarla por el solo hecho de encontrarla en el kit.
+
+Al recibir cada resultado, la IA debe explicar el siguiente paso pertinente y formular la pregunta necesaria para avanzar, sin esperar que preguntes «qué sigue». Si la acción ya está autorizada y no tiene impedimentos, debe continuar dentro del encargo; no pedir permiso por cada archivo. Si cambia alcance o requiere una decisión reservada, debe presentar acción, propósito, ubicaciones y criterio antes de solicitarla. Esto vale durante todo el recorrido, no solo al inicio. Pausa, cierre y conversación acotada no obligan a iniciar otras fases ni a aceptar cada paso; véase el [recorrido común](02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md).
 
 ## Qué hacer si la IA se adelanta
 

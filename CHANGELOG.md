@@ -1,5 +1,13 @@
 # Cambios del kit
 
+## 2026-10-08 — v2.5.16 — conducción transversal entre fases
+
+MK-031 autorizado: continuidad comunicada en cada transición pertinente, con resultado/límites, siguiente acción concreta y condición de avance. Continuar dentro del permiso o pedir dato/decisión/alcance en la entrega, sin esperar «qué sigue». Método común/narrativa, 00, componentes 01–08, acuerdo común de módulos, seis README, iniciador migratorio v1.0.8, README/manual y registros alineados. Se corrige campo obligatorio general en 01, conservando adaptación final de instrucciones persistentes. Pausa/cierre, opinión, aceptación exigida y permisos por acción siguen independientes; no se activa toda la biblioteca.
+
+Base local bedb4e0 (2.5.15), veinticuatro originales preservados con SHA-256. Preparación/commit local autorizados; publicación de 2.5.15–16 pendiente. Respuestas de prueba aportadas y documentos coordinadores consultados en solo lectura; no ensayo independiente de todos los módulos/plataformas. No eliminar chat/carpeta ni modificar proyectos por corregir el kit.
+
+Comprobación documental MK-031, 2026-10-08: 233 enlaces locales con destino, bloques Markdown equilibrados, 24 originales SHA-256 íntegros y diferencias sin errores de espacios. Cinco bloques text copiables y plantilla AGENTS conservan la regla de transición; los seis módulos la enlazan/concretan. Secciones previas preservadas, manual conserva 21 secciones y módulo migratorio nueve pasos. Diez situaciones y seis ejemplos sectoriales contrastados editorialmente, sin prueba real del flujo corregido en otra sesión/proveedor ni ejecución de operaciones. Los 24 cambios son Markdown dentro del kit; no adopciones, eliminaciones ni escritura en proyectos usuarios.
+
 ## 2026-10-08 — v2.5.15 — recepción conducida por el iniciador
 
 MK-030, autorizado por Felipe: activación por ruta equivalente al bloque copiado cuando se pide aplicar; lectura sola no amplía encargo. Iniciador migratorio v1.0.7 con secuencia numerada autónoma, campos progresivos, propósito declarado independiente de carpeta vacía, universo autorizado separado y recuperación de truncamientos requeridos. Regla común, entrada 00, componente 06, README y manual alineados. No exigir aplicación de destino para inventario neutral ni repetir recepción de cada proyecto desde el coordinador.

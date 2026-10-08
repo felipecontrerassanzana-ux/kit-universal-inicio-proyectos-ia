@@ -34,6 +34,10 @@ Adaptar la forma al encargo:
 
 Son ejemplos, no secciones obligatorias. Una respuesta breve puede ser un párrafo. Usar listas para elementos paralelos, pasos o comparaciones; evitar fragmentar un argumento en viñetas sin relación. Encabezados ayudan cuando la extensión lo requiere; no repetir una conclusión en varias secciones. Una pregunta lateral durante ejecución autorizada se responde brevemente y se conserva el encargo activo salvo pausa explícita.
 
+### Salida de cada unidad de trabajo
+
+Al entregar una unidad/fase, conectar resultado con una siguiente acción concreta y su condición de avance, según la [conducción común](CAPACIDADES_Y_METODO_GENERAL.md). No dejar esa conducción exclusivamente en memoria o al pie de un archivo: comunicarla en la respuesta. Si el paso está autorizado, continuar; si falta decisión/dato/permiso, formular la pregunta mínima en esa entrega. No exigir al usuario preguntar qué sigue, ni añadir fases o solicitudes de aceptación por rutina. Conversación acotada puede terminar en la respuesta; pausa y cierre conservan sus condiciones.
+
 ## Hilo conductor de informes y documentos
 
 Organizar por preguntas del lector y dependencias de comprensión, no por orden de recopilación o historial de correcciones. Cada sección tiene una función reconocible y aporta al propósito. Presentar contexto antes de conceptos que dependen de él y explicar términos o siglas en su primer uso pertinente. Mantener nombres consistentes.

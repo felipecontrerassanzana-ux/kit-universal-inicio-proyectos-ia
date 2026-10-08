@@ -29,6 +29,10 @@ Este procedimiento se aplica también cuando se activa el archivo por su ruta. N
 
 El criterio de esta recepción es haber cumplido las lecturas necesarias y producido el resultado permitido por los datos y acceso reales. Un acuse de lectura no acredita diagnóstico, y la preparación del procedimiento no acredita que otra IA lo haya seguido.
 
+## Continuidad después de cada resultado
+
+Aplicar la conducción del [método común](../../02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md) y del módulo. La entrega de inventario, diagnóstico, preparación, adaptación o recepción incluye resultado/límites, siguiente paso recomendado y la pregunta mínima si falta un dato o decisión para ese paso. No dejar esa continuidad únicamente en los archivos ni esperar «con qué seguimos». Si ya hay permiso y dependencias satisfechas, continuar la unidad acordada; si falta permiso, proponer acción/rutas/resultado antes de pedirlo. Pausa/cierre conservan sus condiciones y destino pendiente bloquea adaptación, no inventario neutral.
+
 ## Bloque listo para copiar
 
 ```text
@@ -62,6 +66,8 @@ Cumple la recepción sin que el usuario tenga que recordarte las referencias:
 6. Con universo autorizado, inventaría y presenta hallazgos, fuentes, cobertura, pendientes y siguiente paso. Excluye al coordinador de candidatos; distingue proyectos de kits/recursos. Si falta un dato bloqueante, pregunta lo mínimo sin inventar diagnóstico ni organización.
 
 Declara capacidades, acceso efectivo y fuentes que no puedas leer. No sustituir el orden propio por recepción nueva ni seleccionar perfiles desconocidos por suposición. Presenta diagnóstico/propuesta antes de escritura no autorizada; respeta etapa 0 cuando falte definición suficiente.
+
+Conduce la continuidad en cada transición de unidad o fase: comunica resultado, comprobaciones/límites y pendientes, recomienda la siguiente acción concreta con propósito, alcance y criterio, y distingue si está autorizada o propuesta. No esperes a que el usuario pregunte qué sigue ni dejes la continuidad solo en archivos. Si el paso está autorizado y no tiene dependencia bloqueante, continúa sin pedir confirmación rutinaria. Si falta dato, aceptación exigida o permiso, formula en la misma entrega la pregunta o solicitud mínima sobre una acción concreta y espera antes del trabajo dependiente. No impongas aceptación en cada paso ni fases adicionales: respeta criterios acordados, conversación acotada, pausa y cierre. Con escritura autorizada, alinea próximo paso/estado/condición en los registros responsables; sin ella, informa en pantalla. No conviertas una propuesta en trabajo activo ni prometas continuación automática después de terminar la sesión.
 
 Comprueba separadamente estado del proyecto, estado del traspaso y vigencia del paquete según el módulo. Localiza evidencia y fecha; inactividad no acredita pausa y ausencia de pendientes no acredita cierre. Conserva estados propios con correspondencia explícita; distingue cierre de fase y global. Adopción y recepción no cambian el estado. Pausa/retoma requieren indicación humana explícita; cierre requiere criterios y aceptación aplicables. Si hay contradicción, informa por confirmar. Solo con escritura autorizada concilia registros responsables; el índice central enlaza evidencia, no la duplica.
 

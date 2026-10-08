@@ -71,8 +71,12 @@ Comandos, entorno, fecha, resultados exactos y limitaciones: [ ].
 - Trabajo autorizado: [ ].
 - Archivos afectados: [ ].
 - Criterio de aceptación: [ ].
-- Próxima acción exacta: [ ].
-- Decisión o autorización necesaria: [ ].
+- Próxima acción exacta, propósito y resultado/criterio: [ ].
+- Estado de esa acción: [AUTORIZADA / PROPUESTA / SUSPENDIDA / NO_APLICA].
+- Dato, aceptación exigida o autorización necesaria, responsable y condición de avance: [ ].
+- Continuidad comunicada al usuario y concordancia con roadmap/registro responsable: [sin duplicar el historial].
+
+La memoria conserva continuidad pero no sustituye conducirla en conversación: al entregar la unidad, informar el siguiente paso o condición y continuar si ya está autorizado. Durante pausa permanece suspendido; cierre no exige otra fase. Aplicar el [recorrido común](../02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md) proporcionalmente, no registrar cada mensaje.
 
 ## Cambios desde la fotografía anterior
 

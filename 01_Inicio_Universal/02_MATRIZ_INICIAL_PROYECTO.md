@@ -31,6 +31,8 @@ obliga a limitar el trabajo, no a rellenar por suposición.
 | Dependencias externas | [ ] | [ ] |
 | Riesgos principales | [ ] | [ ] |
 | Condición de cierre de fase | [ ] | [ ] |
+| Siguiente unidad: propósito, alcance y criterio | [ ] | [PROPUESTA/AUTORIZADA/SUSPENDIDA/NO_APLICA] |
+| Dato/aceptación/permiso que condiciona avanzar | [fuente y responsable o por confirmar] | [ ] |
 
 ## Preguntas de recepción — resolver las que bloquean la escritura prevista
 
@@ -59,6 +61,8 @@ La matriz provisional se presenta en pantalla durante la recepción. Su persiste
 | Estado del proyecto y fundamento; impedimentos separados | [ ] | [ ] |
 | Protocolo de pausa y retoma | [ ] | [ ] |
 | Pendientes transferibles al cerrar fase | [ ] | [ ] |
+
+Comunicar el siguiente paso al entregar cada unidad según el [recorrido común](../02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md), no solo registrarlo aquí. Continuar dentro del permiso vigente o plantear la decisión mínima antes de trabajo dependiente; no convertir la matriz en formulario obligatorio ni exigir aceptación universal.
 
 ## Registro de fuentes y candidatos
 

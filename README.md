@@ -6,7 +6,7 @@ El kit ayuda a convertir una idea o una carpeta de antecedentes en un proyecto d
 
 Se puede utilizar en trabajos documentales, investigaciones, evaluación de soluciones, sitios y portales, análisis de procesos e intervenciones técnicas. Cada proyecto selecciona las herramientas que necesita; la metodología no obliga a usar una tecnología, una plataforma ni todos los módulos.
 
-**Versión metodológica: 2.5.15 · Fecha: 2026-10-08 · Repositorio privado.**
+**Versión metodológica: 2.5.16 · Fecha: 2026-10-08 · Repositorio privado.**
 
 [Manual de usuario](MANUAL_USUARIO.md) · [Comenzar un proyecto](00_INICIADOR_PARA_ORQUESTADOR.md) · [Elegir módulos](03_Modulos_Especializados/README.md) · [Ver plantillas](04_Recursos_Reutilizables/Plantillas/README.md) · [Consultar cambios](CHANGELOG.md)
 
@@ -42,7 +42,7 @@ No hace falta leer toda la biblioteca ni copiar todas sus carpetas a un proyecto
 3. **Copia el bloque completo al chat de la IA o pide leer y aplicar el archivo desde su ruta.** Debe respetar las instrucciones del proyecto y leer el núcleo. Si falta propósito, comprobar brevemente y preguntar qué se quiere hacer, para quién y qué resultado se busca primero. Todavía no propone módulos ni carpetas.
 4. **Define el proyecto y revisa el diagnóstico.** Con información suficiente, la IA selecciona los métodos pertinentes y presenta el diagnóstico completo sin escribir. Debe explicar estado real, fuentes, vacíos, riesgos, árbol de carpetas recomendado y primera acción. Resuelve las decisiones que bloqueen el avance.
 5. **Autoriza el alcance siguiente.** La IA instancia la documentación necesaria y aplica los métodos/módulos pertinentes seleccionados. Autorizar documentación no equivale a autorizar instalaciones, publicación o intervención de producción.
-6. **Continúa con trazabilidad.** Mantén memoria, decisiones, preguntas, roadmap, esquema organizacional y evidencia coherentes con el trabajo real.
+6. **Continúa con trazabilidad y conducción.** La IA comunica resultado, límites y siguiente acción en cada transición; continúa si está autorizada o plantea la decisión mínima necesaria, sin esperar que preguntes qué sigue. Mantén memoria, decisiones, preguntas, roadmap, esquema organizacional y evidencia coherentes con el trabajo real. Pausa/cierre no activan otras fases.
 
 Pedir «lee y aplica este iniciador para comenzar» activa el procedimiento, sin tener que copiarlo ni recordar a la IA cada referencia. «Lee este archivo» por sí solo es una consulta. Los campos se completan progresivamente: se preguntan solo los que bloquean el paso. La IA recupera tramos truncados requeridos y declara límites persistentes; véase el [método común](02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md).
 
@@ -217,4 +217,4 @@ El [módulo opcional](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Pr
 
 ## Estado y versión vigentes de la biblioteca
 
-Corte metodológico vigente: **2.5.15 preparada localmente · 2026-10-08**. MK-030 aclara la activación por ruta y la conducción de lecturas, sin ejecutar migraciones ni adoptar cambios en proyectos. Versión publicada e integrada anterior: 2.5.14, lote 2.5.7–14 mediante [PR11](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/11), commit ec5f260902186ca7a653dc195e4fe04c62c752f7. La [memoria del kit](MEMORIA_PERSISTENTE_KIT.md) conserva comprobaciones y próximo paso. Recepción del iniciador corregido en otra sesión pendiente; integración anterior no acredita eficacia ni adopción.
+Corte metodológico vigente: **2.5.16 preparada localmente · 2026-10-08**. MK-031 amplía la conducción a todas las transiciones pertinentes; conserva MK-030 de activación y lecturas, sin ejecutar migraciones ni adoptar cambios en proyectos. Versión publicada e integrada anterior: 2.5.14, lote 2.5.7–14 mediante [PR11](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/11), commit ec5f260902186ca7a653dc195e4fe04c62c752f7. La [memoria del kit](MEMORIA_PERSISTENTE_KIT.md) conserva comprobaciones y próximo paso. Recepción del iniciador corregido en otra sesión pendiente; integración anterior no acredita eficacia ni adopción.

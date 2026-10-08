@@ -15,7 +15,7 @@ La pausa de un proyecto no autoriza escribir en otro. La revisión de continuida
 3. Corregir desfases documentales dentro del alcance autorizado; registrar los que no pueden resolverse.
 4. Conservar el historial completo. Respaldar antes de una reorganización o sustitución amplia cuando el riesgo lo justifique; usar hashes para comprobar integridad cuando corresponda, sin copiarlos como sustituto del contenido.
 5. Registrar acta y actualizar memoria, índice/guía, roadmap y changelog. Agregar decisión de pausa sin reescribir decisiones anteriores.
-6. Informar estado PAUSADO, evidencia comprobada, limitaciones y ubicación de retoma.
+6. Informar estado PAUSADO, evidencia comprobada, limitaciones, ubicación de retoma y primera acción propuesta suspendida. No avanzar ni pedir retoma por rutina: esperar indicación humana. La continuidad queda preparada, no activada.
 
 ## Acta de pausa
 
@@ -42,7 +42,7 @@ La pausa de un proyecto no autoriza escribir en otro. La revisión de continuida
 2. Verificar cambios desde el corte y explicar discrepancias. Repetir controles por cambios, vigencia o riesgo; no por rutina.
 3. Comprobar la indicación de retoma y el alcance de la tarea. Una autorización de documentación no habilita publicación o producción.
 4. Registrar EN_EJECUCION (o ACTIVO con correspondencia) y nueva prioridad en los documentos correspondientes, conservando el acta de pausa.
-5. Continuar la acción autorizada y actualizar la continuidad después del cambio material.
+5. Continuar la acción autorizada y actualizar la continuidad después del cambio material. Al concluir la unidad, comunicar resultado, límites y siguiente paso compatible; proceder si está habilitado o pedir la decisión mínima si falta, según el [recorrido común](../02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md).
 
 ## Checklist de salida
 

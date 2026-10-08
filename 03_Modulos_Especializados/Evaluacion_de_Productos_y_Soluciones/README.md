@@ -73,6 +73,10 @@ Explicar los factores que más pesan en el costo y el efecto de cambiar componen
 
 Al cerrar, conciliar el conjunto de entrega vigente y registrar las verificaciones realmente realizadas. Convertir las correcciones recurrentes en controles preventivos neutrales, evitando trasladar detalles del proyecto al kit.
 
+## Conducción entre unidades
+
+Aplicar el [acuerdo común de continuidad](../README.md) en todas las transiciones pertinentes. Al entregar investigación, comparación o recomendación, indicar qué decisión permite y cuál es la siguiente comprobación pertinente; evaluación no habilita compra, contratación ni montaje. Comunicar el siguiente paso en la entrega, no solo guardarlo en archivos; proceder dentro del permiso vigente o pedir la decisión mínima antes de lo dependiente. No imponer todas las fases ni nuevas aprobaciones por rutina.
+
 ## Organización documental del módulo
 
 Antes de crear carpetas, aplicar la [estructura base e integración de módulos](../../01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md). Este árbol muestra ubicaciones candidatas dentro de un único proyecto, no otro expediente completo. Reutilizar rutas existentes mediante un mapa de equivalencias; crear solo espacios que recibirán resultados del trabajo autorizado.

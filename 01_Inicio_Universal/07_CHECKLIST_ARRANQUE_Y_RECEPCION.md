@@ -58,7 +58,9 @@ ESTADO REAL COMPROBADO:
 PRUEBAS EJECUTADAS Y RESULTADOS:
 CONTRADICCIONES O RIESGOS:
 PERMISOS DISPONIBLES:
-PRÓXIMA ACCIÓN:
+PRÓXIMA ACCIÓN / PROPÓSITO / ALCANCE / CRITERIO:
+ESTADO DEL PASO: AUTORIZADO | PROPUESTO | SUSPENDIDO | NO_APLICA
+CONDICIÓN / DATO / DECISIÓN NECESARIA / RESPONSABLE:
 ESTADO DEL DIAGNOSTICO: LISTO_PARA_PROPONER | SOLO_LECTURA | BLOQUEADO_CON_CAUSA
 ESTADO DEL PROYECTO / FUNDAMENTO: [SEGUN04; NO SE DEDUCE DEL DIAGNOSTICO]
 ```
@@ -85,6 +87,16 @@ Después de la definición suficiente:
 - [ ] Cierre satisface criterios; pendientes transferidos tienen responsable y destino.
 
 El estado BLOQUEADO del acuse requiere causa concreta y alcance afectado. Un dato pendiente no bloquea automáticamente todo el proyecto. Un acuse de lectura tampoco equivale a aprobación humana.
+
+## Conducción de las transiciones
+
+- [ ] Al entregar una unidad/fase se informa resultado, límites, pendientes y siguiente paso pertinente; no solo enlaces a documentos ni «qué sigue» a cargo del usuario.
+- [ ] Acción siguiente tiene propósito, alcance y criterio; su estado propuesta/autorizada/suspendida/no aplica se distingue.
+- [ ] Con permiso vigente y dependencias satisfechas, continúa sin una aprobación rutinaria nueva; si falta una decisión necesaria, formula pregunta/solicitud concreta en esa entrega y espera para lo dependiente.
+- [ ] Aceptación exigida sigue criterios acordados: no se inventa una puerta de aprobación en cada paso ni se ejecuta una nueva fase por proponerla.
+- [ ] Continuidad en chat y registros responsables compatible cuando hay escritura; conversación acotada, pausa y cierre no activan nuevas fases ni seguimiento automático.
+
+Aplicar el [recorrido común](../02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md) a cada transición pertinente, sin checklist por cada mensaje.
 
 ## Comprobación de instrucciones y recursos reutilizables
 

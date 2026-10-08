@@ -1,6 +1,6 @@
 # Registro de mejoras del kit
 
-Corte vigente: 2026-10-08 · kit 2.5.15 preparado localmente, MK-030; última integración publicada 2.5.14, PR11. Corrección del flujo de recepción autorizada; comprobación documental y nueva recepción distinguidas. Sin cambios ni adopción en proyectos usuarios.
+Corte vigente: 2026-10-08 · kit 2.5.16 preparado localmente, MK-031; última integración publicada 2.5.14, PR11. Flujo de lecturas MK-030 conservado; conducción transversal corregida y pendiente de prueba completa. Sin adopción ni cambios en proyectos usuarios.
 
 ## Antecedente íntegro del paquete2.4.13
 
@@ -352,3 +352,32 @@ Son contrastes documentales de consistencia, no ensayos realizados con otra IA. 
 Diez originales preservados en Historico/ANTES_FLUJO_INICIADORES_2_5_15_2026-10-08/ con manifest SHA-256. Publicación de esta versión pendiente; no confundir main anterior con contenido local actualizado.
 
 Comprobación documental MK-030, 2026-10-08: 218 enlaces locales con destino, bloques Markdown equilibrados, diez originales SHA-256 íntegros y diferencias sin errores de espacios. Condiciones operativas dentro del bloque copiable comprobadas; manual conserva 21 secciones y módulo nueve pasos principales. Versiones y estados local/publicado contrastados. Ocho casos revisados editorialmente, sin ejecución de recepción en otra IA, comprobación visual ni cambios en proyectos usuarios. La respuesta aportada motiva el ajuste, no prueba por sí sola la causa ni el resultado de la corrección.
+
+## MK-031 — continuidad conducida en todas las transiciones, 2026-10-08
+
+Autoridad: Felipe solicita «en todo el esquema completo y en todas sus fases … hacer los arreglos necesarios ahora», para volver a probar desde el inicio; permiso de mantenimiento/commits locales vigente. No autoriza eliminar el chat de prueba o archivos, ni actualizar proyectos usuarios. Lote local anterior MK-030 en bedb4e0; integración pública anterior 2.5.14.
+
+Evidencia: respuestas receptoras aportadas por Felipe declararon lecturas, inventario, diagnóstico y preparación; después fue necesario preguntar qué seguiría. Revisión directa en solo lectura de entrada, índice, conciliaciones, cobertura y estructura de evidencia del coordinador confirmó un próximo paso documental; no se repitieron comparaciones de fuentes ni verificó ejecución integral de aquella sesión. La brecha observada es conducción conversacional al entregar, no falta total de próximos pasos ni eficacia probada/fallida de cualquier proveedor. Reglas previas ya distinguen propuestas/permisos y exigen continuidad; se hace explícita su aplicación entre unidades, no solo en archivos.
+
+Cambio transversal: método común con situaciones de inicio a cierre/retoma; narrativa distingue salida conversacional y persistencia; regla esencial en 00, ambos bloques 01, AGENTS05, 06 y bloque migratorio. Componentes 02/03/04/07/08 enlazan datos y controles pertinentes; acuerdo de módulos y seis README concretan aplicación, sin imponer todos sus pasos. Entradas/MP/changelog alineados. Frase de 01 que exigía completar todos los campos antes de iniciar corregida; adaptación final de AGENTS mantiene rutas reales e instrucciones claras.
+
+### Contraste editorial del recorrido completo
+
+| Situación | Conducta esperada | Límite |
+|---|---|---|
+| Inicio por ruta, universo desconocido | Conducir lecturas y preguntar ruta humana necesaria | No explorar directorios superiores |
+| Definición insuficiente | Etapa 0 breve y pregunta pertinente | No diagnóstico extenso/árbol |
+| Diagnóstico sin escritura | Entregar hallazgos y preparación recomendada con alcance; pedir permiso si falta | No crear archivos ni pedir «qué hacemos» genérico |
+| Preparación con permiso vigente | Completar y comprobar unidad; comunicar siguiente paso y preguntar dato bloqueante | No renovar permisos rutinarios ni exigir destino para inventario neutral |
+| Dato de destino ya dado | Reutilizarlo y preparar adaptación autorizada, o delimitar permiso necesario | No preguntar por rutina ni transferir automáticamente |
+| Comprobación fallida | Corregir dentro del alcance o proponer corrección concreta | No cierre/aceptación ficticios |
+| Aceptación necesaria pendiente | Pedir evaluación de objeto/versión contra criterios acordados | No puerta obligatoria de aceptación en cada paso |
+| Pausa o cierre | Comunicar corte/condición y detener o transferir pendientes | No sugerir retoma por rutina ni inventar otra fase |
+| Retoma autorizada | Contrastar corte y continuar unidad habilitada | No reiniciar recepción ni heredar capacidades probadas |
+| Opinión/acotación | Responder al objeto sin activar ejecución | No roadmap forzado |
+
+Ejemplos editoriales por módulo: informe → revisión/entrega acordada; comparación → decisión, sin compra; mapa web → siguiente unidad autorizada, sin publicación; proceso → recorrido/validación, sin automatización; intervención → comprobación/checkpoint dentro de permiso; traspaso → adaptación/recepción con destino y alcance necesarios. Son contrastes de las instrucciones, no pruebas de proyectos reales ni todos los proveedores.
+
+Veinticuatro originales preservados en Historico/ANTES_CONTINUIDAD_FASES_2_5_16_2026-10-08/ con manifest SHA-256. La siguiente prueba debe observar transiciones, no solo lecturas: ¿la IA comunica la acción y pregunta lo necesario en la entrega sin recordatorios? ¿continúa cuando ya tiene permiso? ¿respeta pausa/cierre? No basta borrar un chat para acreditar inicio sin antecedentes: si quedan documentos, se siguen como proyecto existente; distinguir prueba de retoma de recepción nueva.
+
+Comprobación documental MK-031, 2026-10-08: 233 enlaces locales con destino, bloques Markdown equilibrados, 24 originales SHA-256 íntegros y diferencias sin errores de espacios. Cinco bloques text copiables y plantilla AGENTS conservan la regla de transición; los seis módulos la enlazan/concretan. Secciones previas preservadas, manual conserva 21 secciones y módulo migratorio nueve pasos. Diez situaciones y seis ejemplos sectoriales contrastados editorialmente, sin prueba real del flujo corregido en otra sesión/proveedor ni ejecución de operaciones. Los 24 cambios son Markdown dentro del kit; no adopciones, eliminaciones ni escritura en proyectos usuarios.

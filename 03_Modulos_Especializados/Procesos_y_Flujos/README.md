@@ -49,6 +49,10 @@ Un procedimiento aprobado puede no estar utilizado; uno utilizado puede diferir 
 
 Ejemplo sintético: la guía aprobada incluye revisión previa, pero una fuente declara que a veces se omite. Registrar práctica declarada y pregunta de contraste; no eliminar la revisión aprobada ni afirmar observación real sin evidencia. El cierre documental se evalúa por el [resultado acordado](../README.md), no por completar todas las formas de evidencia.
 
+## Conducción entre unidades
+
+Aplicar el [acuerdo común de continuidad](../README.md) en todas las transiciones pertinentes. Al entregar levantamiento, modelo o recorrido, recomendar resolver los vacíos o validar el resultado según el encargo; no activar entrevistas, cambios de operación o automatización por cerrar documentación. Comunicar el siguiente paso en la entrega, no solo guardarlo en archivos; proceder dentro del permiso vigente o pedir la decisión mínima antes de lo dependiente. No imponer todas las fases ni nuevas aprobaciones por rutina.
+
 ## Organización documental del módulo
 
 Antes de crear carpetas, aplicar la [estructura base e integración de módulos](../../01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md). Este árbol muestra ubicaciones candidatas dentro de un único proyecto, no otro expediente completo. Reutilizar rutas existentes mediante un mapa de equivalencias; crear solo espacios que recibirán resultados del trabajo autorizado.
