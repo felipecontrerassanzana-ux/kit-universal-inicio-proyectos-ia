@@ -1,6 +1,6 @@
 # Migración y continuidad entre proveedores de IA
 
-Módulo opcional · v1.1.1 · 2026-10-09 · kit 2.5.20 local en preparación, MK-035. Precisa controles de preparación y cierre, sin cambiar permisos ni invalidar entradas válidas. Antecedente publicado e integrado: kit 2.5.19 / módulo v1.1.0, PR15 y registro PR16. Recepción real y adopción por proyecto independientes.
+Módulo opcional · v1.1.1 · 2026-10-09 · kit 2.5.20 publicado e integrado en main mediante [PR17](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/17), commit f6cf00e, MK-035. Precisa controles de preparación y cierre, sin cambiar permisos ni invalidar entradas válidas. Antecedente publicado e integrado: kit 2.5.19 / módulo v1.1.0, PR15 y registro PR16. Recepción real y adopción por proyecto independientes.
 
 ## Activación y relación con el núcleo
 

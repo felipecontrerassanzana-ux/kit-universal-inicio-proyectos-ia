@@ -175,7 +175,7 @@ Si se solicita pausa, registrar trabajo terminado y parcial, límites, pendiente
 - **Biblioteca completa:** mantener el árbol de componentes vigentes y sus rutas relativas. No hace falta incluir respaldos locales.
 - **Paquete seleccionado:** incluir núcleo, módulos elegidos y todas sus dependencias. Adaptar el índice para no apuntar a módulos ausentes y comprobar enlaces.
 
-Actualizar esta biblioteca no actualiza automáticamente proyectos ya iniciados. Cada uno evalúa si adopta los cambios y registra su alcance. La adopción autorizada incluye contraste de impactos, conciliación y comprobación de requisitos sobre documentos finales, según el [control nuclear 04](01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md); registrar versión no acredita aplicación. Kit 2.5.20 local en preparación; publicación e integración pendientes de evidencia Git.
+Actualizar esta biblioteca no actualiza automáticamente proyectos ya iniciados. Cada uno evalúa si adopta los cambios y registra su alcance. La adopción autorizada incluye contraste de impactos, conciliación y comprobación de requisitos sobre documentos finales, según el [control nuclear 04](01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md); registrar versión no acredita aplicación. Kit 2.5.20 publicado e integrado en main mediante [PR17](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/17), commit f6cf00e; adopciones por proyecto y recepción real independientes.
 
 ## Estado, colaboración y derechos
 
