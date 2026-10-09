@@ -2,16 +2,16 @@
 
 ## Corte vigente — 2026-10-08
 
-**Kit Universal de Inicio de Proyectos con IA · versión 2.5.18 publicada en rama de revisión · identificación metodológica MK-033.** Base 2.5.17 en 659ac3497df31fe7ff5320f413df17a7f1c85250. Se comunica nombre/versión/finalidad y se distingue consultar, seleccionar y aplicar. Protocolo MP MK-032 conservado; nuevo test aportado acredita declaraciones de lectura/inventario, no comprobación independiente de herramientas ni primera persistencia. Publicación del lote 2.5.15–18 comprobada en [PR13](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/13) abierta; main permanece en 2.5.14. Prueba de conducta completa sigue pendiente.
+**Kit Universal de Inicio de Proyectos con IA · versión 2.5.18 publicada e integrada en main · identificación metodológica MK-033.** Base 2.5.17 en 659ac3497df31fe7ff5320f413df17a7f1c85250. Se comunica nombre/versión/finalidad y se distingue consultar, seleccionar y aplicar. Protocolo MP MK-032 conservado; nuevo test aportado acredita declaraciones de lectura/inventario, no comprobación independiente de herramientas ni primera persistencia. Integración del lote 2.5.15–18 comprobada en [PR13](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/13) MERGED, commit 7d1417747b67db08cea8391ae14c55608bec6a62; main local sincronizado. 2.5.14 es antecedente. Prueba de conducta completa sigue pendiente.
 
 Esta memoria permite retomar el mantenimiento del kit sin reconstruir el chat. Resume el estado vigente y remite a fuentes responsables: no reemplaza métodos, decisiones fundamentadas, historial ni evidencia. No es la memoria de un proyecto usuario del kit ni la plantilla del componente 04.
 
 | Elemento | Estado comprobado o fuente |
 |---|---|
-| Contenido local y rama publicada | 2.5.18, identificación MK-033 y protocolo MP MK-032; lote 2.5.15–18 en PR13 |
-| Rama operativa | `identificacion-metodologica-2.5.18`, desde 659ac34; no integrada en main |
-| Versión integrada | 2.5.14 mediante PR11, commit `ec5f260902186ca7a653dc195e4fe04c62c752f7`; 2.5.6 es antecedente |
-| Publicación comprobada | [PR13](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/13) OPEN, base main; head 62b2417 al abrir. GitHub indica MERGEABLE/CLEAN y no checks configurados, 2026-10-08; registro de publicación posterior en la misma rama |
+| Contenido publicado e integrado | 2.5.18, identificación MK-033 y protocolo MP MK-032; lote 2.5.15–18 integrado por PR13 |
+| Rama de continuidad | `main`, metodología integrada por PR13; registro posterior preparado en `registro-integracion-2.5.18`, identificable en Git |
+| Versión integrada | 2.5.18 mediante PR13, commit `7d1417747b67db08cea8391ae14c55608bec6a62`; 2.5.14/PR11–12 es antecedente |
+| Publicación e integración comprobadas | [PR13](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/13) MERGED con head c0c67b3 al integrar, 2026-10-08 (2026-10-09 01:14:51 UTC); main local sincronizado. Sin checks automáticos configurados |
 | Registro local | MK-030 bedb4e0; MK-031 75a41e0; MK-032 659ac34; MK-033 y su commit se contrastan en Git |
 | Adopción en proyectos | Independiente; este lote no modifica ni reactiva proyectos |
 
@@ -29,7 +29,7 @@ La nueva indicación de corregir todo el esquema y sus fases autoriza MK-031 y r
 
 La indicación de revisar toda la estructura y corregir las brechas autoriza MK-032 y su precisión MK-033, con registros locales. La pregunta posterior sobre aplicación al propio kit motiva explicitar la selección de este mantenimiento; no se trata como permiso nuevo de migración o publicación. Coordinador consultado solo para comprobar evidencia, sin modificarlo ni retomar Tu Punto.
 
-Felipe autoriza la subida mediante «hazla» sobre el lote 2.5.15–18. Se sube rama, abre PR13 según CONTRIBUTING y registra el resultado; no se integra main por esta indicación ni se ejecutan migraciones.
+La indicación «hazla» autorizó la subida del lote. Posteriormente Felipe indica «autorizado a actualizar todo lo de main ... siempre ... no necesitas autorizaciones adicionales»: autoriza integración actual y, de forma persistente, futuras subidas e integraciones del kit dentro del mantenimiento acordado. No pedir aprobación adicional para estos pasos rutinarios; conservar comprobaciones, rama de revisión y PR según CONTRIBUTING. No amplía permisos a proyectos usuarios, migraciones, implementación, datos, servicios o decisiones reservadas.
 
 No escribir en proyectos usuarios, adoptar cambios por ellos, levantar pausas, ejecutar una migración, instalar aplicaciones ni transferir carpetas por mantener el kit. Los proyectos pausados conservan su estado hasta indicación humana de retoma. Esta memoria no incorpora contenidos comerciales, datos personales ni decisiones de esos proyectos.
 
@@ -68,12 +68,12 @@ El manual conserva sus 21 secciones con cierre final; el método general present
 
 | Pendiente | Estado / responsable | Condición y efecto |
 |---|---|---|
-| Registro y publicación | 2.5.15–18 subidas, PR13 abierta; main 2.5.14/d76aa544 | Subida autorizada por «hazla»; integración del lote nuevo pendiente, separada de recepción/adopciones |
+| Registro y publicación | Lote 2.5.15–18 publicado/integrado por PR13; registro de cierre en rama identificada | Subidas/integraciones del mantenimiento del kit autorizadas permanentemente; recepción/adopciones siguen independientes |
 | Revisión de coherencia y profundidad | Correcciones documentales MK-032/033 preparadas y comprobadas; IA registra, Felipe conserva decisiones materiales | Cobertura focalizada del flujo de MP en toda la estructura; no auditoría operativa de código/plataformas |
 | Prueba del recorrido corregido | Test anterior revisado y nuevo test relatado hasta inventario; MK-032/033 aplicados al kit | Próxima prueba: MP desde primera persistencia, cambios de estado y recuperación desde archivos; recepción final en destino no acreditada |
 | Adopciones futuras | Fuera de este encargo; responsable de cada proyecto | Revisar necesidad, impacto y permiso por proyecto; no propagación automática |
 
-**Próximo paso:** continuar el test independiente y comprobar identificación por nombre/versión/finalidad, además del protocolo MP con casos pertinentes C01–C12 del checklist 07. Observar archivos y contenido, no solo declaración de cumplimiento: primera propuesta/guardado de MP o sección equivalente, transición con dato nuevo y recuperación desde fuentes. Preparación documental del kit revisada, conducta real pendiente. Publicación 2.5.15–18 comprobada en PR13; integración nueva y correcciones/adopciones en proyectos tienen su alcance propio; no borrar entornos ni escribir en proyectos usuarios desde este mantenimiento.
+**Próximo paso:** continuar el test independiente y comprobar identificación por nombre/versión/finalidad, además del protocolo MP con casos pertinentes C01–C12 del checklist 07. Observar archivos y contenido, no solo declaración de cumplimiento: primera propuesta/guardado de MP o sección equivalente, transición con dato nuevo y recuperación desde fuentes. Preparación documental del kit revisada, conducta real pendiente. Publicación e integración 2.5.15–18 comprobadas en PR13; correcciones/adopciones en proyectos tienen su alcance propio; no borrar entornos ni escribir en proyectos usuarios desde este mantenimiento.
 
 ## Capacidades, comprobaciones y límites
 
@@ -91,7 +91,7 @@ Comprobación MK-032: 60 Markdown inventariados, 253 enlaces locales con destino
 
 Comprobación actual MK-033: 254 enlaces locales con destino, cinco bloques copiables/AGENTS con identificación explícita, 16 originales SHA-256 íntegros y 16 documentos modificados. Contraste de selección y versión registrado; no prueba de comportamiento en otra IA. Próximo paso y límites conservados.
 
-Resultado de publicación comprobado: rama remota creada y PR13 OPEN con base main/head 62b2417 al abrir. Sin conflictos informados ni comprobaciones automáticas configuradas; no equivalen a aceptación o conducta validada. Comprobación documental previa: 29 cambios Markdown, 254 enlaces con destino, bloques equilibrados y diferencias sin errores de espacios. Cinco originales de registro de publicación respaldados. Registros posteriores se incluyen en la misma PR y se contrasta su HEAD en Git, sin insertar la huella de un commit en sí mismo.
+Resultado de integración comprobado: PR13 MERGED, commit 7d1417747b67db08cea8391ae14c55608bec6a62, main local sincronizado. Comprobaciones documentales previas conservadas con su corte; integración no equivale a recepción ni conducta validada. Cinco originales de registro de cierre respaldados con SHA-256. La revisión de este registro y su integración siguen CONTRIBUTING dentro del permiso permanente; commit posterior se contrasta en Git, sin insertar su propia huella en él.
 
 ## Regla de mantenimiento de esta memoria
 
