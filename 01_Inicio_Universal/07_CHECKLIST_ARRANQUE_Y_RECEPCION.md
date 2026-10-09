@@ -145,6 +145,8 @@ Estos controles no requieren repetir todo por rutina: aplicarlos al alcance afec
 
 ## Integración de la estructura por módulos
 
+- [ ] Kit identificado por nombre/versión comprobada y condición local/publicada según evidencia; módulos por nombre/versión declarada/finalidad; métodos sin versión propia remiten al kit.
+- [ ] Consultado, seleccionado y aplicado distinguidos, selección comunicada y persistida dentro del permiso; núcleo sin módulos explicitado cuando corresponde.
 - [ ] Módulos elegidos tienen resultados y ubicaciones identificados.
 - [ ] Existe un mapa organizacional único; rutas candidatas se adaptaron a las existentes.
 - [ ] No se duplican fuentes, gobierno, presupuestos o modelos al combinar módulos.

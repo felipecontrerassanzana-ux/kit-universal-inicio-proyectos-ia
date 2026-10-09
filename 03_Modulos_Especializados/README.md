@@ -11,6 +11,8 @@
 
 El núcleo y métodos transversales pueden bastar sin seleccionar un módulo especializado. Consultar índices vigentes y justificar solo necesidades pertinentes; la selección no activa todos sus pasos.
 
+Comunicar la selección por nombre, versión propia declarada y finalidad, junto al nombre/versión comprobada del kit. Diferenciar consultado, seleccionado y aplicado según el [método común](../02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md); no inventar numeración ni repetir lista completa por respuesta.
+
 Los módulos pueden combinarse. Registrar en la matriz del proyecto cuáles se eligieron, por qué, resultado esperado y autorización. No crear categorías vacías para disciplinas futuras.
 
 ## Organización al combinar módulos

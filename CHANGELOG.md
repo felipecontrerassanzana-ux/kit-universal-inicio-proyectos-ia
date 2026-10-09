@@ -1,5 +1,13 @@
 # Cambios del kit
 
+## 2026-10-08 — v2.5.18 — identificación clara de la metodología aplicada
+
+MK-033: kit por nombre/versión comprobada y condición local/publicada; módulos por nombre/versión propia/finalidad; métodos sin versión propia remiten al kit. Distinguir consultado, seleccionado y aplicado; comunicar selección inicial/cambios y conservarla en primera persistencia autorizada, sin repetir por respuesta ni inventar versiones. Iniciadores, núcleo, método común, acuerdo de módulos, README/manual y MP alineados. Migración v1.0.10; mantenimiento del kit declara su propia selección, sin ejecutar migración.
+
+Base local 659ac34; corrección/registro local dentro de autorización vigente. Publicación de 2.5.15–18 pendiente; no adopciones ni escrituras en proyectos usuarios. Test aportado cubre declaraciones de lectura/inventario, no primera persistencia ni recepción probada. Comprobaciones en MK-033.
+
+Comprobación MK-033, 2026-10-08: 254 enlaces locales con destino, bloques Markdown equilibrados, 16 originales SHA-256 íntegros y encabezados previos preservados; diferencias sin errores de espacios. Regla de identificación en cinco bloques copiables y AGENTS; matriz/MP/checklist concordantes y versiones locales kit 2.5.18/módulo 1.0.10 alineadas. Contraste editorial: método sin versión no recibe numeración inventada; módulo solo consultado no se etiqueta aplicado; núcleo suficiente no activa módulos; versión local no implica publicación/adopción en proyectos. No ejecución independiente del test ni escritura en expedientes usuarios. Commit local autorizado, publicación pendiente.
+
 ## 2026-10-08 — v2.5.17 — memoria conectada al flujo completo
 
 MK-032 autorizado: núcleo 04 establece protocolo obligatorio de primera persistencia, actualización ante cambios materiales, transiciones y recuperación desde fuentes. Archivo/sección responsable único, mínimo y guardado comprobable; permiso limitado no se amplía, solo lectura conserva persistencia pendiente. Regla en iniciadores/bloques y AGENTS, heredada por los seis módulos. Migración v1.0.9 con memoria propia del encargo coordinador, sin fusionar memorias/permisos originales. Comprobación del recorrido incluye documentos no editados; enlaces/huellas no acreditan coherencia. Manual y registros alineados; doce casos de contraste, sin afirmar ensayos de conducta realizados.

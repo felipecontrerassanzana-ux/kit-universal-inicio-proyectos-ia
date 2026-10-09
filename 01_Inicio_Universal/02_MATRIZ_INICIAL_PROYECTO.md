@@ -78,7 +78,7 @@ Estados de ideas: CANDIDATO, EN_EVALUACION, PROPUESTO, APROBADO, DESCARTADO o SU
 
 ## Módulos y organización seleccionados
 
-| Módulo / método y estado | Necesidad / resultado y formato acordados | Ubicaciones acordadas o mapa enlazado | Dependencias / registros compartidos | Alcance autorizado / criterio de aceptación / responsable |
+| Kit/referencia comprobada; módulo/método por nombre y versión declarada; consultado/seleccionado/aplicado | Necesidad / resultado y formato acordados | Ubicaciones acordadas o mapa enlazado | Dependencias / registros compartidos | Alcance autorizado / criterio de aceptación / responsable |
 |---|---|---|---|---|
 | [ ] | [ ] | [ ] | [ ] | [ ] |
 

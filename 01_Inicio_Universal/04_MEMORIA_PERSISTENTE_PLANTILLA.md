@@ -195,7 +195,7 @@ La persistencia de contexto se realiza dentro de la autorización de escritura. 
 
 ## Selección metodológica y cambios
 
-Registro vigente de módulos/métodos y entregables acordados: [enlace, sin duplicar tabla]. Último cambio de selección y fundamento: [ ]. Alcance conservado y ampliación pendiente: [ ]. Resultados/evidencia reutilizables o invalidados: [ ]. Referencias afectadas y comprobación: [ ]. No reiniciar el proyecto por cambiar de módulo; documentar solo dentro del permiso de escritura.
+Kit/referencia utilizada y versión comprobada, condición local/publicada y fecha: [ ]. Selección comunicada al usuario: [ ]. Nombres/versiones declaradas y finalidad; materiales consultados frente a seleccionados/aplicados: [enlace al registro responsable, sin otra copia]. No inventar numeración ni adoptar cambios en otros proyectos. Registro vigente de módulos/métodos y entregables acordados: [enlace, sin duplicar tabla]. Último cambio de selección y fundamento: [ ]. Alcance conservado y ampliación pendiente: [ ]. Resultados/evidencia reutilizables o invalidados: [ ]. Referencias afectadas y comprobación: [ ]. No reiniciar el proyecto por cambiar de módulo; documentar solo dentro del permiso de escritura.
 
 ## Continuidad de aportes del usuario
 

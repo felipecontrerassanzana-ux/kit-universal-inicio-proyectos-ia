@@ -1,6 +1,6 @@
 # Manual de usuario del Kit Universal de Inicio de Proyectos con IA
 
-Versión del kit 2.5.17 · 2026-10-08. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
+Versión del kit 2.5.18 · 2026-10-08. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
 
 ## Qué función cumple cada participante
 
@@ -92,6 +92,8 @@ Una respuesta extensa no demuestra rigor ni necesidad de todos sus entregables. 
 Un módulo aporta un método, no una lista de tareas obligatorias. Pide que la IA explique qué parte necesita, qué entregará y cómo se comprobará. Por ejemplo: «Compara estas opciones mediante fuentes; no prepares presupuesto ni plan de instalación todavía».
 
 Si el proyecto cambia, puede proponer otro módulo y explicar qué afecta. La incorporación no debe reiniciar el proyecto, duplicar memoria ni crear todas sus carpetas. El trabajo pequeño puede utilizar secciones existentes; la organización crece cuando la información lo necesita. Solo son obligatorios los criterios acordados y los controles que correspondan al trabajo autorizado.
+
+La IA informa qué kit y versión comprobada utiliza y qué módulos selecciona/aplica por nombre, versión declarada y finalidad; métodos sin versión propia remiten al kit. Consultar no equivale a aplicar. Debe comunicarlo al establecer/cambiar selección y conservarlo en la MP autorizada, sin exigir que lo preguntes ni repetirlo en cada respuesta.
 
 ## Organización sin perder control
 

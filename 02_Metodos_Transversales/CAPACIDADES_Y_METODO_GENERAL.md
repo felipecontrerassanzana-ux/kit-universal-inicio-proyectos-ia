@@ -21,6 +21,12 @@ La modalidad puede cambiar durante la conversación mediante un encargo claro. U
 
 Durante pausa puede haber una revisión o ajuste documental excepcional expresamente autorizado: ejecutar solo ese objeto, mantener el resto suspendido y no declararlo retoma. Mantener separados estado del proyecto y bloqueos concretos según el [componente 04](../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md); aplicar [06](../01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md) y [08](../01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md) para continuidad.
 
+## Identificación de la selección metodológica
+
+Al establecer o cambiar selección, comunicar nombre del kit, versión comprobada y condición local/publicada según evidencia; módulo por nombre, versión propia declarada y finalidad; método por nombre y referencia al kit cuando no tenga numeración propia. No inventar versiones ni atribuir publicación sin comprobarla. Indicar ausencia de módulos especializados cuando basten núcleo/métodos.
+
+Distinguir consultado (leído para evaluar), seleccionado (elegido para una necesidad) y aplicado (usado en la unidad realizada). Registrar finalidad y límites en matriz/MP existente con la primera persistencia autorizada. La selección no acredita ejecución ni aceptación y no exige repetir lista completa por respuesta. Un módulo revisado como objeto de mantenimiento no se registra como aplicado para ejecutar su proceso. Usar estas reglas también en el mantenimiento del propio kit; actualizar biblioteca no adopta automáticamente su versión en proyectos usuarios.
+
 ## Conducción de principio a fin
 
 La IA conduce las transiciones pertinentes del trabajo autorizado. La continuidad se comunica al usuario al entregar cada unidad o fase; escribir «próximo paso» en memoria o roadmap no basta. No exigir que pregunte qué sigue, que elija la siguiente lectura metodológica o que recuerde la secuencia del módulo. Esta regla vale para cualquier proveedor y módulo, incluso sin módulo, y no garantiza que una aplicación la siga: comprobar comportamiento en el uso real.

@@ -6,7 +6,7 @@ El kit ayuda a convertir una idea o una carpeta de antecedentes en un proyecto d
 
 Se puede utilizar en trabajos documentales, investigaciones, evaluación de soluciones, sitios y portales, análisis de procesos e intervenciones técnicas. Cada proyecto selecciona las herramientas que necesita; la metodología no obliga a usar una tecnología, una plataforma ni todos los módulos.
 
-**Versión metodológica: 2.5.17 · Fecha: 2026-10-08 · Repositorio privado.**
+**Versión metodológica: 2.5.18 · Fecha: 2026-10-08 · Repositorio privado.**
 
 [Manual de usuario](MANUAL_USUARIO.md) · [Comenzar un proyecto](00_INICIADOR_PARA_ORQUESTADOR.md) · [Elegir módulos](03_Modulos_Especializados/README.md) · [Ver plantillas](04_Recursos_Reutilizables/Plantillas/README.md) · [Consultar cambios](CHANGELOG.md)
 
@@ -217,4 +217,4 @@ El [módulo opcional](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Pr
 
 ## Estado y versión vigentes de la biblioteca
 
-Corte metodológico vigente: **2.5.17 preparada localmente · 2026-10-08**. MK-032 conecta memoria obligatoria con primera persistencia, transiciones y recuperación; conserva MK-030/031 de activación, lecturas y conducción, sin ejecutar migraciones ni adoptar cambios en proyectos. Versión publicada e integrada anterior: 2.5.14, lote 2.5.7–14 mediante [PR11](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/11), commit ec5f260902186ca7a653dc195e4fe04c62c752f7. La [memoria del kit](MEMORIA_PERSISTENTE_KIT.md) conserva comprobaciones y próximo paso. Recepción del iniciador corregido en otra sesión pendiente; integración anterior no acredita eficacia ni adopción.
+Corte metodológico vigente: **2.5.18 preparada localmente · 2026-10-08**. MK-033 aclara identificación metodológica y aplicación al mantenimiento del kit; conserva protocolo MP de MK-032 para primera persistencia, transiciones y recuperación; conserva MK-030/031 de activación, lecturas y conducción, sin ejecutar migraciones ni adoptar cambios en proyectos. Versión publicada e integrada anterior: 2.5.14, lote 2.5.7–14 mediante [PR11](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/11), commit ec5f260902186ca7a653dc195e4fe04c62c752f7. La [memoria del kit](MEMORIA_PERSISTENTE_KIT.md) conserva comprobaciones y próximo paso. Recepción del iniciador corregido en otra sesión pendiente; integración anterior no acredita eficacia ni adopción.
