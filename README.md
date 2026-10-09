@@ -6,7 +6,7 @@ El kit ayuda a convertir una idea o una carpeta de antecedentes en un proyecto d
 
 Se puede utilizar en trabajos documentales, investigaciones, evaluación de soluciones, sitios y portales, análisis de procesos e intervenciones técnicas. Cada proyecto selecciona las herramientas que necesita; la metodología no obliga a usar una tecnología, una plataforma ni todos los módulos.
 
-**Versión metodológica: 2.5.14 · Fecha: 2026-10-08 · Repositorio privado.**
+**Versión metodológica: 2.5.18 · Fecha: 2026-10-08 · Repositorio privado.**
 
 [Manual de usuario](MANUAL_USUARIO.md) · [Comenzar un proyecto](00_INICIADOR_PARA_ORQUESTADOR.md) · [Elegir módulos](03_Modulos_Especializados/README.md) · [Ver plantillas](04_Recursos_Reutilizables/Plantillas/README.md) · [Consultar cambios](CHANGELOG.md)
 
@@ -39,10 +39,12 @@ No hace falta leer toda la biblioteca ni copiar todas sus carpetas a un proyecto
 
 1. **Prepara una carpeta para el proyecto** o identifica la carpeta existente. Si ya hay documentos, se revisan antes de proponer cambios.
 2. **Abre el [iniciador para el orquestador](00_INICIADOR_PARA_ORQUESTADOR.md).** Reemplaza `[RUTA DEL PROYECTO]` y `[RUTA_DEL_KIT]`. Si conoces el propósito, inclúyelo.
-3. **Copia el bloque completo al chat de la IA.** Debe respetar las instrucciones del proyecto y leer el núcleo. Si falta propósito, comprobar brevemente y preguntar qué se quiere hacer, para quién y qué resultado se busca primero. Todavía no propone módulos ni carpetas.
+3. **Copia el bloque completo al chat de la IA o pide leer y aplicar el archivo desde su ruta.** Debe respetar las instrucciones del proyecto y leer el núcleo. Si falta propósito, comprobar brevemente y preguntar qué se quiere hacer, para quién y qué resultado se busca primero. Todavía no propone módulos ni carpetas.
 4. **Define el proyecto y revisa el diagnóstico.** Con información suficiente, la IA selecciona los métodos pertinentes y presenta el diagnóstico completo sin escribir. Debe explicar estado real, fuentes, vacíos, riesgos, árbol de carpetas recomendado y primera acción. Resuelve las decisiones que bloqueen el avance.
 5. **Autoriza el alcance siguiente.** La IA instancia la documentación necesaria y aplica los métodos/módulos pertinentes seleccionados. Autorizar documentación no equivale a autorizar instalaciones, publicación o intervención de producción.
-6. **Continúa con trazabilidad.** Mantén memoria, decisiones, preguntas, roadmap, esquema organizacional y evidencia coherentes con el trabajo real.
+6. **Continúa con trazabilidad y conducción.** La IA comunica resultado, límites y siguiente acción en cada transición; continúa si está autorizada o plantea la decisión mínima necesaria, sin esperar que preguntes qué sigue. Mantén memoria, decisiones, preguntas, roadmap, esquema organizacional y evidencia coherentes con el trabajo real. Pausa/cierre no activan otras fases.
+
+Pedir «lee y aplica este iniciador para comenzar» activa el procedimiento, sin tener que copiarlo ni recordar a la IA cada referencia. «Lee este archivo» por sí solo es una consulta. Los campos se completan progresivamente: se preguntan solo los que bloquean el paso. La IA recupera tramos truncados requeridos y declara límites persistentes; véase el [método común](02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md).
 
 Aquí «orquestador» significa la IA que conduce el trabajo. El kit no exige delegación ni varios agentes.
 
@@ -71,7 +73,7 @@ Después de la definición previa, la recepción completa y su persistencia auto
 | Roadmap | Secuencia y siguiente paso dentro del alcance autorizado |
 | Reglas e iniciador del proyecto | Orden de lectura y límites para futuras sesiones |
 
-Se utilizan registros existentes cuando corresponda. No se crean archivos duplicados ni se inventan respuestas para completar una plantilla.
+La memoria se establece/comprueba en la primera unidad documental autorizada: archivo propio o sección equivalente explícita y enlazada. Todos los módulos/fases reutilizan esa fuente. El [protocolo 04](01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md) define mínimo, actualización, recuperación y comprobación antes de transiciones; si falta persistencia, se declara pendiente. Se utilizan registros existentes cuando corresponda. No se crean archivos duplicados ni se inventan respuestas para completar una plantilla.
 
 ## Cómo está organizada la biblioteca
 
@@ -215,6 +217,4 @@ El [módulo opcional](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Pr
 
 ## Estado y versión vigentes de la biblioteca
 
-Corte metodológico vigente: **2.5.14 publicada e integrada en main · 2026-10-08**. Lote 2.5.7–14 integrado mediante [PR11](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/11), commit ec5f260902186ca7a653dc195e4fe04c62c752f7, con autorización humana explícita. Revisión documental delimitada concluida; recepción real pendiente. La [memoria del kit](MEMORIA_PERSISTENTE_KIT.md) y el registro conservan alcance, comprobaciones e historial. Integración no acredita eficacia, operación ni adopción en proyectos.
-
-Los [criterios de estado del proyecto](01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md) son universales. Adopción y recepción no pausan, cierran ni reactivan proyectos. El módulo de migración añade dimensiones particulares de traspaso/paquete. Esta actualización no aplica cambios ni adopción automática en proyectos.
+Corte metodológico vigente: **2.5.18 publicada en rama de revisión · 2026-10-08**. MK-033 aclara identificación metodológica y aplicación al mantenimiento del kit; conserva protocolo MP de MK-032 para primera persistencia, transiciones y recuperación; conserva MK-030/031 de activación, lecturas y conducción, sin ejecutar migraciones ni adoptar cambios en proyectos. Versión publicada e integrada anterior: 2.5.14, lote 2.5.7–14 mediante [PR11](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/11), commit ec5f260902186ca7a653dc195e4fe04c62c752f7. La [memoria del kit](MEMORIA_PERSISTENTE_KIT.md) conserva comprobaciones y próximo paso. Lote 2.5.15–18 subido a la rama identificacion-metodologica-2.5.18 y [PR13](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/13) abierta; integración nueva en main pendiente. Recepción completa del procedimiento corregido pendiente; publicación no acredita eficacia ni adopción.

@@ -21,7 +21,7 @@ obliga a limitar el trabajo, no a rellenar por suposición.
 | Plataforma y entorno | [ ] | [ ] |
 | Tecnología prevista | [ ] | [ ] |
 | Estructura de carpetas y mapa único de ubicación | [ ] | [ ] |
-| Memoria persistente | [ ] | [ ] |
+| Memoria persistente: archivo/sección responsable, entrada enlazada y corte | [ ] | [EXISTENTE_COMPROBADA / PROPUESTA / PERSISTENCIA_PENDIENTE] |
 | Registro de decisiones | [ ] | [ ] |
 | Pruebas y criterios de aceptación | [ ] | [ ] |
 | Reversión y recuperación | [ ] | [ ] |
@@ -31,6 +31,8 @@ obliga a limitar el trabajo, no a rellenar por suposición.
 | Dependencias externas | [ ] | [ ] |
 | Riesgos principales | [ ] | [ ] |
 | Condición de cierre de fase | [ ] | [ ] |
+| Siguiente unidad: propósito, alcance y criterio | [ ] | [PROPUESTA/AUTORIZADA/SUSPENDIDA/NO_APLICA] |
+| Dato/aceptación/permiso que condiciona avanzar | [fuente y responsable o por confirmar] | [ ] |
 
 ## Preguntas de recepción — resolver las que bloquean la escritura prevista
 
@@ -60,6 +62,8 @@ La matriz provisional se presenta en pantalla durante la recepción. Su persiste
 | Protocolo de pausa y retoma | [ ] | [ ] |
 | Pendientes transferibles al cerrar fase | [ ] | [ ] |
 
+Comunicar el siguiente paso al entregar cada unidad según el [recorrido común](../02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md), no solo registrarlo aquí. Continuar dentro del permiso vigente o plantear la decisión mínima antes de trabajo dependiente; no convertir la matriz en formulario obligatorio ni exigir aceptación universal.
+
 ## Registro de fuentes y candidatos
 
 | ID fuente | Ubicación | Origen / fecha | Autoridad por materia | Vigencia / límites |
@@ -74,7 +78,7 @@ Estados de ideas: CANDIDATO, EN_EVALUACION, PROPUESTO, APROBADO, DESCARTADO o SU
 
 ## Módulos y organización seleccionados
 
-| Módulo / método y estado | Necesidad / resultado y formato acordados | Ubicaciones acordadas o mapa enlazado | Dependencias / registros compartidos | Alcance autorizado / criterio de aceptación / responsable |
+| Kit/referencia comprobada; módulo/método por nombre y versión declarada; consultado/seleccionado/aplicado | Necesidad / resultado y formato acordados | Ubicaciones acordadas o mapa enlazado | Dependencias / registros compartidos | Alcance autorizado / criterio de aceptación / responsable |
 |---|---|---|---|---|
 | [ ] | [ ] | [ ] | [ ] | [ ] |
 

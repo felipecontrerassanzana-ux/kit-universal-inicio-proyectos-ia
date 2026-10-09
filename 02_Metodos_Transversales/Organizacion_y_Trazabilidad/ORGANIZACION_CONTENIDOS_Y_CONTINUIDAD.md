@@ -62,6 +62,8 @@ Recursos: registrar archivo original, uso previsto, titular/autorización, créd
 
 Definir proceso editorial antes de funciones avanzadas: quién entrega, redacta, valida, publica, actualiza y retira. La publicación o conexión a redes sociales requiere alcance propio; una propuesta de feed no lo implementa.
 
+Aplicar el [protocolo obligatorio del núcleo 04](../../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md) desde primera persistencia autorizada y antes de transiciones materiales. Su obligación no depende de seleccionar este método; las reglas siguientes desarrollan organización sin sustituir MP por resultados dispersos.
+
 ## Memoria contundente y manejable
 
 Conservar fundamentos y evolución sustantiva, con una entrada vigente clara y enlaces al historial completo. Evitar tanto reemplazar todo por un resumen como acumular aclaraciones sin actualizar prioridades.

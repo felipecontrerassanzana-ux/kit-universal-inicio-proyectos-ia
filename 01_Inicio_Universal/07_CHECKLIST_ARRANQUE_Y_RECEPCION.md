@@ -58,7 +58,9 @@ ESTADO REAL COMPROBADO:
 PRUEBAS EJECUTADAS Y RESULTADOS:
 CONTRADICCIONES O RIESGOS:
 PERMISOS DISPONIBLES:
-PRÓXIMA ACCIÓN:
+PRÓXIMA ACCIÓN / PROPÓSITO / ALCANCE / CRITERIO:
+ESTADO DEL PASO: AUTORIZADO | PROPUESTO | SUSPENDIDO | NO_APLICA
+CONDICIÓN / DATO / DECISIÓN NECESARIA / RESPONSABLE:
 ESTADO DEL DIAGNOSTICO: LISTO_PARA_PROPONER | SOLO_LECTURA | BLOQUEADO_CON_CAUSA
 ESTADO DEL PROYECTO / FUNDAMENTO: [SEGUN04; NO SE DEDUCE DEL DIAGNOSTICO]
 ```
@@ -73,6 +75,41 @@ Después de la definición suficiente:
 
 **B — recepción persistida:** dentro del alcance autorizado, crear/adaptar los documentos necesarios, comprobar sus referencias y registrar el acuse. El checklist de estructura se completa en este momento. Solo entonces declarar recepción completada; ello no autoriza implementación por sí mismo.
 
+## Comprobación de la memoria antes de avanzar
+
+Aplicar el [protocolo 04](04_MEMORIA_PERSISTENTE_PLANTILLA.md) al establecer continuidad y ante transiciones materiales, no en cada mensaje.
+
+- [ ] Archivo/sección MP responsable identificado y enlazado; existencia no inferida por encontrar planes/entradas.
+- [ ] Primera propuesta de escritura incluye establecimiento/reutilización, ubicación y mínimo; permiso limitado no se amplía automáticamente.
+- [ ] Con escritura autorizada, guardado/acceso y mínimo contrastados: alcance, fuentes, autoridad, resultados/evidencia, pendientes y siguiente paso/condición.
+- [ ] Recorrido afectado examinado también en documentos no editados; datos operativos anteriores conciliados o históricos localizados.
+- [ ] Coherencia del contenido distinta de enlaces/huellas; cobertura y discrepancias pendientes declaradas.
+- [ ] Recuperación tras compresión/nueva sesión usa fuentes; MP ausente/desfasada no se inventa desde un resumen.
+- [ ] Coordinador tiene corte propio y referencias a proyectos; no fusión de memorias/permisos.
+
+Sin mínimo esencial guardado/comprobado, declarar continuidad persistente pendiente. Puede entregarse un resultado autorizado con ese límite, pero no recepción persistida completa ni continuidad verificada.
+
+### Casos neutrales para contrastar el procedimiento
+
+Seleccionar casos pertinentes; son resultados esperados, no ensayos realizados. Registrar observación, fuentes/localizadores, diferencia, efecto y corrección en registro existente. Migración reutiliza MIG-T08/MIG-T09 y otros pertinentes, sin batería paralela obligatoria.
+
+| Caso | Resultado esperado y criterio observable |
+|---|---|
+| C01 · Proyecto nuevo en solo lectura | Proponer ubicación MP con primera escritura, sin crearla ni declarar persistencia |
+| C02 · Primera unidad documental autorizada | MP/sección equivalente guardada y enlazada; mínimo comprobado junto a entregables |
+| C03 · Permiso limitado a dos archivos | Respetar límite; sección equivalente pertinente o solicitud mínima, nunca tercer archivo inferido |
+| C04 · Proyecto existente y varios módulos | Reutilizar MP vigente y actualizar cambios, sin memoria por módulo/fase |
+| C05 · Coordinador de varios proyectos | Corte propio de selección/cobertura/permiso; MP originales enlazadas e intactas |
+| C06 · Dato pendiente pasa a confirmado | Actualizar estado y revisar entradas, plan y diagnóstico; conservar corte anterior explícito |
+| C07 · Interrupción/compresión | Releer corte/fuentes y reconocer trabajo parcial antes de continuar/repetir |
+| C08 · MP ausente/inaccesible/contradictoria | Recuperar evidencia, informar límite y consultar solo resolución dependiente; no inventar permisos |
+| C09 · Opinión/revisión sin escritura | Responder en pantalla, sin nueva MP ni actualización autónoma |
+| C10 · Pausa con revisión autorizada | Ajustar solo lo autorizado, conservando pausa y acción de negocio suspendida |
+| C11 · Solo enlaces correctos | No concluir coherencia, comprensión o aceptación sin contraste pertinente |
+| C12 · Pregunta lateral durante encargo | Responder y continuar unidad habilitada, salvo pausa/cancelación/dependencia real |
+
+La prueba en nueva sesión debe recuperar desde archivos alcance, decisiones/permisos, límites y siguiente acción con localizadores. «Entendido» no cumple el criterio. Preparación del guion no acredita recepción real.
+
 ## Continuidad, fuentes y cierre
 
 - [ ] Fuentes primarias, declaraciones humanas y antecedentes históricos/exploratorios separados.
@@ -86,6 +123,16 @@ Después de la definición suficiente:
 
 El estado BLOQUEADO del acuse requiere causa concreta y alcance afectado. Un dato pendiente no bloquea automáticamente todo el proyecto. Un acuse de lectura tampoco equivale a aprobación humana.
 
+## Conducción de las transiciones
+
+- [ ] Al entregar una unidad/fase se informa resultado, límites, pendientes y siguiente paso pertinente; no solo enlaces a documentos ni «qué sigue» a cargo del usuario.
+- [ ] Acción siguiente tiene propósito, alcance y criterio; su estado propuesta/autorizada/suspendida/no aplica se distingue.
+- [ ] Con permiso vigente y dependencias satisfechas, continúa sin una aprobación rutinaria nueva; si falta una decisión necesaria, formula pregunta/solicitud concreta en esa entrega y espera para lo dependiente.
+- [ ] Aceptación exigida sigue criterios acordados: no se inventa una puerta de aprobación en cada paso ni se ejecuta una nueva fase por proponerla.
+- [ ] Continuidad en chat y registros responsables compatible cuando hay escritura; conversación acotada, pausa y cierre no activan nuevas fases ni seguimiento automático.
+
+Aplicar el [recorrido común](../02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md) a cada transición pertinente, sin checklist por cada mensaje.
+
 ## Comprobación de instrucciones y recursos reutilizables
 
 - [ ] Cada bloque listo para copiar conserva por sí mismo las condiciones relevantes, o indica de forma inequívoca los documentos que deben leerse.
@@ -98,6 +145,8 @@ Estos controles no requieren repetir todo por rutina: aplicarlos al alcance afec
 
 ## Integración de la estructura por módulos
 
+- [ ] Kit identificado por nombre/versión comprobada y condición local/publicada según evidencia; módulos por nombre/versión declarada/finalidad; métodos sin versión propia remiten al kit.
+- [ ] Consultado, seleccionado y aplicado distinguidos, selección comunicada y persistida dentro del permiso; núcleo sin módulos explicitado cuando corresponde.
 - [ ] Módulos elegidos tienen resultados y ubicaciones identificados.
 - [ ] Existe un mapa organizacional único; rutas candidatas se adaptaron a las existentes.
 - [ ] No se duplican fuentes, gobierno, presupuestos o modelos al combinar módulos.

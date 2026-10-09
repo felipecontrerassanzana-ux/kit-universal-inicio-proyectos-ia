@@ -1,5 +1,50 @@
 # Memoria persistente
 
+## Protocolo obligatorio de continuidad persistente
+
+Este protocolo pertenece al núcleo y se aplica al trabajo continuado de cualquier proyecto, con o sin módulos. La plantilla posterior se adapta al alcance: no obliga a crear todos sus apartados, carpetas ni archivos. Conversación y revisión en solo lectura no autorizan persistencia.
+
+### Identificar y establecer la memoria
+
+Con definición suficiente, localizar la MP existente y comprobar función, acceso y corte. Si falta, incluir su establecimiento en la primera propuesta de escritura junto a los entregables: ubicación concreta, mínimo y enlace desde la entrada. Crear/completarla en esa primera unidad cuando el permiso lo permita; no esperar al final ni al cambio de proveedor. No presentar solo resultados especializados dejando la continuidad para después.
+
+Un proyecto pequeño puede usar una sección «Memoria y corte vigente» en su plan o índice. Identificar explícitamente archivo/sección responsable y enlazarlo desde la entrada; no presumir equivalencia por encontrar próximos pasos dispersos. Proyecto organizado reutiliza su MP. Todos sus módulos y fases actualizan esa misma fuente, sin memorias por módulo, fase, sesión o proveedor.
+
+Si el permiso se limita a determinados archivos, respetarlo: sección equivalente dentro de ellos solo si corresponde a su objeto autorizado, o propuesta de ampliación mínima. No crear un tercer archivo por inferencia. Si falta establecer o actualizar el corte y no hay permiso/capacidad de guardado, informar «continuidad persistente pendiente», entregar corte revisable en pantalla cuando corresponda y continuar únicamente trabajo independiente autorizado. No declarar recepción persistida ni retoma autónoma preparada mientras falte el registro esencial. Guardado humano o bloque entregado no acreditan archivo accesible hasta comprobarlo.
+
+### Contenido mínimo comprobable
+
+| Materia | Qué debe localizar otra sesión |
+|---|---|
+| Identidad y alcance | Objeto, destinatarios, resultado vigente, exclusiones y fecha/corte |
+| Fuentes y lectura | Entrada, instrucciones, fuentes responsables por materia, fundamentos/historial; cobertura y límites |
+| Estado y resultados | Trabajo concluido/parcial, ubicación/versión, comprobaciones/evidencia; elaboración, aceptación y entrega separadas |
+| Autoridad | Decisiones/permisos humanos por acción/ruta y referencia inequívoca; propuestas y decisiones reservadas |
+| Pendientes | Incógnitas, contradicciones, riesgos, responsable asignado o por confirmar y efecto |
+| Continuación | Próxima acción exacta, resultado/criterio, estado autorizada/propuesta/suspendida y condición de avance |
+
+Enlazar registros responsables sin reproducirlos como otras copias editables. MP orienta el corte, pero no sustituye evidencia primaria ni otorga autoridad por resumir una decisión. Documentar fielmente permisos recibidos en chat dentro del alcance, con objeto/fecha y referencia identificable; no inventar aprobación ni heredar permisos de otro proyecto.
+
+### Mantener y comprobar antes de transitar
+
+1. Nueva sesión, compresión de contexto o cambio de aplicación: leer entrada, MP, reglas, decisiones y fuentes necesarias según orden propio; contrastar corte y cambios reales. No reconstruir desde el resumen del chat. Si falta MP, diagnosticar desde fuentes responsables y proponer recuperación autorizada, sin inventar antecedentes.
+2. Cambio material de alcance, permiso, decisión, resultado, estado, entorno o prioridad: persistir durante la unidad, antes de pasar a otra fase/rama o entregar su cierre. En tareas extensas dejar puntos de continuidad al concluir unidades verificables, sin esperar al final ni registrar cada comando/mensaje.
+3. Recorrer entradas y documentos que reproducen el dato cambiado, aunque no se hayan editado: índice, plan, diagnóstico, instrucciones, pendientes y derivados pertinentes. Actualizar lo autorizado o identificar el tramo como histórico con corte/enlace al vigente; preservar fundamentos. MP nueva no corrige por sí sola instrucciones antiguas.
+4. Releer estado final: comparar contenido, versión, autoridad, permisos, pendientes y próximo paso, además de rutas. Registrar cobertura, resultados y discrepancias en gobierno existente. Si faltan escrituras necesarias, explicar efecto y pedir solo esa ampliación; limitar la conclusión dependiente sin declarar coherencia completa ni detener unidades independientes.
+5. Entregar ubicación del corte y siguiente acción compatible en conversación; continuar si autorizada/no bloqueada. Responder una pregunta lateral y seguir el encargo vigente, salvo pausa, cancelación o dependencia real. Aceptación, pausa y cierre conservan sus condiciones.
+
+### Coordinación, herramientas y recuperación
+
+Coordinador autorizado conserva memoria de su propio encargo: universo/selección, cobertura, permisos de coordinación, resultados, dependencias y siguiente paso. Enlaza MP/cortes originales por proyecto sin fusionarlos ni heredar permisos. Revisar un proyecto existente no exige coordinador ni otra MP.
+
+Memoria automática del proveedor, instrucciones de aplicación, estado técnico/checkpoints y MP documental tienen funciones diferentes. Ninguno demuestra por sí solo continuidad, comprensión o vigencia de los otros. Si hay escritura concurrente, acordar responsables/integración antes de modificar fuente compartida; no activar delegación por este protocolo.
+
+Ante interrupción conservar último corte comprobado y cambios parciales identificados; contrastar artefactos antes de repetir acciones. No afirmar ausencia de pérdida ni recuperación completa sin evidencia. Para recepción en otra sesión usar casos pertinentes del [checklist 07](07_CHECKLIST_ARRANQUE_Y_RECEPCION.md): instrucciones/enlaces correctos no prueban conducta real.
+
+## Plantilla adaptable
+
+Usar los apartados pertinentes en la ubicación responsable; omitir campos ajenos con fundamento y conservar siempre el mínimo anterior.
+
 ## Identidad y fotografía
 
 | Campo | Valor |
@@ -71,8 +116,12 @@ Comandos, entorno, fecha, resultados exactos y limitaciones: [ ].
 - Trabajo autorizado: [ ].
 - Archivos afectados: [ ].
 - Criterio de aceptación: [ ].
-- Próxima acción exacta: [ ].
-- Decisión o autorización necesaria: [ ].
+- Próxima acción exacta, propósito y resultado/criterio: [ ].
+- Estado de esa acción: [AUTORIZADA / PROPUESTA / SUSPENDIDA / NO_APLICA].
+- Dato, aceptación exigida o autorización necesaria, responsable y condición de avance: [ ].
+- Continuidad comunicada al usuario y concordancia con roadmap/registro responsable: [sin duplicar el historial].
+
+La memoria conserva continuidad pero no sustituye conducirla en conversación: al entregar la unidad, informar el siguiente paso o condición y continuar si ya está autorizado. Durante pausa permanece suspendido; cierre no exige otra fase. Aplicar el [recorrido común](../02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md) proporcionalmente, no registrar cada mensaje.
 
 ## Cambios desde la fotografía anterior
 
@@ -146,7 +195,7 @@ La persistencia de contexto se realiza dentro de la autorización de escritura. 
 
 ## Selección metodológica y cambios
 
-Registro vigente de módulos/métodos y entregables acordados: [enlace, sin duplicar tabla]. Último cambio de selección y fundamento: [ ]. Alcance conservado y ampliación pendiente: [ ]. Resultados/evidencia reutilizables o invalidados: [ ]. Referencias afectadas y comprobación: [ ]. No reiniciar el proyecto por cambiar de módulo; documentar solo dentro del permiso de escritura.
+Kit/referencia utilizada y versión comprobada, condición local/publicada y fecha: [ ]. Selección comunicada al usuario: [ ]. Nombres/versiones declaradas y finalidad; materiales consultados frente a seleccionados/aplicados: [enlace al registro responsable, sin otra copia]. No inventar numeración ni adoptar cambios en otros proyectos. Registro vigente de módulos/métodos y entregables acordados: [enlace, sin duplicar tabla]. Último cambio de selección y fundamento: [ ]. Alcance conservado y ampliación pendiente: [ ]. Resultados/evidencia reutilizables o invalidados: [ ]. Referencias afectadas y comprobación: [ ]. No reiniciar el proyecto por cambiar de módulo; documentar solo dentro del permiso de escritura.
 
 ## Continuidad de aportes del usuario
 

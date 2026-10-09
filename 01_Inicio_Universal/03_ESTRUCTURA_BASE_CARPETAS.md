@@ -66,6 +66,8 @@ En `docs/05-decisiones/` ubicar o enlazar la guía de lectura, registro de fuent
 
 Revisar organización cuando se agregue una línea de trabajo, cambie la arquitectura o autorización, crezca el inventario de contenidos o se prepare pausa/traspaso. Comprobar enlaces y evitar expedientes paralelos para la misma materia. No mover originales por estética.
 
+La memoria es responsabilidad del proyecto completo, no una carpeta obligatoria. Identificar archivo/sección responsable y acceso desde la entrada según el [protocolo 04](04_MEMORIA_PERSISTENTE_PLANTILLA.md); incluirla en la primera propuesta de persistencia, sin duplicarla por módulo ni copiar todas las plantillas.
+
 ## Integración organizacional de módulos
 
 Los módulos del índice vigente incluyen una sección de organización documental. Sus árboles son extensiones candidatas de este esquema, no organizaciones que deban crearse en paralelo. La biblioteca del kit y las carpetas del proyecto cumplen funciones distintas.
@@ -119,6 +121,8 @@ Mantener el esquema vigente en una ubicación única acordada: README o plan org
 | Revisión / fecha / disparador | Esquema y árbol examinados | Hallazgo | Mantener o ajustar / fundamento | Alcance y referencias afectadas | Resultado / pendiente | Próxima revisión por hito o evento |
 |---|---|---|---|---|---|---|
 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+
+Al concluir la revisión, comunicar mantener o ajustar con fundamento y la siguiente acción concreta. Si los ajustes están autorizados, ejecutarlos; si amplían alcance, presentar ubicaciones/efectos y pedir esa decisión. No detener el encargo por registrar únicamente un próximo paso en la tabla. Aplicar el [recorrido común](../02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md), conservando pausa/cierre.
 
 Si se mantiene la estructura, registrar por qué sigue siendo adecuada. Si cambia, conservar correspondencia de rutas anteriores y vigentes cuando ayude a recuperar referencias. No ocultar pendientes de organización ni mover archivos solo para variar el árbol.
 

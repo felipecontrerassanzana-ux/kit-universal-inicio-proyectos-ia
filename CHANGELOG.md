@@ -1,5 +1,43 @@
 # Cambios del kit
 
+## 2026-10-08 — v2.5.18 — identificación clara de la metodología aplicada
+
+MK-033: kit por nombre/versión comprobada y condición local/publicada; módulos por nombre/versión propia/finalidad; métodos sin versión propia remiten al kit. Distinguir consultado, seleccionado y aplicado; comunicar selección inicial/cambios y conservarla en primera persistencia autorizada, sin repetir por respuesta ni inventar versiones. Iniciadores, núcleo, método común, acuerdo de módulos, README/manual y MP alineados. Migración v1.0.10; mantenimiento del kit declara su propia selección, sin ejecutar migración.
+
+Base local 659ac34; corrección/registro local dentro de autorización vigente. Publicación de 2.5.15–18 pendiente; no adopciones ni escrituras en proyectos usuarios. Test aportado cubre declaraciones de lectura/inventario, no primera persistencia ni recepción probada. Comprobaciones en MK-033.
+
+Comprobación MK-033, 2026-10-08: 254 enlaces locales con destino, bloques Markdown equilibrados, 16 originales SHA-256 íntegros y encabezados previos preservados; diferencias sin errores de espacios. Regla de identificación en cinco bloques copiables y AGENTS; matriz/MP/checklist concordantes y versiones locales kit 2.5.18/módulo 1.0.10 alineadas. Contraste editorial: método sin versión no recibe numeración inventada; módulo solo consultado no se etiqueta aplicado; núcleo suficiente no activa módulos; versión local no implica publicación/adopción en proyectos. No ejecución independiente del test ni escritura en expedientes usuarios. Commit local autorizado, publicación pendiente.
+
+## Publicación del lote 2.5.15–18 — 2026-10-08
+
+Felipe autoriza «hazla» en respuesta a subida pendiente. Rama identificacion-metodologica-2.5.18 subida y [PR13](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/13) abierta, base main d76aa544 y head 62b241774cdff986ce858f48eb66ecb3fdefea1d al abrir. Incluye cuatro commits metodológicos y 29 archivos Markdown. GitHub informa OPEN/MERGEABLE/CLEAN, sin checks automáticos configurados; no aceptación, recepción ni operación acreditadas. Integración de este lote en main pendiente.
+
+README, memoria y cabecera migratoria actualizados con publicación efectiva; el registro posterior se suma a la misma rama/PR. Verificación previa: 254 enlaces locales con destino, bloques equilibrados y diferencias sin errores de espacios. Cinco originales de estos registros preservados en Historico/ANTES_REGISTRO_PUBLICACION_2_5_18_2026-10-08/ con SHA-256. No código, Historico, logs ni proyectos usuarios incluidos; pausas/adopciones conservadas. El lote publicado no crea tag/release ni sustituye por sí solo la versión integrada en main.
+
+## 2026-10-08 — v2.5.17 — memoria conectada al flujo completo
+
+MK-032 autorizado: núcleo 04 establece protocolo obligatorio de primera persistencia, actualización ante cambios materiales, transiciones y recuperación desde fuentes. Archivo/sección responsable único, mínimo y guardado comprobable; permiso limitado no se amplía, solo lectura conserva persistencia pendiente. Regla en iniciadores/bloques y AGENTS, heredada por los seis módulos. Migración v1.0.9 con memoria propia del encargo coordinador, sin fusionar memorias/permisos originales. Comprobación del recorrido incluye documentos no editados; enlaces/huellas no acreditan coherencia. Manual y registros alineados; doce casos de contraste, sin afirmar ensayos de conducta realizados.
+
+Base 75a41e0; preparación/registro local autorizados. Evidencia aportada y revisión documental en solo lectura motivan cambios, sin diagnosticar causas internas del modelo. No migración ejecutada ni escritura/adopciones en proyectos. Versiones 2.5.15–17 pendientes de publicación. Comprobaciones finales en MK-032.
+
+Comprobación MK-032: 253 enlaces locales con destino, bloques equilibrados, 60 originales SHA-256 íntegros, cinco bloques copiables/AGENTS y seis módulos enlazados al protocolo; 29 documentos editados, encabezados anteriores conservados y diferencias sin errores de espacios. Contraste editorial de doce casos; no prueba real en otra IA ni ejecución técnica. Detalle y límites en registro/MP.
+
+## 2026-10-08 — v2.5.16 — conducción transversal entre fases
+
+MK-031 autorizado: continuidad comunicada en cada transición pertinente, con resultado/límites, siguiente acción concreta y condición de avance. Continuar dentro del permiso o pedir dato/decisión/alcance en la entrega, sin esperar «qué sigue». Método común/narrativa, 00, componentes 01–08, acuerdo común de módulos, seis README, iniciador migratorio v1.0.8, README/manual y registros alineados. Se corrige campo obligatorio general en 01, conservando adaptación final de instrucciones persistentes. Pausa/cierre, opinión, aceptación exigida y permisos por acción siguen independientes; no se activa toda la biblioteca.
+
+Base local bedb4e0 (2.5.15), veinticuatro originales preservados con SHA-256. Preparación/commit local autorizados; publicación de 2.5.15–16 pendiente. Respuestas de prueba aportadas y documentos coordinadores consultados en solo lectura; no ensayo independiente de todos los módulos/plataformas. No eliminar chat/carpeta ni modificar proyectos por corregir el kit.
+
+Comprobación documental MK-031, 2026-10-08: 233 enlaces locales con destino, bloques Markdown equilibrados, 24 originales SHA-256 íntegros y diferencias sin errores de espacios. Cinco bloques text copiables y plantilla AGENTS conservan la regla de transición; los seis módulos la enlazan/concretan. Secciones previas preservadas, manual conserva 21 secciones y módulo migratorio nueve pasos. Diez situaciones y seis ejemplos sectoriales contrastados editorialmente, sin prueba real del flujo corregido en otra sesión/proveedor ni ejecución de operaciones. Los 24 cambios son Markdown dentro del kit; no adopciones, eliminaciones ni escritura en proyectos usuarios.
+
+## 2026-10-08 — v2.5.15 — recepción conducida por el iniciador
+
+MK-030, autorizado por Felipe: activación por ruta equivalente al bloque copiado cuando se pide aplicar; lectura sola no amplía encargo. Iniciador migratorio v1.0.7 con secuencia numerada autónoma, campos progresivos, propósito declarado independiente de carpeta vacía, universo autorizado separado y recuperación de truncamientos requeridos. Regla común, entrada 00, componente 06, README y manual alineados. No exigir aplicación de destino para inventario neutral ni repetir recepción de cada proyecto desde el coordinador.
+
+Diez originales preservados; base main local d76aa544958185802374b552ad5689842333ac84. Preparación local y commit dentro de autorización de mantenimiento; publicación de esta versión pendiente. Se contrastan reglas editorialmente, no recepción real en otra sesión. No cambios en proyectos usuarios, eliminación de carpetas, transferencias, instalación ni retomas.
+
+Comprobación documental MK-030, 2026-10-08: 218 enlaces locales con destino, bloques Markdown equilibrados, diez originales SHA-256 íntegros y diferencias sin errores de espacios. Condiciones operativas dentro del bloque copiable comprobadas; manual conserva 21 secciones y módulo nueve pasos principales. Versiones y estados local/publicado contrastados. Ocho casos revisados editorialmente, sin ejecución de recepción en otra IA, comprobación visual ni cambios en proyectos usuarios. La respuesta aportada motiva el ajuste, no prueba por sí sola la causa ni el resultado de la corrección.
+
 ## 2026-10-08 — v2.5.14 — consolidación documental delimitada
 
 Cierre de revisión MK-020–029 por cobertura explícita; estados de elaboración/comprobación/aceptación/entrega dentro de 00, ambos bloques 01 y AGENTS, matriz 02 alineada. Relación de módulo migratorio v1.0.6 con corte actual aclarada, sin cambio de modelo. Cartera consolidada con pendientes y responsables: recepción real/publicación/adopciones independientes. Diez originales preservados; base local ba7b18d, commit local autorizado, publicación pendiente. No auditoría universal, validación humana, operación o migración ejecutada.

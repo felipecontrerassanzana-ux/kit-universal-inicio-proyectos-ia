@@ -1,6 +1,6 @@
 # Manual de usuario del Kit Universal de Inicio de Proyectos con IA
 
-Versión del kit 2.5.14 · 2026-10-08. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
+Versión del kit 2.5.18 · 2026-10-08. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
 
 ## Qué función cumple cada participante
 
@@ -16,7 +16,7 @@ En recepción nueva sin propósito, la revisión es breve antes de preguntar. Co
 
 ## Comenzar con una idea todavía abierta
 
-Abre [el iniciador](00_INICIADOR_PARA_ORQUESTADOR.md), reemplaza rutas y copia el bloque. Si no sabes aún qué construir, indícalo. Ante propósito desconocido, la IA debe preguntar brevemente antes de presentar un árbol o expediente.
+Abre [el iniciador](00_INICIADOR_PARA_ORQUESTADOR.md), reemplaza rutas y copia el bloque, o pide «Lee íntegramente este archivo y aplica sus instrucciones para comenzar» e indica los datos conocidos. La IA conduce las referencias requeridas sin que debas recordarlas. Pedir únicamente lectura no activa el proceso por sí solo. Si no sabes aún qué construir, indícalo. Ante propósito desconocido, la IA debe preguntar brevemente antes de presentar un árbol o expediente.
 
 Ejemplo para explorar:
 
@@ -50,6 +50,8 @@ Cuando estén disponibles, indica:
 4. Modalidad: conversar, investigar, documentar o ejecutar.
 5. Límites: acciones, cuentas, datos o espacios excluidos.
 6. Resultado y verificación: qué entregar y cómo comprobarlo.
+
+No es obligatorio rellenar cada campo del iniciador. La IA reutiliza datos explícitos y fuentes autorizadas; no deduce permisos desde nombres o ubicación. Debe recuperar lecturas truncadas necesarias cuando tenga acceso y declarar lo que siga inaccesible. Una carpeta vacía no invalida un objetivo ya explicado.
 
 Puedes dejar datos como pendientes. La IA debe preguntar solo los que bloqueen el siguiente paso, no transformar cada solicitud en un cuestionario completo.
 
@@ -91,6 +93,8 @@ Un módulo aporta un método, no una lista de tareas obligatorias. Pide que la I
 
 Si el proyecto cambia, puede proponer otro módulo y explicar qué afecta. La incorporación no debe reiniciar el proyecto, duplicar memoria ni crear todas sus carpetas. El trabajo pequeño puede utilizar secciones existentes; la organización crece cuando la información lo necesita. Solo son obligatorios los criterios acordados y los controles que correspondan al trabajo autorizado.
 
+La IA informa qué kit y versión comprobada utiliza y qué módulos selecciona/aplica por nombre, versión declarada y finalidad; métodos sin versión propia remiten al kit. Consultar no equivale a aplicar. Debe comunicarlo al establecer/cambiar selección y conservarlo en la MP autorizada, sin exigir que lo preguntes ni repetirlo en cada respuesta.
+
 ## Organización sin perder control
 
 La estructura de carpetas pertenece al proyecto, no se copia íntegramente del kit. Pide árbol propio, función de espacios y distinción entre existente, necesario ahora y previsto. Una vez aprobado el alcance, la creación puede ser progresiva.
@@ -113,7 +117,9 @@ La memoria persistente (MP) debe conservar fundamentos, cambios, pendientes y co
 
 La escritura de memoria también necesita estar dentro del alcance. Si solo se pidió opinión sin archivos, la IA no debe registrar automáticamente esa idea como decisión. Cuando la documentación esté autorizada, puede persistir lo discutido manteniendo estados: candidato, propuesta, aprobado o pendiente.
 
-Solicita antes de pausar o cambiar de sesión una revisión de documentos de entrada, decisiones, roadmap y ubicaciones reales. El próximo paso propuesto no debe aparecer como ya ejecutado.
+La IA debe incluir memoria en primera propuesta de escritura y comprobarla en esa unidad autorizada, sin esperar que la pidas. Una sección explícita en plan/índice puede bastar; módulos reutilizan MP única y coordinador conserva corte propio con originales enlazados según el [protocolo 04](01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md).
+
+Antes de cambiar fase, pausar o entregar, la IA actualiza el corte material dentro del permiso y comprueba documentos afectados, incluso no editados. Si falta autorización/guardado comprobado, informa continuidad pendiente y efecto. Tras compresión/nueva sesión relee fuentes responsables sin depender solo del chat. El próximo paso propuesto no debe aparecer como ya ejecutado.
 
 ## Revisar estados y, cuando corresponda, un traspaso
 
@@ -155,6 +161,8 @@ La aceptación se comprueba contra lo acordado. Un código de diagrama no demues
 Pide separar contenido producido, comprobaciones realizadas, resultados y límites. Abrir un archivo no acredita revisión visual; contar enlaces no prueba coherencia; una simulación no demuestra funcionamiento real. Las afirmaciones deben reflejar el método y entorno de evidencia.
 
 Para recursos técnicos, exige versión, requisitos y pruebas proporcionales. La biblioteca incluye una referencia Windows opcional; no ejecutarla por el solo hecho de encontrarla en el kit.
+
+Al recibir cada resultado, la IA debe explicar el siguiente paso pertinente y formular la pregunta necesaria para avanzar, sin esperar que preguntes «qué sigue». Si la acción ya está autorizada y no tiene impedimentos, debe continuar dentro del encargo; no pedir permiso por cada archivo. Si cambia alcance o requiere una decisión reservada, debe presentar acción, propósito, ubicaciones y criterio antes de solicitarla. Esto vale durante todo el recorrido, no solo al inicio. Pausa, cierre y conversación acotada no obligan a iniciar otras fases ni a aceptar cada paso; véase el [recorrido común](02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md).
 
 ## Qué hacer si la IA se adelanta
 

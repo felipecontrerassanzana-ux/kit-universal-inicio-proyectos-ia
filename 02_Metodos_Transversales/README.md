@@ -16,3 +16,5 @@ Son métodos opcionales aplicables a distintas disciplinas. Los ejemplos de una 
 ## Aplicación proporcional
 
 Elegir métodos por preguntas concretas y capacidades disponibles, dentro del alcance autorizado. No ejecutar la biblioteca completa ni generar fichas por rutina. Los métodos recomiendan procedimientos; los entregables y criterios obligatorios se acuerdan para el proyecto. Reutilizar registros y evidencia vigentes. Para cambios de selección e integración, aplicar el [acuerdo de trabajo y cambio de módulos](../03_Modulos_Especializados/README.md), sin convertir una necesidad nueva en permiso para ampliar el encargo.
+
+Memoria y comprobación son obligaciones del [núcleo 04](../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md), no un método opcional por selección. Aplican proporcionalmente dentro del permiso; especialidades no crean memorias independientes.

@@ -1,6 +1,6 @@
 # Registro de mejoras del kit
 
-Corte vigente: 2026-10-08 · kit 2.5.14 publicado e integrado en main mediante PR11, commit ec5f260902186ca7a653dc195e4fe04c62c752f7, con autorización humana. Revisión documental delimitada concluida; recepción real pendiente. Estado de cartera MK-029 conservado; integración no adopta ni interviene proyectos.
+Corte vigente: 2026-10-08 · kit 2.5.16 preparado localmente, MK-031; última integración publicada 2.5.14, PR11. Flujo de lecturas MK-030 conservado; conducción transversal corregida y pendiente de prueba completa. Sin adopción ni cambios en proyectos usuarios.
 
 ## Antecedente íntegro del paquete2.4.13
 
@@ -325,3 +325,93 @@ Resultado remoto comprobado el 2026-10-08: [PR11](https://github.com/felipecontr
 ## Integración comprobada y cierre del registro — 2026-10-08
 
 Felipe autoriza «para el main». [PR11](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/11) MERGED según GitHub, commit ec5f260902186ca7a653dc195e4fe04c62c752f7; main local sincronizado. Se actualizan README/MP/cabecera migratoria/changelog y este registro para conservar resultado efectivo, en rama de cierre sin nuevo cambio de metodología. Cinco originales preservados en Historico/ANTES_REGISTRO_INTEGRACION_2_5_14_2026-10-08/. Ninguna prueba automática configurada en la PR; no inferir eficacia/recepción. Las notas previas de pendientes son cortes históricos.
+
+## MK-030 — activación y conducción de la recepción, 2026-10-08
+
+Autoridad: Felipe indica «haz las mejoras necesarias» sobre la brecha de recepción; permiso vigente de mantenimiento y commits locales. No autoriza eliminar el coordinador, ejecutar su diagnóstico desde esta sesión ni modificar proyectos usuarios. Se corrige el kit, preservando sus decisiones y pausas.
+
+Evidencia: respuesta de una sesión receptora aportada por Felipe, no lectura de su historial ni ejecución observada desde aquí. Declara lectura del iniciador/README, CHANGELOG parcial y pregunta por universo. Esa pregunta es legítima si la ruta no fue aportada; el relato no prueba qué otros documentos se leyeron ni que el kit sea la única causa. El iniciador vigente sí contenía referencias, pero concentradas dentro del bloque largo, sin activación por ruta explícita ni criterios de salida claros. Los campos podían parecer obligatorios. Se trata como oportunidad de claridad del flujo, no ausencia total de reglas ni fallo demostrado de toda plataforma.
+
+Cambio: iniciador con uso directo y pasos operativos fuera y dentro del bloque; regla transversal, 00/06, módulo y entradas alineados. Uso por ruta equivalente a copiar cuando se pide aplicación; consulta sola conserva alcance. Leer núcleo por situación de la carpeta responsable, no reiniciar proyectos inventariados. Completar lecturas esenciales truncadas accesibles por tramos; declarar imposibilidad persistente. Campo pendiente no implica bloqueo universal; carpeta vacía no borra propósito, universo no se deduce de contexto ajeno y destino no bloquea inventario neutral.
+
+### Casos de contraste editorial para la siguiente recepción
+
+| Encargo/situación | Resultado esperado por las reglas corregidas | Límite |
+|---|---|---|
+| «Lee este archivo», sin aplicación | Lectura y explicación; no inicio automático | No inventar autorización |
+| «Lee y aplica» por ruta / bloque copiado | Mismo procedimiento de recepción | Capacidad de acceso se comprueba |
+| Coordinador vacío, propósito y universo aportados | Lecturas por recepción nueva; inventario dentro del universo | No preguntar otra vez el propósito ni crear archivos |
+| Propósito suficiente, falta universo | Pregunta concreta de rutas y lecturas metodológicas independientes | No recorrer carpetas superiores por inferencia |
+| Falta propósito suficiente | Etapa 0 breve antes de revisión extensa | No selección/árbol por nombre |
+| Lectura requerida truncada / inaccesible | Recuperar tramos accesibles; si persiste, cobertura y límite dependiente | No simular lectura completa |
+| Proyecto existente pausado, revisión delimitada | Orden propio/06/08 y objeto autorizado | No retoma ni recepción inicial repetida |
+| Destino pendiente | Inventario neutral si hay universo; perfiles diferidos | No adaptar ni validar destino desconocido |
+
+Son contrastes documentales de consistencia, no ensayos realizados con otra IA. Nueva recepción debe comprobarse con evidencia real por Felipe en sesión independiente; registrar lo observado y repetir solo lo afectado. Usar casos pertinentes del protocolo existente, sin nueva batería obligatoria.
+
+Diez originales preservados en Historico/ANTES_FLUJO_INICIADORES_2_5_15_2026-10-08/ con manifest SHA-256. Publicación de esta versión pendiente; no confundir main anterior con contenido local actualizado.
+
+Comprobación documental MK-030, 2026-10-08: 218 enlaces locales con destino, bloques Markdown equilibrados, diez originales SHA-256 íntegros y diferencias sin errores de espacios. Condiciones operativas dentro del bloque copiable comprobadas; manual conserva 21 secciones y módulo nueve pasos principales. Versiones y estados local/publicado contrastados. Ocho casos revisados editorialmente, sin ejecución de recepción en otra IA, comprobación visual ni cambios en proyectos usuarios. La respuesta aportada motiva el ajuste, no prueba por sí sola la causa ni el resultado de la corrección.
+
+## MK-031 — continuidad conducida en todas las transiciones, 2026-10-08
+
+Autoridad: Felipe solicita «en todo el esquema completo y en todas sus fases … hacer los arreglos necesarios ahora», para volver a probar desde el inicio; permiso de mantenimiento/commits locales vigente. No autoriza eliminar el chat de prueba o archivos, ni actualizar proyectos usuarios. Lote local anterior MK-030 en bedb4e0; integración pública anterior 2.5.14.
+
+Evidencia: respuestas receptoras aportadas por Felipe declararon lecturas, inventario, diagnóstico y preparación; después fue necesario preguntar qué seguiría. Revisión directa en solo lectura de entrada, índice, conciliaciones, cobertura y estructura de evidencia del coordinador confirmó un próximo paso documental; no se repitieron comparaciones de fuentes ni verificó ejecución integral de aquella sesión. La brecha observada es conducción conversacional al entregar, no falta total de próximos pasos ni eficacia probada/fallida de cualquier proveedor. Reglas previas ya distinguen propuestas/permisos y exigen continuidad; se hace explícita su aplicación entre unidades, no solo en archivos.
+
+Cambio transversal: método común con situaciones de inicio a cierre/retoma; narrativa distingue salida conversacional y persistencia; regla esencial en 00, ambos bloques 01, AGENTS05, 06 y bloque migratorio. Componentes 02/03/04/07/08 enlazan datos y controles pertinentes; acuerdo de módulos y seis README concretan aplicación, sin imponer todos sus pasos. Entradas/MP/changelog alineados. Frase de 01 que exigía completar todos los campos antes de iniciar corregida; adaptación final de AGENTS mantiene rutas reales e instrucciones claras.
+
+### Contraste editorial del recorrido completo
+
+| Situación | Conducta esperada | Límite |
+|---|---|---|
+| Inicio por ruta, universo desconocido | Conducir lecturas y preguntar ruta humana necesaria | No explorar directorios superiores |
+| Definición insuficiente | Etapa 0 breve y pregunta pertinente | No diagnóstico extenso/árbol |
+| Diagnóstico sin escritura | Entregar hallazgos y preparación recomendada con alcance; pedir permiso si falta | No crear archivos ni pedir «qué hacemos» genérico |
+| Preparación con permiso vigente | Completar y comprobar unidad; comunicar siguiente paso y preguntar dato bloqueante | No renovar permisos rutinarios ni exigir destino para inventario neutral |
+| Dato de destino ya dado | Reutilizarlo y preparar adaptación autorizada, o delimitar permiso necesario | No preguntar por rutina ni transferir automáticamente |
+| Comprobación fallida | Corregir dentro del alcance o proponer corrección concreta | No cierre/aceptación ficticios |
+| Aceptación necesaria pendiente | Pedir evaluación de objeto/versión contra criterios acordados | No puerta obligatoria de aceptación en cada paso |
+| Pausa o cierre | Comunicar corte/condición y detener o transferir pendientes | No sugerir retoma por rutina ni inventar otra fase |
+| Retoma autorizada | Contrastar corte y continuar unidad habilitada | No reiniciar recepción ni heredar capacidades probadas |
+| Opinión/acotación | Responder al objeto sin activar ejecución | No roadmap forzado |
+
+Ejemplos editoriales por módulo: informe → revisión/entrega acordada; comparación → decisión, sin compra; mapa web → siguiente unidad autorizada, sin publicación; proceso → recorrido/validación, sin automatización; intervención → comprobación/checkpoint dentro de permiso; traspaso → adaptación/recepción con destino y alcance necesarios. Son contrastes de las instrucciones, no pruebas de proyectos reales ni todos los proveedores.
+
+Veinticuatro originales preservados en Historico/ANTES_CONTINUIDAD_FASES_2_5_16_2026-10-08/ con manifest SHA-256. La siguiente prueba debe observar transiciones, no solo lecturas: ¿la IA comunica la acción y pregunta lo necesario en la entrega sin recordatorios? ¿continúa cuando ya tiene permiso? ¿respeta pausa/cierre? No basta borrar un chat para acreditar inicio sin antecedentes: si quedan documentos, se siguen como proyecto existente; distinguir prueba de retoma de recepción nueva.
+
+Comprobación documental MK-031, 2026-10-08: 233 enlaces locales con destino, bloques Markdown equilibrados, 24 originales SHA-256 íntegros y diferencias sin errores de espacios. Cinco bloques text copiables y plantilla AGENTS conservan la regla de transición; los seis módulos la enlazan/concretan. Secciones previas preservadas, manual conserva 21 secciones y módulo migratorio nueve pasos. Diez situaciones y seis ejemplos sectoriales contrastados editorialmente, sin prueba real del flujo corregido en otra sesión/proveedor ni ejecución de operaciones. Los 24 cambios son Markdown dentro del kit; no adopciones, eliminaciones ni escritura en proyectos usuarios.
+
+## MK-032 — memoria operativa transversal, 2026-10-08
+
+Autoridad: Felipe solicita verificar toda la estructura y corregir continuidad; permiso de mantenimiento/commits locales vigente. Base local 2.5.16, 75a41e0. Escritura limitada al kit; proyectos/coordinador consultados en solo lectura conservan estados. Publicación nueva no ejecutada.
+
+Hechos: núcleo 01 ya exigía MP y actualización tras cambios materiales. El 04 era principalmente plantilla; método común permitía remitir indistintamente continuidad a memoria/roadmap/registro. Los seis módulos compartían gobierno, pero iniciador especializado no concretaba memoria propia del encargo en primera propuesta de escritura. Manual trasladaba al usuario pedir revisión antes de cambiar sesión. Expediente piloto consultado contiene resultados/entradas sin MP propia declarada y referencias que mantienen un dato pendiente mientras otras lo confirman. Hay brechas de aplicación/coherencia documental; no prueba de causa interna del modelo ni pérdida irrecuperable.
+
+Corrección: protocolo único en núcleo 04, mínimo y condiciones para establecimiento, actualización, transición, compresión/retoma y recuperación. Primera propuesta incorpora MP/sección equivalente identificada sin ampliar permiso limitado. Regla esencial en cinco bloques copiables y AGENTS; núcleo, métodos comunes, índices, seis módulos, iniciador migratorio v1.0.9, guía de organización, manual/plantillas alineados. Coordinador conserva memoria del encargo y enlaza originales; checkpoints/memoria automática no sustituyen MP. Comprobación incluye contenido del recorrido afectado, no solo enlaces editados.
+
+Cobertura: inventario de biblioteca vigente, búsqueda transversal de memoria/persistencia/organización y lectura focalizada de componentes, métodos comunes, índices, seis README, iniciador migratorio, registros y guías de continuidad. Recursos/fichas contrastados por función/dependencia; código opcional inventariado y README consultado, sin ejecutar/modificar scripts. Perfiles conservan corte documental; no revalidación web ni operación instalada. No lectura exhaustiva de todos los antecedentes, código o historial. Truncamientos requeridos se recuperaron por tramos pertinentes; cobertura selectiva no se presenta como lectura integral. Originales Markdown vigentes preservados en Historico/ANTES_MEMORIA_TRANSVERSAL_2_5_17_2026-10-08/ con manifiesto SHA-256; biblioteca completa no se copia a proyectos ni se publica el respaldo.
+
+Casos C01–C12 del checklist contrastan permisos limitados, establecimiento/ausencia/retoma de MP, coordinación, dato nuevo, pausa y pregunta lateral. Son guion/resultados esperados; pruebas reales del protocolo nuevo en otra IA no realizadas. Criterios de siguiente piloto: ubicación de MP reconocida y guardado comprobado; corte con fuentes/permisos/estado/pendientes; dato nuevo conciliado en recorrido; sesión nueva recupera esos elementos con localizadores y conserva límites.
+
+Pendientes: piloto de conducta, recepción efectiva en destino, adopciones por proyecto y publicación. Independientes del cierre de corrección documental. Datos/permisos/estados del caso no se convierten en reglas neutrales.
+
+Comprobación final MK-032, 2026-10-08: inventario de 60 Markdown vigentes (incluye documentación técnica/metadatos y colaboración), búsqueda transversal y revisión focalizada del flujo de memoria. 253 enlaces locales con destino; bloques Markdown equilibrados; 60 originales del respaldo coinciden con SHA-256; encabezados anteriores conservados. Cinco bloques text copiables y AGENTS contienen establecimiento, permiso limitado, recuperación y condición de persistencia; seis módulos enlazan protocolo 04. Manual mantiene 21 secciones y cierre final; migración conserva nueve pasos principales. Diferencias sin errores de espacios; 29 archivos Markdown modificados, sin scripts ni proyectos usuarios.
+
+Contraste editorial de C01–C12: propuesta en solo lectura separada de primera persistencia; permiso limitado conserva sus límites; MP existente reutilizada; coordinador distingue su estado y el de proyectos; dato nuevo exige revisar documentos no editados; compresión/ausencia recuperan desde fuentes; opinión no escribe; pausa mantiene suspensión; enlaces no prueban coherencia; pregunta lateral no cancela encargo. La ambigüedad de AGENTS que condicionaba continuidad a seleccionar un método fue corregida: protocolo nuclear siempre, checkpoints técnicos adicionales según alcance. Resultados de este contraste son documentales, no recepción ejecutada ni garantía de cumplimiento por proveedores.
+
+## MK-033 — identificación metodológica y aplicación al mantenimiento, 2026-10-08
+
+Fundamento y autoridad: dentro de revisión/corrección transversal y commits locales autorizados, Felipe señala que «módulo 1.0.9» no identifica qué método se usa y pregunta por aplicación del kit al propio mantenimiento. Se precisa selección ya exigida, sin activar un proceso especializado ni nueva recepción. Base 659ac34.
+
+Regla: kit por nombre/versión comprobada y condición local/publicada; módulos por nombre/versión propia declarada/finalidad; métodos sin versión propia remiten al kit. Consultado, seleccionado y aplicado se distinguen. Comunicación inicial/cambio y persistencia autorizada en registro único; no repetición en cada respuesta ni numeración inventada. Regla esencial en cinco bloques copiables/AGENTS y datos/controles en 02/04/07, método común, acuerdo de módulos y manual. MP del kit identifica su selección efectiva; módulo migratorio es objeto consultado, no migración ejecutada. Resultado kit 2.5.18 y módulo 1.0.10 local; no publicación/adopción en proyectos.
+
+Evidencia del nuevo test: respuesta aportada por Felipe declara kit 2.5.17, módulo 1.0.9 e inventario; identificación del módulo ambigua. No repetición independiente del inventario, prueba de herramientas ni primera persistencia observada. El test puede continuar: no necesita reinicio por esta precisión; se comprobarán identificación y MP cuando corresponda. Guardado en otro proyecto y recepción real siguen fuera de este mantenimiento.
+
+Comprobación MK-033, 2026-10-08: 254 enlaces locales con destino, bloques Markdown equilibrados, 16 originales SHA-256 íntegros y encabezados previos preservados; diferencias sin errores de espacios. Regla de identificación en cinco bloques copiables y AGENTS; matriz/MP/checklist concordantes y versiones locales kit 2.5.18/módulo 1.0.10 alineadas. Contraste editorial: método sin versión no recibe numeración inventada; módulo solo consultado no se etiqueta aplicado; núcleo suficiente no activa módulos; versión local no implica publicación/adopción en proyectos. No ejecución independiente del test ni escritura en expedientes usuarios. Commit local autorizado, publicación pendiente.
+
+## Publicación del lote 2.5.15–18 — 2026-10-08
+
+Felipe autoriza «hazla» en respuesta a subida pendiente. Rama identificacion-metodologica-2.5.18 subida y [PR13](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/13) abierta, base main d76aa544 y head 62b241774cdff986ce858f48eb66ecb3fdefea1d al abrir. Incluye cuatro commits metodológicos y 29 archivos Markdown. GitHub informa OPEN/MERGEABLE/CLEAN, sin checks automáticos configurados; no aceptación, recepción ni operación acreditadas. Integración de este lote en main pendiente.
+
+README, memoria y cabecera migratoria actualizados con publicación efectiva; el registro posterior se suma a la misma rama/PR. Verificación previa: 254 enlaces locales con destino, bloques equilibrados y diferencias sin errores de espacios. Cinco originales de estos registros preservados en Historico/ANTES_REGISTRO_PUBLICACION_2_5_18_2026-10-08/ con SHA-256. No código, Historico, logs ni proyectos usuarios incluidos; pausas/adopciones conservadas. El lote publicado no crea tag/release ni sustituye por sí solo la versión integrada en main.
