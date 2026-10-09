@@ -6,7 +6,7 @@ El kit ayuda a convertir una idea o una carpeta de antecedentes en un proyecto d
 
 Se puede utilizar en trabajos documentales, investigaciones, evaluación de soluciones, sitios y portales, análisis de procesos e intervenciones técnicas. Cada proyecto selecciona las herramientas que necesita; la metodología no obliga a usar una tecnología, una plataforma ni todos los módulos.
 
-**Versión metodológica: 2.5.19 · Fecha: 2026-10-08 · Repositorio privado.**
+**Versión metodológica: 2.5.20 · Fecha: 2026-10-09 · Repositorio privado.**
 
 [Manual de usuario](MANUAL_USUARIO.md) · [Comenzar un proyecto](00_INICIADOR_PARA_ORQUESTADOR.md) · [Elegir módulos](03_Modulos_Especializados/README.md) · [Ver plantillas](04_Recursos_Reutilizables/Plantillas/README.md) · [Consultar cambios](CHANGELOG.md)
 
@@ -175,7 +175,7 @@ Si se solicita pausa, registrar trabajo terminado y parcial, límites, pendiente
 - **Biblioteca completa:** mantener el árbol de componentes vigentes y sus rutas relativas. No hace falta incluir respaldos locales.
 - **Paquete seleccionado:** incluir núcleo, módulos elegidos y todas sus dependencias. Adaptar el índice para no apuntar a módulos ausentes y comprobar enlaces.
 
-Actualizar esta biblioteca no actualiza automáticamente proyectos ya iniciados. Cada uno evalúa si adopta los cambios y registra su alcance.
+Actualizar esta biblioteca no actualiza automáticamente proyectos ya iniciados. Cada uno evalúa si adopta los cambios y registra su alcance. La adopción autorizada incluye contraste de impactos, conciliación y comprobación de requisitos sobre documentos finales, según el [control nuclear 04](01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md); registrar versión no acredita aplicación. Kit 2.5.20 local en preparación; publicación e integración pendientes de evidencia Git.
 
 ## Estado, colaboración y derechos
 

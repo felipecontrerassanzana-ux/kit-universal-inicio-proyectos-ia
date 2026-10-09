@@ -1,6 +1,6 @@
 # Manual de usuario del Kit Universal de Inicio de Proyectos con IA
 
-Versión del kit 2.5.19 · 2026-10-08. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
+Versión del kit 2.5.20 · 2026-10-09. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
 
 ## Qué función cumple cada participante
 
@@ -162,7 +162,11 @@ La aceptación se comprueba contra lo acordado. Un código de diagrama no demues
 
 ## Comprobar una entrega
 
+Al adoptar una actualización, la IA debe revisar su efecto sobre documentos existentes, corregir dentro del permiso y comprobar el resultado. Cambiar la versión no basta. Mantener pausas y decisiones aprobadas; registrar requisitos, documentos, comprobación, evidencia y resultado en memoria o gobierno existente.
+
 Pide separar contenido producido, comprobaciones realizadas, resultados y límites. Abrir un archivo no acredita revisión visual; contar enlaces no prueba coherencia; una simulación no demuestra funcionamiento real. Las afirmaciones deben reflejar el método y entorno de evidencia.
+
+Pide justificar los controles importantes con requisito, documento/sección, comprobación, evidencia y resultado. Si aparece un cierre incorrecto, debe rectificarse conservando su historia. En recepción de otra IA, el guion que recibirá no debe incluir las soluciones particulares reservadas al evaluador.
 
 Para recursos técnicos, exige versión, requisitos y pruebas proporcionales. La biblioteca incluye una referencia Windows opcional; no ejecutarla por el solo hecho de encontrarla en el kit.
 

@@ -33,6 +33,16 @@ Enlazar registros responsables sin reproducirlos como otras copias editables. MP
 4. Releer estado final: comparar contenido, versión, autoridad, permisos, pendientes y próximo paso, además de rutas. Registrar cobertura, resultados y discrepancias en gobierno existente. Si faltan escrituras necesarias, explicar efecto y pedir solo esa ampliación; limitar la conclusión dependiente sin declarar coherencia completa ni detener unidades independientes.
 5. Entregar ubicación del corte y siguiente acción compatible en conversación; continuar si autorizada/no bloqueada. Responder una pregunta lateral y seguir el encargo vigente, salvo pausa, cancelación o dependencia real. Aceptación, pausa y cierre conservan sus condiciones.
 
+### Control de aplicación y cierre con evidencia
+
+Adoptar una versión registra una referencia; no demuestra que sus reglas estén aplicadas. Ante adopción autorizada, cambio material o cierre de unidad, identificar requisitos pertinentes del núcleo, métodos, módulos y criterios acordados. Contrastar su aplicación en los artefactos finales y documentos que repitan el dato, aunque no se hayan editado. No auditar toda la biblioteca ni registrar cada mensaje.
+
+Conservar en la MP o registro de comprobaciones ya responsable un contraste proporcional, en tabla o texto equivalente: **requisito y localizador → artefacto/versión y sección → comprobación realizada → evidencia localizada → resultado y efecto**. Una casilla marcada, una declaración de relectura o una cifra de enlaces no sustituyen esa evidencia. Puede agrupar requisitos con la misma comprobación; no exige otro archivo ni guardar razonamiento interno, sino justificaciones y resultados verificables.
+
+Resultados: **COMPROBADO**, **INCUMPLIDO**, **NO_COMPROBADO** o **NO_APLICA** con fundamento. Una falta esencial impide cerrar el objeto dependiente. Corregir dentro del permiso y comprobar de nuevo sobre el estado final; sin permiso o acceso, conservar pendiente, responsable/condición y efecto. Mantener pruebas válidas y continuar unidades independientes autorizadas. Elaborado, comprobado, aceptado y entregado conservan sus condiciones separadas.
+
+Incluir organización declarada frente a archivos reales, ubicación de la MP y recorrido de lectura; estados, versiones, permisos y próxima acción frente a sus fuentes; y condiciones particulares de los resultados seleccionados. Existencia de destinos, coherencia de contenido, revisión visual y operación se registran por separado. Si se detecta un cierre demasiado amplio, añadir una corrección fechada y delimitar el corte vigente, preservando el anterior y los controles que siguen válidos.
+
 ### Coordinación, herramientas y recuperación
 
 Coordinador autorizado conserva memoria de su propio encargo: universo/selección, cobertura, permisos de coordinación, resultados, dependencias y siguiente paso. Enlaza MP/cortes originales por proyecto sin fusionarlos ni heredar permisos. Revisar un proyecto existente no exige coordinador ni otra MP.
