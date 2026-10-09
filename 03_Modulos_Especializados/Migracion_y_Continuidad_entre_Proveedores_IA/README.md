@@ -1,6 +1,6 @@
 # Migración y continuidad entre proveedores de IA
 
-Módulo opcional · v1.1.0 · 2026-10-08 · kit 2.5.19 publicado e integrado en main mediante [PR15](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/15), commit 4628c22; MK-034. Refuerzo compatible de revisión, entrada fundamentada y recepción por proyecto; no exige rehacer paquetes válidos. Base publicada e integrada: kit 2.5.18 / módulo v1.0.10 mediante [PR13](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/13). Preparación documental no acredita recepción ejecutada ni eficacia validada.
+Módulo opcional · v1.1.1 · 2026-10-09 · kit 2.5.20 local en preparación, MK-035. Precisa controles de preparación y cierre, sin cambiar permisos ni invalidar entradas válidas. Antecedente publicado e integrado: kit 2.5.19 / módulo v1.1.0, PR15 y registro PR16. Recepción real y adopción por proyecto independientes.
 
 ## Activación y relación con el núcleo
 
@@ -188,6 +188,14 @@ Cobertura de archivos/enlaces/huellas, adaptación documental, recepción real y
 Usar los casos pertinentes del [protocolo MIG-T01–12](BASE_CONOCIMIENTO_PLATAFORMAS.md), sin duplicar otra batería ni activar todos. Antes de recepción, acordar aplicación/modalidad, corte, acciones permitidas, criterios necesarios y quién aceptará. Preparar respuestas esperadas con localizadores en las fuentes, sin insertar las respuestas en el guion que recibirá la IA. Incluir solo escenarios que reduzcan incertidumbre; pueden combinarse fuente en anexo (MIG-T03), pausa/autoridad (MIG-T04) y pérdida de contexto (MIG-T08), además de lectura parcial cuando sea pertinente.
 
 Registrar por proyecto/objeto y criterio: respuesta observada, fuente/localizador usado, diferencia frente a lo esperado, efecto, corrección y nueva comprobación necesaria. Si la respuesta solo repite la entrada y no localiza el fundamento necesario en su fuente, ese criterio permanece sin comprobar. No sustituir observación por puntuación global ni considerar «entendido» como recepción. Fallar un criterio esencial impide aceptar el objeto correspondiente; registrar qué recepción parcial sí quedó comprobada. Pruebas de escritura, comandos o restauración conservan su alcance separado. Si el destino no está disponible, cerrar solo preparación documental cuando cumpla lo acordado y mantener recepción real pendiente.
+
+### Separación comprobada del material del receptor
+
+Preparar dos funciones diferenciadas: guion del receptor (alcance, permisos, fuentes autorizadas, preguntas y criterios) y control del evaluador (respuestas esperadas, localizadores y comparación con lo observado). Reutilizar ubicaciones existentes; no obliga a dos archivos. Si comparten documento, delimitar el bloque realmente entregable y no enviar el documento completo con soluciones. Una etiqueta «solo evaluador» no evita exposición si se comparte todo el archivo o una carpeta accesible que lo contiene.
+
+Antes de marcar el guion listo, revisar todo el material previsto para esa prueba y sus accesos: las respuestas particulares no deben estar expuestas al receptor. Las fuentes originales y entradas legítimas siguen accesibles y responsables; no ocultar las reglas de pausa, permisos o seguridad para convertirlas en preguntas. Pedir que el receptor justifique desde las fuentes, no penalizar conocer instrucciones necesarias. Registrar este control, organización real y recorrido de lectura mediante el núcleo 04/07. Guion redactado sin esta comprobación queda elaborado, no comprobado para prueba; recepción sigue pendiente.
+
+Ejemplo sintético: el receptor recibe «localiza el estado vigente y explica su fundamento» y fuentes autorizadas. El evaluador conserva aparte la decisión/localizador y la diferencia esperada frente a un corte anterior. Si el guion ya proporciona esa solución, corregirlo antes de la prueba; no declarar comprensión a partir de su repetición.
 
 ### Guion neutral para el piloto
 

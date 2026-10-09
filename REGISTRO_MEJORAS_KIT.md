@@ -462,3 +462,25 @@ Resultado: reglas y pasos compatibles con esos criterios en el corte revisado; n
 Publicación e integración realizadas dentro de autorización permanente de Felipe, con rama y revisión según CONTRIBUTING. Commit metodológico 0c7f2f4054cb4f23d1c07a05a3ded797268d754e, [PR15](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/15) MERGED, merge 4628c22cfd1045d8391cf8a4da61944e1fd50769, 2026-10-09 02:06:18 UTC (2026-10-08 local). Antes de integrar: OPEN/MERGEABLE/CLEAN y sin checks automáticos configurados; estas condiciones no sustituyen validación documental. Main local sincronizado por avance directo. Sin tag/release ni adopciones automáticas.
 
 Registro de cierre en rama registro-integracion-2.5.19, con cinco originales SHA-256 íntegros en Historico/ANTES_REGISTRO_INTEGRACION_2_5_19_2026-10-08/, no publicados. Alinea README, memoria y cabeceras con el estado comprobado; no incrementa versión metodológica ni altera controles. Su commit/integración posterior se localizan en Git, sin insertar la propia huella en el documento. Notas de preparación del mismo lote conservan su corte histórico. Recepción real, recuperación en otra sesión y adopciones por proyecto siguen pendientes; no escritura en coordinador/proyectos ni retoma.
+
+## MK-035 — aplicación verificable de adopción y cierre, 2026-10-09
+
+Felipe autoriza «entonces hazlo» sobre el refuerzo del kit y posterior adopción/corrección en el chat responsable de migración. Escritura de este mantenimiento limitada al kit; no se modifican proyectos usuarios ni se envían mensajes a otro chat sin indicación directa. Subida/main autorizadas permanentemente según registro previo y CONTRIBUTING.
+
+Evidencia: revisión documental directa del coordinador y respuesta de revisión aportada por Felipe confirman descripción/árbol heredados y soluciones particulares dentro del guion; el cierre excedió controles de existencia y revisión de entradas. No evidencia suficiente para atribuir causa a pérdida de contexto, truncamiento o automatización. Las reglas ya existían; la mejora exige demostrar aplicación, no otra declaración de adopción.
+
+Kit 2.5.20 / módulo v1.1.1: control nuclear requisito/localizador → artefacto/versión/sección → comprobación → evidencia → resultado/efecto; adopción autorizada contrasta y concilia documentos existentes; corrección de cierre preserva historia. Separación evaluador/receptor sobre material realmente entregable y acceso previsto, no solo títulos. Reutilizar MP/gobierno, sin matriz o archivo nuevo obligatorio ni auditoría de toda la biblioteca. Criterios incumplidos limitan objeto dependiente; unidades independientes continúan dentro del permiso.
+
+Quince documentos afectados: núcleo 04/06/07 y bloques 00/01/05, método común, módulo/iniciador, CONTRIBUTING, README/manual, MP/registro/changelog. Originales íntegros y manifiesto en Historico/ANTES_CONTROL_ADOPCION_2_5_20_2026-10-09/, fuera de publicación. Mantenimiento aplica núcleo y métodos transversales; módulo revisado como objeto, no usado para ejecutar migración. Versión local preparada; comprobación y publicación registradas al terminar, sin fingir recepción en Claude.
+
+### Contraste de requisitos MK-035
+
+| Requisito/localizador | Artefacto y comprobación | Evidencia y resultado |
+|---|---|---|
+| Aplicación nuclear 04, control de adopción/cierre | Sección y seis apariciones en bloques copiables 00/01/05/06/iniciador revisadas sobre texto final | Exige evidencia y efecto, no casilla; COMPROBADO documentalmente |
+| Adopción sin reinicio, método común | Recorrido de adopción y README/manual contrastados | Conservan permisos, decisiones y pausa; COMPROBADO documentalmente |
+| Separación evaluador/receptor, módulo | Sección específica y guion neutral revisados | Control de exposición, fuentes legítimas y ejemplos separados; COMPROBADO documentalmente, recepción real NO_COMPROBADA |
+| Cierre limitado, checklist07/CONTRIBUTING | Casos de árbol viejo, cabecera nueva, guion con soluciones, permiso insuficiente y cierre anterior | Impiden declarar cumplimiento desde enlaces; COMPROBADO por contraste editorial, no ensayo en proveedor |
+| Continuidad y preservación | MP/README/manual/módulo/versiones e historial contrastados | Evidencia técnica final se registra después; publicación aún pendiente |
+
+Comprobación documental final MK-035: 59 Markdown registrados, 257 destinos locales existentes, sin fragmentos locales detectados, bloques equilibrados y 15 respaldos SHA-256 íntegros. Encabezados previos conservados en 14 documentos; MP consolidada con original íntegro en respaldo y Git base. Manual conserva 21 secciones; seis apariciones del control en bloques copiables comprobadas. Contraste editorial de cinco casos del checklist y lectura del diff nuclear/método/módulo; no recepción real ni conducta de otra IA. Árbol de biblioteca sin cambios físicos, ningún archivo de proyecto usuario editado. Publicación/main pendientes.

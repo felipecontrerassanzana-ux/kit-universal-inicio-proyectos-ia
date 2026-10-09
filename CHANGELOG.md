@@ -1,5 +1,12 @@
 # Cambios del kit
 
+## 2026-10-09 — v2.5.20 — adopción y cierre con evidencia
+
+MK-035: control transversal de aplicación en núcleo 04, checklist07, método común y bloques copiables. Adoptar implica contrastar impactos, conciliar lo autorizado y comprobar requisitos frente a documentos finales; referencia adoptada no demuestra cumplimiento. Registrar requisito/localizador, artefacto/versión, comprobación, evidencia y resultado/efecto en gobierno existente. Cierre incorrecto se rectifica conservando historia. Migración v1.1.1 precisa separación entre guion entregable y respuestas del evaluador, incluida exposición por archivos/accesos previstos.
+
+Quince documentos, sin código ni proyectos usuarios. Originales con SHA-256 preservados fuera de publicación; comprobaciones y límites en MK-035. Versión local preparada; publicación/main pendientes de evidencia. Recepción Claude y adopciones no acreditadas.
+
+
 ## 2026-10-08 — v2.5.19 — traspaso fundamentado por proyecto
 
 MK-034 autorizado: revisar proyectos, no solo paquetes; suficiencia de lectura y profundización por dependencias, conflictos y cambios. Entrada particular conecta propósito/estado, decisiones y razones, autoridad, resultados/evidencia, trabajo parcial, dependencias y siguiente acción con fuentes/cortes/localizadores. Contrastar preparación antes de marcar listo para recepción; diagnóstico/MP del coordinador no acreditan todos los proyectos. Preparación, acceso, recepción y aceptación por objeto; receptor reconstruye y justifica desde fuentes. Destino no instalado no bloquea preparación neutral autorizada; aceptación conserva pausa y alcance.

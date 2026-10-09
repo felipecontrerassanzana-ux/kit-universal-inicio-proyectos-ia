@@ -27,6 +27,10 @@ Al establecer o cambiar selección, comunicar nombre del kit, versión comprobad
 
 Distinguir consultado (leído para evaluar), seleccionado (elegido para una necesidad) y aplicado (usado en la unidad realizada). Registrar finalidad y límites en matriz/MP existente con la primera persistencia autorizada. La selección no acredita ejecución ni aceptación y no exige repetir lista completa por respuesta. Un módulo revisado como objeto de mantenimiento no se registra como aplicado para ejecutar su proceso. Usar estas reglas también en el mantenimiento del propio kit; actualizar biblioteca no adopta automáticamente su versión en proyectos usuarios.
 
+## Adopción en un proyecto existente
+
+Adoptar no es reiniciar ni cambiar solo una cabecera. Con alcance humano suficiente, contrastar cambios pertinentes del kit con reglas, documentos y resultados existentes; identificar impactos, conciliar lo autorizado y verificar su aplicación según el [control del componente 04](../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md). Registrar referencia adoptada, requisitos aplicables, evidencia y pendientes en gobierno existente; no sustituir decisiones aprobadas ni levantar pausas. Si se autoriza solo revisión, entregar propuesta sin escritura. Cumplimiento parcial se declara por objeto y requisito, no como alineación general.
+
 ## Conducción de principio a fin
 
 La IA conduce las transiciones pertinentes del trabajo autorizado. La continuidad se comunica al usuario al entregar cada unidad o fase; escribir «próximo paso» en memoria o roadmap no basta. No exigir que pregunte qué sigue, que elija la siguiente lectura metodológica o que recuerde la secuencia del módulo. Esta regla vale para cualquier proveedor y módulo, incluso sin módulo, y no garantiza que una aplicación la siga: comprobar comportamiento en el uso real.

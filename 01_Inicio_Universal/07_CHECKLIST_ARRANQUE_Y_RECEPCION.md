@@ -232,6 +232,18 @@ Estos controles no requieren repetir todo por rutina: aplicarlos al alcance afec
 
 Aplicar a los resultados y alcance acordados; no activa entregables adicionales.
 
+## Evidencia de adopción y cierre
+
+- [ ] Requisitos pertinentes localizados; adopción registrada se distingue de aplicación comprobada.
+- [ ] Contraste requisito → artefacto/versión/sección → comprobación → evidencia → resultado/efecto en MP o registro existente; no solo casillas o recuentos.
+- [ ] Descripción, árbol real y recorrido de lectura coinciden, incluida la ubicación de memoria y entradas particulares; historia y reglas vigentes están delimitadas.
+- [ ] Condiciones específicas del módulo se contrastaron sobre los resultados finales, sin asumir cumplimiento por leerlo.
+- [ ] Incumplimientos corregidos y nuevamente comprobados dentro del permiso, o pendientes con efecto y condición; cierre limitado al objeto acreditado.
+
+Usar el [control nuclear 04](04_MEMORIA_PERSISTENTE_PLANTILLA.md), también en mantenimiento del kit. No exige matriz nueva, auditoría integral ni aprobación rutinaria por archivo. Para una prueba de recepción, comprobar por separado que los materiales del receptor no incluyen las respuestas del evaluador.
+
+Casos de contraste editorial: árbol viejo con enlaces válidos permanece INCUMPLIDO; versión nueva con cuerpo anterior no acredita aplicación; guion con soluciones particulares no está listo para prueba; corrección sin escritura autorizada queda pendiente; cierre anterior demasiado amplio se rectifica sin borrar su historia. Estos casos no acreditan conducta real de otra IA.
+
 ## Cobertura y cierre del resultado acordado
 
 - [ ] Fuentes necesarias tienen corte/localizador, método y cobertura real; lectura parcial, truncada e inaccesible declaradas con efecto.
