@@ -2,7 +2,7 @@
 
 ## Corte vigente — 2026-10-09 · MK-035
 
-**Kit Universal de Inicio de Proyectos con IA 2.5.20 local preparado; módulo de migración 1.1.1. Publicación e integración pendientes.** Base comprobada main 09b941735fbd6c71b404e12bbe24ef46250b59d4, kit 2.5.19 integrado por PR15 y registro PR16. Rama `control-adopcion-cierre-2.5.20`. Preparación, comprobación, publicación y adopción por proyectos se distinguen.
+**Kit Universal de Inicio de Proyectos con IA 2.5.20 publicado e integrado en main; módulo de migración 1.1.1.** Base comprobada main 09b941735fbd6c71b404e12bbe24ef46250b59d4, kit 2.5.19 integrado por PR15 y registro PR16. Corte metodológico integrado por [PR17](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/17), commit f6cf00e19fabec9cf03aa6e6b046755748107e95; main local sincronizado. Registro posterior en `registro-integracion-2.5.20`, identificable por Git. Preparación, comprobación, publicación y adopción por proyectos se distinguen.
 
 ## Propósito, autoridad y límites
 
@@ -18,12 +18,12 @@ Núcleo 04/06/07 y bloques 00/01/05, métodos de capacidades/autoridad, continui
 
 ## Resultados, evidencia y cobertura
 
-Quince documentos preparados; originales y manifiesto SHA-256 preservados. Control verificable de adopción/cierre y separación del material evaluador/receptor incorporados. Requisitos y evidencia localizados en MK-035; comprobación técnica final: 59 Markdown registrados, 257 destinos locales existentes, bloques equilibrados, 15 respaldos SHA-256 íntegros y encabezados previos preservados salvo consolidación de esta MP, cuyo original íntegro queda accesible. Se leyeron documentos del coordinador y respuesta de revisión aportada en solo lectura; no auditoría integral de once proyectos, observación de herramientas ajenas ni recepción Claude. Causas internas no reconstruidas se declaran desconocidas. Versiones de biblioteca no garantizan conducta de otra IA.
+Quince documentos comprobados y publicados; originales y manifiesto SHA-256 preservados. Control verificable de adopción/cierre y separación del material evaluador/receptor incorporados. Requisitos y evidencia localizados en MK-035; comprobación técnica final: 59 Markdown registrados, 257 destinos locales existentes, bloques equilibrados, 15 respaldos SHA-256 íntegros y encabezados previos preservados salvo consolidación de esta MP, cuyo original íntegro queda accesible. Se leyeron documentos del coordinador y respuesta de revisión aportada en solo lectura; no auditoría integral de once proyectos, observación de herramientas ajenas ni recepción Claude. Causas internas no reconstruidas se declaran desconocidas. Versiones de biblioteca no garantizan conducta de otra IA.
 
 ## Pendientes y siguiente acción
 
 1. Comprobación documental concluida para el alcance MK-035; cinco casos contrastados editorialmente, sin prueba en Claude.
-2. Commit, subida y PR/main dentro de permiso permanente; actualizar estado con evidencia Git, sin insertar la propia huella en su commit.
-3. Entregar instrucción para que Migración IA adopte, concilie y verifique documentos afectados en su chat; adopción y recepción real siguen pendientes y no se simulan desde aquí.
+2. Commit ae134e786f57215da649d7664d1c3c576218f2e9 y PR17 integrados; registro posterior bajo el mismo permiso, sin insertar la propia huella en su commit.
+3. Siguiente acción: entregar instrucción para que Migración IA adopte, concilie y verifique documentos afectados en su chat; adopción y recepción real siguen pendientes y no se simulan desde aquí.
 
 Correcciones no invalidan resultados válidos ni reactivan pausas. No declarar alineación global por recuentos; cualquier criterio esencial no comprobado limita su objeto. Actualizar esta misma MP ante cambios materiales, preservando fundamentos en registros responsables.

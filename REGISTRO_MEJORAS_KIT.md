@@ -484,3 +484,9 @@ Quince documentos afectados: núcleo 04/06/07 y bloques 00/01/05, método común
 | Continuidad y preservación | MP/README/manual/módulo/versiones e historial contrastados | Evidencia técnica final se registra después; publicación aún pendiente |
 
 Comprobación documental final MK-035: 59 Markdown registrados, 257 destinos locales existentes, sin fragmentos locales detectados, bloques equilibrados y 15 respaldos SHA-256 íntegros. Encabezados previos conservados en 14 documentos; MP consolidada con original íntegro en respaldo y Git base. Manual conserva 21 secciones; seis apariciones del control en bloques copiables comprobadas. Contraste editorial de cinco casos del checklist y lectura del diff nuclear/método/módulo; no recepción real ni conducta de otra IA. Árbol de biblioteca sin cambios físicos, ningún archivo de proyecto usuario editado. Publicación/main pendientes.
+
+## Integración comprobada de 2.5.20 — 2026-10-09
+
+[PR17](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/17) MERGED, commit f6cf00e19fabec9cf03aa6e6b046755748107e95, 2026-10-09 13:58:24 UTC. Commit metodológico ae134e786f57215da649d7664d1c3c576218f2e9; antes de integrar: OPEN/MERGEABLE/CLEAN y sin checks automáticos configurados. Main local sincronizado por avance directo dentro de autorización permanente. Sin tag/release ni adopciones automáticas.
+
+Notas anteriores de preparación/publicación pendiente describen sus cortes previos. Registro de cierre en rama registro-integracion-2.5.20; cinco originales preservados con SHA-256, excluidos de publicación. Resultado de integración de este registro se localiza en Git. No se modifica Migración IA ni Tu Punto; siguiente acción en chat responsable: adopción, conciliación y comprobación de los documentos afectados. Recepción Claude y aceptación siguen pendientes.
