@@ -1,6 +1,6 @@
 # Migración y continuidad entre proveedores de IA
 
-Módulo opcional · v1.1.0 · 2026-10-08 · kit 2.5.19 preparado localmente, MK-034. Refuerzo compatible de revisión, entrada fundamentada y recepción por proyecto; no exige rehacer paquetes válidos. Base publicada e integrada: kit 2.5.18 / módulo v1.0.10 mediante [PR13](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/13). Preparación documental no acredita recepción ejecutada ni eficacia validada.
+Módulo opcional · v1.1.0 · 2026-10-08 · kit 2.5.19 publicado e integrado en main mediante [PR15](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/15), commit 4628c22; MK-034. Refuerzo compatible de revisión, entrada fundamentada y recepción por proyecto; no exige rehacer paquetes válidos. Base publicada e integrada: kit 2.5.18 / módulo v1.0.10 mediante [PR13](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/13). Preparación documental no acredita recepción ejecutada ni eficacia validada.
 
 ## Activación y relación con el núcleo
 

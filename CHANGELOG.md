@@ -356,3 +356,9 @@ Ampliación autorizada del ajuste2.5.1: universo elegido, selección y cobertura
 Comprobación de alcance ampliado: 155 enlaces locales sin faltantes, cinco respaldos íntegros y bloques Markdown balanceados; diferencias sin errores de espacios. Revisión documental, no piloto ni prueba de conducta.
 
 Validación2.5.2: 156 enlaces locales sin destinos faltantes, seis respaldos íntegrosSHA-256, bloques cercados balanceados y diferencias sin errores de espacios. Revisión documental, sin prueba de conducta/recepción o coordinación real.
+
+## Integración comprobada de 2.5.19 — 2026-10-08
+
+Publicación e integración realizadas dentro de autorización permanente de Felipe, con rama y revisión según CONTRIBUTING. Commit metodológico 0c7f2f4054cb4f23d1c07a05a3ded797268d754e, [PR15](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/15) MERGED, merge 4628c22cfd1045d8391cf8a4da61944e1fd50769, 2026-10-09 02:06:18 UTC (2026-10-08 local). Antes de integrar: OPEN/MERGEABLE/CLEAN y sin checks automáticos configurados; estas condiciones no sustituyen validación documental. Main local sincronizado por avance directo. Sin tag/release ni adopciones automáticas.
+
+Registro de cierre en rama registro-integracion-2.5.19, con cinco originales SHA-256 íntegros en Historico/ANTES_REGISTRO_INTEGRACION_2_5_19_2026-10-08/, no publicados. Alinea README, memoria y cabeceras con el estado comprobado; no incrementa versión metodológica ni altera controles. Su commit/integración posterior se localizan en Git, sin insertar la propia huella en el documento. Notas de preparación del mismo lote conservan su corte histórico. Recepción real, recuperación en otra sesión y adopciones por proyecto siguen pendientes; no escritura en coordinador/proyectos ni retoma.
