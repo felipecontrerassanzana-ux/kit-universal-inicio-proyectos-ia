@@ -13,6 +13,8 @@ Relacionar decisiones de agrupación, etiquetas y recorridos con necesidades/evi
 
 Complementar con investigación, análisis de fuentes, diagramas y contenidos de los métodos transversales. Elegir plataforma y funcionalidades después de definir necesidades, operación y límites. Este módulo no establece CMS, hosting, colores, áreas ni servicios de una organización.
 
+La continuidad de este módulo usa la MP única del proyecto según el [protocolo 04](../../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md): establecerla en primera persistencia autorizada, actualizar cambios materiales y comprobar recorrido afectado antes de transitar. No generar otra MP ni declarar continuidad comprobada solo por producir entregables.
+
 ## Conducción entre unidades
 
 Aplicar el [acuerdo común de continuidad](../README.md) en todas las transiciones pertinentes. Al entregar levantamiento, arquitectura o prototipo, explicar qué permite decidir y recomendar la siguiente unidad pertinente; no activar HTML, instalación o publicación sin alcance autorizado. Comunicar el siguiente paso en la entrega, no solo guardarlo en archivos; proceder dentro del permiso vigente o pedir la decisión mínima antes de lo dependiente. No imponer todas las fases ni nuevas aprobaciones por rutina.

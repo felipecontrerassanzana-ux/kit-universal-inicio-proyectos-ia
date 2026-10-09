@@ -73,6 +73,8 @@ Explicar los factores que más pesan en el costo y el efecto de cambiar componen
 
 Al cerrar, conciliar el conjunto de entrega vigente y registrar las verificaciones realmente realizadas. Convertir las correcciones recurrentes en controles preventivos neutrales, evitando trasladar detalles del proyecto al kit.
 
+La continuidad de este módulo usa la MP única del proyecto según el [protocolo 04](../../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md): establecerla en primera persistencia autorizada, actualizar cambios materiales y comprobar recorrido afectado antes de transitar. No generar otra MP ni declarar continuidad comprobada solo por producir entregables.
+
 ## Conducción entre unidades
 
 Aplicar el [acuerdo común de continuidad](../README.md) en todas las transiciones pertinentes. Al entregar investigación, comparación o recomendación, indicar qué decisión permite y cuál es la siguiente comprobación pertinente; evaluación no habilita compra, contratación ni montaje. Comunicar el siguiente paso en la entrega, no solo guardarlo en archivos; proceder dentro del permiso vigente o pedir la decisión mínima antes de lo dependiente. No imponer todas las fases ni nuevas aprobaciones por rutina.

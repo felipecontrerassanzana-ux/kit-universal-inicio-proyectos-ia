@@ -44,7 +44,13 @@ La aceptación es una dependencia solo cuando los criterios o la decisión human
 
 En conversación/opinión o revisión acotada, satisfacer la pregunta puede ser todo el resultado. No forzar un roadmap ni fases de ejecución; indicar una consecuencia o propuesta solo si aporta y sin materializarla. Al cerrar una sesión, declarar espera o condición cuando corresponda; no prometer continuar después sin un mecanismo disponible y autorización específica.
 
-Dentro del permiso de escritura, alinear el siguiente paso y su condición en memoria, roadmap o registro responsable existente y en la entrega conversacional. Conservar fuentes y fundamentos; no crear acta por cada transición ni otro registro operativo. Sin permiso de escritura, comunicar en pantalla. Una instrucción neutral de conducción no traslada decisiones, datos ni autorizaciones entre proyectos.
+Dentro del permiso de escritura, alinear el corte en la memoria responsable y enlazar el siguiente paso/condición desde roadmap o registro existente y en la entrega conversacional. Conservar fuentes y fundamentos; no crear acta por cada transición ni otro registro operativo. Sin permiso de escritura, comunicar en pantalla. Una instrucción neutral de conducción no traslada decisiones, datos ni autorizaciones entre proyectos.
+
+## Continuidad persistente en el recorrido común
+
+Aplicar el [protocolo obligatorio del núcleo 04](../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md) a todo proyecto continuado, incluso sin seleccionar organización documental ni módulo. Identificar MP existente o incluir archivo/sección responsable en la primera propuesta de escritura; crear/completar dentro del permiso y comprobar mínimo/guardado. Próximos pasos dispersos no la sustituyen. Conversación/solo lectura no activan escritura; informar persistencia pendiente solo si falta un registro necesario o una actualización material.
+
+Antes de transición material contrastar corte, fuentes, permisos, resultados y siguiente acción; recorrer también referencias que reproduzcan datos cambiados. Enlaces correctos no demuestran coherencia. Una respuesta a una pregunta necesaria se incorpora al corte autorizado y se continúa lo habilitado; una aclaración lateral no exige otra confirmación. Tras compresión/retoma, recuperar desde fuentes responsables y limitar solo decisiones dependientes. Coordinación conserva estado propio y enlaza MP originales.
 
 ## Activar un iniciador y conducir sus referencias
 

@@ -2,17 +2,17 @@
 
 ## Corte vigente — 2026-10-08
 
-**Kit Universal de Inicio de Proyectos con IA · versión 2.5.16 preparada localmente · conducción completa pendiente de nueva prueba.** MK-031 refuerza transiciones durante todo el recorrido, conservando MK-030. Base local 2.5.15 en bedb4e0; versión publicada anterior 2.5.14 mediante PR11, ec5f260. Respuestas receptoras aportadas y documentos coordinadores revisados en solo lectura; la nueva regla no acredita comportamiento verificado en todas las aplicaciones.
+**Kit Universal de Inicio de Proyectos con IA · versión 2.5.17 preparada localmente · protocolo de memoria transversal MK-032.** Base 2.5.16, 75a41e0; versión publicada anterior comprobada 2.5.14, main d76aa544. La prueba relatada avanzó hasta adaptación documental; revisión en solo lectura encontró ausencia de MP propia identificada y estados anteriores en el recorrido. Se corrigen primera persistencia, transiciones y recuperación. Conducta del protocolo nuevo en otra sesión pendiente.
 
 Esta memoria permite retomar el mantenimiento del kit sin reconstruir el chat. Resume el estado vigente y remite a fuentes responsables: no reemplaza métodos, decisiones fundamentadas, historial ni evidencia. No es la memoria de un proyecto usuario del kit ni la plantilla del componente 04.
 
 | Elemento | Estado comprobado o fuente |
 |---|---|
-| Contenido local | 2.5.16, conducción transversal MK-031; MK-030 y mejoras previas conservados |
-| Rama operativa | `continuidad-fases-2.5.16`, desde bedb4e0; no integrada en main |
+| Contenido local | 2.5.17, memoria transversal MK-032; MK-030/031 conservados |
+| Rama operativa | `memoria-transversal-2.5.17`, desde 75a41e0; no integrada en main |
 | Versión integrada | 2.5.14 mediante PR11, commit `ec5f260902186ca7a653dc195e4fe04c62c752f7`; 2.5.6 es antecedente |
 | Publicación comprobada | [PR11](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/11) MERGED; consulta GitHub y sincronización local 2026-10-08 |
-| Registro local | MK-030 en bedb4e0; unidad MK-031 y comprobaciones, estado/identificador de commit se contrastan en Git |
+| Registro local | MK-030 bedb4e0; MK-031 75a41e0; MK-032 y su commit se contrastan en Git |
 | Adopción en proyectos | Independiente; este lote no modifica ni reactiva proyectos |
 
 ## Propósito, alcance y autoridad
@@ -26,6 +26,8 @@ La indicación «hazlo» del 2026-10-08 autoriza la propuesta inmediata: crear e
 La indicación posterior «haz las mejoras necesarias» autoriza MK-030 en el kit: corregir el flujo, alinear documentación y conservar registro local. No permite eliminar el proyecto coordinador ni ejecutar desde esta sesión su inventario. La respuesta receptora relatada es evidencia aportada por Felipe, no acceso directo a esa sesión.
 
 La nueva indicación de corregir todo el esquema y sus fases autoriza MK-031 y registros locales: conducción transversal, entradas/módulos pertinentes y coherencia. No autoriza borrar chat/carpeta de prueba ni modificar el coordinador; sus documentos se consultaron solamente.
+
+La indicación de revisar toda la estructura y corregir las brechas autoriza MK-032 y registros locales. Coordinador consultado solo para comprobar evidencia, sin modificarlo ni retomar Tu Punto.
 
 No escribir en proyectos usuarios, adoptar cambios por ellos, levantar pausas, ejecutar una migración, instalar aplicaciones ni transferir carpetas por mantener el kit. Los proyectos pausados conservan su estado hasta indicación humana de retoma. Esta memoria no incorpora contenidos comerciales, datos personales ni decisiones de esos proyectos.
 
@@ -47,7 +49,7 @@ Git conserva revisiones registradas, pero no sustituye el registro de permisos h
 | Edición y continuidad documental | MK-020 preparada en 2.5.7 local | Mantener hilo dentro y entre documentos; integrar cambios, revisar crecimiento y preservar fundamentos sin imponer formatos |
 | Memoria propia del kit | MK-021 autorizada y preparada en este archivo | Concentrar corte operativo y retoma aquí, sin duplicar el historial de mejoras |
 | Cartera de mejoras | MK-029 consolida C-01/C-05 en alcance delimitado, C-02–04/C-06–16 aplicadas documentalmente, C-17 preparada con recepción real pendiente y C-18 mantenida | No auditoría de toda la biblioteca ni eficacia atribuida a los métodos |
-| Recepción y continuidad | MK-030 en bedb4e0; MK-031 preparado en 2.5.16 | Lecturas y transiciones sin recordatorios; nueva prueba del recorrido pendiente |
+| Recepción y continuidad | MK-030/031 y refuerzo MK-032 en 2.5.17 | MP desde primera persistencia; transiciones y recuperación desde fuentes; prueba de conducta pendiente |
 | Relación con proyectos usuarios | Sin adopción o modificaciones por este lote | Cualquier revisión/adopción se delimita por proyecto; conservar sus pausas |
 
 El manual conserva sus 21 secciones con cierre final; el método general presenta primero el recorrido común y el módulo de migración mantiene una secuencia principal de nueve pasos con controles complementarios. Estas correcciones son documentales; no acreditan eficacia con usuarios ni conducta de otras IAs.
@@ -56,16 +58,16 @@ El manual conserva sus 21 secciones con cierre final; el método general present
 
 | Pendiente | Estado / responsable | Condición y efecto |
 |---|---|---|
-| Registro y publicación | 2.5.15–16 preparadas localmente; 2.5.7–14 integradas por PR11 | Commit local autorizado; nueva publicación pendiente |
-| Revisión de coherencia y profundidad | Mejoras documentales autorizadas para comenzar por bloques; IA revisa y aplica dentro del alcance, Felipe conserva decisiones materiales | Cierre documental delimitado MK-029 concluido; no exige ampliar otros métodos por rutina |
-| Prueba del recorrido corregido | Pendiente; Felipe aporta respuesta de nueva sesión | Observar entregas y transiciones, preguntas necesarias y continuación dentro del permiso; adaptación/recepción final conservan destino/alcance propios |
+| Registro y publicación | 2.5.15–17 preparadas localmente; 2.5.7–14 integradas por PR11 | Commit local autorizado; nueva publicación pendiente |
+| Revisión de coherencia y profundidad | Corrección documental transversal MK-032 preparada; IA comprueba y registra, Felipe conserva decisiones materiales | Cobertura focalizada del flujo de MP en toda la estructura; no auditoría operativa de código/plataformas |
+| Prueba del recorrido corregido | Respuestas aportadas y documentos revisados; brechas motivan MK-032 | Próxima prueba: MP desde primera persistencia, cambios de estado y recuperación desde archivos; recepción final en destino no acreditada |
 | Adopciones futuras | Fuera de este encargo; responsable de cada proyecto | Revisar necesidad, impacto y permiso por proyecto; no propagación automática |
 
-**Próxima acción propuesta:** Felipe probará el iniciador local con «lee y aplica» en sesión independiente. Comprobar lecturas y también continuidad después de diagnóstico, preparación y entrega: la IA comunica siguiente paso y pregunta dato/decisión necesario sin esperar «qué sigue», o continúa si ya tiene alcance. Si quedan archivos, es recepción de contexto existente, no carpeta vacía por borrar solo el chat. No eliminar ni preparar ese entorno desde este mantenimiento. Nueva publicación pendiente; no traslados ni retomas de proyectos usuarios.
+**Próximo paso:** comprobar protocolo en sesión independiente con casos pertinentes C01–C12 del checklist 07. Observar archivos y contenido, no solo declaración de cumplimiento: primera propuesta/guardado de MP o sección equivalente, transición con dato nuevo y recuperación desde fuentes. Preparación documental del kit revisada, conducta real pendiente. Publicación 2.5.15–17 y correcciones/adopciones en proyectos tienen su alcance propio; no borrar entornos ni escribir en proyectos usuarios desde este mantenimiento.
 
 ## Capacidades, comprobaciones y límites
 
-En esta tarea hay acceso de lectura al kit y ejecución local para contrastar archivos y Git; la escritura se limita a los documentos de mantenimiento autorizados. La edición fuera de la carpeta de trabajo requiere el control de permisos de la aplicación. Hay respuestas de una sesión receptora aportadas por Felipe y contraste documental del coordinador en solo lectura; no observación independiente de sus herramientas, repetición de las comparaciones ni prueba del flujo 2.5.16 en todos los proveedores. No comprensión con personas ni presentación visual de otros formatos.
+En esta tarea hay acceso de lectura al kit y ejecución local para contrastar archivos y Git; la escritura se limita a los documentos de mantenimiento autorizados. La edición fuera de la carpeta de trabajo requiere el control de permisos de la aplicación. Hay respuestas de una sesión receptora aportadas por Felipe y contraste documental del coordinador en solo lectura; no observación independiente de sus herramientas ni repetición de las comparaciones. Las respuestas de la prueba 2.5.16 y documentos resultantes motivan MK-032; no prueba del protocolo 2.5.17 ni de todos los proveedores. No comprensión con personas ni presentación visual de otros formatos.
 
 MK-020 registra 185 enlaces locales con destino, bloques Markdown equilibrados, 17 originales íntegros comprobados por SHA-256 y diferencias sin errores de espacios. También registra preservación de las 21 secciones del manual, nueve pasos principales de migración y reglas esenciales copiables. Son resultados del corte anterior a esta memoria, no cifras del conjunto después de añadirla.
 
@@ -74,6 +76,8 @@ MK-021 registra 193 enlaces locales con destino, cuatro respaldos íntegros y co
 Comprobación documental MK-030, 2026-10-08: 218 enlaces locales con destino, bloques Markdown equilibrados, diez originales SHA-256 íntegros y diferencias sin errores de espacios. Condiciones operativas dentro del bloque copiable comprobadas; manual conserva 21 secciones y módulo nueve pasos principales. Versiones y estados local/publicado contrastados. Ocho casos revisados editorialmente, sin ejecución de recepción en otra IA, comprobación visual ni cambios en proyectos usuarios. La respuesta aportada motiva el ajuste, no prueba por sí sola la causa ni el resultado de la corrección.
 
 Comprobación documental MK-031, 2026-10-08: 233 enlaces locales con destino, bloques Markdown equilibrados, 24 originales SHA-256 íntegros y diferencias sin errores de espacios. Cinco bloques text copiables y plantilla AGENTS conservan la regla de transición; los seis módulos la enlazan/concretan. Secciones previas preservadas, manual conserva 21 secciones y módulo migratorio nueve pasos. Diez situaciones y seis ejemplos sectoriales contrastados editorialmente, sin prueba real del flujo corregido en otra sesión/proveedor ni ejecución de operaciones. Los 24 cambios son Markdown dentro del kit; no adopciones, eliminaciones ni escritura en proyectos usuarios.
+
+Comprobación MK-032: 60 Markdown inventariados, 253 enlaces locales con destino, bloques equilibrados, 60 originales SHA-256 íntegros y 29 documentos editados. Cinco bloques copiables/AGENTS y seis módulos conectados al protocolo 04; manual de 21 secciones y migración de nueve pasos conservados. Casos C01–C12 contrastados editorialmente según registro de mejoras, sin ensayo real del protocolo nuevo en otra sesión ni ejecución de scripts. Escritura y commit local autorizados; publicación y adopción en proyectos pendientes.
 
 ## Regla de mantenimiento de esta memoria
 

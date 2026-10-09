@@ -27,6 +27,12 @@ Al definir el trabajo, reutilizar la matriz o el registro vigente para identific
 
 Los resultados sugeridos en cada módulo son candidatos hasta que se acuerdan. Para un trabajo pequeño, bastan secciones en archivos existentes y controles proporcionales; ampliar cuando volumen, relaciones, riesgo o dificultad de continuidad lo justifiquen. La simplificación conserva fuentes, estados, límites y decisiones, sin sustituir el historial sustantivo por un resumen.
 
+## Memoria compartida y continuidad comprobable
+
+Todos los módulos heredan el [protocolo obligatorio del núcleo 04](../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md). Primera propuesta de escritura identifica MP existente o incluye archivo/sección responsable y enlace de entrada; con permiso comprobar mínimo y guardado. Entregables del módulo no sustituyen la memoria del proyecto. No crear otra por módulo, fase o proveedor.
+
+Antes de transitar/cerrar una unidad material, conciliar corte y recorrido afectado, incluidos documentos no editados que repitan estados/pendientes. Sin permiso para corrección necesaria, declararla y delimitar resultado; ausencia de persistencia no se oculta con enlaces correctos ni impide trabajo independiente autorizado.
+
 ## Cierre según resultado y evidencia
 
 Antes de trabajar, identificar el objeto/versión que se cerrará, los criterios acordados, evidencia necesaria y responsable de aceptación. Al concluir, registrar en el gobierno existente qué se elaboró, qué se comprobó, qué se aceptó y qué se entregó. Son dimensiones que pueden coexistir, no una secuencia automática: una entrega puede estar pendiente de aceptación; una aprobación no demuestra pruebas que no se realizaron.

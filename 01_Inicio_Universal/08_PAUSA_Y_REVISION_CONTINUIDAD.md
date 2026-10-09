@@ -10,7 +10,7 @@ La pausa de un proyecto no autoriza escribir en otro. La revisión de continuida
 
 ## Revisión previa
 
-1. Leer iniciador, reglas, memoria, decisiones, roadmap, preguntas y documentos activos.
+1. Leer iniciador, reglas, memoria, decisiones, roadmap, preguntas y documentos activos. Comprobar ubicación y mínimo del protocolo 04; si falta, registrar límite y establecer/recuperar corte solo dentro del permiso. Un acta aislada no demuestra continuidad preparada.
 2. Comparar versiones, estados y referencias con el inventario real. Distinguir verificación de archivos, funcional y visual.
 3. Corregir desfases documentales dentro del alcance autorizado; registrar los que no pueden resolverse.
 4. Conservar el historial completo. Respaldar antes de una reorganización o sustitución amplia cuando el riesgo lo justifique; usar hashes para comprobar integridad cuando corresponda, sin copiarlos como sustituto del contenido.

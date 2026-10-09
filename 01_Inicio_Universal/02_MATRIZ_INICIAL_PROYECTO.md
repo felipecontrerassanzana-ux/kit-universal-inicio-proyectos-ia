@@ -21,7 +21,7 @@ obliga a limitar el trabajo, no a rellenar por suposición.
 | Plataforma y entorno | [ ] | [ ] |
 | Tecnología prevista | [ ] | [ ] |
 | Estructura de carpetas y mapa único de ubicación | [ ] | [ ] |
-| Memoria persistente | [ ] | [ ] |
+| Memoria persistente: archivo/sección responsable, entrada enlazada y corte | [ ] | [EXISTENTE_COMPROBADA / PROPUESTA / PERSISTENCIA_PENDIENTE] |
 | Registro de decisiones | [ ] | [ ] |
 | Pruebas y criterios de aceptación | [ ] | [ ] |
 | Reversión y recuperación | [ ] | [ ] |

@@ -49,6 +49,8 @@ Un procedimiento aprobado puede no estar utilizado; uno utilizado puede diferir 
 
 Ejemplo sintético: la guía aprobada incluye revisión previa, pero una fuente declara que a veces se omite. Registrar práctica declarada y pregunta de contraste; no eliminar la revisión aprobada ni afirmar observación real sin evidencia. El cierre documental se evalúa por el [resultado acordado](../README.md), no por completar todas las formas de evidencia.
 
+La continuidad de este módulo usa la MP única del proyecto según el [protocolo 04](../../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md): establecerla en primera persistencia autorizada, actualizar cambios materiales y comprobar recorrido afectado antes de transitar. No generar otra MP ni declarar continuidad comprobada solo por producir entregables.
+
 ## Conducción entre unidades
 
 Aplicar el [acuerdo común de continuidad](../README.md) en todas las transiciones pertinentes. Al entregar levantamiento, modelo o recorrido, recomendar resolver los vacíos o validar el resultado según el encargo; no activar entrevistas, cambios de operación o automatización por cerrar documentación. Comunicar el siguiente paso en la entrega, no solo guardarlo en archivos; proceder dentro del permiso vigente o pedir la decisión mínima antes de lo dependiente. No imponer todas las fases ni nuevas aprobaciones por rutina.

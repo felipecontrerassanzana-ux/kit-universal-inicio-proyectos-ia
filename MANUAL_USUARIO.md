@@ -1,6 +1,6 @@
 # Manual de usuario del Kit Universal de Inicio de Proyectos con IA
 
-Versión del kit 2.5.16 · 2026-10-08. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
+Versión del kit 2.5.17 · 2026-10-08. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
 
 ## Qué función cumple cada participante
 
@@ -115,7 +115,9 @@ La memoria persistente (MP) debe conservar fundamentos, cambios, pendientes y co
 
 La escritura de memoria también necesita estar dentro del alcance. Si solo se pidió opinión sin archivos, la IA no debe registrar automáticamente esa idea como decisión. Cuando la documentación esté autorizada, puede persistir lo discutido manteniendo estados: candidato, propuesta, aprobado o pendiente.
 
-Solicita antes de pausar o cambiar de sesión una revisión de documentos de entrada, decisiones, roadmap y ubicaciones reales. El próximo paso propuesto no debe aparecer como ya ejecutado.
+La IA debe incluir memoria en primera propuesta de escritura y comprobarla en esa unidad autorizada, sin esperar que la pidas. Una sección explícita en plan/índice puede bastar; módulos reutilizan MP única y coordinador conserva corte propio con originales enlazados según el [protocolo 04](01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md).
+
+Antes de cambiar fase, pausar o entregar, la IA actualiza el corte material dentro del permiso y comprueba documentos afectados, incluso no editados. Si falta autorización/guardado comprobado, informa continuidad pendiente y efecto. Tras compresión/nueva sesión relee fuentes responsables sin depender solo del chat. El próximo paso propuesto no debe aparecer como ya ejecutado.
 
 ## Revisar estados y, cuando corresponda, un traspaso
 

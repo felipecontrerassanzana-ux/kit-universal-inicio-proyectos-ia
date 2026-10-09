@@ -13,3 +13,5 @@ Sin propósito definido: comprobación breve y pregunta sobre objeto, destinatar
 Pedir opinión no autoriza desarrollo ni escritura. Los bloques copiables y AGENTS incluyen control de colaboración; no hace falta leer el manual para que esas reglas se apliquen. Para orientar el uso, consultar [manual de usuario](../MANUAL_USUARIO.md). No convertir el núcleo en una prohibición de ejecutar encargos claros y ya autorizados.
 
 Para distinguir modalidades y situaciones, aplicar el [recorrido común](../02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md). El núcleo y métodos transversales pueden bastar sin seleccionar un módulo especializado. Consultar índices vigentes y justificar solo necesidades pertinentes; la selección no activa todos sus pasos.
+
+El [componente 04](04_MEMORIA_PERSISTENTE_PLANTILLA.md) establece el protocolo obligatorio de memoria para todo proyecto continuado y una plantilla adaptable. Se comprueba en primera persistencia autorizada y antes de transiciones materiales, independientemente del módulo. Conversación/solo lectura no activan escritura.

@@ -1,5 +1,13 @@
 # Cambios del kit
 
+## 2026-10-08 — v2.5.17 — memoria conectada al flujo completo
+
+MK-032 autorizado: núcleo 04 establece protocolo obligatorio de primera persistencia, actualización ante cambios materiales, transiciones y recuperación desde fuentes. Archivo/sección responsable único, mínimo y guardado comprobable; permiso limitado no se amplía, solo lectura conserva persistencia pendiente. Regla en iniciadores/bloques y AGENTS, heredada por los seis módulos. Migración v1.0.9 con memoria propia del encargo coordinador, sin fusionar memorias/permisos originales. Comprobación del recorrido incluye documentos no editados; enlaces/huellas no acreditan coherencia. Manual y registros alineados; doce casos de contraste, sin afirmar ensayos de conducta realizados.
+
+Base 75a41e0; preparación/registro local autorizados. Evidencia aportada y revisión documental en solo lectura motivan cambios, sin diagnosticar causas internas del modelo. No migración ejecutada ni escritura/adopciones en proyectos. Versiones 2.5.15–17 pendientes de publicación. Comprobaciones finales en MK-032.
+
+Comprobación MK-032: 253 enlaces locales con destino, bloques equilibrados, 60 originales SHA-256 íntegros, cinco bloques copiables/AGENTS y seis módulos enlazados al protocolo; 29 documentos editados, encabezados anteriores conservados y diferencias sin errores de espacios. Contraste editorial de doce casos; no prueba real en otra IA ni ejecución técnica. Detalle y límites en registro/MP.
+
 ## 2026-10-08 — v2.5.16 — conducción transversal entre fases
 
 MK-031 autorizado: continuidad comunicada en cada transición pertinente, con resultado/límites, siguiente acción concreta y condición de avance. Continuar dentro del permiso o pedir dato/decisión/alcance en la entrega, sin esperar «qué sigue». Método común/narrativa, 00, componentes 01–08, acuerdo común de módulos, seis README, iniciador migratorio v1.0.8, README/manual y registros alineados. Se corrige campo obligatorio general en 01, conservando adaptación final de instrucciones persistentes. Pausa/cierre, opinión, aceptación exigida y permisos por acción siguen independientes; no se activa toda la biblioteca.

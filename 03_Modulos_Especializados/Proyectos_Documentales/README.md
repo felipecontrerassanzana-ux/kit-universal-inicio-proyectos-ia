@@ -16,6 +16,8 @@ Usar cuando el resultado principal sea un expediente, informe, procedimiento, in
 
 Usar [organización y contenidos](../../02_Metodos_Transversales/Organizacion_y_Trazabilidad/ORGANIZACION_CONTENIDOS_Y_CONTINUIDAD.md). Para diagramar procesos dentro de un documento, seleccionar también el módulo de procesos. Para evaluaciones de productos y presupuestos combinar, si corresponde, con [productos y soluciones](../Evaluacion_de_Productos_y_Soluciones/README.md). No activar HTML salvo que una propuesta interactiva tenga una función explícita.
 
+La continuidad de este módulo usa la MP única del proyecto según el [protocolo 04](../../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md): establecerla en primera persistencia autorizada, actualizar cambios materiales y comprobar recorrido afectado antes de transitar. No generar otra MP ni declarar continuidad comprobada solo por producir entregables.
+
 ## Conducción entre unidades
 
 Aplicar el [acuerdo común de continuidad](../README.md) en todas las transiciones pertinentes. Al entregar un índice, borrador o informe, recomendar la siguiente revisión o entrega pertinente y conducir su condición de avance; no llamar aprobado al documento ni exigir otra fase si el encargo terminó. Comunicar el siguiente paso en la entrega, no solo guardarlo en archivos; proceder dentro del permiso vigente o pedir la decisión mínima antes de lo dependiente. No imponer todas las fases ni nuevas aprobaciones por rutina.

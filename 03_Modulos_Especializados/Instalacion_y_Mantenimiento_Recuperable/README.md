@@ -63,7 +63,7 @@ Reparar por causa y con alcance acotado, vista previa cuando corresponda y verif
 
 Si el avance debe sobrevivir un reinicio, guardar parámetros no secretos, resultados, último punto verificado y referencias a logs en estado persistente fuera de archivos efímeros. Definir ubicación y permisos según el entorno, escritura atómica y esquema versionado. Respaldar antes de migrar; conservar evidencia de corrupción; no sobrescribir esquemas futuros desconocidos.
 
-El estado guardado ayuda a reanudar, pero no sustituye observar nuevamente los recursos. Un checkpoint solo incluye unidades verificadas y se revalida antes de omitirlas. Definir detención segura, fallos recuperables y cómo continuar sin repetir partes sanas. Separar operaciones de la interfaz para evitar bloquearla o interrumpir escrituras críticas.
+Estado técnico y checkpoints no sustituyen la MP documental, decisiones ni permisos humanos; enlazar ambos desde fuentes responsables. El estado guardado ayuda a reanudar, pero no sustituye observar nuevamente los recursos. Un checkpoint solo incluye unidades verificadas y se revalida antes de omitirlas. Definir detención segura, fallos recuperables y cómo continuar sin repetir partes sanas. Separar operaciones de la interfaz para evitar bloquearla o interrumpir escrituras críticas.
 
 ## 4. Datos, propiedad y reversión
 
@@ -111,6 +111,8 @@ Ejemplo sintético: un respaldo pasa comprobación de integridad, pero no se int
 El proyecto define escenarios y cantidad de ciclos pertinentes, no una cifra universal. Para afirmar recuperación operativa debe demostrar en el entorno objetivo que puede diagnosticar un fallo, preservar evidencia, corregirlo y retomar sin dañar recursos conservados. Para afirmar reversión, probar ausencia/restauración e integridad de lo protegido.
 
 Si faltan pruebas reales, entregar como implementado o preparado con validación pendiente, no como estable. Convertir resultados posteriores en reglas preventivas solo con fundamento y autorización; no trasladar datos del caso a la biblioteca.
+
+La continuidad de este módulo usa la MP única del proyecto según el [protocolo 04](../../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md): establecerla en primera persistencia autorizada, actualizar cambios materiales y comprobar recorrido afectado antes de transitar. No generar otra MP ni declarar continuidad comprobada solo por producir entregables.
 
 ## Conducción entre unidades
 

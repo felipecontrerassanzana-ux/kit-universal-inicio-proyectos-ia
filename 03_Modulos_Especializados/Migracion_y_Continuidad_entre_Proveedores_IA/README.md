@@ -1,6 +1,6 @@
 # Migración y continuidad entre proveedores de IA
 
-Módulo opcional · v1.0.8 · 2026-10-08 · kit 2.5.16 preparado localmente. Recepción operativa y conducción de transiciones aclaradas; modelo de cobertura parcial incorporado en 2.5.8 conservado. Kit 2.5.14 integrado mediante [PR11](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/11), commit ec5f260, es el antecedente publicado. Preparación documental no acredita recepción ejecutada ni eficacia validada.
+Módulo opcional · v1.0.9 · 2026-10-08 · kit 2.5.17 preparado localmente. Recepción operativa y conducción de transiciones aclaradas; modelo de cobertura parcial incorporado en 2.5.8 conservado. Kit 2.5.14 integrado mediante [PR11](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/11), commit ec5f260, es el antecedente publicado. Preparación documental no acredita recepción ejecutada ni eficacia validada.
 
 ## Activación y relación con el núcleo
 
@@ -11,6 +11,14 @@ Definir proyectos incluidos, origen/destino, responsable, propósito, primer res
 ### Entrada y lectura metodológica
 
 Al pedir aplicar el [iniciador](INICIADOR_TRASPASO.md), la IA conduce su procedimiento de recepción: consulta las referencias necesarias sin recordatorios humanos y recupera lecturas truncadas accesibles. Se puede activar por ruta o copiando el bloque. Los campos se completan progresivamente; no exigir destino para inventario neutral. La falta de documentos en un coordinador nuevo no elimina un propósito ya declarado. Falta de universo autorizado bloquea inventariar carpetas, pero permite completar las lecturas metodológicas independientes pertinentes. Diagnóstico exige lecturas y evidencia suficientes, no un mero acuse ni una declaración de truncamiento.
+
+## Memoria del encargo y puntos de continuidad
+
+Identificar MP desde el diagnóstico. Coordinador nuevo incluye memoria propia en primera propuesta de escritura: archivo o sección explícita en plan/índice, enlazada desde entrada, con universo/selección, cobertura, autoridad, resultados, pendientes y próxima acción. Crear/completar en primera unidad autorizada; permiso limitado no habilita otro archivo. Proyecto existente reutiliza MP sin coordinador por defecto. Aplicar [núcleo 04](../../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md), sin fusionar memorias originales.
+
+Puntos pertinentes: selección/diagnóstico, preparación, adaptación, recepción y cierre según alcance. Ante cambio material conciliar corte y referencias antes de transitar. Destino/modalidad confirmados requieren revisar también diagnósticos/planes que los mantienen pendientes: actualizar lo autorizado o identificar corte histórico y enlazar el actual. Separar adaptación documental preparada, acceso efectivo, recepción observada y aceptación humana.
+
+Antes de entregar al receptor comprobar entrada → MP del encargo/proyecto → fuentes vigentes → evidencia/historial y próxima acción permitida. Falta esencial delimita recepción parcial. Receptor debe localizar esos elementos; enlaces/huellas no demuestran lectura. Acuse/MP se actualizan solo con permiso; solo lectura permite respuesta y contraste sin escritura. MIG-T08 comprueba recuperación en nueva sesión y MIG-T09 desfases, con alcance propio.
 
 ## Secuencia y resultados proporcionales
 
@@ -212,6 +220,8 @@ Coordinador: índice transversal de eventos y dependencias, enlazado a evidencia
 
 Cierre del evento: objeto/criterios acordados, corte recuperable, evidencia/autoridad identificadas, pendientes y vigencia del paquete claras. La aceptación de traspaso no retoma negocio ni aprueba otros resultados; la pausa se conserva hasta indicación humana.
 
+La continuidad de este módulo usa la MP única del proyecto según el [protocolo 04](../../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md): establecerla en primera persistencia autorizada, actualizar cambios materiales y comprobar recorrido afectado antes de transitar. No generar otra MP ni declarar continuidad comprobada solo por producir entregables.
+
 ## Conducción entre unidades
 
 Aplicar el [acuerdo común de continuidad](../README.md) en todas las transiciones pertinentes. Después del inventario, recomendar selección/diagnóstico; después del diagnóstico, preparación delimitada si procede; después de preparar, preguntar destino/modalidad si falta para adaptar. Tras adaptación, proponer recepción pertinente con criterios/acceso; al cerrar, conservar pendientes y vigencia. No esperar «qué sigue» ni transferir, probar o retomar por esta secuencia. Comunicar el siguiente paso en la entrega, no solo guardarlo en archivos; proceder dentro del permiso vigente o pedir la decisión mínima antes de lo dependiente. No imponer todas las fases ni nuevas aprobaciones por rutina.
@@ -222,6 +232,7 @@ Aplicar [esquema único](../../01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.m
 
 | Resultado | Ubicación candidata | Condición |
 |---|---|---|
+| Memoria del encargo coordinador | MP propia o sección explícita en plan/índice enlazada desde entrada | Primera persistencia autorizada; enlazar originales sin copiar permisos |
 | Inventario transversal y dependencias | Índice de migración existente o proyecto coordinador autorizado | No combinar memorias/decisiones operativas de proyectos |
 | Entrada/adaptador receptor | Paquete de traspaso existente o entrada del proyecto | Solo mecanismo necesario, fuente única enlazada |
 | Correspondencia y pendientes | Gobierno compartido del proyecto o secciones del plan | Sin expediente paralelo por proveedor |
