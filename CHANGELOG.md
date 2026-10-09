@@ -14,6 +14,14 @@ Felipe autoriza «hazla» en respuesta a subida pendiente. Rama identificacion-m
 
 README, memoria y cabecera migratoria actualizados con publicación efectiva; el registro posterior se suma a la misma rama/PR. Verificación previa: 254 enlaces locales con destino, bloques equilibrados y diferencias sin errores de espacios. Cinco originales de estos registros preservados en Historico/ANTES_REGISTRO_PUBLICACION_2_5_18_2026-10-08/ con SHA-256. No código, Historico, logs ni proyectos usuarios incluidos; pausas/adopciones conservadas. El lote publicado no crea tag/release ni sustituye por sí solo la versión integrada en main.
 
+## Integración comprobada y autorización persistente de publicación — 2026-10-08
+
+Felipe autoriza integrar en main y establece que esa autorización persiste para futuras actualizaciones del kit dentro del mantenimiento acordado, sin confirmaciones adicionales de subida/integración. Se mantienen comprobaciones y PR de CONTRIBUTING; no se traslada autoridad a proyectos usuarios ni a ejecución de migraciones, implementación o servicios.
+
+[PR13](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/13) MERGED según GitHub, commit 7d1417747b67db08cea8391ae14c55608bec6a62; fecha 2026-10-09 01:14:51 UTC, correspondiente al 2026-10-08 local. Head revisado c0c67b3; main local sincronizado por avance directo. README, memoria y cabecera migratoria concilian corte 2.5.18 integrado; declaraciones previas de PR abierta/publicación pendiente describen sus cortes anteriores y se conservan como historial.
+
+Registro de cierre se prepara en rama registro-integracion-2.5.18 y seguirá revisión/integración dentro de la autorización vigente. El historial Git identifica la revisión posterior; no aumenta versión metodológica por registrar publicación. Cinco originales íntegros en Historico/ANTES_REGISTRO_INTEGRACION_2_5_18_2026-10-08/ con SHA-256. Prueba completa del procedimiento en otra sesión/destino sigue pendiente; proyectos originales y pausas intactos.
+
 ## 2026-10-08 — v2.5.17 — memoria conectada al flujo completo
 
 MK-032 autorizado: núcleo 04 establece protocolo obligatorio de primera persistencia, actualización ante cambios materiales, transiciones y recuperación desde fuentes. Archivo/sección responsable único, mínimo y guardado comprobable; permiso limitado no se amplía, solo lectura conserva persistencia pendiente. Regla en iniciadores/bloques y AGENTS, heredada por los seis módulos. Migración v1.0.9 con memoria propia del encargo coordinador, sin fusionar memorias/permisos originales. Comprobación del recorrido incluye documentos no editados; enlaces/huellas no acreditan coherencia. Manual y registros alineados; doce casos de contraste, sin afirmar ensayos de conducta realizados.

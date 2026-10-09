@@ -1,6 +1,6 @@
 # Migración y continuidad entre proveedores de IA
 
-Módulo opcional · v1.0.10 · 2026-10-08 · kit 2.5.18 publicado en rama mediante [PR13](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/13), integración nueva en main pendiente. Recepción operativa y conducción de transiciones aclaradas; modelo de cobertura parcial incorporado en 2.5.8 conservado. Kit 2.5.14 integrado mediante [PR11](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/11), commit ec5f260, es el antecedente publicado. Preparación documental no acredita recepción ejecutada ni eficacia validada.
+Módulo opcional · v1.0.10 · 2026-10-08 · kit 2.5.18 publicado e integrado en main mediante [PR13](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/13), commit 7d14177. Recepción operativa y conducción de transiciones aclaradas; modelo de cobertura parcial incorporado en 2.5.8 conservado. Kit 2.5.14 integrado mediante [PR11](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/11), commit ec5f260, es el antecedente publicado. Preparación documental no acredita recepción ejecutada ni eficacia validada.
 
 ## Activación y relación con el núcleo
 
