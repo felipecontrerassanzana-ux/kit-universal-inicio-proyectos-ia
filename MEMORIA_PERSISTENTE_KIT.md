@@ -2,15 +2,15 @@
 
 ## Corte vigente — 2026-10-08
 
-**Kit Universal de Inicio de Proyectos con IA · versión 2.5.19 preparada localmente · traspaso fundamentado por proyecto MK-034.** Base main d3037dfd2ab2ad43b1cfef883e4a66ad4238b1b5, kit 2.5.18 integrado por PR13 y registro PR14. Módulo v1.1.0 refuerza revisión suficiente, entrada con fundamentos y criterios de recepción por proyecto. Protocolo MP e identificación MK-032/033 conservados. Chat completo aportado y dos archivos del coordinador contrastados en solo lectura: su memoria persistida es comprobable, no la preparación ni recepción de todos sus proyectos. Publicación/main autorizados permanentemente; comprobación documental final registrada en MK-034; integración del nuevo corte pendiente hasta evidencia. Recepción real y adopciones por proyecto independientes.
+**Kit Universal de Inicio de Proyectos con IA · versión 2.5.19 publicada e integrada en main · traspaso fundamentado por proyecto MK-034.** Base main d3037dfd2ab2ad43b1cfef883e4a66ad4238b1b5, kit 2.5.18 integrado por PR13 y registro PR14. Módulo v1.1.0 refuerza revisión suficiente, entrada con fundamentos y criterios de recepción por proyecto. Protocolo MP e identificación MK-032/033 conservados. Chat completo aportado y dos archivos del coordinador contrastados en solo lectura: su memoria persistida es comprobable, no la preparación ni recepción de todos sus proyectos. Publicación/main autorizados permanentemente; comprobación documental MK-034 registrada e integración comprobada en [PR15](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/15), commit 4628c22cfd1045d8391cf8a4da61944e1fd50769. Recepción real y adopciones por proyecto independientes.
 
 Esta memoria permite retomar el mantenimiento del kit sin reconstruir el chat. Resume el estado vigente y remite a fuentes responsables: no reemplaza métodos, decisiones fundamentadas, historial ni evidencia. No es la memoria de un proyecto usuario del kit ni la plantilla del componente 04.
 
 | Elemento | Estado comprobado o fuente |
 |---|---|
-| Base publicada e integrada | 2.5.18, PR13; registro de integración PR14, main d3037df |
-| Rama de continuidad | `traspaso-fundamentado-2.5.19`; corte 2.5.19 preparado localmente |
-| Versión preparada | Kit 2.5.19 / módulo v1.1.0, MK-034; publicación e integración pendientes hasta comprobarlas |
+| Base anterior | 2.5.18, PR13; registro PR14, d3037df |
+| Rama de continuidad | `main`, corte metodológico integrado por PR15; registro posterior en `registro-integracion-2.5.19`, identificable en Git |
+| Versión integrada | Kit 2.5.19 / módulo v1.1.0, MK-034; [PR15](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/15) MERGED, commit 4628c22cfd1045d8391cf8a4da61944e1fd50769 |
 | Autoridad Git | Subida e integración dentro de mantenimiento autorizadas de forma permanente; rama/PR y comprobaciones según CONTRIBUTING |
 | Registro local | Commits y posterior integración identificables en Git; no insertar la propia huella en su commit |
 | Adopción en proyectos | Independiente; este lote no modifica ni reactiva proyectos |
@@ -70,12 +70,12 @@ El manual conserva sus 21 secciones con cierre final; el método general present
 
 | Pendiente | Estado / responsable | Condición y efecto |
 |---|---|---|
-| Registro y publicación | 2.5.19 preparada; IA completa comprobación/commit/PR/integración autorizados | Cerrar con evidencia GitHub y main sincronizado; no confundir integración con recepción |
+| Registro y publicación | 2.5.19 publicada/integrada por PR15; registros posteriores identificables en Git | Contrastar rama/commit al retomar, sin confundir publicación con recepción |
 | Coherencia y profundidad | Contrato MK-034 incorporado y contrastado documentalmente; comprobación en registro | Revisión del recorrido y casos pertinentes, sin auditoría operativa de todas las aplicaciones |
 | Prueba del recorrido corregido | Chat completo y archivos contrastados: diagnóstico/MP persistidos, no entradas particulares ni recepción | Próxima unidad candidata en el test: revisión y entrada fundamentada de proyecto representativo dentro de su autorización propia; luego recepción con fuentes/localizadores |
 | Adopciones futuras | Fuera de este encargo; responsable de cada proyecto | Revisar necesidad, impacto y permiso por proyecto; no propagación automática |
 
-**Próximo paso de mantenimiento:** completar commit, subida, PR e integración bajo autoridad permanente; alinear registros con resultado real. **Próximo ensayo independiente:** proponer y autorizar una entrada fundamentada por proyecto, comprobar cobertura esencial/decisiones/autoridad y recibirla con fuentes accesibles. Reutilizar el diagnóstico/MP válido del coordinador sin reiniciarlo por rutina; esta sesión no escribe allí ni decide su piloto. Recuperación en nueva sesión y recepción real siguen pendientes. No borrar entornos ni modificar proyectos usuarios.
+**Próximo paso metodológico:** contrastar un ensayo real independiente de entrada fundamentada y recepción por proyecto. Al retomar mantenimiento, comprobar antes rama/HEAD y registros posteriores a PR15 en Git. Proponer/autorizar allí el objeto representativo, comprobar lectura esencial/decisiones/fundamentos/autoridad y contrastar respuesta con fuentes accesibles. Reutilizar diagnóstico/MP válidos del coordinador sin reiniciarlo por rutina. Esta sesión no escribe allí ni decide su piloto; recuperación en nueva sesión y recepción real siguen pendientes. No borrar entornos ni modificar proyectos usuarios.
 
 ## Capacidades, comprobaciones y límites
 
@@ -98,6 +98,8 @@ Resultado de integración comprobado: PR13 MERGED, commit 7d1417747b67db08cea839
 ## Unidad actual MK-034
 
 Se contrastaron las reglas ya presentes con el esquema aprobado y con evidencia del test; se corrige una evaluación demasiado amplia de continuidad del conjunto. Módulo, iniciador, protocolo MIG-T, componentes 06/07 y registros/entradas del kit reforzados; diez originales preservados en Historico/ANTES_TRASPASO_FUNDAMENTADO_2_5_19_2026-10-08/. Perfiles conservan su consulta previa sin revalidación web. Comprobación final: 59 Markdown registrados, 256 enlaces locales con destino, bloques equilibrados, diez originales SHA-256 íntegros y encabezados conservados; manual 21 secciones, módulo nueve pasos y diez documentos afectados. Ocho situaciones contrastadas editorialmente en registro MK-034, sin recepción real. Casos esperados no equivalen a ensayos de conducta ejecutados en otra aplicación.
+
+Publicación/integración comprobadas: PR15 MERGED, commit 4628c22cfd1045d8391cf8a4da61944e1fd50769, main local sincronizado. Cinco originales de registro de cierre preservados con SHA-256; ramas/commits posteriores se identifican en Git dentro del permiso permanente. No tag/release, adopción en proyectos ni recepción real acreditados por integrar.
 
 ## Regla de mantenimiento de esta memoria
 

@@ -1,6 +1,6 @@
 # Registro de mejoras del kit
 
-Corte vigente: 2026-10-08 · kit 2.5.19 preparado localmente, MK-034; base integrada 2.5.18, PR13 y registro PR14. Revisión y entradas fundamentadas por proyecto reforzadas; recepción real pendiente. Sin adopciones, retomas ni cambios en proyectos usuarios.
+Corte vigente: 2026-10-08 · kit 2.5.19 publicado e integrado por PR15, MK-034; base anterior 2.5.18, PR13 y registro PR14. Revisión y entradas fundamentadas por proyecto reforzadas; recepción real pendiente. Sin adopciones, retomas ni cambios en proyectos usuarios.
 
 ## Antecedente íntegro del paquete2.4.13
 
@@ -456,3 +456,9 @@ Contraste editorial contra reglas/localizadores del módulo y casos existentes, 
 | Nueva sesión o coordinación parcial | Recuperar trabajo parcial/autoridad desde fuentes; estado particular no se hereda del cierre global; MIG-T08 y cierre por alcance |
 
 Resultado: reglas y pasos compatibles con esos criterios en el corte revisado; no se afirma comportamiento observado en Claude u otra IA. Próximo contraste real requiere alcance de piloto, fuentes accesibles y evidencia de respuestas. Publicación e integración siguientes se registran con su resultado comprobado; aceptación/adopciones independientes.
+
+## Integración comprobada de 2.5.19 — 2026-10-08
+
+Publicación e integración realizadas dentro de autorización permanente de Felipe, con rama y revisión según CONTRIBUTING. Commit metodológico 0c7f2f4054cb4f23d1c07a05a3ded797268d754e, [PR15](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/15) MERGED, merge 4628c22cfd1045d8391cf8a4da61944e1fd50769, 2026-10-09 02:06:18 UTC (2026-10-08 local). Antes de integrar: OPEN/MERGEABLE/CLEAN y sin checks automáticos configurados; estas condiciones no sustituyen validación documental. Main local sincronizado por avance directo. Sin tag/release ni adopciones automáticas.
+
+Registro de cierre en rama registro-integracion-2.5.19, con cinco originales SHA-256 íntegros en Historico/ANTES_REGISTRO_INTEGRACION_2_5_19_2026-10-08/, no publicados. Alinea README, memoria y cabeceras con el estado comprobado; no incrementa versión metodológica ni altera controles. Su commit/integración posterior se localizan en Git, sin insertar la propia huella en el documento. Notas de preparación del mismo lote conservan su corte histórico. Recepción real, recuperación en otra sesión y adopciones por proyecto siguen pendientes; no escritura en coordinador/proyectos ni retoma.
