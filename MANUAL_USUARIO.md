@@ -1,6 +1,6 @@
 # Manual de usuario del Kit Universal de Inicio de Proyectos con IA
 
-Versión del kit 2.5.18 · 2026-10-08. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
+Versión del kit 2.5.19 · 2026-10-08. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
 
 ## Qué función cumple cada participante
 
@@ -133,6 +133,10 @@ Partir del objetivo, destinatarios y resultado, luego consultar módulos pertine
 En traspasos separar carpetas consultadas de modificables, conservar autorizaciones aplicables sin reiteración y distinguir recepción documental de prueba operativa. El iniciador concreta orden de lectura por proyecto nuevo/existente; validación documental no obliga a ejecutar comandos.
 
 En migraciones elegir universo de carpetas, proyectos incluidos y cobertura completa/parcial por proyecto. Inventario no exige destino definido ni implica transferencia. Coordinador existente se reutiliza si corresponde; piloto se propone por utilidad y se acuerda por separado. Cerrar por cobertura/criterios acordados, con exclusiones y dependencias explícitas; no exigir traslado total.
+
+El diagnóstico global es un punto de partida. Antes de preparar cada traspaso, la IA revisa el proyecto siguiendo su orden propio y cubre instrucciones, corte vigente, decisiones/fundamentos, trabajo parcial y evidencia necesarios. La entrada particular explica contexto, razones, autoridad y próximo paso, y conduce a fuentes con corte/localizadores; no sustituye originales por un resumen. Los vacíos permanecen visibles y condicionan solo lo dependiente.
+
+Comprobar la MP del coordinador no acredita preparación de todos. En el índice se distinguen por proyecto preparación, acceso del receptor, recepción observada y aceptación. La recepción se contrasta pidiendo al receptor explicar y justificar desde fuentes, no únicamente confirmar que entendió. Un destino aún no instalado no impide preparación neutral autorizada; acceso efectivo sigue pendiente para recibir. Consulta el contrato y casos del módulo sin convertirlos en requisitos de otros tipos de proyecto.
 
 ## Conservar traspasos anteriores
 

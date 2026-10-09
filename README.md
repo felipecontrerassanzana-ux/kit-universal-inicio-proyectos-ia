@@ -6,7 +6,7 @@ El kit ayuda a convertir una idea o una carpeta de antecedentes en un proyecto d
 
 Se puede utilizar en trabajos documentales, investigaciones, evaluación de soluciones, sitios y portales, análisis de procesos e intervenciones técnicas. Cada proyecto selecciona las herramientas que necesita; la metodología no obliga a usar una tecnología, una plataforma ni todos los módulos.
 
-**Versión metodológica: 2.5.18 · Fecha: 2026-10-08 · Repositorio privado.**
+**Versión metodológica: 2.5.19 · Fecha: 2026-10-08 · Repositorio privado.**
 
 [Manual de usuario](MANUAL_USUARIO.md) · [Comenzar un proyecto](00_INICIADOR_PARA_ORQUESTADOR.md) · [Elegir módulos](03_Modulos_Especializados/README.md) · [Ver plantillas](04_Recursos_Reutilizables/Plantillas/README.md) · [Consultar cambios](CHANGELOG.md)
 
@@ -135,7 +135,7 @@ Estos métodos pueden apoyar distintos tipos de proyectos sin imponer una soluci
 | Estructurar un sitio o portal | [Sitios y portales web](03_Modulos_Especializados/Sitios_y_Portales_Web/README.md) | Levantamiento público, arquitectura, contenidos y prototipo autorizado |
 | Comprender o formular un proceso | [Procesos y flujos](03_Modulos_Especializados/Procesos_y_Flujos/README.md) | Actores, tareas, decisiones, excepciones y validación |
 | Montar o mantener sistemas con recuperación | [Instalación y mantenimiento recuperable](03_Modulos_Especializados/Instalacion_y_Mantenimiento_Recuperable/README.md) | Diagnóstico, dependencias, checkpoints, reanudación y reversión |
-| Traspasar contexto entre aplicaciones de IA | [Migración y continuidad](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md) | Diagnóstico de paquetes, adaptación y recepción autorizadas |
+| Traspasar contexto entre aplicaciones de IA | [Migración y continuidad](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md) | Revisión por proyecto, entradas fundamentadas, adaptación y recepción autorizadas |
 
 Cada módulo explica qué produce, dónde puede guardarse y cuándo crear sus carpetas. Los módulos se combinan dentro de una organización única; no generan memorias, decisiones ni fuentes independientes por duplicado.
 
@@ -213,8 +213,8 @@ Los módulos se aplican con un [acuerdo común de alcance y aceptación](03_Modu
 
 ## Migración entre aplicaciones de IA
 
-El [módulo opcional](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md) complementa el componente 06 con diagnóstico, adaptación, recepción e historial por objeto/destino. El [iniciador opcional](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/INICIADOR_TRASPASO.md) facilita ese encargo; no prioriza migración ni activa coordinación multi-IA.
+El [módulo opcional](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md) complementa el componente 06 con revisión por proyecto, entradas fundamentadas en decisiones/evidencia, adaptación, recepción e historial por objeto/destino. Un diagnóstico del conjunto o la MP del coordinador no acredita preparación de todos; el receptor debe reconstruir contexto necesario y justificar su interpretación con fuentes, dentro de su acceso y permiso. El [iniciador opcional](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/INICIADOR_TRASPASO.md) facilita ese encargo; no prioriza migración ni activa coordinación multi-IA.
 
 ## Estado y versión vigentes de la biblioteca
 
-Corte metodológico vigente: **2.5.18 publicada e integrada en main · 2026-10-08**. MK-033 aclara identificación metodológica y aplicación al mantenimiento; conserva protocolo MP de MK-032 y activación/conducción MK-030/031. Lote 2.5.15–18 integrado mediante [PR13](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/13), commit 7d1417747b67db08cea8391ae14c55608bec6a62; 2.5.14 es el corte integrado anterior. Main local sincronizado al comprobar integración; sus registros posteriores se identifican en Git. La [memoria del kit](MEMORIA_PERSISTENTE_KIT.md) conserva autorización de mantenimiento, comprobaciones y próximo paso. Recepción completa del procedimiento corregido pendiente; integración no acredita eficacia ni adopción en proyectos usuarios.
+Corte metodológico vigente: **2.5.19 preparada localmente · 2026-10-08**, MK-034. Módulo Migración y continuidad v1.1.0 refuerza revisión suficiente, entrada fundamentada y criterios por proyecto sin sustituir fuentes ni exigir copiar bibliotecas. Base publicada/integrada: 2.5.18, [PR13](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/13); registro posterior PR14, base local d3037df. Publicación e integración del nuevo corte dentro de autorización permanente, pendientes hasta comprobarlas. La [memoria del kit](MEMORIA_PERSISTENTE_KIT.md) conserva alcance, autoridad y próximo paso. Preparación del protocolo no acredita recepción real ni adopción en proyectos usuarios.

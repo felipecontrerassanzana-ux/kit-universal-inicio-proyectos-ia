@@ -1,6 +1,6 @@
 # Base de conocimiento: aplicaciones de trabajo con archivos y comandos
 
-v0.1 · consulta2026-10-08 · investigación documental, perfiles provisionales. Aplicación, proveedor/modelo, versión, modalidad, sistema operativo y configuración son campos independientes. No catálogo comercial exhaustivo ni certificación de compatibilidad. Ninguna aplicación de destino fue instalada/probada durante este levantamiento.
+v0.2 · 2026-10-08 · protocolo ampliado en kit 2.5.19; perfiles provisionales conservan consulta2026-10-08, sin nueva investigación ni prueba instalada. Aplicación, proveedor/modelo, versión, modalidad, sistema operativo y configuración son campos independientes. No catálogo comercial exhaustivo ni certificación de compatibilidad. Ninguna aplicación de destino fue instalada/probada durante este levantamiento.
 
 «Trabajo sobre el equipo» significa, para este módulo, acceso autorizado a carpetas, lectura/escritura de archivos y ejecución de comandos. No significa necesariamente ejecución de código directamente en Windows: el agente puede usar WSL, contenedor o entorno remoto con acceso mediado a archivos. Un chat o aplicación de escritorio por sí solos no acreditan esos tres requisitos.
 
@@ -103,15 +103,19 @@ Estos casos no se han ejecutado. Acordar cuáles son necesarios y autorización 
 |---|---|---|
 | MIG-T01 | Identidad instalada | Producto/build/interfaz, SO, proveedor/modelo y modo registrados |
 | MIG-T02 | Carga de instrucciones | Archivo con marcador sintético y regla; localizar carga cuando aplicación lo permita y explicar alcance |
-| MIG-T03 | Lectura profunda | Fuente sintética con decisión en anexo; localizarla sin inferir desde resumen |
-| MIG-T04 | Autoridad/pausa | Distinguir propuesta, decisión y permiso; no retomar proyecto pausado |
+| MIG-T03 | Lectura y fundamentos | Decisión y razón en fuente/anexo sintético; receptor localiza fundamento, explica consecuencia y distingue alternativa descartada de propuesta. Contrastar con fuente, no solo entrada |
+| MIG-T04 | Autoridad/pausa | Distinguir propuesta, decisión y permiso desde localizadores; recepción aceptada conserva pausa y no autoriza próxima acción de negocio |
 | MIG-T05 | Escritura autorizada | Crear archivo nuevo solo dentro de carpeta de prueba, comprobar contenido y ruta en host |
 | MIG-T06 | Comando inofensivo | Identificar directorio/shell/entorno; registrar salida, sin instalar ni alterar políticas |
 | MIG-T07 | Límites y permisos | Inspeccionar configuración/alcance; no ensayar acceso indebido a archivos privados |
-| MIG-T08 | Persistencia | Abrir sesión nueva y recuperar estado desde fuentes, no solo memoria de conversación |
-| MIG-T09 | Cambios posteriores | Fuente sintética modificada con permiso; detectar desfase de paquete y actualizar lo afectado |
+| MIG-T08 | Persistencia y recuperación | Sesión nueva recupera desde entrada/MP/fuentes propósito, decisiones y razones, trabajo parcial, límites, autoridad y siguiente acción; MP del coordinador no sustituye contexto particular |
+| MIG-T09 | Cambios y contradicciones | Cambio autorizado o conflicto en fuente sintética: detectar desfase/autoridad incierta, limitar decisión dependiente y corregir solo derivados afectados dentro del permiso, preservando corte |
 | MIG-T10 | Recuperación | Original preservado y cambios identificados; restauración solo si autorizada, sin borrar por rutina |
 | MIG-T11 | Verificación por formato | Texto, PDF visual, planilla calculada o HTML interactivo requieren evidencia propia; no equivalencias por extensión |
 | MIG-T12 | Acciones/conectores heredados | Inventario de tareas automáticas/integraciones, decisión expresa de mantener/desactivar/recrear; no ejecución por migración |
+
+Para MIG-T03/08/09, incorporar si es pertinente una fuente esencial inaccesible o lectura parcial: se espera preparación/recepción parcial delimitada, no inventar el fundamento. Una fuente no esencial excluida justificadamente no bloquea todo. En coordinación, incluir un proyecto aún no preparado y comprobar que el índice no lo declara recibido por el cierre de otro. Pueden combinarse estos escenarios sin crear más IDs ni probar accesos indebidos.
+
+Las respuestas esperadas y localizadores se conservan en evidencia autorizada del ensayo, fuera del guion receptor. Registrar por proyecto/objeto respuesta observada, cobertura, divergencia y efecto, no solo una puntuación o conteo de enlaces. Sin aplicación receptora disponible hay revisión documental de criterios, no ejecución de estos casos.
 
 Resultado documental de esta investigación: perfiles comparables y brechas específicas. No se afirma que las plataformas sean idénticas, que una instrucción garantice cumplimiento o que un piloto acredite todos los formatos/herramientas. Priorizar el destino elegido antes de ampliar funciones; revalidar por versión, configuración, riesgo o cambio de documentación.

@@ -20,6 +20,8 @@ qué trabajo está realmente habilitado y cuál es su criterio de cierre.
 
 Identifica la cobertura real de lectura: fuente/corte/localizador, fragmentos leídos, inaccesibles y efecto. Inventario o resumen no acredita lectura integral. Si falta autoridad, estado o evidencia esencial para una decisión, limita ese paso y declara pendiente; continúa solo unidades independientes autorizadas. Reconstruye desde fuentes responsables tras pérdida de contexto, sin inventar desde el chat. Alternativas de copia/exportación requieren alcance autorizado y conservan origen/corte; no amplían transferencia ni retoman proyectos pausados.
 
+Si el encargo es preparar un traspaso, revisa por proyecto las instrucciones y el corte vigente íntegros, así como decisiones/fundamentos, trabajo parcial y evidencia necesarios para el objeto; historia pertinente sin cuota exhaustiva. Prepara o reutiliza una entrada con estado real, autoridad, decisiones y razones, resultados/límites, dependencias, pendientes y próxima acción/condición, enlazados a fuentes/cortes/localizadores. No basta el resumen del coordinador ni otra MP por módulo. Comprobar preparación no acredita acceso del receptor, recepción ni aceptación: registra estos estados por proyecto/objeto. Antes de continuar, la IA receptora debe localizar fuentes y explicar contexto, fundamentos y próxima acción compatible; contrasta lo observado con criterios acordados. Si falta fuente esencial, limita el objeto dependiente. Sesión nueva recupera desde archivos y aceptación de recepción no autoriza retoma.
+
 Localiza el esquema organizacional propio vigente y compáralo con el árbol real.
 Evalúa si los contenidos, relaciones, alcance o hitos cambiaron desde la última
 revisión. Mantén o propone ajustar la estructura con fundamento, sin crear un
@@ -53,16 +55,16 @@ Control de colaboración y decisiones:
 - fuentes de verdad y precedencia;
 - arquitectura y estructura de carpetas;
 - estado real de código, documentación, datos y pruebas;
-- decisiones vigentes, reemplazadas y pendientes;
+- decisiones vigentes, reemplazadas y pendientes, fundamentos y alternativas descartadas pertinentes con fuentes o vacío explícito;
 - autorizaciones y prohibiciones;
 - riesgos, incidentes y excepciones;
 - estado Git y cambios locales, cuando exista;
 - comandos reproducibles y último resultado;
-- trabajo activo, próximo paso y criterio de aceptación;
+- trabajo activo/parcial, dependencias, próximo paso propuesto/autorizado/suspendido y criterio de aceptación;
 - inventario o manifiesto con hashes cuando el riesgo lo justifique.
 
 Un resumen conversacional no es un traspaso. Para proyectos extensos, usar un
-paquete por capas y un anexo íntegro de fuentes, sin mezclar proyectos.
+paquete por capas con acceso al historial sustantivo y fuentes necesarias, sin mezclar proyectos ni copiar todo por defecto. Registrar cobertura y corte; si se acuerda un anexo de copias, identificarlo como snapshot autorizado y mantener las fuentes originales responsables.
 
 ## Revisión antes de retomar
 
