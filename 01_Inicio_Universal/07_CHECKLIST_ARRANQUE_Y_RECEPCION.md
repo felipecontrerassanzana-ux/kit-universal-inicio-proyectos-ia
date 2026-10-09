@@ -110,6 +110,20 @@ Seleccionar casos pertinentes; son resultados esperados, no ensayos realizados. 
 
 La prueba en nueva sesión debe recuperar desde archivos alcance, decisiones/permisos, límites y siguiente acción con localizadores. «Entendido» no cumple el criterio. Preparación del guion no acredita recepción real.
 
+## Preparación y recepción de traspasos, cuando sean el encargo
+
+Estos controles no activan migración en otros proyectos ni exigen crear un paquete nuevo. Usar el [componente 06](06_PROMPT_REANUDACION_Y_TRASPASO.md) y el contrato del [módulo pertinente](../03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md).
+
+- [ ] Cada proyecto/objeto tiene revisión suficiente: instrucciones y corte vigente completos; decisiones/fundamentos, trabajo parcial y evidencia necesarios localizados; cobertura y exclusiones con efecto.
+- [ ] Entrada existente o preparada conecta contexto necesario y razones con fuentes/cortes/localizadores; resumen e índice no sustituyen originales ni acreditan lectura.
+- [ ] Afirmaciones materiales contrastadas, vacíos esenciales y contradicciones delimitados; no se inventaron alternativas descartadas, permisos o aceptación.
+- [ ] Preparación, acceso efectivo, recepción observada y aceptación separados por proyecto/objeto; MP del coordinador no acredita preparación de todos.
+- [ ] Destino no instalado limita solo adaptación/recepción dependientes; preparación neutral autorizada puede continuar.
+- [ ] Receptor localiza fuentes, explica fundamentos y justifica próximo paso; repetición de la entrada no acredita por sí sola comprensión.
+- [ ] Recuperación en nueva sesión incluye trabajo parcial, autoridad y siguiente acción; aceptación conserva pausa/cierre y alcance.
+
+Contrastar casos MIG-T03/04/08/09 pertinentes y sus criterios; no repetir una batería aquí. Cerrar únicamente diagnóstico, preparación o recepción realmente comprobados, con pendientes por proyecto.
+
 ## Continuidad, fuentes y cierre
 
 - [ ] Fuentes primarias, declaraciones humanas y antecedentes históricos/exploratorios separados.

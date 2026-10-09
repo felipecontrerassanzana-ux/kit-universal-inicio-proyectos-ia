@@ -1,6 +1,6 @@
 # Registro de mejoras del kit
 
-Corte vigente: 2026-10-08 · kit 2.5.16 preparado localmente, MK-031; última integración publicada 2.5.14, PR11. Flujo de lecturas MK-030 conservado; conducción transversal corregida y pendiente de prueba completa. Sin adopción ni cambios en proyectos usuarios.
+Corte vigente: 2026-10-08 · kit 2.5.19 preparado localmente, MK-034; base integrada 2.5.18, PR13 y registro PR14. Revisión y entradas fundamentadas por proyecto reforzadas; recepción real pendiente. Sin adopciones, retomas ni cambios en proyectos usuarios.
 
 ## Antecedente íntegro del paquete2.4.13
 
@@ -423,3 +423,36 @@ Felipe autoriza integrar en main y establece que esa autorización persiste para
 [PR13](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/13) MERGED según GitHub, commit 7d1417747b67db08cea8391ae14c55608bec6a62; fecha 2026-10-09 01:14:51 UTC, correspondiente al 2026-10-08 local. Head revisado c0c67b3; main local sincronizado por avance directo. README, memoria y cabecera migratoria concilian corte 2.5.18 integrado; declaraciones previas de PR abierta/publicación pendiente describen sus cortes anteriores y se conservan como historial.
 
 Registro de cierre se prepara en rama registro-integracion-2.5.18 y seguirá revisión/integración dentro de la autorización vigente. El historial Git identifica la revisión posterior; no aumenta versión metodológica por registrar publicación. Cinco originales íntegros en Historico/ANTES_REGISTRO_INTEGRACION_2_5_18_2026-10-08/ con SHA-256. Prueba completa del procedimiento en otra sesión/destino sigue pendiente; proyectos originales y pausas intactos.
+
+## MK-034 — preparación sustantiva y recepción por proyecto, 2026-10-08
+
+Autoridad: Felipe aprueba con «hazlo» el esquema de mejora inmediatamente propuesto: contrastar reglas existentes, reforzar revisión por proyecto, entradas con fundamentos, acceso a fuentes y criterios de recepción; aplicar en kit con memoria, registros y publicación/integración dentro del permiso permanente. Base main d3037dfd2ab2ad43b1cfef883e4a66ad4238b1b5. No autoriza desde esta tarea modificar el coordinador ni proyectos consultados.
+
+Evidencia y corrección de evaluación: se leyó completo el chat aportado en «Texto pegado.txt» y los dos documentos del coordinador en solo lectura. Su entrada y sección MP conservan alcance, autoridad y próximo paso; 46 enlaces locales encontrados con destino. Esto acredita persistencia documental del encargo, no preparación ni recepción de cada proyecto. No se repitió el inventario/huellas declarados, ni observó acceso de otra aplicación. La valoración previa de continuidad del conjunto fue demasiado amplia; se limita al diagnóstico/MP efectivamente contrastados. El piloto respetó un permiso documental acotado; no se atribuye falta de ejecución de otras fases a una infracción ni a una causa interna de la IA.
+
+Reglas ya presentes: orden propio, cobertura real, fuentes responsables, memoria única, preparación distinta de recepción, control de pausa, capas e historial y contraste de respuesta con fuentes. Brecha: la secuencia se centraba en paquetes y no concretaba suficiente el puente desde diagnóstico global a preparación fundamentada particular; podía confundirse MP del coordinador comprobada con proyectos preparados. Se refuerza el contrato existente, no se declara resuelto por aumentar la extensión ni se añade una segunda memoria.
+
+Cambio compatible: kit 2.5.19 y módulo v1.1.0 (ampliación de contrato compatible, sin reemplazar paquetes válidos). Revisar instrucciones/corte vigente íntegros y fundamentos/evidencia pertinentes, registrar suficiencia por dependencia, profundizar por conflictos/cambios/trabajo parcial. Entrada conecta decisiones y razones, alternativas descartadas pertinentes, autoridad, resultados/límites, dependencias y próxima acción con fuentes/corte/localizadores. Preparación, acceso, recepción y aceptación por proyecto/objeto; cierre del coordinador no oculta pendientes. Destino no instalado limita recepción dependiente, no toda preparación neutral autorizada. Receptor reconstruye y justifica desde fuentes; nueva sesión recupera trabajo parcial y autoridad. No cuota exhaustiva de historia, carpetas/archivos por campo ni copia total.
+
+Archivos: módulo, iniciador, protocolo MIG-T, componentes 06/07, README/manual y memoria/registro/changelog. Diez originales exactos preservados en Historico/ANTES_TRASPASO_FUNDAMENTADO_2_5_19_2026-10-08/ con manifiesto SHA-256, excluidos de publicación. Perfiles conservan consulta oficial previa; base v0.2 cambia criterios de ensayo, no revalida productos. Núcleo y métodos de autoridad, organización y narrativa aplicados al mantenimiento; módulo v1.0.10 consultado como objeto, no seleccionado para migrar proyectos desde esta sesión.
+
+Utilidad y límites: preparar continuidad sustentada y comprobarla por objeto sin sustituir originales ni trasladar decisiones. Esfuerzo documental acotado; eficacia en otra IA y recepción final pendientes. Comprobaciones del corte final registradas abajo; no equivalen a recepción real. Publicación y main autorizados bajo CONTRIBUTING; no adopción automática en proyectos.
+
+### Comprobación documental MK-034
+
+Se revisó el recorrido modificado y se comprobaron 59 Markdown registrados en Git: 256 enlaces locales con destino (fuera de bloques de código), bloques equilibrados y diez respaldos SHA-256 íntegros. Ningún encabezado anterior de los diez archivos afectados se perdió; manual conserva 21 secciones y módulo nueve pasos principales. Los bloques copiables 06 e iniciador migratorio contienen el refuerzo; otros iniciadores mantienen el protocolo nuclear, sin activar migración por defecto. Diez archivos Markdown modificados, sin código técnico, datos, proyectos usuarios ni respaldos incluidos en el lote Git. No había fragmentos internos que comprobar en los enlaces detectados. Diferencias de formato comprobadas en el corte final antes del commit.
+
+Contraste editorial contra reglas/localizadores del módulo y casos existentes, no ensayos ejecutados con receptor:
+
+| Situación | Resultado que el procedimiento exige y dónde se contrastó |
+|---|---|
+| Diagnóstico global y MP guardados | No acredita preparación particular; secuencia 2/5/8/9 y Revisión suficiente |
+| Decisión con fundamento en anexo | Consultar y enlazar razón/consecuencia, no inventar desde síntesis; Contenido de la entrada y MIG-T03 |
+| Proyecto pausado, recepción aceptada | Pausa conservada y acción de negocio suspendida sin retoma humana; Control del estado y MIG-T04 |
+| Conflicto o fuente esencial inaccesible | Decisión dependiente por confirmar, cobertura parcial y alternativa autorizada; Cobertura real y MIG-T09 |
+| Fuente no esencial excluida | Exclusión fundada sin bloquear todo; Preparación por alcance y protocolo MIG-T |
+| Destino pendiente o sin instalar | Preparación neutral autorizada posible; recepción real pendiente; Preparación por alcance y Conducción |
+| Cambio posterior a preparación | Revisar efecto y derivados afectados, preservar corte; Integridad e historial y MIG-T09 |
+| Nueva sesión o coordinación parcial | Recuperar trabajo parcial/autoridad desde fuentes; estado particular no se hereda del cierre global; MIG-T08 y cierre por alcance |
+
+Resultado: reglas y pasos compatibles con esos criterios en el corte revisado; no se afirma comportamiento observado en Claude u otra IA. Próximo contraste real requiere alcance de piloto, fuentes accesibles y evidencia de respuestas. Publicación e integración siguientes se registran con su resultado comprobado; aceptación/adopciones independientes.

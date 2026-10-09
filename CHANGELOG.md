@@ -1,5 +1,13 @@
 # Cambios del kit
 
+## 2026-10-08 — v2.5.19 — traspaso fundamentado por proyecto
+
+MK-034 autorizado: revisar proyectos, no solo paquetes; suficiencia de lectura y profundización por dependencias, conflictos y cambios. Entrada particular conecta propósito/estado, decisiones y razones, autoridad, resultados/evidencia, trabajo parcial, dependencias y siguiente acción con fuentes/cortes/localizadores. Contrastar preparación antes de marcar listo para recepción; diagnóstico/MP del coordinador no acreditan todos los proyectos. Preparación, acceso, recepción y aceptación por objeto; receptor reconstruye y justifica desde fuentes. Destino no instalado no bloquea preparación neutral autorizada; aceptación conserva pausa y alcance.
+
+Módulo v1.1.0 amplía un contrato compatible; base de perfiles v0.2 amplía MIG-T03/04/08/09 sin nueva consulta web ni pruebas instaladas. Iniciador, componentes 06/07, README/manual, memoria y registro alineados. Kit 2.5.19 mantiene estructura y decisiones; diez originales SHA-256 preservados fuera de publicación. Base main d3037df; rama traspaso-fundamentado-2.5.19. Publicación e integración autorizadas, pendientes hasta evidencia GitHub. No escritura en proyectos usuarios, migración ejecutada, transferencia, instalación ni adopción. Comprobación documental final y límites en MK-034.
+
+Comprobación documental MK-034: 59 Markdown registrados, 256 enlaces locales con destino, bloques equilibrados, diez originales SHA-256 íntegros y encabezados anteriores conservados. Manual 21 secciones y módulo nueve pasos; diez cambios Markdown, sin código ni expedientes usuarios. Ocho situaciones contrastadas editorialmente contra criterios MIG-T y módulo; no recepción real ni eficacia garantizada. Detalle y límites en registro de mejoras.
+
 ## 2026-10-08 — v2.5.18 — identificación clara de la metodología aplicada
 
 MK-033: kit por nombre/versión comprobada y condición local/publicada; módulos por nombre/versión propia/finalidad; métodos sin versión propia remiten al kit. Distinguir consultado, seleccionado y aplicado; comunicar selección inicial/cambios y conservarla en primera persistencia autorizada, sin repetir por respuesta ni inventar versiones. Iniciadores, núcleo, método común, acuerdo de módulos, README/manual y MP alineados. Migración v1.0.10; mantenimiento del kit declara su propia selección, sin ejecutar migración.

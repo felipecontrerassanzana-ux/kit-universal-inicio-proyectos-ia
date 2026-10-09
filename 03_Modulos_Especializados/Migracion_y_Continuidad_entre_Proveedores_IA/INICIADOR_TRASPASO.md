@@ -1,6 +1,6 @@
 # Iniciador opcional de traspaso entre aplicaciones de IA
 
-Usar cuando el propósito ya sea un traspaso. Este archivo es una entrada operativa del kit, no un paquete de un proyecto ni una autorización de transferencia. Referencias: [componente 06](../../01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md) y [módulo](README.md).
+Usar cuando el propósito ya sea un traspaso. Este archivo es una entrada operativa del kit, no un paquete de un proyecto ni una autorización de transferencia. Procedimiento alineado con módulo v1.1.0 / kit 2.5.19; comprobar siempre la versión disponible. Referencias: [componente 06](../../01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md) y [módulo](README.md).
 
 ## Cómo activar este iniciador
 
@@ -33,11 +33,17 @@ El criterio de esta recepción es haber cumplido las lecturas necesarias y produ
 
 Al proponer guardar diagnóstico/plan o preparar entradas, incluir MP del encargo en esa unidad: archivo o sección equivalente, mínimo y enlace de lectura según el [protocolo 04](../../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md). Solo lectura conserva propuesta; permiso limitado a dos documentos no autoriza tercero. Comprobar guardado, enlace y contenido mínimo con la primera unidad autorizada, sin llamar recepción persistida a resultados dispersos.
 
-Antes de adaptar, recibir o cerrar, contrastar corte con entradas, diagnóstico y plan, no solo archivos editados. Destino conocido sustituye pendiente operativo; preservar diagnóstico anterior como histórico localizado o actualizar lo autorizado. MP del coordinador no sustituye ni modifica MP originales.
+Guardar diagnóstico y MP del coordinador no completa la preparación de los proyectos. Antes de adaptar, recibir o cerrar, contrastar corte con entradas, diagnóstico y plan, no solo archivos editados. Destino conocido sustituye pendiente operativo; preservar diagnóstico anterior como histórico localizado o actualizar lo autorizado. MP del coordinador no sustituye ni modifica MP originales.
 
 ## Continuidad después de cada resultado
 
 Aplicar la conducción del [método común](../../02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md) y del módulo. La entrega de inventario, diagnóstico, preparación, adaptación o recepción incluye resultado/límites, siguiente paso recomendado y la pregunta mínima si falta un dato o decisión para ese paso. No dejar esa continuidad únicamente en los archivos ni esperar «con qué seguimos». Si ya hay permiso y dependencias satisfechas, continuar la unidad acordada; si falta permiso, proponer acción/rutas/resultado antes de pedirlo. Pausa/cierre conservan sus condiciones y destino pendiente bloquea adaptación, no inventario neutral.
+
+## Del diagnóstico a la preparación por proyecto
+
+Al entregar diagnóstico, precisar qué proyectos/objetos están solo inventariados o revisados, cuáles tienen entradas válidas y qué falta para prepararlos. Proponer la siguiente unidad concreta: fuentes a revisar siguiendo cada orden propio, entradas a reutilizar/preparar, rutas modificables, cobertura y criterio. Proceder dentro de permisos vigentes o preguntar solo la autorización/dato faltante; no interpretar permiso sobre documentos delimitados como permiso para otros paquetes.
+
+Aplicar el contrato de revisión y entrada fundamentada del módulo: cubrir instrucciones y corte vigente, decisiones/fundamentos, trabajo parcial y evidencia necesarios; localizar fuentes y vacíos; mantener originales responsables. Preparación neutral no necesita destino instalado; adaptación específica y recepción real sí dependen de los datos/acceso pertinentes. Conservar esa diferencia en la entrega y MP.
 
 ## Bloque listo para copiar
 
@@ -91,7 +97,11 @@ Contrasta paquetes con fuentes responsables y fechas; distingue ausencia tempora
 
 Presenta objeto, cobertura, diferencias, perfil origen/destino, adaptación necesaria, ubicaciones, riesgos concretos, resultado siguiente y criterios propuestos. Consulta solo lo que bloquee el paso. Escritura, transferencia a servicios, instalación, credenciales y pruebas requieren permiso humano de acción/alcance. Completa pasos rutinarios de permisos aplicables ya otorgados sin repetir confirmaciones. Rutas de lectura no son escribibles por inferencia; autorización del coordinador no se extiende a sus proyectos. No sobrescribas originales ni crees archivos de instrucciones por rutina.
 
-Después de autorizar preparación, reutiliza registros y paquetes con fuentes únicas e historial accesible. Recepción documental: lectura y contraste de respuesta con fuentes, sin exigir comandos. Pruebas de capacidades: escritura/comandos/configuración/conectores únicamente con alcance autorizado, en entorno sintético delimitado. Registra evidencia y límites separados. Si no puedes probar el destino, declara pendiente. La aceptación del paquete no aprueba otros entregables ni autoriza publicación, operación o retoma.
+Después de autorizar preparación, revisa cada proyecto siguiendo su orden propio y el contrato del módulo: instrucciones y corte vigente completos, decisiones/fundamentos y evidencia necesarios para el objeto; historial pertinente sin cuota exhaustiva. Reutiliza entradas o secciones particulares con propósito, estado real, decisiones y razones, autoridad, resultados/evidencia, dependencias, trabajo parcial, pendientes, próxima acción/condición y recorrido a fuentes únicas. Identifica fuente/corte/localizador y cobertura real de cada afirmación material; fundamentos ausentes permanecen pendientes, no se inventan. No sustituyas originales por síntesis ni crees otra MP por paquete.
+
+Antes de declarar preparado un proyecto/objeto, contrasta su entrada con fuentes esenciales y declara vacíos/efecto; un diagnóstico global o la MP del coordinador no acreditan preparación de todos. Registra por proyecto preparación, acceso efectivo, recepción observada y aceptación aplicable, sin esconder pendientes bajo un estado global. Destino pendiente no impide preparación neutral autorizada; limita solo adaptación/recepción dependientes. Si el receptor no accede a fuentes, delimita exportación/copia autorizada con corte/cobertura y excluye secretos, sin subir todo por defecto. Al cambiar fuentes revisa solo evidencia/derivados afectados.
+
+Recepción documental: la IA receptora reconstruye contexto necesario, explica decisiones y fundamentos con localizadores, distingue evidencia/pendientes y justifica próxima acción desde autoridad. Contrasta respuestas con fuentes y criterios por proyecto; repetir una síntesis o decir entendido no comprueba comprensión. Sesión nueva recupera trabajo parcial, permisos y siguiente acción desde archivos. Cierra solo el objeto comprobado y transfiere pendientes; aceptación no retoma ni habilita implementación. No exigir comandos para recepción documental. Pruebas de capacidades: escritura/comandos/configuración/conectores únicamente con alcance autorizado, en entorno sintético delimitado. Registra evidencia y límites separados. Si no puedes probar el destino, declara pendiente. La aceptación del paquete no aprueba otros entregables ni autoriza publicación, operación o retoma.
 ```
 
 El diagnóstico es el primer paso; el valor por defecto de solo lectura no revoca permisos humanos aplicables ya otorgados. Distinguir permisos humanos, instrucciones del proyecto y controles técnicos del destino; no prometer que un prompt impida acciones. No completar rutas ni decidir proyectos por su nombre.
