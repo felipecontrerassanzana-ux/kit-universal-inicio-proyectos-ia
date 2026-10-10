@@ -379,3 +379,9 @@ Registro de cierre en rama registro-integracion-2.5.19, con cinco originales SHA
 [PR17](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/17) MERGED, commit f6cf00e19fabec9cf03aa6e6b046755748107e95, 2026-10-09 13:58:24 UTC. Commit metodológico ae134e786f57215da649d7664d1c3c576218f2e9; antes de integrar: OPEN/MERGEABLE/CLEAN y sin checks automáticos configurados. Main local sincronizado por avance directo dentro de autorización permanente. Sin tag/release ni adopciones automáticas.
 
 Notas anteriores de preparación/publicación pendiente describen sus cortes previos. Registro de cierre en rama registro-integracion-2.5.20; cinco originales preservados con SHA-256, excluidos de publicación. Resultado de integración de este registro se localiza en Git. No se modifica Migración IA ni Tu Punto; siguiente acción en chat responsable: adopción, conciliación y comprobación de los documentos afectados. Recepción Claude y aceptación siguen pendientes.
+
+## Publicación del índice MK-036 — 2026-10-09
+
+[PR19](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/19) MERGED, commit 715186ab691efa8e402e1554bfd8a6fc7a1f28c8, 2026-10-10 01:47:51 UTC / 2026-10-09 local. Main local sincronizado; estado previo OPEN/MERGEABLE/CLEAN, seis archivos y sin checks automáticos configurados. Tabla contrastada con seis README y Git; 259 destinos locales existentes, bloques equilibrados y seis originales íntegros. Kit2.5.20/migración1.1.1 conservados. Notas previas de publicación pendiente son antecedentes.
+
+Registro posterior en rama registro-indice-versiones, tres originales preservados con SHA-256; su integración se identifica en Git. No escritura/adopción en proyectos usuarios; Tu Punto conserva pausa. Fechas de filas siguen los commits de carpetas de módulos, no este cambio del índice. No tag/release ni pruebas operativas.
