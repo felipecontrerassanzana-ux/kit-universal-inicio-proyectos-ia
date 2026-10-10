@@ -128,14 +128,16 @@ Estos métodos pueden apoyar distintos tipos de proyectos sin imponer una soluci
 
 ## 3. Módulos especializados
 
-| Necesidad | Módulo | Resultados que ayuda a formular |
-|---|---|---|
-| Preparar documentación para una decisión | [Proyectos documentales](03_Modulos_Especializados/Proyectos_Documentales/README.md) | Índice argumental, borradores, evidencias y revisión editorial/visual |
-| Evaluar productos o soluciones completas | [Productos y soluciones](03_Modulos_Especializados/Evaluacion_de_Productos_y_Soluciones/README.md) | Requisitos, configuraciones, operación, costos y aceptación |
-| Estructurar un sitio o portal | [Sitios y portales web](03_Modulos_Especializados/Sitios_y_Portales_Web/README.md) | Levantamiento público, arquitectura, contenidos y prototipo autorizado |
-| Comprender o formular un proceso | [Procesos y flujos](03_Modulos_Especializados/Procesos_y_Flujos/README.md) | Actores, tareas, decisiones, excepciones y validación |
-| Montar o mantener sistemas con recuperación | [Instalación y mantenimiento recuperable](03_Modulos_Especializados/Instalacion_y_Mantenimiento_Recuperable/README.md) | Diagnóstico, dependencias, checkpoints, reanudación y reversión |
-| Traspasar contexto entre aplicaciones de IA | [Migración y continuidad](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md) | Revisión por proyecto, entradas fundamentadas, adaptación y recepción autorizadas |
+La versión del kit figura al comienzo de este README. Esta tabla muestra la versión propia solo cuando el módulo la declara; en los demás casos remite al kit vigente, sin asignar una numeración independiente. Las fechas corresponden al último commit que modificó la carpeta del módulo, según Git, y el enlace «registro» identifica esa revisión; no son fechas de adopción en proyectos. La evolución metodológica se consulta en [CHANGELOG](CHANGELOG.md).
+
+| Necesidad | Módulo | Versión / referencia vigente | Último cambio registrado | Resultados que ayuda a formular |
+|---|---|---|---|---|
+| Preparar documentación para una decisión | [Proyectos documentales](03_Modulos_Especializados/Proyectos_Documentales/README.md) | Sin versión propia; kit 2.5.20 | 2026-10-08 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/659ac3497df31fe7ff5320f413df17a7f1c85250) | Índice argumental, borradores, evidencias y revisión editorial/visual |
+| Evaluar productos o soluciones completas | [Productos y soluciones](03_Modulos_Especializados/Evaluacion_de_Productos_y_Soluciones/README.md) | Sin versión propia; kit 2.5.20 | 2026-10-08 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/659ac3497df31fe7ff5320f413df17a7f1c85250) | Requisitos, configuraciones, operación, costos y aceptación |
+| Estructurar un sitio o portal | [Sitios y portales web](03_Modulos_Especializados/Sitios_y_Portales_Web/README.md) | Sin versión propia; kit 2.5.20 | 2026-10-08 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/659ac3497df31fe7ff5320f413df17a7f1c85250) | Levantamiento público, arquitectura, contenidos y prototipo autorizado |
+| Comprender o formular un proceso | [Procesos y flujos](03_Modulos_Especializados/Procesos_y_Flujos/README.md) | Sin versión propia; kit 2.5.20 | 2026-10-08 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/659ac3497df31fe7ff5320f413df17a7f1c85250) | Actores, tareas, decisiones, excepciones y validación |
+| Montar o mantener sistemas con recuperación | [Instalación y mantenimiento recuperable](03_Modulos_Especializados/Instalacion_y_Mantenimiento_Recuperable/README.md) | Sin versión propia; kit 2.5.20 | 2026-10-08 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/659ac3497df31fe7ff5320f413df17a7f1c85250) | Diagnóstico, dependencias, checkpoints, reanudación y reversión |
+| Traspasar contexto entre aplicaciones de IA | [Migración y continuidad](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md) | 1.1.1 | 2026-10-09 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/823575c42fa911251ec5b4b5b4c7fc45bb64f7b8) | Revisión por proyecto, entradas fundamentadas, adaptación y recepción autorizadas |
 
 Cada módulo explica qué produce, dónde puede guardarse y cuándo crear sus carpetas. Los módulos se combinan dentro de una organización única; no generan memorias, decisiones ni fuentes independientes por duplicado.
 

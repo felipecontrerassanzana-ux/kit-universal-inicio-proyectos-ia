@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-10-09 — índice de versiones de módulos · kit 2.5.20
+
+MK-036: README principal muestra referencia vigente, versión propia cuando existe, fecha del último commit por módulo y enlace a esa revisión. Índice de módulos remite a esa tabla y CONTRIBUTING establece su conciliación al cambiar módulos o versión del kit. Migración 1.1.1; cinco módulos sin numeración independiente. Edición de índice, sin incremento de versión metodológica ni adopciones automáticas. Evidencia y publicación en registro MK-036.
+
 ## 2026-10-09 — v2.5.20 — adopción y cierre con evidencia
 
 MK-035: control transversal de aplicación en núcleo 04, checklist07, método común y bloques copiables. Adoptar implica contrastar impactos, conciliar lo autorizado y comprobar requisitos frente a documentos finales; referencia adoptada no demuestra cumplimiento. Registrar requisito/localizador, artefacto/versión, comprobación, evidencia y resultado/efecto en gobierno existente. Cierre incorrecto se rectifica conservando historia. Migración v1.1.1 precisa separación entre guion entregable y respuestas del evaluador, incluida exposición por archivos/accesos previstos.

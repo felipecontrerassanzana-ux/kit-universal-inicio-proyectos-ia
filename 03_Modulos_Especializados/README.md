@@ -1,5 +1,7 @@
 # Selección de módulos especializados
 
+La referencia vigente de versiones y último cambio registrado está en la tabla de módulos del [README principal](../README.md). Cada módulo conserva su declaración propia cuando exista; este índice no asigna versiones ni duplica ese registro.
+
 | Necesidad | Módulo | No implica |
 |---|---|---|
 | Informe, expediente o documentación | [Documental](Proyectos_Documentales/README.md) | Crear un sitio |
