@@ -14,12 +14,12 @@ Leer esta MP, README, CONTRIBUTING, MK-037 del registro de mejoras, CHANGELOG y 
 
 ## Resultados y límites
 
-Siete pasos para formular funciones/ubicaciones/nombres/estados/transiciones/publicación/crecimiento. Cuatro ejemplos funcionales, sin árbol obligatorio ni otro módulo. Git opcional; publicación de repositorio distinta de despliegue; exclusiones no corrigen lo ya registrado. Dieciséis archivos preparados, originales con SHA-256 preservados. Comprobación documental: 59 Markdown, 267 destinos locales existentes, bloques equilibrados, 16 respaldos íntegros, encabezados previos preservados y ocho casos editoriales contrastados. Tabla de módulos pendiente de conciliación tras primer commit; no pruebas en proyectos usuarios, recepción Claude ni revisión operativa.
+Siete pasos para formular funciones/ubicaciones/nombres/estados/transiciones/publicación/crecimiento. Cuatro ejemplos funcionales, sin árbol obligatorio ni otro módulo. Git opcional; publicación de repositorio distinta de despliegue; exclusiones no corrigen lo ya registrado. Dieciséis archivos preparados, originales con SHA-256 preservados. Comprobación documental: 59 Markdown, 267 destinos locales existentes, bloques equilibrados, 16 respaldos íntegros, encabezados previos preservados y ocho casos editoriales contrastados. Seis filas de módulos conciliadas con el commit metodológico real; no pruebas en proyectos usuarios, recepción Claude ni revisión operativa.
 
 ## Pendientes y siguiente acción
 
 1. Control documental registrado en MK-037; conservar cobertura y límites, sin pruebas en proyectos usuarios.
-2. Registrar primer commit y conciliar seis filas de módulos con fechas/huellas reales de sus carpetas; publicar PR e integrar dentro del permiso permanente.
+2. Primer commit registrado y tabla de módulos conciliada con Git; publicar PR e integrar dentro del permiso permanente.
 3. Conciliar registro de publicación y entregar resumen. Adopciones por proyecto independientes; revisión documental de Migración IA bajo2.5.20 se conserva, acceso/exposición/recepción Claude pendientes.
 
 Mantener este corte único; preservar fundamentos e historia en registro/changelog/Git. No afirmar aplicación o eficacia por versión y enlaces. Correcciones de otros proyectos, instalaciones, transferencia y retoma fuera del encargo.
