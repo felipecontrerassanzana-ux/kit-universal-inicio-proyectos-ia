@@ -2,9 +2,44 @@
 
 Aplicar después de la etapa 0 de definición suficiente. Si solo se conoce una carpeta vacía y un nombre, preguntar qué se quiere hacer antes de proponer este árbol.
 
-Esta estructura es un punto de partida. Un proyecto puramente documental puede
-omitir `src/`; uno sin datos puede omitir `data/`. Las responsabilidades no deben
-mezclarse aunque se reduzca el número de carpetas.
+## Formular la organización según el proyecto
+
+Este es el recorrido común; el [método de organización](../02_Metodos_Transversales/Organizacion_y_Trazabilidad/ORGANIZACION_CONTENIDOS_Y_CONTINUIDAD.md) aporta ejemplos por naturaleza. Formularlo después de comprender propósito, destinatarios y primer resultado; no deducirlos de la carpeta. En proyectos existentes seguir su orden propio, preservar ubicaciones y revisar solo impactos pertinentes.
+
+1. **Identificar resultados y material real.** Inventariar archivos, formatos, reglas, fuentes responsables y restricciones. Distinguir lo existente, necesario ahora y previsto; seleccionar métodos/módulos por necesidad, no por crear carpetas.
+2. **Asignar funciones y ubicaciones.** Entrada, continuidad, fuentes/aportes, desarrollo del resultado, comprobación, entrega e historia. Reutilizar archivo/sección para funciones pequeñas; separar cuando volumen, formatos, accesos o responsables lo justifiquen. MP, decisiones y fuentes mantienen responsables únicos.
+3. **Establecer nombres y estados.** Respetar convenciones existentes y restricciones de herramientas. Identificar objeto, corte y estado en cabecera o registro; una carpeta o número no acredita aprobación. Conservar originales y no renombrar por estética.
+4. **Relacionar el trabajo.** Enlazar fuente → análisis o desarrollo → propuesta/decisión → resultado → comprobación → entrega según el objeto. No todos los proyectos requieren cada etapa ni cada eslabón un archivo. Asignar quién aporta, elabora, comprueba, decide y mantiene; el permiso humano determina acciones y transiciones, no la ubicación.
+5. **Delimitar visibilidad y publicación.** Separar organización local, contenido versionable, compartible y publicable. Si GitHub es pertinente, definir finalidad, audiencia y visibilidad prevista, inclusiones/exclusiones, derechos y alcance humano antes de subir. Un proyecto sin repositorio sigue siendo válido.
+6. **Presentar y materializar progresivamente.** Documentar un mapa único de funciones, rutas y relaciones, con existentes/necesarias/previstas; crear o adaptar solo lo autorizado. El README puede contener árbol e instrucciones; proyecto mínimo puede reunir MP y plan en una sección enlazada. La bandeja de aportes sigue su regla propia, no obliga al árbol completo.
+7. **Comprobar y revisar.** Contrastar esquema, archivos reales, recorrido de lectura y permisos según núcleo04/07. Revisar ante crecimiento, duplicación, nuevo formato/responsable/acceso, cambio de alcance o hito. Mantener, ampliar, subdividir o combinar con fundamento; movimientos requieren revisión de dependencias y protección de originales.
+
+### Cuándo basta un archivo y cuándo subdividir
+
+Un archivo puede reunir definición, plan, decisiones y MP cuando sus secciones se localizan claramente, conserva el mínimo obligatorio y no hay conflictos de acceso o edición. Subdividir cuando localizar el corte se vuelva difícil, haya conjuntos con ciclos/formatos/responsables distintos o sea necesario separar acceso o publicación. No hay umbral universal de páginas o carpetas. Un cambio de módulo no crea por sí solo otro expediente.
+
+### Convenciones de nombres y recorrido
+
+Usar nombres descriptivos y consistentes; numerar solo si representa un orden útil. Evitar secuencias competidoras y nombres «final_final». En un archivo vigente, conservar una ruta estable y registrar versión/fecha/estado dentro; cortes históricos o entregas inmutables pueden incorporar corte o fecha al nombre. Respetar nombres impuestos por herramientas y no cambiar automáticamente espacios, mayúsculas o extensiones. Rutas y formatos deben funcionar en los entornos realmente requeridos.
+
+El índice indica dónde empezar, qué fuente manda por materia, qué está vigente y qué queda pendiente. Enlazar originales y derivados con corte/autoridad, sin copias editables independientes. Si se genera una exportación, identificar fuente, versión compatible, método y límite. Borrador, comprobado, aceptado y entregado son estados del objeto; moverlo a una carpeta no los concede.
+
+### Si el proyecto puede publicarse en GitHub
+
+| Contenido | Tratamiento por decidir |
+|---|---|
+| Código, documentación, plantillas y pruebas pertinentes | Incluir solo con finalidad, derechos y alcance de publicación comprobados; conservar instrucciones/requisitos y atribuciones aplicables |
+| Aportes originales o datos reales | Evaluar permiso, sensibilidad y necesidad por archivo; enlazar ubicación controlada cuando no sean publicables, declarando límites de acceso del receptor |
+| Temporales, logs, dependencias regenerables y respaldos locales | Excluir cuando no sean parte de la entrega; conservar fuera del repositorio lo necesario para recuperación |
+| Secretos o credenciales | Mantener fuera de documentación y repositorio; usar ejemplos sintéticos o configuración sin secretos |
+
+Repositorio privado y público tienen audiencias distintas; ninguno otorga derechos sobre contenido ajeno. Versionado local no equivale a publicación remota, y publicar un repositorio no despliega el producto. Git es opcional y no se inicializa ni se publica por seleccionar un módulo. Delimitar acción humana y permisos por ruta/objeto.
+
+Cuando se autorice preparar el repositorio, comprobar el conjunto efectivamente registrado y lo que se subirá, no solo el árbol ni `.gitignore`. Las exclusiones no retiran contenido ya registrado ni corrigen su historia; si aparece material indebido, detener esa publicación y proponer tratamiento específico sin eliminar o reescribir historia automáticamente. No generar CI, licencia, ramas, pruebas técnicas o archivos estándar por rutina: seleccionar lo necesario para la audiencia y objeto.
+
+## Catálogo orientativo de ubicaciones
+
+El árbol siguiente reúne ubicaciones posibles, no una receta de creación. Un proyecto documental omite espacios de código cuando no los necesita; un archivo/sección puede cubrir varias funciones. Conservar un esquema único adaptado al alcance.
 
 ```text
 proyecto/
@@ -45,7 +80,7 @@ proyecto/
 
 ## Reglas de orden
 
-- La raíz contiene puertas de entrada, no artefactos sueltos.
+- La raíz prioriza puertas de entrada; en un proyecto pequeño puede contener sus pocos resultados si función y estado quedan claros.
 - Cada tipo de información tiene una ubicación única y una fuente vigente.
 - Los secretos nunca se guardan en documentación, ejemplos, logs o repositorio.
 - Los datos reales no se usan como fixtures ni demostraciones.

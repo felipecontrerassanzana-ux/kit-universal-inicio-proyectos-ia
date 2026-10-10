@@ -169,6 +169,10 @@ Estos controles no requieren repetir todo por rutina: aplicarlos al alcance afec
 
 ## Estructura propia y crecimiento
 
+- [ ] Funciones, ubicaciones/nombres y relaciones de trabajo responden al propósito, resultados y archivos reales; ejemplos no copiados como árbol obligatorio.
+- [ ] Decisión archivo/secciones o subdivisión tiene fundamento en lectura, formatos, volumen, acceso o responsables; fuente y MP únicas.
+- [ ] Contenido local, versionado y publicable delimitados cuando corresponda; conjunto Git efectivamente registrado comprobado antes de publicación autorizada, no solo `.gitignore`.
+
 - [ ] Recepción presenta árbol completo para el alcance conocido y función de cada carpeta, distinguiendo existentes, necesarias ahora y previstas.
 - [ ] Se identifica ubicación única del esquema y responsable de mantenerlo.
 - [ ] Disparadores de revisión incluyen crecimiento de información, nuevas relaciones, cambios de alcance y hitos pertinentes.

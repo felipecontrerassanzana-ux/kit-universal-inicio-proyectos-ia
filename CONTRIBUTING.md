@@ -21,6 +21,8 @@ Si cambia el código Windows, actualizar huellas tras probar la versión nueva; 
 
 Antes de cerrar una modificación, aplicar el control nuclear 04: contrastar requisitos afectados con artefactos finales y evidencia localizada en el registro existente. Incluir documentos no editados que reproduzcan datos cambiados, organización declarada frente a real y bloques entregables frente a controles reservados. No declarar coherencia global a partir de enlaces, huellas o revisión de una parte; corregir y revalidar o delimitar pendientes.
 
+La edición de organización se comprueba con casos de proyecto mínimo, existente, mixto y publicable: función/ruta/estado y transiciones, fuentes/MP únicas, permisos y exclusiones. Conservar ejemplos como candidatos y no exigir Git o árboles completos. Revisar tabla de módulos después del commit que modifica sus carpetas.
+
 ## Derechos
 
 No añadir una licencia o declarar permisos sobre contribuciones ajenas sin confirmar autoridad. La falta de LICENSE no equivale a dominio público. Antes de una redistribución abierta, resolver los permisos del código y documentación.

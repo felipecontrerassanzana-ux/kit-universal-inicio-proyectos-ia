@@ -8,43 +8,26 @@ Dentro del permiso, revisar lo afectado por crecimiento, nuevas relaciones, camb
 
 ## Dos estructuras diferentes
 
-Esta guía vive en el kit con módulos y plantillas. La siguiente estructura es una referencia para el proyecto que la utilice. No debe coexistir como segundo expediente paralelo al esquema base del componente 03: elegir una adaptación única según fase y volumen.
+La biblioteca metodológica y el expediente de un proyecto tienen funciones diferentes. El [componente 03](../../01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md) es el recorrido común para formular funciones, ubicaciones, nombres, transiciones y publicación; esta guía desarrolla su uso. No crear un segundo árbol por aplicar este método.
 
-```text
-Proyecto/
-├── INICIO_PROYECTO.md
-├── AGENTS.md
-├── README.md
-├── ROADMAP.md
-├── CHANGELOG.md
-├── SECURITY.md                 si corresponde, o justificar ausencia
-├── 00_Inicio_y_Reglas/
-├── 01_Fuentes_Originales/
-├── 02_Diagnostico_y_Analisis/
-├── 03_Investigacion_y_Referentes/
-├── 04_Definicion_y_Requisitos/
-├── 05_Estructura_y_Modelos/
-│   ├── Arquitectura/
-│   ├── Diagramas/
-│   └── Flujos/
-├── 06_Contenidos_y_Recursos/
-│   ├── Inventario/
-│   ├── Textos/
-│   ├── Imagenes/
-│   └── Plantillas/
-├── 07_Prototipos_y_Propuestas/
-├── 08_Validaciones_y_Evidencias/
-├── 09_Gobierno_y_Memoria/
-│   ├── MEMORIA_PERSISTENTE.md
-│   ├── DECISIONES.md
-│   ├── PREGUNTAS_ABIERTAS.md
-│   ├── CANDIDATOS.md
-│   └── GUIA_LECTURA_Y_RELEVO.md
-├── 10_Entregables_Aprobados/
-└── 11_Historico/
-```
+### Ejemplos adaptables por naturaleza y alcance
 
-Un proyecto pequeño puede combinar diagnóstico e investigación y usar secciones en vez de archivos. Uno técnico mantiene `src/`, `tests/`, configuración y datos separados según el componente 03. No crear carpetas vacías por completar el árbol ni reorganizar un proyecto existente sin revisar referencias y autorización.
+Son ejemplos parciales de funciones, no árboles completos obligatorios. Respetar instrucciones, memoria única, recepción de aportes y fuentes existentes; habilitar espacios solo con contenido y autorización. Un proyecto mixto combina funciones en un único mapa.
+
+| Proyecto / resultado | Ubicaciones posibles | Dinámica y condición de crecimiento |
+|---|---|---|
+| Documento o investigación | README/plan con MP enlazada; fuentes/aportes; análisis o borrador; evidencia; entrega | Fuente localizada → interpretación → propuesta/conclusión → revisión → entrega. Separar capítulos o anexos cuando ayude a lectura, formatos o accesos; una investigación breve puede usar secciones |
+| Software | Entrada e instrucciones; gobierno existente; `src/`, pruebas, configuración sin secretos y documentación según el producto | Requisito/decisión → código/configuración → prueba → evidencia → entrega. Separar pruebas de datos reales; estructura técnica responde al lenguaje/herramienta existente, no al árbol documental |
+| Web en planificación | Contexto/fuentes; investigación; requisitos/estructura; representaciones locales autorizadas; evidencia; encargo | Distinguir propuesta, maqueta e implementación. No crear código, WordPress o hosting por seleccionar web; al autorizar implementación, revisar dependencias y estructura técnica sin duplicar gobierno |
+| Biblioteca metodológica | README; núcleo; métodos; módulos/recursos; mantenimiento/decisiones; changelog | Regla/problema → cambio compatible → contraste de recorrido → versión/publicación. Fuentes maestras neutrales, ejemplos sintéticos y versiones visibles; historial Git y respaldos cumplen funciones distintas |
+
+Ejemplo mínimo: README orienta al único documento de trabajo, donde MP, decisiones y pendientes son secciones explícitas. Si aumenta el análisis, se separa a un archivo enlazado; la MP responsable permanece. Ejemplo de mayor volumen: fuentes PDF preservadas, modelos editables y exportaciones revisadas necesitan funciones diferenciadas, sin copiar cada fuente por capítulo. La cantidad de archivos responde al uso y relaciones, no a completar una plantilla.
+
+### Del material al resultado, sin transiciones automáticas
+
+Registrar por objeto: origen/corte y autoridad, función/ubicación responsable, estado, relación con derivados, responsable y siguiente condición. Puede residir en inventario o gobierno ya existente, sin tabla nueva obligatoria. Una fuente puede alimentar varios resultados; una propuesta aprobada para explorar no habilita implementación; una comprobación técnica no sustituye aceptación humana acordada. Conservar las razones de cambios y descartes pertinentes.
+
+Para contenido publicable, aplicar el criterio del componente 03 y definir vista o subconjunto de entrega sin otra fuente editable. Si una copia para terceros requiere omitir material privado, identificar cobertura/exclusiones y conservar relación con el original; no simular que ese receptor tiene acceso al expediente completo.
 
 ## Propósito de cada espacio
 
