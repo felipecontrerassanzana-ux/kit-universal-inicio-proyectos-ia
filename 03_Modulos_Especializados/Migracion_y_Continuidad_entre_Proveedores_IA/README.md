@@ -1,6 +1,6 @@
 # Migración y continuidad entre proveedores de IA
 
-Módulo opcional · v1.1.1 · 2026-10-09 · kit 2.5.20 publicado e integrado en main mediante [PR17](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/17), commit f6cf00e, MK-035. Precisa controles de preparación y cierre, sin cambiar permisos ni invalidar entradas válidas. Antecedente publicado e integrado: kit 2.5.19 / módulo v1.1.0, PR15 y registro PR16. Recepción real y adopción por proyecto independientes.
+Módulo opcional · v1.1.1 · 2026-10-09 · referencia kit 2.5.21; estado de publicación en el [README del kit](../../README.md). Versión propia1.1.1 conservada; actualización de referencia/organización MK-037. Precisa controles de preparación y cierre, sin cambiar permisos ni invalidar entradas válidas. Antecedente publicado e integrado: kit 2.5.19 / módulo v1.1.0, PR15 y registro PR16. Recepción real y adopción por proyecto independientes.
 
 ## Activación y relación con el núcleo
 
@@ -274,6 +274,8 @@ La continuidad de este módulo usa la MP única del proyecto según el [protocol
 Aplicar el [acuerdo común de continuidad](../README.md) en todas las transiciones pertinentes. Después del inventario, recomendar selección/diagnóstico; después del diagnóstico, proponer revisión y preparación fundamentada por proyecto con cobertura/rutas/criterio delimitados; después de preparar, concretar destino/modalidad si falta para adaptar. Distinguir preparación neutral autorizable de acceso instalado necesario para recepción real; no declarar preparados todos los proyectos por guardar el diagnóstico o la MP del coordinador. Tras adaptación, proponer recepción pertinente con criterios/acceso; al cerrar, conservar pendientes y vigencia. No esperar «qué sigue» ni transferir, probar o retomar por esta secuencia. Comunicar el siguiente paso en la entrega, no solo guardarlo en archivos; proceder dentro del permiso vigente o pedir la decisión mínima antes de lo dependiente. No imponer todas las fases ni nuevas aprobaciones por rutina.
 
 ## Organización documental del módulo
+
+Aplicar primero el [recorrido común de organización](../../01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md) y sus ejemplos por naturaleza: funciones, ubicaciones/nombres, estados/transiciones, publicación y revisión de crecimiento. Las rutas siguientes son candidatas y se integran en el esquema único existente, no habilitan otro expediente ni publicación.
 
 Aplicar [esquema único](../../01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md) y [continuidad](../../02_Metodos_Transversales/Organizacion_y_Trazabilidad/ORGANIZACION_CONTENIDOS_Y_CONTINUIDAD.md). Reutilizar paquetes de traspaso y gobierno existentes; no reemplazar estructura del proyecto.
 

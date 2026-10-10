@@ -1,6 +1,6 @@
 # Manual de usuario del Kit Universal de Inicio de Proyectos con IA
 
-Versión del kit 2.5.20 · 2026-10-09. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
+Versión del kit 2.5.21 · 2026-10-10. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
 
 ## Qué función cumple cada participante
 
@@ -100,6 +100,10 @@ La IA informa qué kit y versión comprobada utiliza y qué módulos selecciona/
 La estructura de carpetas pertenece al proyecto, no se copia íntegramente del kit. Pide árbol propio, función de espacios y distinción entre existente, necesario ahora y previsto. Una vez aprobado el alcance, la creación puede ser progresiva.
 
 Al crecer el contenido, solicita una revisión de adecuación: ¿sigue siendo fácil encontrar fuentes, distinguir borradores y retomar? La conclusión puede ser mantener el esquema. Si se propone reorganizar, revisar motivo, dependencias y protección de originales antes del cambio.
+
+La IA debe relacionar propósito/resultados con funciones y ubicaciones, acordar nombres/estados y explicar cómo pasan aportes y desarrollo a revisión y entrega. Puede usar un archivo con secciones o subdividir cuando lectura, formatos, permisos o responsables lo requieran; no existe un número obligatorio de carpetas.
+
+Si quieres GitHub, debe delimitar qué se versiona y comparte, audiencia/visibilidad y exclusiones, con derechos y permisos pertinentes. Guardar un proyecto local, subir un repositorio y desplegar un producto son acciones distintas. El [recorrido de organización](01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md) y sus ejemplos permiten adaptar el esquema antes de materializarlo.
 
 No aceptar memorias o registros de decisiones duplicados por módulo. Los resultados específicos deben integrarse en un expediente único.
 

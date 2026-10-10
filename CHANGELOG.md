@@ -1,5 +1,11 @@
 # Cambios del kit
 
+## 2026-10-10 — v2.5.21 — organización y dinámica por proyecto
+
+MK-037: componente 03 reúne recorrido desde propósito/material a funciones/ubicaciones, nombres/estados, relaciones de trabajo, contenido local/publicable y revisión. Método existente aporta ejemplos para documentación, software, web y bibliotecas; sustituye segundo árbol extenso sin imponer otro. Archivo/secciones o subdivisión según lectura/formatos/accesos/responsables, gobierno único y crecimiento fundamentado. GitHub opcional, con conjunto registrado, derechos/permiso y exclusiones comprobados; no despliegue automático.
+
+README/manual, checklist07, índice y seis módulos enlazan regla común; tabla de versiones se concilia tras commit. Migración1.1.1 conservada, cinco módulos sin versión propia referenciados al kit. Dieciséis originales íntegros preservados; comprobaciones en MK-037. Publicación/main pendientes; no adopciones ni cambios en proyectos usuarios.
+
 ## 2026-10-09 — índice de versiones de módulos · kit 2.5.20
 
 MK-036: README principal muestra referencia vigente, versión propia cuando existe, fecha del último commit por módulo y enlace a esa revisión. Índice de módulos remite a esa tabla y CONTRIBUTING establece su conciliación al cambiar módulos o versión del kit. Migración 1.1.1; cinco módulos sin numeración independiente. Edición de índice, sin incremento de versión metodológica ni adopciones automáticas. Evidencia y publicación en registro MK-036.

@@ -6,7 +6,7 @@ El kit ayuda a convertir una idea o una carpeta de antecedentes en un proyecto d
 
 Se puede utilizar en trabajos documentales, investigaciones, evaluación de soluciones, sitios y portales, análisis de procesos e intervenciones técnicas. Cada proyecto selecciona las herramientas que necesita; la metodología no obliga a usar una tecnología, una plataforma ni todos los módulos.
 
-**Versión metodológica: 2.5.20 · Fecha: 2026-10-09 · Repositorio privado.**
+**Versión metodológica: 2.5.21 · Fecha: 2026-10-10 · Repositorio privado.**
 
 [Manual de usuario](MANUAL_USUARIO.md) · [Comenzar un proyecto](00_INICIADOR_PARA_ORQUESTADOR.md) · [Elegir módulos](03_Modulos_Especializados/README.md) · [Ver plantillas](04_Recursos_Reutilizables/Plantillas/README.md) · [Consultar cambios](CHANGELOG.md)
 
@@ -132,12 +132,12 @@ La versión del kit figura al comienzo de este README. Esta tabla muestra la ver
 
 | Necesidad | Módulo | Versión / referencia vigente | Último cambio registrado | Resultados que ayuda a formular |
 |---|---|---|---|---|
-| Preparar documentación para una decisión | [Proyectos documentales](03_Modulos_Especializados/Proyectos_Documentales/README.md) | Sin versión propia; kit 2.5.20 | 2026-10-08 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/659ac3497df31fe7ff5320f413df17a7f1c85250) | Índice argumental, borradores, evidencias y revisión editorial/visual |
-| Evaluar productos o soluciones completas | [Productos y soluciones](03_Modulos_Especializados/Evaluacion_de_Productos_y_Soluciones/README.md) | Sin versión propia; kit 2.5.20 | 2026-10-08 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/659ac3497df31fe7ff5320f413df17a7f1c85250) | Requisitos, configuraciones, operación, costos y aceptación |
-| Estructurar un sitio o portal | [Sitios y portales web](03_Modulos_Especializados/Sitios_y_Portales_Web/README.md) | Sin versión propia; kit 2.5.20 | 2026-10-08 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/659ac3497df31fe7ff5320f413df17a7f1c85250) | Levantamiento público, arquitectura, contenidos y prototipo autorizado |
-| Comprender o formular un proceso | [Procesos y flujos](03_Modulos_Especializados/Procesos_y_Flujos/README.md) | Sin versión propia; kit 2.5.20 | 2026-10-08 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/659ac3497df31fe7ff5320f413df17a7f1c85250) | Actores, tareas, decisiones, excepciones y validación |
-| Montar o mantener sistemas con recuperación | [Instalación y mantenimiento recuperable](03_Modulos_Especializados/Instalacion_y_Mantenimiento_Recuperable/README.md) | Sin versión propia; kit 2.5.20 | 2026-10-08 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/659ac3497df31fe7ff5320f413df17a7f1c85250) | Diagnóstico, dependencias, checkpoints, reanudación y reversión |
-| Traspasar contexto entre aplicaciones de IA | [Migración y continuidad](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md) | 1.1.1 | 2026-10-09 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/823575c42fa911251ec5b4b5b4c7fc45bb64f7b8) | Revisión por proyecto, entradas fundamentadas, adaptación y recepción autorizadas |
+| Preparar documentación para una decisión | [Proyectos documentales](03_Modulos_Especializados/Proyectos_Documentales/README.md) | Sin versión propia; kit 2.5.21 | 2026-10-10 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/f6eb4415fb1bab5eb7c209a1f790d75d1b0b9d24) | Índice argumental, borradores, evidencias y revisión editorial/visual |
+| Evaluar productos o soluciones completas | [Productos y soluciones](03_Modulos_Especializados/Evaluacion_de_Productos_y_Soluciones/README.md) | Sin versión propia; kit 2.5.21 | 2026-10-10 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/f6eb4415fb1bab5eb7c209a1f790d75d1b0b9d24) | Requisitos, configuraciones, operación, costos y aceptación |
+| Estructurar un sitio o portal | [Sitios y portales web](03_Modulos_Especializados/Sitios_y_Portales_Web/README.md) | Sin versión propia; kit 2.5.21 | 2026-10-10 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/f6eb4415fb1bab5eb7c209a1f790d75d1b0b9d24) | Levantamiento público, arquitectura, contenidos y prototipo autorizado |
+| Comprender o formular un proceso | [Procesos y flujos](03_Modulos_Especializados/Procesos_y_Flujos/README.md) | Sin versión propia; kit 2.5.21 | 2026-10-10 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/f6eb4415fb1bab5eb7c209a1f790d75d1b0b9d24) | Actores, tareas, decisiones, excepciones y validación |
+| Montar o mantener sistemas con recuperación | [Instalación y mantenimiento recuperable](03_Modulos_Especializados/Instalacion_y_Mantenimiento_Recuperable/README.md) | Sin versión propia; kit 2.5.21 | 2026-10-10 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/f6eb4415fb1bab5eb7c209a1f790d75d1b0b9d24) | Diagnóstico, dependencias, checkpoints, reanudación y reversión |
+| Traspasar contexto entre aplicaciones de IA | [Migración y continuidad](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md) | 1.1.1 | 2026-10-10 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/f6eb4415fb1bab5eb7c209a1f790d75d1b0b9d24) | Revisión por proyecto, entradas fundamentadas, adaptación y recepción autorizadas |
 
 Cada módulo explica qué produce, dónde puede guardarse y cuándo crear sus carpetas. Los módulos se combinan dentro de una organización única; no generan memorias, decisiones ni fuentes independientes por duplicado.
 
@@ -161,6 +161,8 @@ La [validación registrada](04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_
 
 ## Cómo evoluciona la organización de un proyecto
 
+El [componente 03](01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md) conduce propósito/resultados → funciones/ubicaciones → nombres/estados → relaciones de trabajo → contenido local/publicable → revisión. El [método de organización](02_Metodos_Transversales/Organizacion_y_Trazabilidad/ORGANIZACION_CONTENIDOS_Y_CONTINUIDAD.md) aporta ejemplos documentales, software, web y bibliotecas; no impone árboles ni GitHub.
+
 La estructura no se fija una vez y se olvida. Debe revisarse cuando crezcan los contenidos, aparezcan nuevos tipos de información, cambien relaciones o alcance, o se alcance un hito de entrega, pausa o traspaso.
 
 La revisión compara el árbol físico con el esquema vigente y concluye mantener, ampliar, subdividir o combinar ubicaciones con fundamento. Reorganizar exige preservar originales, comprobar dependencias y actualizar índices, memoria y referencias. Revisar no obliga a mover archivos ni a crear carpetas vacías.
@@ -177,7 +179,7 @@ Si se solicita pausa, registrar trabajo terminado y parcial, límites, pendiente
 - **Biblioteca completa:** mantener el árbol de componentes vigentes y sus rutas relativas. No hace falta incluir respaldos locales.
 - **Paquete seleccionado:** incluir núcleo, módulos elegidos y todas sus dependencias. Adaptar el índice para no apuntar a módulos ausentes y comprobar enlaces.
 
-Actualizar esta biblioteca no actualiza automáticamente proyectos ya iniciados. Cada uno evalúa si adopta los cambios y registra su alcance. La adopción autorizada incluye contraste de impactos, conciliación y comprobación de requisitos sobre documentos finales, según el [control nuclear 04](01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md); registrar versión no acredita aplicación. Kit 2.5.20 publicado e integrado en main mediante [PR17](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/17), commit f6cf00e; adopciones por proyecto y recepción real independientes.
+Actualizar esta biblioteca no actualiza automáticamente proyectos ya iniciados. Cada uno evalúa si adopta los cambios y registra su alcance. La adopción autorizada incluye contraste de impactos, conciliación y comprobación de requisitos sobre documentos finales, según el [control nuclear 04](01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md); registrar versión no acredita aplicación. Kit 2.5.21 local preparado; publicación e integración pendientes de evidencia. Antecedente2.5.20 integrado por PR17 y registros posteriores; adopciones por proyecto independientes.
 
 ## Estado, colaboración y derechos
 

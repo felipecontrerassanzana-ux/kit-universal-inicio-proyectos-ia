@@ -504,3 +504,25 @@ Requisitos comprobados: tabla conserva seis módulos/funciones/rutas y agrega re
 [PR19](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/19) MERGED, commit 715186ab691efa8e402e1554bfd8a6fc7a1f28c8, 2026-10-10 01:47:51 UTC / 2026-10-09 local. Main local sincronizado; estado previo OPEN/MERGEABLE/CLEAN, seis archivos y sin checks automáticos configurados. Tabla contrastada con seis README y Git; 259 destinos locales existentes, bloques equilibrados y seis originales íntegros. Kit2.5.20/migración1.1.1 conservados. Notas previas de publicación pendiente son antecedentes.
 
 Registro posterior en rama registro-indice-versiones, tres originales preservados con SHA-256; su integración se identifica en Git. No escritura/adopción en proyectos usuarios; Tu Punto conserva pausa. Fechas de filas siguen los commits de carpetas de módulos, no este cambio del índice. No tag/release ni pruebas operativas.
+
+## MK-037 — formular organización y dinámica según proyecto, 2026-10-10
+
+Felipe autoriza «hazlo» sobre integrar recorrido común en componente 03/método existente, ejemplos adaptables y referencias desde README/módulos. Escritura limitada al kit; publicación/main tienen autorización permanente. Base561be9f comprobada, rama organizacion-proyectos-2.5.21. Núcleo03/07 y métodos de organización/continuidad aplicados al mantenimiento; módulos consultados para integración, no seleccionados para ejecutar sus proyectos.
+
+Reglas existentes: árbol propio, crecimiento, gobierno único, fuentes/derivados, permisos y publicación diferenciados. Brecha: dos árboles orientativos extensos y reglas dispersas no expresaban claramente el recorrido desde propósito a funciones/nombres/dinámica/publicación. Kit2.5.21 precisa siete pasos, granularidad según lectura/formato/acceso/responsable, cuatro ejemplos por naturaleza y GitHub opcional por finalidad/derechos/alcance. No inicialización de Git, creación por plantilla ni movimientos automáticos. Módulo migración1.1.1 conserva contrato/versión; sus cambios son referencia y enlace común. Los cinco restantes sin versión propia remiten al kit vigente.
+
+Dieciséis originales íntegros en Historico/ANTES_ORGANIZACION_2_5_21_2026-10-10/, fuera de publicación. Preservados fundamentos y encabezados; segundo árbol del método sustituido por ejemplos funcionales, no por otra estructura obligatoria. README/manual, índice, seis módulos, checklist07, CONTRIBUTING y gobierno alineados. Tabla de módulos se concilia con commits reales después del primer registro, sin inventar huellas futuras.
+
+| Requisito / localizador | Artefacto y comprobación | Evidencia / resultado |
+|---|---|---|
+| Organización particular y progresiva, núcleo03 | Recorrido y catálogo; contraste con etapa0/pausa/permiso | Siete pasos después de definición; existente se conserva; creación solo autorizada; COMPROBADO documentalmente |
+| Granularidad/dinámica, núcleo03/método | Secciones de nombres/transiciones y cuatro ejemplos | MP única, secciones o archivos según necesidad; ubicación no aprueba estado; COMPROBADO editorialmente |
+| Publicación delimitada, núcleo03 | Matriz local/Git/publicable y controles | Audiencia/permiso/derechos; revisar conjunto registrado y efectos de exclusiones; no despliegue ni reescritura automática; COMPROBADO documentalmente |
+| Integración y referencias, seis módulos/README | Enlaces al núcleo único y tabla de versiones | Sin otro módulo/árbol/gobierno; conciliación Git final pendiente |
+| Continuidad e historia, MP/registro/changelog | Corte y respaldos | Registra autorización, cobertura y siguiente paso; comprobación final y publicación pendientes |
+
+Casos editoriales pertinentes: documento breve usa secciones; proyecto existente no se renombra; software adapta estructura a herramientas; planificación web no instala ni publica; biblioteca conserva maestros neutrales; proyecto mixto comparte fuentes/MP; `.gitignore` no retira lo registrado; cambio de ruta exige dependencias/autorización. No pruebas ejecutadas en proyectos usuarios ni eficacia acreditada en otra IA.
+
+Comprobación previa al registro MK-037: 59 Markdown registrados, 267 destinos locales existentes, bloques equilibrados, 16 originales SHA-256 íntegros y encabezados anteriores preservados salvo MP consolidada con original accesible en Git/respaldos. Lectura del diff núcleo03/método, contraste de ocho casos editoriales y referencias de seis módulos al recorrido único. Cuatro ejemplos parciales, un catálogo no obligatorio; manual conserva21 secciones. Casos acreditan compatibilidad documental, no conducta observada en otra IA. Sin código, carpetas de proyectos, instalación ni publicación de productos. Tabla de fechas/commits se concilia a continuación con Git real.
+
+Tabla conciliada tras primer commit f6eb4415fb1bab5eb7c209a1f790d75d1b0b9d24: seis filas coinciden con fecha/último commit real por carpeta; todos modificados por el enlace al recorrido común, migración mantiene1.1.1 y los cinco restantes remiten a kit2.5.21. Referencias comprobadas antes de publicar.

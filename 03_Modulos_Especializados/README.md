@@ -19,6 +19,8 @@ Los módulos pueden combinarse. Registrar en la matriz del proyecto cuáles se e
 
 ## Organización al combinar módulos
 
+Formular funciones, nombres, estados, dinámica de trabajo y contenido local/publicable según el componente 03; usar ejemplos del método común de organización, sin adoptar un árbol por tipo de proyecto de forma automática.
+
 Cada README de módulo incluye «Organización documental del módulo»: resultados, árbol orientativo, condiciones de creación y registros compartidos. Integrar sus propuestas mediante el [mapa único de ubicación](../01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md), adaptándolo a las carpetas reales del proyecto. No ejecutar los árboles como instrucciones de creación automática ni multiplicar memorias, decisiones, fuentes o presupuestos por módulo.
 
 ## Acuerdo de trabajo por módulo
