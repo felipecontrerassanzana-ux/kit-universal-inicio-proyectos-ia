@@ -2,7 +2,7 @@
 
 ## Corte vigente — 2026-10-10 · MK-037
 
-**Kit2.5.21 local preparado; publicación e integración pendientes.** Base main561be9f634a037815573243b90f1dd4435c1b9bc, kit2.5.20 integrado por PR17/18 y tabla MK-036 por PR19/20. Rama organizacion-proyectos-2.5.21. Migración1.1.1 conservada; no versión propia en otros cinco módulos.
+**Kit 2.5.21 publicado e integrado en main mediante [PR21](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/21), commit c7d4a938a00eba591017dac5e34064b08c3c23ac.** Base main561be9f634a037815573243b90f1dd4435c1b9bc, kit2.5.20 integrado por PR17/18 y tabla MK-036 por PR19/20. Main local sincronizado; registro posterior en rama registro-integracion-2.5.21, identificable en Git. Migración1.1.1 conservada; no versión propia en otros cinco módulos.
 
 ## Propósito, autoridad y selección
 
@@ -19,7 +19,7 @@ Siete pasos para formular funciones/ubicaciones/nombres/estados/transiciones/pub
 ## Pendientes y siguiente acción
 
 1. Control documental registrado en MK-037; conservar cobertura y límites, sin pruebas en proyectos usuarios.
-2. Primer commit registrado y tabla de módulos conciliada con Git; publicar PR e integrar dentro del permiso permanente.
-3. Conciliar registro de publicación y entregar resumen. Adopciones por proyecto independientes; revisión documental de Migración IA bajo2.5.20 se conserva, acceso/exposición/recepción Claude pendientes.
+2. Commits metodológico f6eb441 y conciliación eb3bbab integrados por PR21; seis filas coinciden con Git por módulo.
+3. Registro de publicación conciliado y entrega del resumen; integración posterior del registro identificable en Git. Adopciones por proyecto independientes; revisión documental de Migración IA bajo2.5.20 se conserva, acceso/exposición/recepción Claude pendientes.
 
 Mantener este corte único; preservar fundamentos e historia en registro/changelog/Git. No afirmar aplicación o eficacia por versión y enlaces. Correcciones de otros proyectos, instalaciones, transferencia y retoma fuera del encargo.
