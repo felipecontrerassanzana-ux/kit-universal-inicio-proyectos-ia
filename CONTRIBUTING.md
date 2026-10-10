@@ -25,6 +25,10 @@ Antes de cerrar una modificación, aplicar el control nuclear 04: contrastar req
 
 No añadir una licencia o declarar permisos sobre contribuciones ajenas sin confirmar autoridad. La falta de LICENSE no equivale a dominio público. Antes de una redistribución abierta, resolver los permisos del código y documentación.
 
+## Referencias de versiones en el README
+
+Cuando cambie un módulo, contrastar su versión declarada, ruta y último cambio Git con su fila en el README principal. Actualizar fecha/enlace de revisión sobre el commit que modificó el módulo; si ese commit aún no existe, dejar pendiente el dato y conciliarlo antes de cerrar el registro del lote. No usar fecha de copia del archivo ni inventar versiones. Si cambia la versión del kit, actualizar también las referencias de los módulos sin numeración propia, aunque sus carpetas no hayan cambiado. Mantener el README como fotografía vigente, CHANGELOG como evolución e historial Git como revisiones exactas; no propagar adopciones a proyectos usuarios. Cambios meramente editoriales del índice no incrementan por sí solos la versión metodológica.
+
 ## Seguimiento de mejoras
 
 Usar [REGISTRO_MEJORAS_KIT.md](REGISTRO_MEJORAS_KIT.md) para relacionar problema, regla existente, brecha, propuesta, archivos y comprobación. Conservar estados y fundamentos. Separar preparación local, integración y publicación; la adopción en cada proyecto requiere su propio alcance y autorización.
