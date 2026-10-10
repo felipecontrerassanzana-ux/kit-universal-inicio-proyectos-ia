@@ -2,7 +2,7 @@
 
 ## Corte vigente — 2026-10-09 · MK-036
 
-**Kit Universal de Inicio de Proyectos con IA 2.5.20 publicado e integrado en main; módulo de migración 1.1.1.** Base comprobada main 09b941735fbd6c71b404e12bbe24ef46250b59d4, kit 2.5.19 integrado por PR15 y registro PR16. Corte metodológico integrado por [PR17](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/17), commit f6cf00e19fabec9cf03aa6e6b046755748107e95; main local sincronizado. Registro PR18 integrado; base de esta edición main 798cc1300582ae11d96f139bc73b19cfde44a47f. Rama actual `indice-versiones-modulos`, sin cambio metodológico; publicación de MK-036 pendiente. Preparación, comprobación, publicación y adopción por proyectos se distinguen.
+**Kit Universal de Inicio de Proyectos con IA 2.5.20 publicado e integrado en main; módulo de migración 1.1.1.** Base comprobada main 09b941735fbd6c71b404e12bbe24ef46250b59d4, kit 2.5.19 integrado por PR15 y registro PR16. Corte metodológico integrado por [PR17](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/17), commit f6cf00e19fabec9cf03aa6e6b046755748107e95; main local sincronizado. Registro PR18 integrado; base de esta edición main 798cc1300582ae11d96f139bc73b19cfde44a47f. MK-036 publicado e integrado por [PR19](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/19), commit 715186ab691efa8e402e1554bfd8a6fc7a1f28c8; sin cambio metodológico. Registro posterior `registro-indice-versiones`, identificable en Git. Preparación, comprobación, publicación y adopción por proyectos se distinguen.
 
 ## Propósito, autoridad y límites
 
@@ -25,7 +25,7 @@ Antecedente MK-035: Quince documentos comprobados y publicados; originales y man
 ## Pendientes y siguiente acción
 
 1. Comprobación MK-036 concluida y registrada; tabla contrastada por módulo y revisión Git, no solo enlaces.
-2. Commit y publicación/main bajo permiso permanente; conciliar estado con evidencia Git.
+2. MK-036 integrado por PR19 y main local sincronizado; registro posterior de cierre bajo permiso permanente.
 3. Adopción MK-035 en Migración IA: respuesta aportada y documentos corregidos contrastados en solo lectura. Organización y guion corregidos, exposición/acceso/recepción Claude pendientes; no ejecutar piloto desde este mantenimiento.
 
 Correcciones no invalidan resultados válidos ni reactivan pausas. No declarar alineación global por recuentos; cualquier criterio esencial no comprobado limita su objeto. Actualizar esta misma MP ante cambios materiales, preservando fundamentos en registros responsables.
