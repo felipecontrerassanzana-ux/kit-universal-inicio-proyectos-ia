@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-10-12 — MK-042 · relevo de mantenimiento, sin cambio metodológico
+
+Entrada de continuidad para conducción/corrección por Claude, revisión externa propuesta con OpenCode/Big Pickle y orquestación humana. Hallazgos, discrepancias, fuentes, permisos y primera unidad persistidos en MP/registro; única escritura del kit y recepción pendiente. Conserva versión2.5.24, fuentes e historial; no adopción formal de PMAM, ejecución de migración ni modificación de consumidores.
+
 ## 2026-10-12 — v2.5.24 — alcance vigente y verificación antes del inicio
 
 MK-041 aplica los diez ajustes autorizados: mandato actual frente a selecciones heredadas, inventario del original con tratamiento de cada archivo, exclusiones justificadas, permisos por actor y condición de lanzamiento. Módulo1.2.1 y criterios0.5 refuerzan el recorrido existente hasta continuidad/recuperación; no crean otro flujo ni obligan a copiar secretos o toda la biblioteca.

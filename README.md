@@ -217,6 +217,8 @@ Los módulos se aplican con un [acuerdo común de alcance y aceptación](03_Modu
 
 [Memoria persistente del kit](MEMORIA_PERSISTENTE_KIT.md): corte de mantenimiento, alcance autorizado, pendientes y orden de retoma. Se mantiene separada de las memorias de los proyectos usuarios.
 
+[Relevo de mantenimiento MK-042](RELEVO_MANTENIMIENTO_KIT.md): conducción por Claude, revisión externa propuesta con OpenCode/Big Pickle y orquestación humana. Es una entrada de mantenimiento, no una norma universal ni recepción acreditada.
+
 [Registro de mejoras](REGISTRO_MEJORAS_KIT.md): criterios generalizables, estado de integración y comprobaciones; no transfiere decisiones ni permisos entre proyectos.
 
 ## Migración entre aplicaciones de IA

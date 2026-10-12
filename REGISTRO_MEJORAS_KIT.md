@@ -667,3 +667,16 @@ Conciliación tras commit metodológico d03669e9d2514a3ef4512becd0d4b604b2bdf9f0
 ## Integración comprobada de2.5.24 — 2026-10-12
 
 [PR27](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/27) MERGED, corte 22130fe8b4dc7ddbd6ffb2ebe3712defb5a49f53, 2026-10-12T20:20:03Z. Commits d03669e y31e092e; previo OPEN/MERGEABLE/CLEAN,14 archivos y sin checks automáticos configurados. Main sincronizado y seis filas Git conciliadas. 59 Markdown,271 destinos previos al registro de publicación, bloques/bytes y14 originales metodológicos comprobados; cuatro originales del registro conservados. Casos editoriales no son ensayos reales. Registro posterior conserva su propio commit/PR en Git; no tag/release, modificación de proyectos usuarios, transferencia, recepción o adopción automática. Próximo paso en MP/MK-041: adopción y contraste del encargo/inventario/artefactos antes de iniciar el receptor.
+
+
+## MK-042 — relevo y revisión coordinada del mantenimiento · 2026-10-12
+
+Felipe acuerda invertir responsabilidades y autoriza «hagamoslo»; recuerda OpenCode/Big Pickle. Claude conduce y será único escritor tras recepción; Codex prepara/revisa mientras disponible; Big Pickle revisor externo propuesto; Felipe orquesta. Disponibilidad, versión/modelo y accesos efectivos no presumidos. Entrada RELEVO_MANTENIMIENTO_KIT.md; MP única del kit conserva corte/próximo paso. No adopción formal ni activación de PMAM.
+
+Informe original de Claude, entrada y memoria leídos íntegramente. Hallazgos/contrastes conservados en la entrada: P1 y nombres en instrucciones confirmados; entrada propia necesita definición; espacios editoriales; estados y revalidación ya tienen reglas; «inventaría» válido. Resto requiere contraste, no descartado por opinión ni aprobado en bloque. Datos de historial no anonimizar ni reescribir Git automáticamente. Claude puede revisar/refutar con evidencia.
+
+PMAM consultada como referencia de identidad, funciones, escritor único, relevo y sincronización, no conformidad ni importación de su operación. Su lectura selectiva no es adopción integral; no tickets de PMAM ejecutados ni validadores recibidos corridos. Revisión externa del kit y recepción/toma de control pendientes.
+
+Primera unidad: Claude contrasta originales, consolida matriz y corrige defectos fundamentados dentro del permiso; prepara revisión independiente con fuentes/diff/criterios y alcance de entrega. Autorización vigente de mantenimiento/publicación del kit no alcanza consumidores ni decisiones materiales nuevas. Fuentes originales de revisión conservadas sin escritura. Cuatro originales del mantenimiento preservados con SHA-256 antes del cambio; sin modificación metodológica de versión2.5.24.
+
+Comprobación de preparación: relevo final releído, contraste de roles, límites, fuentes y primera unidad; 60 Markdown/279 destinos existentes, bloques y bytes, cuatro originales íntegros. Copias originales del informe externo conservadas; no lectura exhaustiva de PMAM ni prueba real. Publicación de este relevo no acredita recepción o aceptación de los participantes.
