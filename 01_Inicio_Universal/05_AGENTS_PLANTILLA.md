@@ -13,6 +13,15 @@ Antes de guardarla como AGENTS.md del proyecto, resolver todos los campos entre 
 Leer `INICIO_PROYECTO.md` y seguir su orden. La conversación no es la única fuente
 de contexto. Comparar memoria, árbol físico, decisiones y pruebas antes de escribir.
 
+### Definición de `INICIO_PROYECTO.md`
+
+Es el orden de arranque del proyecto: lo que el agente lee antes de actuar y cómo se retoma. No duplica la memoria persistente ni las reglas de este archivo; los enlaza.
+
+- **Contenido mínimo**, por referencia: objeto y alcance autorizado; modalidad vigente; responsable humano y decisiones que le corresponden, con `[RESPONSABLE HUMANO DEL PROYECTO]`; referencia del kit y versión; orden de lectura y enlaces a los registros responsables (memoria persistente, decisiones, roadmap, accesos y permisos comprobados); próxima acción y su condición. No copiar el contenido de esos registros.
+- **Enlaces:** este archivo (`AGENTS.md`) define las reglas y remite a `INICIO_PROYECTO.md`; `README.md` del proyecto resume el estado y remite a él; la memoria persistente es la única fuente de estado y `INICIO_PROYECTO.md` la enlaza sin copiarla.
+- **Sin bloqueo:** no es requisito para empezar trabajo documental. La ausencia de `INICIO_PROYECTO.md` no activa por sí sola la etapa 0. Se aplica etapa 0 (comprobar carpeta e instrucciones) únicamente si el encargo humano y las fuentes existentes no permiten comprender propósito, destinatarios y primer resultado. La ausencia de `INICIO_PROYECTO.md`, `AGENTS.md` o la memoria persistente no demuestra por sí sola definición insuficiente; las entradas equivalentes se conservan y no se duplican. Si se aplica etapa 0, se registra la carencia. Un proyecto con orden de inicio propio lo usa y lo enlaza sin crear otro.
+- **Responsable de elaboración:** la IA, dentro del permiso documental vigente, cuando lo necesita o cuando el encargo lo pide. No requiere validación humana aparte; el responsable humano interviene solo si el cambio es material (alcance, autoridad, decisiones o publicación).
+
 ## Fuentes de verdad
 
 - Alcance y orientación: `[definir]`.
@@ -24,7 +33,7 @@ de contexto. Comparar memoria, árbol físico, decisiones y pruebas antes de esc
 
 ## Reglas obligatorias
 
-- Desde el inicio o retoma, declara brevemente capacidades relevantes antes de proponer trabajo que dependa de ellas. Separa herramienta disponible, acceso efectivo comprobado y autorización humana por acción/ruta. Marca lo no comprobado como pendiente; no deduzcas acceso por nombre de aplicación ni permiso por disponibilidad. Comprueba inicialmente las capacidades necesarias y reutiliza esa comprobación en ejecuciones rutinarias. Actualiza solo lo afectado ante una necesidad no cubierta, cambio de entorno o acceso, fallo o evidencia que ya no sea suficiente; no revisar capacidades en cada tarea ni repetir la lista completa. Leer texto no acredita revisión visual; generar un archivo no acredita ejecución, navegación o persistencia. No ejecutar escrituras, comandos o conexiones solo para probar capacidades sin autorización.
+- Desde el inicio o retoma, declara brevemente capacidades relevantes antes de proponer trabajo que dependa de ellas. Contrasta el encargo humano vigente con cualquier selección o plan anterior antes de reutilizarlo. Separa herramienta disponible, acceso efectivo comprobado y autorización humana por acción/ruta. Marca lo no comprobado como pendiente; no deduzcas acceso por nombre de aplicación ni permiso por disponibilidad. Comprueba inicialmente las capacidades necesarias y reutiliza esa comprobación en ejecuciones rutinarias. Actualiza solo lo afectado ante una necesidad no cubierta, cambio de entorno o acceso, fallo o evidencia que ya no sea suficiente; no revisar capacidades en cada tarea ni repetir la lista completa. Leer texto no acredita revisión visual; generar un archivo no acredita ejecución, navegación o persistencia. No ejecutar escrituras, comandos o conexiones solo para probar capacidades sin autorización.
 - Separar hechos, inferencias, propuestas y decisiones pendientes.
 - No afirmar funcionamiento sin evidencia reproducible.
 - No incorporar contraseñas, tokens ni secretos en archivos ordinarios. No copiar datos personales, comerciales o sensibles fuera del alcance y controles autorizados.

@@ -12,7 +12,7 @@ Este es el recorrido común; el [método de organización](../02_Metodos_Transve
 4. **Relacionar el trabajo.** Enlazar fuente → análisis o desarrollo → propuesta/decisión → resultado → comprobación → entrega según el objeto. No todos los proyectos requieren cada etapa ni cada eslabón un archivo. Asignar quién aporta, elabora, comprueba, decide y mantiene; el permiso humano determina acciones y transiciones, no la ubicación.
 5. **Delimitar visibilidad y publicación.** Separar organización local, contenido versionable, compartible y publicable. Si GitHub es pertinente, definir finalidad, audiencia y visibilidad prevista, inclusiones/exclusiones, derechos y alcance humano antes de subir. Un proyecto sin repositorio sigue siendo válido.
 6. **Presentar y materializar progresivamente.** Documentar un mapa único de funciones, rutas y relaciones, con existentes/necesarias/previstas; crear o adaptar solo lo autorizado. El README puede contener árbol e instrucciones; proyecto mínimo puede reunir MP y plan en una sección enlazada. La bandeja de aportes sigue su regla propia, no obliga al árbol completo.
-7. **Comprobar y revisar.** Contrastar esquema, archivos reales, recorrido de lectura y permisos según núcleo04/07. Revisar ante crecimiento, duplicación, nuevo formato/responsable/acceso, cambio de alcance o hito. Mantener, ampliar, subdividir o combinar con fundamento; movimientos requieren revisión de dependencias y protección de originales.
+7. **Comprobar y revisar.** Contrastar esquema, archivos reales, recorrido de lectura y permisos según núcleo 04/07. Revisar ante crecimiento, duplicación, nuevo formato/responsable/acceso, cambio de alcance o hito. Mantener, ampliar, subdividir o combinar con fundamento; movimientos requieren revisión de dependencias y protección de originales.
 
 ### Cuándo basta un archivo y cuándo subdividir
 
@@ -48,7 +48,7 @@ El árbol siguiente reúne ubicaciones posibles, no una receta de creación. Un 
 ```text
 proyecto/
 ├── AGENTS.md
-├── INICIO_PROYECTO.md
+├── INICIO_PROYECTO.md          (contenido, responsable y momento: 05, «Definición de INICIO_PROYECTO.md»)
 ├── README.md
 ├── ROADMAP.md
 ├── CHANGELOG.md

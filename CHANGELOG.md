@@ -1,32 +1,43 @@
 # Cambios del kit
 
+## 2026-10-12 — v2.5.25 — consolidación de correcciones de Claude
+
+R-01: contraste del encargo vigente explícito en 00/01/05/08. R-02: responsable humano neutral en 00/01/02. R-05: contenido y elaboración de la entrada definidos en 05 y relacionados con 03; entrada equivalente, sin extensión fija ni aprobación rutinaria, etapa 0 según información suficiente y no según archivos ausentes. R-07: correcciones editoriales delimitadas. R-06: párrafos anteriores del CHANGELOG conservados, validaciones explícitas reubicadas y atribuciones inciertas señaladas.
+
+Autoría de correcciones: Claude; revisión y consolidación/publicación: Codex por indicación humana «hazlo». R-04 matizado sin modificación; R-03 condicionado a distribución no autorizada, sin anonimizar historia. Migración1.2.1/criterios0.5 conservados; referencias activas al kit actualizadas. Comprobaciones en MK-043/MP. No prueba real, corrección de consumidores ni publicación externa abierta. Las notas de MK-042 mantienen sus cortes históricos; la publicación de esta versión no cierra todos los hallazgos.
+
+
+## 2026-10-12 — MK-042 · orden editorial del CHANGELOG, sin cambio metodológico
+
+Se reubicaron en sus versiones las validaciones de 2.4.14, 2.5.0, 2.5.1 y 2.5.2 que estaban en la entrada 2.4.7. Se declaró el estado de la regla de diagramas sustituida por 2.4.8. Se corrigieron espacios entre palabra y versión (R-07, sin cambiar identificadores). Copia íntegra previa en `Historico/ANTES_CHANGELOG_R06_CLAUDE_2026-10-12/CHANGELOG.md` (SHA-256 e65e3683…c09). No se cambiaron versiones, fechas ni hechos; las atribuciones inciertas quedan pendientes.
+
 ## 2026-10-12 — MK-042 · relevo de mantenimiento, sin cambio metodológico
 
-Entrada de continuidad para conducción/corrección por Claude, revisión externa propuesta con OpenCode/Big Pickle y orquestación humana. Hallazgos, discrepancias, fuentes, permisos y primera unidad persistidos en MP/registro; única escritura del kit y recepción pendiente. Conserva versión2.5.24, fuentes e historial; no adopción formal de PMAM, ejecución de migración ni modificación de consumidores.
+Entrada de continuidad para conducción/corrección por Claude, revisión externa propuesta con OpenCode/Big Pickle y orquestación humana. Hallazgos, discrepancias, fuentes, permisos y primera unidad persistidos en MP/registro; única escritura del kit y recepción pendiente. Conserva versión 2.5.24, fuentes e historial; no adopción formal de PMAM, ejecución de migración ni modificación de consumidores.
 
 ## 2026-10-12 — v2.5.24 — alcance vigente y verificación antes del inicio
 
-MK-041 aplica los diez ajustes autorizados: mandato actual frente a selecciones heredadas, inventario del original con tratamiento de cada archivo, exclusiones justificadas, permisos por actor y condición de lanzamiento. Módulo1.2.1 y criterios0.5 refuerzan el recorrido existente hasta continuidad/recuperación; no crean otro flujo ni obligan a copiar secretos o toda la biblioteca.
+MK-041 aplica los diez ajustes autorizados: mandato actual frente a selecciones heredadas, inventario del original con tratamiento de cada archivo, exclusiones justificadas, permisos por actor y condición de lanzamiento. Módulo 1.2.1 y criterios 0.5 refuerzan el recorrido existente hasta continuidad/recuperación; no crean otro flujo ni obligan a copiar secretos o toda la biblioteca.
 
 Núcleo03/04/06/07, método común, iniciador, manual, contribución y registros conciliados. La recomendación de iniciar requiere inspección de archivos finales contra objetivo/inventario/fuentes, no una respuesta de otro chat. Catorce originales preservados; comprobaciones y publicación en MP/MK-041. Perfiles sin nueva investigación. No escritura en proyectos usuarios, transferencia o prueba en Claude.
 
 ## 2026-10-12 — v2.5.23 — transferencia y continuidad en destino
 
-MK-040 aplica los nueve ajustes autorizados del diagnósticoMK-039. Módulo1.2.0 conduce desde entrada/kit/fuentes a recepción, copia o acceso compartido autorizado, autoridad por materia y continuidad/recuperación del proyecto en destino. Roles, alcance completo/exclusiones, integridad previa y adaptaciones posteriores; snapshot distinto de espacio sucesor/coexistencia. Recepción documental sigue válida y no cierra por sí sola el flujo completo.
+MK-040 aplica los nueve ajustes autorizados del diagnósticoMK-039. Módulo 1.2.0 conduce desde entrada/kit/fuentes a recepción, copia o acceso compartido autorizado, autoridad por materia y continuidad/recuperación del proyecto en destino. Roles, alcance completo/exclusiones, integridad previa y adaptaciones posteriores; snapshot distinto de espacio sucesor/coexistencia. Recepción documental sigue válida y no cierra por sí sola el flujo completo.
 
-Núcleo03/04/06/07, método común, iniciador/criterios0.4, README/manual/CONTRIBUTING y gobierno alineados. Catorce originales SHA-256 preservados; comprobación/publicación en MK-040. Perfiles conservan su corte de investigación. No paquetes de proyectos modificados, transferencia, pruebas en destino ni retoma; kit actualizado requiere adopción pertinente en cada encargo.
+Núcleo03/04/06/07, método común, iniciador/criterios 0.4, README/manual/CONTRIBUTING y gobierno alineados. Catorce originales SHA-256 preservados; comprobación/publicación en MK-040. Perfiles conservan su corte de investigación. No paquetes de proyectos modificados, transferencia, pruebas en destino ni retoma; kit actualizado requiere adopción pertinente en cada encargo.
 
 Integración comprobada: [PR25](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/25), commit a266aa45003b8b779c1e2b2f2b1d6de0530de681, 2026-10-12 17:36:12 UTC. Diagnóstico y ajustes incluidos; registro posterior localizable en Git. Límites y comprobaciones en MK-040, sin adopción automática ni flujo ejecutado en destino.
 
 ## 2026-10-12 — diagnóstico MK-039 · sin cambio de versión
 
-Revisión del alcance de evaluación completa: metodología general y continuidad posterior prescritas; transición de copia/recepción a espacio operativo sucesor y criterios integrales requieren mayor articulación. Objetivo, contraste, corrección de conducción propia y propuesta pendiente registrados en MP/registro. No cambio de procedimientos, piloto, transferencia o adopción; kit2.5.22/módulo1.1.2 conservados.
+Revisión del alcance de evaluación completa: metodología general y continuidad posterior prescritas; transición de copia/recepción a espacio operativo sucesor y criterios integrales requieren mayor articulación. Objetivo, contraste, corrección de conducción propia y propuesta pendiente registrados en MP/registro. No cambio de procedimientos, piloto, transferencia o adopción; kit 2.5.22/módulo 1.1.2 conservados.
 
 ## 2026-10-12 — v2.5.22 — entrada autónoma y control material de recepción
 
 MK-038: iniciador del preparador distinto de entrada del receptor; contrato de especificación, recorrido parcial/instrucciones heredadas/metadatos, tres estados y fechas separadas, necesidad concreta de fuentes. Revisión sobre vista entregable sin chat/evaluador y control de formato de derivados; originales preservados. Preparación, acceso, comprensión y aceptación por criterio; modalidad confirmada o ensayo textual limitado y pendientes del corte frente a observaciones actuales. Prueba nueva sin ayuda esencial, fallos/seguimiento conservados.
 
-Migración1.1.2 y protocolo0.3; perfiles no reconsultados ni aplicaciones probadas. Cabecera antigua del iniciador corregida y búsqueda transversal de referencias añadida a mantenimiento. Doce documentos, originales íntegros preservados; comprobación y publicación en MK-038. No cambios en piloto/proyectos ni recepción ejecutada.
+Migración 1.1.2 y protocolo 0.3; perfiles no reconsultados ni aplicaciones probadas. Cabecera antigua del iniciador corregida y búsqueda transversal de referencias añadida a mantenimiento. Doce documentos, originales íntegros preservados; comprobación y publicación en MK-038. No cambios en piloto/proyectos ni recepción ejecutada.
 
 Integración comprobada: [PR23](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/23), commit09401b6a9cc6590100f183173c1737704686acb3, 2026-10-12 15:39:41 UTC; registro posterior localizable en Git. Comprobación documental y límites en MK-038; publicación no equivale a adopción ni recepción.
 
@@ -34,7 +45,7 @@ Integración comprobada: [PR23](https://github.com/felipecontrerassanzana-ux/kit
 
 MK-037: componente 03 reúne recorrido desde propósito/material a funciones/ubicaciones, nombres/estados, relaciones de trabajo, contenido local/publicable y revisión. Método existente aporta ejemplos para documentación, software, web y bibliotecas; sustituye segundo árbol extenso sin imponer otro. Archivo/secciones o subdivisión según lectura/formatos/accesos/responsables, gobierno único y crecimiento fundamentado. GitHub opcional, con conjunto registrado, derechos/permiso y exclusiones comprobados; no despliegue automático.
 
-README/manual, checklist07, índice y seis módulos enlazan regla común; tabla de versiones se concilia tras commit. Migración1.1.1 conservada, cinco módulos sin versión propia referenciados al kit. Dieciséis originales íntegros preservados; comprobaciones en MK-037. Publicación/main pendientes; no adopciones ni cambios en proyectos usuarios.
+README/manual, checklist07, índice y seis módulos enlazan regla común; tabla de versiones se concilia tras commit. Migración 1.1.1 conservada, cinco módulos sin versión propia referenciados al kit. Dieciséis originales íntegros preservados; comprobaciones en MK-037. Publicación/main pendientes; no adopciones ni cambios en proyectos usuarios.
 
 ## 2026-10-09 — índice de versiones de módulos · kit 2.5.20
 
@@ -166,41 +177,71 @@ Registro local autorizado el 2026-10-08: lote 2.5.7 consolidado como unidad de c
 
 ## 2026-10-08 — v2.5.6 — comprobación inicial reutilizable y publicación autorizada
 
-Corrección humana: comprobar capacidades inicialmente y reutilizar evidencia en ejecuciones rutinarias; revisar solo diferencias por necesidad no cubierta, cambios, fallo o insuficiencia. Entradas copiables, método, checklist, manual y README conciliados. Diez originales preservados en Historico/ANTES_PUBLICACION_2_5_6_2026-10-08/. Felipe autoriza commits, publicación e integración en main del lote2.5.2–2.5.6. Publicación mediante [PR10](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/10), commit de contenido c0a9d2c; estado efectivo de integración y commit final en Git/PR. Sin cambios en proyectos, pilotos o adopción automática.
+Corrección humana: comprobar capacidades inicialmente y reutilizar evidencia en ejecuciones rutinarias; revisar solo diferencias por necesidad no cubierta, cambios, fallo o insuficiencia. Entradas copiables, método, checklist, manual y README conciliados. Diez originales preservados en Historico/ANTES_PUBLICACION_2_5_6_2026-10-08/. Felipe autoriza commits, publicación e integración en main del lote 2.5.2–2.5.6. Publicación mediante [PR10](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/10), commit de contenido c0a9d2c; estado efectivo de integración y commit final en Git/PR. Sin cambios en proyectos, pilotos o adopción automática.
 
-Comprobación final del lote2.5.6:179 enlaces locales sin destinos faltantes, bloques Markdown equilibrados y53 respaldos SHA-256 íntegros de los cinco lotes. git diff --check sin errores. Corrección de comprobación inicial presente en entradas copiables. Sin pruebas de conducta en otras aplicaciones ni cambios en proyectos.
+Comprobación final del lote 2.5.6:179 enlaces locales sin destinos faltantes, bloques Markdown equilibrados y53 respaldos SHA-256 íntegros de los cinco lotes. git diff --check sin errores. Corrección de comprobación inicial presente en entradas copiables. Sin pruebas de conducta en otras aplicaciones ni cambios en proyectos.
 
 ## 2026-10-08 — v2.5.5 — capacidades iniciales y comprobación progresiva
 
 Mejora transversal autorizada: declarar capacidades relevantes desde inicio/retoma antes de trabajo dependiente; distinguir disponibilidad, acceso comprobado y permiso humano. Comprobar requisitos específicos de tarea y actualizar solo por nuevas necesidades o cambios de entorno. Extracción/generación no acreditan visualización/operación/persistencia; alternativas y límites explícitos. Sin inventarios repetidos, pruebas ajenas ni escrituras de prueba automáticas. Método común, entradas copiables, agentes, matriz, MP, checklist, manual y registros alineados. Doce originales respaldados en Historico/ANTES_CAPACIDADES_PROGRESIVAS_2_5_5_2026-10-08/. Preparado localmente, sin commit/publicación ni aplicación a proyectos.
 
-Comprobación documental2.5.5: 179 enlaces locales sin destinos faltantes, bloques Markdown equilibrados y12 respaldos SHA-256 íntegros. Regla presente en iniciador, ambos bloques01, agentes y retoma06. Sin prueba de conducta, acceso a otra aplicación o capacidades operativas.
+Comprobación documental 2.5.5: 179 enlaces locales sin destinos faltantes, bloques Markdown equilibrados y12 respaldos SHA-256 íntegros. Regla presente en iniciador, ambos bloques01, agentes y retoma06. Sin prueba de conducta, acceso a otra aplicación o capacidades operativas.
 
 ## 2026-10-08 — v2.5.4 — consolidación del recorrido universal
 
-Corrección autorizada: entradas por modalidad/situación, etapa0 antes de lectura extensa cuando falta definición, selección desde índices vigentes y posibilidad sin módulo. Criterios comunes de estado en04, impedimentos separados y revisión excepcional autorizada durante pausa sin retoma. README/registro con corte vigente único; historial preservado, no reescrito. Recorrido en método existente y17 documentos correlacionados. Originales íntegros en Historico/ANTES_CONSOLIDACION_FLUJO_2_5_4_2026-10-08/. Preparado localmente sobre2.5.3; sin commit/publicación ni adopción, proyectos/paquetes intactos. Contraste editorial de escenarios no acredita conducta de otra IA.
+Corrección autorizada: entradas por modalidad/situación, etapa0 antes de lectura extensa cuando falta definición, selección desde índices vigentes y posibilidad sin módulo. Criterios comunes de estado en04, impedimentos separados y revisión excepcional autorizada durante pausa sin retoma. README/registro con corte vigente único; historial preservado, no reescrito. Recorrido en método existente y17 documentos correlacionados. Originales íntegros en Historico/ANTES_CONSOLIDACION_FLUJO_2_5_4_2026-10-08/. Preparado localmente sobre 2.5.3; sin commit/publicación ni adopción, proyectos/paquetes intactos. Contraste editorial de escenarios no acredita conducta de otra IA.
 
-Comprobación final2.5.4:175 enlaces locales sin destinos faltantes, bloques Markdown equilibrados y17 respaldos SHA-256 íntegros. Diferencias sin errores de formato. Referencias a cinco módulos conservadas únicamente en entradas históricas fechadas. Contraste editorial de recorridos, no prueba de comportamiento con otra aplicación.
+Comprobación final 2.5.4:175 enlaces locales sin destinos faltantes, bloques Markdown equilibrados y17 respaldos SHA-256 íntegros. Diferencias sin errores de formato. Referencias a cinco módulos conservadas únicamente en entradas históricas fechadas. Contraste editorial de recorridos, no prueba de comportamiento con otra aplicación.
 
 ## 2026-10-08 — v2.5.3 — control del estado en continuidad y traspaso
 
-Mejora autorizada: criterios de ejecución/pausa/terminación/por confirmar, separación de proyecto/traspaso/vigencia, cierre de fase frente a global y revisión individual. Adopción y recepción no cambian estado; pausa/retoma requieren indicación humana y cierre criterios/aceptación aplicables. Módulo/iniciador/06/08/manual/README/registro correlacionados; fuentes e inventario sin duplicación. Ocho originales preservados en Historico/ANTES_CONTROL_ESTADOS_2_5_3_2026-10-08/. Preparación local sobre2.5.2, sin commit/publicación ni cambios de proyectos o paquetes. Comprobación: 163 enlaces locales sin destinos faltantes, bloques Markdown equilibrados, ocho respaldos SHA-256 íntegros y diferencias sin errores de formato. Sin prueba de conducta o recepción real.
+Mejora autorizada: criterios de ejecución/pausa/terminación/por confirmar, separación de proyecto/traspaso/vigencia, cierre de fase frente a global y revisión individual. Adopción y recepción no cambian estado; pausa/retoma requieren indicación humana y cierre criterios/aceptación aplicables. Módulo/iniciador/06/08/manual/README/registro correlacionados; fuentes e inventario sin duplicación. Ocho originales preservados en Historico/ANTES_CONTROL_ESTADOS_2_5_3_2026-10-08/. Preparación local sobre 2.5.2, sin commit/publicación ni cambios de proyectos o paquetes. Comprobación: 163 enlaces locales sin destinos faltantes, bloques Markdown equilibrados, ocho respaldos SHA-256 íntegros y diferencias sin errores de formato. Sin prueba de conducta o recepción real.
 
 ## 2026-10-08 — v2.5.2 — historial y vigencia de traspasos
 
-Mejora autorizada: eventos recuperables con origen/destino/corte/cobertura/autoridad/evidencia; resultado histórico distinto de vigencia del paquete; traspasos sucesivos y receptores simultáneos sin activar coordinación. Depuración de preprocesos conserva originales y no autoriza eliminación. Módulo/iniciador/manual/README/registro correlacionados. Base2.5.1 publicada por PR9 (1ab2051); mejora2.5.2 local, sin publicación/adopción. Seis originales en Historico/ANTES_HISTORIAL_TRASPASOS_2_5_2_2026-10-08/. Sin cambios en proyectos o paquetes.
+Mejora autorizada: eventos recuperables con origen/destino/corte/cobertura/autoridad/evidencia; resultado histórico distinto de vigencia del paquete; traspasos sucesivos y receptores simultáneos sin activar coordinación. Depuración de preprocesos conserva originales y no autoriza eliminación. Módulo/iniciador/manual/README/registro correlacionados. Base 2.5.1 publicada por PR9 (1ab2051); mejora 2.5.2 local, sin publicación/adopción. Seis originales en Historico/ANTES_HISTORIAL_TRASPASOS_2_5_2_2026-10-08/. Sin cambios en proyectos o paquetes.
+
+Reubicado desde la entrada 2.4.7 (MK-042, orden editorial):
+
+Validación 2.5.2: 156 enlaces locales sin destinos faltantes, seis respaldos íntegrosSHA-256, bloques cercados balanceados y diferencias sin errores de espacios. Revisión documental, sin prueba de conducta/recepción o coordinación real.
 
 ## 2026-10-08 — v2.5.1 — precisión de traspaso
 
-Corrección autorizada de lectura por modalidad, rutas/objetos, permisos humanos aplicables sin reiteración y recepción documental frente a capacidad operativa. Base2.5.0 integrada por PR8 (c295ba8); notas anteriores de preparación son históricas. Ajuste2.5.1 local, sin publicación. Seis originales preservados en Historico/ANTES_CORRECCIONES_TRASPASO_2_5_1_2026-10-08/. No proyectos modificados ni pilotos ejecutados.
+Corrección autorizada de lectura por modalidad, rutas/objetos, permisos humanos aplicables sin reiteración y recepción documental frente a capacidad operativa. Base 2.5.0 integrada por PR8 (c295ba8); notas anteriores de preparación son históricas. Ajuste 2.5.1 local, sin publicación. Seis originales preservados en Historico/ANTES_CORRECCIONES_TRASPASO_2_5_1_2026-10-08/. No proyectos modificados ni pilotos ejecutados.
+
+Reubicado desde la entrada 2.4.7 (MK-042, orden editorial):
+
+Validación 2.5.1: 155 enlaces locales sin rutas faltantes, seis respaldos íntegros y bloques Markdown balanceados. Revisión editorial de alcance y diferencias sin errores de espacios; sin prueba de aplicación destino.
+
+Ampliación del ajuste 2.5.1 autorizada: controles aprendidos de prearmados (estados/autoridad, script antes de ejecución, integridad por nivel, fuente viva/snapshot/derivado y acuse). MK-015 registra fundamento y límites sin datos de casos. Conservados cuatro originales en Historico/ANTES_APRENDIZAJES_TRASPASO_2026-10-08/. El lote reúne correcciones previas autorizadas y estos aprendizajes para commit local; sin publicación ni adopción en proyectos.
+
+Control 2.5.1 para commit local: 155 enlaces sin destinos faltantes, bloques cercados balanceados, cuatro nuevos respaldos íntegros y revisión de diferencias sin errores de espacios. No scripts de proyectos ejecutados, pilotos, consultas remotas nuevas o pruebas operativas. Estado: preparado y autorizado para commit local.
+
+Ampliación autorizada del ajuste 2.5.1: universo elegido, selección y cobertura completa/parcial por proyecto, exclusiones/dependencias, coordinador condicionado, destino pendiente en inventario y piloto opcional. Integrado recorrido de ocho pasos y resultado inicial de inventario/diagnóstico, sin prometer piloto. Cinco originales preservados en Historico/ANTES_ALCANCE_PARCIAL_MIGRACION_2026-10-08/. Sin publicación, pilotos o cambios de proyectos.
 
 ## 2026-10-08 — v2.5.0 — módulo de migración y continuidad entre proveedores de IA
 
 Nuevo módulo opcional: diagnóstico de paquetes, compatibilidad, correspondencia de instrucciones, recepción por capas, transferencia autorizada, piloto, aceptación y recuperación. Complementa06 sin sustituirlo. Enlaces en índice de módulos y README; MK-014 registra fundamento. Incremento menor por nueva capacidad metodológica compatible; sin ruptura del núcleo. Cinco originales respaldados en Historico/ANTES_MIGRACION_2_5_0_2026-10-08/. Preparación local, sin publicación o adopción; ningún proyecto retomado ni paquete modificado. Investigación oficial acotada, no revisión exhaustiva de prácticas ni prueba Claude.
 
+Reubicado desde la entrada 2.4.7 (MK-042, orden editorial):
+
+Validación 2.5.0: 148 enlaces locales sin destinos faltantes, cinco respaldos SHA-256 íntegros, revisión estática de permisos/cobertura y diferencias sin errores de espacios. Sin prueba de conducta o ejecución en aplicación receptora.
+
+Ampliación del paquete 2.5.0: OpenCode incluido por indicación humana como plataforma a perfilar; documentación oficial consultada y diferencias de versiones declaradas. Sin instalación, perfil operativo probado, publicación o cambios en proyectos.
+
+Ampliación 2.5.0 por investigación autorizada: base de conocimiento de aplicaciones con archivos/comandos, siete perfiles documentales (Microsoft Copilot condicionado), fuentes oficiales/localizadores y protocolo de comprobación candidato. Se separan producto/modelo, instrucciones/controles y entorno Windows/WSL/remoto. Sin prueba instalada ni actualización de paquetes de proyectos. Respaldo previo en Historico/ANTES_PERFILES_MIGRACION_2026-10-08/.
+
+Control del corte ampliado 2.5.0: 149 enlaces locales sin rutas faltantes; tres respaldos íntegrosSHA-256 y revisión de diferencias sin errores de espacios. Investigación textual/documental; sin pilotos ni verificación visual/operativa de aplicaciones destino.
+
+Consolidación autorizada 2.5.0: selección universal después de definición suficiente, iniciador opcional, recorrido por etapas y aceptación, referencias en06/índices/README/manual. Manual anterior 2.4.12 actualizado. Nueve originales conservados en Historico/ANTES_CONSOLIDACION_MIGRACION_2026-10-08/. Sin publicación, adopción en proyectos o pruebas reales de destino.
+
 ## 2026-10-08 — v2.4.14 — continuidad de campos, cobertura y pendientes
 
 Preparación local autorizada: corte operativo sin cabeceras acumuladas, revisión de cuerpo/metadata, correspondencia de representaciones, niveles de comprobación y conciliación de pendientes. Refuerzo de MK-001/007 y registros existentes, sin nuevos expedientes ni adopción en proyectos pausados. Ocho originales respaldados con SHA-256 en Historico/ANTES_CONTINUIDAD_2_4_14_2026-10-08/. Sin publicación o integración; ver registro de mejoras para alcance y comprobaciones.
+
+Reubicado desde la entrada 2.4.7 (MK-042, orden editorial):
+
+Validación 2.4.14: 141 enlaces locales sin rutas faltantes, ocho respaldos SHA-256 íntegros y revisión de diferencias sin errores de espacios. Revisión documental; sin pruebas de conducta con IAs, comprensión con lectores, render o motores. No verificación remota nueva.
 
 ## 2026-10-06 — v2.4.13 — aprendizaje aplicado y controles prácticos
 
@@ -253,6 +294,8 @@ Se preserva el registro anterior de la regla obligatoria como antecedente sustit
 Validación de v2.4.8: 53 Markdown activos revisados por enlaces, 120 enlaces locales sin rutas faltantes, 19 respaldos verificados contra SHA-256 y comparación Git sin errores de formato. Regla presente en los cuatro bloques copiables de inicio/retoma y plantilla de agentes; obligación universal sustituida en las seis ubicaciones afectadas. No se ejecutaron pruebas de comportamiento con otras IAs ni validaciones operativas de proyectos.
 
 ## 2026-10-06 — corrección integral del requisito de diagramas
+
+Estado: antecedente sustituido por la entrada v2.4.8 (superior); no es regla vigente. Esta entrada no tenía versión asignada y no se le asigna una en esta reordenación.
 
 Por instrucción del usuario, se exige presentar estructuras propuestas mediante diagramas visibles. Se corrige la sustitución por texto y se conecta la regla con estructura base, evaluación, revisión editorial y fichas 08 y 10. Se exige cobertura de alternativas, operación y recuperación pertinentes, coherencia presupuestaria y comprobación antes del cierre. Se preservan cambios previos y versión vigente del kit. Siete archivos anteriores conservados con manifiesto SHA-256 en `Historico/ANTES_REGLA_DIAGRAMAS_2026-10-06/`. Sin datos del caso ni modificación de proyectos cerrados.
 
@@ -375,31 +418,11 @@ Primer uso evidenció una respuesta sobredimensionada ante carpeta vacía y prop
 
 Solicitud de Felipe: impedir que una opinión o idea se convierta en desarrollo autónomo antes del acuerdo. Incorporadas modalidades de conversación, investigación, documentación y ejecución; alcances independientes o conjuntos; autoridad humana y persistencia de permisos delimitados. Reglas dentro del iniciador, dos prompts universales, reanudación y AGENTS. Matriz, MP y checklist alineados. Añadido manual neutral con ejemplos de solicitudes, acuerdos, correcciones, organización y evidencia; método transversal enlazado. Respaldo de once documentos. Sin modificación de scripts ni pruebas operativas. No se incorpora la información particular de la conversación usada para detectar la necesidad.
 
-Validación 2.4.14: 141 enlaces locales sin rutas faltantes, ocho respaldos SHA-256 íntegros y revisión de diferencias sin errores de espacios. Revisión documental; sin pruebas de conducta con IAs, comprensión con lectores, render o motores. No verificación remota nueva.
+Nota editorial (MK-042): las validaciones y ampliaciones de 2.4.14, 2.5.0, 2.5.1 y 2.5.2 que se habían añadido a esta entrada se reubicaron en sus versiones; su texto no cambió. Las dos que no identifican versión quedan aquí como atribución pendiente.
 
-Validación2.5.0: 148 enlaces locales sin destinos faltantes, cinco respaldos SHA-256 íntegros, revisión estática de permisos/cobertura y diferencias sin errores de espacios. Sin prueba de conducta o ejecución en aplicación receptora.
+[Atribución pendiente: sin versión explícita en el texto.] Validación del conjunto consolidado: 155 enlaces locales sin destinos faltantes, bloques cercados Markdown balanceados y nueve respaldos íntegrosSHA-256. Revisión documental/de límites; sin pruebas de conducta, lectores o aplicación destino. Revisión de diferencias sin errores de espacios.
 
-Ampliación del paquete2.5.0: OpenCode incluido por indicación humana como plataforma a perfilar; documentación oficial consultada y diferencias de versiones declaradas. Sin instalación, perfil operativo probado, publicación o cambios en proyectos.
-
-Ampliación2.5.0 por investigación autorizada: base de conocimiento de aplicaciones con archivos/comandos, siete perfiles documentales (Microsoft Copilot condicionado), fuentes oficiales/localizadores y protocolo de comprobación candidato. Se separan producto/modelo, instrucciones/controles y entorno Windows/WSL/remoto. Sin prueba instalada ni actualización de paquetes de proyectos. Respaldo previo en Historico/ANTES_PERFILES_MIGRACION_2026-10-08/.
-
-Control del corte ampliado2.5.0: 149 enlaces locales sin rutas faltantes; tres respaldos íntegrosSHA-256 y revisión de diferencias sin errores de espacios. Investigación textual/documental; sin pilotos ni verificación visual/operativa de aplicaciones destino.
-
-Consolidación autorizada2.5.0: selección universal después de definición suficiente, iniciador opcional, recorrido por etapas y aceptación, referencias en06/índices/README/manual. Manual anterior2.4.12 actualizado. Nueve originales conservados en Historico/ANTES_CONSOLIDACION_MIGRACION_2026-10-08/. Sin publicación, adopción en proyectos o pruebas reales de destino.
-
-Validación del conjunto consolidado: 155 enlaces locales sin destinos faltantes, bloques cercados Markdown balanceados y nueve respaldos íntegrosSHA-256. Revisión documental/de límites; sin pruebas de conducta, lectores o aplicación destino. Revisión de diferencias sin errores de espacios.
-
-Validación2.5.1: 155 enlaces locales sin rutas faltantes, seis respaldos íntegros y bloques Markdown balanceados. Revisión editorial de alcance y diferencias sin errores de espacios; sin prueba de aplicación destino.
-
-Ampliación del ajuste2.5.1 autorizada: controles aprendidos de prearmados (estados/autoridad, script antes de ejecución, integridad por nivel, fuente viva/snapshot/derivado y acuse). MK-015 registra fundamento y límites sin datos de casos. Conservados cuatro originales en Historico/ANTES_APRENDIZAJES_TRASPASO_2026-10-08/. El lote reúne correcciones previas autorizadas y estos aprendizajes para commit local; sin publicación ni adopción en proyectos.
-
-Control2.5.1 para commit local: 155 enlaces sin destinos faltantes, bloques cercados balanceados, cuatro nuevos respaldos íntegros y revisión de diferencias sin errores de espacios. No scripts de proyectos ejecutados, pilotos, consultas remotas nuevas o pruebas operativas. Estado: preparado y autorizado para commit local.
-
-Ampliación autorizada del ajuste2.5.1: universo elegido, selección y cobertura completa/parcial por proyecto, exclusiones/dependencias, coordinador condicionado, destino pendiente en inventario y piloto opcional. Integrado recorrido de ocho pasos y resultado inicial de inventario/diagnóstico, sin prometer piloto. Cinco originales preservados en Historico/ANTES_ALCANCE_PARCIAL_MIGRACION_2026-10-08/. Sin publicación, pilotos o cambios de proyectos.
-
-Comprobación de alcance ampliado: 155 enlaces locales sin faltantes, cinco respaldos íntegros y bloques Markdown balanceados; diferencias sin errores de espacios. Revisión documental, no piloto ni prueba de conducta.
-
-Validación2.5.2: 156 enlaces locales sin destinos faltantes, seis respaldos íntegrosSHA-256, bloques cercados balanceados y diferencias sin errores de espacios. Revisión documental, sin prueba de conducta/recepción o coordinación real.
+[Atribución pendiente: sin versión explícita en el texto.] Comprobación de alcance ampliado: 155 enlaces locales sin faltantes, cinco respaldos íntegros y bloques Markdown balanceados; diferencias sin errores de espacios. Revisión documental, no piloto ni prueba de conducta.
 
 ## Integración comprobada de 2.5.19 — 2026-10-08
 
@@ -415,7 +438,7 @@ Notas anteriores de preparación/publicación pendiente describen sus cortes pre
 
 ## Publicación del índice MK-036 — 2026-10-09
 
-[PR19](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/19) MERGED, commit 715186ab691efa8e402e1554bfd8a6fc7a1f28c8, 2026-10-10 01:47:51 UTC / 2026-10-09 local. Main local sincronizado; estado previo OPEN/MERGEABLE/CLEAN, seis archivos y sin checks automáticos configurados. Tabla contrastada con seis README y Git; 259 destinos locales existentes, bloques equilibrados y seis originales íntegros. Kit2.5.20/migración1.1.1 conservados. Notas previas de publicación pendiente son antecedentes.
+[PR19](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/19) MERGED, commit 715186ab691efa8e402e1554bfd8a6fc7a1f28c8, 2026-10-10 01:47:51 UTC / 2026-10-09 local. Main local sincronizado; estado previo OPEN/MERGEABLE/CLEAN, seis archivos y sin checks automáticos configurados. Tabla contrastada con seis README y Git; 259 destinos locales existentes, bloques equilibrados y seis originales íntegros. Kit 2.5.20/migración 1.1.1 conservados. Notas previas de publicación pendiente son antecedentes.
 
 Registro posterior en rama registro-indice-versiones, tres originales preservados con SHA-256; su integración se identifica en Git. No escritura/adopción en proyectos usuarios; Tu Punto conserva pausa. Fechas de filas siguen los commits de carpetas de módulos, no este cambio del índice. No tag/release ni pruebas operativas.
 
@@ -425,6 +448,6 @@ Registro posterior en rama registro-indice-versiones, tres originales preservado
 
 Registro posterior en rama registro-integracion-2.5.21, cuatro originales SHA-256 preservados fuera de publicación. README/MP y registros concilian publicación real; notas anteriores de preparación/tabla/publicación pendiente son históricas. Tabla conserva fechas/huellas del último cambio de cada módulo, no las de este registro. Comprobación documental: 59 Markdown, 267 destinos locales existentes, bloques equilibrados, seis filas Git y veinte originales íntegros entre ambos lotes. Ocho casos editoriales, no prueba en proyectos o proveedores. Integración posterior de este registro localizable en Git.
 
-## Integración comprobada de2.5.24 — 2026-10-12
+## Integración comprobada de 2.5.24 — 2026-10-12
 
 [PR27](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/27) MERGED, corte 22130fe8b4dc7ddbd6ffb2ebe3712defb5a49f53, 2026-10-12T20:20:03Z. Commits d03669e y31e092e; previo OPEN/MERGEABLE/CLEAN,14 archivos y sin checks automáticos configurados. Main sincronizado y seis filas Git conciliadas. 59 Markdown,271 destinos previos al registro de publicación, bloques/bytes y14 originales metodológicos comprobados; cuatro originales del registro conservados. Casos editoriales no son ensayos reales. Registro posterior conserva su propio commit/PR en Git; no tag/release, modificación de proyectos usuarios, transferencia, recepción o adopción automática. Próximo paso en MP/MK-041: adopción y contraste del encargo/inventario/artefactos antes de iniciar el receptor.

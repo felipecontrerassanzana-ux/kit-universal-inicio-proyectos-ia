@@ -6,7 +6,7 @@ El kit ayuda a convertir una idea o una carpeta de antecedentes en un proyecto d
 
 Se puede utilizar en trabajos documentales, investigaciones, evaluación de soluciones, sitios y portales, análisis de procesos e intervenciones técnicas. Cada proyecto selecciona las herramientas que necesita; la metodología no obliga a usar una tecnología, una plataforma ni todos los módulos.
 
-**Versión metodológica: 2.5.24 · Fecha: 2026-10-12 · Repositorio privado.**
+**Versión metodológica: 2.5.25 · Fecha: 2026-10-12 · Repositorio privado.**
 
 [Manual de usuario](MANUAL_USUARIO.md) · [Comenzar un proyecto](00_INICIADOR_PARA_ORQUESTADOR.md) · [Elegir módulos](03_Modulos_Especializados/README.md) · [Ver plantillas](04_Recursos_Reutilizables/Plantillas/README.md) · [Consultar cambios](CHANGELOG.md)
 
@@ -132,12 +132,12 @@ La versión del kit figura al comienzo de este README. Esta tabla muestra la ver
 
 | Necesidad | Módulo | Versión / referencia vigente | Último cambio registrado | Resultados que ayuda a formular |
 |---|---|---|---|---|
-| Preparar documentación para una decisión | [Proyectos documentales](03_Modulos_Especializados/Proyectos_Documentales/README.md) | Sin versión propia; kit 2.5.24 | 2026-10-10 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/f6eb4415fb1bab5eb7c209a1f790d75d1b0b9d24) | Índice argumental, borradores, evidencias y revisión editorial/visual |
-| Evaluar productos o soluciones completas | [Productos y soluciones](03_Modulos_Especializados/Evaluacion_de_Productos_y_Soluciones/README.md) | Sin versión propia; kit 2.5.24 | 2026-10-10 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/f6eb4415fb1bab5eb7c209a1f790d75d1b0b9d24) | Requisitos, configuraciones, operación, costos y aceptación |
-| Estructurar un sitio o portal | [Sitios y portales web](03_Modulos_Especializados/Sitios_y_Portales_Web/README.md) | Sin versión propia; kit 2.5.24 | 2026-10-10 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/f6eb4415fb1bab5eb7c209a1f790d75d1b0b9d24) | Levantamiento público, arquitectura, contenidos y prototipo autorizado |
-| Comprender o formular un proceso | [Procesos y flujos](03_Modulos_Especializados/Procesos_y_Flujos/README.md) | Sin versión propia; kit 2.5.24 | 2026-10-10 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/f6eb4415fb1bab5eb7c209a1f790d75d1b0b9d24) | Actores, tareas, decisiones, excepciones y validación |
-| Montar o mantener sistemas con recuperación | [Instalación y mantenimiento recuperable](03_Modulos_Especializados/Instalacion_y_Mantenimiento_Recuperable/README.md) | Sin versión propia; kit 2.5.24 | 2026-10-10 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/f6eb4415fb1bab5eb7c209a1f790d75d1b0b9d24) | Diagnóstico, dependencias, checkpoints, reanudación y reversión |
-| Traspasar contexto entre aplicaciones de IA | [Migración y continuidad](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md) | 1.2.1 | 2026-10-12 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/d03669e9d2514a3ef4512becd0d4b604b2bdf9f0) | Revisión por proyecto, entradas fundamentadas, adaptación y recepción autorizadas |
+| Preparar documentación para una decisión | [Proyectos documentales](03_Modulos_Especializados/Proyectos_Documentales/README.md) | Sin versión propia; kit 2.5.25 | 2026-10-10 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/f6eb4415fb1bab5eb7c209a1f790d75d1b0b9d24) | Índice argumental, borradores, evidencias y revisión editorial/visual |
+| Evaluar productos o soluciones completas | [Productos y soluciones](03_Modulos_Especializados/Evaluacion_de_Productos_y_Soluciones/README.md) | Sin versión propia; kit 2.5.25 | 2026-10-10 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/f6eb4415fb1bab5eb7c209a1f790d75d1b0b9d24) | Requisitos, configuraciones, operación, costos y aceptación |
+| Estructurar un sitio o portal | [Sitios y portales web](03_Modulos_Especializados/Sitios_y_Portales_Web/README.md) | Sin versión propia; kit 2.5.25 | 2026-10-10 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/f6eb4415fb1bab5eb7c209a1f790d75d1b0b9d24) | Levantamiento público, arquitectura, contenidos y prototipo autorizado |
+| Comprender o formular un proceso | [Procesos y flujos](03_Modulos_Especializados/Procesos_y_Flujos/README.md) | Sin versión propia; kit 2.5.25 | 2026-10-10 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/f6eb4415fb1bab5eb7c209a1f790d75d1b0b9d24) | Actores, tareas, decisiones, excepciones y validación |
+| Montar o mantener sistemas con recuperación | [Instalación y mantenimiento recuperable](03_Modulos_Especializados/Instalacion_y_Mantenimiento_Recuperable/README.md) | Sin versión propia; kit 2.5.25 | 2026-10-10 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/f6eb4415fb1bab5eb7c209a1f790d75d1b0b9d24) | Diagnóstico, dependencias, checkpoints, reanudación y reversión |
+| Traspasar contexto entre aplicaciones de IA | [Migración y continuidad](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md) | 1.2.1 | 2026-10-12 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/22dc5819e0c049c4a49b6740a5c1cddf897c352f) | Revisión por proyecto, entradas fundamentadas, adaptación y recepción autorizadas |
 
 Cada módulo explica qué produce, dónde puede guardarse y cuándo crear sus carpetas. Los módulos se combinan dentro de una organización única; no generan memorias, decisiones ni fuentes independientes por duplicado.
 
@@ -183,7 +183,7 @@ Si se solicita pausa, registrar trabajo terminado y parcial, límites, pendiente
 - **Biblioteca completa:** mantener el árbol de componentes vigentes y sus rutas relativas. No hace falta incluir respaldos locales.
 - **Paquete seleccionado:** incluir núcleo, módulos elegidos y todas sus dependencias. Adaptar el índice para no apuntar a módulos ausentes y comprobar enlaces.
 
-Actualizar esta biblioteca no actualiza automáticamente proyectos iniciados. La adopción requiere contraste de impactos y comprobación sobre archivos finales. Kit 2.5.24 publicado e integrado en main por [PR27](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/27), corte 22130fe8b4dc7ddbd6ffb2ebe3712defb5a49f53, 2026-10-12T20:20:03Z, MK-041. Antecedente 2.5.23 integrado mediante PR25 y registro PR26. No hay adopción automática ni transferencia de proyectos.
+Actualizar esta biblioteca no actualiza automáticamente proyectos iniciados. La adopción requiere contraste de impactos y comprobación sobre archivos finales. Kit 2.5.25 preparado localmente, MK-043; publicación pendiente. Antecedente 2.5.24 integrado por PR27/28 y relevo MK-042 por PR29. No adopción automática ni transferencia de proyectos.
 
 ## Estado, colaboración y derechos
 
@@ -227,4 +227,4 @@ El [módulo opcional](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Pr
 
 ## Estado y versión vigentes de la biblioteca
 
-Corte metodológico vigente: **2.5.24 publicada e integrada en main · 2026-10-12**, MK-041; módulo Migración y continuidad v1.2.1 y protocolo de criterios0.5. Se refuerzan mandato vigente, inventario completo, permisos por actor y revisión de artefactos antes del inicio. Integración comprobada mediante [PR27](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/27), commit 22130fe8b4dc7ddbd6ffb2ebe3712defb5a49f53. Antecedente2.5.23 por PR25/26. La [memoria del kit](MEMORIA_PERSISTENTE_KIT.md) conserva alcance, evidencia y próximos pasos. No acredita migración ejecutada.
+Corte metodológico vigente: **2.5.25 preparada localmente · 2026-10-12**, MK-043. Refuerzo de entradas, neutralidad y definición no bloqueante de INICIO_PROYECTO.md; ordenación editorial del CHANGELOG. Migración conserva v1.2.1 y criterios 0.5, con referencia al kit actualizada. Publicación pendiente. La [memoria del kit](MEMORIA_PERSISTENTE_KIT.md) registra comprobaciones, permisos y próximos pasos. No acredita flujo real en otra IA.

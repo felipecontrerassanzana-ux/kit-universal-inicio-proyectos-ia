@@ -5,7 +5,7 @@
 - [ ] Encargo y situación identificados; conversación/revisión no activan recepción nueva por defecto.
 - [ ] Lectura breve de etapa 0 antecede revisión extensa cuando falta propósito, respetando instrucciones aplicables.
 - [ ] Selección puede concluir núcleo y métodos transversales sin módulo.
-- [ ] Estado del proyecto y bloqueos separados según04; pausa conserva solo excepciones expresamente autorizadas.
+- [ ] Estado del proyecto y bloqueos separados según 04; pausa conserva solo excepciones expresamente autorizadas.
 
 ## Etapa 0 — antes del diagnóstico completo
 
@@ -62,7 +62,7 @@ PRÓXIMA ACCIÓN / PROPÓSITO / ALCANCE / CRITERIO:
 ESTADO DEL PASO: AUTORIZADO | PROPUESTO | SUSPENDIDO | NO_APLICA
 CONDICIÓN / DATO / DECISIÓN NECESARIA / RESPONSABLE:
 ESTADO DEL DIAGNOSTICO: LISTO_PARA_PROPONER | SOLO_LECTURA | BLOQUEADO_CON_CAUSA
-ESTADO DEL PROYECTO / FUNDAMENTO: [SEGUN04; NO SE DEDUCE DEL DIAGNOSTICO]
+ESTADO DEL PROYECTO / FUNDAMENTO: [SEGUN 04; NO SE DEDUCE DEL DIAGNOSTICO]
 ```
 
 No autorizar implementación si el acuse omite fuentes, pruebas, riesgos o límites.

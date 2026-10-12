@@ -680,3 +680,46 @@ PMAM consultada como referencia de identidad, funciones, escritor único, relevo
 Primera unidad: Claude contrasta originales, consolida matriz y corrige defectos fundamentados dentro del permiso; prepara revisión independiente con fuentes/diff/criterios y alcance de entrega. Autorización vigente de mantenimiento/publicación del kit no alcanza consumidores ni decisiones materiales nuevas. Fuentes originales de revisión conservadas sin escritura. Cuatro originales del mantenimiento preservados con SHA-256 antes del cambio; sin modificación metodológica de versión2.5.24.
 
 Comprobación de preparación: relevo final releído, contraste de roles, límites, fuentes y primera unidad; 60 Markdown/279 destinos existentes, bloques y bytes, cuatro originales íntegros. Copias originales del informe externo conservadas; no lectura exhaustiva de PMAM ni prueba real. Publicación de este relevo no acredita recepción o aceptación de los participantes.
+
+## MK-042 — primera unidad de Claude: contraste y correcciones · 2026-10-12
+
+Alcance: R-01, R-02, R-03 (registro), R-04 (matizado), R-05, R-06 y R-07 (parcial) del informe 2.5.24. Excepción acotada autorizada por Felipe: sin rama ni commit, porque Git no está disponible en el entorno de la sesión; los cambios están en el árbol de trabajo, con respaldo previo. No hay versionado ni publicación de estos cambios.
+
+Respaldos: `Historico/ANTES_PRIMERA_UNIDAD_CLAUDE_2026-10-12/` (seis originales y SHA256SUMS); `Historico/ANTES_R05_CLAUDE_2026-10-12/` (03 y 05 antes de R-05); `Historico/ANTES_SEGUNDA_UNIDAD_CLAUDE_2026-10-12/` (05, 03, 07, 01/README y CONTRIBUTING antes de la segunda corrección); copia previa de la MP en `Historico/ANTES_TOMA_RELEVO_MK042_CLAUDE_2026-10-12/`.
+
+Matriz por hallazgo:
+
+| Hallazgo | Afirmación y evidencia | Estado | Corrección | Archivos |
+|---|---|---|---|---|
+| R-01 | Regla de contraste del encargo vigente ausente en 00, 01, 05 y 08 (búsqueda de texto en originales) | Confirmado | Frase añadida en 00, en 01 (2 apariciones del bloque de capacidades) y en 05; paso 1 del «Orden de retoma» de 08 remite al protocolo 06 y al contraste | 00, 01, 05, 08 |
+| R-02 | «Felipe» en 00 (l. 65 y 78), 01 (l. 8) y 02 (l. 41) | Confirmado | Sustituido por `[RESPONSABLE HUMANO DEL PROYECTO]` | 00, 01, 02 |
+| R-05 | `INICIO_PROYECTO.md` referenciado en 00 (l. 26), 01 (l. 11 y 109), 03 (árbol, l. 51), 05 (l. 13), 06 (l. 10) y 07 (l. 29), sin definición en el kit (búsqueda completa tras traer los archivos) | Confirmado | Definición en 05, «Inicio», sin bloqueo: contenido mínimo por referencia a los registros responsables (sin duplicarlos); enlaces con AGENTS, README y MP; etapa 0 únicamente si el encargo humano y las fuentes existentes no permiten comprender propósito, destinatarios y primer resultado (00 l. 26); la ausencia de `INICIO_PROYECTO.md`, `AGENTS.md` o la MP no demuestra por sí sola definición insuficiente; elaboración por la IA dentro del permiso documental, sin validación humana aparte salvo cambio material. Contrastada con 00, 07 (l. 29, «creados o justificados») y 03. Anotación en el árbol de 03 | 03, 05 |
+| R-07 | Espacios faltantes entre palabra y número en prosa | Parcial | Corregidos: 00 (archivo 00, aplicar 08), 03 (núcleo 04/07), 07 (según 04; SEGUN 04), 01/README (componentes 01–08), CONTRIBUTING (checklist 07). Búsqueda sobre los archivos del kit traídos a la sesión, sin CHANGELOG, MP previa ni REGISTRO | 00, 03, 07, 01/README, CONTRIBUTING |
+| R-04 | Estados: 04 (l. 154, 169, 172), 08 (l. 44) y módulo de migración (l. 223, 241, 245) | Matizado; sin contradicción demostrada | Sin modificación. 04 contiene la tabla y la correspondencia ACTIVO/en ejecución; el módulo y 08 la repiten. Falta solo explicitar en 04 la equivalencia CERRADO/Terminado y las etiquetas BLOQUEADO y ARCHIVADO, que aparecen en el texto pero no en la tabla. No se cambia un estado de proyecto | — |
+| R-03 | Nombres de proyectos reales: «Tu Punto» (MP, l. 11) y «Web Tecno» (CHANGELOG) | Riesgo de distribución; no es defecto de texto | Sin cambio de texto. Antecedentes conservados, sin anonimizar ni retirar la MP. Registrado por separado: si el kit se distribuye, esos nombres se distribuyen; licencia abierta pendiente (README). Decisión humana pendiente. Historial de Git no comprobado | — |
+| R-06 | CHANGELOG: entrada de diagramas sin versión; validaciones de 2.4.14, 2.5.0, 2.5.1 y 2.5.2 dentro de la entrada 2.4.7 | Confirmado | Diagramas: estado declarado como antecedente sustituido por 2.4.8, sin número asignado. Validaciones con versión explícita reubicadas en su entrada, texto sin cambios; dos sin versión explícita quedan como atribución pendiente. Copia íntegra: Historico/ANTES_CHANGELOG_R06_CLAUDE_2026-10-12/ | CHANGELOG |
+
+Comprobaciones: reemplazos con conteo exacto de coincidencias y aborto si no coincidía; sin «Felipe» en 00, 01 y 02; frase de contraste en 00 (1), 01 (2) y 05 (1); definición de R-05 presente en 05 y anotación en 03. Versiones editadas con SHA-256 en `kit_backup/EDITADO_PRIMERA_UNIDAD/` y `kit_backup/EDITADO_R05/`. Devolución al kit con comprobación de fecha de modificación.
+
+Incidencia: una primera escritura de la MP y de este registro se dio por devuelta sin quedar reflejada en disco; se reaplicó sobre la copia vigente y se verificó la lectura posterior. Verificación posterior: se releyeron desde el disco los archivos del kit de esta unidad, la MP, el registro y el encargo, y se compararon por SHA-256 con las versiones previstas (todas coinciden); también las cuatro carpetas de respaldo (`ANTES_TOMA`, `ANTES_PRIMERA_UNIDAD`, `ANTES_R05` y `ANTES_SEGUNDA_UNIDAD`) contra sus SHA256SUMS. El respaldo de la MP previa a la toma coincide con el original (`f743db77…`).
+
+Límites: no se ha ejecutado `git status` ni `git diff`; no se ha comprobado que el HEAD coincida con el árbol; no se han verificado los enlaces relativos de los archivos editados (no se cambió ningún enlace); la eficacia de R-01 y R-05 con una IA real no está probada; «inventaría» no se modifica (el contraste de Codex no lo confirma como error).
+
+Big Pickle: encargo persistente en `Revision Kit Universal IA/ENCARGO_BIG_PICKLE_MK042.md`, no activado. El revisor comprueba identidad, modelo, acceso y Git; la revisión se separa del versionado.
+
+Estado: correcciones en el árbol de trabajo, sin commit ni publicación. Pendiente no bloqueante: versionado y publicación (sin Git). Big Pickle opcional; encargo preparado.
+
+
+## MK-043 — revisión y publicación de la unidad de Claude · 2026-10-12
+
+Felipe autoriza «hazlo» después de la comprobación de12 archivos pendientes y falta de commits/PR desde el entorno de Claude. Codex toma turno acotado de revisión, conciliación y Git, Claude conserva conducción posterior. Big Pickle opcional; no activación, duplicación de gobierno o requisito de revisión no acordado.
+
+Resultados: R-01/02/05 y R-07 delimitado elaborados por Claude, R-06 ordenación editorial, R-04 matizado sin cambio y R-03 condicionado a distribución futura. Texto previo completo del CHANGELOG localizado en la versión recibida tras normalizar espacios/posición por párrafo; sin versión histórica inventada y dos atribuciones inciertas conservadas. No prueba observada de eficacia. No se considera cerrado todo el informe por esta unidad.
+
+Kit2.5.25 por reglas/definición del núcleo; Migración1.2.1/criterios0.5 sin cambios funcionales, referencias al kit actualizadas. README/manual/relevo/MP conciliados; original de cada archivo recibido preservado con SHA-256, incluidos MP y registro de Claude. Las notas anteriores de «sin commit» reflejan su corte, no el resultado final de esta publicación. No distribución abierta ni modificaciones de consumidores.
+
+Controles finales y resultado de publicación pendientes de registrar en esta unidad. Siguiente acción del responsable: contrastar pendientes pertinentes con fuentes, mantener propuestas separadas y preparar posteriormente prueba real con alcance/permisos, sin reiniciar proyectos ni exigir Big Pickle.
+
+Comprobación final MK-043: 60 Markdown/279 destinos locales existentes, UTF-8, bloques equilibrados, sin CRCRLF,18 originales recibidos íntegros. Preservación de cada párrafo del CHANGELOG publicada anteriormente, normalizando espacios y posición; los estados históricos se conservan. Bloques00/01/05, neutralidad00/01/02 y criterio R-05 contrastados; diferencias revisadas y sin errores de espacio. No ensayo real de otra IA ni cierre del informe completo. Tabla por carpetas y publicación pendientes del commit.
+
+Tabla Git conciliada tras commit22dc5819e0c049c4a49b6740a5c1cddf897c352f: seis carpetas contrastadas; Migración1.2.1 tiene revisión de referencias22dc581, otros cinco módulos mantienen f6eb441/2026-10-10 y remiten al kit2.5.25. Publicación pendiente.

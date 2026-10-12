@@ -38,7 +38,7 @@ obliga a limitar el trabajo, no a rellenar por suposición.
 
 1. ¿La primera fase es diagnóstico, diseño, implementación o migración?
 2. ¿Qué evidencia permitirá afirmar que terminó correctamente?
-3. ¿Qué decisiones quedan reservadas a Felipe?
+3. ¿Qué decisiones quedan reservadas al [RESPONSABLE HUMANO DEL PROYECTO]?
 4. ¿Qué información no puede entrar en archivos ordinarios ni prompts?
 5. ¿Existe material previo que debe preservarse sin reescribir?
 6. ¿Qué acciones serían difíciles de revertir?
