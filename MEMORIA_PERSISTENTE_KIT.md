@@ -1,21 +1,23 @@
 # Memoria persistente del mantenimiento del kit
 
-## Corte vigente — 2026-10-12 · MK-039
+## Corte vigente — 2026-10-12 · MK-040
 
-Kit2.5.22 y módulo Migración y continuidad1.1.2, base main e1be497cfb75b6a189617dd46ee57b0a54afcedc, integración PR23 y registro PR24 comprobados localmente en Git. Rama diagnostico-continuidad-MK039. Sin nueva versión metodológica ni procedimiento modificado. Corte MK-038 íntegro en Git y respaldo local; sus fundamentos permanecen en el registro.
+Kit2.5.23 local preparado; publicación/main pendientes. Módulo Migración y continuidad1.2.0; protocolo0.4, perfiles sin reconsulta. Rama flujo-completo-2.5.23; base metodológica publicada2.5.22/main e1be497cfb75b6a189617dd46ee57b0a54afcedc; diagnóstico previo2fc492e conservado e incluido en la futura publicación. Sin tag/release o adopciones automáticas.
 
-## Encargo, autoridad y método
+## Encargo, autoridad y selección
 
-Felipe pide evaluar cumplimiento del kit y registrar hitos. Escritura limitada a MP/registro/CHANGELOG del kit; no transferir, probar, adoptar en proyectos usuarios ni levantar pausas. Tu Punto sigue PAUSADO. Referencias consultadas: núcleo03/04/06, método común y módulo1.1.2 como objeto de evaluación; continuidad del núcleo aplicada a este mantenimiento. No otro módulo para ejecutar proyectos.
+Felipe autoriza «hazlo» sobre nueve ajustes de recorrido completo y publicación/main. Escritura exclusiva del kit; no escribir en Migración IA/piloto/Tu Punto/originales, transferir ni retomar. Tu Punto sigue PAUSADO. Núcleo03/04/06/07 y método común aplicados al mantenimiento; módulo revisado como objeto y ampliado1.2.0, no seleccionado para ejecutar migración.
 
-## Resultado y evidencia
+## Fundamentos y resultados
 
-[MK-039](REGISTRO_MEJORAS_KIT.md) conserva objetivo, errores propios de conducción, contraste por requisito, límites y propuesta. El kit prescribe estructura particular, MP única, permisos, criterios, conducción y recuperación. La articulación de copia/recepción a espacio operativo sucesor y su ensayo completo no está suficientemente explicitada: cumplimiento documental parcial respecto del objetivo ahora precisado, no cierre global ni garantía de otra IA.
+Leer esta MP, [MK-039/040](REGISTRO_MEJORAS_KIT.md), CHANGELOG, README/CONTRIBUTING y documentos afectados. Corte anterior íntegro en Git y respaldo de14 originales SHA-256. MK-039 identifica brecha y errores de conducción; su propuesta autorizada por el nuevo evento, no reescrita retrospectivamente.
 
-Lectura06/módulo y apartados pertinentes03/04/método; truncamientos recuperados por tramos para conclusiones dependientes. Sin inspección nueva del paquete regenerado o Claude, transferencia, comandos de destino ni recepción observada. Tres originales de este registro preservados con SHA-256. Tres registros releídos y contrastados por objetivo, conclusión, propuesta pendiente, versiones y alcance; 6 destinos locales existentes en esos documentos, bloques equilibrados, sin CRCRLF y tres originales SHA-256 íntegros. No criterio de recepción en Claude ejecutado.
+Recorrido ampliado: entrada/metodología/fuentes → recepción → copia o acceso compartido autorizado → autoridad y continuidad propia en destino → trabajo habilitado y recuperación posterior. Roles, cortes/rutas, conjunto completo respecto del alcance, exclusiones, comprobación antes/después de adaptar, sucesión/coexistencia y criterios por etapas; guion documental conserva alcance limitado. Recepción no cierra flujo completo ni habilita negocio, copia no activa autoridad y sesión nueva no reinicia proyecto. Catorce documentos comprobados documentalmente:59 Markdown/273 destinos existentes, bloques equilibrados, sin CRCRLF,14 originales SHA-256 íntegros; encabezados preservados y referencias activas conciliadas. Contraste editorial de modalidades/autoridad/copia/pausa/recuperación en MK-040, sin pruebas en destino.
 
-## Hitos y próximos pasos
+## Pendientes y siguiente acción
 
-Objetivo humano: evaluar el flujo completo desde sesión nueva por proyecto y continuidad posterior, no respuestas salvadas por parches. Sesión nueva no borra historial ni reinicia proyecto. R003/guion1.5 y revisión auxiliar son declaraciones aportadas, no pruebas propias. Preparación, recepción, transferencia, trabajo posterior y recuperación se evalúan por alcance/criterio; los permisos y pausas persisten.
+1. Revisión documental concluida y evidencia en MK-040; no pruebas en Claude o carpetas de proyectos. Mantener límites separados de comportamiento real.
+2. Commit metodológico, conciliación de seis filas Git tras commit, subida/PR/main dentro de permiso persistente. Registrar publicación real y comprobar corte final.
+3. Entregar instrucción de adopción al chat de Migración IA para preparar el flujo completo desde fuentes y sesión receptora nueva, conservando primeras pruebas. Sin mensaje automático ni ejecución desde este chat. Acceso, transferencia, continuidad real, recuperación y aceptación humana siguen pendientes por sus criterios/permisos.
 
-Próxima acción PROPUESTA: explicitar transición al destino y evaluación completa en módulo/entradas/criterios pertinentes, con origen conservado, responsable por materia, copia o acceso compartido, rutas/MP y recuperación. Requiere indicación de aplicar el ajuste; esta revisión autoriza registro, no cambio metodológico. Continuar solo registros/checks/commit local de esta unidad. No enviar órdenes a otro chat ni modificar pilotos/originales. Publicación de este registro local aún no realizada; versión publicada del método conserva2.5.22.
+Persistir al finalizar unidades; no otra MP ni cierre global por enlaces. No nuevos datos o decisiones de proyectos en reglas neutrales.

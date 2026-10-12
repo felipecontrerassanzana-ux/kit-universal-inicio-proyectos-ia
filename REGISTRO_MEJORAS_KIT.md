@@ -592,3 +592,53 @@ Cumplimiento documental suficiente como base general; cumplimiento parcial respe
 Siguiente acción propuesta: formular este puente en el módulo y referencias pertinentes, con criterios de destino/continuidad y alcance proporcional; revisión y aprobación de ese ajuste antes de modificar reglas. Registrar aquí no lo aplica ni instruye al chat de Migración IA automáticamente. No nuevas carpetas de proyectos, mensajes a otros chats, transferencias o adopciones en esta unidad.
 
 Comprobación de registro MK-039: Tres registros releídos y contrastados por objetivo, conclusión, propuesta pendiente, versiones y alcance; 6 destinos locales existentes en esos documentos, bloques equilibrados, sin CRCRLF y tres originales SHA-256 íntegros. No criterio de recepción en Claude ejecutado. Registro local; no publicación remota en esta unidad.
+
+## MK-040 — transferencia y continuidad completas por proyecto, 2026-10-12
+
+### Autoridad, fundamento y alcance
+
+Felipe autoriza «hazlo» sobre los nueve ajustes listados: recorrido completo, roles, origen/destino, copia completa, entrada autosuficiente, comprobación, continuidad propia, evaluación desde cero y conciliación/publicación. Autoriza escritura del kit, commits y publicación/main; no escritura/adopción en Migración IA, piloto u originales ni ejecución de una transferencia desde este chat. Tu Punto conserva PAUSADO. Diagnóstico MK-039 y commit2fc492e se conservan, ahora con propuesta autorizada por este evento, sin reescribir su estado histórico.
+
+Kit2.5.23, módulo Migración y continuidad1.2.0 y protocolo0.4 amplían resultados compatibles: recepción documental sigue válida; no imponer copia o negocio. Incremento menor del módulo por nueva cobertura de transferencia/continuidad, sin retirar modos anteriores; kit incrementa su revisión metodológica. Perfiles conservan consulta2026-10-08, sin nueva investigación o pruebas de aplicaciones. Rama flujo-completo-2.5.23 sobre diagnóstico2fc492e/base integrada e1be497; publicación incluirá ambos registros, no otra adopción.
+
+Catorce documentos afectados: núcleo03/04/06/07, método común, módulo/entrada/base, CONTRIBUTING, README/manual, MP/registro/CHANGELOG. Catorce originales íntegros en Historico/ANTES_FLUJO_COMPLETO_2_5_23_2026-10-12/, fuera de publicación, con SHA-256. Sin nuevas plantillas, árboles o módulos. MP única del kit aplica continuidad; módulo consultado como objeto de mantenimiento, no utilizado para ejecutar migración.
+
+### Requisitos y comprobaciones
+
+| Ajuste autorizado | Artefacto/localizador | Comprobación / estado |
+|---|---|---|
+| Recorrido completo sin imponerlo a todos | Módulo, «De la recepción al trabajo en destino» y secuencia;06/iniciador | Revisión de lectura y criterios por etapas; COMPROBADO documentalmente |
+| Roles y conducción | Módulo, responsabilidades/tabla de modalidades; método común | Copia por receptor/coordinador/persona o acceso compartido, sin permisos deducidos; COMPROBADO documentalmente |
+| Origen/destino y autoridad | Módulo, copia/autoridad; núcleo03/04/06 | Snapshot distinto de sucesor, transición/coexistencia localizada, MP única y origen conservado; COMPROBADO documentalmente |
+| Conjunto completo e integridad | Módulo, copia; checklist07 | Incluye material/formatos técnicos pertinentes, exclusiones/dependencias/efecto y corte; no todo por defecto; COMPROBADO documentalmente |
+| Entrada autosuficiente | Iniciador, prosa y bloque; módulo, contenido/recorrido | Referencias del kit y fuentes originales, sin parche/chat/evaluador esencial; COMPROBADO documentalmente |
+| Contraste del destino | Módulo, adaptación; núcleo04/07 | Copia antes y adaptación después, referencias/formatos/versiones separadas de comprensión/operación; COMPROBADO documentalmente |
+| Método propio después | Módulo, establecer continuidad; método común/MP | No reinicia proyecto ni pausa, siguiente unidad autorizada/suspendida y recuperación; COMPROBADO documentalmente |
+| Evaluación completa | Módulo, tabla de resultados; protocolo0.4;07 | Primera sesión/contexto nuevo, asistencia y resultados separados; sin ejecución real desde kit; COMPROBADO documentalmente |
+| Conciliación/publicación | README/manual/CONTRIBUTING/MP/CHANGELOG | Referencias activas, bloques, enlaces, respaldos, seis filas Git y revisión/merge; comprobación documental concluida; fila Git y publicación pendientes hasta evidencia |
+
+Casos editoriales acordes: solo recepción documental; receptor copia con permiso; receptor sin escritura; coordinador/persona copia; acceso compartido; destino existente; exclusión esencial; origen cambiado; copia exacta seguida de adaptación; sucesión no acordada; coexistencia por materia; proyecto pausado; pérdida de contexto/nueva sesión; fallo/asistencia durante prueba. Comprobar correspondencia en texto final, no presentar esta revisión como ensayos realizados con otra IA. Los fallos previos se preservan y causan corrección de regla o aplicación según evidencia, sin reconstrucción total de expedientes por rutina.
+
+### Siguiente paso y límites
+
+Revisar estado final de catorce documentos, referencias activas y criterios; persistir resultados, commit metodológico y fila real de módulo, publicar PR e integrar con evidencia, conciliar registro. Después entregar al chat responsable instrucción de adoptar y preparar el flujo acordado, dentro de sus permisos. No enviar mensajes automáticamente. La versión nueva no corrige paquetes por sí sola y la recepción/transferencia/continuidad/recuperación en Claude siguen sin ejecutar. No garantías entre proveedores, instalaciones, credenciales, producción, aceptación humana ni retoma.
+
+Contraste editorial sobre texto final (no pruebas ejecutadas):
+
+| Situación | Regla/localizador contrastado y efecto |
+|---|---|
+| Solo recepción documental | Módulo, alcance y guion neutral: válido, no exige copia o trabajo posterior |
+| Receptor copia con permiso / sin escritura | Tabla de modalidades/responsabilidades: copia asignada y autorizada; sin capacidad/permiso limita ese paso |
+| Copia por coordinación/persona | Tabla de modalidades: receptor contrasta y no se atribuye copia ajena |
+| Carpeta compartida | Tabla/modalidad y autoridad: no duplicación obligatoria, coordinación por materia |
+| Destino existente | Copia/autoridad: resolución de rutas y comprobación de sobrescrituras/mezcla antes de escribir |
+| Exclusión esencial | Copia completa/tabla de alcance: efecto registrado, no llamar completo al traslado íntegro incompleto |
+| Origen cambia o se escribe durante copia | Copia/autoridad: contrastar corte al finalizar, versión estable o diferencias; no imponer pausa |
+| Bytes preservados y luego rutas adaptadas | Copia/adaptación: dos controles y corte original recuperable, sin normalización ciega |
+| Sucesión pendiente | Autoridad: puede contrastar copia; responsabilidad operativa no activada |
+| Coexistencia | Autoridad/método común: responsable por materia y coordinación, no dos MP competidoras |
+| Proyecto pausado | Continuidad/evaluación y bloque06: solo excepción autorizada, negocio suspendido |
+| Recuperación sin chat | Tabla de resultados y protocolo0.4: sesión nueva desde MP/fuentes/reglas, prueba pendiente hasta observación |
+| Fallo o ayuda esencial | Cierre/evaluación: conservar evidencia, causa y asistencia, repetir desde contexto nuevo |
+
+Comprobación técnica previa a registro: 59 Markdown registrados, 273 destinos locales existentes, bloques equilibrados, sin CRCRLF,14 originales SHA-256 íntegros y encabezados anteriores conservados salvo MP consolidada con original recuperable. Bloques copiables06/iniciador y referencias activas a kit/módulo/protocolo contrastados; versiones anteriores permanecen como antecedentes. No recepción ni operación observadas en otra IA. Fila del módulo se concilia tras primer commit y publicación permanece pendiente.

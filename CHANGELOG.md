@@ -1,5 +1,11 @@
 # Cambios del kit
 
+## 2026-10-12 — v2.5.23 — transferencia y continuidad en destino
+
+MK-040 aplica los nueve ajustes autorizados del diagnósticoMK-039. Módulo1.2.0 conduce desde entrada/kit/fuentes a recepción, copia o acceso compartido autorizado, autoridad por materia y continuidad/recuperación del proyecto en destino. Roles, alcance completo/exclusiones, integridad previa y adaptaciones posteriores; snapshot distinto de espacio sucesor/coexistencia. Recepción documental sigue válida y no cierra por sí sola el flujo completo.
+
+Núcleo03/04/06/07, método común, iniciador/criterios0.4, README/manual/CONTRIBUTING y gobierno alineados. Catorce originales SHA-256 preservados; comprobación/publicación en MK-040. Perfiles conservan su corte de investigación. No paquetes de proyectos modificados, transferencia, pruebas en destino ni retoma; kit actualizado requiere adopción pertinente en cada encargo.
+
 ## 2026-10-12 — diagnóstico MK-039 · sin cambio de versión
 
 Revisión del alcance de evaluación completa: metodología general y continuidad posterior prescritas; transición de copia/recepción a espacio operativo sucesor y criterios integrales requieren mayor articulación. Objetivo, contraste, corrección de conducción propia y propuesta pendiente registrados en MP/registro. No cambio de procedimientos, piloto, transferencia o adopción; kit2.5.22/módulo1.1.2 conservados.

@@ -45,6 +45,8 @@ Incluir organización declarada frente a archivos reales, ubicación de la MP y 
 
 Para entregas/exportaciones autorizadas, comprobar también el artefacto final y su formato frente a la fuente: codificación/saltos, estructura legible, referencias, versión y cobertura. Guardar observaciones actuales separadas de pendientes declarados en el corte previo. No normalizar originales o bytes exigidos por herramientas por rutina. Preparación documental, acceso técnico, comprensión observada y aceptación son controles diferentes; un fallo limita su criterio/objeto y no invalida automáticamente evidencia independiente.
 
+Cuando se autorice un cambio de espacio de trabajo responsable, conservar en la MP o registro existente origen/destino, corte transferido, decisión de sucesión/coexistencia, responsable por materia y condición de vigencia. La copia de recepción sigue siendo una fotografía hasta esa decisión; evitar dos MP operativas independientes. Contrastar instrucciones, rutas, pendientes y próxima unidad en el destino y comprobar recuperación posterior según el alcance. No activar transferencia por esta regla ni repetir una recepción universal en proyecto existente.
+
 ### Coordinación, herramientas y recuperación
 
 Coordinador autorizado conserva memoria de su propio encargo: universo/selección, cobertura, permisos de coordinación, resultados, dependencias y siguiente paso. Enlaza MP/cortes originales por proyecto sin fusionarlos ni heredar permisos. Revisar un proyecto existente no exige coordinador ni otra MP.

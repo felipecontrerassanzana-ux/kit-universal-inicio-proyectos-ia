@@ -24,6 +24,8 @@ Si el encargo es preparar un traspaso, revisa por proyecto las instrucciones y e
 
 Cuando prepares un subconjunto para otra IA, designa entrada única con lectura, alcance y respuesta; reconcilia pasos heredados con fuentes incluidas o exclusiones justificadas. Pide proyecto, traspaso y paquete por separado, fechas de fuente/captura/comprobación, necesidad concreta de anexos faltantes y acceso observado. Revisa solo la vista entregable sin el chat/MP del coordinador/evaluador; examina formato de derivados autorizados sin modificar originales. Preparación no acredita autonomía observada: prueba nueva con instrucción inicial, seguimiento registrado como asistencia y resultados por criterio, sin suplantar aceptación humana.
 
+Si el encargo incluye transferencia y continuidad, aplica el recorrido pertinente del módulo: kit/instrucciones/fuentes originales → recepción → copia o acceso compartido autorizado → continuidad en destino → recuperación posterior. Identifica roles, rutas/corte/cobertura, permiso y criterio de cada etapa. Una copia fechada no pasa a ser fuente vigente por ubicación: registra decisión de sucesión/coexistencia y autoridad por materia, conserva origen y evita dos MP operativas. Contrasta copia antes de adaptar y referencias/MP/instrucciones después; conserva el corte recibido íntegro. Sesión nueva no reinicia proyecto ni levanta pausa. Continúa solo la unidad habilitada y registra recuperación desde archivos; no declara flujo completo por recepción documental ni fuerza pruebas o trabajo de negocio sin su alcance.
+
 Localiza el esquema organizacional propio vigente y compáralo con el árbol real.
 Evalúa si los contenidos, relaciones, alcance o hitos cambiaron desde la última
 revisión. Mantén o propone ajustar la estructura con fundamento, sin crear un
@@ -66,7 +68,7 @@ Control de colaboración y decisiones:
 - inventario o manifiesto con hashes cuando el riesgo lo justifique.
 
 Un resumen conversacional no es un traspaso. Para proyectos extensos, usar un
-paquete por capas con acceso al historial sustantivo y fuentes necesarias, sin mezclar proyectos ni copiar todo por defecto. Registrar cobertura y corte; si se acuerda un anexo de copias, identificarlo como snapshot autorizado y mantener las fuentes originales responsables.
+paquete por capas con acceso al historial sustantivo y fuentes necesarias, sin mezclar proyectos ni copiar todo por defecto. Registrar cobertura y corte; si se acuerda un anexo de copias, identificarlo como snapshot autorizado y mantener las fuentes originales responsables para ese corte. Si se encarga un espacio operativo sucesor, registrar explícitamente autoridad por materia y continuidad según el módulo, preservando origen y decisiones; una copia de recepción no activa esa transición.
 
 ## Revisión antes de retomar
 
