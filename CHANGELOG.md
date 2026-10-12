@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-10-12 — diagnóstico MK-039 · sin cambio de versión
+
+Revisión del alcance de evaluación completa: metodología general y continuidad posterior prescritas; transición de copia/recepción a espacio operativo sucesor y criterios integrales requieren mayor articulación. Objetivo, contraste, corrección de conducción propia y propuesta pendiente registrados en MP/registro. No cambio de procedimientos, piloto, transferencia o adopción; kit2.5.22/módulo1.1.2 conservados.
+
 ## 2026-10-12 — v2.5.22 — entrada autónoma y control material de recepción
 
 MK-038: iniciador del preparador distinto de entrada del receptor; contrato de especificación, recorrido parcial/instrucciones heredadas/metadatos, tres estados y fechas separadas, necesidad concreta de fuentes. Revisión sobre vista entregable sin chat/evaluador y control de formato de derivados; originales preservados. Preparación, acceso, comprensión y aceptación por criterio; modalidad confirmada o ensayo textual limitado y pendientes del corte frente a observaciones actuales. Prueba nueva sin ayuda esencial, fallos/seguimiento conservados.
