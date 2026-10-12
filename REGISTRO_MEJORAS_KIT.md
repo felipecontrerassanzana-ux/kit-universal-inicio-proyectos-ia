@@ -642,3 +642,5 @@ Contraste editorial sobre texto final (no pruebas ejecutadas):
 | Fallo o ayuda esencial | Cierre/evaluación: conservar evidencia, causa y asistencia, repetir desde contexto nuevo |
 
 Comprobación técnica previa a registro: 59 Markdown registrados, 273 destinos locales existentes, bloques equilibrados, sin CRCRLF,14 originales SHA-256 íntegros y encabezados anteriores conservados salvo MP consolidada con original recuperable. Bloques copiables06/iniciador y referencias activas a kit/módulo/protocolo contrastados; versiones anteriores permanecen como antecedentes. No recepción ni operación observadas en otra IA. Fila del módulo se concilia tras primer commit y publicación permanece pendiente.
+
+Conciliación tras commit metodológico10b4f37339680d58a83ab410aa9d30f143770e3d: seis filas del README contrastadas con última revisión Git por carpeta. Migración1.2.0/fecha2026-10-12/10b4f37; otros cinco conservan fecha2026-10-10/f6eb441 y remiten al kit2.5.23. DiagnósticoMK-039/2fc492e se incluye en la publicación preservando fundamentos.

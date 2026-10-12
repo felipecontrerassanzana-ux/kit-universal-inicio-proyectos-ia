@@ -17,7 +17,7 @@ Recorrido ampliado: entrada/metodología/fuentes → recepción → copia o acce
 ## Pendientes y siguiente acción
 
 1. Revisión documental concluida y evidencia en MK-040; no pruebas en Claude o carpetas de proyectos. Mantener límites separados de comportamiento real.
-2. Commit metodológico, conciliación de seis filas Git tras commit, subida/PR/main dentro de permiso persistente. Registrar publicación real y comprobar corte final.
+2. Commit metodológico10b4f37339680d58a83ab410aa9d30f143770e3d creado, seis filas Git conciliadas; diagnóstico2fc492e incluido. Subida/PR/main autorizadas pendientes de evidencia; registrar publicación y comprobar corte final.
 3. Entregar instrucción de adopción al chat de Migración IA para preparar el flujo completo desde fuentes y sesión receptora nueva, conservando primeras pruebas. Sin mensaje automático ni ejecución desde este chat. Acceso, transferencia, continuidad real, recuperación y aceptación humana siguen pendientes por sus criterios/permisos.
 
 Persistir al finalizar unidades; no otra MP ni cierre global por enlaces. No nuevos datos o decisiones de proyectos en reglas neutrales.
