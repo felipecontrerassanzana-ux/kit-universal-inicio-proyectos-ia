@@ -1,6 +1,6 @@
 # Migración y continuidad entre proveedores de IA
 
-Módulo opcional · v1.2.0 · 2026-10-12 · referencia kit 2.5.23; publicación en el [README del kit](../../README.md). MK-040 amplía el recorrido hasta transferencia y continuidad en destino, manteniendo recepción documental como alcance válido. Antecedente v1.1.2 / kit 2.5.22. Preparación no acredita recepción, transferencia o trabajo posterior.
+Módulo opcional · v1.2.1 · 2026-10-12 · referencia kit 2.5.24; publicación en el [README del kit](../../README.md). MK-041 refuerza mandato vigente, inventario y permisos por actor antes de recomendar el inicio. Conserva el recorrido completo de MK-040 / v1.2.0 / kit2.5.23 y la recepción documental como alcance válido. Preparación no acredita recepción, transferencia o trabajo posterior.
 
 ## Activación y relación con el núcleo
 
@@ -31,6 +31,18 @@ Antes de entregar al receptor comprobar entrada → MP/fuentes responsables del 
 7. Proponer un piloto cuando reduzca incertidumbre: proyecto representativo, de riesgo acotado y documentación suficiente. No es requisito de toda migración. Ejecutar recepción en destino solo si está identificado y hay acceso y alcance autorizados. Antes de modificar el proyecto, la IA receptora debe reconstruir el contexto necesario desde fuentes accesibles: explicar decisiones y fundamentos pertinentes, estado/pausa, autoridad, evidencia, dependencias y siguiente acción. Citar localizadores y contrastar su respuesta con el corte y criterios por proyecto: una declaración de «entendido» no acredita comprensión. No pedir que implemente para probar recepción.
 8. Corregir discrepancias y repetir lo afectado. Registrar por proyecto y objeto preparación, acceso efectivo, recepción observada y aceptación aplicable con evidencia y responsable; no llamar recepción preparada a un diagnóstico del conjunto. La aceptación del traspaso no aprueba diseño ni retoma proyectos. Escalar a otros proyectos por riesgo/dependencia y aprendizaje del piloto, no por copia ciega.
 9. Cerrar la unidad acordada por proyecto y objeto, distinguiendo diagnóstico, preparación, recepción y, cuando sean el alcance, transferencia, continuidad y recuperación en destino. Un cierre del coordinador no convierte los proyectos pendientes en recibidos. Transferir pendientes con recuperación desde archivos. Preservar originales, cambios/adaptadores identificados y punto de reversión; no borrar cuentas, paquetes o archivos del origen por completar el traspaso. Registrar próximo paso exacto y autoridad necesaria.
+
+## Alcance vigente e inventario antes de seleccionar
+
+Antes de reutilizar un paquete o piloto, localizar el encargo humano vigente y compararlo con su alcance anterior. Distinguir proyecto íntegro, subconjunto documental, custodia y evaluación del flujo completo. No redefinir el resultado solicitado para que coincida con los archivos ya seleccionados. Una selección anterior no se convierte en decisión vigente por reutilizar su carpeta. Si cambia el objeto, actualizar la MP y la entrada dentro del permiso; una reducción material necesita decisión humana localizada.
+
+Inventariar todo el proyecto original dentro de las rutas de lectura autorizadas antes de seleccionar materiales. Registrar rutas relativas y formatos, función, autoridad/corte y dependencias; distinguir archivos reales de referencias externas y accesos no disponibles. No atravesar enlaces o carpetas externas sin alcance. El inventario no equivale a lectura integral: revisar íntegramente instrucciones/corte y los fundamentos esenciales del resultado; declarar cobertura selectiva del resto y profundizar cuando su función afecte al encargo.
+
+Cada archivo inventariado debe tener tratamiento explícito: incluido, conservado como historia, excluido o pendiente. Puede agruparse material homogéneo si se enumeran sus miembros y se justifica la función común. Para cada exclusión, conservar motivo, efecto y decisión aplicable; no omitir operación, roadmap, evidencias o historia solo porque no están en el piloto anterior. Duplicados históricos pueden conservarse como antecedentes sin activar sus instrucciones o scripts. Secretos, derechos y dependencias requieren tratamiento autorizado propio, no copia indiscriminada.
+
+Contrastar total inventariado, clasificación, lectura y conjunto entregado como medidas distintas. Ningún archivo queda sin tratamiento. Un subconjunto puede ser válido para un encargo parcial; no acredita traslado íntegro. Si el objetivo es íntegro y la propuesta lo reduce, presentar esa discrepancia y resolverla antes de recomendar el inicio del flujo completo. La falta de acceso limita la cobertura comprobada, no permite afirmar que el resto no existe.
+
+El criterio de continuidad se define sobre el proyecto y su próximo trabajo permitido, no solamente sobre la MP del ensayo. Custodia o recepción documental no sustituyen un encargo de continuidad operativa. Preservar pausa, decisiones y pendientes; si no hay trabajo de negocio habilitado, identificar esa condición sin inventar retoma. En otra sesión, la entrada y MP propias deben permitir recuperar fundamentos, trabajo parcial y siguiente unidad sin el chat anterior.
 
 ## Revisión suficiente y entrada fundamentada por proyecto
 
@@ -91,6 +103,12 @@ Una advertencia general «histórico/no ejecutar» no resuelve un orden document
 
 Ejemplo sintético: una entrada antigua pide un verificador, un registro de estado y una operación. Para recepción solo documental, la operación/verificador no se activan sin permiso; la función del registro se cubre con fuente vigente accesible o se identifica la falta concreta. El receptor recibe esa correspondencia de alcance, sin resultados esperados del evaluador ni una instrucción de resolver el conflicto de negocio.
 
+### Contrastar el encargo con los archivos finales
+
+Antes de afirmar que el material es adecuado o recomendar una prueba, abrir los archivos reales de entrada y metadatos y contrastarlos con el encargo humano vigente, inventario original, fuentes esenciales y criterios. Revisar resultado, conjunto incluido/excluido, roles, rutas, permisos, autoridad futura, próxima unidad y recuperación. La vista del receptor se comprueba además de forma independiente: la MP del preparador puede fundamentar el control, pero no suplir información que el receptor necesita.
+
+Registrar artefacto/corte, localizadores, cobertura de revisión, discrepancias y efecto en el control existente. Un mensaje de otro chat, un resumen de actividades, huellas coincidentes o enlaces presentes no permiten declarar esta adecuación. Si solo se dispone del mensaje, informar que el material no fue inspeccionado. No llamar listo al flujo completo cuando el paquete declara alcance parcial, custodia o una detención no resuelta incompatibles con lo solicitado. Conservar comprobaciones válidas y corregir la brecha; no atribuir sin evidencia la causa a razonamiento interno o pérdida de contexto.
+
 ### Comprobar material final y registrar observación
 
 Separar revisión documental de preparación, acceso técnico, comprensión observada y aceptación. Registrar resultado por criterio/objeto y su efecto; un criterio esencial incumplido impide aceptar el objeto dependiente, sin invalidar comprobaciones independientes. No declarar «entrada autónoma validada» antes de observar la recepción acordada sin aclaraciones esenciales del evaluador.
@@ -116,6 +134,12 @@ La coordinación, cuando exista, revisa fuentes y prepara la entrada y el contro
 La entrada final de cada proyecto identifica el resultado, fuentes originales y corte, destino cuando sea necesario, roles, acciones/rutas autorizadas y su evidencia humana, alcance completo/parcial, exclusiones/dependencias y criterios. Conduce al kit accesible y versión pertinente, núcleo/métodos/módulos necesarios y al orden propio del proyecto. En un proyecto existente no reinicia recepción universal ni exige adoptar automáticamente la versión nueva; contrasta cambios pertinentes dentro del permiso. Si una referencia metodológica esencial no es accesible, preparar una selección autorizada con dependencias o limitar el paso; no asumir acceso ni cargar toda la biblioteca.
 
 El receptor empieza desde esa entrada en la sesión nueva: lee referencias pertinentes del kit e instrucciones/fuentes responsables, declara capacidades y acceso, reconstruye decisiones/fundamentos y presenta el diagnóstico requerido. Con permisos suficientes continúa la unidad habilitada; consulta solo vacíos bloqueantes o ampliaciones. Esta entrada integra las correcciones en su recorrido vigente: no debe necesitar un parche separado, respuestas del evaluador o aclaraciones esenciales del chat anterior. Los metadatos orientan; no sustituyen el análisis del proyecto.
+
+### Permisos por actor y condición de inicio
+
+Registrar en el gobierno existente actor, acción, rutas de lectura/escritura, fase, condición y evidencia humana de autorización. Distinguir preparador, receptor y responsable de aceptación. «El coordinador no transfiere» no concede permiso al receptor ni prohíbe automáticamente una copia que este tenga autorizada; una restricción humana general sí obliga a todos los actores comprendidos. No trasladar ni levantar restricciones por interpretación del nombre de una fase.
+
+Antes de recomendar ejecutar el flujo completo, comprobar que la entrada identifica los permisos realmente aplicables al receptor y las condiciones todavía pendientes. Si falta autorización de copia, sucesión o trabajo, proponer el alcance concreto que necesita decisión y marcar esa etapa pendiente; puede iniciarse lectura autorizada si se anuncia ese límite. No recomendar una prueba completa cuando el guion se detendrá necesariamente tras recepción. Una autorización suficiente ya otorgada se reutiliza sin confirmaciones por archivo. El inicio de una sesión nueva no concede permisos ni revoca los vigentes.
 
 ### Copia, acceso compartido y autoridad del destino
 

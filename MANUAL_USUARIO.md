@@ -1,6 +1,6 @@
 # Manual de usuario del Kit Universal de Inicio de Proyectos con IA
 
-Versión del kit 2.5.23 · 2026-10-12. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
+Versión del kit 2.5.24 · 2026-10-12. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
 
 ## Qué función cumple cada participante
 
@@ -211,3 +211,11 @@ La IA debe distinguir una oportunidad nueva de los pasos necesarios del encargo 
 Estas prácticas orientan cómo usar la herramienta; no eliminan la necesidad de revisar resultados ni garantizan obediencia perfecta de todas las IAs. La aplicación puede imponer permisos adicionales. Mantén secretos fuera de prompts y documentación ordinaria y utiliza canales apropiados para información sensible.
 
 Consultar [control de colaboración](02_Metodos_Transversales/CONTROL_COLABORACION_Y_DECISIONES.md), [seguridad](SECURITY.md), [pausa](01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md) y [colaboración en el kit](CONTRIBUTING.md) cuando corresponda. Este manual es opcional para comprender el uso; las reglas relevantes están también dentro de los iniciadores y AGENTS.
+
+## Antes de probar un traspaso completo
+
+Pide que la IA contraste tu objetivo actual con la selección anterior y el inventario del proyecto original. Cada archivo debe tener una función y tratamiento identificados; las exclusiones deben explicar su efecto. Un piloto parcial puede servir para recibir documentación, pero no demuestra el traslado del proyecto íntegro ni su continuidad.
+
+El permiso del preparador y el del receptor se comprueban por separado, según acciones, rutas y fases. Si falta permiso o acceso para copiar o continuar, la IA debe concretar esa condición antes de recomendar una prueba completa. Los permisos suficientes ya otorgados no requieren confirmación por archivo.
+
+Antes de declarar preparado el material, la IA debe abrir y revisar los archivos finales contra el encargo, inventario y fuentes esenciales. La respuesta de otro chat no demuestra adecuación. La prueba posterior debe recuperar el proyecto y su próximo trabajo permitido desde sus instrucciones y memoria, conservando pausas y sin depender del chat anterior.

@@ -1,5 +1,11 @@
 # Cambios del kit
 
+## 2026-10-12 — v2.5.24 — alcance vigente y verificación antes del inicio
+
+MK-041 aplica los diez ajustes autorizados: mandato actual frente a selecciones heredadas, inventario del original con tratamiento de cada archivo, exclusiones justificadas, permisos por actor y condición de lanzamiento. Módulo1.2.1 y criterios0.5 refuerzan el recorrido existente hasta continuidad/recuperación; no crean otro flujo ni obligan a copiar secretos o toda la biblioteca.
+
+Núcleo03/04/06/07, método común, iniciador, manual, contribución y registros conciliados. La recomendación de iniciar requiere inspección de archivos finales contra objetivo/inventario/fuentes, no una respuesta de otro chat. Catorce originales preservados; comprobaciones y publicación en MP/MK-041. Perfiles sin nueva investigación. No escritura en proyectos usuarios, transferencia o prueba en Claude.
+
 ## 2026-10-12 — v2.5.23 — transferencia y continuidad en destino
 
 MK-040 aplica los nueve ajustes autorizados del diagnósticoMK-039. Módulo1.2.0 conduce desde entrada/kit/fuentes a recepción, copia o acceso compartido autorizado, autoridad por materia y continuidad/recuperación del proyecto en destino. Roles, alcance completo/exclusiones, integridad previa y adaptaciones posteriores; snapshot distinto de espacio sucesor/coexistencia. Recepción documental sigue válida y no cierra por sí sola el flujo completo.
@@ -35,7 +41,6 @@ MK-036: README principal muestra referencia vigente, versión propia cuando exis
 MK-035: control transversal de aplicación en núcleo 04, checklist07, método común y bloques copiables. Adoptar implica contrastar impactos, conciliar lo autorizado y comprobar requisitos frente a documentos finales; referencia adoptada no demuestra cumplimiento. Registrar requisito/localizador, artefacto/versión, comprobación, evidencia y resultado/efecto en gobierno existente. Cierre incorrecto se rectifica conservando historia. Migración v1.1.1 precisa separación entre guion entregable y respuestas del evaluador, incluida exposición por archivos/accesos previstos.
 
 Quince documentos, sin código ni proyectos usuarios. Originales con SHA-256 preservados fuera de publicación; comprobaciones y límites en MK-035. Versión local preparada; publicación/main pendientes de evidencia. Recepción Claude y adopciones no acreditadas.
-
 
 ## 2026-10-08 — v2.5.19 — traspaso fundamentado por proyecto
 
@@ -199,7 +204,6 @@ Por indicación humana se prepara un paquete de mejoras generalizables: puente e
 
 Preparación en rama local de revisión; no integración en main ni publicación. Sin cambios o adopción en proyectos pausados. Respaldo byte a byte con manifiesto SHA-256 en Historico/ANTES_APRENDIZAJE_2_4_13_2026-10-06/. Validación documental: 141 enlaces locales sin rutas faltantes, 7 respaldos SHA-256 íntegros y git diff --check sin errores. Sin prueba de conducta con IAs, usuarios o motores de tienda.
 
-
 ## 2026-10-06 — v2.4.12 — iniciativa propositiva sin ejecución automática
 
 Por autorización de Felipe se explicita que la IA identifica mejoras relevantes, las fundamenta y las presenta para conversación y ajuste. Cada mejora nueva permanece propuesta hasta autorización humana explícita de acción y alcance; no sustituye acuerdos ni se disfraza como paso rutinario. El encargo vigente continúa salvo pausa o dependencia concreta. Se correlacionan control transversal, iniciadores, agentes, checklist, README y manual. No se requieren sugerencias por cuota ni aprobaciones repetidas para pasos ya autorizados.
@@ -293,7 +297,6 @@ Autorización: Felipe pidió integrar el módulo, recursos y guía editorial pro
 - No se trasladan marcas, precios, información empresarial ni decisiones del caso de origen. No se modifica el proyecto cerrado ni se ejecuta ninguna compra o implementación.
 
 Validación: comprobados los 49 enlaces locales de los documentos vigentes, sin rutas faltantes; verificados los siete respaldos contra su manifiesto SHA-256. La integración afecta futuras instancias; no actualiza automáticamente proyectos existentes.
-
 
 ## 2026-10-05 — revisión de iniciación y continuidad
 
