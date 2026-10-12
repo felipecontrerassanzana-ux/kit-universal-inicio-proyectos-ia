@@ -19,7 +19,7 @@ Doce documentos preparados y originales preservados con SHA-256. Requisito → a
 ## Pendientes y siguiente acción
 
 1. Revisión final concluida: diferencias/casos editoriales, bloques/enlaces/formato/respaldos y referencias activas; evidencia en MK-038. No observación de recepción en otra IA.
-2. Primer commit y conciliación de fila migratoria con revisión real; otros cinco módulos conservan fechas y remiten al kit actual. Publicar PR/main y registrar integración comprobada.
+2. Commit metodológico1eec6304fbc32221a926403ac77148e6fdcf96f7 creado y seis filas Git conciliadas; otros cinco conservan fechas y remiten al kit actual. Publicar PR/main y registrar integración comprobada.
 3. Entregar instrucción de adopción y regeneración al chat responsable, sin enviar mensajes automáticamente ni ejecutar el piloto. Primera prueba/fallos se conservan; recepción, acceso real y aceptación humana no acreditados desde este mantenimiento.
 
 Persistir este corte al completar unidades materiales; no otra MP ni resumen que sustituya fundamentos. No borrar pruebas o trasladar permisos de otros proyectos.
