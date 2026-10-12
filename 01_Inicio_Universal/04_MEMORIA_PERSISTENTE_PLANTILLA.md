@@ -43,6 +43,8 @@ Resultados: **COMPROBADO**, **INCUMPLIDO**, **NO_COMPROBADO** o **NO_APLICA** co
 
 Incluir organización declarada frente a archivos reales, ubicación de la MP y recorrido de lectura; estados, versiones, permisos y próxima acción frente a sus fuentes; y condiciones particulares de los resultados seleccionados. Existencia de destinos, coherencia de contenido, revisión visual y operación se registran por separado. Si se detecta un cierre demasiado amplio, añadir una corrección fechada y delimitar el corte vigente, preservando el anterior y los controles que siguen válidos.
 
+Para entregas/exportaciones autorizadas, comprobar también el artefacto final y su formato frente a la fuente: codificación/saltos, estructura legible, referencias, versión y cobertura. Guardar observaciones actuales separadas de pendientes declarados en el corte previo. No normalizar originales o bytes exigidos por herramientas por rutina. Preparación documental, acceso técnico, comprensión observada y aceptación son controles diferentes; un fallo limita su criterio/objeto y no invalida automáticamente evidencia independiente.
+
 ### Coordinación, herramientas y recuperación
 
 Coordinador autorizado conserva memoria de su propio encargo: universo/selección, cobertura, permisos de coordinación, resultados, dependencias y siguiente paso. Enlaza MP/cortes originales por proyecto sin fusionarlos ni heredar permisos. Revisar un proyecto existente no exige coordinador ni otra MP.

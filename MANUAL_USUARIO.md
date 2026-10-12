@@ -1,6 +1,6 @@
 # Manual de usuario del Kit Universal de Inicio de Proyectos con IA
 
-Versión del kit 2.5.21 · 2026-10-10. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
+Versión del kit 2.5.22 · 2026-10-12. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
 
 ## Qué función cumple cada participante
 
@@ -141,6 +141,10 @@ En migraciones elegir universo de carpetas, proyectos incluidos y cobertura comp
 El diagnóstico global es un punto de partida. Antes de preparar cada traspaso, la IA revisa el proyecto siguiendo su orden propio y cubre instrucciones, corte vigente, decisiones/fundamentos, trabajo parcial y evidencia necesarios. La entrada particular explica contexto, razones, autoridad y próximo paso, y conduce a fuentes con corte/localizadores; no sustituye originales por un resumen. Los vacíos permanecen visibles y condicionan solo lo dependiente.
 
 Comprobar la MP del coordinador no acredita preparación de todos. En el índice se distinguen por proyecto preparación, acceso del receptor, recepción observada y aceptación. La recepción se contrasta pidiendo al receptor explicar y justificar desde fuentes, no únicamente confirmar que entendió. Un destino aún no instalado no impide preparación neutral autorizada; acceso efectivo sigue pendiente para recibir. Consulta el contrato y casos del módulo sin convertirlos en requisitos de otros tipos de proyecto.
+
+El paquete debe tener una entrada que permita leerlo y responder sin orientación adicional del evaluador: alcance, fuentes necesarias, pasos antiguos reconciliados, estados y fechas separados, exclusiones y límites. Comprobar la copia final, no solo el documento de origen. Una fecha de copia reciente no actualiza automáticamente la fotografía de la memoria ni demuestra que falten cambios; el receptor debe justificarlo con evidencia.
+
+Preparar y revisar documentos no demuestra que otra IA los comprenda. La prueba se realiza en tarea nueva con una instrucción inicial; cualquier aclaración esencial se registra como asistencia. Se comparan resultados por criterio, modalidad y acceso con evidencia, conservando fallos y tu aceptación pendiente.
 
 ## Conservar traspasos anteriores
 

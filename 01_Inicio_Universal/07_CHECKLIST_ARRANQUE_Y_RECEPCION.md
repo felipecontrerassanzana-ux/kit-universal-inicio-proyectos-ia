@@ -124,6 +124,15 @@ Estos controles no activan migración en otros proyectos ni exigen crear un paqu
 
 Contrastar casos MIG-T03/04/08/09 pertinentes y sus criterios; no repetir una batería aquí. Cerrar únicamente diagnóstico, preparación o recepción realmente comprobados, con pendientes por proyecto.
 
+### Material y recorrido del receptor
+
+- [ ] Entrada única designada, fuentes/metadatos necesarios y respuesta solicitada explícitos; iniciador del kit y entrada del paquete distinguidos.
+- [ ] Pasos heredados y referencias excluidas tienen correspondencia, fundamento de necesidad o límite; autoridad actual no reescribe el origen.
+- [ ] Proyecto/traspaso/paquete, fechas y próximos pasos diferenciados sin incluir valores esperados del evaluador.
+- [ ] Vista final revisada sin chat/gobierno del coordinador/respuestas; formato de derivados y referencias comprobados, originales preservados.
+- [ ] Modalidad y acceso identificados con evidencia o ensayo textual limitado; pendientes impresos frente a observaciones actuales separados.
+- [ ] Primera respuesta de prueba nueva sin ayuda esencial, resultados por criterio y asistencia registrada; fallos no borrados, aceptación humana independiente.
+
 ## Continuidad, fuentes y cierre
 
 - [ ] Fuentes primarias, declaraciones humanas y antecedentes históricos/exploratorios separados.
