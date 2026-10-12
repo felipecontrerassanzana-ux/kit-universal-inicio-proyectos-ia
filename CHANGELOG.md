@@ -6,6 +6,8 @@ MK-040 aplica los nueve ajustes autorizados del diagnósticoMK-039. Módulo1.2.0
 
 Núcleo03/04/06/07, método común, iniciador/criterios0.4, README/manual/CONTRIBUTING y gobierno alineados. Catorce originales SHA-256 preservados; comprobación/publicación en MK-040. Perfiles conservan su corte de investigación. No paquetes de proyectos modificados, transferencia, pruebas en destino ni retoma; kit actualizado requiere adopción pertinente en cada encargo.
 
+Integración comprobada: [PR25](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/25), commit a266aa45003b8b779c1e2b2f2b1d6de0530de681, 2026-10-12 17:36:12 UTC. Diagnóstico y ajustes incluidos; registro posterior localizable en Git. Límites y comprobaciones en MK-040, sin adopción automática ni flujo ejecutado en destino.
+
 ## 2026-10-12 — diagnóstico MK-039 · sin cambio de versión
 
 Revisión del alcance de evaluación completa: metodología general y continuidad posterior prescritas; transición de copia/recepción a espacio operativo sucesor y criterios integrales requieren mayor articulación. Objetivo, contraste, corrección de conducción propia y propuesta pendiente registrados en MP/registro. No cambio de procedimientos, piloto, transferencia o adopción; kit2.5.22/módulo1.1.2 conservados.
