@@ -661,3 +661,5 @@ Casos de contraste editorial y resultado esperado: íntegro con selección parci
 
 
 Comprobación final previa al commit: lectura de diferencias de los catorce documentos, recuperación de salida truncada pertinente y contraste de bloques copiables, mandato/inventario, permisos, continuidad y referencias activas. 59 Markdown,271 destinos locales existentes, bloques equilibrados, sin CRCRLF,14 originales íntegros y diferencias sin errores de espacio. Tabla Git del módulo pendiente del commit. Revisión editorial de los diez casos, sin conducta observada en Claude ni revisión integral de expedientes históricos.
+
+Conciliación tras commit metodológico d03669e9d2514a3ef4512becd0d4b604b2bdf9f0: seis filas del README comprobadas con última revisión Git por carpeta; Migración1.2.1 actualizado y otros cinco conservan f6eb441/2026-10-10 con referencia kit2.5.24. Publicación pendiente.
