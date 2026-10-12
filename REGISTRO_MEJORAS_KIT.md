@@ -721,3 +721,5 @@ Kit2.5.25 por reglas/definición del núcleo; Migración1.2.1/criterios0.5 sin c
 Controles finales y resultado de publicación pendientes de registrar en esta unidad. Siguiente acción del responsable: contrastar pendientes pertinentes con fuentes, mantener propuestas separadas y preparar posteriormente prueba real con alcance/permisos, sin reiniciar proyectos ni exigir Big Pickle.
 
 Comprobación final MK-043: 60 Markdown/279 destinos locales existentes, UTF-8, bloques equilibrados, sin CRCRLF,18 originales recibidos íntegros. Preservación de cada párrafo del CHANGELOG publicada anteriormente, normalizando espacios y posición; los estados históricos se conservan. Bloques00/01/05, neutralidad00/01/02 y criterio R-05 contrastados; diferencias revisadas y sin errores de espacio. No ensayo real de otra IA ni cierre del informe completo. Tabla por carpetas y publicación pendientes del commit.
+
+Tabla Git conciliada tras commit22dc5819e0c049c4a49b6740a5c1cddf897c352f: seis carpetas contrastadas; Migración1.2.1 tiene revisión de referencias22dc581, otros cinco módulos mantienen f6eb441/2026-10-10 y remiten al kit2.5.25. Publicación pendiente.
