@@ -6,6 +6,8 @@ MK-038: iniciador del preparador distinto de entrada del receptor; contrato de e
 
 Migración1.1.2 y protocolo0.3; perfiles no reconsultados ni aplicaciones probadas. Cabecera antigua del iniciador corregida y búsqueda transversal de referencias añadida a mantenimiento. Doce documentos, originales íntegros preservados; comprobación y publicación en MK-038. No cambios en piloto/proyectos ni recepción ejecutada.
 
+Integración comprobada: [PR23](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/23), commit09401b6a9cc6590100f183173c1737704686acb3, 2026-10-12 15:39:41 UTC; registro posterior localizable en Git. Comprobación documental y límites en MK-038; publicación no equivale a adopción ni recepción.
+
 ## 2026-10-10 — v2.5.21 — organización y dinámica por proyecto
 
 MK-037: componente 03 reúne recorrido desde propósito/material a funciones/ubicaciones, nombres/estados, relaciones de trabajo, contenido local/publicable y revisión. Método existente aporta ejemplos para documentación, software, web y bibliotecas; sustituye segundo árbol extenso sin imponer otro. Archivo/secciones o subdivisión según lectura/formatos/accesos/responsables, gobierno único y crecimiento fundamentado. GitHub opcional, con conjunto registrado, derechos/permiso y exclusiones comprobados; no despliegue automático.
