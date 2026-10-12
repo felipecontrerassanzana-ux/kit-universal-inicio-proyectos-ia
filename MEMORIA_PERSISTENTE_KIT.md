@@ -1,8 +1,8 @@
 # Memoria persistente del mantenimiento del kit
 
-## Corte vigente — 2026-10-12 · MK-043
+## Corte vigente — 2026-10-12 · MK-044
 
-Kit 2.5.25 publicado e integrado por PR30, corte bd537218d0e814f418338ff0634b57ad1d0db3d9, 2026-10-12T21:34:37Z; Migración 1.2.1 y criterios 0.5 conservados. Base main 231cdb321c0d5258b29b100a096244f6212d8869 (PR29); rama consolidacion-claude-2.5.25 integrada y registro posterior registro-integracion-2.5.25. Antecedente metodológico 2.5.24 por PR27/28. Sin tag/release ni adopción automática en consumidores.
+Main 23190b2 (PR32 MERGED, MK-044: registro del recorrido de la prueba de continuidad, sin cambio de versión). Kit 2.5.25 publicado e integrado por PR30, corte bd537218d0e814f418338ff0634b57ad1d0db3d9, 2026-10-12T21:34:37Z; Migración 1.2.1 y criterios 0.5 conservados. Base main 231cdb321c0d5258b29b100a096244f6212d8869 (PR29); rama consolidacion-claude-2.5.25 integrada y registro posterior registro-integracion-2.5.25. Antecedente metodológico 2.5.24 por PR27/28. Sin tag/release ni adopción automática en consumidores.
 
 ## Encargo, turnos y permisos
 
@@ -42,11 +42,11 @@ Turno de Codex concluido al entregar. Claude continúa desde este corte, sin rei
 
 - Relectura del corte MK-043 antes de editar: kit 2.5.25 publicado, PR30 MERGED y main 22dc581/904325b según el corte. Esta sesión de Claude no comprueba Git ni GitHub; no se presupone acceso ni estado remoto desde aquí.
 - Bloqueantes de la prueba en el kit: ninguno identificado en esta pasada. Los pendientes R-08, A-01 a A-04 y M-01 a M-03 no bloquean la prueba y quedan como propuestas, sin cambios en esta unidad.
-- Prueba sobre MultiAI-Work-Methodology (Migración IA): origen real `ChatGPT/MultiAI-Work-Methodology`, 28 archivos inventariados, 27 de copia propuesta. Verificador del proyecto en snapshot: MIGRACION_OK, 16 fuentes, huellas de manifiesto coincidentes. Las 13 fuentes de la entrada R004 coinciden en tamaño y SHA-256 con el origen, pero no bastan: el propio proyecto exige 27 archivos. `TRASPASO_TOTAL_IA.md` se excluye por ser duplicado byte a byte de `MIGRACION_IA/FUENTES_INTEGRAS.md`.
+- Prueba sobre MultiAI-Work-Methodology (Migración IA): origen real `ChatGPT/MultiAI-Work-Methodology`, 28 archivos inventariados. El verificador del proyecto cubre 27 (26 de paquete y fuentes más su manifiesto); `TRASPASO_TOTAL_IA.md` queda fuera de esa cobertura sin tratamiento decidido. Verificador del proyecto en snapshot: MIGRACION_OK, 16 fuentes, huellas de manifiesto coincidentes. Las 13 fuentes de la entrada R004 coinciden en tamaño y SHA-256 con el origen, pero no bastan: el propio proyecto exige 27 archivos. `TRASPASO_TOTAL_IA.md` es duplicado byte a byte de `MIGRACION_IA/FUENTES_INTEGRAS.md` (mismo SHA-256), pero no se excluye por obligación: su tratamiento se decide en la sesión de migración íntegra.
 - Detalle y tratamiento de archivos: `PREPARACION_PRUEBA_CONTINUIDAD_MULTIAI.md` y `inventario.tsv` (fuera del kit; no versionados en el kit). La entrada R004 se corrige en Migración IA, no aquí.
 - Estado de la prueba: preparación hecha. Copia no ejecutada. Sesión receptora no observada. Aceptación humana pendiente. Sin escrituras en Migración IA, en el origen ni en el destino `Claude\Piloto_MultiAI`.
-- Siguiente acción ejecutable: esperar la autorización de copia (una solicitud concreta: origen, destino, 27 archivos, verificación por SHA-256 y verificador, sin adaptación ni Git). Tras autorizarla: copiar, comprobar y registrar aquí el resultado.
-- Decisión humana imprescindible: autorizar el alcance de 27 archivos. Si se mantienen las 13 fuentes, el verificador del proyecto fallará y ese límite debe declararse.
+- Siguiente acción ejecutable: esperar la autorización de copia (una solicitud concreta: origen, destino, 28 archivos, verificación por SHA-256 y verificador, sin adaptación ni Git). Tras autorizarla: copiar, comprobar y registrar aquí el resultado.
+- Decisión humana imprescindible: autorizar el alcance íntegro de 28 archivos, con tratamiento de `TRASPASO_TOTAL_IA.md` en la sesión de migración. Si se mantienen las 13 fuentes, el verificador del proyecto fallará y ese límite debe declararse.
 
 ## Turno de Claude · recorrido del kit para la prueba (2026-10-12)
 
@@ -57,5 +57,13 @@ Turno de Codex concluido al entregar. Claude continúa desde este corte, sin rei
 - Defectos bloqueantes del kit para este recorrido: ninguno identificado. Mejora opcional registrada como pendiente: el módulo es extenso (README ≈69 KB, iniciador ≈27 KB) y exige leer en su totalidad varios documentos; una sesión nueva puede necesitar varias lecturas por tramos. No se simplifica en este turno.
 - Prueba: preparación documental hecha; copia no ejecutada (autorización humana pendiente); recepción en sesión nueva no observada; aceptación pendiente. Esta sesión no acredita ninguna de esas fases.
 - Siguiente acción ejecutable: esperar la autorización de copia de Migración IA y la corrección de su entrada R004 (responsabilidad del coordinador). Mientras, no cambiar el kit.
-- Decisión humana imprescindible: solo la autorización de copia (27 archivos) y la decisión sobre la entrada R004.
+- Decisión humana imprescindible: solo la autorización de copia (28 archivos, incluido el tratamiento de `TRASPASO_TOTAL_IA.md`) y la decisión sobre la entrada R004.
 - Entregable de inicio para una sesión nueva: `03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/INICIADOR_TRASPASO.md`. Mensaje mínimo: «Lee íntegramente el iniciador de traspaso del kit en [RUTA] y aplica sus instrucciones para comenzar el diagnóstico en [CARPETA], en solo lectura.»
+
+## Cierre del mantenimiento (2026-10-12)
+
+- Publicación comprobada: PR32 MERGED, merge commit 23190b2 en main; la MP publicada coincide con la copia de trabajo.
+- Cobertura del verificador: 27 de 28 archivos. El restante (`TRASPASO_TOTAL_IA.md`) no se trata como excluido por obligación.
+- Transferencia no ejecutada. Migración IA y su entrada R004 no modificadas desde esta sesión.
+- Próxima sesión de migración: recorrido íntegro sobre los 28 archivos, con autorizaciones humanas de copia y destino; el kit no cambia por esta prueba.
+- Mantenimiento del kit: sin pendientes bloqueantes. Mejora opcional pendiente: extensión del módulo de migración.
