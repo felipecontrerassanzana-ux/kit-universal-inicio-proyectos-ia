@@ -1,29 +1,23 @@
 # Memoria persistente del mantenimiento del kit
 
-## Corte vigente — 2026-10-12 · MK-040
+## Corte vigente — 2026-10-12 · MK-041
 
-Kit 2.5.23 publicado e integrado en main mediante PR25, corte metodológico a266aa45003b8b779c1e2b2f2b1d6de0530de681, 2026-10-12 17:36:12 UTC. Módulo Migración y continuidad1.2.0; protocolo0.4, perfiles sin reconsulta. Rama de registro posterior registro-integracion-2.5.23; base anterior2.5.22/main e1be497cfb75b6a189617dd46ee57b0a54afcedc; diagnóstico previo2fc492e conservado e incluido en PR25. Sin tag/release o adopciones automáticas.
+Kit2.5.24 preparado localmente; módulo Migración y continuidad1.2.1, criterios0.5. Publicación pendiente. Base main d3946284abf6dd0ccba636ed94f949914494870d, kit2.5.23/PR25–26. Rama alcance-verificado-2.5.24. No tag/release ni adopciones automáticas.
 
-## Encargo, autoridad y selección
+## Encargo y autoridad
 
-Felipe autoriza «hazlo» sobre nueve ajustes de recorrido completo y publicación/main. Escritura exclusiva del kit; no escribir en Migración IA/piloto/Tu Punto/originales, transferir ni retomar. Tu Punto sigue PAUSADO. Núcleo03/04/06/07 y método común aplicados al mantenimiento; módulo revisado como objeto y ampliado1.2.0, no seleccionado para ejecutar migración.
+Felipe autoriza «hazlo» sobre diez ajustes de alcance/verificación y publicación/main, con autorización permanente de integración. Escritura exclusiva del kit. No modificar Migración IA, Claude, pruebas o proyectos originales; Tu Punto continúa PAUSADO. Módulo revisado como objeto metodológico, no activado para transferir. Núcleo03/04/06/07 y método común aplicados al mantenimiento.
 
-## Fundamentos y resultados
+## Fundamentos y recorrido de retoma
 
-Leer esta MP, [MK-039/040](REGISTRO_MEJORAS_KIT.md), CHANGELOG, README/CONTRIBUTING y documentos afectados. Corte anterior íntegro en Git y respaldo de14 originales SHA-256. MK-039 identifica brecha y errores de conducción; su propuesta autorizada por el nuevo evento, no reescrita retrospectivamente.
+Leer esta MP, MK-041 en REGISTRO_MEJORAS_KIT, CHANGELOG, README/CONTRIBUTING y los archivos afectados. Corte anterior íntegro en Git y Historico/ANTES_ALCANCE_Y_VERIFICACION_2_5_24_2026-10-12 con manifiesto SHA-256. El fallo de adecuación detectado fue una selección documental parcial incompatible con el objetivo de evaluar traslado y continuidad del proyecto íntegro; la coincidencia de huellas no resolvía ese desacuerdo. También faltó inspeccionar artefactos antes de respaldar una respuesta de otro chat. No atribuir causas internas sin evidencia.
 
-Recorrido ampliado: entrada/metodología/fuentes → recepción → copia o acceso compartido autorizado → autoridad y continuidad propia en destino → trabajo habilitado y recuperación posterior. Roles, cortes/rutas, conjunto completo respecto del alcance, exclusiones, comprobación antes/después de adaptar, sucesión/coexistencia y criterios por etapas; guion documental conserva alcance limitado. Recepción no cierra flujo completo ni habilita negocio, copia no activa autoridad y sesión nueva no reinicia proyecto. Catorce documentos comprobados documentalmente:59 Markdown/273 destinos existentes, bloques equilibrados, sin CRCRLF,14 originales SHA-256 íntegros; encabezados preservados y referencias activas conciliadas. Contraste editorial de modalidades/autoridad/copia/pausa/recuperación en MK-040, sin pruebas en destino.
+## Resultado y cobertura
 
-## Pendientes y siguiente acción
+Catorce documentos modificados. Mandato humano frente a selección anterior; inventario y tratamiento individual; exclusiones/efecto; permisos por actor; entrada integrada y autoridad/continuidad; integridad previa y adaptación posterior; recuperación y contraste de material real. El recorrido previo permanece y se refuerza, sin otro árbol o MP. Casos editoriales del checklist07 y criterios pertinentes distinguen resultados esperados de pruebas observadas. Perfiles de aplicaciones conservan su corte de investigación.
 
-1. Revisión documental concluida y evidencia en MK-040; no pruebas en Claude o carpetas de proyectos. Mantener límites separados de comportamiento real.
-2. Commit metodológico10b4f37339680d58a83ab410aa9d30f143770e3d creado, seis filas Git conciliadas; diagnóstico2fc492e incluido. PR25 MERGED comprobado y main local sincronizado; cuatro originales de registro íntegros. Publicación documentada; registro posterior y revisión exacta localizables en Git.
-3. Entregar instrucción de adopción al chat de Migración IA para preparar el flujo completo desde fuentes y sesión receptora nueva, conservando primeras pruebas. Sin mensaje automático ni ejecución desde este chat. Acceso, transferencia, continuidad real, recuperación y aceptación humana siguen pendientes por sus criterios/permisos.
+## Comprobaciones y próximos pasos
 
-Persistir al finalizar unidades; no otra MP ni cierre global por enlaces. No nuevos datos o decisiones de proyectos en reglas neutrales.
+Revisión de contenido final y diferencias concluida sobre catorce documentos: bloques06/iniciador, contrato del módulo y criterios contrastados con los diez ajustes. Comprobación técnica:59 Markdown,271 destinos locales existentes, bloques equilibrados, sin CRCRLF,14 originales SHA-256 íntegros y diferencias sin errores de espacio. Casos editoriales localizados en MK-041; no ensayos observados. Pendiente conciliar tabla tras commit metodológico, publicar por PR e integrar main. Registrar evidencia al concluir la unidad; no declarar operación o recepción comprobadas. Después corresponde que el chat responsable adopte y contraste el objetivo completo con originales y archivos finales antes de recomendar una sesión receptora nueva. No se enviarán mensajes desde este mantenimiento. La copia por receptor necesita sus permisos/accesos efectivos; la prohibición de copia del coordinador no los concede ni los revoca.
 
-## Publicación, comprobación y entrega
-
-PR25 revisado OPEN/MERGEABLE/CLEAN,14 archivos, sin checks automáticos configurados; MERGED comprobado con corte a266aa45003b8b779c1e2b2f2b1d6de0530de681. Commits diagnóstico2fc492e, metodológico10b4f37 y conciliación3839314. Seis filas Git,59 Markdown/273 destinos, bloques/formato y18 originales entre metodología/registro comprobados. No pruebas de conducta en otra IA. Notas de preparación/publicación pendientes en registros anteriores son históricas. Registro posterior se integra por revisión propia dentro del permiso permanente; Git identifica su resultado sin alterar la revisión del módulo.
-
-Próximo encargo propuesto para Migración IA: comprobar/adoptar kit2.5.23, módulo1.2.0 y criterios0.4; preparar entrada integrada del flujo completo desde fuentes originales, con rol receptor, copia/destino, autoridad/pausa y continuidad/recuperación dentro de los permisos propios. Conservar ensayos previos/evaluador fuera del receptor, no borrar/reiniciar expedientes ni ejecutar transferencias desde este mantenimiento. El kit preparado/publicado no acredita su adopción en ese chat; debe contrastar artefactos. Claude o cualquier receptor inicia una sesión nueva desde esa entrada; copia solo si es responsable autorizado y capacidad/acceso comprobados.
+Conciliación tras commit metodológico d03669e9d2514a3ef4512becd0d4b604b2bdf9f0: seis filas del README comprobadas con última revisión Git por carpeta; Migración1.2.1 actualizado y otros cinco conservan f6eb441/2026-10-10 con referencia kit2.5.24. Publicación pendiente.

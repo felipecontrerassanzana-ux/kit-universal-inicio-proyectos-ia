@@ -133,6 +133,16 @@ Contrastar casos MIG-T03/04/08/09 pertinentes y sus criterios; no repetir una ba
 - [ ] Modalidad y acceso identificados con evidencia o ensayo textual limitado; pendientes impresos frente a observaciones actuales separados.
 - [ ] Primera respuesta de prueba nueva sin ayuda esencial, resultados por criterio y asistencia registrada; fallos no borrados, aceptación humana independiente.
 
+### Alcance y material final antes del inicio
+
+- [ ] Mandato humano vigente localizado y contrastado con selecciones anteriores; proyecto íntegro y subconjunto no confundidos.
+- [ ] Inventario del original dentro del acceso autorizado; cada archivo clasificado, incluidos históricos y materiales operativos; exclusiones con motivo, efecto y autoridad.
+- [ ] Permisos por actor/acción/ruta/fase contrastados; condiciones pendientes del receptor resueltas o etapa expresamente delimitada.
+- [ ] Archivos finales inspeccionados contra encargo, inventario y fuentes esenciales; la respuesta del preparador no usada como prueba de adecuación.
+- [ ] Continuidad y recuperación propias del proyecto distintas de custodia o registro del ensayo; pausa conservada.
+
+Casos editoriales para el control existente: proyecto íntegro con selección antigua parcial (no declarar listo); encargo parcial explícito (válido con límites); archivo sin tratamiento (cobertura incompleta); histórico duplicado (preservar sin ejecutar); exclusión sensible (tratamiento autorizado); copia prohibida al preparador con permiso receptor ausente (no inferir); permiso receptor explícito suficiente (no pedir por archivo); origen pausado (no retomar negocio); adaptación posterior (conservar corte y comprobar diferencias); respuesta de otro chat sin archivos leídos (adecuación no comprobada). Estos resultados esperados no son pruebas observadas en otra IA.
+
 ### Transferencia y continuidad, cuando sean el objeto acordado
 
 - [ ] Resultado distingue recepción documental de transferencia/continuidad o evaluación completa; criterios y responsables definidos sin imponer traslado a todo proyecto.

@@ -33,6 +33,12 @@ Enlazar registros responsables sin reproducirlos como otras copias editables. MP
 4. Releer estado final: comparar contenido, versión, autoridad, permisos, pendientes y próximo paso, además de rutas. Registrar cobertura, resultados y discrepancias en gobierno existente. Si faltan escrituras necesarias, explicar efecto y pedir solo esa ampliación; limitar la conclusión dependiente sin declarar coherencia completa ni detener unidades independientes.
 5. Entregar ubicación del corte y siguiente acción compatible en conversación; continuar si autorizada/no bloqueada. Responder una pregunta lateral y seguir el encargo vigente, salvo pausa, cancelación o dependencia real. Aceptación, pausa y cierre conservan sus condiciones.
 
+### Contrastar el mandato y conservar su alcance
+
+Registrar el resultado humano vigente, su fuente y alcance; contrastarlo con selecciones, planes y permisos anteriores antes de reutilizarlos. No estrechar el objetivo para ajustarlo a documentos disponibles. Un cambio material de objeto, exclusión o autoridad requiere decisión localizada y conciliación de los documentos afectados. Mantener inventario, lectura y entrega diferenciados. Ante traspaso, registrar actor/acción/ruta/fase y condición: permiso del preparador no se transmite al receptor por inferencia.
+
+Comprobar adecuación sobre los artefactos reales finales y las fuentes esenciales, no desde una declaración de otro chat. Si no fueron inspeccionados, indicar ese límite y no afirmar cierre del resultado dependiente. La MP conserva próximo trabajo permitido del proyecto y recuperación desde sus archivos, no solamente un resumen de lo hecho durante la prueba.
+
 ### Control de aplicación y cierre con evidencia
 
 Adoptar una versión registra una referencia; no demuestra que sus reglas estén aplicadas. Ante adopción autorizada, cambio material o cierre de unidad, identificar requisitos pertinentes del núcleo, métodos, módulos y criterios acordados. Contrastar su aplicación en los artefactos finales y documentos que repitan el dato, aunque no se hayan editado. No auditar toda la biblioteca ni registrar cada mensaje.

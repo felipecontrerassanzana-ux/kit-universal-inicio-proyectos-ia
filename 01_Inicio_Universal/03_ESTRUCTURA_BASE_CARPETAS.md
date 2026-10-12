@@ -184,3 +184,7 @@ Registro mínimo, en `REGISTRO_APORTES.md` o inventario equivalente existente:
 | [ ] | [ ] | [ ] | Antecedente / propuesta / referencia / indicación explícita | Por evaluar, salvo alcance aprobado identificado | [ ] | [ ] |
 
 Registrar fecha original y recepción por separado cuando se conozcan. No atribuir hechos a una fuente solo por estar aportada por el usuario. Si un documento mezcla propuestas y contenido aprobado, clasificar por fragmento/localizador; consultar únicamente ambigüedades que afecten la acción siguiente. La aprobación de un fragmento no aprueba el documento completo.
+
+## Inventario y alcance antes de reutilizar una estructura
+
+La selección de un subconjunto no reemplaza el inventario del proyecto original. Clasificar cada archivo por función y tratamiento dentro del acceso autorizado; mantener históricos y materiales operativos identificados. Justificar exclusiones y su efecto respecto del objetivo humano vigente, sin crear carpetas por defecto ni alterar fuentes para ajustar el proyecto a un paquete previo.
