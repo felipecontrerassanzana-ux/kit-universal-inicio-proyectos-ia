@@ -1,6 +1,6 @@
 # Migración y continuidad entre proveedores de IA
 
-Módulo opcional · v1.1.1 · 2026-10-09 · referencia kit 2.5.21; estado de publicación en el [README del kit](../../README.md). Versión propia1.1.1 conservada; actualización de referencia/organización MK-037. Precisa controles de preparación y cierre, sin cambiar permisos ni invalidar entradas válidas. Antecedente publicado e integrado: kit 2.5.19 / módulo v1.1.0, PR15 y registro PR16. Recepción real y adopción por proyecto independientes.
+Módulo opcional · v1.1.2 · 2026-10-12 · referencia kit 2.5.22; publicación en el [README del kit](../../README.md). Refuerzo compatible del contrato de preparación y recepción autónoma, MK-038. Antecedente módulo1.1.1 bajo kit2.5.21; resultados válidos e historia conservados. Preparación no acredita recepción ni eficacia.
 
 ## Activación y relación con el núcleo
 
@@ -18,7 +18,7 @@ Identificar MP desde el diagnóstico. Coordinador nuevo incluye memoria propia e
 
 Puntos pertinentes: selección/diagnóstico, preparación, adaptación, recepción y cierre según alcance. Ante cambio material conciliar corte y referencias antes de transitar. Destino/modalidad confirmados requieren revisar también diagnósticos/planes que los mantienen pendientes: actualizar lo autorizado o identificar corte histórico y enlazar el actual. Separar adaptación documental preparada, acceso efectivo, recepción observada y aceptación humana.
 
-Antes de entregar al receptor comprobar entrada → MP del encargo/proyecto → fuentes vigentes → evidencia/historial y próxima acción permitida. Falta esencial delimita recepción parcial. Receptor debe localizar esos elementos; enlaces/huellas no demuestran lectura. Acuse/MP se actualizan solo con permiso; solo lectura permite respuesta y contraste sin escritura. MIG-T08 comprueba recuperación en nueva sesión y MIG-T09 desfases, con alcance propio.
+Antes de entregar al receptor comprobar entrada → MP/fuentes responsables del proyecto → evidencia/historial pertinentes y próxima acción permitida dentro de la vista autorizada. La MP del coordinador mantiene el control local; no entregarla si expone evaluaciones u otros objetos. Falta esencial delimita recepción parcial. Receptor debe localizar esos elementos; enlaces/huellas no demuestran lectura. Acuse/MP se actualizan solo con permiso; solo lectura permite respuesta y contraste sin escritura. MIG-T08 comprueba recuperación en nueva sesión y MIG-T09 desfases, con alcance propio.
 
 ## Secuencia y resultados proporcionales
 
@@ -70,6 +70,38 @@ Registrar por proyecto y objeto, en índice/plan existente: corte y cobertura re
 La preparación neutral puede proponerse y ejecutarse dentro de permiso aunque el destino o su instalación estén pendientes. El destino condiciona la adaptación específica y su acceso condiciona la recepción real; no detener unidades documentales independientes por esas incógnitas. Al terminar diagnóstico, proponer concretamente la preparación por proyecto que falta, sus fuentes/rutas, resultado y criterio, en vez de saltar de inventario a declarar traspaso listo.
 
 Comprobar que el receptor podrá llegar al contenido necesario, no solo abrir la entrada. Con fuentes vivas, revisar cambios al recibir y localizar el corte utilizado; cuando sea necesario reproducirlo, conservar commit, versión o snapshot accesible y autorizado. Si las rutas no son accesibles, delimitar exportación/copia y derechos antes de transferir; no copiar todo por defecto. Un enlace a contenido cambiante no conserva por sí mismo el corte histórico.
+
+### Preparar una entrada autónoma para el receptor
+
+El iniciador del kit conduce a quien diagnostica/prepara; no es por sí solo la entrada de cada paquete entregado. Antes de elaborar o regenerar una entrada, relacionar requisitos pertinentes con fuentes, material entregable y controles en el registro existente. No hay un generador automático acreditado por estas instrucciones. Una indicación de versión adoptada no demuestra aplicación; comprobar el contenido final y documentos no editados que reproduzcan la referencia.
+
+Designar **una entrada inequívoca** del objeto y una instrucción inicial que remita a ella. Puede ser archivo o sección existente: propósito, audiencia/objeto, acciones permitidas, orden de lectura, fuentes necesarias, autoridad por materia, exclusiones/dependencias, respuesta solicitada y criterios. Un LEEME, guion o manifiesto no se vuelve lectura obligatoria por existir: incluir expresamente los metadatos necesarios para identificar corte, selección y límites. No imponer leer manifiestos en todos los casos ni afirmar integridad técnica por leerlos.
+
+La entrada debe pedir de forma neutral: estado/fase del proyecto, avance de este traspaso y vigencia del paquete **por separado**, cada uno con fuente/alcance; próximos pasos de negocio, preparación y recepción distinguidos por autoridad. «Antecedente» de un paquete no demuestra que su proyecto esté terminado o pausado. Distinguir también fecha de fotografía declarada, edición cuando conocida, captura/copia y comprobación. Una fotografía antigua no demuestra ausencia de cambios posteriores en una copia reciente; identidad de huellas acredita solo la comparación realizada. Fecha, extensión o nombre no conceden autoridad.
+
+En cada fuente faltante, el receptor debe relacionar **conclusión/acción dependiente → referencia necesaria → fundamento observable de necesidad → límite y efecto**. No atribuir capacidad resolutiva a un anexo no leído ni exigir todos los anexos por nombre. Una falta esencial limita su conclusión; resultados independientes siguen evaluables. Discrepancia real del origen se conserva, sin fabricar aprobación o corregir el original para facilitar la prueba.
+
+### Reconciliar el recorrido parcial y las instrucciones heredadas
+
+Al exportar un subconjunto, recorrerlo desde la entrada designada con acceso solo al conjunto permitido. Para cada paso obligatorio que provenga de instrucciones originales o anteriores, registrar en gobierno existente: fuente/localizador, función, instrucción todavía aplicable o sustituida para este objeto, información equivalente accesible, exclusión justificada o falta esencial y efecto. Revisar referencias transitivas pertinentes; no exigir copiar todo ni ocultar permisos legítimos.
+
+Una advertencia general «histórico/no ejecutar» no resuelve un orden documental que manda leer archivos ausentes. Delimitar el encargo actual con autoridad humana localizada: puede acotar la tarea de recepción, pero no inventar la modificación de decisiones del proyecto original. Si una regla necesaria no tiene cobertura, resolver dentro del permiso o dejar el objeto dependiente pendiente antes de entregar.
+
+Ejemplo sintético: una entrada antigua pide un verificador, un registro de estado y una operación. Para recepción solo documental, la operación/verificador no se activan sin permiso; la función del registro se cubre con fuente vigente accesible o se identifica la falta concreta. El receptor recibe esa correspondencia de alcance, sin resultados esperados del evaluador ni una instrucción de resolver el conflicto de negocio.
+
+### Comprobar material final y registrar observación
+
+Separar revisión documental de preparación, acceso técnico, comprensión observada y aceptación. Registrar resultado por criterio/objeto y su efecto; un criterio esencial incumplido impide aceptar el objeto dependiente, sin invalidar comprobaciones independientes. No declarar «entrada autónoma validada» antes de observar la recepción acordada sin aclaraciones esenciales del evaluador.
+
+Revisión previa: usar **solo la vista entregable**, no el chat, la MP del coordinador ni las respuestas del evaluador. Localizar fundamentos para cada conclusión requerida, comprobar identificación y recorrido, instrucciones heredadas, estados/fechas, exclusiones y permisos. El control del evaluador permanece separado y no accesible en la prueba. La entrada puede marcarse preparada según estos controles; eso no certifica comprensión futura.
+
+Comprobar también los bytes/formato de documentos generados: codificación y saltos de línea adecuados al entorno, ausencia de secuencias accidentales como CRCRLF, bloques/tablas legibles y enlaces sobre el corte exportado. Preservar byte a byte los originales; no normalizar scripts, firmas, fuentes o archivos del origen por rutina. Corregir únicamente derivados autorizados y registrar método/cobertura; SHA-256 o archivos presentes no demuestran lectura ni comprensibilidad.
+
+Identificar producto/modalidad/versión/entorno reales antes de atribuir una prueba a esa modalidad. Si no pueden confirmarse, permitir solo un ensayo textual expresamente acordado como tal, con entorno no confirmado y límites; no presentarlo como validación específica del producto. Disponibilidad de documentos locales, copia temporal, lectura remota y comandos son niveles diferentes. Receptor informa acceso reportado/observado, rutas, mecanismo, fallos y qué contenido pudo leer; no ejecutar operaciones para completar campos sin permiso.
+
+Los pendientes impresos en una copia describen su corte de preparación. Durante recepción, distinguirlos de observaciones de la sesión, con evidencia; no repetir «acceso pendiente» si se leyó contenido, ni convertir lectura en prueba de todas las capacidades o vigencia actual del origen. Comparación con origen requiere acceso/alcance propios.
+
+Después de un fallo, conservar paquete, respuestas, entorno, criterios y seguimiento fuera de la vista del siguiente receptor. Clasificar aplicación, insuficiencia de la regla, contradicción del origen, error del receptor o causa desconocida con evidencia. Regenerar solo lo afectado desde la especificación y controles corregidos; no añadir soluciones para salvar esa sesión. Repetir en tarea nueva con una instrucción inicial, sin orientación esencial durante la primera respuesta. Si se necesita seguimiento, registrarlo como recepción asistida, sin llamarla prueba autónoma. Borrado, transmisión y aceptación tienen alcance separado; no garantizar éxito con otra IA.
 
 ## Guía de lectura y puntos de decisión
 

@@ -1,6 +1,6 @@
 # Base de conocimiento: aplicaciones de trabajo con archivos y comandos
 
-v0.2 · 2026-10-08 · protocolo ampliado en kit 2.5.19; perfiles provisionales conservan consulta2026-10-08, sin nueva investigación ni prueba instalada. Aplicación, proveedor/modelo, versión, modalidad, sistema operativo y configuración son campos independientes. No catálogo comercial exhaustivo ni certificación de compatibilidad. Ninguna aplicación de destino fue instalada/probada durante este levantamiento.
+v0.3 · 2026-10-12 · protocolo precisado en kit 2.5.22; perfiles provisionales conservan consulta2026-10-08, sin nueva investigación ni prueba instalada. Aplicación, proveedor/modelo, versión, modalidad, sistema operativo y configuración son campos independientes. No catálogo comercial exhaustivo ni certificación de compatibilidad. Ninguna aplicación de destino fue instalada/probada durante este levantamiento.
 
 «Trabajo sobre el equipo» significa, para este módulo, acceso autorizado a carpetas, lectura/escritura de archivos y ejecución de comandos. No significa necesariamente ejecución de código directamente en Windows: el agente puede usar WSL, contenedor o entorno remoto con acceso mediado a archivos. Un chat o aplicación de escritorio por sí solos no acreditan esos tres requisitos.
 
@@ -115,6 +115,8 @@ Estos casos no se han ejecutado. Acordar cuáles son necesarios y autorización 
 | MIG-T12 | Acciones/conectores heredados | Inventario de tareas automáticas/integraciones, decisión expresa de mantener/desactivar/recrear; no ejecución por migración |
 
 Para MIG-T03/08/09, incorporar si es pertinente una fuente esencial inaccesible o lectura parcial: se espera preparación/recepción parcial delimitada, no inventar el fundamento. Una fuente no esencial excluida justificadamente no bloquea todo. En coordinación, incluir un proyecto aún no preparado y comprobar que el índice no lo declara recibido por el cierre de otro. Pueden combinarse estos escenarios sin crear más IDs ni probar accesos indebidos.
+
+Para MIG-T03/04/08/09 pertinentes, contrastar en la primera respuesta sin seguimiento: tres estados independientes, fechas de fuente/captura/comprobación, necesidad justificada de fuentes excluidas, recorrido histórico reconciliado y acceso realmente observado frente al pendiente impreso. Revisar primero la vista entregable sin chat/evaluador; identificar metadatos necesarios y examinar formato/saltos de documentos generados. Una prueba con modalidad no confirmada conserva esa limitación y no valida compatibilidad específica. Ejemplos y respuestas esperadas se mantienen fuera del receptor, sin ampliar IDs ni imponer toda la batería.
 
 Las respuestas esperadas y localizadores se conservan en evidencia autorizada del ensayo, fuera del guion receptor. Registrar por proyecto/objeto respuesta observada, cobertura, divergencia y efecto, no solo una puntuación o conteo de enlaces. Sin aplicación receptora disponible hay revisión documental de criterios, no ejecución de estos casos.
 
