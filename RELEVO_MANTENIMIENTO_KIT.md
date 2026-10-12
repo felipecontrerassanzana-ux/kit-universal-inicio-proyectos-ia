@@ -1,6 +1,6 @@
 # Relevo de mantenimiento del kit — MK-042
 
-2026-10-12 · Entrada de continuidad del mantenimiento; no norma universal ni adopción formal de PMAM. Kit metodológico 2.5.24, Migración 1.2.1 y criterios 0.5 sin cambio en esta unidad. El relevo está preparado; su recepción efectiva y los accesos de los participantes siguen pendientes.
+2026-10-12 · Entrada de continuidad del mantenimiento; no norma universal ni adopción formal de PMAM. Base del relevo: kit 2.5.24, Migración 1.2.1 y criterios 0.5. Claude registró su toma de control. Corte actual y resultado de consolidación en la MP, MK-043 / kit 2.5.25; los accesos se comprueban por participante.
 
 ## Objeto y autoridad humana
 
@@ -26,7 +26,7 @@ Un solo escritor por unidad del kit. Revisores entregan observaciones en su espa
 
 ## Leer antes de asumir el trabajo
 
-1. Esta entrada y la MP del kit, corte MK-042. Comparar versión, estado y árbol real; no adoptar el relato como comprobación de acceso.
+1. Esta entrada y el corte vigente de la MP del kit. Comparar versión, estado y árbol real; no adoptar el relato como comprobación de acceso.
 2. [README](README.md), [CONTRIBUTING](CONTRIBUTING.md) y [SECURITY](SECURITY.md). Consultar [CHANGELOG](CHANGELOG.md), MK-041/042 del registro y antecedentes pertinentes a la unidad. No exigir toda la historia en cada turno.
 3. Los tres documentos originales de la revisión de Claude, en la ruta indicada abajo. El informe fue leído completo por Codex; su recepción y contraste por los otros participantes no están acreditados.
 4. Fuentes originales del kit pertinentes a cada hallazgo, incluidos documentos no leídos por Claude cuando afecten la conclusión. Recuperar truncamientos; registrar lectura integral/selectiva y límites.
@@ -56,7 +56,9 @@ Si una fuente esencial no es accesible, precisar archivo, efecto y alternativa a
 
 Estos contrastes no obligan a coincidir con Codex. Todo participante puede confirmar, refutar o reformular con fuente/localizador y consecuencia. La mayoría de IAs no determina verdad ni aceptación humana. No atribuir defectos a razonamiento interno o pérdida de contexto sin evidencia.
 
-## Primera unidad de Claude y revisión externa
+## Unidad inicial y continuidad posterior
+
+La unidad inicial siguiente conserva el encargo de MK-042 y fue tratada documentalmente por Claude. No repetirla por rutina: consultar MK-043 y la MP para resultados, pendientes y siguiente acción. Big Pickle es ayuda opcional, no fase obligatoria ni dependencia de avance. La intervención de Codex para consolidar/publicar esta unidad tiene turno acotado autorizado; después Claude conserva la conducción.
 
 Claude toma el relevo: declara identidad/modalidad, comprueba acceso al kit y su Git, lee fuentes y consolida en el registro existente una matriz por hallazgo: afirmación, evidencia/localizador, estado confirmado/refutado/pendiente, efecto, corrección, archivos, criterio y autoridad. Reutiliza las fuentes del informe; no lo convierte automáticamente en especificación aprobada.
 

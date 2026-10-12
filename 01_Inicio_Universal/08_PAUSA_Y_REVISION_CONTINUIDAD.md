@@ -38,7 +38,7 @@ La pausa de un proyecto no autoriza escribir en otro. La revisión de continuida
 
 ## Orden de retoma
 
-1. Leer [iniciador] y sus reglas, [acta], [corte vigente MP], [decisiones], [roadmap], [preguntas], [evidencias y documentos de la tarea]. Completar rutas reales; no dejar referencias ambiguas.
+1. Leer [iniciador] y sus reglas, [acta], [corte vigente MP], [decisiones], [roadmap], [preguntas], [evidencias y documentos de la tarea]. Leer el protocolo 06 y contrastar el encargo humano vigente con selecciones o planes anteriores antes de reutilizarlos. Completar rutas reales; no dejar referencias ambiguas.
 2. Verificar cambios desde el corte y explicar discrepancias. Repetir controles por cambios, vigencia o riesgo; no por rutina.
 3. Comprobar la indicación de retoma y el alcance de la tarea. Una autorización de documentación no habilita publicación o producción.
 4. Registrar EN_EJECUCION (o ACTIVO con correspondencia) y nueva prioridad en los documentos correspondientes, conservando el acta de pausa.

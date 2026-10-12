@@ -1,29 +1,31 @@
 # Memoria persistente del mantenimiento del kit
 
-## Corte vigente — 2026-10-12 · MK-042
+## Corte vigente — 2026-10-12 · MK-043
 
-Kit 2.5.24 publicado; módulo Migración 1.2.1, criterios 0.5. Corte metodológico 22130fe8b4dc7ddbd6ffb2ebe3712defb5a49f53 (PR27); registro publicado y main local cbab56f7a381813e78126077cad7a71af0cc314e (PR28) comprobados al comenzar esta unidad. No actualización metodológica ni adopción en consumidores por preparar el relevo.
+Kit 2.5.25 preparado localmente, publicación pendiente; Migración 1.2.1 y criterios 0.5 conservados. Base main 231cdb321c0d5258b29b100a096244f6212d8869 (PR29); rama consolidacion-claude-2.5.25. Antecedente metodológico 2.5.24 por PR27/28. Sin tag/release ni adopción automática en consumidores.
 
-## Encargo vigente y responsabilidades
+## Encargo, turnos y permisos
 
-Felipe autoriza preparar el relevo mediante «hagamoslo» tras acordar invertir funciones; recuerda además OpenCode con Big Pickle. Claude conduce continuidad/corrección/integración; Codex prepara y revisa mientras tenga acceso; Felipe orquesta y decide; Big Pickle es revisor externo propuesto pendiente de encargo/acceso efectivos. La declaración de vencimiento de acceso no está verificada. Único escritor del kit: Codex durante esta preparación, Claude al tomar el relevo, sin escrituras concurrentes.
+Felipe autoriza «hazlo» para cerrar/versionar/publicar la unidad de Claude y mantener su conducción posterior. Codex tiene este turno acotado de revisión, conciliación y Git; no correcciones concurrentes de Claude durante la unidad. Al entregar, Claude sigue a cargo del mantenimiento y registra su siguiente turno antes de editar. Git/GitHub funcionan desde Codex; Claude declara falta de acceso en su sesión, no se presupone reparada por la capacidad de otro participante.
 
-Entrada responsable: [RELEVO_MANTENIMIENTO_KIT.md](RELEVO_MANTENIMIENTO_KIT.md), con lectura, hallazgos/discrepancias, primera unidad y criterios. Permiso de correcciones fundamentadas dentro del mantenimiento y publicación/main persistente de este kit; no aprobación global del informe ni permiso para reescribir historia, intervenir consumidores, transferir datos o retomar proyectos pausados. Tu Punto conserva pausa; la carpeta de revisión de Claude conserva su encargo separado. No escribir fuera del kit desde este relevo.
+Permiso persistente del mismo kit para commits, PR/publicación e integración main; no permiso para distribución pública, secretos, reescritura de Git, modificación de consumidores, migración o retoma de negocio. Tu Punto conserva pausa. Big Pickle es ayuda opcional, no dependencia ni decisión pendiente de cada entrega. PMAM sigue como referencia acotada de colaboración, sin adopción formal o ejecución de su operación.
 
-## Fundamentos y cobertura
+## Recorrido y fuentes
 
-Leer entrada, esta MP, README/CONTRIBUTING/SECURITY, MK-041/042 y cambios pertinentes, revisión original de Claude y fuentes del kit afectadas. MP anterior preservada byte a byte en Historico/ANTES_RELEVO_MK042_2026-10-12 y Git. MK-041 conserva fundamentos y comprobaciones históricas, no se reescribe.
+Leer esta MP, [relevo](RELEVO_MANTENIMIENTO_KIT.md), README, CONTRIBUTING, cambios 2.5.25 y MK-042/043 en REGISTRO_MEJORAS_KIT. Fuentes originales externas: informe/revisión de Claude y encargo opcional en la carpeta de revisión declarada en el relevo, solo lectura desde este mantenimiento. Archivos del kit prevalecen sobre resúmenes de actividad; instrucción humana vigente prevalece dentro de su alcance. La MP anterior de Claude y los archivos recibidos se preservan íntegros en Historico/ANTES_CONSOLIDACION_CLAUDE_2_5_25_2026-10-12 con SHA-256; Git conserva la base publicada. No borrar las incidencias de persistencia ni atribuciones inciertas.
 
-Codex leyó íntegramente el informe, entrada y MP de revisión de Claude; contrastó selectivamente entradas, estado, referencias y perfiles del kit. Confirmó nombre propio en instrucciones y necesidad de explicitar contraste/definir entrada; matizó estados y disparadores de revalidación ya presentes y descartó «inventaría» como error gramatical. No hay auditoría exhaustiva ni pruebas de otra IA. Las cifras de comprobación anteriores pertenecen a MK-041 y no son validación del nuevo relevo.
+## Resultados de esta unidad
 
-PMAM consultada selectivamente: método/gobierno, turnos/relevos, memoria y veredicto pertinente. Draft.2, sin conformidad demostrada; revisión con condiciones y desalineación de fotografía/Control frente a entrega existente. Se toman roles, escritor único y relevos como referencia acotada; no adopción integral, ejecución de tickets ni modificación de PMAM.
+Correcciones de Claude recibidas en 12 archivos: R-01 en 00/01/05/08, R-02 neutralización en 00/01/02, R-05 definición no bloqueante en 05/anotación 03, R-07 editorial delimitado y R-06 ordenación del changelog. MP/registro sí persistidos al corte recibido. R-04 matizado, sin contradicción demostrada ni modificación. R-03 conserva antecedentes; no requiere decidir distribución futura para cerrar esta unidad.
 
-## Próxima unidad y dependencias
+Codex revisa diferencias/cobertura y concilia referencias, versión e instrucciones de retoma. El cambio del núcleo exige versión 2.5.25; la ordenación del changelog por sí sola es editorial. Las referencias de módulos sin versión propia remiten al kit nuevo; versión del módulo Migración y criterios no cambian. El relevo identifica la unidad inicial como antecedente tratado y remite al corte actual para evitar repetirla.
 
-Claude debe leer/aplicar la entrada, comprobar identidad/capacidades/acceso y registrar toma de relevo en esta MP. Consolidar matriz sobre archivos originales y abordar R-01/R-02/R-05/R-07 con alcance fundamentado; conservar desacuerdos y límites. Preparar revisión de Big Pickle con fuentes, diff, criterios y ubicación autorizada, sin crear identidad ni fingir comunicación. Disponibilidad de Codex no es dependencia para continuar.
+## Comprobación y publicación
 
-Recepción del relevo por Claude/Big Pickle no observada. Correcciones del informe, accesos efectivos y revisión independiente pendientes. Tras ello, prueba real del flujo y aceptación por objeto siguen sin acreditarse. Persistir al transitar y mantener fuente/autoridad única.
+Controles finales: 60 Markdown,279 destinos locales presentes, UTF-8 y bloques/saltos correctos,18 originales recibidos SHA-256 íntegros, reglas de contraste en bloques00/01/05 y neutralidad00/01/02 comprobadas. Definición no bloqueante y etapa0 según información contrastadas; cada párrafo previo del CHANGELOG sigue presente tras normalizar espacios/posición. Diferencias sin errores de espacio; revisión selectiva de cambios afectados, no auditoría exhaustiva de la biblioteca. Pendiente tabla Git tras commit y publicación por PR. No se probó eficacia con otra IA ni recepción/transferencia/continuidad del proyecto migrado. Preparado, comprobado, publicado y aceptado siguen distintos.
 
-## Estado de esta preparación
+## Próxima unidad de Claude
 
-Entrada creada; README, registro, changelog y MP conciliados. Respaldo íntegro de cuatro documentos previo a cambios. Relevo final releído y contrastado con responsabilidades/alcance, desacuerdos, permisos y siguiente unidad. 60 Markdown,279 destinos locales existentes, bloques equilibrados, UTF-8 y saltos correctos, cuatro originales SHA-256 íntegros, diferencias sin errores. Commit/publicación se realizan mediante revisión propia; no acreditan recepción por Claude. No mensajes enviados a otras aplicaciones ni cambios a consumidores.
+Leer este corte y la publicación real, comprobar cambios del kit y acceso propio. Contrastar pendientes R-08, A-01–A-04 y M-01–M-03 por necesidad/efecto antes de modificar; resolver los defectos pertinentes y conservar mejoras opcionales como propuestas, sin completar toda la biblioteca por rutina. Revalidación de perfiles por disparadores ya presentes, no caducidad inventada. R-03 solo cambia con finalidad/audiencia/datos concretos y decisión aplicable; no anonimizar/reabrir distribución como requisito rutinario.
+
+La prueba del flujo completo permanece pendiente: requiere objeto, originales, permisos del receptor y acceso efectivos, criterios y evidencia observada. No iniciar transferencia ni declarar listo el paquete de Migración IA desde esta publicación. Disponibilidad de Codex/Big Pickle no condiciona análisis autorizado; si se encarga revisión independiente específica, registrar evidencia o pendiente sin simularla.

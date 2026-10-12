@@ -1,6 +1,6 @@
 # Migración y continuidad entre proveedores de IA
 
-Módulo opcional · v1.2.1 · 2026-10-12 · referencia kit 2.5.24; publicación en el [README del kit](../../README.md). MK-041 refuerza mandato vigente, inventario y permisos por actor antes de recomendar el inicio. Conserva el recorrido completo de MK-040 / v1.2.0 / kit2.5.23 y la recepción documental como alcance válido. Preparación no acredita recepción, transferencia o trabajo posterior.
+Módulo opcional · v1.2.1 · 2026-10-12 · referencia kit 2.5.25; publicación en el [README del kit](../../README.md). MK-041 refuerza mandato vigente, inventario y permisos por actor antes de recomendar el inicio. Conserva el recorrido completo de MK-040 / v1.2.0 / kit2.5.23 y la recepción documental como alcance válido. Preparación no acredita recepción, transferencia o trabajo posterior.
 
 ## Activación y relación con el núcleo
 
