@@ -24,6 +24,10 @@ Usar nombres descriptivos y consistentes; numerar solo si representa un orden ú
 
 El índice indica dónde empezar, qué fuente manda por materia, qué está vigente y qué queda pendiente. Enlazar originales y derivados con corte/autoridad, sin copias editables independientes. Si se genera una exportación, identificar fuente, versión compatible, método y límite. Borrador, comprobado, aceptado y entregado son estados del objeto; moverlo a una carpeta no los concede.
 
+### Cambio de espacio de trabajo autorizado
+
+Distinguir exportación de entrega y espacio operativo sucesor. Si se encarga traslado o coexistencia, conservar el esquema propio y asignar origen/destino, responsables por materia, corte, permisos y dependencias; copiar no exige otro árbol por aplicación. Comprobar primero el material recibido y después las adaptaciones autorizadas de rutas/entradas/MP, preservando originales. Sucesión requiere autoridad localizada; coexistencia requiere coordinación, no dos fuentes vigentes competidoras. Para cambio de aplicación, el módulo pertinente desarrolla el recorrido sin activar migración en otros proyectos.
+
 ### Si el proyecto puede publicarse en GitHub
 
 | Contenido | Tratamiento por decidir |

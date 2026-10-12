@@ -1,6 +1,6 @@
 # Iniciador opcional de traspaso entre aplicaciones de IA
 
-Usar cuando el propósito ya sea un traspaso. Este archivo es una entrada operativa del kit, no un paquete de un proyecto ni una autorización de transferencia. Procedimiento alineado con módulo v1.1.2 / kit 2.5.22; comprobar siempre la versión disponible. Referencias: [componente 06](../../01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md) y [módulo](README.md).
+Usar cuando el propósito ya sea un traspaso. Este archivo es una entrada operativa del kit, no un paquete de un proyecto ni una autorización de transferencia. Procedimiento alineado con módulo v1.2.0 / kit 2.5.23; comprobar siempre la versión disponible. Referencias: [componente 06](../../01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md) y [módulo](README.md).
 
 ## Cómo activar este iniciador
 
@@ -49,10 +49,16 @@ Aplicar el contrato de revisión y entrada fundamentada del módulo: cubrir inst
 
 Antes de regenerar un paquete, aplicar el contrato de entrada autónoma, correspondencia de recorrido parcial y comprobación material del módulo. El iniciador conduce al preparador; el receptor necesita una entrada propia con fuentes, alcance y respuesta inequívocos. Reconciliar la versión en cabecera/cuerpo y enlaces con README disponible, sin sustituir cortes históricos.
 
+## Alcance posterior al diagnóstico
+
+Si se solicita transferencia con continuidad o evaluación completa, identificar ese resultado desde el encargo y preparar la entrada receptora siguiendo «De la recepción al trabajo en destino» del módulo. Debe conducir al kit pertinente y a las fuentes del proyecto, no sustituir análisis por respuestas preparadas. Designar quién copia/contrasta, rutas de origen/destino, cobertura y permiso, autoridad del espacio sucesor o coexistencia, adaptación y recuperación. El destino puede faltar para diagnosticar, pero no para copiar. Con permisos vigentes, conducir las etapas habilitadas sin esperar «qué sigue»; pendientes limitan lo dependiente.
+
+El iniciador puede conducir el encargo completo, pero no concede acciones por nombrarlas. Sesión nueva de la IA receptora no reinicia el proyecto existente, borra historia ni levanta pausa. Un guion de comprensión documental no cubre por sí solo transferencia o trabajo posterior.
+
 ## Bloque listo para copiar
 
 ```text
-Quiero diagnosticar un traspaso de contexto entre aplicaciones de IA.
+Quiero trabajar en un traspaso y continuidad entre aplicaciones de IA. Comienza por el diagnóstico y conduce hasta el resultado final acordado dentro de los permisos vigentes.
 Modalidad: [UN PROYECTO EXISTENTE / COORDINAR VARIOS PROYECTOS].
 Carpeta responsable de esta tarea: [RUTA].
 Rutas autorizadas para escritura y objeto: [NINGUNA / LISTA Y ALCANCE].
@@ -65,9 +71,13 @@ Aplicación de origen y modalidad: [DATO O PENDIENTE].
 Aplicación de destino y modalidad: [DATO O PENDIENTE; NO BLOQUEA INVENTARIO NEUTRAL].
 Paquetes existentes: [RUTAS O DESCONOCIDO].
 Eventos previos / historial de traspasos: [RUTA O DESCONOCIDO].
-Acciones solicitadas por proyecto: [REVISION / ADOPCION / PAUSA / CIERRE / PREPARACION / RETOMA; INDICACION HUMANA Y ALCANCE].
+Acciones solicitadas por proyecto: [REVISION / ADOPCION / PREPARACION / RECEPCION / TRANSFERENCIA / CONTINUIDAD / EVALUACION / PAUSA / CIERRE / RETOMA; INDICACION HUMANA Y ALCANCE].
 Estado declarado y fuente por proyecto: [DATO O POR CONFIRMAR].
 Primer resultado buscado: [DIAGNOSTICO / PREPARACION / VALIDACION].
+Resultado final acordado: [RECEPCION DOCUMENTAL / TRANSFERENCIA Y CONTINUIDAD / EVALUACION DEL FLUJO COMPLETO / POR DEFINIR].
+Responsables de preparar, copiar, contrastar y mantener: [ASIGNACION HUMANA O PENDIENTE].
+Origen/destino por proyecto y modalidad de copia/acceso compartido: [RUTAS Y ALCANCE O PENDIENTE].
+Autoridad del espacio sucesor o coexistencia: [DECISION Y CONDICION O PENDIENTE].
 
 Aplica este iniciador para comenzar el diagnóstico; no respondas solamente que lo leíste. Los campos pendientes no son todos bloqueantes: reutiliza datos explícitos del encargo y pregunta solo los necesarios para el paso. Una carpeta vacía no elimina el propósito declarado. No deduzcas universo ni permiso desde la ubicación del coordinador. Destino puede quedar pendiente para inventario neutral.
 
@@ -97,13 +107,15 @@ Antes de ejecutar verificadores existentes lee instrucciones, riesgos y script, 
 
 Inventaría solo el universo elegido; no asumas que toda carpeta es proyecto. Registra selección, cobertura, exclusiones, dependencias y efectos. Revisa coordinador si existe; no exijas crear uno. Destino se concreta al adaptar o validar; propone piloto solo si reduce incertidumbre. Resultado inicial: inventario y diagnóstico de cobertura, no piloto prometido sin acceso/acuerdo.
 
-Contrasta paquetes con fuentes responsables y fechas; distingue ausencia temporal, exclusión decidida y cobertura desconocida. Distingue estado del proyecto, estado del paquete y aceptación; separa acciones recomendadas de autorizadas. Identifica eventos previos y distingue preparación histórica, recepción acreditada y paquete vigente. No atribuyas aceptación retrospectiva; varios receptores pueden coexistir con alcance/corte separado. Propón depuración de vigencia antes de reutilizar instrucciones sustituidas, sin borrar por rutina. Las fuentes completas copiadas son snapshots; verifica origen/corte y cambios en fuente viva. No combines memorias, permisos o decisiones de proyectos. Preparar traspaso o evaluar recepción no autoriza retomar proyectos pausados.
+Contrasta paquetes con fuentes responsables y fechas; distingue ausencia temporal, exclusión decidida y cobertura desconocida. Distingue estado del proyecto, estado del paquete y aceptación; separa acciones recomendadas de autorizadas. Identifica eventos previos y distingue preparación histórica, recepción acreditada y paquete vigente. No atribuyas aceptación retrospectiva; varios receptores pueden coexistir con alcance/corte separado. Propón depuración de vigencia antes de reutilizar instrucciones sustituidas, sin borrar por rutina. Las fuentes completas copiadas para recepción son snapshots; verifica origen/corte y cambios en fuente viva. Si se acuerda un espacio sucesor, establece autoridad y continuidad según el módulo, sin activar dos memorias competidoras. No combines memorias, permisos o decisiones de proyectos. Preparar traspaso o evaluar recepción no autoriza retomar proyectos pausados.
 
 Presenta objeto, cobertura, diferencias, perfil origen/destino, adaptación necesaria, ubicaciones, riesgos concretos, resultado siguiente y criterios propuestos. Consulta solo lo que bloquee el paso. Escritura, transferencia a servicios, instalación, credenciales y pruebas requieren permiso humano de acción/alcance. Completa pasos rutinarios de permisos aplicables ya otorgados sin repetir confirmaciones. Rutas de lectura no son escribibles por inferencia; autorización del coordinador no se extiende a sus proyectos. No sobrescribas originales ni crees archivos de instrucciones por rutina.
 
 Después de autorizar preparación, revisa cada proyecto siguiendo su orden propio y el contrato del módulo: instrucciones y corte vigente completos, decisiones/fundamentos y evidencia necesarios para el objeto; historial pertinente sin cuota exhaustiva. Reutiliza entradas o secciones particulares con propósito, estado real, decisiones y razones, autoridad, resultados/evidencia, dependencias, trabajo parcial, pendientes, próxima acción/condición y recorrido a fuentes únicas. Identifica fuente/corte/localizador y cobertura real de cada afirmación material; fundamentos ausentes permanecen pendientes, no se inventan. No sustituyas originales por síntesis ni crees otra MP por paquete.
 
 Antes de declarar preparado un proyecto/objeto, contrasta su entrada con fuentes esenciales y declara vacíos/efecto; un diagnóstico global o la MP del coordinador no acreditan preparación de todos. Registra por proyecto preparación, acceso efectivo, recepción observada y aceptación aplicable, sin esconder pendientes bajo un estado global. Destino pendiente no impide preparación neutral autorizada; limita solo adaptación/recepción dependientes. Si el receptor no accede a fuentes, delimita exportación/copia autorizada con corte/cobertura y excluye secretos, sin subir todo por defecto. Al cambiar fuentes revisa solo evidencia/derivados afectados.
+
+Si el resultado acordado incluye transferencia y continuidad o evaluación del flujo completo, prepara una entrada receptora integrada que remita al kit accesible y pertinente y a fuentes/instrucciones propias; indique copia o acceso compartido, responsables, rutas, corte/cobertura, permisos y criterios por etapa. El receptor revisa originales, reconstruye contexto, copia solo si está asignado/autorizado y contrasta el destino; adapta referencias preservando el corte recibido. Establece MP/reglas y fuente responsable por materia solo con decisión aplicable de sucesión/coexistencia; conserva origen y pausa. Conduce la próxima unidad habilitada y recuperación desde archivos en otra sesión según alcance, sin depender de parches/chat/evaluador ni ejecutar negocio para probar comprensión. Registra pendientes por etapa; leer o recibir no acredita transferencia/continuidad. Si faltan acceso o permiso, continúa solo lo independiente.
 
 Recepción documental: la IA receptora reconstruye contexto necesario, explica decisiones y fundamentos con localizadores, distingue evidencia/pendientes y justifica próxima acción desde autoridad. Contrasta respuestas con fuentes y criterios por proyecto; repetir una síntesis o decir entendido no comprueba comprensión. Sesión nueva recupera trabajo parcial, permisos y siguiente acción desde archivos. Cierra solo el objeto comprobado y transfiere pendientes; aceptación no retoma ni habilita implementación. No exigir comandos para recepción documental. Pruebas de capacidades: escritura/comandos/configuración/conectores únicamente con alcance autorizado, en entorno sintético delimitado. Registra evidencia y límites separados. Si no puedes probar el destino, declara pendiente. La aceptación del paquete no aprueba otros entregables ni autoriza publicación, operación o retoma.
 ```

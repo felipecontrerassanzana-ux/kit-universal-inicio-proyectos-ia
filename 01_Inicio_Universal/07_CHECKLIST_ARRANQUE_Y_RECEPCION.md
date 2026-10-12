@@ -133,6 +133,18 @@ Contrastar casos MIG-T03/04/08/09 pertinentes y sus criterios; no repetir una ba
 - [ ] Modalidad y acceso identificados con evidencia o ensayo textual limitado; pendientes impresos frente a observaciones actuales separados.
 - [ ] Primera respuesta de prueba nueva sin ayuda esencial, resultados por criterio y asistencia registrada; fallos no borrados, aceptación humana independiente.
 
+### Transferencia y continuidad, cuando sean el objeto acordado
+
+- [ ] Resultado distingue recepción documental de transferencia/continuidad o evaluación completa; criterios y responsables definidos sin imponer traslado a todo proyecto.
+- [ ] Entrada receptora conduce a kit pertinente accesible y fuentes originales, instrucciones y orden propio; no depende de parches, respuestas esperadas o chat previo.
+- [ ] Origen/destino y rutas resueltas, quién copia/contrasta, permiso de lectura/escritura/transferencia y corte comprobados; destino existente no se sobrescribe por rutina.
+- [ ] Conjunto completo respecto del alcance incluye formatos/artefactos/historia y componentes técnicos pertinentes; exclusiones y dependencias tienen efecto explícito.
+- [ ] Copia íntegra contrastada antes de adaptar; cambios y referencias finales comprobados, corte recibido/origen preservados; acceso compartido evita copia innecesaria.
+- [ ] Fuente vigente por materia y transición a espacio sucesor o coexistencia tienen decisión/condición; no dos MP activas competidoras.
+- [ ] Continuidad en destino mantiene forma propia, MP/reglas/índices/fuentes/resultados y próxima unidad habilitada o suspendida, con criterios/permisos.
+- [ ] Si está acordado, trabajo posterior delimitado y recuperación en otra sesión desde archivos comprobados; proyecto pausado no reactiva negocio por un ensayo.
+- [ ] Resultado por etapa/criterio, asistencias, fallos y aceptación aplicable registrados; preparación o recepción no cierran todo el flujo.
+
 ## Continuidad, fuentes y cierre
 
 - [ ] Fuentes primarias, declaraciones humanas y antecedentes históricos/exploratorios separados.

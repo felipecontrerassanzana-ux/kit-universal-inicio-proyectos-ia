@@ -25,6 +25,8 @@ La edición de organización se comprueba con casos de proyecto mínimo, existen
 
 Antes de cerrar una actualización del kit, buscar referencias vigentes a su versión y a las versiones de módulos en toda la documentación registrada, incluidos iniciadores no editados. Contrastar cabecera, cuerpo, bloques copiables e índice; distinguir historia de referencia activa y corregir lo afectado. La tabla de módulos no acredita por sí sola esa conciliación. En documentos generados, comprobar el formato final y preservar los bytes de originales; no afirmar validación en otra IA desde revisión editorial.
 
+Para cambios de continuidad entre espacios, contrastar recepción documental, copia por receptor/coordinación/persona, acceso compartido, destino existente, exclusión esencial, sucesión/coexistencia, pausa y recuperación sin chat. Revisar reglas sobre snapshots frente a fuentes responsables y bloques copiables; no normalizar toda migración como copia ni cerrar flujo completo con evidencia parcial. Casos editoriales son distintos de ensayos observados en destino.
+
 ## Derechos
 
 No añadir una licencia o declarar permisos sobre contribuciones ajenas sin confirmar autoridad. La falta de LICENSE no equivale a dominio público. Antes de una redistribución abierta, resolver los permisos del código y documentación.

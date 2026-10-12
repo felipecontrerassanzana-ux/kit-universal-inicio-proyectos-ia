@@ -62,6 +62,8 @@ Aplicar el [protocolo obligatorio del núcleo 04](../01_Inicio_Universal/04_MEMO
 
 Antes de transición material contrastar corte, fuentes, permisos, resultados y siguiente acción; recorrer también referencias que reproduzcan datos cambiados. Enlaces correctos no demuestran coherencia. Una respuesta a una pregunta necesaria se incorpora al corte autorizado y se continúa lo habilitado; una aclaración lateral no exige otra confirmación. Tras compresión/retoma, recuperar desde fuentes responsables y limitar solo decisiones dependientes. Coordinación conserva estado propio y enlaza MP originales.
 
+Al cambiar de aplicación o ubicación responsable, el método de trabajo sigue siendo el del proyecto. Recepción es una unidad; transferencia y continuidad posteriores requieren su alcance, criterio y autoridad. Si se encargan, revisar fuentes/forma propia, identificar quién copia o usa acceso compartido, origen/destino/corte, responsable por materia y sucesión/coexistencia. Establecer instrucciones y MP en el espacio autorizado, contrastar referencias y siguiente unidad, recuperar desde archivos en otra sesión. Conservar pausa y originales; no activar este recorrido por adoptar el kit. El módulo de migración detalla la rama pertinente, sin sustituir el recorrido común.
+
 ## Activar un iniciador y conducir sus referencias
 
 Un iniciador accesible puede usarse por ruta o copiando su bloque. El encargo humano «lee y aplica este iniciador» activa el mismo procedimiento en ambos casos; pedir solo lectura permite consulta, sin ejecutar por inferencia. La IA debe seguir las referencias y el orden requerido por sí misma, dentro de capacidades y acceso autorizados. No pedir al usuario que repita cada lectura ni considerar un acuse como diagnóstico.
