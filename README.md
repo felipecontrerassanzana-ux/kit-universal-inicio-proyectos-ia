@@ -183,7 +183,7 @@ Si se solicita pausa, registrar trabajo terminado y parcial, límites, pendiente
 - **Biblioteca completa:** mantener el árbol de componentes vigentes y sus rutas relativas. No hace falta incluir respaldos locales.
 - **Paquete seleccionado:** incluir núcleo, módulos elegidos y todas sus dependencias. Adaptar el índice para no apuntar a módulos ausentes y comprobar enlaces.
 
-Actualizar esta biblioteca no actualiza automáticamente proyectos iniciados. La adopción requiere contraste de impactos y comprobación sobre archivos finales. Kit 2.5.25 preparado localmente, MK-043; publicación pendiente. Antecedente 2.5.24 integrado por PR27/28 y relevo MK-042 por PR29. No adopción automática ni transferencia de proyectos.
+Actualizar esta biblioteca no actualiza automáticamente proyectos iniciados. La adopción requiere contraste de impactos y comprobación sobre archivos finales. Kit 2.5.25 publicado e integrado en main por [PR30](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/30), corte bd537218d0e814f418338ff0634b57ad1d0db3d9, 2026-10-12T21:34:37Z, MK-043. Antecedente 2.5.24 integrado por PR27/28 y relevo MK-042 por PR29. No adopción automática ni transferencia de proyectos.
 
 ## Estado, colaboración y derechos
 
@@ -227,4 +227,4 @@ El [módulo opcional](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Pr
 
 ## Estado y versión vigentes de la biblioteca
 
-Corte metodológico vigente: **2.5.25 preparada localmente · 2026-10-12**, MK-043. Refuerzo de entradas, neutralidad y definición no bloqueante de INICIO_PROYECTO.md; ordenación editorial del CHANGELOG. Migración conserva v1.2.1 y criterios 0.5, con referencia al kit actualizada. Publicación pendiente. La [memoria del kit](MEMORIA_PERSISTENTE_KIT.md) registra comprobaciones, permisos y próximos pasos. No acredita flujo real en otra IA.
+Corte metodológico vigente: **2.5.25 publicada e integrada en main · 2026-10-12**, MK-043. Refuerzo de entradas, neutralidad y definición no bloqueante de INICIO_PROYECTO.md; ordenación editorial del CHANGELOG. Migración conserva v1.2.1 y criterios 0.5, con referencia al kit actualizada. Integración comprobada mediante [PR30](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/30), commit bd537218d0e814f418338ff0634b57ad1d0db3d9. La [memoria del kit](MEMORIA_PERSISTENTE_KIT.md) registra comprobaciones, permisos y próximos pasos. No acredita flujo real en otra IA.
