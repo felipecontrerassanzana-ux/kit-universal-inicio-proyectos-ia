@@ -183,7 +183,7 @@ Si se solicita pausa, registrar trabajo terminado y parcial, límites, pendiente
 - **Biblioteca completa:** mantener el árbol de componentes vigentes y sus rutas relativas. No hace falta incluir respaldos locales.
 - **Paquete seleccionado:** incluir núcleo, módulos elegidos y todas sus dependencias. Adaptar el índice para no apuntar a módulos ausentes y comprobar enlaces.
 
-Actualizar esta biblioteca no actualiza automáticamente proyectos iniciados. La adopción requiere contraste de impactos y comprobación sobre archivos finales. Kit 2.5.24 preparado localmente, MK-041; publicación pendiente. Antecedente 2.5.23 integrado mediante PR25 y registro PR26. No hay adopción automática ni transferencia de proyectos.
+Actualizar esta biblioteca no actualiza automáticamente proyectos iniciados. La adopción requiere contraste de impactos y comprobación sobre archivos finales. Kit 2.5.24 publicado e integrado en main por [PR27](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/27), corte 22130fe8b4dc7ddbd6ffb2ebe3712defb5a49f53, 2026-10-12T20:20:03Z, MK-041. Antecedente 2.5.23 integrado mediante PR25 y registro PR26. No hay adopción automática ni transferencia de proyectos.
 
 ## Estado, colaboración y derechos
 
@@ -225,4 +225,4 @@ El [módulo opcional](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Pr
 
 ## Estado y versión vigentes de la biblioteca
 
-Corte metodológico vigente: **2.5.24 preparada localmente · 2026-10-12**, MK-041; módulo Migración y continuidad v1.2.1 y protocolo de criterios0.5. Se refuerzan mandato vigente, inventario completo, permisos por actor y revisión de artefactos antes del inicio. Publicación pendiente; antecedente2.5.23 publicado por PR25/26. La [memoria del kit](MEMORIA_PERSISTENTE_KIT.md) conserva alcance, evidencia y próximos pasos. No acredita migración ejecutada.
+Corte metodológico vigente: **2.5.24 publicada e integrada en main · 2026-10-12**, MK-041; módulo Migración y continuidad v1.2.1 y protocolo de criterios0.5. Se refuerzan mandato vigente, inventario completo, permisos por actor y revisión de artefactos antes del inicio. Integración comprobada mediante [PR27](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/27), commit 22130fe8b4dc7ddbd6ffb2ebe3712defb5a49f53. Antecedente2.5.23 por PR25/26. La [memoria del kit](MEMORIA_PERSISTENTE_KIT.md) conserva alcance, evidencia y próximos pasos. No acredita migración ejecutada.
