@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-10-13 — MK-057 · el mantenimiento del kit adopta la 2.6.0, sin cambio metodológico
+
+Las reglas de mantenimiento del repositorio llevan línea de estado, nombran el bloque de reglas del componente 05 y dejan de exigir en cada sesión las lecturas de la primera. No cambia nada para los proyectos usuarios. Versión 2.6.0 sin cambio.
+
 ## 2026-10-13 — MK-056 · inventario según Git, sin cambio metodológico
 
 La herramienta de inventario suma `--segun-git`: en un proyecto con Git inventaría solo lo que Git no ignora y lista lo que dejó fuera. `/kit-recibir` y `/kit-revisar` la usan siempre; en un proyecto sin Git siguen excluyendo entornos y dependencias a mano. Versión 2.6.0 sin cambio.

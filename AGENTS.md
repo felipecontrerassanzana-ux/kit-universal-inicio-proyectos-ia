@@ -2,13 +2,13 @@
 
 Estas reglas son del mantenimiento de este repositorio. No son la plantilla de reglas para proyectos, que está en `01_Inicio_Universal/05_AGENTS_PLANTILLA.md`. Aquí se mantiene el kit; ningún proyecto usuario se trabaja desde esta carpeta.
 
-Estado: mantenimiento activo. La versión vigente está en `README.md` y el corte, en `Mantenimiento/MEMORIA_PERSISTENTE_KIT.md`.
+Estado: EN_EJECUCION desde 2026-10-12 · decisión: Felipe encargó el mantenimiento a Claude (memoria, «Permisos vigentes») · kit: la versión que declara `README.md`. Detalle en `Mantenimiento/MEMORIA_PERSISTENTE_KIT.md`.
 
 ## Inicio de cada sesión
 
 - Leer el corte vigente de `Mantenimiento/MEMORIA_PERSISTENTE_KIT.md`: dice quién conduce, qué permisos hay y qué sigue.
-- Leer `Mantenimiento/CONTINUIDAD_2026-10-13.md`: qué se quería, qué se hizo y por qué, y cuánto del kit se leyó. Vale mientras la memoria no indique un documento de continuidad más reciente.
-- Leer `Mantenimiento/ROADMAP_KIT.md`, el resumen de `Mantenimiento/CASOS_DE_TRASPASO.md` y el resumen de `Mantenimiento/REVISION_INTEGRAL_2026-10-13.md`.
+- Leer `Mantenimiento/ROADMAP_KIT.md` y el resumen de `Mantenimiento/CASOS_DE_TRASPASO.md`.
+- Para el porqué de una decisión o el detalle de un hallazgo, consultar `Mantenimiento/CONTINUIDAD_2026-10-13.md` y `Mantenimiento/REVISION_INTEGRAL_2026-10-13.md`; no hace falta leerlos en cada sesión.
 - Comprobar Git antes de creer cualquier estado escrito: `git fetch`, `git status` y que la rama principal esté al día con el remoto.
 - El chat no es la fuente de contexto. Tras una compresión o una sesión nueva, releer estos archivos.
 
@@ -24,6 +24,7 @@ Estado: mantenimiento activo. La versión vigente está en `README.md` y el cort
 
 ## Autoridad y permisos
 
+- Las reglas de trabajo del bloque de reglas del componente 05 valen también en este mantenimiento; las de este archivo las complementan.
 - La autoridad es el responsable humano que indica la memoria del kit. Sus permisos vigentes están ahí; no se amplían por inferencia.
 - Una opinión o una pregunta se responde en el chat, sin crear ni modificar archivos.
 - Desde este repositorio no se escribe en proyectos usuarios. Se pueden leer para contrastar lo que el responsable informa de ellos; cada proyecto se modifica en su propia sesión y con sus reglas.
@@ -43,4 +44,4 @@ Estado: mantenimiento activo. La versión vigente está en `README.md` y el cort
 
 - Cada resultado de un comando sobre un proyecto real se anota como caso cuando se conoce.
 - Cada mejora propuesta y no aplicada se anota en el roadmap, con su evidencia.
-- Al cerrar una unidad, actualizar el corte vigente de la memoria del kit y los documentos que repiten el dato.
+- Al cerrar una unidad, actualizar el corte vigente de la memoria del kit y, si cambió el estado, la línea de estado de este archivo. La versión se actualiza en `README.md` y en los documentos que `CONTRIBUTING.md` manda conciliar.

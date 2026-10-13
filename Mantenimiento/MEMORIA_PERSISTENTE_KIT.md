@@ -1,6 +1,6 @@
 # Memoria persistente del mantenimiento del kit
 
-## Corte vigente — 2026-10-13 · MK-047 a MK-056
+## Corte vigente — 2026-10-13 · MK-047 a MK-057
 
 - Versión: kit 2.6.0, módulo de migración 1.3.0 y perfiles de aplicación 0.6. Felipe indicó integrarla el 2026-10-13 después de verla. La versión anterior fue 2.5.27, con Migración 1.2.2 y criterios 0.5. Qué commit o solicitud de revisión corresponde a cada cosa se consulta en Git; desde este corte la memoria no copia esos identificadores.
 - Conducción: Claude, desde Claude Code en el equipo de Felipe, con acceso comprobado a archivos, Git y GitHub. Felipe es la autoridad humana. Codex y OpenCode no participan en este corte.
@@ -22,8 +22,9 @@
 - Hecho en MK-055, versión 2.6.0: un solo bloque de reglas en el componente 05; línea de estado en el archivo de reglas; adopción sin secciones acumuladas; traspasos fuera del núcleo y del manual; módulo de migración con ruta corta y anexo; perfiles de aplicación junto a los adaptadores. Ninguna regla cambia de sentido. No observado en uso. Comandos reinstalados en el equipo de Felipe tras integrarla.
 - Los proyectos que declaran 2.5.27 pueden adoptar la 2.6.0 con `/kit-adoptar`, que solo exige añadir la línea de estado.
 - Hecho en MK-056, a pedido de Felipe antes de recibir PhoenixChapterManager: el inventario acepta `--segun-git` y `/kit-recibir` y `/kit-revisar` la usan. Probado en solo lectura sobre ese proyecto: 59 archivos inventariados en lugar de 17 GB. Su recepción queda como siguiente caso, en su propia ventana.
+- Hecho en MK-057, 2026-10-13: el mantenimiento del kit adopta el kit 2.6.0 con `/kit-adoptar`, por decisión de Felipe escrita en la conversación. Aplicado en `AGENTS.md`: línea de estado, que por excepción aceptada remite la versión al README en vez de escribir el número; reglas del bloque del componente 05; el dato se escribe en dos lugares; lecturas de cada sesión reducidas a este corte, el roadmap y los casos. No adoptado, con motivo: `INICIO_PROYECTO.md`, porque «Inicio de cada sesión» cumple esa función, y la plantilla breve 11, porque las reglas de mantenimiento son propias. Aceptado y pendiente de escribir: reducir este corte y pasar las unidades del día a un apartado histórico, después de que Felipe vea el texto.
 - Pendientes: los del roadmap. Siguiente caso propuesto: recibir PhoenixMultiAgentMethodology.
-- Lectura para retomar: este corte, el documento de continuidad del 2026-10-13, la revisión integral, el roadmap, los casos reales, CONTRIBUTING y el adaptador de Claude Code. Los apartados siguientes son históricos y conservan sus identificadores.
+- Lectura para retomar: este corte, el roadmap y el resumen de los casos reales; el documento de continuidad y la revisión integral, para el porqué. Los apartados siguientes son históricos y conservan sus identificadores.
 
 ## Cortes anteriores — 2026-10-12 · MK-043 a MK-046 (histórico)
 

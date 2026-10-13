@@ -15,6 +15,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-05 | 2026-10-13 | Web Tecno | `/kit-recibir` | Recibido; conducción a Claude Code; sigue pausado |
 | C-06 | 2026-10-13 | Web Tecno | `/kit-adoptar` | Propuesta presentada; aceptación pendiente al anotar |
 | C-07 | 2026-10-13 | Kit Universal, este repositorio | `/kit-revisar` | Revisión escrita; siete preguntas respondidas el mismo día |
+| C-08 | 2026-10-13 | Kit Universal, este repositorio | `/kit-adoptar` | Adoptado 2.6.0 en su propio mantenimiento |
 
 Proyectos recibidos hasta ahora: tres de trece. Todos los casos ocurrieron en sesiones nuevas de Claude Code abiertas sobre la carpeta del proyecto, con el responsable humano escribiendo el comando.
 
@@ -150,6 +151,25 @@ Huecos del comando:
 Resultado: [revisión integral](REVISION_INTEGRAL_2026-10-13.md). El responsable respondió sus siete preguntas con un texto pegado precedido de una frase propia, y la sesión lo tomó como decisión sin pedir otra confirmación.
 
 Cambios en el kit: lote de correcciones MK-054, con la exclusión de entornos en el inventario de `/kit-recibir` y `/kit-revisar`. Los demás huecos del comando quedan en el roadmap.
+
+## C-08 · Kit Universal · `/kit-adoptar`
+
+Contexto: el responsable ejecutó el comando en la ventana del propio kit, recién integrada la versión 2.6.0. Primer uso del comando con esa versión. Caso (b): entrada, reglas y memoria propias, sin versión declarada.
+
+Funcionó:
+
+- Advirtió antes de proponer que la carpeta era la del kit y pidió confirmar que no se buscaba otro proyecto.
+- Comprobó la rama y la sincronía, y presentó una tabla de lo que cumple y lo que falta, con el texto exacto de cada cambio, sin escribir.
+- Encontró en el propio kit los dos problemas que la versión corrige en los proyectos: lecturas de la primera sesión que habían quedado como permanentes y un corte de memoria de unas 25 viñetas.
+- La adopción tocó un archivo de reglas, la memoria y los registros. No añadió una sección por adopción.
+
+Hallazgo:
+
+- La línea de estado de la plantilla pide el número de versión adoptada. En un proyecto que es a la vez el producto, ese número ya vive en otro documento y escribirlo sería un tercer lugar. Se resolvió con una referencia, aceptada por el responsable como excepción. Un proyecto usuario no tiene ese problema.
+
+Límite: es el mismo repositorio que define la regla, con el mismo mantenedor; no prueba que una sesión ajena al kit adopte bien la 2.6.0 desde 2.5.27.
+
+Cambios en el kit: ninguno en el núcleo ni en el comando.
 
 ## Aprendizajes que cruzan varios casos
 
