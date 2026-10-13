@@ -1,6 +1,6 @@
 # Migración y continuidad entre proveedores de IA
 
-Módulo opcional · v1.2.2 · 2026-10-12 · referencia kit 2.5.27; publicación en el [README del kit](../../README.md). MK-045 deja un único procedimiento en el iniciador y añade una herramienta opcional de inventario, sin cambiar reglas. MK-041 refuerza mandato vigente, inventario y permisos por actor antes de recomendar el inicio. Conserva el recorrido completo de MK-040 / v1.2.0 / kit2.5.23 y la recepción documental como alcance válido. Preparación no acredita recepción, transferencia o trabajo posterior.
+Módulo opcional · v1.2.2 · 2026-10-12 · referencia kit 2.5.27; publicación en el [README del kit](../../README.md). MK-045 deja un único procedimiento en el iniciador y añade una herramienta opcional de inventario, sin cambiar reglas. MK-041 refuerza mandato vigente, inventario y permisos por actor antes de recomendar el inicio. Conserva el recorrido completo de MK-040 / v1.2.0 / kit 2.5.23 y la recepción documental como alcance válido. Preparación no acredita recepción, transferencia o trabajo posterior.
 
 ## Activación y relación con el núcleo
 
@@ -264,6 +264,7 @@ Antes de transferir trabajo activo puede proponerse pausa para evitar conflictos
 - Entrada e inventario remiten al corte vigente y conservan historial, sin duplicar fuentes.
 
 Comprobación documental no demuestra recepción real, aceptación humana ni operación de otra aplicación. Véanse [reanudación](../../01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md) y [pausa](../../01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md).
+
 ## Cobertura real de lectura y recepción parcial
 
 Inventario de archivos, acceso a una carpeta y lectura efectiva son evidencias distintas. Para el objeto acordado, reutilizar el registro de cobertura y anotar fuente/corte/localizador, contenido necesario, método de lectura, alcance realmente leído y limitación. No inferir lectura integral desde título, resumen, buscador o salida truncada. Un PDF extraído como texto no acredita composición visual y una planilla sin cálculo comprobado no acredita sus resultados.
@@ -398,7 +399,7 @@ Aplicar [esquema único](../../01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.m
 
 ## Base de conocimiento por aplicación
 
-Consultar [perfiles y fuentes oficiales](BASE_CONOCIMIENTO_PLATAFORMAS.md), corte2026-10-08. «Trabajo con archivos y comandos» describe la capacidad buscada, no el producto Cowork. Núcleo neutral; perfiles por aplicación/modalidad/versión/entorno, independientes del proveedor/modelo. Claude Cowork, Claude Code, Codex, Copilot VS Code, Cursor y OpenCode tienen análisis documental individual; Microsoft Copilot queda condicionado a identificación de producto/capacidades. No se afirma equivalencia instalada.
+Consultar [perfiles y fuentes oficiales](BASE_CONOCIMIENTO_PLATAFORMAS.md), con consulta del 2026-10-08 y el perfil de Claude Code revalidado el 2026-10-12. «Trabajo con archivos y comandos» describe la capacidad buscada, no el producto Cowork. Núcleo neutral; perfiles por aplicación/modalidad/versión/entorno, independientes del proveedor/modelo. Claude Cowork, Claude Code, Codex, Copilot VS Code, Cursor y OpenCode tienen análisis documental individual; Microsoft Copilot queda condicionado a identificación de producto/capacidades. No se afirma equivalencia instalada.
 
 Aplicar protocolo MIG-T01…12 únicamente con criterios y permisos acordados. Instrucciones cargadas, controles técnicos, operación local/remota, persistencia y comprensión requieren evidencia separada. Perfil documentado no es adaptador probado; la incorporación al kit no migra proyectos ni activa conectores/tareas recurrentes.
 
@@ -406,11 +407,11 @@ Aplicar protocolo MIG-T01…12 únicamente con criterios y permisos acordados. I
 
 Por indicación humana se incluye **OpenCode** entre los destinos a evaluar. Es una aplicación/agente que puede conectarse a distintos proveedores de modelos; registrar aplicación y proveedor por separado. No confundir cambio del modelo dentro de OpenCode con cambio de aplicación, ni equipararlo a Cowork.
 
-Consulta oficial2026-10-08: [introducción](https://docs.opencode.ai/docs/) y [instrucciones V2](https://opencode.ai/v2/docs/instructions). La introducción describe interfaces terminal/escritorio/IDE y opciones Windows; la documentaciónV2 presenta reglas de carga/configuración diferentes. No combinar procedimientos entre versiones: identificar versión, modalidad y entorno antes de preparar un adaptador. Revisar descubrimiento de AGENTS.md, herencia de instrucciones, configuración efectiva y permisos. Documentado, no instalado ni probado en esta formulación.
+Consulta oficial 2026-10-08: [introducción](https://docs.opencode.ai/docs/) y [instrucciones V2](https://opencode.ai/v2/docs/instructions). La introducción describe interfaces terminal/escritorio/IDE y opciones Windows; la documentación V2 presenta reglas de carga/configuración diferentes. No combinar procedimientos entre versiones: identificar versión, modalidad y entorno antes de preparar un adaptador. Revisar descubrimiento de AGENTS.md, herencia de instrucciones, configuración efectiva y permisos. Documentado, no instalado ni probado en esta formulación.
 
 ## Fundamentos y límites de investigación
 
-Se reutilizan el componente 06, capacidades, organización/continuidad y acuerdo común. La documentación oficial consultada2026-10-08 aporta ejemplos de mecanismos; no demuestra mejores prácticas universales ni compatibilidad instalada:
+Se reutilizan el componente 06, capacidades, organización/continuidad y acuerdo común. La documentación oficial consultada el 2026-10-08 aporta ejemplos de mecanismos; no demuestra mejores prácticas universales ni compatibilidad instalada:
 
 - [Memoria e instrucciones de Claude Code](https://code.claude.com/docs/en/memory), secciones CLAUDE.md vs auto memory / imports / AGENTS.md: instrucciones y memoria automática distintas, carga dependiente del mecanismo. Verificar versión/configuración antes de adaptar; no copiar límites numéricos como regla neutral.
 - [Proyectos de Claude](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects), conocimiento e instrucciones de proyecto: modalidad distinta del trabajo local. Documentación no acredita lectura de todas las fuentes en una recepción concreta.

@@ -17,7 +17,7 @@ Mejorar métodos y recursos neutrales. No incorporar nombres, información, deci
 
 Comprobar enlaces relativos, bloques Markdown, separación de estados y ausencia de dependencias de otros proyectos. Para scripts, conservar requisitos de plataforma, hacer análisis estático y ejecutar pruebas proporcionales en entorno controlado y autorizado. Documentar resultados y límites; no presentar simulación como operación real. Para cambios del flujo común comprobar bloques copiables, primera persistencia, transiciones y recuperación, incluidos documentos no editados que reproduzcan datos cambiados. Usar casos pertinentes del checklist 07, separando resultados esperados de conducta realmente observada.
 
-Si cambia el código Windows, actualizar huellas tras probar la versión nueva; no modificar hashes solo para ocultar discrepancias. Las reglas de bytes/BOM deben conservarse. No subir logs, temporales, secretos ni Historico.
+Si cambia un comando en `04_Recursos_Reutilizables/Adaptadores/Claude_Code/skills/`, ejecutar `instalar.py` para actualizar la copia instalada, y sus pruebas. Si cambia el código Windows, actualizar huellas tras probar la versión nueva; no modificar hashes solo para ocultar discrepancias. Las reglas de bytes/BOM deben conservarse. No subir logs, temporales ni secretos.
 
 Antes de cerrar una modificación, aplicar el control nuclear 04: contrastar requisitos afectados con artefactos finales y evidencia localizada en el registro existente. Incluir documentos no editados que reproduzcan datos cambiados, organización declarada frente a real y bloques entregables frente a controles reservados. No declarar coherencia global a partir de enlaces, huellas o revisión de una parte; corregir y revalidar o delimitar pendientes.
 

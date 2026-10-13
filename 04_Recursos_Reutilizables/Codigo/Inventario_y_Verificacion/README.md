@@ -1,6 +1,6 @@
 # Inventario y verificación para traspasos
 
-Recurso opcional. Automatiza tres controles que el [módulo de migración](../../../03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md) pide hacer antes y después de una copia: inventariar todo el proyecto original, comprobar que cada archivo tenga tratamiento explícito y contrastar origen y destino por contenido. La metodología no depende de este script; los mismos controles pueden hacerse a mano.
+Recurso opcional. Automatiza tres controles que el [módulo de migración](../../../03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md) pide hacer antes y después de una copia: inventariar todo el proyecto original, comprobar que cada archivo tenga tratamiento explícito y contrastar origen y destino por contenido. Los comandos `/kit-recibir` y `/kit-revisar` del adaptador de Claude Code usan además su inventario como primer paso, sin pasar por ese módulo. La metodología no depende de este script; los mismos controles pueden hacerse a mano.
 
 Requiere Python 3.9 o posterior, sin dependencias externas. Funciona en Windows, macOS y Linux.
 
@@ -24,7 +24,7 @@ python inventario_traspaso.py comparar RUTA/inventario.tsv RUTA_DESTINO --solo-i
 3. **`tratamiento`** comprueba que ninguna fila quede sin valor y cuenta cada categoría. Termina con código 1 si falta un tratamiento, hay un valor no reconocido o una exclusión sin motivo. Las filas `pendiente` son válidas, pero se informan: el conjunto todavía no está decidido.
 4. **`comparar`** contrasta dos carpetas, o un inventario guardado contra una carpeta, por ruta, tamaño y SHA-256. Informa lo que está solo en un lado y lo que difiere. Con `--solo-incluidos` espera en el destino únicamente las filas `incluido` y avisa si aparece algún archivo que no lo estaba. Termina con código 0 sin diferencias y 1 con diferencias.
 
-Opciones de `inventariar`: `--excluir PATRON` agrega exclusiones por nombre o ruta y se puede repetir; `--previo inventario_anterior.tsv` conserva el tratamiento ya asignado al volver a inventariar e informa cuántos de esos archivos cambiaron de contenido; `--sobrescribir` permite reemplazar un inventario existente.
+Opciones de `inventariar`: `--excluir PATRON` agrega exclusiones por nombre o ruta y se puede repetir, y conviene usarlo para entornos virtuales, dependencias instaladas y perfiles de aplicación, porque el inventario calcula la huella de cada archivo sin límite de tamaño; `--previo inventario_anterior.tsv` conserva el tratamiento ya asignado al volver a inventariar e informa cuántos de esos archivos cambiaron de contenido; `--sobrescribir` permite reemplazar un inventario existente.
 
 Los errores de uso terminan con código 2 y no escriben nada.
 

@@ -1,6 +1,6 @@
 # Base de conocimiento: aplicaciones de trabajo con archivos y comandos
 
-v0.5 · 2026-10-12 · referencia kit 2.5.27; criterios conservados desde 2.5.24; perfiles provisionales conservan consulta 2026-10-08, sin nueva investigación ni prueba instalada, salvo P-02, revalidado el 2026-10-12 sobre su fuente. Aplicación, proveedor/modelo, versión, modalidad, sistema operativo y configuración son campos independientes. No catálogo comercial exhaustivo ni certificación de compatibilidad. Ninguna aplicación de destino fue instalada/probada durante este levantamiento.
+v0.5 · 2026-10-12 · referencia kit 2.5.27; criterios conservados desde 2.5.24; perfiles provisionales conservan consulta 2026-10-08, sin nueva investigación ni prueba instalada, salvo P-02, revalidado el 2026-10-12 sobre su fuente. Aplicación, proveedor/modelo, versión, modalidad, sistema operativo y configuración son campos independientes. No catálogo comercial exhaustivo ni certificación de compatibilidad. Ninguna aplicación de destino fue instalada/probada durante este levantamiento, salvo Claude Code, cuyo perfil P-02 registra lo observado después.
 
 «Trabajo sobre el equipo» significa, para este módulo, acceso autorizado a carpetas, lectura/escritura de archivos y ejecución de comandos. No significa necesariamente ejecución de código directamente en Windows: el agente puede usar WSL, contenedor o entorno remoto con acceso mediado a archivos. Un chat o aplicación de escritorio por sí solos no acreditan esos tres requisitos.
 
@@ -66,7 +66,9 @@ El estado, las decisiones y los pendientes de este proyecto se escriben en la me
 
 OBSERVADO 2026-10-12, versión 2.1.296 en Windows, carpetas sintéticas y sesiones no interactivas: `AGENTS.md` sin `CLAUDE.md` cargó solo desde la segunda sesión posterior a la actualización, no en la primera; `CLAUDE.md` con `@AGENTS.md` cargó las reglas; la regla de pausa rechazó crear y editar archivos y permitió leer. En un proyecto real, línea de comandos y extensión de VS Code cargaron `AGENTS.md` directamente.
 
-PENDIENTE: carga y comandos en sesión interactiva sobre un proyecto real, ejecución en WSL, reglas que prevalecen entre archivos, límites de edición/comandos/red y lectura por capas. Documentación no acredita entorno instalado ni prueba de aceptación.
+OBSERVADO después, en sesiones interactivas sobre proyectos reales con la extensión de VS Code: carga de reglas y uso de los comandos de recepción, adopción, retoma y revisión.
+
+PENDIENTE: ejecución en WSL, reglas que prevalecen entre archivos, límites de edición/comandos/red y lectura por capas. Documentación no acredita entorno instalado ni prueba de aceptación.
 
 ## P-03 — Codex / agente OpenAI en escritorio
 
@@ -111,7 +113,7 @@ PENDIENTE: identificar producto concreto, modo de acciones, plan y capacidades d
 | Perfil | Instrucciones documentadas | Archivos/comandos documentados | Validación instalada |
 |---|---|---|---|
 | Cowork | Global/carpeta F01 | Acceso mediado y ejecución remota F01 | No realizada |
-| Claude Code | Memoria/reglas F02 | Alcance a contrastar con instalación F03 | No realizada |
+| Claude Code | Memoria/reglas F02 | Alcance a contrastar con instalación F03 | Carga de reglas, comandos y regla de pausa observados; ver P-02 |
 | Codex escritorio | AGENTS F04 | Entorno agente/terminal F06 | No realizada para migración |
 | Copilot VS Code | Matriz F07 | Agente/terminal F08/09 | No realizada |
 | Cursor | Rules/AGENTS F10 | Agente/terminal F12 | No realizada |
