@@ -1,0 +1,47 @@
+# Adaptador para Claude Code
+
+Recurso opcional. Reúne lo específico de Claude Code para trabajar con proyectos que siguen el kit: comandos para iniciar, adoptar, recibir, retomar, pausar y cerrar sesión, y un bloqueo técnico de escritura para proyectos pausados. Las reglas siguen estando en el núcleo; aquí no hay reglas nuevas.
+
+El mecanismo de carga de instrucciones y el adaptador `CLAUDE.md` están descritos en el [perfil P-02](../../../03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/BASE_CONOCIMIENTO_PLATAFORMAS.md).
+
+## Comandos
+
+| Comando | Cuándo usarlo | Qué hace |
+|---|---|---|
+| `/kit-iniciar [propósito]` | Carpeta de un proyecto nuevo | Aplica el iniciador 00: etapa 0 si falta propósito, diagnóstico sin escribir |
+| `/kit-adoptar [contexto]` | Proyecto existente que no sigue el kit | Propone entrada, reglas y memoria sin mover nada; escribe solo tras aceptación |
+| `/kit-recibir` | Proyecto del kit que conducía otra aplicación | Inventario, lectura, informe de recepción y, tras aceptación, nota de sucesión |
+| `/kit-retomar [encargo]` | Inicio de una sesión en un proyecto ya recibido | Lee entrada y memoria, compara con los archivos, respeta la pausa e informa |
+| `/kit-pausar [motivo]` | El responsable decide pausar | Acta de pausa, memoria al día y, si se acepta, bloqueo de escritura |
+| `/kit-cierre` | Fin de una sesión con cambios | Actualiza la memoria persistente y propone o hace el commit |
+
+Ninguno se activa solo: se ejecutan únicamente cuando el usuario los escribe. Cada uno ocupa pocas líneas y lee del kit solo el documento que necesita.
+
+## Instalación
+
+```text
+python instalar.py
+```
+
+Copia los comandos a la carpeta personal de skills de Claude Code (`~/.claude/skills/`), de modo que estén disponibles en cualquier proyecto del equipo, y escribe en ellos la ubicación real del kit. Opciones: `--simular` muestra lo que haría sin escribir; `--desinstalar` los retira; `--destino` y `--kit` cambian las carpetas.
+
+El instalador solo reemplaza o retira comandos que llevan la marca de este adaptador. Si ya existe una skill ajena con el mismo nombre, la deja intacta y lo informa. Si el kit se mueve a otra carpeta, hay que volver a ejecutarlo. Claude Code detecta los comandos nuevos sin reiniciar; si la carpeta de skills no existía al abrir la sesión, usar `/reload-skills`.
+
+## Bloqueo de escritura durante una pausa
+
+[pausa.settings.json](pausa.settings.json) contiene una regla que deniega a Claude Code editar o crear archivos en la carpeta del proyecto. Se copia como `.claude/settings.json` dentro del proyecto pausado; si ese archivo ya existe, se agrega la regla a su lista `deny`.
+
+- Refuerza la pausa, no la reemplaza: el acta y la indicación humana siguen siendo el registro de la pausa.
+- Se retira a mano, borrando la regla o el archivo. Claude Code no puede quitarla, porque la regla también cubre ese archivo. Retirarla es parte de la retoma.
+- Cubre las herramientas de edición de Claude Code y las redirecciones de comandos que reconoce. No impide que un script escriba por su cuenta ni afecta a otras aplicaciones.
+- Para una revisión excepcional autorizada durante la pausa, el responsable retira la regla, se hace el ajuste y se vuelve a colocar.
+
+## Comprobado y no comprobado
+
+Observado el 2026-10-12 con Claude Code 2.1.296 en Windows, en carpetas de prueba sintéticas y sesiones no interactivas:
+
+- Un `AGENTS.md` sin ningún `CLAUDE.md` se cargó solo. En la primera sesión posterior a actualizar desde una versión antigua no se cargó; desde la segunda sí, como advierte la documentación.
+- Un `CLAUDE.md` con la línea `@AGENTS.md` cargó las reglas.
+- Con la regla de pausa, crear un archivo y editar otro fueron rechazados y los archivos no cambiaron; la lectura siguió funcionando.
+
+No observado: los seis comandos ejecutados por un usuario en una sesión interactiva sobre un proyecto real. El instalador tiene seis pruebas automáticas en `pruebas/`, incluida la comprobación de que todas las rutas escritas en los comandos existen.

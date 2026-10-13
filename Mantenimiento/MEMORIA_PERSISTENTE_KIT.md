@@ -1,8 +1,8 @@
 # Memoria persistente del mantenimiento del kit
 
-## Corte vigente — 2026-10-12 · MK-045
+## Corte vigente — 2026-10-12 · MK-046
 
-Unidad MK-045: kit 2.5.26 y Migración 1.2.2, preparados en la rama `herramienta-y-recorrido-2.5.26`; detalle en el último apartado. La integración se comprueba en Git y en su solicitud de revisión, no en esta prosa. Antecedente: main dcedef1 (PR33, cierre de MK-044) y 23190b2 (PR32 MERGED, MK-044: registro del recorrido de la prueba de continuidad, sin cambio de versión). Kit 2.5.25 publicado e integrado por PR30, corte bd537218d0e814f418338ff0634b57ad1d0db3d9, 2026-10-12T21:34:37Z; Migración 1.2.1 y criterios 0.5 conservados. Base main 231cdb321c0d5258b29b100a096244f6212d8869 (PR29); rama consolidacion-claude-2.5.25 integrada y registro posterior registro-integracion-2.5.25. Antecedente metodológico 2.5.24 por PR27/28. Sin tag/release ni adopción automática en consumidores.
+Unidad MK-046: kit 2.5.27, en la rama `adaptacion-claude-code-2.5.27`, que contiene también MK-045; detalle en el último apartado. Unidad MK-045: kit 2.5.26 y Migración 1.2.2, en la rama `herramienta-y-recorrido-2.5.26`. La integración se comprueba en Git y en su solicitud de revisión, no en esta prosa. Antecedente: main dcedef1 (PR33, cierre de MK-044) y 23190b2 (PR32 MERGED, MK-044: registro del recorrido de la prueba de continuidad, sin cambio de versión). Kit 2.5.25 publicado e integrado por PR30, corte bd537218d0e814f418338ff0634b57ad1d0db3d9, 2026-10-12T21:34:37Z; Migración 1.2.1 y criterios 0.5 conservados. Base main 231cdb321c0d5258b29b100a096244f6212d8869 (PR29); rama consolidacion-claude-2.5.25 integrada y registro posterior registro-integracion-2.5.25. Antecedente metodológico 2.5.24 por PR27/28. Sin tag/release ni adopción automática en consumidores.
 
 ## Encargo, turnos y permisos
 
@@ -81,3 +81,13 @@ Turno de Codex concluido al entregar. Claude continúa desde este corte, sin rei
 - Observado en este equipo: `claude --version` informa 2.1.243, anterior a 2.1.277, y no hay `CLAUDE.md` en las carpetas superiores a los proyectos. La versión de la extensión del editor no se comprobó. Con ese dato, cada proyecto necesita el adaptador mientras no se actualice la aplicación. No se creó ningún `CLAUDE.md` en proyectos consumidores.
 - Efecto fuera del kit: los documentos de `Claude/Revision Kit Universal IA` nombran los tres registros en la raíz; son antecedentes fechados y no se modifican.
 - Siguiente acción propuesta: traspaso real de MultiAI con los 28 archivos, usando la herramienta para el inventario con tratamiento y el contraste final. Requiere que Felipe autorice la copia y el destino, y que decida el tratamiento de `TRASPASO_TOTAL_IA.md`. Después, con lo observado, deduplicar reglas y dividir el módulo de migración.
+
+## Turno de Claude · MK-046 · reglas breves y adaptador para Claude Code (2026-10-12)
+
+- Autoridad: tras conversar qué más convenía adaptar para trabajar con Claude Code, Felipe indicó «iniciemos los ajustes». La solicitud de revisión de MK-045 seguía abierta: la aplicación impidió a Claude integrarla por sí mismo, y la integración queda en manos de Felipe.
+- Hecho en el kit: plantilla 11 con las reglas del componente 05 resumidas; adaptador en `04_Recursos_Reutilizables/Adaptadores/Claude_Code/` con seis comandos, instalador y regla de bloqueo para pausas; frase neutral en el componente 08 sobre el refuerzo técnico; perfil P-02 con lo observado; índices, manual y versiones conciliados.
+- Hecho fuera del kit, en el equipo de Felipe: línea de comandos de Claude Code actualizada de 2.1.243 a 2.1.296, con lo que `AGENTS.md` carga directamente; la extensión del editor ya estaba en 2.1.296. Comandos del kit instalados en su carpeta personal de skills.
+- Observado en carpetas sintéticas, sesiones no interactivas: carga directa de `AGENTS.md` (no en la primera sesión tras actualizar, sí desde la segunda), carga por importación desde `CLAUDE.md` y rechazo de escritura con la regla de pausa.
+- Con esto, los proyectos que ya tienen `AGENTS.md` no necesitan `CLAUDE.md` en este equipo. Sigue descartado un `CLAUDE.md` en la carpeta que contiene los proyectos.
+- No hecho: ningún comando usado todavía en sesión interactiva sobre un proyecto real; ningún archivo escrito en proyectos consumidores. M-01 y M-02 siguen abiertos: la plantilla breve es un derivado del componente 05, no su deduplicación.
+- Siguiente acción propuesta: abrir Claude Code en la carpeta de MultiAI y ejecutar `/kit-recibir`. Es la primera prueba real del recorrido y de los comandos.

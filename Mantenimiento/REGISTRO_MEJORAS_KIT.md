@@ -744,3 +744,19 @@ Contraste de contenido del iniciador: cada instrucción de los ocho pasos anteri
 Comprobación: 9 pruebas de la herramienta, 8 correctas y 1 omitida por falta de permiso del sistema para crear enlaces simbólicos; 61 Markdown y 288 destinos locales sin roturas; bloques equilibrados; sin BOM. Búsqueda de referencias activas a la versión anterior en toda la documentación registrada. Ejecución de solo lectura sobre un proyecto real con 28 archivos y contraste con su copia parcial: 13 idénticos, 15 ausentes en la copia, 3 propios de la copia.
 
 Límites: no se observó a ninguna IA usando el iniciador nuevo. El adaptador de Claude Code se formuló desde la documentación oficial consultada el 2026-10-12; su carga en una sesión nueva sobre un proyecto real no se observó. No hay copia, recepción ni aceptación. M-01 y M-02 permanecen abiertos; M-03 queda tratado en parte. Kit 2.5.26 y Migración 1.2.2; criterios 0.5 sin cambio. Estado: preparado y comprobado localmente; integración a indicación humana.
+
+## MK-046 — reglas breves y adaptador para Claude Code · 2026-10-12
+
+Origen: decisión del responsable humano de adoptar el kit con Claude Code en adelante y habilitación «iniciemos los ajustes». Formulado desde la documentación oficial consultada ese día y contrastado con sesiones de prueba.
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El `AGENTS.md` que produce el componente 05 ronda los 18 KB y se carga en cada sesión; la documentación de la aplicación advierte que los archivos largos se siguen peor | Componente 05 | No había una forma corta que conservara todas las reglas | Plantilla breve derivada, una línea por regla, con remisión al 05 | Plantilla 11, nota en 05 |
+| Iniciar, retomar, pausar o cerrar exigía pegar bloques o pedir la lectura de un archivo | Iniciador 00, componentes 06 y 08 | La activación dependía de que el usuario recordara el texto | Seis comandos que remiten al núcleo y un instalador que escribe la ruta real del kit | `Adaptadores/Claude_Code/` |
+| La pausa era solo texto: nada impedía técnicamente escribir | Componente 08; advertencia del módulo de que un prompt no impide acciones | Sin refuerzo técnico disponible | Regla `deny` de edición para el proyecto pausado, con sus límites declarados; 08 la admite de forma neutral | `pausa.settings.json`, 08, perfil P-02 |
+
+Contraste de la plantilla breve con el componente 05: cada regla de «Reglas obligatorias», «Primera respuesta», «Continuidad y autoridad», «Organización» y «Control de colaboración» tiene su línea; las reglas de recepción nueva y de selección de módulos, que no aplican en cada sesión, quedan solo en el 05 y en el iniciador.
+
+Comprobación: seis pruebas del instalador, incluida la existencia de todas las rutas que escribe; seis comandos instalados en el equipo; enlaces locales de toda la documentación sin roturas. Observación directa de carga de `AGENTS.md`, de importación desde `CLAUDE.md` y del rechazo de escritura con la regla de pausa, en Claude Code 2.1.296 sobre carpetas sintéticas.
+
+Límites: los comandos no se ejecutaron en sesión interactiva sobre un proyecto real. La regla de pausa no cubre scripts que escriben por su cuenta ni otras aplicaciones. Kit 2.5.27; Migración 1.2.2 y criterios 0.5 sin cambio. Estado: preparado y comprobado localmente; integración a indicación humana.

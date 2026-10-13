@@ -1,0 +1,83 @@
+"""Pruebas del instalador sobre una carpeta de skills temporal."""
+
+from __future__ import annotations
+
+import contextlib
+import io
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+import instalar  # noqa: E402
+
+
+def ejecutar(*argumentos: str) -> tuple[int, str]:
+    salida = io.StringIO()
+    with contextlib.redirect_stdout(salida), contextlib.redirect_stderr(salida):
+        codigo = instalar.main(list(argumentos))
+    return codigo, salida.getvalue()
+
+
+class PruebasInstalador(unittest.TestCase):
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.destino = Path(self._tmp.name) / "skills"
+
+    def tearDown(self) -> None:
+        self._tmp.cleanup()
+
+    def test_instala_todas_y_sustituye_la_ruta(self) -> None:
+        codigo, texto = ejecutar("--destino", str(self.destino))
+        self.assertEqual(codigo, 0, texto)
+        nombres = [p.name for p in instalar.skills_del_kit()]
+        self.assertGreaterEqual(len(nombres), 6)
+        for nombre in nombres:
+            contenido = (self.destino / nombre / "SKILL.md").read_text(encoding="utf-8")
+            self.assertNotIn(instalar.MARCADOR_RUTA, contenido)
+            self.assertIn(instalar.MARCA, contenido)
+            self.assertTrue(contenido.startswith("---\nname: " + nombre + "\n"))
+
+    def test_las_rutas_instaladas_existen(self) -> None:
+        import re
+
+        ejecutar("--destino", str(self.destino))
+        raiz = instalar.RAIZ_KIT.as_posix()
+        for nombre in (p.name for p in instalar.skills_del_kit()):
+            contenido = (self.destino / nombre / "SKILL.md").read_text(encoding="utf-8")
+            for ruta in re.findall(re.escape(raiz) + r"[^`\"\s]*", contenido):
+                self.assertTrue(Path(ruta).exists(), f"{nombre}: no existe {ruta}")
+
+    def test_simular_no_escribe(self) -> None:
+        codigo, _ = ejecutar("--destino", str(self.destino), "--simular")
+        self.assertEqual(codigo, 0)
+        self.assertFalse(self.destino.exists())
+
+    def test_no_pisa_una_skill_ajena(self) -> None:
+        ajena = self.destino / "kit-cierre" / "SKILL.md"
+        ajena.parent.mkdir(parents=True)
+        ajena.write_text("---\nname: kit-cierre\n---\nmía\n", encoding="utf-8")
+        codigo, texto = ejecutar("--destino", str(self.destino))
+        self.assertEqual(codigo, 1)
+        self.assertIn("OMITIDO", texto)
+        self.assertEqual(ajena.read_text(encoding="utf-8"), "---\nname: kit-cierre\n---\nmía\n")
+
+    def test_desinstalar_retira_solo_las_del_kit(self) -> None:
+        ejecutar("--destino", str(self.destino))
+        otra = self.destino / "otra" / "SKILL.md"
+        otra.parent.mkdir(parents=True)
+        otra.write_text("x", encoding="utf-8")
+        codigo, _ = ejecutar("--destino", str(self.destino), "--desinstalar")
+        self.assertEqual(codigo, 0)
+        self.assertTrue(otra.exists())
+        self.assertFalse((self.destino / "kit-cierre").exists())
+
+    def test_kit_invalido_se_rechaza(self) -> None:
+        codigo, _ = ejecutar("--destino", str(self.destino), "--kit", str(self._tmp.name))
+        self.assertEqual(codigo, 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

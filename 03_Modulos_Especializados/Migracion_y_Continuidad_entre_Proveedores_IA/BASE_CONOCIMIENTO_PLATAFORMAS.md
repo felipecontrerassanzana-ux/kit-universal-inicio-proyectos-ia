@@ -1,6 +1,6 @@
 # Base de conocimiento: aplicaciones de trabajo con archivos y comandos
 
-v0.5 · 2026-10-12 · referencia kit 2.5.26; criterios conservados desde 2.5.24; perfiles provisionales conservan consulta 2026-10-08, sin nueva investigación ni prueba instalada, salvo P-02, revalidado el 2026-10-12 sobre su fuente. Aplicación, proveedor/modelo, versión, modalidad, sistema operativo y configuración son campos independientes. No catálogo comercial exhaustivo ni certificación de compatibilidad. Ninguna aplicación de destino fue instalada/probada durante este levantamiento.
+v0.5 · 2026-10-12 · referencia kit 2.5.27; criterios conservados desde 2.5.24; perfiles provisionales conservan consulta 2026-10-08, sin nueva investigación ni prueba instalada, salvo P-02, revalidado el 2026-10-12 sobre su fuente. Aplicación, proveedor/modelo, versión, modalidad, sistema operativo y configuración son campos independientes. No catálogo comercial exhaustivo ni certificación de compatibilidad. Ninguna aplicación de destino fue instalada/probada durante este levantamiento.
 
 «Trabajo sobre el equipo» significa, para este módulo, acceso autorizado a carpetas, lectura/escritura de archivos y ejecución de comandos. No significa necesariamente ejecución de código directamente en Windows: el agente puede usar WSL, contenedor o entorno remoto con acceso mediado a archivos. Un chat o aplicación de escritorio por sí solos no acreditan esos tres requisitos.
 
@@ -59,8 +59,13 @@ El estado, las decisiones y los pendientes de este proyecto se escriben en la me
 - Un `CLAUDE.md` que solo dice con palabras «lee AGENTS.md» no carga las reglas: usar la importación.
 - No colocar un `CLAUDE.md` en una carpeta que contiene varios proyectos si alguno depende de la lectura directa de `AGENTS.md`: su presencia la desactiva en todos los que están debajo.
 - Comprobar la carga con `/memory`, que lista los archivos de instrucciones leídos; un `AGENTS.md` leído directamente aparece ahí desde la versión 2.1.280.
+- La versión se comprueba por cada forma de uso: la línea de comandos y la extensión del editor se actualizan por separado y pueden diferir.
+- Si `AGENTS.md` se carga en cada sesión, preferir la plantilla breve de reglas para que el archivo sea corto.
+- Comandos, instalador y bloqueo de escritura para pausas: [adaptador para Claude Code](../../04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md). El bloqueo usa una regla `deny` de edición en `.claude/settings.json` del proyecto; cubre las herramientas de edición de la aplicación, no los scripts que escriben por su cuenta.
 
-PENDIENTE: carga observada en una sesión nueva sobre un proyecto real, ejecución Windows/WSL, reglas que prevalecen entre archivos, límites de edición/comandos/red y lectura por capas. Documentación no acredita entorno instalado ni prueba de aceptación.
+OBSERVADO 2026-10-12, versión 2.1.296 en Windows, carpetas sintéticas y sesiones no interactivas: `AGENTS.md` sin `CLAUDE.md` cargó solo desde la segunda sesión posterior a la actualización, no en la primera; `CLAUDE.md` con `@AGENTS.md` cargó las reglas; la regla de pausa rechazó crear y editar archivos y permitió leer.
+
+PENDIENTE: carga y comandos en sesión interactiva sobre un proyecto real, ejecución en WSL, reglas que prevalecen entre archivos, límites de edición/comandos/red y lectura por capas. Documentación no acredita entorno instalado ni prueba de aceptación.
 
 ## P-03 — Codex / agente OpenAI en escritorio
 

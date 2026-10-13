@@ -1,0 +1,15 @@
+---
+name: kit-pausar
+description: Pausa el proyecto de la carpeta actual según el protocolo del Kit Universal y deja preparada la retoma.
+disable-model-invocation: true
+argument-hint: "[motivo de la pausa]"
+---
+<!-- kit-universal:adaptador-claude-code -->
+
+El usuario indica pausar el proyecto de la carpeta de trabajo actual. Motivo declarado (vacío si no lo indicó): $ARGUMENTS
+
+1. Lee `{{RUTA_DEL_KIT}}/01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md` y aplica su revisión previa.
+2. Registra el acta de pausa en la ubicación de gobierno del proyecto y actualiza memoria persistente, entrada y roadmap: estado PAUSADO, trabajo concluido y a medias con su ubicación exacta, pendientes y primera acción propuesta para la retoma, sin ejecutarla.
+3. Si el proyecto tiene Git, propone el commit de ese corte.
+4. Ofrece el bloqueo técnico de escritura: copiar `{{RUTA_DEL_KIT}}/04_Recursos_Reutilizables/Adaptadores/Claude_Code/pausa.settings.json` como `.claude/settings.json` del proyecto, o fusionar su regla si ese archivo ya existe. Hazlo en último lugar, porque después Claude Code ya no podrá editar archivos de la carpeta. Explica que se retira borrando esa regla a mano y que no impide escrituras hechas por scripts.
+5. Informa el estado final y dónde queda la ruta de retoma. No pidas retomar.

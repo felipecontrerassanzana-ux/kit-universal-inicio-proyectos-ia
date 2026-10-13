@@ -1,0 +1,16 @@
+---
+name: kit-iniciar
+description: Inicia un proyecto nuevo con el Kit Universal de Inicio de Proyectos con IA en la carpeta de trabajo actual.
+disable-model-invocation: true
+argument-hint: "[propósito del proyecto, si ya se conoce]"
+---
+<!-- kit-universal:adaptador-claude-code -->
+
+Encargo: recepción nueva de un proyecto en la carpeta de trabajo actual.
+Kit de referencia, solo lectura: `{{RUTA_DEL_KIT}}`
+Propósito declarado por el usuario (vacío si no lo indicó): $ARGUMENTS
+
+1. Lee íntegramente `{{RUTA_DEL_KIT}}/00_INICIADOR_PARA_ORQUESTADOR.md` y aplica su bloque «Texto listo para copiar» con estos datos: encargo RECEPCION NUEVA, proyecto en la carpeta de trabajo actual y kit en la ruta indicada arriba.
+2. Si el propósito está vacío y la carpeta no lo aclara, aplica la etapa 0: comprueba brevemente la carpeta, pregunta qué es el proyecto, para quién y qué se quiere lograr primero, y espera la respuesta.
+3. No escribas en la carpeta hasta presentar el diagnóstico y recibir la indicación correspondiente.
+4. Cuando se autorice la documentación, crea `AGENTS.md` con la plantilla breve `{{RUTA_DEL_KIT}}/04_Recursos_Reutilizables/Plantillas/11_AGENTS_BREVE.md`. Decide si hace falta un `CLAUDE.md` según el perfil P-02 de `{{RUTA_DEL_KIT}}/03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/BASE_CONOCIMIENTO_PLATAFORMAS.md`.

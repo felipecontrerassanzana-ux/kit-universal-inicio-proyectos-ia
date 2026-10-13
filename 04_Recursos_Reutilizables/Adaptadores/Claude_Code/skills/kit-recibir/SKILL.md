@@ -1,0 +1,17 @@
+---
+name: kit-recibir
+description: Recibe en Claude Code un proyecto del kit que hasta ahora condujo otra aplicación de IA, en el lugar y sin copiarlo.
+disable-model-invocation: true
+---
+<!-- kit-universal:adaptador-claude-code -->
+
+Encargo: recepción, en la carpeta de trabajo actual, de un proyecto que ya sigue el kit y que conducía otra aplicación de IA. No es retoma de negocio ni implementación.
+Kit de referencia, solo lectura: `{{RUTA_DEL_KIT}}`
+
+Hasta el paso 4 trabaja en solo lectura.
+
+1. Inventario: ejecuta `python "{{RUTA_DEL_KIT}}/04_Recursos_Reutilizables/Codigo/Inventario_y_Verificacion/inventario_traspaso.py" inventariar . --salida RUTA`, con RUTA en una carpeta temporal fuera del proyecto. Informa cuántos archivos hay y cuáles no vas a leer, con el motivo.
+2. Lectura: sigue el orden de `INICIO_PROYECTO.md` y `AGENTS.md`. Lee íntegro el corte vigente de la memoria persistente y las decisiones que condicionan el siguiente trabajo.
+3. Informe de recepción en el chat, con el archivo y la sección de cada afirmación: propósito y a quién sirve; estado, incluida cualquier pausa; qué está autorizado y qué no; trabajo concluido y a medias; siguiente acción y su condición; contradicciones entre documentos; qué no pudiste leer.
+4. Espera la aceptación del usuario. Si señala errores, corrige el informe desde las fuentes y vuelve a presentarlo.
+5. Tras la aceptación, y solo entonces: registra en la memoria persistente del proyecto la fecha, que la conducción pasa a Claude Code y que la pausa, si existe, se conserva. Crea `CLAUDE.md` únicamente si el perfil P-02 de `{{RUTA_DEL_KIT}}/03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/BASE_CONOCIMIENTO_PLATAFORMAS.md` lo indica para la versión instalada.

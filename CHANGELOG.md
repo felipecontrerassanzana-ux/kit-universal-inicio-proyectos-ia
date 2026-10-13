@@ -1,5 +1,13 @@
 # Cambios del kit
 
+## 2026-10-12 — v2.5.27 — reglas breves y adaptador para Claude Code
+
+Qué cambia. Nueva [plantilla 11](04_Recursos_Reutilizables/Plantillas/11_AGENTS_BREVE.md): las reglas del componente 05 resumidas en una línea cada una, para aplicaciones que cargan `AGENTS.md` en cada sesión. Nuevo [adaptador para Claude Code](04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md): seis comandos (`/kit-iniciar`, `/kit-adoptar`, `/kit-recibir`, `/kit-retomar`, `/kit-pausar`, `/kit-cierre`), su instalador y una regla que deniega la escritura en un proyecto pausado. El componente 08 admite ese refuerzo técnico de forma neutral y el perfil P-02 registra lo observado.
+
+Qué se conserva. El componente 05 completo sigue siendo la referencia; la plantilla breve no añade ni quita reglas y, si difieren, vale el 05. Los comandos no contienen reglas propias: remiten al núcleo. La pausa sigue dependiendo de la indicación humana y del acta. Módulo de migración 1.2.2 y criterios 0.5 sin cambio.
+
+Cómo se comprobó y límites. Seis pruebas del instalador. Observado con Claude Code 2.1.296 en carpetas sintéticas: carga directa de `AGENTS.md`, carga por importación desde `CLAUDE.md` y rechazo de escritura con la regla de pausa. No observado: los comandos usados en una sesión interactiva sobre un proyecto real. Autoría: Claude, por indicación humana «iniciemos los ajustes». Detalle en MK-046 del registro.
+
 ## 2026-10-12 — v2.5.26 — herramienta de inventario, recorrido de lectura e iniciador único
 
 Qué cambia. Se añade una [herramienta opcional](04_Recursos_Reutilizables/Codigo/Inventario_y_Verificacion/README.md) que inventaría un proyecto por archivo, comprueba que cada uno tenga tratamiento y contrasta origen y destino por SHA-256; solo lee. La memoria, el relevo y el registro de mejoras del mantenimiento pasan a `Mantenimiento/`. Los iniciadores 00 y 01, el método común y el iniciador de traspaso piden leer del CHANGELOG solo la versión vigente y las entradas que afecten al encargo. El iniciador de traspaso queda con un único procedimiento de ocho pasos, dentro del bloque copiable, y deja de repetir literalmente el párrafo de contraste de alcance. Módulo de migración 1.2.2 por ese cambio. El componente 05 define el archivo de entrada por aplicación: `AGENTS.md` sigue siendo la fuente única y cada aplicación que no lo cargue sola recibe un adaptador que lo importa; el checklist 07 lo comprueba. El perfil de Claude Code se revalida contra su documentación oficial e incluye su adaptador.

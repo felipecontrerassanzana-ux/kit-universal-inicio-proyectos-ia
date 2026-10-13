@@ -4,6 +4,8 @@
 
 Antes de guardarla como AGENTS.md del proyecto, resolver todos los campos entre corchetes. Registrar la referencia del kit y componentes empleados con rutas accesibles o sus ubicaciones adaptadas en una copia seleccionada. No conservar referencias que dependan de la ubicación de esta plantilla.
 
+Si la aplicación carga `AGENTS.md` completo en cada sesión, conviene que sea corto: usar la [plantilla breve](../04_Recursos_Reutilizables/Plantillas/11_AGENTS_BREVE.md), que resume estas mismas reglas en una línea cada una y remite aquí para el detalle. Esta plantilla completa sigue siendo la referencia y la opción adecuada cuando la IA no tendrá acceso al kit.
+
 - Ruta del kit o referencia metodológica vigente: `[RUTA_DEL_KIT]`.
 - Versión utilizada: `[VERSION_DEL_KIT]`.
 - Protocolo de pausa y continuidad: `[RUTA_PROTOCOLO_PAUSA]` (componente 08 del núcleo o ubicación adaptada).
