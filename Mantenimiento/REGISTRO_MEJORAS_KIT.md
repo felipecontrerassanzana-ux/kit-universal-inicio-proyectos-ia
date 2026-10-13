@@ -865,3 +865,11 @@ Decisiones que lo sostienen: respuestas del responsable a las preguntas 1, 2, 3 
 | Un proyecto por recibir tiene 17 GB de datos de ejecución ignorados por su `.gitignore` y unas decenas de archivos propios; el inventario recorría y calculaba la huella de todo | MK-054: excluir entornos a mano con `--excluir` | Dependía de que la sesión adivinara qué carpetas excluir, cuando el proyecto ya lo declara en Git | Opción `--segun-git` en la herramienta; los dos comandos la usan y reportan lo ignorado como no inventariado | `inventario_traspaso.py`, sus pruebas y README, `/kit-recibir`, `/kit-revisar` |
 
 Pedido por el responsable antes de recibir ese proyecto. Comprobación: once pruebas, dos nuevas, con un repositorio temporal y con una carpeta fuera de Git. Ejecución de solo lectura sobre el proyecto real: 59 archivos y 2 MB inventariados en menos de un segundo, 43 registrados en Git y 16 nuevos no ignorados; la carpeta de datos y los compilados quedaron fuera y listados; el estado de Git del proyecto no cambió. El inventario de esa ejecución quedó fuera del kit y del proyecto. No observado: los dos comandos con esta opción en una sesión real. Sin cambio de versión metodológica.
+
+## MK-057 — el mantenimiento del kit adopta la 2.6.0 · 2026-10-13
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Las reglas de mantenimiento no declaraban decisión ni versión en su línea de estado, mandaban actualizar «los documentos que repiten el dato» y exigían en cada sesión dos lecturas escritas para la primera | Componente 05, versión 2.6.0 | El kit no se había aplicado su propia versión | Adopción con `/kit-adoptar`: cuatro cambios en las reglas de mantenimiento | `AGENTS.md`, memoria, casos |
+
+Caso C-08. Excepción aceptada por el responsable: la línea de estado remite la versión al README. Comprobación: enlaces locales. Sin cambio de versión metodológica.
