@@ -87,6 +87,7 @@ KitUniversalInicioProyectosIA/
 ├── 04_Recursos_Reutilizables/         plantillas y código técnico opcional
 ├── Mantenimiento/                    memoria, relevo y registro de quienes mantienen el kit
 ├── .github/                          plantillas de colaboración
+├── AGENTS.md y CLAUDE.md             reglas de quien mantiene este repositorio
 ├── CONTRIBUTING.md                   cómo proponer y comprobar cambios
 ├── SECURITY.md                       tratamiento seguro de información
 └── CHANGELOG.md                      evolución de la metodología
