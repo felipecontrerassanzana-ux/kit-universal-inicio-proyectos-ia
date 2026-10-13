@@ -1,6 +1,6 @@
 # Base de conocimiento: aplicaciones de trabajo con archivos y comandos
 
-v0.5 · 2026-10-12 · referencia kit 2.5.26; criterios conservados desde 2.5.24; perfiles provisionales conservan consulta2026-10-08, sin nueva investigación ni prueba instalada. Aplicación, proveedor/modelo, versión, modalidad, sistema operativo y configuración son campos independientes. No catálogo comercial exhaustivo ni certificación de compatibilidad. Ninguna aplicación de destino fue instalada/probada durante este levantamiento.
+v0.5 · 2026-10-12 · referencia kit 2.5.26; criterios conservados desde 2.5.24; perfiles provisionales conservan consulta 2026-10-08, sin nueva investigación ni prueba instalada, salvo P-02, revalidado el 2026-10-12 sobre su fuente. Aplicación, proveedor/modelo, versión, modalidad, sistema operativo y configuración son campos independientes. No catálogo comercial exhaustivo ni certificación de compatibilidad. Ninguna aplicación de destino fue instalada/probada durante este levantamiento.
 
 «Trabajo sobre el equipo» significa, para este módulo, acceso autorizado a carpetas, lectura/escritura de archivos y ejecución de comandos. No significa necesariamente ejecución de código directamente en Windows: el agente puede usar WSL, contenedor o entorno remoto con acceso mediado a archivos. Un chat o aplicación de escritorio por sí solos no acreditan esos tres requisitos.
 
@@ -39,11 +39,28 @@ PENDIENTE EN DESTINO: versión/modalidad, carga efectiva de instrucciones de car
 
 ## P-02 — Claude Code
 
-DOCUMENTADO F02: instrucciones persistentes y memoria automática son mecanismos distintos; carga/importaciones y soporte AGENTS dependen del mecanismo. F03 describe permisos. No usar comportamiento de Cowork como equivalente.
+Revalidado el 2026-10-12 sobre MIG-F02. Los números de versión corresponden a esa consulta.
 
-IMPLICACION: comprobar instrucciones de usuario/proyecto/carpetas, compatibilidad de versión y memoria automática; no duplicar MP ni crear CLAUDE.md si fuente única existente puede cargarse correctamente.
+DOCUMENTADO F02: carga `CLAUDE.md`, `.claude/CLAUDE.md` y `CLAUDE.local.md` del directorio de trabajo y de todos los directorios superiores, concatenados; los de subcarpetas cargan al trabajar en ellas. Desde la versión 2.1.277 también lee `AGENTS.md` directamente, pero por defecto solo cuando ninguno de esos tres archivos existe en el directorio de trabajo ni en los superiores; el de usuario, `~/.claude/CLAUDE.md`, no cuenta para esa condición. Un `CLAUDE.md` puede importar otro archivo con `@ruta`, relativa al archivo que importa y hasta cuatro niveles; lo importado carga al inicio y consume contexto. La fuente recomienda menos de 200 líneas por archivo de instrucciones. Instrucciones persistentes y memoria automática son mecanismos distintos: la memoria automática la escribe la aplicación y se guarda en el perfil del usuario, fuera del proyecto. F03 describe permisos. No usar comportamiento de Cowork como equivalente.
 
-PENDIENTE: versión y ejecución Windows/WSL, fuentes de instrucciones realmente cargadas, reglas que prevalecen, límites de edición/comandos/red, lectura por capas y nueva sesión. Documentación no acredita entorno instalado ni prueba de aceptación.
+IMPLICACION: no duplicar reglas ni MP en `CLAUDE.md`. Según la versión instalada y la ruta del proyecto:
+
+- Versión 2.1.277 o posterior y ningún `CLAUDE.md` en la carpeta del proyecto ni en las superiores: `AGENTS.md` carga solo y no hace falta adaptador.
+- Versión anterior, versión no comprobada o algún `CLAUDE.md` en una carpeta superior: crear junto a `AGENTS.md` un `CLAUDE.md` con este contenido. Funciona en todas las versiones y no provoca doble carga.
+
+```text
+@AGENTS.md
+@INICIO_PROYECTO.md
+
+El estado, las decisiones y los pendientes de este proyecto se escriben en la memoria persistente que indica INICIO_PROYECTO.md. La memoria automática de Claude Code guarda preferencias de trabajo, no el estado del proyecto.
+```
+
+- Quitar la línea `@INICIO_PROYECTO.md` si ese archivo es extenso; `AGENTS.md` ya remite a él.
+- Un `CLAUDE.md` que solo dice con palabras «lee AGENTS.md» no carga las reglas: usar la importación.
+- No colocar un `CLAUDE.md` en una carpeta que contiene varios proyectos si alguno depende de la lectura directa de `AGENTS.md`: su presencia la desactiva en todos los que están debajo.
+- Comprobar la carga con `/memory`, que lista los archivos de instrucciones leídos; un `AGENTS.md` leído directamente aparece ahí desde la versión 2.1.280.
+
+PENDIENTE: carga observada en una sesión nueva sobre un proyecto real, ejecución Windows/WSL, reglas que prevalecen entre archivos, límites de edición/comandos/red y lectura por capas. Documentación no acredita entorno instalado ni prueba de aceptación.
 
 ## P-03 — Codex / agente OpenAI en escritorio
 

@@ -27,6 +27,7 @@ Los apartados siguientes se aplican cuando la definición permite orientar el tr
 - [ ] Raíz ordenada y sin nuevos artefactos sueltos.
 - [ ] Código, documentación, configuración, datos, pruebas y temporales separados.
 - [ ] `AGENTS.md`, `INICIO_PROYECTO.md`, README, roadmap, seguridad y changelog creados o justificados.
+- [ ] Cada aplicación de IA en uso carga `AGENTS.md` por sí sola o tiene un adaptador que lo importa; comprobado en una sesión real o declarado pendiente.
 - [ ] Memoria, decisiones y preguntas abiertas tienen ubicación única.
 
 ## Estado y evidencia
