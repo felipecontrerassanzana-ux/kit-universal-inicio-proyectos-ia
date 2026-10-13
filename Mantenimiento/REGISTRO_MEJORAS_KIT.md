@@ -796,3 +796,11 @@ Base: observación del 2026-10-12 de que `CLAUDE.md` con `@AGENTS.md` carga las 
 | La recepción lee la entrada, el corte vigente y las decisiones; una sesión que después conduce el proyecto conoce los entregables solo por lo que la memoria dice de ellos | Módulo de migración: reconstruir el contexto necesario antes de modificar; componente 04: memoria única | No había un paso para que quien conduce lea completo lo vigente, ni una forma de que esa lectura sobreviva a la sesión | Comando `/kit-revisar`: lectura completa de lo vigente por partes, resultado escrito en un documento del proyecto enlazado desde la memoria, sin corregir ni reescribir | `skills/kit-revisar/`, README del adaptador |
 
 Origen: propuesta del responsable humano tras observar que una sesión iba a proponer cambios de catálogo sin haber leído los entregables. Decisiones de diseño: no se lee el histórico; un proyecto pausado se revisa al retomarlo o con autorización expresa; el resultado se escribe por partes porque el contexto de la sesión no persiste. Límite: comando no observado en uso al registrarlo. Sin cambio de versión metodológica.
+
+## MK-050 — horas por proyecto · 2026-10-13
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El responsable no tenía forma de saber cuánto tiempo dedica a cada proyecto | Ninguna | Medirlo con el inicio y el cierre de sesión dependería de recordar los comandos y contaría los tiempos muertos | Script que suma el tiempo con actividad desde los registros de sesión de la aplicación; `/kit-cierre` añade una línea por sesión a una bitácora del proyecto con lo hecho | `tiempo_por_proyecto.py`, `/kit-cierre`, README del adaptador |
+
+Decisión de diseño: es un recurso del adaptador y no una regla del núcleo, porque la fuente de datos es propia de una aplicación y la necesidad es de gestión personal. Comprobación: siete pruebas con registros sintéticos, incluidos silencios largos, cruce de medianoche, zona horaria y filtros; ejecución real sobre los registros del equipo. Límites: no mide trabajo fuera de la aplicación; la bitácora de `/kit-cierre` no se observó todavía en uso. Sin cambio de versión metodológica.

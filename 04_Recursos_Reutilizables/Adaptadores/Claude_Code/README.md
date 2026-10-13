@@ -14,7 +14,7 @@ Cada proyecto lleva, como respaldo, un `CLAUDE.md` de una línea que importa `AG
 | `/kit-revisar [foco]` | Después de recibir un proyecto y antes de trabajarlo; en uno pausado, al retomarlo | Lee completo lo vigente, por partes, y deja una revisión escrita en el proyecto: cobertura, mapa, diferencias, riesgos y preguntas. No corrige |
 | `/kit-retomar [encargo]` | Inicio de una sesión en un proyecto ya recibido | Lee entrada y memoria, compara con los archivos, respeta la pausa e informa |
 | `/kit-pausar [motivo]` | El responsable decide pausar | Acta de pausa, memoria al día y, si se acepta, bloqueo de escritura |
-| `/kit-cierre` | Fin de una sesión con cambios | Actualiza la memoria persistente y propone o hace el commit |
+| `/kit-cierre` | Fin de una sesión de trabajo | Actualiza la memoria persistente, anota la sesión en la bitácora y propone o hace el commit |
 
 Ninguno se activa solo: se ejecutan únicamente cuando el usuario los escribe. Cada uno ocupa pocas líneas y lee del kit solo el documento que necesita.
 
@@ -56,6 +56,23 @@ Regla de uso con este adaptador: todo proyecto, nuevo o antiguo, tiene un acceso
 
 Las rutas contenedoras y las exclusiones son datos de cada equipo: se guardan fuera del kit, por ejemplo en un archivo `.cmd` dentro de la misma carpeta de accesos que invoque este script.
 
+## Horas por proyecto
+
+Claude Code guarda cada conversación en la carpeta del usuario, separada por carpeta de proyecto, y cada evento lleva su hora. [tiempo_por_proyecto.py](tiempo_por_proyecto.py) suma con eso el tiempo de trabajo por proyecto, sin que haya que anotar nada:
+
+```text
+python tiempo_por_proyecto.py
+python tiempo_por_proyecto.py --dias 7 --por semana
+python tiempo_por_proyecto.py --raiz RUTA_CONTENEDORA --csv horas.csv
+```
+
+- Cuenta solo los tramos con actividad: un silencio de más de 15 minutos no suma. `--umbral` cambia ese límite.
+- Agrupa por la carpeta en que se abrió cada conversación, así que depende de trabajar cada proyecto en su propia ventana.
+- `--desde`, `--hasta` y `--dias` acotan el período; `--por` desglosa por día, semana o mes; `--raiz` y `--excluir` filtran carpetas; `--csv` guarda el detalle por día.
+- Solo lee las horas y la carpeta de cada evento. No lee ni muestra el contenido de las conversaciones.
+
+Límites: mide el tiempo dentro de Claude Code en este equipo, no lo pensado o hecho fuera ni lo trabajado con otras aplicaciones. Los registros viven en el perfil del usuario y la aplicación puede depurarlos con el tiempo; para conservar la historia, guardar el CSV periódicamente. El script dice cuánto; `/kit-cierre` anota en la bitácora del proyecto qué se hizo en cada sesión, y ambas cosas se cruzan por fecha.
+
 ## Comprobado y no comprobado
 
 Observado el 2026-10-12 con Claude Code 2.1.296 en Windows, en carpetas de prueba sintéticas y sesiones no interactivas:
@@ -67,5 +84,7 @@ Observado el 2026-10-12 con Claude Code 2.1.296 en Windows, en carpetas de prueb
 En un proyecto real abierto con la extensión de VS Code 2.1.296, las reglas de `AGENTS.md` estaban cargadas, pero `/memory` no las listó. Para comprobar la carga, preguntar en una sesión nueva por el contenido de las reglas pidiendo que no se lea ningún archivo.
 
 `accesos_directos.ps1`: analizador estático sin hallazgos y ejecución en Windows PowerShell 5.1 y PowerShell 7 sobre carpetas sintéticas, incluidos nombres con acentos, nombres repetidos, retiro de accesos obsoletos y conservación de accesos ajenos. La primera ejecución real mostró un fallo, ya corregido: con un destino escrito como `carpeta\.` los accesos se creaban y se retiraban en la misma pasada. No se probó abrir VS Code haciendo doble clic en un acceso.
+
+`tiempo_por_proyecto.py`: siete pruebas automáticas con registros sintéticos y una ejecución sobre los registros reales del equipo, cuyo resultado coincidió con las horas de inicio y fin conocidas de las conversaciones.
 
 Observado en sesiones interactivas sobre proyectos reales: `/kit-recibir`, `/kit-adoptar` y `/kit-retomar`. No observado: `/kit-iniciar`, `/kit-revisar`, `/kit-pausar` y `/kit-cierre`. El instalador tiene seis pruebas automáticas en `pruebas/`, incluida la comprobación de que todas las rutas escritas en los comandos existen.

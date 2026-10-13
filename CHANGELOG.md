@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-10-13 — MK-050 · horas por proyecto, sin cambio metodológico
+
+El adaptador de Claude Code suma `tiempo_por_proyecto.py`, que calcula el tiempo de trabajo con actividad por proyecto a partir de los registros de sesión de la aplicación, sin anotaciones manuales. `/kit-cierre` añade una línea por sesión a una bitácora del proyecto con lo hecho. Solo lee horas y carpetas, no el contenido de las conversaciones. Versión 2.5.27 sin cambio.
+
 ## 2026-10-13 — MK-049 · comando de revisión integral, sin cambio metodológico
 
 El adaptador de Claude Code suma `/kit-revisar`: quien conduce un proyecto lee completo lo vigente, por partes, y deja una revisión escrita en el proyecto con cobertura, mapa, diferencias entre documentos y entregables, riesgos y preguntas. No corrige ni reescribe la memoria persistente. Versión 2.5.27 sin cambio.
