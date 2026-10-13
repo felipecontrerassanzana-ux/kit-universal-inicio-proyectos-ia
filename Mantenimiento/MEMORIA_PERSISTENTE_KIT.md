@@ -1,8 +1,8 @@
 # Memoria persistente del mantenimiento del kit
 
-## Corte vigente — 2026-10-12 · MK-044
+## Corte vigente — 2026-10-12 · MK-045
 
-Main 23190b2 (PR32 MERGED, MK-044: registro del recorrido de la prueba de continuidad, sin cambio de versión). Kit 2.5.25 publicado e integrado por PR30, corte bd537218d0e814f418338ff0634b57ad1d0db3d9, 2026-10-12T21:34:37Z; Migración 1.2.1 y criterios 0.5 conservados. Base main 231cdb321c0d5258b29b100a096244f6212d8869 (PR29); rama consolidacion-claude-2.5.25 integrada y registro posterior registro-integracion-2.5.25. Antecedente metodológico 2.5.24 por PR27/28. Sin tag/release ni adopción automática en consumidores.
+Unidad MK-045: kit 2.5.26 y Migración 1.2.2, preparados en la rama `herramienta-y-recorrido-2.5.26`; detalle en el último apartado. La integración se comprueba en Git y en su solicitud de revisión, no en esta prosa. Antecedente: main dcedef1 (PR33, cierre de MK-044) y 23190b2 (PR32 MERGED, MK-044: registro del recorrido de la prueba de continuidad, sin cambio de versión). Kit 2.5.25 publicado e integrado por PR30, corte bd537218d0e814f418338ff0634b57ad1d0db3d9, 2026-10-12T21:34:37Z; Migración 1.2.1 y criterios 0.5 conservados. Base main 231cdb321c0d5258b29b100a096244f6212d8869 (PR29); rama consolidacion-claude-2.5.25 integrada y registro posterior registro-integracion-2.5.25. Antecedente metodológico 2.5.24 por PR27/28. Sin tag/release ni adopción automática en consumidores.
 
 ## Encargo, turnos y permisos
 
@@ -67,3 +67,14 @@ Turno de Codex concluido al entregar. Claude continúa desde este corte, sin rei
 - Transferencia no ejecutada. Migración IA y su entrada R004 no modificadas desde esta sesión.
 - Próxima sesión de migración: recorrido íntegro sobre los 28 archivos, con autorizaciones humanas de copia y destino; el kit no cambia por esta prueba.
 - Mantenimiento del kit: sin pendientes bloqueantes. Mejora opcional pendiente: extensión del módulo de migración.
+
+## Turno de Claude · MK-045 · herramienta, recorrido de lectura e iniciador (2026-10-12)
+
+- Sesión: Claude Code en el equipo de Felipe, con acceso comprobado a los archivos, a Git y a GitHub. Antes de editar: main local sincronizado con origin en dcedef1; el único cambio local previo era idéntico a lo ya publicado.
+- Autoridad: Felipe pidió una opinión sobre el kit, acordó el orden propuesto (herramienta, registros fuera del recorrido de lectura, limpieza acotada del iniciador de traspaso, en rama con solicitud de revisión como 2.5.26) y lo habilitó con «hazlo». La integración en main no se ejecutó en este turno y queda a su indicación.
+- Hecho: herramienta opcional en `04_Recursos_Reutilizables/Codigo/Inventario_y_Verificacion/`; esta memoria, el relevo y el registro movidos a `Mantenimiento/` con sus enlaces ajustados; lectura del CHANGELOG acotada en 00, 01, método común e iniciador de traspaso; iniciador de traspaso con un único procedimiento de ocho pasos y sin el párrafo repetido. README, manual, módulo, criterios, índice de recursos y CHANGELOG conciliados.
+- Hallazgos del informe que esto trata: A-01 (lectura del CHANGELOG) y A-04 (dos procedimientos). M-03 queda tratado solo en parte: los registros de mantenimiento salen de la raíz, pero el CHANGELOG conserva su contenido operativo. M-01 y M-02 siguen abiertos por decisión: se recortan después de un traspaso real.
+- Comprobado: 9 pruebas de la herramienta (8 correctas; la de enlaces simbólicos se omite porque Windows no permitió crearlos); 61 Markdown, 288 destinos locales sin roturas, bloques equilibrados, sin BOM; sin referencias activas a 2.5.25 o 1.2.1 fuera de antecedentes. Ejecución de solo lectura sobre el origen de MultiAI: 28 archivos inventariados, coincide con el conteo anterior. Comparado con `Piloto_MultiAI`: 13 idénticos, 15 solo en el origen y 3 solo en el destino (los tres documentos de recepción). El inventario de esa ejecución quedó fuera del kit y de ambos proyectos.
+- No hecho: copia, recepción, aceptación ni escritura en proyectos consumidores o en Migración IA. No se probó el iniciador nuevo con otra IA.
+- Efecto fuera del kit: los documentos de `Claude/Revision Kit Universal IA` nombran los tres registros en la raíz; son antecedentes fechados y no se modifican.
+- Siguiente acción propuesta: traspaso real de MultiAI con los 28 archivos, usando la herramienta para el inventario con tratamiento y el contraste final. Requiere que Felipe autorice la copia y el destino, y que decida el tratamiento de `TRASPASO_TOTAL_IA.md`. Después, con lo observado, deduplicar reglas y dividir el módulo de migración.

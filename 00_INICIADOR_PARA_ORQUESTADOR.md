@@ -25,7 +25,7 @@ Al pedir leer y aplicar un iniciador accesible por su ruta, realiza el mismo pro
 
 Respeta INICIO_PROYECTO.md, AGENTS.md y las instrucciones aplicables si existen. Identifica primero la modalidad; una conversación no activa recepción ni archivos. Si falta definición en una recepción nueva, comprueba brevemente la carpeta e instrucciones y aplica etapa 0 antes de la revisión extensa. Si el orden propio aporta la definición, úsala sin preguntar otra vez.
 
-Con definición suficiente, recepción nueva: revisa README, memoria, decisiones, roadmap, preguntas y fuentes existentes; inventaría sin mover ni renombrar. Después lee README/CHANGELOG del kit y los componentes 01–08 íntegros en orden. Este archivo 00 es únicamente el mensaje iniciador. En proyecto existente, sigue su orden propio, componente 06 y el componente 08 si hay pausa, y solo cambios/metodología pertinentes; no repitas recepción inicial. En coordinación, delimita universo y rutas; sigue instrucciones de cada proyecto consultado sin ampliar escritura. Si faltan documentos o acceso, informa; no inventes contenido.
+Con definición suficiente, recepción nueva: revisa README, memoria, decisiones, roadmap, preguntas y fuentes existentes; inventaría sin mover ni renombrar. Después lee el README del kit y, del CHANGELOG, solo la entrada de la versión vigente y las que afecten al encargo; luego los componentes 01–08 íntegros en orden. Este archivo 00 es únicamente el mensaje iniciador. En proyecto existente, sigue su orden propio, componente 06 y el componente 08 si hay pausa, y solo cambios/metodología pertinentes; no repitas recepción inicial. En coordinación, delimita universo y rutas; sigue instrucciones de cada proyecto consultado sin ampliar escritura. Si faltan documentos o acceso, informa; no inventes contenido.
 
 Los apartados de diagnóstico completo, árbol y primera respuesta sin escritura de este bloque corresponden a recepción nueva. En conversación o revisión acotada responde al objeto; en trabajo existente conserva decisiones y actúa dentro del permiso vigente, informando impactos antes de cambios materiales. No impongas una fase documental ni recepción nueva a esas modalidades.
 
@@ -54,7 +54,7 @@ Usa 04_Recursos_Reutilizables/ cuando necesites una plantilla. Registra la selec
 
 Mantén un esquema único propio del proyecto y evalúa su adecuación cuando crezcan o cambien contenidos, relaciones, alcance o hitos. La revisión puede concluir mantener, ampliar, subdividir o combinar espacios con fundamento; actualiza árbol, índices y memoria ante ajustes dentro del alcance autorizado.
 
-No leer todos los módulos por rutina ni convertir un proyecto documental en uno web. Estos materiales no amplían autorizaciones ni trasladan datos o decisiones de otros proyectos. No recorrer Historico salvo necesidad concreta de comparación o recuperación.
+No leer todos los módulos por rutina ni convertir un proyecto documental en uno web. Estos materiales no amplían autorizaciones ni trasladan datos o decisiones de otros proyectos. No recorrer Historico ni los registros de Mantenimiento/ del kit salvo necesidad concreta de comparación o recuperación.
 
 Fuentes vigentes e historial:
 Historico/ conserva versiones anteriores y respaldos del kit. Puedes leerlo si necesitas comparar versiones, investigar un cambio o recuperar antecedentes, pero no lo uses como instrucciones vigentes ni lo copies automáticamente al proyecto. Ante diferencias, aplica los componentes vigentes y explica cualquier contradicción relevante.

@@ -6,7 +6,7 @@ El kit ayuda a convertir una idea o una carpeta de antecedentes en un proyecto d
 
 Se puede utilizar en trabajos documentales, investigaciones, evaluación de soluciones, sitios y portales, análisis de procesos e intervenciones técnicas. Cada proyecto selecciona las herramientas que necesita; la metodología no obliga a usar una tecnología, una plataforma ni todos los módulos.
 
-**Versión metodológica: 2.5.25 · Fecha: 2026-10-12 · Repositorio privado.**
+**Versión metodológica: 2.5.26 · Fecha: 2026-10-12 · Repositorio privado.**
 
 [Manual de usuario](MANUAL_USUARIO.md) · [Comenzar un proyecto](00_INICIADOR_PARA_ORQUESTADOR.md) · [Elegir módulos](03_Modulos_Especializados/README.md) · [Ver plantillas](04_Recursos_Reutilizables/Plantillas/README.md) · [Consultar cambios](CHANGELOG.md)
 
@@ -85,6 +85,7 @@ KitUniversalInicioProyectosIA/
 ├── 02_Metodos_Transversales/          investigación, análisis y organización
 ├── 03_Modulos_Especializados/        métodos seleccionables por necesidad
 ├── 04_Recursos_Reutilizables/         plantillas y código técnico opcional
+├── Mantenimiento/                    memoria, relevo y registro de quienes mantienen el kit
 ├── .github/                          plantillas de colaboración
 ├── CONTRIBUTING.md                   cómo proponer y comprobar cambios
 ├── SECURITY.md                       tratamiento seguro de información
@@ -93,7 +94,7 @@ KitUniversalInicioProyectosIA/
 
 **Este árbol organiza el kit. Cada proyecto debe formular su propio árbol**, adaptado a su naturaleza, fase, contenido y restricciones.
 
-Los respaldos locales `Historico/` no se suben a este repositorio. Los cambios publicados se conservan en CHANGELOG y en el historial Git; logs y temporales también están excluidos.
+Los respaldos locales `Historico/` no se suben a este repositorio. Los cambios publicados se conservan en CHANGELOG y en el historial Git; logs y temporales también están excluidos. `Mantenimiento/` reúne los registros de quienes mantienen esta biblioteca; un proyecto que usa el kit no necesita leerlos.
 
 ## 1. Núcleo universal
 
@@ -132,12 +133,12 @@ La versión del kit figura al comienzo de este README. Esta tabla muestra la ver
 
 | Necesidad | Módulo | Versión / referencia vigente | Último cambio registrado | Resultados que ayuda a formular |
 |---|---|---|---|---|
-| Preparar documentación para una decisión | [Proyectos documentales](03_Modulos_Especializados/Proyectos_Documentales/README.md) | Sin versión propia; kit 2.5.25 | 2026-10-10 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/f6eb4415fb1bab5eb7c209a1f790d75d1b0b9d24) | Índice argumental, borradores, evidencias y revisión editorial/visual |
-| Evaluar productos o soluciones completas | [Productos y soluciones](03_Modulos_Especializados/Evaluacion_de_Productos_y_Soluciones/README.md) | Sin versión propia; kit 2.5.25 | 2026-10-10 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/f6eb4415fb1bab5eb7c209a1f790d75d1b0b9d24) | Requisitos, configuraciones, operación, costos y aceptación |
-| Estructurar un sitio o portal | [Sitios y portales web](03_Modulos_Especializados/Sitios_y_Portales_Web/README.md) | Sin versión propia; kit 2.5.25 | 2026-10-10 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/f6eb4415fb1bab5eb7c209a1f790d75d1b0b9d24) | Levantamiento público, arquitectura, contenidos y prototipo autorizado |
-| Comprender o formular un proceso | [Procesos y flujos](03_Modulos_Especializados/Procesos_y_Flujos/README.md) | Sin versión propia; kit 2.5.25 | 2026-10-10 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/f6eb4415fb1bab5eb7c209a1f790d75d1b0b9d24) | Actores, tareas, decisiones, excepciones y validación |
-| Montar o mantener sistemas con recuperación | [Instalación y mantenimiento recuperable](03_Modulos_Especializados/Instalacion_y_Mantenimiento_Recuperable/README.md) | Sin versión propia; kit 2.5.25 | 2026-10-10 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/f6eb4415fb1bab5eb7c209a1f790d75d1b0b9d24) | Diagnóstico, dependencias, checkpoints, reanudación y reversión |
-| Traspasar contexto entre aplicaciones de IA | [Migración y continuidad](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md) | 1.2.1 | 2026-10-12 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/22dc5819e0c049c4a49b6740a5c1cddf897c352f) | Revisión por proyecto, entradas fundamentadas, adaptación y recepción autorizadas |
+| Preparar documentación para una decisión | [Proyectos documentales](03_Modulos_Especializados/Proyectos_Documentales/README.md) | Sin versión propia; kit 2.5.26 | 2026-10-10 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/f6eb4415fb1bab5eb7c209a1f790d75d1b0b9d24) | Índice argumental, borradores, evidencias y revisión editorial/visual |
+| Evaluar productos o soluciones completas | [Productos y soluciones](03_Modulos_Especializados/Evaluacion_de_Productos_y_Soluciones/README.md) | Sin versión propia; kit 2.5.26 | 2026-10-10 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/f6eb4415fb1bab5eb7c209a1f790d75d1b0b9d24) | Requisitos, configuraciones, operación, costos y aceptación |
+| Estructurar un sitio o portal | [Sitios y portales web](03_Modulos_Especializados/Sitios_y_Portales_Web/README.md) | Sin versión propia; kit 2.5.26 | 2026-10-10 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/f6eb4415fb1bab5eb7c209a1f790d75d1b0b9d24) | Levantamiento público, arquitectura, contenidos y prototipo autorizado |
+| Comprender o formular un proceso | [Procesos y flujos](03_Modulos_Especializados/Procesos_y_Flujos/README.md) | Sin versión propia; kit 2.5.26 | 2026-10-10 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/f6eb4415fb1bab5eb7c209a1f790d75d1b0b9d24) | Actores, tareas, decisiones, excepciones y validación |
+| Montar o mantener sistemas con recuperación | [Instalación y mantenimiento recuperable](03_Modulos_Especializados/Instalacion_y_Mantenimiento_Recuperable/README.md) | Sin versión propia; kit 2.5.26 | 2026-10-10 · [registro](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/commit/f6eb4415fb1bab5eb7c209a1f790d75d1b0b9d24) | Diagnóstico, dependencias, checkpoints, reanudación y reversión |
+| Traspasar contexto entre aplicaciones de IA | [Migración y continuidad](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md) | 1.2.2 | 2026-10-12 · registro pendiente de conciliar | Revisión por proyecto, entradas fundamentadas, adaptación y recepción autorizadas |
 
 Cada módulo explica qué produce, dónde puede guardarse y cuándo crear sus carpetas. Los módulos se combinan dentro de una organización única; no generan memorias, decisiones ni fuentes independientes por duplicado.
 
@@ -158,6 +159,8 @@ Se copian únicamente las necesarias al expediente del proyecto. Los recursos ma
 También se incluye una [referencia técnica Windows](04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/README.md) con 14 scripts PowerShell y cinco suites. Es un recurso opcional; **la metodología universal no depende de Windows**. Su ejecución requiere el entorno declarado y revisión de efectos y permisos.
 
 La [validación registrada](04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/VALIDACION.md) corresponde al núcleo aislado. No acredita instalación completa, restauración real, interfaz completa ni funcionamiento de un proyecto nuevo. Las atribuciones y procedencia del código se conservan en metadatos separados.
+
+La [herramienta de inventario y verificación](04_Recursos_Reutilizables/Codigo/Inventario_y_Verificacion/README.md) es un script Python sin dependencias, utilizable en cualquier sistema. Lista todos los archivos de un proyecto con tamaño y SHA-256, comprueba que cada uno tenga tratamiento explícito y contrasta origen y destino de una copia. Solo lee; no copia ni modifica. También es opcional.
 
 ## Cómo evoluciona la organización de un proyecto
 
@@ -183,7 +186,7 @@ Si se solicita pausa, registrar trabajo terminado y parcial, límites, pendiente
 - **Biblioteca completa:** mantener el árbol de componentes vigentes y sus rutas relativas. No hace falta incluir respaldos locales.
 - **Paquete seleccionado:** incluir núcleo, módulos elegidos y todas sus dependencias. Adaptar el índice para no apuntar a módulos ausentes y comprobar enlaces.
 
-Actualizar esta biblioteca no actualiza automáticamente proyectos iniciados. La adopción requiere contraste de impactos y comprobación sobre archivos finales. Kit 2.5.25 publicado e integrado en main por [PR30](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/30), corte bd537218d0e814f418338ff0634b57ad1d0db3d9, 2026-10-12T21:34:37Z, MK-043. Antecedente 2.5.24 integrado por PR27/28 y relevo MK-042 por PR29. No adopción automática ni transferencia de proyectos.
+Actualizar esta biblioteca no actualiza automáticamente proyectos iniciados. La adopción requiere contraste de impactos y comprobación sobre archivos finales. Kit 2.5.26, MK-045: herramienta de inventario, registros de mantenimiento reunidos en `Mantenimiento/`, lectura acotada del CHANGELOG e iniciador de traspaso con un único procedimiento; su integración se comprueba en el historial Git y la solicitud de revisión correspondiente. Antecedente 2.5.25 publicado e integrado en main por [PR30](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/30), corte bd537218d0e814f418338ff0634b57ad1d0db3d9, 2026-10-12T21:34:37Z, MK-043; 2.5.24 integrado por PR27/28 y relevo MK-042 por PR29. No adopción automática ni transferencia de proyectos.
 
 ## Estado, colaboración y derechos
 
@@ -215,11 +218,11 @@ Los módulos se aplican con un [acuerdo común de alcance y aceptación](03_Modu
 
 ## Mejora continua del kit
 
-[Memoria persistente del kit](MEMORIA_PERSISTENTE_KIT.md): corte de mantenimiento, alcance autorizado, pendientes y orden de retoma. Se mantiene separada de las memorias de los proyectos usuarios.
+[Memoria persistente del kit](Mantenimiento/MEMORIA_PERSISTENTE_KIT.md): corte de mantenimiento, alcance autorizado, pendientes y orden de retoma. Se mantiene separada de las memorias de los proyectos usuarios.
 
-[Relevo de mantenimiento MK-042](RELEVO_MANTENIMIENTO_KIT.md): conducción por Claude, revisión externa propuesta con OpenCode/Big Pickle y orquestación humana. Es una entrada de mantenimiento, no una norma universal ni recepción acreditada.
+[Relevo de mantenimiento MK-042](Mantenimiento/RELEVO_MANTENIMIENTO_KIT.md): conducción por Claude, revisión externa propuesta con OpenCode/Big Pickle y orquestación humana. Es una entrada de mantenimiento, no una norma universal ni recepción acreditada.
 
-[Registro de mejoras](REGISTRO_MEJORAS_KIT.md): criterios generalizables, estado de integración y comprobaciones; no transfiere decisiones ni permisos entre proyectos.
+[Registro de mejoras](Mantenimiento/REGISTRO_MEJORAS_KIT.md): criterios generalizables, estado de integración y comprobaciones; no transfiere decisiones ni permisos entre proyectos.
 
 ## Migración entre aplicaciones de IA
 
@@ -227,4 +230,4 @@ El [módulo opcional](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Pr
 
 ## Estado y versión vigentes de la biblioteca
 
-Corte metodológico vigente: **2.5.25 publicada e integrada en main · 2026-10-12**, MK-043. Refuerzo de entradas, neutralidad y definición no bloqueante de INICIO_PROYECTO.md; ordenación editorial del CHANGELOG. Migración conserva v1.2.1 y criterios 0.5, con referencia al kit actualizada. Integración comprobada mediante [PR30](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/30), commit bd537218d0e814f418338ff0634b57ad1d0db3d9. La [memoria del kit](MEMORIA_PERSISTENTE_KIT.md) registra comprobaciones, permisos y próximos pasos. No acredita flujo real en otra IA.
+Corte metodológico vigente: **2.5.26 · 2026-10-12**, MK-045. Herramienta opcional de inventario y verificación; registros de mantenimiento reunidos en `Mantenimiento/`; lectura del CHANGELOG acotada a la versión vigente; iniciador de traspaso con un único procedimiento. Migración pasa a v1.2.2 por ese cambio de su iniciador y conserva criterios 0.5; ninguna regla de permisos, pausa o aceptación cambia. Antecedente 2.5.25 integrado mediante [PR30](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/30), commit bd537218d0e814f418338ff0634b57ad1d0db3d9. La [memoria del kit](Mantenimiento/MEMORIA_PERSISTENTE_KIT.md) registra comprobaciones, permisos y próximos pasos. No acredita flujo real en otra IA.

@@ -1,6 +1,6 @@
 # Base de conocimiento: aplicaciones de trabajo con archivos y comandos
 
-v0.5 · 2026-10-12 · referencia kit 2.5.25; criterios conservados desde 2.5.24; perfiles provisionales conservan consulta2026-10-08, sin nueva investigación ni prueba instalada. Aplicación, proveedor/modelo, versión, modalidad, sistema operativo y configuración son campos independientes. No catálogo comercial exhaustivo ni certificación de compatibilidad. Ninguna aplicación de destino fue instalada/probada durante este levantamiento.
+v0.5 · 2026-10-12 · referencia kit 2.5.26; criterios conservados desde 2.5.24; perfiles provisionales conservan consulta2026-10-08, sin nueva investigación ni prueba instalada. Aplicación, proveedor/modelo, versión, modalidad, sistema operativo y configuración son campos independientes. No catálogo comercial exhaustivo ni certificación de compatibilidad. Ninguna aplicación de destino fue instalada/probada durante este levantamiento.
 
 «Trabajo sobre el equipo» significa, para este módulo, acceso autorizado a carpetas, lectura/escritura de archivos y ejecución de comandos. No significa necesariamente ejecución de código directamente en Windows: el agente puede usar WSL, contenedor o entorno remoto con acceso mediado a archivos. Un chat o aplicación de escritorio por sí solos no acreditan esos tres requisitos.
 

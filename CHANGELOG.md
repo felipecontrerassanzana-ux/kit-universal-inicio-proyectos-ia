@@ -1,5 +1,13 @@
 # Cambios del kit
 
+## 2026-10-12 — v2.5.26 — herramienta de inventario, recorrido de lectura e iniciador único
+
+Qué cambia. Se añade una [herramienta opcional](04_Recursos_Reutilizables/Codigo/Inventario_y_Verificacion/README.md) que inventaría un proyecto por archivo, comprueba que cada uno tenga tratamiento y contrasta origen y destino por SHA-256; solo lee. La memoria, el relevo y el registro de mejoras del mantenimiento pasan a `Mantenimiento/`. Los iniciadores 00 y 01, el método común y el iniciador de traspaso piden leer del CHANGELOG solo la versión vigente y las entradas que afecten al encargo. El iniciador de traspaso queda con un único procedimiento de ocho pasos, dentro del bloque copiable, y deja de repetir literalmente el párrafo de contraste de alcance. Módulo de migración 1.2.2 por ese cambio.
+
+Qué se conserva. Ninguna regla de permisos, pausa, autoridad, cobertura o aceptación cambia. Criterios 0.5 y perfiles sin modificar. El contenido de los tres registros movidos es el mismo; solo cambian su ubicación y los enlaces relativos.
+
+Cómo se comprobó y límites. Pruebas de la herramienta, enlaces relativos y bloques de toda la documentación registrada, y una ejecución de solo lectura sobre un proyecto real; detalle en MK-045 del registro. Autoría: Claude, por indicación humana «hazlo». No es una prueba de traspaso: no se copió, recibió ni aceptó ningún proyecto. La deduplicación general de reglas y la división del módulo de migración quedan para después de un traspaso real observado.
+
 ## 2026-10-12 — v2.5.25 — consolidación de correcciones de Claude
 
 R-01: contraste del encargo vigente explícito en 00/01/05/08. R-02: responsable humano neutral en 00/01/02. R-05: contenido y elaboración de la entrada definidos en 05 y relacionados con 03; entrada equivalente, sin extensión fija ni aprobación rutinaria, etapa 0 según información suficiente y no según archivos ausentes. R-07: correcciones editoriales delimitadas. R-06: párrafos anteriores del CHANGELOG conservados, validaciones explícitas reubicadas y atribuciones inciertas señaladas.
