@@ -1,0 +1,27 @@
+---
+name: kit-revisar
+description: Revisión integral del proyecto vigente por la IA que lo conduce, con el resultado escrito en el proyecto.
+disable-model-invocation: true
+argument-hint: "[foco o límite de la revisión]"
+---
+<!-- kit-universal:adaptador-claude-code -->
+
+Encargo: revisión integral del proyecto de la carpeta de trabajo actual, para que quien lo conduce tenga una visión propia y completa, más allá del corte que leyó al recibirlo. No es una retoma ni una corrección.
+Kit de referencia, solo lectura: `{{RUTA_DEL_KIT}}`
+Foco o límite indicado por el usuario (vacío si no lo indicó): $ARGUMENTS
+
+Ejecutar este comando autoriza dos escrituras y ninguna otra: crear un documento de revisión nuevo y añadir en la memoria persistente un enlace fechado a él.
+
+1. Comprueba el estado. Si el proyecto está PAUSADO, dilo y pregunta si el usuario autoriza esta revisión como excepción antes de seguir. Revisar no levanta la pausa.
+2. Haz el inventario con `python "{{RUTA_DEL_KIT}}/04_Recursos_Reutilizables/Codigo/Inventario_y_Verificacion/inventario_traspaso.py" inventariar . --salida RUTA`, con RUTA en una carpeta temporal fuera del proyecto. Clasifica los archivos en vigentes, históricos o sustituidos, y binarios. Presenta en el chat el plan de lectura: qué leerás completo, qué no y por qué, y en qué partes lo dividirás.
+3. Lee completo lo vigente, por partes: documentos, entregables, maquetas, tablas y código. Revisa visualmente las imágenes que sean entregables o evidencia, y declara cuáles no revisaste. No leas el histórico ni las copias sustituidas, salvo para resolver una duda concreta. Lee los scripts sin ejecutarlos.
+4. Escribe el resultado al terminar cada parte, no al final: lo leído se pierde cuando la conversación se comprime o se cierra. Usa un documento nuevo `REVISION_INTEGRAL_AAAA-MM-DD.md` en la carpeta donde vive la memoria persistente.
+5. El documento contiene:
+   - Cobertura: qué leíste completo, qué en parte y qué no, con el motivo.
+   - Mapa del proyecto: qué hay, qué depende de qué, y el estado real de cada entregable, distinguiendo elaborado, comprobado y aceptado.
+   - Diferencias entre lo que dicen los documentos y lo que muestran los entregables, con archivo y sección de cada lado.
+   - Riesgos para continuar el trabajo.
+   - Preguntas para el responsable humano.
+   - Qué de la memoria persistente convendría actualizar, como propuesta.
+6. No corrijas nada. No reescribas la memoria persistente, las decisiones ni ningún entregable: los hallazgos son propuestas. En la memoria añade solo una entrada breve y fechada con el enlace a la revisión.
+7. Termina con un resumen en el chat: cobertura, los hallazgos que más afectan al trabajo siguiente y las preguntas. Indica qué correcciones propones y espera la decisión del usuario.
