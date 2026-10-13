@@ -2,7 +2,7 @@
 
 Recurso opcional. Reúne lo específico de Claude Code para trabajar con proyectos que siguen el kit: comandos para iniciar, adoptar, recibir, retomar, pausar y cerrar sesión, y un bloqueo técnico de escritura para proyectos pausados. Las reglas siguen estando en el núcleo; aquí no hay reglas nuevas.
 
-El mecanismo de carga de instrucciones y el adaptador `CLAUDE.md` están descritos en el [perfil P-02](../../../03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/BASE_CONOCIMIENTO_PLATAFORMAS.md).
+Cada proyecto lleva, como respaldo, un `CLAUDE.md` de una línea que importa `AGENTS.md`; los comandos lo proponen. El mecanismo de carga de instrucciones y ese archivo están descritos en el [perfil P-02](../../../03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/BASE_CONOCIMIENTO_PLATAFORMAS.md).
 
 ## Comandos
 

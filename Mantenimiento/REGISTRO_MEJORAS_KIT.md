@@ -780,3 +780,11 @@ Lo que sí funcionó sin cambios: lectura completa, citas con archivo y sección
 | Un texto preparado para una sesión de proyecto afirmó que la versión 2.5.27 estaba integrada cuando seguía en una rama; la sesión lo detectó al comprobarlo y detuvo la adopción | CONTRIBUTING pedía enlazar commits en el README y conciliarlos en un commit posterior | La documentación repetía datos que solo Git conoce con certeza, y cada cambio exigía un segundo commit para actualizar su propia huella | La documentación vigente no copia commits, solicitudes de revisión ni estados de rama; se integra antes de adoptar; `/kit-adoptar` comprueba la rama del kit | README, CONTRIBUTING, memoria del kit, `/kit-adoptar` |
 
 Comprobación: ningún enlace a commits o solicitudes de revisión en README ni CONTRIBUTING; enlaces locales de toda la documentación sin roturas; pruebas del instalador correctas. Los registros históricos conservan sus identificadores. Sin cambio de versión metodológica: no cambia ninguna regla para los proyectos usuarios.
+
+## MK-048 — `CLAUDE.md` de respaldo recomendado · 2026-10-13
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Con la versión reciente de Claude Code, `AGENTS.md` carga solo y el perfil indicaba no crear `CLAUDE.md`; el responsable preguntó por qué dejarlo fuera | Perfil P-02: adaptador solo en versión antigua o con un `CLAUDE.md` superior | La carga directa no cubre otra instalación o equipo ni la primera sesión tras actualizar, y `/memory` en la extensión del editor no la muestra | El `CLAUDE.md` de importación se recomienda en todos los proyectos como respaldo, sin reglas propias; los comandos lo proponen y no reemplazan uno existente | Perfil P-02, `/kit-iniciar`, `/kit-recibir`, `/kit-adoptar`, README del adaptador |
+
+Base: observación del 2026-10-12 de que `CLAUDE.md` con `@AGENTS.md` carga las reglas, y documentación oficial que indica que esa importación no provoca doble carga. Sin cambio de versión metodológica: la regla neutral del componente 05 no cambia.
