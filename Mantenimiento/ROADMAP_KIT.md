@@ -10,7 +10,15 @@ Una mejora entra aquí cuando se propone y sale cuando se aplica o se descarta, 
 - **Media:** un caso real lo mostró una vez, o reduce un costo conocido.
 - **Baja:** viene de una revisión documental, sin caso real que lo confirme.
 
+## Antes de todo lo demás
+
+| ID | Mejora | Evidencia | Prioridad | Estado |
+|---|---|---|---|---|
+| RK-14 | Que el mantenedor lea el kit completo, con `/kit-revisar` sobre el propio repositorio, y revise este roadmap con esa lectura | El diagnóstico y los cambios de 2.5.26 y 2.5.27 se hicieron habiendo leído alrededor de un tercio del contenido; detalle en el [documento de continuidad](CONTINUIDAD_2026-10-13.md) | Alta | Primera tarea de la próxima sesión |
+
 ## Estructura del núcleo
+
+Las propuestas de esta sección tocan archivos que el mantenedor aún no leyó completos; son hipótesis hasta cerrar RK-14.
 
 | ID | Mejora | Evidencia | Prioridad | Estado |
 |---|---|---|---|---|
