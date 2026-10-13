@@ -5,6 +5,8 @@ from __future__ import annotations
 import contextlib
 import io
 import os
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -151,6 +153,36 @@ class PruebasInventario(unittest.TestCase):
         por_ruta = {fila["ruta"]: fila for fila in inv.leer_inventario(self.tsv)}
         self.assertEqual(por_ruta["enlace"]["sha256"], inv.ENLACE)
         self.assertNotIn("enlace/secreto.txt", por_ruta)
+
+    def test_segun_git_omite_lo_ignorado(self) -> None:
+        if not shutil.which("git"):
+            self.skipTest("Git no está disponible.")
+        shutil.rmtree(self.origen / ".git")
+        subprocess.run(["git", "init", "-q", str(self.origen)], check=True, capture_output=True)
+        (self.origen / ".gitignore").write_text("data/\n*.log\n", encoding="utf-8")
+        (self.origen / "data" / "cache").mkdir(parents=True)
+        (self.origen / "data" / "cache" / "grande.bin").write_bytes(b"x" * 1000)
+        (self.origen / "traza.log").write_text("l", encoding="utf-8")
+        (self.origen / "nuevo sin registrar.md").write_text("n", encoding="utf-8")
+        subprocess.run(["git", "-C", str(self.origen), "add", "LEEME.md"], check=True, capture_output=True)
+        codigo, texto = self.inventariar("--segun-git")
+        self.assertEqual(codigo, 0, texto)
+        rutas = [fila["ruta"] for fila in inv.leer_inventario(self.tsv)]
+        self.assertEqual(rutas, [".gitignore", "docs/datos.bin", "docs/Decisión ñ.md", "LEEME.md", "nuevo sin registrar.md"])
+        self.assertIn("data/", texto)
+        self.assertIn("traza.log", texto)
+        self.assertIn("ignorado_por_git: data/, traza.log", self.tsv.read_text(encoding="utf-8"))
+
+    def test_segun_git_sin_repositorio_inventaria_todo(self) -> None:
+        aislada = Path(tempfile.mkdtemp(dir=self.base))
+        (aislada / "a.txt").write_text("a", encoding="utf-8")
+        salida = self.base / "aislada.tsv"
+        if inv._git(aislada, "rev-parse", "--is-inside-work-tree") is not None:
+            self.skipTest("La carpeta temporal está dentro de un repositorio Git.")
+        codigo, texto = ejecutar("inventariar", str(aislada), "--salida", str(salida), "--segun-git")
+        self.assertEqual(codigo, 0, texto)
+        self.assertIn("se inventaría todo", texto)
+        self.assertEqual([fila["ruta"] for fila in inv.leer_inventario(salida)], ["a.txt"])
 
 
 if __name__ == "__main__":

@@ -14,6 +14,7 @@ import csv
 import fnmatch
 import hashlib
 import os
+import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -85,6 +86,53 @@ def recorrer(raiz: Path, patrones: list[str]) -> tuple[list[dict], list[str]]:
     return filas, sorted(excluidas)
 
 
+def _git(raiz: Path, *argumentos: str) -> list[str] | None:
+    """Ejecuta una consulta de Git de solo lectura; None si Git no está o la carpeta no es un repositorio."""
+    try:
+        resultado = subprocess.run(
+            ["git", "-C", str(raiz), "-c", "core.quotepath=false", *argumentos],
+            capture_output=True, check=False,
+        )
+    except OSError:
+        return None
+    if resultado.returncode != 0:
+        return None
+    return [parte.decode("utf-8", errors="surrogateescape") for parte in resultado.stdout.split(b"\0") if parte]
+
+
+def recorrer_segun_git(raiz: Path, patrones: list[str]) -> tuple[list[dict], list[str], list[str]] | None:
+    """Filas de lo que Git no ignora: archivos registrados y archivos nuevos no ignorados.
+
+    Devuelve además las rutas excluidas por patrón y las que Git ignora, agrupadas por carpeta.
+    None si la carpeta no está dentro de un repositorio Git o Git no está disponible.
+    """
+    if _git(raiz, "rev-parse", "--is-inside-work-tree") is None:
+        return None
+    rutas = _git(raiz, "ls-files", "-z", "--cached", "--others", "--exclude-standard")
+    ignoradas = _git(raiz, "ls-files", "-z", "--others", "--ignored", "--exclude-standard", "--directory")
+    if rutas is None or ignoradas is None:
+        return None
+    filas: list[dict] = []
+    excluidas: list[str] = []
+    for relativa in sorted(set(rutas)):
+        if esta_excluido(relativa, patrones):
+            excluidas.append(relativa)
+            continue
+        ruta = raiz / relativa
+        if ruta.is_symlink():
+            filas.append({"ruta": relativa, "bytes": "", "sha256": ENLACE})
+            continue
+        if not ruta.is_file():
+            # Registrado en Git y ausente del disco, o un submódulo: no hay contenido que inventariar.
+            continue
+        try:
+            filas.append({"ruta": relativa, "bytes": str(ruta.stat().st_size), "sha256": sha256_de(ruta)})
+        except OSError:
+            filas.append({"ruta": relativa, "bytes": "", "sha256": ILEGIBLE})
+    filas.sort(key=lambda fila: (fila["ruta"].lower(), fila["ruta"]))
+    return filas, sorted(excluidas), sorted(ignoradas)
+
+
 def leer_inventario(ruta: Path) -> list[dict]:
     with ruta.open("r", encoding="utf-8-sig", newline="") as f:
         lineas = f.readlines()
@@ -131,7 +179,17 @@ def cmd_inventariar(args: argparse.Namespace) -> int:
         raise ErrorDeUso(f"Ya existe {salida}; use --sobrescribir para reemplazarlo.")
 
     patrones = EXCLUSION_POR_DEFECTO + (args.excluir or [])
-    filas, excluidas = recorrer(raiz, patrones)
+    ignoradas: list[str] | None = None
+    if args.segun_git:
+        segun_git = recorrer_segun_git(raiz, patrones)
+        if segun_git is None:
+            print("Aviso: la carpeta no es un repositorio Git o Git no está disponible; se inventaría todo.")
+    else:
+        segun_git = None
+    if segun_git is not None:
+        filas, excluidas, ignoradas = segun_git
+    else:
+        filas, excluidas = recorrer(raiz, patrones)
 
     conservados = cambiados = 0
     if args.previo:
@@ -151,6 +209,8 @@ def cmd_inventariar(args: argparse.Namespace) -> int:
         f"patrones_excluidos: {', '.join(patrones)}",
         f"tratamientos_validos: {', '.join(TRATAMIENTOS)}",
     ]
+    if ignoradas is not None:
+        comentarios.append(f"alcance: solo lo que Git no ignora; ignorado_por_git: {', '.join(ignoradas) or 'nada'}")
     escribir_inventario(salida, filas, comentarios)
 
     especiales = sum(1 for fila in filas if fila["sha256"] in (ENLACE, ILEGIBLE))
@@ -158,6 +218,10 @@ def cmd_inventariar(args: argparse.Namespace) -> int:
     print(f"Excluidas por patrón ({', '.join(patrones)}): {len(excluidas)}")
     for ruta in excluidas:
         print(f"  - {ruta}")
+    if ignoradas is not None:
+        print(f"Alcance: solo lo que Git no ignora. Ignorado por Git, sin inventariar: {len(ignoradas)}")
+        for ruta in ignoradas:
+            print(f"  - {ruta}")
     if especiales:
         print(f"Enlaces no seguidos o archivos ilegibles: {especiales} (ver columna sha256)")
     if args.previo:
@@ -251,6 +315,8 @@ def construir_parser() -> argparse.ArgumentParser:
     p.add_argument("--salida", required=True, help="Archivo .tsv a crear, fuera de la carpeta inventariada.")
     p.add_argument("--excluir", action="append", metavar="PATRON",
                    help="Patrón adicional de ruta o nombre a excluir; repetible. .git siempre se excluye.")
+    p.add_argument("--segun-git", action="store_true",
+                   help="En un repositorio Git, inventariar solo lo que Git no ignora: archivos registrados y nuevos no ignorados.")
     p.add_argument("--previo", metavar="TSV", help="Inventario anterior del que conservar tratamiento y motivo.")
     p.add_argument("--sobrescribir", action="store_true")
     p.set_defaults(funcion=cmd_inventariar)

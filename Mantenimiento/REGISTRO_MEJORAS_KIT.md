@@ -857,3 +857,11 @@ Decisiones del responsable sobre las siete preguntas de la revisión: en la memo
 | El núcleo y el adaptador dependían de un archivo del módulo de migración para saber qué carga cada aplicación | Componente 05: archivo de entrada por aplicación | Ubicación | Perfiles junto a los adaptadores; protocolo MIG-T en el módulo | Perfiles, 05, 08, comandos |
 
 Decisiones que lo sostienen: respuestas del responsable a las preguntas 1, 2, 3 y 7 de la revisión integral, en la memoria del kit. Comprobación: la del changelog. Medida: el iniciador 00 pasa de 20 a 11 KB, el componente 01 de 31 a 8, el 06 de 19 a 7 el checklist 07 de 25 a 20 y el núcleo completo de 150 a 116 KB; el README del módulo de migración, de 70 a 24 KB. Límite: nada de esta versión se ha observado en uso.
+
+## MK-056 — inventario según Git · 2026-10-13
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Un proyecto por recibir tiene 17 GB de datos de ejecución ignorados por su `.gitignore` y unas decenas de archivos propios; el inventario recorría y calculaba la huella de todo | MK-054: excluir entornos a mano con `--excluir` | Dependía de que la sesión adivinara qué carpetas excluir, cuando el proyecto ya lo declara en Git | Opción `--segun-git` en la herramienta; los dos comandos la usan y reportan lo ignorado como no inventariado | `inventario_traspaso.py`, sus pruebas y README, `/kit-recibir`, `/kit-revisar` |
+
+Pedido por el responsable antes de recibir ese proyecto. Comprobación: once pruebas, dos nuevas, con un repositorio temporal y con una carpeta fuera de Git. Ejecución de solo lectura sobre el proyecto real: 59 archivos y 2 MB inventariados en menos de un segundo, 43 registrados en Git y 16 nuevos no ignorados; la carpeta de datos y los compilados quedaron fuera y listados; el estado de Git del proyecto no cambió. El inventario de esa ejecución quedó fuera del kit y del proyecto. No observado: los dos comandos con esta opción en una sesión real. Sin cambio de versión metodológica.
