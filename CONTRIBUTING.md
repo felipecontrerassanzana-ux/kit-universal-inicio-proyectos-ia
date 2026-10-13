@@ -21,7 +21,7 @@ Si cambia el código Windows, actualizar huellas tras probar la versión nueva; 
 
 Antes de cerrar una modificación, aplicar el control nuclear 04: contrastar requisitos afectados con artefactos finales y evidencia localizada en el registro existente. Incluir documentos no editados que reproduzcan datos cambiados, organización declarada frente a real y bloques entregables frente a controles reservados. No declarar coherencia global a partir de enlaces, huellas o revisión de una parte; corregir y revalidar o delimitar pendientes.
 
-La edición de organización se comprueba con casos de proyecto mínimo, existente, mixto y publicable: función/ruta/estado y transiciones, fuentes/MP únicas, permisos y exclusiones. Conservar ejemplos como candidatos y no exigir Git o árboles completos. Revisar tabla de módulos después del commit que modifica sus carpetas.
+La edición de organización se comprueba con casos de proyecto mínimo, existente, mixto y publicable: función/ruta/estado y transiciones, fuentes/MP únicas, permisos y exclusiones. Conservar ejemplos como candidatos y no exigir Git o árboles completos.
 
 Antes de cerrar una actualización del kit, buscar referencias vigentes a su versión y a las versiones de módulos en toda la documentación registrada, incluidos iniciadores no editados. Contrastar cabecera, cuerpo, bloques copiables e índice; distinguir historia de referencia activa y corregir lo afectado. La tabla de módulos no acredita por sí sola esa conciliación. En documentos generados, comprobar el formato final y preservar los bytes de originales; no afirmar validación en otra IA desde revisión editorial.
 
@@ -33,7 +33,13 @@ No añadir una licencia o declarar permisos sobre contribuciones ajenas sin conf
 
 ## Referencias de versiones en el README
 
-Cuando cambie un módulo, contrastar su versión declarada, ruta y último cambio Git con su fila en el README principal. Actualizar fecha/enlace de revisión sobre el commit que modificó el módulo; si ese commit aún no existe, dejar pendiente el dato y conciliarlo antes de cerrar el registro del lote. No usar fecha de copia del archivo ni inventar versiones. Si cambia la versión del kit, actualizar también las referencias de los módulos sin numeración propia, aunque sus carpetas no hayan cambiado. Mantener el README como fotografía vigente, CHANGELOG como evolución e historial Git como revisiones exactas; no propagar adopciones a proyectos usuarios. Cambios meramente editoriales del índice no incrementan por sí solos la versión metodológica.
+Cuando cambie un módulo, contrastar su versión declarada y su ruta con su fila en el README principal. Si cambia la versión del kit, actualizar también las referencias de los módulos sin numeración propia, aunque sus carpetas no hayan cambiado. Mantener el README como fotografía vigente, CHANGELOG como evolución e historial Git como revisiones exactas; no propagar adopciones a proyectos usuarios. Cambios meramente editoriales del índice no incrementan por sí solos la versión metodológica.
+
+## Datos que viven en Git, no en la prosa
+
+No escribir en la documentación vigente identificadores de commit, números de solicitud de revisión, fechas de integración ni afirmaciones sobre el estado de una rama. Esos datos cambian con cada integración, obligan a un commit adicional para conciliarlos y, cuando quedan atrasados, afirman algo falso; se consultan con Git. La documentación dice qué versión es y qué contiene. La memoria de mantenimiento dice qué se hizo, qué se comprobó y qué falta, y puede nombrar la rama en la que se trabaja mientras no esté integrada. Las entradas históricas del CHANGELOG, del registro y de la memoria conservan los identificadores que ya tienen.
+
+Integrar una versión en la rama principal antes de adoptarla en un proyecto usuario o de afirmar que está publicada.
 
 ## Seguimiento de mejoras
 
@@ -43,7 +49,7 @@ Usar [REGISTRO_MEJORAS_KIT.md](Mantenimiento/REGISTRO_MEJORAS_KIT.md) para relac
 
 Consultar [MEMORIA_PERSISTENTE_KIT.md](Mantenimiento/MEMORIA_PERSISTENTE_KIT.md) al retomar mantenimiento y contrastar su corte con los archivos y Git reales. Actualizarla ante cambios materiales, autorizaciones, publicación, pausa o cierre de unidad; no por cada edición menor. El registro de mejoras conserva fundamentos y comprobaciones, el changelog la evolución de versiones y la memoria el estado operativo enlazado. Mantener coherencia sin duplicar estos registros ni modificar memorias de proyectos usuarios por adoptar cambios en el kit.
 
-Cuando exista autorización de registro local, guardar bloques coherentes y comprobados en commits descriptivos, con documentos de continuidad alineados. Un commit no acredita aceptación ni publicación. Enlazar su identificador al preparar la unidad siguiente o el corte de entrega, sin intentar insertar en un commit su propia huella. Subir o integrar remotamente según alcance humano vigente, sin imponer una frecuencia universal.
+Cuando exista autorización de registro local, guardar bloques coherentes y comprobados en commits descriptivos, con documentos de continuidad alineados. Un commit no acredita aceptación ni publicación. Subir o integrar remotamente según alcance humano vigente, sin imponer una frecuencia universal.
 
 ## Control del mandato frente al material entregado
 

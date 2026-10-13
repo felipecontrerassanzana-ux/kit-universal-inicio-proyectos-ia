@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-10-13 — MK-047 · identificadores de Git fuera de la prosa, sin cambio metodológico
+
+La documentación vigente deja de copiar commits, números de solicitud de revisión y fechas de integración: se consultan en Git. Se retira la columna de último cambio de la tabla de módulos del README y CONTRIBUTING lo fija como regla, junto con integrar una versión en la rama principal antes de adoptarla en un proyecto. `/kit-adoptar` comprueba la rama del kit antes de proponer. Las entradas históricas conservan sus identificadores. Versión 2.5.27 sin cambio.
+
 ## 2026-10-12 — v2.5.27 — reglas breves y adaptador para Claude Code
 
 Qué cambia. Nueva [plantilla 11](04_Recursos_Reutilizables/Plantillas/11_AGENTS_BREVE.md): las reglas del componente 05 resumidas en una línea cada una, para aplicaciones que cargan `AGENTS.md` en cada sesión. Nuevo [adaptador para Claude Code](04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md): seis comandos (`/kit-iniciar`, `/kit-adoptar`, `/kit-recibir`, `/kit-retomar`, `/kit-pausar`, `/kit-cierre`), su instalador y una regla que deniega la escritura en un proyecto pausado. El componente 08 admite ese refuerzo técnico de forma neutral y el perfil P-02 registra lo observado. El adaptador incluye además `accesos_directos.ps1`, que crea un acceso directo de VS Code por proyecto, y establece como regla de uso que cada proyecto se abre en su propia ventana.
