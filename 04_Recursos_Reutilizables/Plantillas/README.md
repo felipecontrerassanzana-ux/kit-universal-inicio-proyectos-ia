@@ -13,7 +13,7 @@ Copiar únicamente la ficha necesaria al lugar vigente del proyecto, después de
 8. [Configuración y operación](08_CONFIGURACION_Y_OPERACION.md).
 9. [Presupuesto por solución](09_PRESUPUESTO_POR_SOLUCION.md).
 10. [Implementación y aceptación](10_IMPLEMENTACION_Y_ACEPTACION.md).
-11. [AGENTS.md breve](11_AGENTS_BREVE.md): reglas del proyecto resumidas, para aplicaciones que las cargan en cada sesión.
+11. [AGENTS.md breve](11_AGENTS_BREVE.md): reglas del proyecto resumidas y línea de estado, para aplicaciones que las cargan en cada sesión.
 
 Las fichas 7–10 apoyan el módulo de evaluación de productos y soluciones; no son obligatorias para otros proyectos.
 

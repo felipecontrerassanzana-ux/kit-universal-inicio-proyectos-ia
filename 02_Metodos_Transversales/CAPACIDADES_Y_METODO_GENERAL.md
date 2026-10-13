@@ -29,7 +29,7 @@ Distinguir consultado (leído para evaluar), seleccionado (elegido para una nece
 
 ## Adopción en un proyecto existente
 
-Adoptar no es reiniciar ni cambiar solo una cabecera. Con alcance humano suficiente, contrastar cambios pertinentes del kit con reglas, documentos y resultados existentes; identificar impactos, conciliar lo autorizado y verificar su aplicación según el [control del componente 04](../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md). Registrar referencia adoptada, requisitos aplicables, evidencia y pendientes en gobierno existente; no sustituir decisiones aprobadas ni levantar pausas. Si se autoriza solo revisión, entregar propuesta sin escritura. Cumplimiento parcial se declara por objeto y requisito, no como alineación general.
+Adoptar no es reiniciar ni cambiar solo una cabecera, y tampoco añade una sección por adopción al archivo de reglas del proyecto: sus reglas vigentes forman un solo bloque que se actualiza, y la versión adoptada se registra en la línea de estado y en la memoria. Con alcance humano suficiente, contrastar cambios pertinentes del kit con reglas, documentos y resultados existentes; identificar impactos, conciliar lo autorizado y verificar su aplicación según el [control del componente 04](../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md). Registrar referencia adoptada, requisitos aplicables, evidencia y pendientes en gobierno existente; no sustituir decisiones aprobadas ni levantar pausas. Si se autoriza solo revisión, entregar propuesta sin escritura. Cumplimiento parcial se declara por objeto y requisito, no como alineación general.
 
 ## Conducción de principio a fin
 
@@ -76,7 +76,7 @@ Resolver truncamientos dividiendo lecturas y recuperando el contenido requerido.
 
 Declarar inicialmente solo capacidades relevantes al encargo: lectura de archivos, consulta pública, interpretación visual, extracción de documentos, generación/visualización de artefactos, escritura, comandos o persistencia cuando correspondan. Una capacidad del modelo no asegura que la aplicación la exponga. No hacer inventario completo ni pruebas ajenas al objeto.
 
-Desde el inicio o retoma, declara brevemente capacidades relevantes antes de proponer trabajo que dependa de ellas. Separa herramienta disponible, acceso efectivo comprobado y autorización humana por acción/ruta. Marca lo no comprobado como pendiente; no deduzcas acceso por nombre de aplicación ni permiso por disponibilidad. Comprueba inicialmente las capacidades necesarias y reutiliza esa comprobación en ejecuciones rutinarias. Actualiza solo lo afectado ante una necesidad no cubierta, cambio de entorno o acceso, fallo o evidencia que ya no sea suficiente; no revisar capacidades en cada tarea ni repetir la lista completa. Leer texto no acredita revisión visual; generar un archivo no acredita ejecución, navegación o persistencia. No ejecutar escrituras, comandos o conexiones solo para probar capacidades sin autorización.
+La regla breve es la primera del [bloque de reglas](../01_Inicio_Universal/05_AGENTS_PLANTILLA.md); esta sección la desarrolla: herramienta disponible, acceso efectivo comprobado y autorización humana son tres cosas distintas.
 
 ### Tres aspectos y su evidencia
 
@@ -154,7 +154,3 @@ Para cada afirmación relevante conservar origen, fecha, localizador, tipo de af
 «Analiza [objeto] para responder [pregunta]. Declara capacidades y cobertura. Separa extracción fiel, interpretación y propuesta. Registra fuentes/localizadores, vacíos y contradicciones. No completes datos faltantes por suposición. Entrega [resultado] y validaciones necesarias dentro de [alcance].»
 
 «Contrasta [alternativas] contra [criterios]. Explica evidencia, incertidumbre y consecuencias. No uses popularidad ni la repetición entre IAs como prueba. Recomienda el siguiente paso que reduzca la incertidumbre más relevante.»
-
-## Adecuación del resultado y permisos por actor
-
-Contrasta el encargo humano vigente con cualquier selección anterior antes de reutilizarla. Si el encargo es un traspaso, inventaría todo el proyecto dentro de las rutas autorizadas y asigna tratamiento a cada archivo, con función, motivo/efecto de exclusiones y cobertura real de lectura. No conviertas un subconjunto documental o custodia en traspaso íntegro por cambiar su etiqueta; una reducción material requiere decisión humana. Distingue permisos por actor, acción, ruta y fase: la prohibición de copia al preparador no autoriza ni prohíbe por sí sola al receptor. Antes de recomendar el flujo completo, inspecciona los archivos finales, inventario y fuentes esenciales; contrasta objetivo, conjunto, permisos, autoridad y continuidad/recuperación. Una respuesta de otro chat no demuestra adecuación. Si faltan permisos o acceso esenciales, identifica la etapa pendiente y el alcance concreto necesario; no inventes autorización ni declares listo el flujo completo.

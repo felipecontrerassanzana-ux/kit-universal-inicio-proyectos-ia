@@ -1,6 +1,6 @@
 # Plantilla 11 — AGENTS.md breve
 
-Versión resumida del [componente 05](../../01_Inicio_Universal/05_AGENTS_PLANTILLA.md) para aplicaciones que cargan `AGENTS.md` completo en cada sesión. Conserva las mismas reglas en una línea cada una y remite al componente 05 para el detalle. No añade ni quita reglas: si esta plantilla y el componente 05 difieren, vale el componente 05.
+Versión resumida del [componente 05](../../01_Inicio_Universal/05_AGENTS_PLANTILLA.md) para aplicaciones que cargan `AGENTS.md` completo en cada sesión. Conserva las mismas reglas en una línea cada una, lleva la línea de estado del proyecto y remite al bloque de reglas del componente 05 para el detalle. No añade ni quita reglas: si esta plantilla y el componente 05 difieren, vale el componente 05.
 
 Usarla cuando el archivo de reglas se carga siempre y conviene que sea corto. Usar la plantilla completa cuando la IA no tendrá acceso al kit para consultar el detalle.
 
@@ -9,15 +9,16 @@ Copiar el bloque como `AGENTS.md` del proyecto y resolver los campos entre corch
 ```text
 # Reglas del proyecto para agentes de IA
 
-Metodología: Kit Universal de Inicio de Proyectos con IA, versión [VERSION_DEL_KIT], en [RUTA_DEL_KIT] (solo lectura).
-Detalle de cada regla: [RUTA_DEL_KIT]/01_Inicio_Universal/05_AGENTS_PLANTILLA.md. Consultarlo ante una duda de interpretación, no en cada sesión.
+Estado: [EN_EJECUCION / PAUSADO / TERMINADO / POR_CONFIRMAR] desde [FECHA] · decisión [REFERENCIA] · kit [VERSION_DEL_KIT]. Detalle en [MEMORIA PERSISTENTE].
+Metodología: Kit Universal de Inicio de Proyectos con IA, en [RUTA_DEL_KIT] (solo lectura).
+Detalle de cada regla: [RUTA_DEL_KIT]/01_Inicio_Universal/05_AGENTS_PLANTILLA.md, sección «Bloque de reglas». Consultarlo ante una duda de interpretación, no en cada sesión.
 Responsable humano: [RESPONSABLE HUMANO DEL PROYECTO].
 
 ## Inicio de cada sesión
 
 - Leer INICIO_PROYECTO.md y seguir su orden. El chat no es la fuente de contexto.
 - Leer el corte vigente de la memoria persistente y compararlo con los archivos reales antes de escribir.
-- Comprobar el estado del proyecto. Si está PAUSADO, no retomar: hacer solo la revisión o el ajuste que el responsable autorice expresamente.
+- Leer la línea de estado de este archivo. Si el proyecto está PAUSADO, no retomar: hacer solo la revisión o el ajuste que el responsable autorice expresamente.
 - Contrastar el encargo de hoy con planes y selecciones anteriores antes de reutilizarlos.
 
 ## Fuentes de verdad
@@ -53,6 +54,7 @@ Responsable humano: [RESPONSABLE HUMANO DEL PROYECTO].
 ## Memoria y continuidad
 
 - Una sola memoria persistente por proyecto. El estado, las decisiones y los pendientes se escriben ahí, no en la memoria automática de la aplicación.
+- El estado y la versión del kit se escriben en dos lugares: la línea de estado de este archivo y la memoria. Los demás documentos enlazan la memoria.
 - Actualizar memoria, decisiones y documentos afectados después de un cambio material y antes de cambiar de hito o cerrar la sesión.
 - Conservar el historial y sus fundamentos; mantener un corte vigente claro, sin prioridades antiguas mezcladas.
 - Al terminar cada unidad, comunicar resultado, límites y siguiente acción, indicando si está autorizada o propuesta. No esperar a que pregunten qué sigue.

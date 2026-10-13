@@ -845,3 +845,15 @@ Comprobación: el caso C-07 se condujo desde ese documento. Sin cambio de versi�
 | Una decisión pegada sin frase propia costó cuatro idas y vueltas | Ninguna en el manual | RK-08 | El manual lo explica | Manual |
 
 Decisiones del responsable sobre las siete preguntas de la revisión: en la memoria del kit. Fuera de Git: respaldos anteriores archivados fuera de la carpeta, temporales y carpeta vacía retirados. Comprobación: pruebas del instalador, del inventario y de horas; enlaces locales de toda la documentación; comandos reinstalados. Las dos erratas del núcleo no cambian ninguna regla. Sin cambio de versión metodológica.
+
+## MK-055 — versión 2.6.0: bloque único, línea de estado y traspasos fuera del núcleo · 2026-10-13
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Un bloque de catorce reglas estaba copiado seis veces y otro de once, dos; cada corrección exigía editar seis lugares | Checklist 07: cada bloque conserva sus condiciones o indica qué leer | Se había aplicado siempre la primera mitad de esa regla | Un solo bloque en el componente 05; los demás lo nombran | 00, 01, 05, 06, método de control, método común, método narrativo, iniciador de traspaso |
+| Cambiar el estado o la versión de un proyecto obligó a editar doce o trece documentos; una pausa no constaba en los archivos que se cargan solos | El 05 decía que la memoria es la única fuente; el 04 y el 08 mandaban actualizar todos los documentos que repiten el dato | Dos reglas opuestas en el núcleo y una tercera en los comandos | Línea de estado en el archivo de reglas; el dato se escribe ahí y en la memoria | 04, 05, 07, 08, plantilla 11, cinco comandos |
+| El archivo de reglas de un proyecto creció una sección por adopción | Método de organización: un único corte vigente | `/kit-adoptar` sumaba | El bloque de reglas del proyecto se actualiza | 05, método común, `/kit-adoptar` |
+| Un proyecto que no migra leía y adoptaba reglas de traspaso; el módulo de migración pedía leer 70 KB | Selección proporcional de módulos | El contenido de traspasos estaba repartido en el núcleo, el manual y un solo archivo del módulo | Traslado completo al módulo, con ruta corta y anexo | 06, 07, método común, manual, módulo de migración |
+| El núcleo y el adaptador dependían de un archivo del módulo de migración para saber qué carga cada aplicación | Componente 05: archivo de entrada por aplicación | Ubicación | Perfiles junto a los adaptadores; protocolo MIG-T en el módulo | Perfiles, 05, 08, comandos |
+
+Decisiones que lo sostienen: respuestas del responsable a las preguntas 1, 2, 3 y 7 de la revisión integral, en la memoria del kit. Comprobación: la del changelog. Medida: el iniciador 00 pasa de 20 a 11 KB, el componente 01 de 31 a 8, el 06 de 19 a 7 el checklist 07 de 25 a 20 y el núcleo completo de 150 a 116 KB; el README del módulo de migración, de 70 a 24 KB. Límite: nada de esta versión se ha observado en uso.

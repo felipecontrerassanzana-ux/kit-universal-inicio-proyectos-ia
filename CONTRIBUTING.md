@@ -57,4 +57,4 @@ Cuando exista autorización de registro local, guardar bloques coherentes y comp
 
 ## Control del mandato frente al material entregado
 
-Inspeccionar los artefactos finales, inventario y fuentes esenciales antes de recomendar su uso. Contrastar el objetivo humano vigente con el alcance real, selecciones heredadas, exclusiones, actores/permisos y continuidad. Un informe de otro chat no sustituye esa revisión. Registrar cobertura y efecto de discrepancias; los conteos y huellas prueban sus controles, no adecuación global. Aplicar los casos de alcance del checklist 07 sin presentarlos como ensayos observados.
+Inspeccionar los artefactos finales, inventario y fuentes esenciales antes de recomendar su uso. Contrastar el objetivo humano vigente con el alcance real, selecciones heredadas, exclusiones, actores/permisos y continuidad. Un informe de otro chat no sustituye esa revisión. Registrar cobertura y efecto de discrepancias; los conteos y huellas prueban sus controles, no adecuación global. Aplicar los casos de alcance del checklist de traspaso del módulo de migración sin presentarlos como ensayos observados.

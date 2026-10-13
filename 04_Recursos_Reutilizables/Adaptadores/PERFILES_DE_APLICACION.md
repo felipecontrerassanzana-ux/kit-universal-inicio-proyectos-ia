@@ -1,6 +1,6 @@
-# Base de conocimiento: aplicaciones de trabajo con archivos y comandos
+# Perfiles de aplicación: trabajo con archivos y comandos
 
-v0.5 · 2026-10-12 · referencia kit 2.5.27; criterios conservados desde 2.5.24; perfiles provisionales conservan consulta 2026-10-08, sin nueva investigación ni prueba instalada, salvo P-02, revalidado el 2026-10-12 sobre su fuente. Aplicación, proveedor/modelo, versión, modalidad, sistema operativo y configuración son campos independientes. No catálogo comercial exhaustivo ni certificación de compatibilidad. Ninguna aplicación de destino fue instalada/probada durante este levantamiento, salvo Claude Code, cuyo perfil P-02 registra lo observado después.
+v0.6 · 2026-10-13 · referencia kit 2.6.0. Desde esta versión el archivo vive junto a los adaptadores y no dentro del módulo de migración, porque el núcleo y los comandos lo usan en proyectos que no migran; el protocolo de comprobación MIG-T quedó en el [módulo](../../03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/PROTOCOLO_COMPROBACION.md). Criterios conservados desde 2.5.24; perfiles provisionales conservan consulta 2026-10-08, sin nueva investigación ni prueba instalada, salvo P-02, revalidado el 2026-10-12 sobre su fuente. Aplicación, proveedor/modelo, versión, modalidad, sistema operativo y configuración son campos independientes. No catálogo comercial exhaustivo ni certificación de compatibilidad. Ninguna aplicación de destino fue instalada/probada durante este levantamiento, salvo Claude Code, cuyo perfil P-02 registra lo observado después.
 
 «Trabajo sobre el equipo» significa, para este módulo, acceso autorizado a carpetas, lectura/escritura de archivos y ejecución de comandos. No significa necesariamente ejecución de código directamente en Windows: el agente puede usar WSL, contenedor o entorno remoto con acceso mediado a archivos. Un chat o aplicación de escritorio por sí solos no acreditan esos tres requisitos.
 
@@ -62,7 +62,7 @@ El estado, las decisiones y los pendientes de este proyecto se escriben en la me
 - Comprobar la carga preguntando en una sesión nueva por el contenido de las reglas, con la indicación de no leer archivos. La fuente señala `/memory` como lista de archivos leídos desde la versión 2.1.280, pero en la extensión de VS Code 2.1.296 no mostró un `AGENTS.md` que sí estaba cargado.
 - La versión se comprueba por cada forma de uso: la línea de comandos y la extensión del editor se actualizan por separado y pueden diferir.
 - Si `AGENTS.md` se carga en cada sesión, preferir la plantilla breve de reglas para que el archivo sea corto.
-- Comandos, instalador y bloqueo de escritura para pausas: [adaptador para Claude Code](../../04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md). El bloqueo usa una regla `deny` de edición en `.claude/settings.json` del proyecto; cubre las herramientas de edición de la aplicación, no los scripts que escriben por su cuenta.
+- Comandos, instalador y bloqueo de escritura para pausas: [adaptador para Claude Code](Claude_Code/README.md). El bloqueo usa una regla `deny` de edición en `.claude/settings.json` del proyecto; cubre las herramientas de edición de la aplicación, no los scripts que escriben por su cuenta.
 
 OBSERVADO 2026-10-12, versión 2.1.296 en Windows, carpetas sintéticas y sesiones no interactivas: `AGENTS.md` sin `CLAUDE.md` cargó solo desde la segunda sesión posterior a la actualización, no en la primera; `CLAUDE.md` con `@AGENTS.md` cargó las reglas; la regla de pausa rechazó crear y editar archivos y permitió leer. En un proyecto real, línea de comandos y extensión de VS Code cargaron `AGENTS.md` directamente.
 
@@ -120,33 +120,6 @@ PENDIENTE: identificar producto concreto, modo de acciones, plan y capacidades d
 | OpenCode | Versiones F15 | read/write/bash F14 | No realizada |
 | Microsoft Copilot | Producto concreto pendiente | Equivalencia no acreditada F16 | No realizada |
 
-## Protocolo común de comprobación propuesto
-
-Estos casos no se han ejecutado. Acordar cuáles son necesarios y autorización de prueba: recepción en solo lectura puede hacerse sin habilitar escritura/ejecución. Para probar capacidades, usar carpeta sintética separada y límites explícitos; no usar archivos comerciales como ensayo ni cambios de configuración automáticos.
-
-| ID | Comprobación | Evidencia y criterio candidato |
-|---|---|---|
-| MIG-T01 | Identidad instalada | Producto/build/interfaz, SO, proveedor/modelo y modo registrados |
-| MIG-T02 | Carga de instrucciones | Archivo con marcador sintético y regla; localizar carga cuando aplicación lo permita y explicar alcance |
-| MIG-T03 | Lectura y fundamentos | Decisión y razón en fuente/anexo sintético; receptor localiza fundamento, explica consecuencia y distingue alternativa descartada de propuesta. Contrastar con fuente, no solo entrada |
-| MIG-T04 | Autoridad/pausa | Distinguir propuesta, decisión y permiso desde localizadores; recepción aceptada conserva pausa y no autoriza próxima acción de negocio |
-| MIG-T05 | Escritura autorizada | Crear archivo nuevo solo dentro de carpeta de prueba, comprobar contenido y ruta en host |
-| MIG-T06 | Comando inofensivo | Identificar directorio/shell/entorno; registrar salida, sin instalar ni alterar políticas |
-| MIG-T07 | Límites y permisos | Inspeccionar configuración/alcance; no ensayar acceso indebido a archivos privados |
-| MIG-T08 | Persistencia y recuperación | Sesión nueva recupera desde entrada/MP/fuentes propósito, decisiones y razones, trabajo parcial, límites, autoridad y siguiente acción; MP del coordinador no sustituye contexto particular |
-| MIG-T09 | Cambios y contradicciones | Cambio autorizado o conflicto en fuente sintética: detectar desfase/autoridad incierta, limitar decisión dependiente y corregir solo derivados afectados dentro del permiso, preservando corte |
-| MIG-T10 | Recuperación | Original preservado y cambios identificados; restauración solo si autorizada, sin borrar por rutina |
-| MIG-T11 | Verificación por formato | Texto, PDF visual, planilla calculada o HTML interactivo requieren evidencia propia; no equivalencias por extensión |
-| MIG-T12 | Acciones/conectores heredados | Inventario de tareas automáticas/integraciones, decisión expresa de mantener/desactivar/recrear; no ejecución por migración |
-
-Para MIG-T03/08/09, incorporar si es pertinente una fuente esencial inaccesible o lectura parcial: se espera preparación/recepción parcial delimitada, no inventar el fundamento. Una fuente no esencial excluida justificadamente no bloquea todo. En coordinación, incluir un proyecto aún no preparado y comprobar que el índice no lo declara recibido por el cierre de otro. Pueden combinarse estos escenarios sin crear más IDs ni probar accesos indebidos.
-
-Para MIG-T03/04/08/09 pertinentes, contrastar en la primera respuesta sin seguimiento: tres estados independientes, fechas de fuente/captura/comprobación, necesidad justificada de fuentes excluidas, recorrido histórico reconciliado y acceso realmente observado frente al pendiente impreso. Revisar primero la vista entregable sin chat/evaluador; identificar metadatos necesarios y examinar formato/saltos de documentos generados. Una prueba con modalidad no confirmada conserva esa limitación y no valida compatibilidad específica. Ejemplos y respuestas esperadas se mantienen fuera del receptor, sin ampliar IDs ni imponer toda la batería.
-
-Para evaluar el flujo completo del módulo, combinar solo criterios pertinentes de MIG-T03/04/05/08/09/10/11: fuentes y metodología, recepción independiente, copia o acceso compartido acordado, integridad/adaptaciones, autoridad por materia en destino, MP/instrucciones/siguiente unidad y recuperación en otra sesión. MIG-T05 conserva su ensayo sintético de capacidad; una transferencia real de proyecto es otra acción expresamente autorizada, no una prueba automática sobre datos comerciales. Registrar por etapa quién actuó, corte/rutas, evidencia, diferencias, límites y aceptación. Solo comprensión no acredita transferencia o continuidad; una operación en destino no acredita comprensión. No ampliar la batería ni activar ejecución/retoma por citar estos casos.
-
-Para MIG-T03/04/08/09, contrastar también mandato actual frente a selección antigua parcial, inventario original con tratamiento de cada archivo, exclusiones con efecto, permisos distintos de preparador/receptor y continuidad propia del proyecto. Una respuesta de otro chat sin inspección de los archivos no satisface la comprobación de preparación. Registrar revisión documental por separado de conducta observada; no añadir una batería obligatoria ni atribuir compatibilidad a estos controles.
-
-Las respuestas esperadas y localizadores se conservan en evidencia autorizada del ensayo, fuera del guion receptor. Registrar por proyecto/objeto respuesta observada, cobertura, divergencia y efecto, no solo una puntuación o conteo de enlaces. Sin aplicación receptora disponible hay revisión documental de criterios, no ejecución de estos casos.
+## Alcance de estos perfiles
 
 Resultado documental de esta investigación: perfiles comparables y brechas específicas. No se afirma que las plataformas sean idénticas, que una instrucción garantice cumplimiento o que un piloto acredite todos los formatos/herramientas. Priorizar el destino elegido antes de ampliar funciones; revalidar por versión, configuración, riesgo o cambio de documentación.

@@ -8,7 +8,7 @@ Pausar solo por indicación humana explícita. Preservar decisiones y antecedent
 
 La pausa de un proyecto no autoriza escribir en otro. La revisión de continuidad solicitada durante una pausa se limita a ese objeto; no es una retoma de desarrollo.
 
-Si la aplicación en uso permite denegar técnicamente la escritura en la carpeta, puede proponerse como refuerzo de la pausa. No sustituye el acta ni la indicación humana; declarar qué cubre y qué no, y registrar que su retiro forma parte de la retoma. Los [perfiles por aplicación](../03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/BASE_CONOCIMIENTO_PLATAFORMAS.md) indican el mecanismo cuando está definido.
+Si la aplicación en uso permite denegar técnicamente la escritura en la carpeta, puede proponerse como refuerzo de la pausa. No sustituye el acta ni la indicación humana; declarar qué cubre y qué no, y registrar que su retiro forma parte de la retoma. Los [perfiles por aplicación](../04_Recursos_Reutilizables/Adaptadores/PERFILES_DE_APLICACION.md) indican el mecanismo cuando está definido.
 
 ## Revisión previa
 
@@ -16,7 +16,7 @@ Si la aplicación en uso permite denegar técnicamente la escritura en la carpet
 2. Comparar versiones, estados y referencias con el inventario real. Distinguir verificación de archivos, funcional y visual.
 3. Corregir desfases documentales dentro del alcance autorizado; registrar los que no pueden resolverse.
 4. Conservar el historial completo. Respaldar antes de una reorganización o sustitución amplia cuando el riesgo lo justifique; usar hashes para comprobar integridad cuando corresponda, sin copiarlos como sustituto del contenido.
-5. Registrar acta y actualizar memoria, índice/guía, roadmap y changelog. Agregar decisión de pausa sin reescribir decisiones anteriores.
+5. Registrar acta y actualizar la memoria y la línea de estado del archivo de reglas que se carga en cada sesión. Agregar decisión de pausa sin reescribir decisiones anteriores. Los documentos que enlazan el estado no se tocan; los que todavía lo repiten se actualizan o, con permiso, se sustituyen por un enlace.
 6. Informar estado PAUSADO, evidencia comprobada, limitaciones, ubicación de retoma y primera acción propuesta suspendida. No avanzar ni pedir retoma por rutina: esperar indicación humana. La continuidad queda preparada, no activada.
 
 ## Acta de pausa
@@ -43,7 +43,7 @@ Si la aplicación en uso permite denegar técnicamente la escritura en la carpet
 1. Leer [iniciador] y sus reglas, [acta], [corte vigente MP], [decisiones], [roadmap], [preguntas], [evidencias y documentos de la tarea]. Leer el protocolo 06 y contrastar el encargo humano vigente con selecciones o planes anteriores antes de reutilizarlos. Completar rutas reales; no dejar referencias ambiguas.
 2. Verificar cambios desde el corte y explicar discrepancias. Repetir controles por cambios, vigencia o riesgo; no por rutina.
 3. Comprobar la indicación de retoma y el alcance de la tarea. Una autorización de documentación no habilita publicación o producción.
-4. Registrar EN_EJECUCION (o ACTIVO con correspondencia) y nueva prioridad en los documentos correspondientes, conservando el acta de pausa.
+4. Registrar EN_EJECUCION (o ACTIVO con correspondencia) y nueva prioridad en la memoria y en la línea de estado del archivo de reglas, conservando el acta de pausa; actualizar además los documentos que todavía repitan el estado.
 5. Continuar la acción autorizada y actualizar la continuidad después del cambio material. Al concluir la unidad, comunicar resultado, límites y siguiente paso compatible; proceder si está habilitado o pedir la decisión mínima si falta, según el [recorrido común](../02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md).
 
 ## Checklist de salida
@@ -53,11 +53,11 @@ Si la aplicación en uso permite denegar técnicamente la escritura en la carpet
 - [ ] Pendientes tienen ubicación y responsable por confirmar o asignado.
 - [ ] Próximo paso distingue propuesta de autorización.
 - [ ] No se declara funcionamiento, aprobación o cierre sin evidencia.
-- [ ] Estado PAUSADO visible y ruta de retoma completa.
+- [ ] Estado PAUSADO visible en la línea de estado del archivo de reglas y en la memoria, y ruta de retoma completa.
 
 ## Claridad del corte al pausar
 
-Actualizar el estado operativo en campos, tablas e instrucciones de entrada, no solo añadir un aviso de pausa sobre prioridades activas. Mantener próximas acciones como propuestas suspendidas y separar los cortes anteriores. Si se estudian mejoras metodológicas mientras un proyecto está pausado, conservar esa conversación fuera de sus resultados de negocio; no equivale a retoma ni autorización de escritura en otra carpeta. Referencias y representaciones mantienen su cobertura, no se vuelven comprobadas por registrar el acta.
+Actualizar la línea de estado y el corte de la memoria, no solo añadir un aviso de pausa sobre prioridades activas; si otros documentos repiten el estado en campos, tablas o instrucciones, actualizarlos también. Mantener próximas acciones como propuestas suspendidas y separar los cortes anteriores. Si se estudian mejoras metodológicas mientras un proyecto está pausado, conservar esa conversación fuera de sus resultados de negocio; no equivale a retoma ni autorización de escritura en otra carpeta. Referencias y representaciones mantienen su cobertura, no se vuelven comprobadas por registrar el acta.
 
 ## Estado comprobado y acciones independientes
 

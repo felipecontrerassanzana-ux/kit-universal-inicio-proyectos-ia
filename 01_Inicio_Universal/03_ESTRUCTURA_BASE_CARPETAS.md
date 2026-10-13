@@ -66,9 +66,11 @@ proyecto/
 │   │   ├── MEMORIA_PERSISTENTE.md
 │   │   ├── DECISIONES.md
 │   │   └── PREGUNTAS_ABIERTAS.md
-│   └── 06-versiones/
+│   ├── 06-versiones/
+│   └── 07-evidencias/
 ├── src/                 código del producto
 ├── tests/               pruebas y datos sintéticos
+├── prototypes/          maquetas auxiliares, distintas del producto
 ├── config/              configuración sin secretos
 ├── schemas/             contratos versionados
 ├── scripts/             automatización mantenible

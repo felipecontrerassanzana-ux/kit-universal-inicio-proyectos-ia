@@ -12,18 +12,14 @@ Las propuestas de estructura se apoyan en la [revisión integral del 2026-10-13]
 - **Media:** un caso real lo mostró una vez, o reduce un costo conocido.
 - **Baja:** viene de una revisión documental, sin caso real que lo confirme.
 
-## Versión en preparación
+## Versión 2.6.0
 
-El responsable autorizó prepararla y pidió verla antes de integrarla. Reúne los cambios que tocan reglas del núcleo.
+Preparada en MK-055. Reúne los cambios que tocaban reglas del núcleo: RK-01, RK-02, RK-03, RK-04, RK-05 y RK-15. Queda por observar en uso.
 
-| ID | Mejora | Evidencia y decisión | Prioridad | Estado |
+| ID | Mejora | Por qué importa | Prioridad | Estado |
 |---|---|---|---|---|
-| RK-05 | Un solo bloque completo de reglas para copiar, en lugar de seis copias. Los demás iniciadores remiten a él | Revisión, parte 2: un bloque de catorce reglas copiado seis veces, unos 28 KB sobrantes en el núcleo. Decisión: el kit sigue sirviendo para pegar en un chat sin archivos, pero con un solo bloque | Alta | En preparación |
-| RK-01 | Una línea de estado en el archivo de reglas que se carga en cada sesión, con el estado y la versión del kit, que remite a la memoria. Los demás documentos enlazan y no repiten | C-03 y C-04: doce o trece documentos por cada cambio. C-05: la pausa no estaba en los archivos de entrada. Revisión, parte 2: el núcleo decía dos cosas opuestas. Decisión: aceptada como regla | Alta | En preparación |
-| RK-02 | Que adoptar una versión reemplace el bloque de reglas del proyecto en vez de sumarle una sección | C-03: `AGENTS.md` de 16 KB. La regla ya existe en el método de organización; falta en `/kit-adoptar` | Alta | En preparación |
-| RK-03 | Sacar del núcleo el contenido de traspasos y llevarlo al módulo de migración | C-03. Revisión: cinco párrafos del prompt de reanudación, 27 casillas del checklist, el 29 % del manual | Media | En preparación |
-| RK-04 | Módulo de migración con una ruta operativa corta y un anexo de referencia, sin borrar nada | C-01, C-02 y C-05. Revisión, parte 4: corte por secciones. Decisión: no se prevé un traspaso con copia; pasa a anexo | Media | En preparación |
-| RK-15 | Sacar los perfiles de aplicación del módulo de migración: el núcleo y el adaptador dependen de ellos | Revisión, parte 4 | Media | En preparación, junto con RK-04 |
+| RK-18 | Observar la versión 2.6.0 en uso: un iniciador que nombra el bloque de reglas, una adopción desde 2.5.27 y una pausa con línea de estado | Nada de la versión se ha visto funcionar; el pegado del bloque en un chat sin archivos tampoco | Alta | Pendiente de casos |
+| RK-19 | Fundir las secciones del checklist 07 que tratan lo mismo y revisar el estilo telegráfico de los párrafos añadidos al README y al manual | Revisión, partes 1 y 2. No cambia reglas | Baja | Propuesta |
 
 ## Comandos y herramientas
 
@@ -52,13 +48,19 @@ El responsable autorizó prepararla y pidió verla antes de integrarla. Reúne l
 ## Pendientes condicionados
 
 - Datos del proyecto de origen en el código del núcleo de Windows y nombres en sus metadatos de procedencia. Decisión del responsable: se dejan hasta que haya una distribución.
-- De la revisión documental de la versión 2.5.24 quedan, con prioridad baja: perfiles de aplicación sin fecha de revalidación y criterios mínimos de recepción no obligatorios. Las ubicaciones `docs/07-evidencias/` y `prototypes/`, que los módulos usan y el árbol de referencia no trae, se corrigen en la versión en preparación.
+- De la revisión documental de la versión 2.5.24 quedan, con prioridad baja: perfiles de aplicación sin fecha de revalidación y criterios mínimos de recepción no obligatorios. Las ubicaciones `docs/07-evidencias/` y `prototypes/` se añadieron al árbol de referencia en 2.6.0.
 
 ## Cerradas
 
 | ID | Qué pasó |
 |---|---|
 | RK-14 | Aplicada: revisión integral del 2026-10-13 |
+| RK-05 | Aplicada en 2.6.0: un solo bloque de reglas, en el componente 05 |
+| RK-01 | Aplicada en 2.6.0: línea de estado en el archivo de reglas |
+| RK-02 | Aplicada en 2.6.0: adoptar actualiza el bloque de reglas del proyecto |
+| RK-03 | Aplicada en 2.6.0: traspasos fuera del prompt de reanudación, del checklist 07, del método común y del manual |
+| RK-04 | Aplicada en 2.6.0: ruta corta y anexo, sin borrar nada |
+| RK-15 | Aplicada en 2.6.0: perfiles de aplicación junto a los adaptadores |
 | RK-08 | Aplicada en el lote MK-054: el manual explica que una decisión la escribe el responsable |
 | Inventario sin exclusiones | Aplicada en el lote MK-054: `/kit-recibir` y `/kit-revisar` excluyen entornos, dependencias y perfiles |
 | Carpeta vacía en los métodos | Resuelta: era local y se borró |

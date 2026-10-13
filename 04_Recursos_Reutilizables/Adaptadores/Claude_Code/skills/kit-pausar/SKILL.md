@@ -9,7 +9,7 @@ argument-hint: "[motivo de la pausa]"
 El usuario indica pausar el proyecto de la carpeta de trabajo actual. Motivo declarado (vacío si no lo indicó): $ARGUMENTS
 
 1. Lee `{{RUTA_DEL_KIT}}/01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md` y aplica su revisión previa.
-2. Registra el acta de pausa en la ubicación de gobierno del proyecto y actualiza memoria persistente, entrada y roadmap: estado PAUSADO, trabajo concluido y a medias con su ubicación exacta, pendientes y primera acción propuesta para la retoma, sin ejecutarla. Deja además una línea de estado PAUSADO, con la decisión y la condición de retoma, en el archivo de reglas que se carga en cada sesión.
+2. Registra el acta de pausa en la ubicación de gobierno del proyecto. Actualiza la memoria persistente: estado PAUSADO, trabajo concluido y a medias con su ubicación exacta, pendientes y primera acción propuesta para la retoma, sin ejecutarla. Actualiza la línea de estado del archivo de reglas que se carga en cada sesión: PAUSADO, con la decisión y la condición de retoma; si el archivo no tiene esa línea, añádela al comienzo. Si otros documentos del proyecto repiten el estado, actualízalos y dilo; no lo añadas donde no estaba.
 3. Si el proyecto tiene Git, propone el commit de ese corte.
 4. Ofrece el bloqueo técnico de escritura: copiar `{{RUTA_DEL_KIT}}/04_Recursos_Reutilizables/Adaptadores/Claude_Code/pausa.settings.json` como `.claude/settings.json` del proyecto, o fusionar su regla si ese archivo ya existe. Hazlo en último lugar, porque después Claude Code ya no podrá editar archivos de la carpeta. Explica que se retira borrando esa regla a mano y que no impide escrituras hechas por scripts.
 5. Informa el estado final y dónde queda la ruta de retoma. No pidas retomar.

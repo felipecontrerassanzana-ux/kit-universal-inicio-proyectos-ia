@@ -29,7 +29,7 @@ Enlazar registros responsables sin reproducirlos como otras copias editables. MP
 
 1. Nueva sesión, compresión de contexto o cambio de aplicación: leer entrada, MP, reglas, decisiones y fuentes necesarias según orden propio; contrastar corte y cambios reales. No reconstruir desde el resumen del chat. Si falta MP, diagnosticar desde fuentes responsables y proponer recuperación autorizada, sin inventar antecedentes.
 2. Cambio material de alcance, permiso, decisión, resultado, estado, entorno o prioridad: persistir durante la unidad, antes de pasar a otra fase/rama o entregar su cierre. En tareas extensas dejar puntos de continuidad al concluir unidades verificables, sin esperar al final ni registrar cada comando/mensaje.
-3. Recorrer entradas y documentos que reproducen el dato cambiado, aunque no se hayan editado: índice, plan, diagnóstico, instrucciones, pendientes y derivados pertinentes. Actualizar lo autorizado o identificar el tramo como histórico con corte/enlace al vigente; preservar fundamentos. MP nueva no corrige por sí sola instrucciones antiguas.
+3. El estado del proyecto y la versión del kit se escriben en dos lugares: esta memoria y la línea de estado del archivo de reglas que se carga en cada sesión, según el [componente 05](05_AGENTS_PLANTILLA.md). Los demás documentos los enlazan. Si el proyecto todavía repite esos u otros datos, recorrer entradas y documentos que reproducen el dato cambiado, aunque no se hayan editado: índice, plan, diagnóstico, instrucciones, pendientes y derivados pertinentes. Actualizar lo autorizado o identificar el tramo como histórico con corte/enlace al vigente; preservar fundamentos. MP nueva no corrige por sí sola instrucciones antiguas.
 4. Releer estado final: comparar contenido, versión, autoridad, permisos, pendientes y próximo paso, además de rutas. Registrar cobertura, resultados y discrepancias en gobierno existente. Si faltan escrituras necesarias, explicar efecto y pedir solo esa ampliación; limitar la conclusión dependiente sin declarar coherencia completa ni detener unidades independientes.
 5. Entregar ubicación del corte y siguiente acción compatible en conversación; continuar si autorizada/no bloqueada. Responder una pregunta lateral y seguir el encargo vigente, salvo pausa, cancelación o dependencia real. Aceptación, pausa y cierre conservan sus condiciones.
 
@@ -74,7 +74,6 @@ Usar los apartados pertinentes en la ubicación responsable; omitir campos ajeno
 | Versión o fase | [ ] |
 | Fecha de fotografía | [ ] |
 | Responsable humano | [ ] |
-| Estado global | [ ] |
 | Git/publicación | [ ] |
 
 ## Cómo tomar control desde cero
@@ -154,6 +153,7 @@ las decisiones no se reescriben.
 - Estado del proyecto: [EN_EJECUCION / PAUSADO / TERMINADO / POR_CONFIRMAR; o denominación propia con correspondencia].
 - Impedimentos: [causa, alcance afectado, responsable y condición; no equivalen automáticamente a pausa].
 - Fecha y decisión que sustentan el estado: [ ].
+- Línea de estado del archivo de reglas concordante con este corte: [ ].
 - Qué documentos constituyen el corte vigente: [ ].
 - Dónde está el historial íntegro y sus fundamentos: [ ].
 - Qué cortes anteriores quedan como históricos: [ ].
