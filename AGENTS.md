@@ -5,6 +5,7 @@ Estas reglas son del mantenimiento de este repositorio. No son la plantilla de r
 ## Inicio de cada sesión
 
 - Leer el corte vigente de `Mantenimiento/MEMORIA_PERSISTENTE_KIT.md`: dice quién conduce, qué permisos hay y qué sigue.
+- Leer `Mantenimiento/CONTINUIDAD_2026-10-13.md`: qué se quería, qué se hizo y por qué, y cuánto del kit se leyó. Vale mientras la memoria no indique un documento de continuidad más reciente.
 - Leer `Mantenimiento/ROADMAP_KIT.md` y el resumen de `Mantenimiento/CASOS_DE_TRASPASO.md`.
 - Comprobar Git antes de creer cualquier estado escrito: `git fetch`, `git status` y que la rama principal esté al día con el remoto.
 - El chat no es la fuente de contexto. Tras una compresión o una sesión nueva, releer estos archivos.

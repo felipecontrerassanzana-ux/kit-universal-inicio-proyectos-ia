@@ -15,8 +15,10 @@
 - Hecho en MK-052: el repositorio del kit tiene su propia entrada, `AGENTS.md` y `CLAUDE.md` en la raíz, con las reglas de mantenimiento. Hasta ahora una sesión abierta sobre esta carpeta no cargaba ninguna regla, y el mantenimiento se había conducido desde una conversación abierta en otra carpeta, cuya memoria automática no se ve desde aquí.
 - Fuera del kit, en el equipo de Felipe: los comandos instalados en su carpeta personal de Claude Code y, en `Proyectos IA` de su escritorio, los accesos directos por proyecto, `Actualizar accesos.cmd` y `Horas por proyecto.cmd`.
 - Casos abiertos al cerrar este corte: respuesta de Felipe al informe de recepción de MultiAI; aceptación de la propuesta de adopción en Web Tecno; `CLAUDE.md` de respaldo y versión comprobada en Web Tu Punto de Inicio, pedidos en su sesión.
+- Hecho en MK-053, a pedido de Felipe, que cerrará la conversación inicial y abrirá la siguiente sobre esta carpeta: [CONTINUIDAD_2026-10-13.md](CONTINUIDAD_2026-10-13.md) lleva a los archivos lo que solo estaba en esa conversación. Incluye una declaración que importa: el mantenedor leyó alrededor de un tercio del kit; el diagnóstico y los cambios se hicieron sin haber leído los componentes 02, 03 y 04, los métodos transversales, cinco módulos ni el manual.
+- Primera tarea de la próxima sesión: ejecutar `/kit-revisar` sobre esta carpeta para leer el kit completo. Hasta entonces, las propuestas de estructura del roadmap son hipótesis.
 - Pendientes: los del roadmap. Siguiente caso propuesto: recibir PhoenixMultiAgentMethodology.
-- Lectura para retomar: este corte, el roadmap, los casos reales, CONTRIBUTING y el adaptador de Claude Code. Los apartados siguientes son históricos y conservan sus identificadores.
+- Lectura para retomar: este corte, el documento de continuidad del 2026-10-13, el roadmap, los casos reales, CONTRIBUTING y el adaptador de Claude Code. Los apartados siguientes son históricos y conservan sus identificadores.
 
 ## Cortes anteriores — 2026-10-12 · MK-043 a MK-046 (histórico)
 

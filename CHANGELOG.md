@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-10-13 — MK-053 · documento de continuidad del mantenimiento, sin cambio metodológico
+
+El mantenimiento suma un documento de continuidad con lo que solo constaba en la conversación desde la que se condujo: intención del responsable, decisiones y sus razones, errores y lo que enseñaron, estado de cada proyecto y cobertura real de lectura del kit. El roadmap pone como primera tarea leer el kit completo. Versión 2.5.27 sin cambio.
+
 ## 2026-10-13 — MK-052 · entrada propia del repositorio, sin cambio metodológico
 
 El repositorio del kit suma `AGENTS.md` y `CLAUDE.md` en la raíz con las reglas de su mantenimiento: qué leer al iniciar, fuentes de verdad, permisos y cómo se cambia el kit. No es la plantilla para proyectos, que sigue en el componente 05. Versión 2.5.27 sin cambio.
