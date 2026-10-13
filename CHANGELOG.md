@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-10-13 — MK-056 · inventario según Git, sin cambio metodológico
+
+La herramienta de inventario suma `--segun-git`: en un proyecto con Git inventaría solo lo que Git no ignora y lista lo que dejó fuera. `/kit-recibir` y `/kit-revisar` la usan siempre; en un proyecto sin Git siguen excluyendo entornos y dependencias a mano. Versión 2.6.0 sin cambio.
+
 ## 2026-10-13 — v2.6.0 — un solo bloque de reglas, línea de estado y traspasos fuera del núcleo
 
 Qué cambia. Las reglas de trabajo, que estaban copiadas en el iniciador 00, dos veces en el componente 01, en el 05, en el 06 y en parte en un método, quedan en un único [bloque de reglas](01_Inicio_Universal/05_AGENTS_PLANTILLA.md); los iniciadores y prompts lo nombran y piden pegarlo cuando la IA no puede leer archivos. El archivo de reglas de cada proyecto lleva una línea de estado con el estado, la decisión que lo sustenta y la versión del kit: ese dato se escribe ahí y en la memoria, y los demás documentos enlazan. Adoptar una versión actualiza el bloque de reglas del proyecto y esa línea, sin añadir una sección por adopción. El contenido de traspasos sale del prompt de reanudación, del checklist 07, del método común y del manual, y pasa al módulo de migración 1.3.0, cuyo README queda como ruta corta, con un [anexo](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/ANEXO_COPIA_Y_COORDINACION.md), un checklist, una guía de usuario y el protocolo MIG-T en archivos propios. Los perfiles de aplicación pasan a `04_Recursos_Reutilizables/Adaptadores/`, versión 0.6. El árbol de referencia del componente 03 suma `docs/07-evidencias/` y `prototypes/`. Los comandos del adaptador siguen estas reglas.

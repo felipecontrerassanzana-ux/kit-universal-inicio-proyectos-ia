@@ -14,6 +14,7 @@ Un resultado sin diferencias comprueba presencia y bytes. No acredita lectura, c
 
 ```text
 python inventario_traspaso.py inventariar RUTA_ORIGEN --salida RUTA_FUERA_DEL_ORIGEN/inventario.tsv
+python inventario_traspaso.py inventariar RUTA_ORIGEN --segun-git --salida RUTA_FUERA_DEL_ORIGEN/inventario.tsv
 python inventario_traspaso.py tratamiento RUTA/inventario.tsv
 python inventario_traspaso.py comparar RUTA_ORIGEN RUTA_DESTINO
 python inventario_traspaso.py comparar RUTA/inventario.tsv RUTA_DESTINO --solo-incluidos
@@ -24,7 +25,7 @@ python inventario_traspaso.py comparar RUTA/inventario.tsv RUTA_DESTINO --solo-i
 3. **`tratamiento`** comprueba que ninguna fila quede sin valor y cuenta cada categoría. Termina con código 1 si falta un tratamiento, hay un valor no reconocido o una exclusión sin motivo. Las filas `pendiente` son válidas, pero se informan: el conjunto todavía no está decidido.
 4. **`comparar`** contrasta dos carpetas, o un inventario guardado contra una carpeta, por ruta, tamaño y SHA-256. Informa lo que está solo en un lado y lo que difiere. Con `--solo-incluidos` espera en el destino únicamente las filas `incluido` y avisa si aparece algún archivo que no lo estaba. Termina con código 0 sin diferencias y 1 con diferencias.
 
-Opciones de `inventariar`: `--excluir PATRON` agrega exclusiones por nombre o ruta y se puede repetir, y conviene usarlo para entornos virtuales, dependencias instaladas y perfiles de aplicación, porque el inventario calcula la huella de cada archivo sin límite de tamaño; `--previo inventario_anterior.tsv` conserva el tratamiento ya asignado al volver a inventariar e informa cuántos de esos archivos cambiaron de contenido; `--sobrescribir` permite reemplazar un inventario existente.
+Opciones de `inventariar`: `--segun-git` limita el inventario, en una carpeta que está dentro de un repositorio Git, a lo que Git no ignora: los archivos registrados y los nuevos no ignorados. Lo que Git ignora no se recorre ni se le calcula huella; queda listado en la salida y en la cabecera del inventario. Para saberlo consulta a Git en solo lectura. Si la carpeta no es un repositorio o Git no está disponible, avisa e inventaría todo. Un inventario así no sirve para comprobar una copia íntegra de la carpeta, porque omite a propósito lo ignorado. `--excluir PATRON` agrega exclusiones por nombre o ruta y se puede repetir, y conviene usarlo para entornos virtuales, dependencias instaladas y perfiles de aplicación, porque el inventario calcula la huella de cada archivo sin límite de tamaño; `--previo inventario_anterior.tsv` conserva el tratamiento ya asignado al volver a inventariar e informa cuántos de esos archivos cambiaron de contenido; `--sobrescribir` permite reemplazar un inventario existente.
 
 Los errores de uso terminan con código 2 y no escriben nada.
 
@@ -38,4 +39,4 @@ En la ubicación de control del traspaso que ya use el proyecto o su coordinaci�
 python -m unittest discover -s pruebas -v
 ```
 
-Nueve casos sobre carpetas temporales sintéticas: inventario completo, rechazo de salida dentro del origen, no sobrescritura, origen sin cambios, validación de tratamiento, conservación desde un inventario previo, comparación con faltantes, sobrantes y contenido distinto, selección de incluidos y enlaces simbólicos. El caso de enlaces se omite cuando el sistema no permite crearlos, como ocurre en Windows sin privilegios de administrador o modo de desarrollador.
+Once casos sobre carpetas temporales sintéticas: inventario completo, rechazo de salida dentro del origen, no sobrescritura, origen sin cambios, validación de tratamiento, conservación desde un inventario previo, comparación con faltantes, sobrantes y contenido distinto, selección de incluidos, enlaces simbólicos, inventario según Git y su comportamiento fuera de un repositorio. El caso de enlaces se omite cuando el sistema no permite crearlos, como ocurre en Windows sin privilegios de administrador o modo de desarrollador.
