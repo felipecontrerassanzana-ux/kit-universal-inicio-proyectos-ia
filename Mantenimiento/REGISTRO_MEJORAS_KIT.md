@@ -788,3 +788,11 @@ Comprobación: ningún enlace a commits o solicitudes de revisión en README ni 
 | Con la versión reciente de Claude Code, `AGENTS.md` carga solo y el perfil indicaba no crear `CLAUDE.md`; el responsable preguntó por qué dejarlo fuera | Perfil P-02: adaptador solo en versión antigua o con un `CLAUDE.md` superior | La carga directa no cubre otra instalación o equipo ni la primera sesión tras actualizar, y `/memory` en la extensión del editor no la muestra | El `CLAUDE.md` de importación se recomienda en todos los proyectos como respaldo, sin reglas propias; los comandos lo proponen y no reemplazan uno existente | Perfil P-02, `/kit-iniciar`, `/kit-recibir`, `/kit-adoptar`, README del adaptador |
 
 Base: observación del 2026-10-12 de que `CLAUDE.md` con `@AGENTS.md` carga las reglas, y documentación oficial que indica que esa importación no provoca doble carga. Sin cambio de versión metodológica: la regla neutral del componente 05 no cambia.
+
+## MK-049 — revisión integral después de la recepción · 2026-10-13
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La recepción lee la entrada, el corte vigente y las decisiones; una sesión que después conduce el proyecto conoce los entregables solo por lo que la memoria dice de ellos | Módulo de migración: reconstruir el contexto necesario antes de modificar; componente 04: memoria única | No había un paso para que quien conduce lea completo lo vigente, ni una forma de que esa lectura sobreviva a la sesión | Comando `/kit-revisar`: lectura completa de lo vigente por partes, resultado escrito en un documento del proyecto enlazado desde la memoria, sin corregir ni reescribir | `skills/kit-revisar/`, README del adaptador |
+
+Origen: propuesta del responsable humano tras observar que una sesión iba a proponer cambios de catálogo sin haber leído los entregables. Decisiones de diseño: no se lee el histórico; un proyecto pausado se revisa al retomarlo o con autorización expresa; el resultado se escribe por partes porque el contexto de la sesión no persiste. Límite: comando no observado en uso al registrarlo. Sin cambio de versión metodológica.

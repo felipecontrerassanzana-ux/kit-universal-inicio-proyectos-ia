@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-10-13 — MK-049 · comando de revisión integral, sin cambio metodológico
+
+El adaptador de Claude Code suma `/kit-revisar`: quien conduce un proyecto lee completo lo vigente, por partes, y deja una revisión escrita en el proyecto con cobertura, mapa, diferencias entre documentos y entregables, riesgos y preguntas. No corrige ni reescribe la memoria persistente. Versión 2.5.27 sin cambio.
+
 ## 2026-10-13 — MK-048 · `CLAUDE.md` de respaldo recomendado, sin cambio metodológico
 
 El perfil de Claude Code recomienda en todos los proyectos un `CLAUDE.md` de una línea que importa `AGENTS.md`, como respaldo de la carga directa: cubre otras instalaciones, la primera sesión tras actualizar y la comprobación en `/memory`. No contiene reglas. `/kit-iniciar`, `/kit-recibir` y `/kit-adoptar` lo proponen y no reemplazan uno existente. La regla neutral del componente 05 no cambia. Versión 2.5.27 sin cambio.
