@@ -1,0 +1,16 @@
+---
+name: kit-cierre
+description: Cierra la sesión de trabajo dejando la memoria persistente del proyecto al día para la próxima.
+disable-model-invocation: true
+---
+<!-- kit-universal:adaptador-claude-code -->
+
+Cierra la sesión de trabajo en el proyecto de la carpeta actual. No es una pausa ni un cierre del proyecto.
+
+1. Revisa qué cambió en esta sesión: archivos tocados y, si hay Git, `git status` y `git diff --stat`.
+2. Actualiza el corte vigente de la memoria persistente: qué se hizo y con qué evidencia, qué quedó a medias y dónde, decisiones aprobadas en la sesión, pendientes con su responsable y siguiente acción con su condición. No registres como decisión lo que solo se conversó.
+3. Actualiza los documentos que repiten esos datos: entrada, decisiones, roadmap y registro de cambios, según corresponda.
+4. Si hay Git y el usuario ya autorizó commits en este proyecto, haz el commit; si no, proponlo.
+5. Informa en pocas líneas qué quedó escrito y con qué empezar la próxima sesión.
+
+Si no hubo cambios materiales, dilo y no edites nada.

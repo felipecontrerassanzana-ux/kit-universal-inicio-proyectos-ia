@@ -1,6 +1,6 @@
 # Migración y continuidad entre proveedores de IA
 
-Módulo opcional · v1.2.1 · 2026-10-12 · referencia kit 2.5.25; publicación en el [README del kit](../../README.md). MK-041 refuerza mandato vigente, inventario y permisos por actor antes de recomendar el inicio. Conserva el recorrido completo de MK-040 / v1.2.0 / kit2.5.23 y la recepción documental como alcance válido. Preparación no acredita recepción, transferencia o trabajo posterior.
+Módulo opcional · v1.2.2 · 2026-10-12 · referencia kit 2.5.27; publicación en el [README del kit](../../README.md). MK-045 deja un único procedimiento en el iniciador y añade una herramienta opcional de inventario, sin cambiar reglas. MK-041 refuerza mandato vigente, inventario y permisos por actor antes de recomendar el inicio. Conserva el recorrido completo de MK-040 / v1.2.0 / kit2.5.23 y la recepción documental como alcance válido. Preparación no acredita recepción, transferencia o trabajo posterior.
 
 ## Activación y relación con el núcleo
 
@@ -40,7 +40,7 @@ Inventariar todo el proyecto original dentro de las rutas de lectura autorizadas
 
 Cada archivo inventariado debe tener tratamiento explícito: incluido, conservado como historia, excluido o pendiente. Puede agruparse material homogéneo si se enumeran sus miembros y se justifica la función común. Para cada exclusión, conservar motivo, efecto y decisión aplicable; no omitir operación, roadmap, evidencias o historia solo porque no están en el piloto anterior. Duplicados históricos pueden conservarse como antecedentes sin activar sus instrucciones o scripts. Secretos, derechos y dependencias requieren tratamiento autorizado propio, no copia indiscriminada.
 
-Contrastar total inventariado, clasificación, lectura y conjunto entregado como medidas distintas. Ningún archivo queda sin tratamiento. Un subconjunto puede ser válido para un encargo parcial; no acredita traslado íntegro. Si el objetivo es íntegro y la propuesta lo reduce, presentar esa discrepancia y resolverla antes de recomendar el inicio del flujo completo. La falta de acceso limita la cobertura comprobada, no permite afirmar que el resto no existe.
+Contrastar total inventariado, clasificación, lectura y conjunto entregado como medidas distintas. Ningún archivo queda sin tratamiento. Un subconjunto puede ser válido para un encargo parcial; no acredita traslado íntegro. Si el objetivo es íntegro y la propuesta lo reduce, presentar esa discrepancia y resolverla antes de recomendar el inicio del flujo completo. La falta de acceso limita la cobertura comprobada, no permite afirmar que el resto no existe. La [herramienta opcional de inventario y verificación](../../04_Recursos_Reutilizables/Codigo/Inventario_y_Verificacion/README.md) produce el listado por archivo, comprueba que ninguno quede sin tratamiento y contrasta origen y destino; no sustituye la lectura ni la decisión sobre cada exclusión.
 
 El criterio de continuidad se define sobre el proyecto y su próximo trabajo permitido, no solamente sobre la MP del ensayo. Custodia o recepción documental no sustituyen un encargo de continuidad operativa. Preservar pausa, decisiones y pendientes; si no hay trabajo de negocio habilitado, identificar esa condición sin inventar retoma. En otra sesión, la entrada y MP propias deben permitir recuperar fundamentos, trabajo parcial y siguiente unidad sin el chat anterior.
 

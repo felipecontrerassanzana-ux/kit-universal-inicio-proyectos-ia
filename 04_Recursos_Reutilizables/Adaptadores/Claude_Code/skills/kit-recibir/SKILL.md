@@ -1,0 +1,19 @@
+---
+name: kit-recibir
+description: Recibe en Claude Code un proyecto que hasta ahora condujo otra aplicación de IA, en el lugar y sin copiarlo.
+disable-model-invocation: true
+---
+<!-- kit-universal:adaptador-claude-code -->
+
+Encargo: recepción, en la carpeta de trabajo actual, de un proyecto con entrada y reglas propias que conducía otra aplicación de IA, siga o no el kit. No es retoma de negocio ni implementación.
+Kit de referencia, solo lectura: `{{RUTA_DEL_KIT}}`
+
+Hasta el paso 4 trabaja en solo lectura. Puedes ejecutar el inventario del paso 1 y consultas que solo leen el entorno, como `claude --version` o `git status`. No ejecutes scripts, verificadores ni pruebas del proyecto: léelos, di qué leen y qué escriben, y pregunta antes de ejecutarlos.
+
+1. Inventario: ejecuta `python "{{RUTA_DEL_KIT}}/04_Recursos_Reutilizables/Codigo/Inventario_y_Verificacion/inventario_traspaso.py" inventariar . --salida RUTA`, con RUTA en una carpeta temporal fuera del proyecto. Informa cuántos archivos hay y cuáles no vas a leer, con el motivo.
+2. Lectura: sigue el orden de `INICIO_PROYECTO.md` y `AGENTS.md`. Lee íntegro el corte vigente de la memoria persistente y las decisiones que condicionan el siguiente trabajo.
+3. Informe de recepción en el chat, con el archivo y la sección de cada afirmación: propósito y a quién sirve; estado, incluida cualquier pausa; qué está autorizado y qué no; trabajo concluido y a medias; siguiente acción y su condición; si declara qué versión del kit sigue, o que no sigue ninguna; contradicciones entre documentos; qué no pudiste leer.
+4. Espera la aceptación del usuario. Si señala errores, corrige el informe desde las fuentes y vuelve a presentarlo.
+5. Tras la aceptación, y solo entonces: registra en la memoria persistente del proyecto la fecha de la recepción y que la pausa, si existe, se conserva. Registra además que la conducción pasa a Claude Code solo si las reglas del proyecto lo permiten sin más: si fijan condiciones para cambiar de conductor, de proveedor o de roles, muéstralas en el informe y deja que el usuario decida entre cumplirlas, exceptuarlas expresamente o registrar solo una recepción documental sin rol. En un proyecto detenido, propone por defecto la recepción documental. Crea `CLAUDE.md` únicamente si el perfil P-02 de `{{RUTA_DEL_KIT}}/03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/BASE_CONOCIMIENTO_PLATAFORMAS.md` lo indica para la versión instalada.
+
+Recibir no es adoptar: este comando no cambia las reglas ni la versión del kit del proyecto. Si no sigue el kit o sigue una versión anterior, dilo al final y propone `/kit-adoptar` como paso aparte, a decisión del usuario.

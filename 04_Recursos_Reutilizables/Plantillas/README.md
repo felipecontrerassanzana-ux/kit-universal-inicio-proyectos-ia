@@ -13,6 +13,7 @@ Copiar únicamente la ficha necesaria al lugar vigente del proyecto, después de
 8. [Configuración y operación](08_CONFIGURACION_Y_OPERACION.md).
 9. [Presupuesto por solución](09_PRESUPUESTO_POR_SOLUCION.md).
 10. [Implementación y aceptación](10_IMPLEMENTACION_Y_ACEPTACION.md).
+11. [AGENTS.md breve](11_AGENTS_BREVE.md): reglas del proyecto resumidas, para aplicaciones que las cargan en cada sesión.
 
 Las fichas 7–10 apoyan el módulo de evaluación de productos y soluciones; no son obligatorias para otros proyectos.
 
@@ -24,4 +25,4 @@ Las fichas 01/02/06 permiten registrar interpretación/discrepancias, suficienci
 
 Comprobar [cierre por resultado](../../03_Modulos_Especializados/README.md) sobre lo acordado: completar una ficha no acredita comprobación, aceptación ni entrega. Las fichas 03–05 y 07–10 conservan sus controles específicos; no repetir en ellas todas las reglas transversales.
 
-Una ficha es resultado especializado, no otra MP. Enlazar su producción al corte único del [núcleo 04](../../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md) dentro del permiso. El protocolo no obliga a copiar las diez fichas ni crear carpetas.
+Una ficha es resultado especializado, no otra MP. Enlazar su producción al corte único del [núcleo 04](../../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md) dentro del permiso. El protocolo no obliga a copiar todas las fichas ni crear carpetas.

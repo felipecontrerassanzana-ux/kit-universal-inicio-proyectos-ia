@@ -573,9 +573,9 @@ Base local comprobada main e1be497cfb75b6a189617dd46ee57b0a54afcedc: kit2.5.22, 
 
 | Necesidad | Fuente/localizador y evidencia | Conclusión / efecto |
 |---|---|---|
-| Método de trabajo general según proyecto | [Método común](02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md), recorrido, adopción y conducción; [núcleo03](01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md), organización particular | COMPROBADO como prescripción: objeto, selección, funciones/rutas, permisos, resultado/criterio y transiciones; migración no sustituye método ni naturaleza del proyecto |
-| Memoria y recuperación posterior | [Núcleo04](01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md), contenido mínimo/mantenimiento; [06](01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md), bloque de retoma | COMPROBADO como regla: entrada, fuentes responsables, MP única, decisiones, trabajo parcial, comprobación y próxima acción; no demuestra conducta de receptor |
-| Preparación desde originales y recepción independiente | [Módulo](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md), secuencia2/5/7 y entrada fundamentada | COMPROBADO documentalmente: revisión del proyecto/fuentes y criterios de comprensión; el piloto no es obligatorio en toda migración |
+| Método de trabajo general según proyecto | [Método común](../02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md), recorrido, adopción y conducción; [núcleo03](../01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md), organización particular | COMPROBADO como prescripción: objeto, selección, funciones/rutas, permisos, resultado/criterio y transiciones; migración no sustituye método ni naturaleza del proyecto |
+| Memoria y recuperación posterior | [Núcleo04](../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md), contenido mínimo/mantenimiento; [06](../01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md), bloque de retoma | COMPROBADO como regla: entrada, fuentes responsables, MP única, decisiones, trabajo parcial, comprobación y próxima acción; no demuestra conducta de receptor |
+| Preparación desde originales y recepción independiente | [Módulo](../03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md), secuencia2/5/7 y entrada fundamentada | COMPROBADO documentalmente: revisión del proyecto/fuentes y criterios de comprensión; el piloto no es obligatorio en toda migración |
 | Copia frente a espacio de trabajo sucesor | Módulo, secuencia5/9, fuente viva/snapshot/derivado y eventos sucesivos; 06, contenido mínimo | BRECHA DE ARTICULACIÓN: contempla copias controladas y fuente responsable única, pero no desarrolla expresamente el paso de copia fechada a espacio operativo sucesor con autoridad por materia, origen conservado y punto de cambio. No declarar ese recorrido completo resuelto |
 | Prueba del flujo completo y recuperación | Módulo, criterios/guion neutral/protocolo; núcleo04/06 | El ejemplo de guion cubre recepción documental, no ejecución del flujo completo. Escritura/operación son alcances separados; queda propuesto integrar criterios de transferencia autorizada, continuidad y recuperación en nueva sesión. NO_COMPROBADO en destino |
 
@@ -727,3 +727,48 @@ Tabla Git conciliada tras commit22dc5819e0c049c4a49b6740a5c1cddf897c352f: seis c
 ## Integración comprobada de 2.5.25 — 2026-10-12
 
 [PR30](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/30) MERGED, corte bd537218d0e814f418338ff0634b57ad1d0db3d9, 2026-10-12T21:34:37Z; commits22dc581 y904325b. Previo OPEN/MERGEABLE/CLEAN,18 archivos y sin checks automáticos configurados; main local sincronizado. 60 Markdown/279 destinos locales, bloques/bytes, conservación de párrafos históricos,18 originales recibidos y seis filas Git comprobados. Cuatro originales del registro preservados; total22. Correcciones de Claude y consolidación/publicación por Codex, con autorización vigente. Registro posterior identificable por Git/PR propios, sin versión metodológica adicional. Claude mantiene conducción; no adopción de consumidores, transferencia, prueba real o cierre de todos los hallazgos. Notas de preparación/sin Git anteriores son históricas.
+
+## MK-045 — herramienta de inventario, recorrido de lectura e iniciador único · 2026-10-12
+
+Origen: opinión pedida por el responsable humano a Claude sobre el estado del kit y habilitación posterior con «hazlo» para tres ajustes previos a un traspaso real. No surge de un fallo observado en una IA receptora.
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El inventario por archivo, el tratamiento explícito y el contraste entre origen y destino se hacían a mano; una selección de 13 fuentes pasó por un proyecto de 28 archivos | Módulo de migración, «Alcance vigente e inventario antes de seleccionar» y «Copia, acceso compartido y autoridad del destino» | La regla estaba escrita, pero no había un medio repetible para aplicarla | Script Python opcional de solo lectura: inventariar, validar tratamiento y comparar por SHA-256 | `04_Recursos_Reutilizables/Codigo/Inventario_y_Verificacion/` |
+| Los registros de quienes mantienen el kit estaban en la raíz, junto a la metodología que lee un proyecto usuario; los iniciadores pedían leer el CHANGELOG sin acotarlo (A-01) | 00 ya pedía no leer toda la biblioteca por rutina | Contradicción práctica: lectura selectiva declarada y lectura completa pedida | Memoria, relevo y registro en `Mantenimiento/`; del CHANGELOG se lee la versión vigente y lo que afecte al encargo | README, CONTRIBUTING, 00, 01, método común, iniciador de traspaso |
+| El iniciador de traspaso tenía dos procedimientos numerados distintos y un párrafo repetido literalmente (A-04, parte de M-01) | Los bloques copiables deben bastarse solos | Una IA que lee el archivo entero podía seguir cualquiera de los dos | Un único procedimiento de ocho pasos dentro del bloque; el cuerpo lo referencia y enlaza los documentos que nombra | `INICIADOR_TRASPASO.md`, cabecera del módulo |
+| El kit genera `AGENTS.md`, pero no decía qué hacer cuando la aplicación en uso no lo carga sola; el dato de cada aplicación estaba solo en los perfiles del módulo de migración | Perfil P-02: no duplicar MP ni crear `CLAUDE.md` si la fuente única puede cargarse | Un proyecto nuevo que usa solo el núcleo no llegaba a esa regla, y el perfil no indicaba cuándo carga ni cómo adaptar | Regla neutral de archivo de entrada por aplicación en 05, comprobación en 07 y perfil P-02 revalidado con adaptador de importación | 05, 07, `BASE_CONOCIMIENTO_PLATAFORMAS.md` |
+
+Contraste de contenido del iniciador: cada instrucción de los ocho pasos anteriores del cuerpo y de los seis del bloque se conserva en los ocho pasos nuevos. El párrafo de contraste de alcance queda una vez, en el bloque.
+
+Comprobación: 9 pruebas de la herramienta, 8 correctas y 1 omitida por falta de permiso del sistema para crear enlaces simbólicos; 61 Markdown y 288 destinos locales sin roturas; bloques equilibrados; sin BOM. Búsqueda de referencias activas a la versión anterior en toda la documentación registrada. Ejecución de solo lectura sobre un proyecto real con 28 archivos y contraste con su copia parcial: 13 idénticos, 15 ausentes en la copia, 3 propios de la copia.
+
+Límites: no se observó a ninguna IA usando el iniciador nuevo. El adaptador de Claude Code se formuló desde la documentación oficial consultada el 2026-10-12; su carga en una sesión nueva sobre un proyecto real no se observó. No hay copia, recepción ni aceptación. M-01 y M-02 permanecen abiertos; M-03 queda tratado en parte. Kit 2.5.26 y Migración 1.2.2; criterios 0.5 sin cambio. Estado: preparado y comprobado localmente; integración a indicación humana.
+
+## MK-046 — reglas breves y adaptador para Claude Code · 2026-10-12
+
+Origen: decisión del responsable humano de adoptar el kit con Claude Code en adelante y habilitación «iniciemos los ajustes». Formulado desde la documentación oficial consultada ese día y contrastado con sesiones de prueba.
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El `AGENTS.md` que produce el componente 05 ronda los 18 KB y se carga en cada sesión; la documentación de la aplicación advierte que los archivos largos se siguen peor | Componente 05 | No había una forma corta que conservara todas las reglas | Plantilla breve derivada, una línea por regla, con remisión al 05 | Plantilla 11, nota en 05 |
+| Iniciar, retomar, pausar o cerrar exigía pegar bloques o pedir la lectura de un archivo | Iniciador 00, componentes 06 y 08 | La activación dependía de que el usuario recordara el texto | Seis comandos que remiten al núcleo y un instalador que escribe la ruta real del kit | `Adaptadores/Claude_Code/` |
+| La pausa era solo texto: nada impedía técnicamente escribir | Componente 08; advertencia del módulo de que un prompt no impide acciones | Sin refuerzo técnico disponible | Regla `deny` de edición para el proyecto pausado, con sus límites declarados; 08 la admite de forma neutral | `pausa.settings.json`, 08, perfil P-02 |
+
+Contraste de la plantilla breve con el componente 05: cada regla de «Reglas obligatorias», «Primera respuesta», «Continuidad y autoridad», «Organización» y «Control de colaboración» tiene su línea; las reglas de recepción nueva y de selección de módulos, que no aplican en cada sesión, quedan solo en el 05 y en el iniciador.
+
+Comprobación: seis pruebas del instalador, incluida la existencia de todas las rutas que escribe; seis comandos instalados en el equipo; enlaces locales de toda la documentación sin roturas. Observación directa de carga de `AGENTS.md`, de importación desde `CLAUDE.md` y del rechazo de escritura con la regla de pausa, en Claude Code 2.1.296 sobre carpetas sintéticas.
+
+Límites: los comandos no se ejecutaron en sesión interactiva sobre un proyecto real. La regla de pausa no cubre scripts que escriben por su cuenta ni otras aplicaciones. Kit 2.5.27; Migración 1.2.2 y criterios 0.5 sin cambio. Estado: preparado y comprobado localmente; integración a indicación humana.
+
+### Primer caso observado de MK-046 · 2026-10-12
+
+`/kit-recibir` ejecutado por el responsable humano en una sesión interactiva nueva sobre un proyecto real de 28 archivos. Resultado contrastado, no solo declarado: el proyecto quedó idéntico por tamaño y SHA-256 a su inventario previo.
+
+| Observado | Causa en el kit | Corrección |
+|---|---|---|
+| La sesión ejecutó el verificador del proyecto durante la recepción de solo lectura | El comando no lo prohibía; la regla estaba solo en el módulo de migración | `/kit-recibir` y `/kit-adoptar` exigen leer el script, declarar qué lee y escribe, y preguntar antes de ejecutarlo |
+| El proyecto condicionaba el cambio de proveedor a un requisito propio; la sesión lo advirtió y preguntó | El paso final mandaba registrar el cambio de conducción sin condiciones | El registro de conducción depende de las reglas del proyecto; en un proyecto detenido se propone recepción documental sin rol |
+| Acentos dañados al capturar la salida de la herramienta de inventario desde otra consola | Con la salida redirigida, Python usaba la página de códigos local | Salida UTF-8 cuando está redirigida, salvo configuración explícita del entorno |
+
+Lo que sí funcionó sin cambios: lectura completa, citas con archivo y sección, detección del estado detenido y de contradicciones, declaración de límites y espera de aceptación antes de escribir. Límite: un caso, con un proyecto pequeño; no acredita el comando en proyectos grandes ni con trabajo activo.

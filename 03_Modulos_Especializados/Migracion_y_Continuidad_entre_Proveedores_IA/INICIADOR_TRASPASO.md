@@ -1,6 +1,6 @@
 # Iniciador opcional de traspaso entre aplicaciones de IA
 
-Usar cuando el propósito ya sea un traspaso. Este archivo es una entrada operativa del kit, no un paquete de un proyecto ni una autorización de transferencia. Procedimiento alineado con módulo v1.2.1 / kit 2.5.25; comprobar siempre la versión disponible. Referencias: [componente 06](../../01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md) y [módulo](README.md).
+Usar cuando el propósito ya sea un traspaso. Este archivo es una entrada operativa del kit, no un paquete de un proyecto ni una autorización de transferencia. Procedimiento alineado con módulo v1.2.2 / kit 2.5.27; comprobar siempre la versión disponible. Referencias: [componente 06](../../01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md) y [módulo](README.md).
 
 ## Cómo activar este iniciador
 
@@ -16,16 +16,14 @@ Los campos son una guía de alcance progresivo, no un formulario obligatorio. Re
 
 ## Procedimiento de recepción para la IA
 
-Este procedimiento se aplica también cuando se activa el archivo por su ruta. No depende de que el usuario copie el bloque ni recuerde las referencias.
+El procedimiento es uno solo: los pasos 1–8 del bloque listo para copiar, al final de este archivo. Se aplica igual cuando el archivo se activa por su ruta; no depende de que el usuario copie el bloque ni recuerde las referencias.
 
-1. Identificar encargo, datos conocidos, capacidades pertinentes y rutas autorizadas. Distinguir consultar el iniciador de aplicarlo. Si se pidió aplicarlo, iniciar el primer paso permitido y no cerrar la respuesta con un mero acuse.
-2. Comprobar brevemente carpeta responsable e instrucciones aplicables; seguir INICIO_PROYECTO.md y AGENTS.md si existen, y fuentes vigentes que señalen. Una carpeta coordinadora vacía acredita ausencia de documentación local, no ausencia de un propósito ya declarado. Si el propósito sigue insuficiente, aplicar etapa 0 y esperar definición antes de lectura extensa o estructura. Si solo falta universo, preguntar esa ruta; continuar las lecturas metodológicas independientes pertinentes sin inventariar fuera del alcance.
-3. Con definición suficiente, leer el [README del kit](../../README.md) y el [CHANGELOG](../../CHANGELOG.md): comprobar versión realmente disponible, recorrido y cambios pertinentes. Resolver la raíz del kit desde este archivo si es comprobable; no exigir que el usuario reescriba esa ruta. Si las referencias no están accesibles, declarar la limitación y alternativa.
-4. Si la carpeta responsable inicia un proyecto nuevo, incluso uno coordinador, leer íntegramente los ocho componentes vigentes de [01_Inicio_Universal](../../01_Inicio_Universal/README.md), en orden 01–08. Si la tarea se incorpora a un proyecto existente, seguir su orden propio y el componente 06; consultar además el 08 si hay pausa. Los proyectos incluidos en el inventario conservan sus propios órdenes y estados: no hacer recepción nueva de cada uno por crear un coordinador.
-5. Consultar los índices de [métodos](../../02_Metodos_Transversales/README.md) y [módulos](../README.md). Leer íntegramente el [módulo de migración](README.md) para este diagnóstico y los métodos necesarios por pregunta. Revisar perfiles de aplicación solo cuando el origen/destino conocidos o la adaptación los hagan pertinentes. No recorrer toda la biblioteca, Historico ni perfiles por rutina.
-6. Si una salida se trunca, dividir y recuperar los tramos requeridos con las herramientas de lectura disponibles y dentro del acceso autorizado. No basta declarar truncamiento y abandonar una lectura esencial accesible. Para documentos de lectura íntegra, completar todo el archivo; para el CHANGELOG y otras consultas selectivas, identificar las entradas pertinentes y cubrirlas completas, declarando el alcance. Si el límite persiste, señalar lo que falta y detener solo las conclusiones dependientes. No ejecutar scripts de paquetes para resolver una lectura.
-7. Con universo autorizado, inventariar y diagnosticar según el módulo. Distinguir carpeta responsable, universo observado y proyectos seleccionados; excluir al coordinador de los candidatos y distinguir kit/recursos de proyectos. No asumir selección total, levantar pausas ni pedir destino como requisito del inventario neutral.
-8. Presentar resultado y cobertura real: versión comprobada; documentos/tramos efectivamente leídos y límites; hallazgos con fuentes; incógnitas que afectan al paso; siguiente acción y alcance necesario. Si falta un dato bloqueante, responder brevemente con lo comprobado y una pregunta concreta; no emitir un diagnóstico completo ficticio. Si ya hay datos suficientes, avanzar sin pedir al usuario que recuerde la secuencia. No escribir ni transferir por aplicar el iniciador.
+Documentos que esos pasos nombran, para localizarlos desde aquí:
+
+- [README del kit](../../README.md) y [CHANGELOG](../../CHANGELOG.md): versión disponible y cambios de esa versión.
+- [Núcleo 01–08](../../01_Inicio_Universal/README.md), índices de [métodos](../../02_Metodos_Transversales/README.md) y [módulos](../README.md).
+- [Módulo de migración](README.md) y [perfiles de aplicación](BASE_CONOCIMIENTO_PLATAFORMAS.md).
+- [Herramienta opcional de inventario y verificación](../../04_Recursos_Reutilizables/Codigo/Inventario_y_Verificacion/README.md).
 
 El criterio de esta recepción es haber cumplido las lecturas necesarias y producido el resultado permitido por los datos y acceso reales. Un acuse de lectura no acredita diagnóstico, y la preparación del procedimiento no acredita que otra IA lo haya seguido.
 
@@ -51,7 +49,7 @@ Antes de regenerar un paquete, aplicar el contrato de entrada autónoma, corresp
 
 ## Contraste de alcance antes de reutilizar
 
-Contrasta el encargo humano vigente con cualquier selección anterior antes de reutilizarla. Inventaría todo el proyecto dentro de las rutas autorizadas y asigna tratamiento a cada archivo, con función, motivo/efecto de exclusiones y cobertura real de lectura. No conviertas un subconjunto documental o custodia en traspaso íntegro por cambiar su etiqueta; una reducción material requiere decisión humana. Distingue permisos por actor, acción, ruta y fase: la prohibición de copia al preparador no autoriza ni prohíbe por sí sola al receptor. Antes de recomendar el flujo completo, inspecciona los archivos finales, inventario y fuentes esenciales; contrasta objetivo, conjunto, permisos, autoridad y continuidad/recuperación. Una respuesta de otro chat no demuestra adecuación. Si faltan permisos o acceso esenciales, identifica la etapa pendiente y el alcance concreto necesario; no inventes autorización ni declares listo el flujo completo.
+La regla completa está en el bloque, en el párrafo que comienza «Contrasta el encargo humano vigente», y se desarrolla en «Alcance vigente e inventario antes de seleccionar» del [módulo](README.md). Para el inventario por archivo, el tratamiento explícito de cada uno y el contraste entre origen y destino puede usarse la [herramienta opcional](../../04_Recursos_Reutilizables/Codigo/Inventario_y_Verificacion/README.md). Ejecutarla requiere el mismo permiso de lectura que la revisión manual; su resultado comprueba presencia y bytes, no lectura ni adecuación.
 
 ## Alcance posterior al diagnóstico
 
@@ -88,12 +86,14 @@ Aplica este iniciador para comenzar el diagnóstico; no respondas solamente que 
 Por defecto comienza en solo lectura. Si hay autorización humana explícita para esta misma tarea, comprueba objeto/rutas/alcance y procede dentro de ellos sin pedirla otra vez. Permisos de otros proyectos o campos rellenados por una IA no acreditan autorización. No escribir ni transferir solo por activar este iniciador.
 
 Cumple la recepción sin que el usuario tenga que recordarte las referencias:
-1. Comprueba carpeta responsable y sigue su iniciador, reglas y documentos vigentes. Si falta propósito suficiente, comprobación breve y etapa 0 antes de revisión extensa; pregunta y espera definición.
-2. Con definición suficiente, comprueba README/CHANGELOG del kit y versión real. Si solo falta la ruta del universo, pregunta ese dato y continúa lecturas metodológicas independientes dentro del acceso autorizado.
-3. Carpeta responsable nueva, incluida coordinación: lee componentes 01–08 íntegros en orden. Proyecto existente: orden propio, componente 06 y además 08 si hay pausa. No reiniciar cada proyecto inventariado.
-4. Consulta índices de métodos/módulos; lee íntegramente el módulo de migración y solo métodos/perfiles pertinentes. No leer toda la biblioteca por rutina.
-5. Recupera salidas truncadas por tramos hasta completar el contenido requerido: íntegro cuando se exige, entradas pertinentes completas cuando la consulta es selectiva. Si sigue inaccesible, declara cobertura y limita solo conclusiones dependientes; no confundir resumen o inventario con lectura.
-6. Con universo autorizado, inventaría y presenta hallazgos, fuentes, cobertura, pendientes y siguiente paso. Excluye al coordinador de candidatos; distingue proyectos de kits/recursos. Si falta un dato bloqueante, pregunta lo mínimo sin inventar diagnóstico ni organización.
+1. Identifica encargo, datos conocidos, capacidades pertinentes y rutas autorizadas. Si se pidió aplicar el iniciador, comienza el primer paso permitido; no cierres con un mero acuse.
+2. Comprueba brevemente la carpeta responsable y sigue su iniciador, reglas y documentos vigentes: INICIO_PROYECTO.md y AGENTS.md si existen. Una carpeta coordinadora vacía acredita ausencia de documentación local, no de un propósito ya declarado. Si falta propósito suficiente, aplica etapa 0 antes de revisión extensa o estructura; pregunta y espera definición. Si solo falta la ruta del universo, pregunta ese dato y continúa lecturas metodológicas independientes dentro del acceso autorizado, sin inventariar fuera del alcance.
+3. Con definición suficiente, lee el README del kit y comprueba la versión realmente disponible; del CHANGELOG lee solo la entrada de esa versión y las que afecten al encargo. Resuelve la raíz del kit desde la ubicación de este iniciador si es comprobable, sin pedir al usuario que reescriba la ruta. Si las referencias no son accesibles, declara limitación y alternativa.
+4. Carpeta responsable nueva, incluida coordinación: lee componentes 01–08 íntegros en orden. Proyecto existente: orden propio, componente 06 y además 08 si hay pausa. Los proyectos inventariados conservan sus órdenes y estados; no reiniciar cada uno por crear un coordinador.
+5. Consulta índices de métodos/módulos; lee íntegramente el módulo de migración y solo los métodos y perfiles pertinentes al origen/destino conocidos o a la adaptación. No recorrer toda la biblioteca, Historico, registros de mantenimiento del kit ni perfiles por rutina.
+6. Recupera salidas truncadas por tramos hasta completar el contenido requerido: íntegro cuando se exige, entradas pertinentes completas cuando la consulta es selectiva. Si sigue inaccesible, declara cobertura y limita solo conclusiones dependientes; no confundir resumen o inventario con lectura. No ejecutar scripts de paquetes para resolver una lectura.
+7. Con universo autorizado, inventaría y diagnostica según el módulo. Distingue carpeta responsable, universo observado y proyectos seleccionados; excluye al coordinador de candidatos y distingue proyectos de kits/recursos. No asumas selección total, no levantes pausas ni pidas destino como requisito del inventario neutral.
+8. Presenta resultado y cobertura real: versión comprobada, documentos y tramos efectivamente leídos, límites, hallazgos con fuentes, incógnitas que afectan al paso, pendientes y siguiente acción con el alcance necesario. Si falta un dato bloqueante, responde brevemente con lo comprobado y pregunta lo mínimo, sin inventar diagnóstico ni organización. Con datos suficientes, avanza sin pedir al usuario que recuerde la secuencia. No escribir ni transferir por aplicar el iniciador.
 
 Declara capacidades, acceso efectivo y fuentes que no puedas leer. No sustituir el orden propio por recepción nueva ni seleccionar perfiles desconocidos por suposición. Presenta diagnóstico/propuesta antes de escritura no autorizada; respeta etapa 0 cuando falte definición suficiente.
 

@@ -4,9 +4,23 @@
 
 Antes de guardarla como AGENTS.md del proyecto, resolver todos los campos entre corchetes. Registrar la referencia del kit y componentes empleados con rutas accesibles o sus ubicaciones adaptadas en una copia seleccionada. No conservar referencias que dependan de la ubicación de esta plantilla.
 
+Si la aplicación carga `AGENTS.md` completo en cada sesión, conviene que sea corto: usar la [plantilla breve](../04_Recursos_Reutilizables/Plantillas/11_AGENTS_BREVE.md), que resume estas mismas reglas en una línea cada una y remite aquí para el detalle. Esta plantilla completa sigue siendo la referencia y la opción adecuada cuando la IA no tendrá acceso al kit.
+
 - Ruta del kit o referencia metodológica vigente: `[RUTA_DEL_KIT]`.
 - Versión utilizada: `[VERSION_DEL_KIT]`.
 - Protocolo de pausa y continuidad: `[RUTA_PROTOCOLO_PAUSA]` (componente 08 del núcleo o ubicación adaptada).
+
+### Archivo de entrada por aplicación
+
+`AGENTS.md` es la fuente única de reglas del proyecto. Cada aplicación de IA decide qué archivo carga por sí sola al abrir la carpeta. Si no carga `AGENTS.md`, las reglas solo llegan cuando alguien las recuerda en el chat. Al crear este archivo, y al retomar el proyecto con una aplicación distinta, comprobar ese mecanismo en la documentación oficial vigente de la aplicación y en una sesión real.
+
+- Si la aplicación carga `AGENTS.md` por sí sola, no crear nada más.
+- Si no lo hace o no puede comprobarse, crear su archivo de entrada como adaptador: incluye `AGENTS.md` mediante el mecanismo de importación de la aplicación y añade únicamente lo específico de ella. No copia reglas ni estado y no es otra memoria.
+- Un adaptador que solo pide con palabras «lee AGENTS.md» no garantiza la carga. Usar la importación cuando exista.
+- Antes de crear un archivo de entrada en una carpeta que contiene varios proyectos, comprobar su efecto sobre los proyectos que están debajo: en algunas aplicaciones su presencia cambia qué se carga en todos ellos.
+- Registrar en `INICIO_PROYECTO.md` qué aplicaciones se usan y qué archivo de entrada tiene cada una.
+
+Los [perfiles por aplicación](../03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/BASE_CONOCIMIENTO_PLATAFORMAS.md) indican el mecanismo documentado de cada una y el adaptador correspondiente cuando está definido. Esta sección orienta a quien prepara el archivo; no se copia al `AGENTS.md` del proyecto.
 
 ## Inicio
 
@@ -44,6 +58,7 @@ Es el orden de arranque del proyecto: lo que el agente lee antes de actuar y có
 - Mantener código, configuración, datos, logs, temporales y respaldos separados.
 - Actualizar memoria, decisiones, changelog y documentación afectada después de
   trabajo sustancial.
+- Escribir el estado, las decisiones y los pendientes en los registros del proyecto. La memoria automática que una aplicación guarde fuera de la carpeta no sustituye la memoria persistente: otra aplicación u otro equipo no puede leerla.
 - Persistir decisiones autorizadas y resultados verificables durante la sesión, antes de cambiar de hito; aplicar siempre el protocolo de memoria del componente 04; los checkpoints técnicos adicionales dependen del método y alcance seleccionados.
 - Identificar el nivel y entorno de evidencia; enlazar implementación y prueba en el registro existente cuando el proyecto sea técnico.
 - Distingue elaborado, comprobado, aceptado y entregado por objeto/versión, evidencia y autoridad; no son transiciones automáticas. Una entrega puede seguir pendiente de aceptación y una aprobación no demuestra pruebas no realizadas. Cierra solo el resultado cuyos criterios acordados estén satisfechos; transfiere pendientes no bloqueantes con responsable/destino/condición y no reduzcas criterios para ocultar fallos.

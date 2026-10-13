@@ -8,6 +8,8 @@ Pausar solo por indicación humana explícita. Preservar decisiones y antecedent
 
 La pausa de un proyecto no autoriza escribir en otro. La revisión de continuidad solicitada durante una pausa se limita a ese objeto; no es una retoma de desarrollo.
 
+Si la aplicación en uso permite denegar técnicamente la escritura en la carpeta, puede proponerse como refuerzo de la pausa. No sustituye el acta ni la indicación humana; declarar qué cubre y qué no, y registrar que su retiro forma parte de la retoma. Los [perfiles por aplicación](../03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/BASE_CONOCIMIENTO_PLATAFORMAS.md) indican el mecanismo cuando está definido.
+
 ## Revisión previa
 
 1. Leer iniciador, reglas, memoria, decisiones, roadmap, preguntas y documentos activos. Comprobar ubicación y mínimo del protocolo 04; si falta, registrar límite y establecer/recuperar corte solo dentro del permiso. Un acta aislada no demuestra continuidad preparada.
