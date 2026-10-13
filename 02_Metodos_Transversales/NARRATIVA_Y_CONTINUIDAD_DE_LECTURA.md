@@ -52,7 +52,7 @@ Una tabla o gráfico necesita una pregunta y una explicación de su significado.
 
 La puerta de entrada explica propósito, versión, estado y ruta de lectura vigente. Separar textos operativos copiables, orientación de usuario, referencias opcionales e historial. Enlazar desde cada necesidad al documento responsable y evitar cadenas circulares que impidan encontrar la regla.
 
-Las reglas breves esenciales permanecen dentro de los bloques copiables; el método amplía su explicación. Un enlace adicional no sustituye una condición que deba sobrevivir al copiar el bloque. No obligar a leer todos los módulos por mejorar la continuidad. Tras un cambio material, revisar puertas de entrada y referencias afectadas.
+Las reglas esenciales viven en un único bloque copiable; los demás bloques lo nombran de forma inequívoca y piden pegarlo cuando la IA no puede leerlo. El método amplía su explicación. No obligar a leer todos los módulos por mejorar la continuidad. Tras un cambio material, revisar puertas de entrada y referencias afectadas.
 
 ## Revisión observable
 

@@ -28,6 +28,7 @@ Los apartados siguientes se aplican cuando la definición permite orientar el tr
 - [ ] Código, documentación, configuración, datos, pruebas y temporales separados.
 - [ ] `AGENTS.md`, `INICIO_PROYECTO.md`, README, roadmap, seguridad y changelog creados o justificados.
 - [ ] Cada aplicación de IA en uso carga `AGENTS.md` por sí sola o tiene un adaptador que lo importa; comprobado en una sesión real o declarado pendiente.
+- [ ] Línea de estado presente en el archivo de reglas, con estado, decisión y versión del kit; los demás documentos enlazan la memoria y no repiten ese dato.
 - [ ] Memoria, decisiones y preguntas abiertas tienen ubicación única.
 
 ## Estado y evidencia
@@ -181,7 +182,7 @@ Aplicar el [recorrido común](../02_Metodos_Transversales/CAPACIDADES_Y_METODO_G
 
 ## Comprobación de instrucciones y recursos reutilizables
 
-- [ ] Cada bloque listo para copiar conserva por sí mismo las condiciones relevantes, o indica de forma inequívoca los documentos que deben leerse.
+- [ ] Las reglas de trabajo están en un único bloque; cada iniciador o prompt lo nombra de forma inequívoca y pide pegarlo cuando la IA no puede leerlo.
 - [ ] Reglas de datos distinguen información legítima, sensibilidad y secretos; no impiden documentar hechos dentro del alcance autorizado.
 - [ ] Métodos transversales ofrecen ejemplos de distintos objetos y no convierten una solución sectorial en requisito universal.
 - [ ] Selección documental no activa HTML; selección web no activa publicación; selección técnica no activa instalación o pruebas reales sin alcance.

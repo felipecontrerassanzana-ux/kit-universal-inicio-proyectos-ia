@@ -10,7 +10,7 @@ Encargo de esta sesión, según el usuario (vacío si no lo indicó): $ARGUMENTS
 
 Retoma el proyecto de la carpeta de trabajo actual desde sus archivos. No escribas hasta terminar el informe.
 
-1. Lee `INICIO_PROYECTO.md` y sigue su orden. Lee el corte vigente de la memoria persistente.
+1. Lee la línea de estado del archivo de reglas, luego `INICIO_PROYECTO.md` y sigue su orden. Lee el corte vigente de la memoria persistente. Si la línea de estado y la memoria no coinciden, dilo: vale la memoria con su decisión.
 2. Compara ese corte con los archivos reales y, si hay Git, con `git status` y los últimos commits. Señala lo que cambió desde el corte.
 3. Comprueba el estado. Si el proyecto está PAUSADO, no lo retomes: informa la pausa y limita el trabajo a lo que el usuario autorice expresamente como revisión o ajuste excepcional. Si el usuario levanta la pausa de forma expresa y con alcance, regístralo como decisión y actualiza la línea de estado de los archivos que se cargan en cada sesión.
 4. Contrasta el encargo de hoy con la siguiente acción registrada. Si difieren, dilo antes de actuar.
