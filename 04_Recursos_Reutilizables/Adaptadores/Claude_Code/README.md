@@ -9,8 +9,8 @@ El mecanismo de carga de instrucciones y el adaptador `CLAUDE.md` están descrit
 | Comando | Cuándo usarlo | Qué hace |
 |---|---|---|
 | `/kit-iniciar [propósito]` | Carpeta de un proyecto nuevo | Aplica el iniciador 00: etapa 0 si falta propósito, diagnóstico sin escribir |
-| `/kit-adoptar [contexto]` | Proyecto existente que no sigue el kit | Propone entrada, reglas y memoria sin mover nada; escribe solo tras aceptación |
-| `/kit-recibir` | Proyecto del kit que conducía otra aplicación | Inventario, lectura, informe de recepción y, tras aceptación, nota de sucesión |
+| `/kit-adoptar [contexto]` | Proyecto existente que no sigue el kit, o sigue una versión anterior | Propone qué crear o ajustar sin mover nada y conservando sus reglas propias; escribe solo tras aceptación |
+| `/kit-recibir` | Proyecto que conducía otra aplicación | Inventario, lectura, informe de recepción y, tras aceptación, nota de sucesión. No adopta el kit |
 | `/kit-retomar [encargo]` | Inicio de una sesión en un proyecto ya recibido | Lee entrada y memoria, compara con los archivos, respeta la pausa e informa |
 | `/kit-pausar [motivo]` | El responsable decide pausar | Acta de pausa, memoria al día y, si se acepta, bloqueo de escritura |
 | `/kit-cierre` | Fin de una sesión con cambios | Actualiza la memoria persistente y propone o hace el commit |
@@ -44,4 +44,6 @@ Observado el 2026-10-12 con Claude Code 2.1.296 en Windows, en carpetas de prueb
 - Un `CLAUDE.md` con la línea `@AGENTS.md` cargó las reglas.
 - Con la regla de pausa, crear un archivo y editar otro fueron rechazados y los archivos no cambiaron; la lectura siguió funcionando.
 
-No observado: los seis comandos ejecutados por un usuario en una sesión interactiva sobre un proyecto real. El instalador tiene seis pruebas automáticas en `pruebas/`, incluida la comprobación de que todas las rutas escritas en los comandos existen.
+En un proyecto real abierto con la extensión de VS Code 2.1.296, las reglas de `AGENTS.md` estaban cargadas, pero `/memory` no las listó. Para comprobar la carga, preguntar en una sesión nueva por el contenido de las reglas pidiendo que no se lea ningún archivo.
+
+No observado: los seis comandos ejecutados de principio a fin en una sesión interactiva sobre un proyecto real. El instalador tiene seis pruebas automáticas en `pruebas/`, incluida la comprobación de que todas las rutas escritas en los comandos existen.
