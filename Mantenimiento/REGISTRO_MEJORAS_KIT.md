@@ -804,3 +804,13 @@ Origen: propuesta del responsable humano tras observar que una sesión iba a pro
 | El responsable no tenía forma de saber cuánto tiempo dedica a cada proyecto | Ninguna | Medirlo con el inicio y el cierre de sesión dependería de recordar los comandos y contaría los tiempos muertos | Script que suma el tiempo con actividad desde los registros de sesión de la aplicación; `/kit-cierre` añade una línea por sesión a una bitácora del proyecto con lo hecho | `tiempo_por_proyecto.py`, `/kit-cierre`, README del adaptador |
 
 Decisión de diseño: es un recurso del adaptador y no una regla del núcleo, porque la fuente de datos es propia de una aplicación y la necesidad es de gestión personal. Comprobación: siete pruebas con registros sintéticos, incluidos silencios largos, cruce de medianoche, zona horaria y filtros; ejecución real sobre los registros del equipo. Límites: no mide trabajo fuera de la aplicación; la bitácora de `/kit-cierre` no se observó todavía en uso. Sin cambio de versión metodológica.
+
+## MK-051 — casos reales, roadmap y tres ajustes de comandos · 2026-10-13
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Lo aprendido en cada traspaso y las mejoras propuestas estaban repartidos entre la memoria, este registro y las conversaciones | CONTRIBUTING: memoria, registro y changelog | No había un lugar para los casos ni para lo pendiente; una mejora podía quedar solo dicha en un chat | Base de casos reales y roadmap, enlazados desde la memoria, el README y CONTRIBUTING | `CASOS_DE_TRASPASO.md`, `ROADMAP_KIT.md` |
+| Un proyecto sin versión declarada no tenía tramo de changelog que comparar | `/kit-adoptar`, caso de versión anterior | Caso no previsto; la sesión lo resolvió por criterio propio | En ese caso se contrasta con los componentes vigentes | `/kit-adoptar` |
+| Reglas de la primera recepción quedaban como permanentes en un archivo que se carga en cada sesión, y una pausa no constaba en los archivos de entrada | Componente 08: estado visible | Ningún comando lo comprobaba | `/kit-recibir` y `/kit-adoptar` lo revisan; `/kit-pausar` y `/kit-retomar` mantienen la línea de estado | Cuatro comandos |
+
+Comprobación: pruebas del instalador y enlaces locales. Los ajustes de comandos no se observaron todavía en uso. Sin cambio de versión metodológica.
