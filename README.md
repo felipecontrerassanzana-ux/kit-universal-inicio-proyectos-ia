@@ -6,7 +6,7 @@ El kit ayuda a convertir una idea o una carpeta de antecedentes en un proyecto d
 
 Se puede utilizar en trabajos documentales, investigaciones, evaluación de soluciones, sitios y portales, análisis de procesos e intervenciones técnicas. Cada proyecto selecciona las herramientas que necesita; la metodología no obliga a usar una tecnología, una plataforma ni todos los módulos.
 
-**Versión metodológica: 2.5.27 · Fecha: 2026-10-12 · Repositorio privado.**
+**Versión metodológica: 2.6.0 · Fecha: 2026-10-13 · Repositorio privado.**
 
 [Manual de usuario](MANUAL_USUARIO.md) · [Comenzar un proyecto](00_INICIADOR_PARA_ORQUESTADOR.md) · [Elegir módulos](03_Modulos_Especializados/README.md) · [Ver plantillas](04_Recursos_Reutilizables/Plantillas/README.md) · [Consultar cambios](CHANGELOG.md)
 
@@ -107,7 +107,7 @@ Los ocho componentes de [Inicio Universal](01_Inicio_Universal/README.md) establ
 | [02 · Matriz inicial](01_Inicio_Universal/02_MATRIZ_INICIAL_PROYECTO.md) | Definir el proyecto y reconocer pendientes |
 | [03 · Estructura de carpetas](01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md) | Formular y revisar el esquema propio del proyecto |
 | [04 · Memoria persistente](01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md) | Conservar contexto, fundamentos y estado vigente |
-| [05 · Reglas para agentes](01_Inicio_Universal/05_AGENTS_PLANTILLA.md) | Adaptar instrucciones persistentes del proyecto |
+| [05 · Reglas para agentes](01_Inicio_Universal/05_AGENTS_PLANTILLA.md) | Instrucciones persistentes del proyecto, línea de estado y bloque único de reglas |
 | [06 · Reanudación y traspaso](01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md) | Continuar desde archivos y evidencia |
 | [07 · Checklist de recepción](01_Inicio_Universal/07_CHECKLIST_ARRANQUE_Y_RECEPCION.md) | Comprobar definición, estructura y coherencia |
 | [08 · Pausa y continuidad](01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md) | Registrar el corte y las condiciones de retoma |
@@ -134,12 +134,12 @@ La versión del kit figura al comienzo de este README. Esta tabla muestra la ver
 
 | Necesidad | Módulo | Versión / referencia vigente | Resultados que ayuda a formular |
 |---|---|---|---|
-| Preparar documentación para una decisión | [Proyectos documentales](03_Modulos_Especializados/Proyectos_Documentales/README.md) | Sin versión propia; kit 2.5.27 | Índice argumental, borradores, evidencias y revisión editorial/visual |
-| Evaluar productos o soluciones completas | [Productos y soluciones](03_Modulos_Especializados/Evaluacion_de_Productos_y_Soluciones/README.md) | Sin versión propia; kit 2.5.27 | Requisitos, configuraciones, operación, costos y aceptación |
-| Estructurar un sitio o portal | [Sitios y portales web](03_Modulos_Especializados/Sitios_y_Portales_Web/README.md) | Sin versión propia; kit 2.5.27 | Levantamiento público, arquitectura, contenidos y prototipo autorizado |
-| Comprender o formular un proceso | [Procesos y flujos](03_Modulos_Especializados/Procesos_y_Flujos/README.md) | Sin versión propia; kit 2.5.27 | Actores, tareas, decisiones, excepciones y validación |
-| Montar o mantener sistemas con recuperación | [Instalación y mantenimiento recuperable](03_Modulos_Especializados/Instalacion_y_Mantenimiento_Recuperable/README.md) | Sin versión propia; kit 2.5.27 | Diagnóstico, dependencias, checkpoints, reanudación y reversión |
-| Traspasar contexto entre aplicaciones de IA | [Migración y continuidad](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md) | 1.2.2 | Revisión por proyecto, entradas fundamentadas, adaptación y recepción autorizadas |
+| Preparar documentación para una decisión | [Proyectos documentales](03_Modulos_Especializados/Proyectos_Documentales/README.md) | Sin versión propia; kit 2.6.0 | Índice argumental, borradores, evidencias y revisión editorial/visual |
+| Evaluar productos o soluciones completas | [Productos y soluciones](03_Modulos_Especializados/Evaluacion_de_Productos_y_Soluciones/README.md) | Sin versión propia; kit 2.6.0 | Requisitos, configuraciones, operación, costos y aceptación |
+| Estructurar un sitio o portal | [Sitios y portales web](03_Modulos_Especializados/Sitios_y_Portales_Web/README.md) | Sin versión propia; kit 2.6.0 | Levantamiento público, arquitectura, contenidos y prototipo autorizado |
+| Comprender o formular un proceso | [Procesos y flujos](03_Modulos_Especializados/Procesos_y_Flujos/README.md) | Sin versión propia; kit 2.6.0 | Actores, tareas, decisiones, excepciones y validación |
+| Montar o mantener sistemas con recuperación | [Instalación y mantenimiento recuperable](03_Modulos_Especializados/Instalacion_y_Mantenimiento_Recuperable/README.md) | Sin versión propia; kit 2.6.0 | Diagnóstico, dependencias, checkpoints, reanudación y reversión |
+| Traspasar contexto entre aplicaciones de IA | [Migración y continuidad](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md) | 1.3.0 | Recepción de un proyecto por otra aplicación; anexo para copia, coordinación y pruebas de recepción |
 
 Cada módulo explica qué produce, dónde puede guardarse y cuándo crear sus carpetas. Los módulos se combinan dentro de una organización única; no generan memorias, decisiones ni fuentes independientes por duplicado.
 
@@ -175,9 +175,9 @@ La revisión compara el árbol físico con el esquema vigente y concluye mantene
 
 ## Pausar o continuar con otra IA
 
-La preparación de un traspaso designa entrada del receptor, recorrido acotado, metadatos necesarios, estados/fechas separados y correspondencia de instrucciones heredadas, según el módulo. Revisar el material entregable sin apoyarse en el chat/evaluador; distinguir preparación de comprensión observada en prueba nueva. El iniciador del kit orienta al preparador y no sustituye esa entrada particular.
+Si la nueva aplicación trabaja sobre la misma carpeta, el proyecto se recibe en su lugar, sin copiarlo. Cuando hace falta copiar a otra carpeta o llevarlo a una aplicación sin acceso al disco, el [módulo de migración](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md) y su anexo desarrollan la preparación, la copia y la comprobación.
 
-Si se encarga transferencia con continuidad o su evaluación completa, la entrada conduce al kit pertinente y a fuentes originales, identifica quién copia o usa acceso compartido, origen/destino/corte, cobertura y permisos. Establecer autoridad por materia e instrucciones/MP en destino con decisión aplicable, conservar origen y contrastar adaptaciones. Comprobar el alcance por etapas y recuperar después desde archivos; recibir documentos no acredita todo el recorrido.
+Recibir documentos no acredita todo el recorrido: preparación, recepción, transferencia y continuidad se comprueban por separado.
 
 Para continuar, usar el iniciador propio del proyecto y el [protocolo de reanudación](01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md). Comparar memoria, decisiones y artefactos con el estado real; repetir verificaciones cuando cambios, vigencia o riesgo lo justifiquen.
 
@@ -205,7 +205,7 @@ Consultar [CONTRIBUTING](CONTRIBUTING.md) antes de proponer cambios y [SECURITY]
 
 Pedir opinión o presentar una idea no autoriza crear archivos ni desarrollar una solución. El kit distingue conversación, investigación de solo lectura, documentación y ejecución; las decisiones requieren acuerdo humano con alcance definido. Las autorizaciones previas persisten y permiten realizar pasos rutinarios sin confirmaciones repetidas.
 
-El [manual de usuario](MANUAL_USUARIO.md) explica cómo explorar, comparar, aprobar, delimitar permisos, mantener organización y detectar excesos. Las reglas operativas también están en los bloques copiables y en AGENTS, para que no dependan de leer el manual.
+El [manual de usuario](MANUAL_USUARIO.md) explica cómo explorar, comparar, aprobar, delimitar permisos, mantener organización y detectar excesos. Las reglas operativas están una sola vez, en el bloque de reglas del componente 05, y resumidas en el `AGENTS.md` de cada proyecto; no dependen de leer el manual.
 
 La IA debe ser propositiva: detectar mejoras relevantes y explicar su fundamento y efectos. Cada mejora nueva se conversa y ajusta; no se ejecuta ni sustituye acuerdos sin autorización humana explícita sobre la acción y su alcance. Mientras tanto, continúa el encargo vigente salvo pausa. Los pasos rutinarios ya autorizados no necesitan permisos repetidos.
 
@@ -233,8 +233,8 @@ Los módulos se aplican con un [acuerdo común de alcance y aceptación](03_Modu
 
 ## Migración entre aplicaciones de IA
 
-El [módulo opcional](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md) complementa el componente 06 con revisión por proyecto, entradas fundamentadas en decisiones/evidencia, adaptación, recepción e historial por objeto/destino. Un diagnóstico del conjunto o la MP del coordinador no acredita preparación de todos; el receptor debe reconstruir contexto necesario y justificar su interpretación con fuentes, dentro de su acceso y permiso. El [iniciador opcional](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/INICIADOR_TRASPASO.md) facilita ese encargo; no prioriza migración ni activa coordinación multi-IA.
+El [módulo opcional](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md) complementa el componente 06. Su README es una ruta corta, válida para cualquier recepción; lo que solo hace falta con copia entre carpetas, aplicaciones sin acceso al disco, varios proyectos coordinados o pruebas formales de recepción está en su [anexo](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/ANEXO_COPIA_Y_COORDINACION.md). El [iniciador opcional](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/INICIADOR_TRASPASO.md) facilita ese encargo; no prioriza migración ni activa coordinación multi-IA. Los [perfiles de aplicación](04_Recursos_Reutilizables/Adaptadores/PERFILES_DE_APLICACION.md), que dicen qué archivo carga cada una, viven junto a los adaptadores porque los usa todo proyecto.
 
 ## Estado y versión vigentes de la biblioteca
 
-Corte metodológico vigente: **2.5.27 · 2026-10-12**. Plantilla breve de `AGENTS.md`, adaptador para Claude Code (siete comandos, instalador, accesos directos y horas por proyecto, y bloqueo de escritura en pausa) y refuerzo técnico de la pausa previsto en el componente 08. Incluye lo de 2.5.26: herramienta opcional de inventario y verificación, registros de mantenimiento reunidos en `Mantenimiento/`, lectura acotada del CHANGELOG, iniciador de traspaso con un único procedimiento y archivo de entrada por aplicación en el componente 05. Migración 1.2.2 y criterios 0.5. La [memoria del kit](Mantenimiento/MEMORIA_PERSISTENTE_KIT.md) registra comprobaciones, permisos y próximos pasos; los commits y solicitudes de revisión de cada versión están en el historial Git. La recepción de proyectos con el adaptador se observó en casos reales; un traspaso con copia entre carpetas o hacia otra aplicación, no.
+Corte metodológico vigente: **2.6.0 · 2026-10-13**. Las reglas de trabajo están en un único bloque, en el componente 05, y los iniciadores lo nombran en vez de repetirlo. Cada proyecto lleva una línea de estado en su archivo de reglas; el estado y la versión del kit se escriben ahí y en la memoria, y los demás documentos enlazan. El contenido de traspasos salió del núcleo y del manual hacia el módulo de migración 1.3.0, que queda con una ruta corta y un anexo. Perfiles de aplicación 0.6, junto a los adaptadores. Se conserva lo de 2.5.27: plantilla breve de `AGENTS.md` y adaptador para Claude Code (siete comandos, instalador, accesos directos y horas por proyecto, y bloqueo de escritura en pausa). La [memoria del kit](Mantenimiento/MEMORIA_PERSISTENTE_KIT.md) registra comprobaciones, permisos y próximos pasos; los commits y solicitudes de revisión de cada versión están en el historial Git. La recepción de proyectos con el adaptador se observó en casos reales; un traspaso con copia entre carpetas o hacia otra aplicación, no.

@@ -1,5 +1,15 @@
 # Cambios del kit
 
+## 2026-10-13 — v2.6.0 — un solo bloque de reglas, línea de estado y traspasos fuera del núcleo
+
+Qué cambia. Las reglas de trabajo, que estaban copiadas en el iniciador 00, dos veces en el componente 01, en el 05, en el 06 y en parte en un método, quedan en un único [bloque de reglas](01_Inicio_Universal/05_AGENTS_PLANTILLA.md); los iniciadores y prompts lo nombran y piden pegarlo cuando la IA no puede leer archivos. El archivo de reglas de cada proyecto lleva una línea de estado con el estado, la decisión que lo sustenta y la versión del kit: ese dato se escribe ahí y en la memoria, y los demás documentos enlazan. Adoptar una versión actualiza el bloque de reglas del proyecto y esa línea, sin añadir una sección por adopción. El contenido de traspasos sale del prompt de reanudación, del checklist 07, del método común y del manual, y pasa al módulo de migración 1.3.0, cuyo README queda como ruta corta, con un [anexo](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/ANEXO_COPIA_Y_COORDINACION.md), un checklist, una guía de usuario y el protocolo MIG-T en archivos propios. Los perfiles de aplicación pasan a `04_Recursos_Reutilizables/Adaptadores/`, versión 0.6. El árbol de referencia del componente 03 suma `docs/07-evidencias/` y `prototypes/`. Los comandos del adaptador siguen estas reglas.
+
+Qué se conserva. Ninguna regla de permisos, autoridad, pausa, memoria, cobertura o aceptación cambia de sentido: cambia dónde está escrita y cuántas veces. El texto movido al módulo de migración se trasladó completo, sin recortes. Los métodos y módulos de dominio y las fichas 01 a 10 no cambian.
+
+Qué hace un proyecto que la adopta. Añadir la línea de estado a su archivo de reglas y registrar la versión ahí y en su memoria. Nada más es obligatorio. Fundir secciones acumuladas de adopciones anteriores y sustituir por enlaces las repeticiones del estado son mejoras que `/kit-adoptar` propone por separado.
+
+Cómo se comprobó y límites. Enlaces locales, bloques y codificación de toda la documentación; pruebas del instalador, del inventario y de horas; contraste de tamaño entre el texto retirado y el trasladado. Fundamento: revisión integral y decisiones del responsable del 2026-10-13; detalle en MK-055 del registro. No observado: ningún iniciador ni comando de esta versión se ha usado todavía en una sesión real, y el pegado del bloque en un chat sin archivos no se probó. Autoría: Claude, por indicación humana.
+
 ## 2026-10-13 — MK-054 · revisión integral y lote de correcciones, sin cambio metodológico
 
 El mantenimiento suma la revisión integral del kit, hecha con `/kit-revisar`, y aplica las correcciones chicas que propuso: siete comandos y horas por proyecto en los índices, una sección sobre los comandos en el manual, el perfil de Claude Code al día con lo observado, erratas, y la regla de reinstalar los comandos en CONTRIBUTING. `/kit-recibir` y `/kit-revisar` excluyen del inventario entornos, dependencias y perfiles. Los respaldos anteriores a Git se archivaron fuera de la carpeta del kit. Ninguna regla cambia. Versión 2.5.27 sin cambio.

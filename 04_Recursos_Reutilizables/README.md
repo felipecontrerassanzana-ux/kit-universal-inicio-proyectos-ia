@@ -4,7 +4,7 @@ Referencia ejecutable seleccionable: [núcleo recuperable Windows](Codigo/Nucleo
 
 Herramienta opcional multiplataforma: [inventario y verificación para traspasos](Codigo/Inventario_y_Verificacion/README.md), en Python sin dependencias. Solo lee las carpetas indicadas y escribe el inventario donde se le pida.
 
-Adaptadores por aplicación: [Claude Code](Adaptadores/Claude_Code/README.md), con comandos para iniciar, adoptar, recibir, revisar, retomar, pausar y cerrar sesión, su instalador, un bloqueo de escritura para proyectos pausados, accesos directos y horas por proyecto. Lo específico de una aplicación vive aquí; las reglas siguen en el núcleo.
+Adaptadores por aplicación: [Claude Code](Adaptadores/Claude_Code/README.md), con comandos para iniciar, adoptar, recibir, revisar, retomar, pausar y cerrar sesión, su instalador, un bloqueo de escritura para proyectos pausados, accesos directos y horas por proyecto. Los [perfiles de aplicación](Adaptadores/PERFILES_DE_APLICACION.md) dicen qué archivo carga cada una por sí sola. Lo específico de una aplicación vive aquí; las reglas siguen en el núcleo.
 
 Aquí se conservan [plantillas vacías](Plantillas/README.md), para copiar únicamente cuando respondan a una necesidad y dentro del alcance autorizado. No completar recursos maestros con datos de proyectos.
 

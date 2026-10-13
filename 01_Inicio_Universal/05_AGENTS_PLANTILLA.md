@@ -20,7 +20,7 @@ Si la aplicación carga `AGENTS.md` completo en cada sesión, conviene que sea c
 - Antes de crear un archivo de entrada en una carpeta que contiene varios proyectos, comprobar su efecto sobre los proyectos que están debajo: en algunas aplicaciones su presencia cambia qué se carga en todos ellos.
 - Registrar en `INICIO_PROYECTO.md` qué aplicaciones se usan y qué archivo de entrada tiene cada una.
 
-Los [perfiles por aplicación](../03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/BASE_CONOCIMIENTO_PLATAFORMAS.md) indican el mecanismo documentado de cada una y el adaptador correspondiente cuando está definido. Esta sección orienta a quien prepara el archivo; no se copia al `AGENTS.md` del proyecto.
+Los [perfiles por aplicación](../04_Recursos_Reutilizables/Adaptadores/PERFILES_DE_APLICACION.md) indican el mecanismo documentado de cada una y el adaptador correspondiente cuando está definido. Esta sección orienta a quien prepara el archivo; no se copia al `AGENTS.md` del proyecto.
 
 ### Línea de estado
 
