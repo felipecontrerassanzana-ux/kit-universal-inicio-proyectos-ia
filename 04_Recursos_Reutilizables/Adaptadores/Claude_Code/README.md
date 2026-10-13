@@ -16,7 +16,7 @@ Cada proyecto lleva, como respaldo, un `CLAUDE.md` de una línea que importa `AG
 | `/kit-pausar [motivo]` | El responsable decide pausar | Acta de pausa, memoria al día y, si se acepta, bloqueo de escritura |
 | `/kit-cierre` | Fin de una sesión de trabajo | Actualiza la memoria persistente, anota la sesión en la bitácora y propone o hace el commit |
 
-Ninguno se activa solo: se ejecutan únicamente cuando el usuario los escribe. Cada uno ocupa pocas líneas y lee del kit solo el documento que necesita.
+Ninguno se activa solo: se ejecutan únicamente cuando el usuario los escribe. Cada uno ocupa pocas líneas y lee del kit solo el documento que necesita, salvo `/kit-iniciar`, que aplica el iniciador 00 y con él la lectura del núcleo completo.
 
 ## Instalación
 
@@ -87,4 +87,4 @@ En un proyecto real abierto con la extensión de VS Code 2.1.296, las reglas de 
 
 `tiempo_por_proyecto.py`: siete pruebas automáticas con registros sintéticos y una ejecución sobre los registros reales del equipo, cuyo resultado coincidió con las horas de inicio y fin conocidas de las conversaciones.
 
-Observado en sesiones interactivas sobre proyectos reales: `/kit-recibir`, `/kit-adoptar` y `/kit-retomar`. No observado: `/kit-iniciar`, `/kit-revisar`, `/kit-pausar` y `/kit-cierre`. El instalador tiene seis pruebas automáticas en `pruebas/`, incluida la comprobación de que todas las rutas escritas en los comandos existen.
+Observado en sesiones interactivas sobre proyectos reales: `/kit-recibir`, `/kit-adoptar`, `/kit-retomar` y `/kit-revisar`. No observado: `/kit-iniciar`, `/kit-pausar` y `/kit-cierre`. El instalador tiene seis pruebas automáticas en `pruebas/`, incluida la comprobación de que todas las rutas escritas en los comandos existen.

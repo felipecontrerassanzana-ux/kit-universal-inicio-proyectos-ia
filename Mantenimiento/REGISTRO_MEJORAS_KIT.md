@@ -814,3 +814,34 @@ Decisión de diseño: es un recurso del adaptador y no una regla del núcleo, po
 | Reglas de la primera recepción quedaban como permanentes en un archivo que se carga en cada sesión, y una pausa no constaba en los archivos de entrada | Componente 08: estado visible | Ningún comando lo comprobaba | `/kit-recibir` y `/kit-adoptar` lo revisan; `/kit-pausar` y `/kit-retomar` mantienen la línea de estado | Cuatro comandos |
 
 Comprobación: pruebas del instalador y enlaces locales. Los ajustes de comandos no se observaron todavía en uso. Sin cambio de versión metodológica.
+
+## MK-052 — entrada propia del repositorio del kit · 2026-10-13
+
+Anotada el mismo día, al detectarse en la revisión integral que faltaba en este registro.
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Una sesión abierta sobre la carpeta del kit no cargaba ninguna regla; el mantenimiento se conducía desde una conversación abierta en otra carpeta | Componente 05: archivo de entrada por aplicación | El kit no se aplicaba esa regla a sí mismo | `AGENTS.md` y `CLAUDE.md` en la raíz con las reglas de mantenimiento, distintas de la plantilla para proyectos | `AGENTS.md`, `CLAUDE.md`, README |
+
+Comprobación: una sesión nueva sobre la carpeta cargó las reglas; observado en uso en el caso C-07. Sin cambio de versión metodológica.
+
+## MK-053 — documento de continuidad del mantenimiento · 2026-10-13
+
+Anotada el mismo día, por la misma razón que MK-052.
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La intención del responsable, las razones de las decisiones y la cobertura real de lectura del kit estaban solo en una conversación que no se ve desde la carpeta del kit | Componente 04: no reconstruir desde el chat | La memoria tenía el corte, no el relato que lo explica | Documento de continuidad fechado, enlazado desde la memoria y las reglas de mantenimiento | `CONTINUIDAD_2026-10-13.md`, memoria, roadmap |
+
+Comprobación: el caso C-07 se condujo desde ese documento. Sin cambio de versión metodológica.
+
+## MK-054 — revisión integral y lote de correcciones · 2026-10-13
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El mantenedor había leído cerca de un tercio del kit y las propuestas de estructura eran hipótesis | Roadmap, RK-14 | Faltaba la lectura completa | Revisión integral escrita, con cobertura, mapa, diferencias, riesgos y preguntas | `REVISION_INTEGRAL_2026-10-13.md` |
+| Textos vigentes afirmaban algo ya superado: seis comandos, validación instalada no realizada, relevo anterior como entrada vigente; el manual no nombraba los comandos | CONTRIBUTING: README como fotografía vigente | Cada cambio de comandos se anotó en el adaptador y no en los índices | Índices, manual, perfil P-02 y módulo de migración al día; erratas corregidas | README, `04_Recursos_Reutilizables/README.md`, manual, perfil de plataformas, módulo de migración, índice de módulos, README del adaptador y del inventario, CONTRIBUTING, dos erratas del núcleo |
+| El inventario de los comandos calcula la huella de cada archivo y no excluía entornos ni dependencias | `/kit-adoptar` ya lo advertía | `/kit-recibir` y `/kit-revisar` no | Ambos miran las carpetas de primer nivel y añaden exclusiones antes de inventariar | Dos comandos |
+| Una decisión pegada sin frase propia costó cuatro idas y vueltas | Ninguna en el manual | RK-08 | El manual lo explica | Manual |
+
+Decisiones del responsable sobre las siete preguntas de la revisión: en la memoria del kit. Fuera de Git: respaldos anteriores archivados fuera de la carpeta, temporales y carpeta vacía retirados. Comprobación: pruebas del instalador, del inventario y de horas; enlaces locales de toda la documentación; comandos reinstalados. Las dos erratas del núcleo no cambian ninguna regla. Sin cambio de versión metodológica.

@@ -14,6 +14,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-04 | 2026-10-13 | Web Tu Punto de Inicio | `/kit-retomar` | Pausa levantada; trabajo de negocio reanudado |
 | C-05 | 2026-10-13 | Web Tecno | `/kit-recibir` | Recibido; conducción a Claude Code; sigue pausado |
 | C-06 | 2026-10-13 | Web Tecno | `/kit-adoptar` | Propuesta presentada; aceptación pendiente al anotar |
+| C-07 | 2026-10-13 | Kit Universal, este repositorio | `/kit-revisar` | Revisión escrita; siete preguntas respondidas el mismo día |
 
 Proyectos recibidos hasta ahora: tres de trece. Todos los casos ocurrieron en sesiones nuevas de Claude Code abiertas sobre la carpeta del proyecto, con el responsable humano escribiendo el comando.
 
@@ -120,6 +121,35 @@ Funcionó:
 - Encontró que `AGENTS.md` conserva como permanentes instrucciones de la primera recepción, entre ellas leer tres PDF en cada inicio.
 
 Cambios en el kit: caso «sin versión declarada» y búsqueda de reglas de primera recepción incorporados a `/kit-adoptar`.
+
+## C-07 · Kit Universal · `/kit-revisar`
+
+Contexto: el propio repositorio del kit, 915 archivos en disco y 101 en Git, con una carpeta local de respaldos de 792 archivos. Primer uso real del comando y primera lectura completa del kit por el mantenedor. Sesión nueva de Claude Code en la extensión de VS Code, abierta sobre la carpeta del kit.
+
+Funcionó:
+
+- La sesión cargó las reglas de `AGENTS.md` a través de `CLAUDE.md` y condujo la tarea desde los archivos, sin la conversación anterior.
+- El inventario y la clasificación apartaron lo histórico y lo binario antes de leer.
+- El plan de lectura en cinco partes se presentó en el chat y se cumplió en ese orden.
+- La escritura por partes: el documento se creó al terminar la primera y se amplió cinco veces. Lo leído superó lo que cabe en una conversación; sin esa regla se habría perdido.
+- No corrigió nada, aunque varias erratas eran de una palabra.
+- Sin ejecutar scripts pudo contrastar las huellas declaradas, porque el inventario trae el SHA-256 de cada archivo.
+
+Costó:
+
+- Cerca de 1 MB de lectura ocupa una sesión entera.
+- Tres cifras del documento se escribieron por estimación y hubo que medirlas y corregirlas antes de cerrar.
+
+Huecos del comando:
+
+- No dice qué hacer con Git. Se resolvió con las reglas del repositorio: rama y solicitud de revisión, sin integrar hasta la decisión.
+- No dice cómo tratar una carpeta que existe en disco y no en Git, ni excluía entornos del inventario.
+- Prohíbe ejecutar scripts, incluidas las pruebas automáticas del proyecto: lo «comprobado» queda apoyado en lo declarado.
+- Pide mapa, riesgos y preguntas al final, cuando menos margen queda.
+
+Resultado: [revisión integral](REVISION_INTEGRAL_2026-10-13.md). El responsable respondió sus siete preguntas con un texto pegado precedido de una frase propia, y la sesión lo tomó como decisión sin pedir otra confirmación.
+
+Cambios en el kit: lote de correcciones MK-054, con la exclusión de entornos en el inventario de `/kit-recibir` y `/kit-revisar`. Los demás huecos del comando quedan en el roadmap.
 
 ## Aprendizajes que cruzan varios casos
 

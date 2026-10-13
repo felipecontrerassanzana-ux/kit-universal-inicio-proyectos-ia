@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-10-13 — MK-054 · revisión integral y lote de correcciones, sin cambio metodológico
+
+El mantenimiento suma la revisión integral del kit, hecha con `/kit-revisar`, y aplica las correcciones chicas que propuso: siete comandos y horas por proyecto en los índices, una sección sobre los comandos en el manual, el perfil de Claude Code al día con lo observado, erratas, y la regla de reinstalar los comandos en CONTRIBUTING. `/kit-recibir` y `/kit-revisar` excluyen del inventario entornos, dependencias y perfiles. Los respaldos anteriores a Git se archivaron fuera de la carpeta del kit. Ninguna regla cambia. Versión 2.5.27 sin cambio.
+
 ## 2026-10-13 — MK-053 · documento de continuidad del mantenimiento, sin cambio metodológico
 
 El mantenimiento suma un documento de continuidad con lo que solo constaba en la conversación desde la que se condujo: intención del responsable, decisiones y sus razones, errores y lo que enseñaron, estado de cada proyecto y cobertura real de lectura del kit. El roadmap pone como primera tarea leer el kit completo. Versión 2.5.27 sin cambio.

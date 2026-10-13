@@ -85,7 +85,7 @@ KitUniversalInicioProyectosIA/
 ├── 02_Metodos_Transversales/          investigación, análisis y organización
 ├── 03_Modulos_Especializados/        métodos seleccionables por necesidad
 ├── 04_Recursos_Reutilizables/         plantillas y código técnico opcional
-├── Mantenimiento/                    memoria, relevo y registro de quienes mantienen el kit
+├── Mantenimiento/                    memoria, roadmap, casos y registros de quienes mantienen el kit
 ├── .github/                          plantillas de colaboración
 ├── AGENTS.md y CLAUDE.md             reglas de quien mantiene este repositorio
 ├── CONTRIBUTING.md                   cómo proponer y comprobar cambios
@@ -95,7 +95,7 @@ KitUniversalInicioProyectosIA/
 
 **Este árbol organiza el kit. Cada proyecto debe formular su propio árbol**, adaptado a su naturaleza, fase, contenido y restricciones.
 
-Los respaldos locales `Historico/` no se suben a este repositorio. Los cambios publicados se conservan en CHANGELOG y en el historial Git; logs y temporales también están excluidos. `Mantenimiento/` reúne los registros de quienes mantienen esta biblioteca; un proyecto que usa el kit no necesita leerlos.
+Los respaldos anteriores al uso de Git se archivaron fuera de esta carpeta y no forman parte del repositorio. Los cambios publicados se conservan en CHANGELOG y en el historial Git; logs y temporales también están excluidos. `Mantenimiento/` reúne los registros de quienes mantienen esta biblioteca; un proyecto que usa el kit no necesita leerlos.
 
 ## 1. Núcleo universal
 
@@ -163,7 +163,7 @@ La [validación registrada](04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_
 
 La [herramienta de inventario y verificación](04_Recursos_Reutilizables/Codigo/Inventario_y_Verificacion/README.md) es un script Python sin dependencias, utilizable en cualquier sistema. Lista todos los archivos de un proyecto con tamaño y SHA-256, comprueba que cada uno tenga tratamiento explícito y contrasta origen y destino de una copia. Solo lee; no copia ni modifica. También es opcional.
 
-El [adaptador para Claude Code](04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md) añade comandos `/kit-…` para iniciar, adoptar, recibir, retomar, pausar y cerrar sesión, un instalador y un bloqueo técnico de escritura para proyectos pausados. Es opcional y no contiene reglas propias: cada comando remite al núcleo.
+El [adaptador para Claude Code](04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md) añade comandos `/kit-…` para iniciar, adoptar, recibir, revisar, retomar, pausar y cerrar sesión, un instalador, un bloqueo técnico de escritura para proyectos pausados, accesos directos por proyecto y el cálculo de horas por proyecto. Es opcional y no contiene reglas propias: cada comando remite al núcleo.
 
 ## Cómo evoluciona la organización de un proyecto
 
@@ -223,7 +223,7 @@ Los módulos se aplican con un [acuerdo común de alcance y aceptación](03_Modu
 
 [Memoria persistente del kit](Mantenimiento/MEMORIA_PERSISTENTE_KIT.md): corte de mantenimiento, alcance autorizado, pendientes y orden de retoma. Se mantiene separada de las memorias de los proyectos usuarios.
 
-[Relevo de mantenimiento MK-042](Mantenimiento/RELEVO_MANTENIMIENTO_KIT.md): conducción por Claude, revisión externa propuesta con OpenCode/Big Pickle y orquestación humana. Es una entrada de mantenimiento, no una norma universal ni recepción acreditada.
+[Continuidad del mantenimiento](Mantenimiento/CONTINUIDAD_2026-10-13.md): qué se quería, qué se hizo y por qué, y qué falta. La [revisión integral](Mantenimiento/REVISION_INTEGRAL_2026-10-13.md) recoge la lectura completa del kit y sus hallazgos. El [relevo MK-042](Mantenimiento/RELEVO_MANTENIMIENTO_KIT.md) queda como antecedente de la etapa anterior.
 
 [Roadmap del kit](Mantenimiento/ROADMAP_KIT.md): mejoras propuestas y todavía no aplicadas, con su evidencia y prioridad.
 
@@ -237,4 +237,4 @@ El [módulo opcional](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Pr
 
 ## Estado y versión vigentes de la biblioteca
 
-Corte metodológico vigente: **2.5.27 · 2026-10-12**. Plantilla breve de `AGENTS.md`, adaptador para Claude Code (comandos, instalador, accesos directos por proyecto y bloqueo de escritura en pausa) y refuerzo técnico de la pausa previsto en el componente 08. Incluye lo de 2.5.26: herramienta opcional de inventario y verificación, registros de mantenimiento reunidos en `Mantenimiento/`, lectura acotada del CHANGELOG, iniciador de traspaso con un único procedimiento y archivo de entrada por aplicación en el componente 05. Migración 1.2.2 y criterios 0.5. La [memoria del kit](Mantenimiento/MEMORIA_PERSISTENTE_KIT.md) registra comprobaciones, permisos y próximos pasos; los commits y solicitudes de revisión de cada versión están en el historial Git. La recepción de proyectos con el adaptador se observó en casos reales; un traspaso con copia entre carpetas o hacia otra aplicación, no.
+Corte metodológico vigente: **2.5.27 · 2026-10-12**. Plantilla breve de `AGENTS.md`, adaptador para Claude Code (siete comandos, instalador, accesos directos y horas por proyecto, y bloqueo de escritura en pausa) y refuerzo técnico de la pausa previsto en el componente 08. Incluye lo de 2.5.26: herramienta opcional de inventario y verificación, registros de mantenimiento reunidos en `Mantenimiento/`, lectura acotada del CHANGELOG, iniciador de traspaso con un único procedimiento y archivo de entrada por aplicación en el componente 05. Migración 1.2.2 y criterios 0.5. La [memoria del kit](Mantenimiento/MEMORIA_PERSISTENTE_KIT.md) registra comprobaciones, permisos y próximos pasos; los commits y solicitudes de revisión de cada versión están en el historial Git. La recepción de proyectos con el adaptador se observó en casos reales; un traspaso con copia entre carpetas o hacia otra aplicación, no.

@@ -24,6 +24,19 @@ Ejemplo para explorar:
 
 Una carpeta vacía no exige producir quince documentos. Cuando la definición permita orientar el trabajo, se propone una estructura adaptada y un alcance siguiente.
 
+## Si trabajas con Claude Code
+
+El [adaptador para Claude Code](04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md) ofrece comandos que aplican este kit sin copiar bloques. Se escriben en el chat, con el proyecto abierto en su propia ventana:
+
+| Comando | Cuándo |
+|---|---|
+| `/kit-iniciar` | Proyecto nuevo |
+| `/kit-recibir`, `/kit-adoptar`, `/kit-revisar` | Proyecto que viene de otra aplicación, en ese orden |
+| `/kit-retomar` y `/kit-cierre` | Al empezar y al terminar una sesión |
+| `/kit-pausar` | Cuando decides detener el proyecto |
+
+Una decisión la escribes tú. Si pegas en el chat un texto preparado en otra conversación y ese texto contiene una decisión reservada a ti, como pausar, retomar, adoptar o cambiar quién conduce, la IA te pedirá confirmarla con tus palabras. Una frase tuya antes del texto pegado, por ejemplo «estas son mis decisiones», evita esa ida y vuelta.
+
 ## Elegir cómo quieres trabajar
 
 | Lo que necesitas | Cómo pedirlo | Qué debes recibir |
@@ -130,6 +143,7 @@ Antes de cambiar fase, pausar o entregar, la IA actualiza el corte material dent
 Los criterios comunes pertenecen al [núcleo 04](01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md), no exclusivamente a migración. Selecciona los proyectos y acciones: revisar, adoptar cambios pertinentes del kit, pausar, cerrar, preparar o retomar. Son decisiones distintas. Primero se comprueban fuentes y autorizaciones en cada carpeta; si el estado no se sostiene, queda por confirmar. Pausa requiere indicación explícita; terminación requiere criterios de cierre y aceptación aplicable. La inactividad no define pausa y una fase terminada no significa proyecto terminado.
 
 El estado del proyecto, avance del traspaso y vigencia del paquete se registran por separado: un proyecto puede seguir pausado aunque la recepción esté validada. Adoptar el kit no obliga a pausar ni a retomar. Un inventario coordinador enlaza estado, fecha, fundamento, versión adoptada y situación del traspaso; no sustituye la memoria de cada proyecto. Consulta el [control del módulo](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md) y los componentes [06](01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md) y [08](01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md).
+
 ## Elegir método y preparar un traspaso
 
 Partir del objetivo, destinatarios y resultado, luego consultar módulos pertinentes. Para migración decidida, el [iniciador opcional](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/INICIADOR_TRASPASO.md) facilita diagnóstico sin reemplazar núcleo. Permite un proyecto existente o coordinación de varios. El módulo distingue preparación, recepción, capacidad y aceptación; cargas a terceros y comandos requieren alcance propio. No crea un iniciador por cada disciplina ni prioriza migración frente a otros fines del kit.
