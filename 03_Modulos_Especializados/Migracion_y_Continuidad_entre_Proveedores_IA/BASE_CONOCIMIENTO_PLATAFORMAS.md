@@ -43,10 +43,10 @@ Revalidado el 2026-10-12 sobre MIG-F02. Los números de versión corresponden a 
 
 DOCUMENTADO F02: carga `CLAUDE.md`, `.claude/CLAUDE.md` y `CLAUDE.local.md` del directorio de trabajo y de todos los directorios superiores, concatenados; los de subcarpetas cargan al trabajar en ellas. Desde la versión 2.1.277 también lee `AGENTS.md` directamente, pero por defecto solo cuando ninguno de esos tres archivos existe en el directorio de trabajo ni en los superiores; el de usuario, `~/.claude/CLAUDE.md`, no cuenta para esa condición. Un `CLAUDE.md` puede importar otro archivo con `@ruta`, relativa al archivo que importa y hasta cuatro niveles; lo importado carga al inicio y consume contexto. La fuente recomienda menos de 200 líneas por archivo de instrucciones. Instrucciones persistentes y memoria automática son mecanismos distintos: la memoria automática la escribe la aplicación y se guarda en el perfil del usuario, fuera del proyecto. F03 describe permisos. No usar comportamiento de Cowork como equivalente.
 
-IMPLICACION: no duplicar reglas ni MP en `CLAUDE.md`. Según la versión instalada y la ruta del proyecto:
+IMPLICACION: no duplicar reglas ni MP en `CLAUDE.md`. Recomendado en todos los proyectos: crear junto a `AGENTS.md` un `CLAUDE.md` de respaldo con el contenido siguiente. No contiene reglas; solo importa las del proyecto. Funciona en todas las versiones y no provoca doble carga.
 
-- Versión 2.1.277 o posterior y ningún `CLAUDE.md` en la carpeta del proyecto ni en las superiores: `AGENTS.md` carga solo y no hace falta adaptador.
-- Versión anterior, versión no comprobada o algún `CLAUDE.md` en una carpeta superior: crear junto a `AGENTS.md` un `CLAUDE.md` con este contenido. Funciona en todas las versiones y no provoca doble carga.
+- Es imprescindible con una versión anterior a 2.1.277, con una versión no comprobada o cuando existe algún `CLAUDE.md` en una carpeta superior.
+- Con la versión 2.1.277 o posterior `AGENTS.md` carga solo, y el respaldo cubre lo que esa carga directa deja fuera: el proyecto abierto desde otra instalación o equipo, la primera sesión posterior a una actualización y la comprobación visual, porque `CLAUDE.md` sí aparece en la lista de `/memory`.
 
 ```text
 @AGENTS.md
@@ -56,6 +56,7 @@ El estado, las decisiones y los pendientes de este proyecto se escriben en la me
 ```
 
 - Quitar la línea `@INICIO_PROYECTO.md` si ese archivo es extenso; `AGENTS.md` ya remite a él.
+- No escribir reglas ni estado en `CLAUDE.md`. Si ya existe uno con contenido propio, no reemplazarlo: comprobar que importe `AGENTS.md` y resolver con el responsable lo que se superponga.
 - Un `CLAUDE.md` que solo dice con palabras «lee AGENTS.md» no carga las reglas: usar la importación.
 - No colocar un `CLAUDE.md` en una carpeta que contiene varios proyectos si alguno depende de la lectura directa de `AGENTS.md`: su presencia la desactiva en todos los que están debajo.
 - Comprobar la carga preguntando en una sesión nueva por el contenido de las reglas, con la indicación de no leer archivos. La fuente señala `/memory` como lista de archivos leídos desde la versión 2.1.280, pero en la extensión de VS Code 2.1.296 no mostró un `AGENTS.md` que sí estaba cargado.

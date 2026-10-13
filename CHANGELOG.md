@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-10-13 — MK-048 · `CLAUDE.md` de respaldo recomendado, sin cambio metodológico
+
+El perfil de Claude Code recomienda en todos los proyectos un `CLAUDE.md` de una línea que importa `AGENTS.md`, como respaldo de la carga directa: cubre otras instalaciones, la primera sesión tras actualizar y la comprobación en `/memory`. No contiene reglas. `/kit-iniciar`, `/kit-recibir` y `/kit-adoptar` lo proponen y no reemplazan uno existente. La regla neutral del componente 05 no cambia. Versión 2.5.27 sin cambio.
+
 ## 2026-10-13 — MK-047 · identificadores de Git fuera de la prosa, sin cambio metodológico
 
 La documentación vigente deja de copiar commits, números de solicitud de revisión y fechas de integración: se consultan en Git. Se retira la columna de último cambio de la tabla de módulos del README y CONTRIBUTING lo fija como regla, junto con integrar una versión en la rama principal antes de adoptarla en un proyecto. `/kit-adoptar` comprueba la rama del kit antes de proponer. Las entradas históricas conservan sus identificadores. Versión 2.5.27 sin cambio.
