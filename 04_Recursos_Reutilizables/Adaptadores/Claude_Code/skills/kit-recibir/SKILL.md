@@ -8,7 +8,7 @@ disable-model-invocation: true
 Encargo: recepción, en la carpeta de trabajo actual, de un proyecto con entrada y reglas propias que conducía otra aplicación de IA, siga o no el kit. No es retoma de negocio ni implementación.
 Kit de referencia, solo lectura: `{{RUTA_DEL_KIT}}`
 
-Hasta el paso 4 trabaja en solo lectura. El único programa que ejecutas es el inventario del paso 1. No ejecutes scripts, verificadores ni pruebas del proyecto: léelos, di qué leen y qué escriben, y pregunta antes de ejecutarlos.
+Hasta el paso 4 trabaja en solo lectura. Puedes ejecutar el inventario del paso 1 y consultas que solo leen el entorno, como `claude --version` o `git status`. No ejecutes scripts, verificadores ni pruebas del proyecto: léelos, di qué leen y qué escriben, y pregunta antes de ejecutarlos.
 
 1. Inventario: ejecuta `python "{{RUTA_DEL_KIT}}/04_Recursos_Reutilizables/Codigo/Inventario_y_Verificacion/inventario_traspaso.py" inventariar . --salida RUTA`, con RUTA en una carpeta temporal fuera del proyecto. Informa cuántos archivos hay y cuáles no vas a leer, con el motivo.
 2. Lectura: sigue el orden de `INICIO_PROYECTO.md` y `AGENTS.md`. Lee íntegro el corte vigente de la memoria persistente y las decisiones que condicionan el siguiente trabajo.
