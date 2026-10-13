@@ -10,10 +10,11 @@ Encargo: adoptar el kit en el proyecto existente de la carpeta de trabajo actual
 Kit de referencia, solo lectura: `{{RUTA_DEL_KIT}}`
 Contexto aportado por el usuario (vacío si no lo indicó): $ARGUMENTS
 
-1. Determina la situación y dila: (a) el proyecto no tiene entrada, reglas ni memoria persistente; (b) las tiene, pero propias y sin referencia al kit; (c) declara una versión del kit anterior a la de `{{RUTA_DEL_KIT}}/README.md`.
-2. Revisa en solo lectura lo que existe: entrada, reglas, memoria, decisiones, README e historial de Git. No leas ni inventaríes entornos virtuales, perfiles de navegador, dependencias instaladas ni datos de ejecución. No ejecutes scripts ni pruebas del proyecto sin preguntar antes.
-3. Lee los componentes 04 y 05 de `{{RUTA_DEL_KIT}}/01_Inicio_Universal/`. En el caso (c), lee además en `{{RUTA_DEL_KIT}}/CHANGELOG.md` las entradas entre la versión declarada y la vigente.
-4. Presenta la propuesta en el chat, sin escribir todavía:
+1. Si el kit es un repositorio Git, comprueba en solo lectura que su copia local esté en la rama principal y al día con el remoto. Si está en otra rama o la versión no está integrada, dilo antes de proponer nada y deja que el usuario decida entre integrarla primero o adoptar desde la rama con esa condición anotada.
+2. Determina la situación y dila: (a) el proyecto no tiene entrada, reglas ni memoria persistente; (b) las tiene, pero propias y sin referencia al kit; (c) declara una versión del kit anterior a la de `{{RUTA_DEL_KIT}}/README.md`.
+3. Revisa en solo lectura lo que existe: entrada, reglas, memoria, decisiones, README e historial de Git. No leas ni inventaríes entornos virtuales, perfiles de navegador, dependencias instaladas ni datos de ejecución. No ejecutes scripts ni pruebas del proyecto sin preguntar antes.
+4. Lee los componentes 04 y 05 de `{{RUTA_DEL_KIT}}/01_Inicio_Universal/`. En el caso (c), lee además en `{{RUTA_DEL_KIT}}/CHANGELOG.md` las entradas entre la versión declarada y la vigente.
+5. Presenta la propuesta en el chat, sin escribir todavía:
    - Caso (a): el contenido de `INICIO_PROYECTO.md`, `AGENTS.md` (plantilla breve `{{RUTA_DEL_KIT}}/04_Recursos_Reutilizables/Plantillas/11_AGENTS_BREVE.md`) y la memoria persistente. Marca qué proviene de archivos y qué solo de lo que el usuario contó; lo que no se sepa queda como pendiente, no se inventa.
    - Casos (b) y (c): una tabla con lo que el proyecto ya cumple, lo que falta y el cambio concreto que propones en cada archivo. Conserva las reglas, decisiones y nombres propios del proyecto; las reglas del kit se suman, no reemplazan las suyas. Si una regla propia contradice una del kit, muéstralo y deja que el usuario decida.
-5. No muevas, renombres ni borres nada. Escribe solo después de que el usuario acepte, y registra en la memoria persistente la versión del kit adoptada, la fecha y qué se dejó sin adoptar.
+6. No muevas, renombres ni borres nada. Escribe solo después de que el usuario acepte, y registra en la memoria persistente la versión del kit adoptada, la fecha y qué se dejó sin adoptar.

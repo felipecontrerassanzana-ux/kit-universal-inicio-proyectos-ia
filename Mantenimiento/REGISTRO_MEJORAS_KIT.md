@@ -772,3 +772,11 @@ Límites: los comandos no se ejecutaron en sesión interactiva sobre un proyecto
 | Acentos dañados al capturar la salida de la herramienta de inventario desde otra consola | Con la salida redirigida, Python usaba la página de códigos local | Salida UTF-8 cuando está redirigida, salvo configuración explícita del entorno |
 
 Lo que sí funcionó sin cambios: lectura completa, citas con archivo y sección, detección del estado detenido y de contradicciones, declaración de límites y espera de aceptación antes de escribir. Límite: un caso, con un proyecto pequeño; no acredita el comando en proyectos grandes ni con trabajo activo.
+
+## MK-047 — identificadores de Git fuera de la prosa · 2026-10-13
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Un texto preparado para una sesión de proyecto afirmó que la versión 2.5.27 estaba integrada cuando seguía en una rama; la sesión lo detectó al comprobarlo y detuvo la adopción | CONTRIBUTING pedía enlazar commits en el README y conciliarlos en un commit posterior | La documentación repetía datos que solo Git conoce con certeza, y cada cambio exigía un segundo commit para actualizar su propia huella | La documentación vigente no copia commits, solicitudes de revisión ni estados de rama; se integra antes de adoptar; `/kit-adoptar` comprueba la rama del kit | README, CONTRIBUTING, memoria del kit, `/kit-adoptar` |
+
+Comprobación: ningún enlace a commits o solicitudes de revisión en README ni CONTRIBUTING; enlaces locales de toda la documentación sin roturas; pruebas del instalador correctas. Los registros históricos conservan sus identificadores. Sin cambio de versión metodológica: no cambia ninguna regla para los proyectos usuarios.

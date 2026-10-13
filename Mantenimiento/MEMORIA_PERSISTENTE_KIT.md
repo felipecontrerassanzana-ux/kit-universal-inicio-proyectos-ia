@@ -1,6 +1,16 @@
 # Memoria persistente del mantenimiento del kit
 
-## Corte vigente — 2026-10-12 · MK-046
+## Corte vigente — 2026-10-13 · MK-047
+
+- Versión: kit 2.5.27, integrada en la rama principal. Migración 1.2.2, criterios 0.5. Qué commit o solicitud de revisión corresponde a cada cosa se consulta en Git; desde este corte la memoria no copia esos identificadores.
+- Conducción: Claude, desde Claude Code en el equipo de Felipe, con acceso comprobado a archivos, Git y GitHub. Felipe es la autoridad humana. Codex y OpenCode no participan en este corte.
+- Permisos vigentes: Felipe autorizó expresamente a Claude a hacer los cambios necesarios en el kit e integrarlos en la rama principal. No cubre escribir en proyectos usuarios desde el mantenimiento del kit: cada proyecto se trabaja en su propia sesión y con sus reglas.
+- Casos reales observados: dos recepciones con `/kit-recibir` (un antecedente detenido de 28 archivos y un proyecto pausado de 285) y una propuesta de adopción con `/kit-adoptar`, de 2.5.19 a 2.5.27. En ninguna se modificó el proyecto antes de la aceptación humana.
+- Hecho en MK-047: la documentación vigente deja de copiar commits, solicitudes de revisión y fechas de integración; se quita la columna de último cambio de la tabla de módulos; CONTRIBUTING lo establece como regla y exige integrar antes de adoptar; `/kit-adoptar` comprueba la rama del kit. Motivo: un texto afirmó que una versión estaba integrada cuando no lo estaba, y una sesión de proyecto lo detectó al comprobarlo.
+- Pendientes, a decidir con más casos: separar del núcleo el contenido que trata de traspasos; recortar el módulo de migración; evitar que cada adopción agregue secciones al `AGENTS.md` de un proyecto. Siguiente caso propuesto: recibir PhoenixMultiAgentMethodology.
+- Lectura para retomar: este corte, CONTRIBUTING y el adaptador de Claude Code. Los apartados siguientes son históricos y conservan sus identificadores.
+
+## Cortes anteriores — 2026-10-12 · MK-043 a MK-046 (histórico)
 
 Unidad MK-046: kit 2.5.27, en la rama `adaptacion-claude-code-2.5.27`, que contiene también MK-045; detalle en el último apartado. Unidad MK-045: kit 2.5.26 y Migración 1.2.2, en la rama `herramienta-y-recorrido-2.5.26`. La integración se comprueba en Git y en su solicitud de revisión, no en esta prosa. Antecedente: main dcedef1 (PR33, cierre de MK-044) y 23190b2 (PR32 MERGED, MK-044: registro del recorrido de la prueba de continuidad, sin cambio de versión). Kit 2.5.25 publicado e integrado por PR30, corte bd537218d0e814f418338ff0634b57ad1d0db3d9, 2026-10-12T21:34:37Z; Migración 1.2.1 y criterios 0.5 conservados. Base main 231cdb321c0d5258b29b100a096244f6212d8869 (PR29); rama consolidacion-claude-2.5.25 integrada y registro posterior registro-integracion-2.5.25. Antecedente metodológico 2.5.24 por PR27/28. Sin tag/release ni adopción automática en consumidores.
 
