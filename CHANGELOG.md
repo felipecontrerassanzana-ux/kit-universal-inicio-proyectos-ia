@@ -2,7 +2,7 @@
 
 ## 2026-10-12 — v2.5.27 — reglas breves y adaptador para Claude Code
 
-Qué cambia. Nueva [plantilla 11](04_Recursos_Reutilizables/Plantillas/11_AGENTS_BREVE.md): las reglas del componente 05 resumidas en una línea cada una, para aplicaciones que cargan `AGENTS.md` en cada sesión. Nuevo [adaptador para Claude Code](04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md): seis comandos (`/kit-iniciar`, `/kit-adoptar`, `/kit-recibir`, `/kit-retomar`, `/kit-pausar`, `/kit-cierre`), su instalador y una regla que deniega la escritura en un proyecto pausado. El componente 08 admite ese refuerzo técnico de forma neutral y el perfil P-02 registra lo observado.
+Qué cambia. Nueva [plantilla 11](04_Recursos_Reutilizables/Plantillas/11_AGENTS_BREVE.md): las reglas del componente 05 resumidas en una línea cada una, para aplicaciones que cargan `AGENTS.md` en cada sesión. Nuevo [adaptador para Claude Code](04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md): seis comandos (`/kit-iniciar`, `/kit-adoptar`, `/kit-recibir`, `/kit-retomar`, `/kit-pausar`, `/kit-cierre`), su instalador y una regla que deniega la escritura en un proyecto pausado. El componente 08 admite ese refuerzo técnico de forma neutral y el perfil P-02 registra lo observado. El adaptador incluye además `accesos_directos.ps1`, que crea un acceso directo de VS Code por proyecto, y establece como regla de uso que cada proyecto se abre en su propia ventana.
 
 Qué se conserva. El componente 05 completo sigue siendo la referencia; la plantilla breve no añade ni quita reglas y, si difieren, vale el 05. Los comandos no contienen reglas propias: remiten al núcleo. La pausa sigue dependiendo de la indicación humana y del acta. Módulo de migración 1.2.2 y criterios 0.5 sin cambio.
 

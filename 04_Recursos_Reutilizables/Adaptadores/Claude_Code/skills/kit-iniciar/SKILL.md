@@ -14,3 +14,4 @@ Propósito declarado por el usuario (vacío si no lo indicó): $ARGUMENTS
 2. Si el propósito está vacío y la carpeta no lo aclara, aplica la etapa 0: comprueba brevemente la carpeta, pregunta qué es el proyecto, para quién y qué se quiere lograr primero, y espera la respuesta.
 3. No escribas en la carpeta hasta presentar el diagnóstico y recibir la indicación correspondiente.
 4. Cuando se autorice la documentación, crea `AGENTS.md` con la plantilla breve `{{RUTA_DEL_KIT}}/04_Recursos_Reutilizables/Plantillas/11_AGENTS_BREVE.md`. Decide si hace falta un `CLAUDE.md` según el perfil P-02 de `{{RUTA_DEL_KIT}}/03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/BASE_CONOCIMIENTO_PLATAFORMAS.md`.
+5. Al terminar la primera organización, recuerda al usuario regenerar sus accesos directos por proyecto, si los usa, para que este proyecto tenga el suyo.

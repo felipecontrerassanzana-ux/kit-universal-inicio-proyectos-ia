@@ -36,6 +36,25 @@ El instalador solo reemplaza o retira comandos que llevan la marca de este adapt
 - Cubre las herramientas de edición de Claude Code y las redirecciones de comandos que reconoce. No impide que un script escriba por su cuenta ni afecta a otras aplicaciones.
 - Para una revisión excepcional autorizada durante la pausa, el responsable retira la regla, se hace el ajuste y se vuelve a colocar.
 
+## Un acceso directo por proyecto
+
+Claude Code carga las reglas, el historial de charlas y su memoria automática según la carpeta abierta. Por eso cada proyecto se trabaja en su propia ventana de VS Code, abierta sobre su carpeta, y no desde la carpeta que los contiene.
+
+Regla de uso con este adaptador: todo proyecto, nuevo o antiguo, tiene un acceso directo con su nombre que abre VS Code directamente en su carpeta. Al crear, renombrar o quitar un proyecto, se regeneran los accesos.
+
+[accesos_directos.ps1](accesos_directos.ps1) los crea en Windows:
+
+```text
+.ccesos_directos.ps1 -Raices 'RUTA_CONTENEDORA_1','RUTA_CONTENEDORA_2' -Excluir 'NOMBRE_A_OMITIR'
+```
+
+- Toma cada subcarpeta de las rutas contenedoras como un proyecto. Omite las que empiezan con punto o guion bajo y las que coincidan con `-Excluir`, que admite comodines.
+- Por defecto escribe en la carpeta `Proyectos IA` del escritorio; `-Destino` la cambia y `-Simular` muestra el resultado sin escribir.
+- Se puede ejecutar cuantas veces haga falta: agrega los proyectos nuevos y retira los accesos que él mismo creó y cuya carpeta ya no existe. No toca accesos ajenos ni los proyectos.
+- Si dos contenedoras tienen una carpeta con el mismo nombre, distingue los accesos añadiendo el nombre de la contenedora.
+
+Las rutas contenedoras y las exclusiones son datos de cada equipo: se guardan fuera del kit, por ejemplo en un archivo `.cmd` dentro de la misma carpeta de accesos que invoque este script.
+
 ## Comprobado y no comprobado
 
 Observado el 2026-10-12 con Claude Code 2.1.296 en Windows, en carpetas de prueba sintéticas y sesiones no interactivas:
@@ -45,5 +64,7 @@ Observado el 2026-10-12 con Claude Code 2.1.296 en Windows, en carpetas de prueb
 - Con la regla de pausa, crear un archivo y editar otro fueron rechazados y los archivos no cambiaron; la lectura siguió funcionando.
 
 En un proyecto real abierto con la extensión de VS Code 2.1.296, las reglas de `AGENTS.md` estaban cargadas, pero `/memory` no las listó. Para comprobar la carga, preguntar en una sesión nueva por el contenido de las reglas pidiendo que no se lea ningún archivo.
+
+`accesos_directos.ps1`: analizador estático sin hallazgos y ejecución en Windows PowerShell 5.1 y PowerShell 7 sobre carpetas sintéticas, incluidos nombres con acentos, nombres repetidos, retiro de accesos obsoletos y conservación de accesos ajenos. La primera ejecución real mostró un fallo, ya corregido: con un destino escrito como `carpeta\.` los accesos se creaban y se retiraban en la misma pasada. No se probó abrir VS Code haciendo doble clic en un acceso.
 
 No observado: los seis comandos ejecutados de principio a fin en una sesión interactiva sobre un proyecto real. El instalador tiene seis pruebas automáticas en `pruebas/`, incluida la comprobación de que todas las rutas escritas en los comandos existen.
