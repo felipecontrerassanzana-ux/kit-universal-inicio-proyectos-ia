@@ -45,7 +45,7 @@ Regla de uso con este adaptador: todo proyecto, nuevo o antiguo, tiene un acceso
 [accesos_directos.ps1](accesos_directos.ps1) los crea en Windows:
 
 ```text
-.ccesos_directos.ps1 -Raices 'RUTA_CONTENEDORA_1','RUTA_CONTENEDORA_2' -Excluir 'NOMBRE_A_OMITIR'
+.\accesos_directos.ps1 -Raices 'RUTA_CONTENEDORA_1','RUTA_CONTENEDORA_2' -Excluir 'NOMBRE_A_OMITIR'
 ```
 
 - Toma cada subcarpeta de las rutas contenedoras como un proyecto. Omite las que empiezan con punto o guion bajo y las que coincidan con `-Excluir`, que admite comodines.
