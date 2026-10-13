@@ -1,11 +1,11 @@
 ---
 name: kit-recibir
-description: Recibe en Claude Code un proyecto del kit que hasta ahora condujo otra aplicación de IA, en el lugar y sin copiarlo.
+description: Recibe en Claude Code un proyecto que hasta ahora condujo otra aplicación de IA, en el lugar y sin copiarlo.
 disable-model-invocation: true
 ---
 <!-- kit-universal:adaptador-claude-code -->
 
-Encargo: recepción, en la carpeta de trabajo actual, de un proyecto que ya sigue el kit y que conducía otra aplicación de IA. No es retoma de negocio ni implementación.
+Encargo: recepción, en la carpeta de trabajo actual, de un proyecto con entrada y reglas propias que conducía otra aplicación de IA, siga o no el kit. No es retoma de negocio ni implementación.
 Kit de referencia, solo lectura: `{{RUTA_DEL_KIT}}`
 
 Hasta el paso 4 trabaja en solo lectura.
