@@ -272,7 +272,11 @@ def construir_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     for flujo in (sys.stdout, sys.stderr):
         if hasattr(flujo, "reconfigure"):
-            flujo.reconfigure(errors="backslashreplace")
+            # Con la salida redirigida, Windows usa la página de códigos local y daña los acentos.
+            if not flujo.isatty() and not os.environ.get("PYTHONIOENCODING"):
+                flujo.reconfigure(encoding="utf-8", errors="backslashreplace")
+            else:
+                flujo.reconfigure(errors="backslashreplace")
     args = construir_parser().parse_args(argv)
     try:
         return args.funcion(args)

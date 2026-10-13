@@ -10,6 +10,7 @@ Requiere Python 3.9 o posterior; no usa dependencias externas.
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -77,7 +78,11 @@ def main(argv: list[str] | None = None) -> int:
 
     for flujo in (sys.stdout, sys.stderr):
         if hasattr(flujo, "reconfigure"):
-            flujo.reconfigure(errors="backslashreplace")
+            # Con la salida redirigida, Windows usa la página de códigos local y daña los acentos.
+            if not flujo.isatty() and not os.environ.get("PYTHONIOENCODING"):
+                flujo.reconfigure(encoding="utf-8", errors="backslashreplace")
+            else:
+                flujo.reconfigure(errors="backslashreplace")
     destino = Path(args.destino).expanduser().resolve()
     if args.desinstalar:
         return desinstalar(destino, args.simular)

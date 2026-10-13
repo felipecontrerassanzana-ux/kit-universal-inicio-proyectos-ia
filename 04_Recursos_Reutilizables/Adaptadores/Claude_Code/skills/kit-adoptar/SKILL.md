@@ -11,7 +11,7 @@ Kit de referencia, solo lectura: `{{RUTA_DEL_KIT}}`
 Contexto aportado por el usuario (vacío si no lo indicó): $ARGUMENTS
 
 1. Determina la situación y dila: (a) el proyecto no tiene entrada, reglas ni memoria persistente; (b) las tiene, pero propias y sin referencia al kit; (c) declara una versión del kit anterior a la de `{{RUTA_DEL_KIT}}/README.md`.
-2. Revisa en solo lectura lo que existe: entrada, reglas, memoria, decisiones, README e historial de Git. No leas ni inventaríes entornos virtuales, perfiles de navegador, dependencias instaladas ni datos de ejecución.
+2. Revisa en solo lectura lo que existe: entrada, reglas, memoria, decisiones, README e historial de Git. No leas ni inventaríes entornos virtuales, perfiles de navegador, dependencias instaladas ni datos de ejecución. No ejecutes scripts ni pruebas del proyecto sin preguntar antes.
 3. Lee los componentes 04 y 05 de `{{RUTA_DEL_KIT}}/01_Inicio_Universal/`. En el caso (c), lee además en `{{RUTA_DEL_KIT}}/CHANGELOG.md` las entradas entre la versión declarada y la vigente.
 4. Presenta la propuesta en el chat, sin escribir todavía:
    - Caso (a): el contenido de `INICIO_PROYECTO.md`, `AGENTS.md` (plantilla breve `{{RUTA_DEL_KIT}}/04_Recursos_Reutilizables/Plantillas/11_AGENTS_BREVE.md`) y la memoria persistente. Marca qué proviene de archivos y qué solo de lo que el usuario contó; lo que no se sepa queda como pendiente, no se inventa.

@@ -760,3 +760,15 @@ Contraste de la plantilla breve con el componente 05: cada regla de «Reglas obl
 Comprobación: seis pruebas del instalador, incluida la existencia de todas las rutas que escribe; seis comandos instalados en el equipo; enlaces locales de toda la documentación sin roturas. Observación directa de carga de `AGENTS.md`, de importación desde `CLAUDE.md` y del rechazo de escritura con la regla de pausa, en Claude Code 2.1.296 sobre carpetas sintéticas.
 
 Límites: los comandos no se ejecutaron en sesión interactiva sobre un proyecto real. La regla de pausa no cubre scripts que escriben por su cuenta ni otras aplicaciones. Kit 2.5.27; Migración 1.2.2 y criterios 0.5 sin cambio. Estado: preparado y comprobado localmente; integración a indicación humana.
+
+### Primer caso observado de MK-046 · 2026-10-12
+
+`/kit-recibir` ejecutado por el responsable humano en una sesión interactiva nueva sobre un proyecto real de 28 archivos. Resultado contrastado, no solo declarado: el proyecto quedó idéntico por tamaño y SHA-256 a su inventario previo.
+
+| Observado | Causa en el kit | Corrección |
+|---|---|---|
+| La sesión ejecutó el verificador del proyecto durante la recepción de solo lectura | El comando no lo prohibía; la regla estaba solo en el módulo de migración | `/kit-recibir` y `/kit-adoptar` exigen leer el script, declarar qué lee y escribe, y preguntar antes de ejecutarlo |
+| El proyecto condicionaba el cambio de proveedor a un requisito propio; la sesión lo advirtió y preguntó | El paso final mandaba registrar el cambio de conducción sin condiciones | El registro de conducción depende de las reglas del proyecto; en un proyecto detenido se propone recepción documental sin rol |
+| Acentos dañados al capturar la salida de la herramienta de inventario desde otra consola | Con la salida redirigida, Python usaba la página de códigos local | Salida UTF-8 cuando está redirigida, salvo configuración explícita del entorno |
+
+Lo que sí funcionó sin cambios: lectura completa, citas con archivo y sección, detección del estado detenido y de contradicciones, declaración de límites y espera de aceptación antes de escribir. Límite: un caso, con un proyecto pequeño; no acredita el comando en proyectos grandes ni con trabajo activo.
