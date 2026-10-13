@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-10-13 — MK-051 · casos reales, roadmap y ajustes de comandos, sin cambio metodológico
+
+El mantenimiento suma una base de casos reales y un roadmap de mejoras pendientes con su evidencia. `/kit-adoptar` cubre el proyecto sin versión declarada y busca reglas de primera recepción que quedaron como permanentes. `/kit-recibir`, `/kit-pausar` y `/kit-retomar` cuidan que el estado del proyecto conste en los archivos que se cargan en cada sesión. Versión 2.5.27 sin cambio.
+
 ## 2026-10-13 — MK-050 · horas por proyecto, sin cambio metodológico
 
 El adaptador de Claude Code suma `tiempo_por_proyecto.py`, que calcula el tiempo de trabajo con actividad por proyecto a partir de los registros de sesión de la aplicación, sin anotaciones manuales. `/kit-cierre` añade una línea por sesión a una bitácora del proyecto con lo hecho. Solo lee horas y carpetas, no el contenido de las conversaciones. Versión 2.5.27 sin cambio.

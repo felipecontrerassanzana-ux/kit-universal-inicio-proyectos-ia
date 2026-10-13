@@ -11,8 +11,9 @@
 - Hecho en MK-049: comando `/kit-revisar`, a propuesta de Felipe. La recepción lee lo mínimo para no romper nada; para conducir hace falta leer completo lo vigente y dejarlo escrito. El comando lo hace por partes, escribe una revisión en el proyecto y no corrige ni reescribe la memoria. Aún no observado en uso.
 - Tercer y cuarto caso real, 2026-10-13: recepción de un proyecto pausado de 351 archivos sin versión del kit, y retoma de otro. Hallazgo del primero: los dos archivos de entrada no mencionaban la pausa, que constaba solo en memoria y README. Hallazgo repetido del segundo: cada cambio de estado obliga a editar una docena de documentos porque el proyecto repite su estado en todos.
 - Hecho en MK-050, a pedido de Felipe, que quiere saber cuántas horas dedica a cada proyecto: `tiempo_por_proyecto.py` calcula el tiempo activo por proyecto desde los registros de sesión de Claude Code, y `/kit-cierre` anota cada sesión en una bitácora del proyecto. Las rutas de su equipo quedan fuera del kit, en un `.cmd` de su carpeta de accesos. Estimar cuánto tomará un proyecto nuevo requiere acumular historia; no hay base todavía.
-- Pendientes, a decidir con más casos: separar del núcleo el contenido que trata de traspasos; recortar el módulo de migración; evitar que cada adopción agregue secciones al `AGENTS.md` de un proyecto. Siguiente caso propuesto: recibir PhoenixMultiAgentMethodology.
-- Lectura para retomar: este corte, CONTRIBUTING y el adaptador de Claude Code. Los apartados siguientes son históricos y conservan sus identificadores.
+- Hecho en MK-051, a pedido de Felipe: los casos reales quedan registrados en [CASOS_DE_TRASPASO.md](CASOS_DE_TRASPASO.md) y las mejoras pendientes en [ROADMAP_KIT.md](ROADMAP_KIT.md); hasta ahora estaban repartidas entre este corte, el registro y las conversaciones. Tres mejoras de comandos aplicadas en la misma unidad: adopción sin versión declarada, búsqueda de reglas de primera recepción y estado en los archivos que se cargan en cada sesión.
+- Pendientes: los del roadmap. Siguiente caso propuesto: recibir PhoenixMultiAgentMethodology.
+- Lectura para retomar: este corte, el roadmap, los casos reales, CONTRIBUTING y el adaptador de Claude Code. Los apartados siguientes son históricos y conservan sus identificadores.
 
 ## Cortes anteriores — 2026-10-12 · MK-043 a MK-046 (histórico)
 

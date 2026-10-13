@@ -224,6 +224,10 @@ Los módulos se aplican con un [acuerdo común de alcance y aceptación](03_Modu
 
 [Relevo de mantenimiento MK-042](Mantenimiento/RELEVO_MANTENIMIENTO_KIT.md): conducción por Claude, revisión externa propuesta con OpenCode/Big Pickle y orquestación humana. Es una entrada de mantenimiento, no una norma universal ni recepción acreditada.
 
+[Roadmap del kit](Mantenimiento/ROADMAP_KIT.md): mejoras propuestas y todavía no aplicadas, con su evidencia y prioridad.
+
+[Casos reales](Mantenimiento/CASOS_DE_TRASPASO.md): qué funcionó y qué falló cada vez que un comando se usó sobre un proyecto; registro interno, no distribuible.
+
 [Registro de mejoras](Mantenimiento/REGISTRO_MEJORAS_KIT.md): criterios generalizables, estado de integración y comprobaciones; no transfiere decisiones ni permisos entre proyectos.
 
 ## Migración entre aplicaciones de IA

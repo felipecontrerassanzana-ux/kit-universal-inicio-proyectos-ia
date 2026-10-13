@@ -45,6 +45,10 @@ Integrar una versión en la rama principal antes de adoptarla en un proyecto usu
 
 Usar [REGISTRO_MEJORAS_KIT.md](Mantenimiento/REGISTRO_MEJORAS_KIT.md) para relacionar problema, regla existente, brecha, propuesta, archivos y comprobación. Conservar estados y fundamentos. Separar preparación local, integración y publicación; la adopción en cada proyecto requiere su propio alcance y autorización.
 
+## Casos y roadmap
+
+Cada uso de un comando sobre un proyecto real se anota en [casos reales](Mantenimiento/CASOS_DE_TRASPASO.md) cuando ocurre: contexto, qué funcionó, qué falló y qué cambió en el kit. Una mejora propuesta y no aplicada se anota en el [roadmap](Mantenimiento/ROADMAP_KIT.md) con el caso que la sostiene, y sale de ahí cuando se aplica o se descarta. No dejar una mejora propuesta solo en una conversación.
+
 ## Memoria de mantenimiento
 
 Consultar [MEMORIA_PERSISTENTE_KIT.md](Mantenimiento/MEMORIA_PERSISTENTE_KIT.md) al retomar mantenimiento y contrastar su corte con los archivos y Git reales. Actualizarla ante cambios materiales, autorizaciones, publicación, pausa o cierre de unidad; no por cada edición menor. El registro de mejoras conserva fundamentos y comprobaciones, el changelog la evolución de versiones y la memoria el estado operativo enlazado. Mantener coherencia sin duplicar estos registros ni modificar memorias de proyectos usuarios por adoptar cambios en el kit.

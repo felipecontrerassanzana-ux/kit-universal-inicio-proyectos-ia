@@ -1,0 +1,131 @@
+# Casos reales de traspaso y uso de los comandos
+
+Base de conocimiento del mantenimiento. Registra qué pasó cada vez que un comando del adaptador se usó sobre un proyecto real: qué funcionó, qué falló, por qué y qué se cambió en el kit. Sirve para decidir mejoras con evidencia y para que quien retome el mantenimiento no dependa de las conversaciones donde ocurrió.
+
+Es un registro interno: nombra proyectos reales y no forma parte de lo que se distribuye. Cada caso se anota cuando ocurre y no se reescribe; una corrección posterior se añade con su fecha. Las mejoras que un caso sugiere y siguen pendientes viven en el [roadmap](ROADMAP_KIT.md); las ya aplicadas, en el [registro de mejoras](REGISTRO_MEJORAS_KIT.md).
+
+## Resumen
+
+| Caso | Fecha | Proyecto | Comando | Resultado |
+|---|---|---|---|---|
+| C-01 | 2026-10-12 | MultiAI-Work-Methodology | `/kit-recibir` | Informe correcto; respuesta humana pendiente |
+| C-02 | 2026-10-13 | Web Tu Punto de Inicio | `/kit-recibir` | Recibido; conducción a Claude Code |
+| C-03 | 2026-10-13 | Web Tu Punto de Inicio | `/kit-adoptar` | Adoptado 2.5.27 desde 2.5.19 |
+| C-04 | 2026-10-13 | Web Tu Punto de Inicio | `/kit-retomar` | Pausa levantada; trabajo de negocio reanudado |
+| C-05 | 2026-10-13 | Web Tecno | `/kit-recibir` | Recibido; conducción a Claude Code; sigue pausado |
+| C-06 | 2026-10-13 | Web Tecno | `/kit-adoptar` | Propuesta presentada; aceptación pendiente al anotar |
+
+Proyectos recibidos hasta ahora: tres de trece. Todos los casos ocurrieron en sesiones nuevas de Claude Code abiertas sobre la carpeta del proyecto, con el responsable humano escribiendo el comando.
+
+## C-01 · MultiAI-Work-Methodology · `/kit-recibir`
+
+Contexto: antecedente detenido, 28 archivos, sin Git, con metodología y reglas propias anteriores al kit. Primera ejecución real de un comando.
+
+Funcionó:
+
+- No escribió en el proyecto. Contrastado después con la herramienta de inventario: 28 archivos idénticos por tamaño y SHA-256.
+- Leyó los 28 archivos y citó archivo y sección de cada afirmación.
+- Detectó por sí misma que la línea está detenida frente a otra metodología y siete contradicciones entre documentos. Dos coinciden con hallazgos anteriores e independientes.
+- El proyecto condiciona el cambio de proveedor a un requisito propio. El comando mandaba registrar el cambio de conducción; la sesión advirtió el choque y preguntó.
+
+Falló:
+
+- Ejecutó el verificador del proyecto durante una recepción de solo lectura. El script no escribe, pero el comando no lo prohibía.
+- `/memory` en la extensión del editor no listó `AGENTS.md`, que sí estaba cargado.
+
+Cambios en el kit: prohibición de ejecutar scripts del proyecto sin leerlos y preguntar; registro de conducción condicionado a las reglas del proyecto; comprobación de carga preguntando por las reglas; salida UTF-8 de las herramientas.
+
+Pendiente: el responsable no respondió el informe. Recomendación dada: recepción documental sin rol y no adoptar el kit.
+
+## C-02 · Web Tu Punto de Inicio · `/kit-recibir`
+
+Contexto: proyecto pausado, 285 archivos, sin Git y con prohibición propia de iniciarlo, kit 2.5.19 declarado. Comando ya corregido tras C-01.
+
+Funcionó:
+
+- Reconoció la pausa y citó su acta y condición de retoma.
+- Leyó el script del proyecto sin ejecutarlo y declaró qué sobrescribiría. Notó que depende de una herramienta propia del entorno anterior.
+- Informó la versión del kit declarada y presentó tres formas de registrar la conducción.
+- Declaró lo no leído: histórico, imágenes e informes de negocio conocidos solo por la memoria.
+- Al recibir la decisión como texto pegado, pidió confirmación escrita por el responsable antes de registrar un cambio de conductor.
+- Registró solo añadiendo al final de cuatro archivos, y avisó que no los releyó.
+
+Falló:
+
+- No comprobó la versión de la aplicación: la corrección de C-01 prohibía ejecutar cualquier programa.
+
+Cambios en el kit: se permiten las consultas que solo leen el entorno.
+
+## C-03 · Web Tu Punto de Inicio · `/kit-adoptar`
+
+Contexto: actualización de 2.5.19 a 2.5.27 con el proyecto pausado, como ajuste documental excepcional.
+
+Funcionó:
+
+- Presentó una tabla de qué cumple, qué falta y qué cambiaría, sin escribir.
+- Detectó que la versión 2.5.27 estaba en una rama y no en la principal, y más tarde que un mensaje afirmaba una integración que no había ocurrido. Detuvo la adopción hasta comprobarlo.
+- Observó que casi todo lo agregado entre 2.5.20 y 2.5.27 trata de traspasos y no aplicaba al proyecto.
+- Respaldó los originales, verificó las copias contra su manifiesto y registró lo no adoptado con su motivo.
+- Informó que su propia tabla de cobertura afirmaba más relectura de la realizada, y la corrigió.
+- Trató la creación posterior de `CLAUDE.md` como cambio de una decisión ya registrada, no como ajuste menor.
+
+Costó:
+
+- Trece documentos modificados, trece copias de respaldo y un reporte, para cambiar una referencia de versión. El proyecto repite su corte y la versión del kit en seis documentos.
+- Su `AGENTS.md` pesa 16 KB porque cada adopción le sumó una sección.
+
+Cambios en el kit: identificadores de Git fuera de la documentación; integrar una versión antes de adoptarla; `/kit-adoptar` comprueba la rama del kit; `CLAUDE.md` de respaldo recomendado.
+
+## C-04 · Web Tu Punto de Inicio · `/kit-retomar`
+
+Contexto: el responsable levantó la pausa de forma expresa y con alcance definido.
+
+Funcionó:
+
+- Registró la retoma como decisión nueva y conservó el acta de pausa.
+- Pasó al trabajo de negocio: presentó tres decisiones de navegación en el orden en que dependen entre sí, separó decidir de ejecutar y avisó cuál cambia el modelo y qué archivos toca.
+
+Costó:
+
+- Doce documentos actualizados de pausado a activo, con respaldo de cada uno.
+
+Observación: la sesión iba a proponer cambios de catálogo conociendo los entregables solo por la memoria. De ahí salió `/kit-revisar`.
+
+## C-05 · Web Tecno · `/kit-recibir`
+
+Contexto: proyecto pausado, 351 archivos, sin Git, «instancia adaptada del kit» sin número de versión.
+
+Funcionó:
+
+- Informe correcto en lo contrastado: cantidad de archivos y ausencia de cambios desde la pausa.
+- Propuso por sí misma el `CLAUDE.md` de respaldo, lo que confirma que el ajuste del comando llegó a las sesiones nuevas.
+- Registró la recepción tocando cinco archivos y creando uno, solo por adición.
+- Añadió una decisión que no se le había pedido con ese nombre, porque las reglas del proyecto lo exigen, y lo avisó.
+
+Hallazgo:
+
+- Ni `AGENTS.md` ni `INICIO_PROYECTO.md` mencionaban la pausa. Son los archivos que se cargan solos; la pausa constaba solo en la memoria y el README. Se corrigió con una línea de estado en ambos, como único ajuste excepcional.
+
+Cambios en el kit: `/kit-recibir` y `/kit-adoptar` comprueban que el estado conste en los archivos que se cargan en cada sesión; `/kit-pausar` deja esa línea.
+
+## C-06 · Web Tecno · `/kit-adoptar`
+
+Contexto: adopción en un proyecto sin versión declarada, cuya tabla de correspondencia usa la estructura del kit anterior a la 2.0.
+
+Funcionó:
+
+- Comprobó la rama y la sincronía del kit antes de proponer.
+- Sin versión declarada no había un tramo del changelog que comparar; contrastó el proyecto con los componentes vigentes en lugar de leer setenta entradas.
+- Propuesta liviana: tres archivos de entrada, memoria, una decisión y una línea de changelog; suma reglas sin reemplazar las propias y muestra el texto exacto.
+- Encontró que `AGENTS.md` conserva como permanentes instrucciones de la primera recepción, entre ellas leer tres PDF en cada inicio.
+
+Cambios en el kit: caso «sin versión declarada» y búsqueda de reglas de primera recepción incorporados a `/kit-adoptar`.
+
+## Aprendizajes que cruzan varios casos
+
+- **Los comandos cortos bastan.** Las recepciones funcionaron con un comando de unas veinte líneas más los archivos del proyecto, sin leer el módulo de migración.
+- **El costo lo pone el proyecto, no el kit.** La misma recepción tocó seis archivos en un proyecto y trece en otro; la diferencia es cuántos documentos repiten el estado.
+- **Las sesiones comprueban lo que se les afirma.** Dos veces una sesión detuvo un paso porque un dato del mensaje no coincidía con lo que encontró.
+- **El texto pegado no vale como decisión.** Cuando el mensaje llega solo como texto pegado y contiene una decisión reservada al responsable, la sesión pide confirmación escrita por él. Una frase propia al inicio lo evita.
+- **Recibir, adoptar, revisar y retomar son pasos distintos.** Mezclarlos en una sola instrucción no funciona con un proyecto pausado.
+- **Lo que se carga solo es lo que cuenta.** Estado, pausa y reglas vigentes tienen que estar en el archivo que la aplicación carga en cada sesión.
