@@ -1,6 +1,20 @@
 # Memoria persistente del mantenimiento del kit
 
-## Corte vigente — 2026-10-13 · MK-047 a MK-057
+## Corte vigente — 2026-10-13
+
+- Versión: kit 2.6.0, módulo de migración 1.3.0 y perfiles de aplicación 0.6, integrados en la rama principal. Qué commit o solicitud de revisión corresponde a cada cosa se consulta en Git.
+- Conducción: Claude, desde Claude Code en el equipo de Felipe, con acceso comprobado a archivos, Git y GitHub. Felipe es la autoridad humana. Codex y OpenCode no participan.
+- Permisos vigentes: Felipe autorizó expresamente a Claude a hacer los cambios necesarios en el kit e integrarlos en la rama principal. No cubre escribir en proyectos usuarios desde el mantenimiento del kit: cada proyecto se trabaja en su propia sesión y con sus reglas.
+- Decisiones vigentes de Felipe, del 2026-10-13: el kit sigue sirviendo para pegar en un chat que no lee archivos, con un solo bloque de reglas; el estado de un proyecto va en una línea de su archivo de reglas y en su memoria; no se prevé un traspaso con copia, y esa parte del módulo de migración queda en un anexo; los datos del proyecto de origen en el núcleo de Windows se dejan hasta que haya distribución. El mantenimiento del kit adoptó la 2.6.0, con la versión de su línea de estado referida al README.
+- Qué se sabe por uso real: nueve casos, en [casos reales](CASOS_DE_TRASPASO.md). Observados `/kit-recibir`, `/kit-adoptar`, `/kit-retomar` y `/kit-revisar`. No observados: `/kit-iniciar`, `/kit-pausar`, la bitácora de `/kit-cierre`, la versión 2.6.0 en un proyecto usuario y el inventario según Git dentro de un comando.
+- Casos abiertos: ninguno de los tres que había. Contrastado en solo lectura el 2026-10-13: MultiAI registró la recepción aceptada y el cambio de conducción como excepción expresa a su regla, y sigue como antecedente; Web Tecno adoptó la 2.5.27 con su decisión WEB-D-041, sigue pausado y tiene su revisión integral; Web Tu Punto de Inicio tiene su `CLAUDE.md` de respaldo y comprobó la versión de la línea de comandos. Queda sin observar en Tu Punto la carga de reglas con el respaldo presente y la versión de la extensión del editor. Los tres declaran 2.5.27 o ninguna: ninguno ha adoptado la 2.6.0.
+- Fuera del repositorio, en el equipo de Felipe: los comandos instalados en su carpeta personal de Claude Code; en `Proyectos IA` del escritorio, los accesos directos, `Actualizar accesos.cmd` y `Horas por proyecto.cmd`; los respaldos anteriores a Git, archivados en `Documents/Proyectos IA/_Archivo/KitUniversalInicioProyectosIA_Historico`.
+- Qué sigue: recibir PhoenixChapterManager en su ventana, que será la primera prueba del inventario según Git; después PhoenixMultiAgentMethodology, de cuya recepción depende lo que Felipe decida sobre la línea de MultiAI. Los proyectos que declaran 2.5.27 pueden adoptar la 2.6.0 con `/kit-adoptar`, que solo exige añadir la línea de estado. Lo demás, en el [roadmap](ROADMAP_KIT.md).
+- Lectura para retomar: este corte, el roadmap y el resumen de los casos reales. Para el porqué: [continuidad](CONTINUIDAD_2026-10-13.md), [revisión integral](REVISION_INTEGRAL_2026-10-13.md) y el apartado siguiente.
+
+## Unidades del 2026-10-13 · MK-047 a MK-057 (histórico)
+
+Corte vigente tal como estaba el 2026-10-13 antes de reducirlo, por decisión de Felipe al adoptar la 2.6.0 en el mantenimiento. Sus viñetas se conservan sin cambios; las de versión, casos observados, casos abiertos, pendientes y lectura quedaron sustituidas por el corte de arriba.
 
 - Versión: kit 2.6.0, módulo de migración 1.3.0 y perfiles de aplicación 0.6. Felipe indicó integrarla el 2026-10-13 después de verla. La versión anterior fue 2.5.27, con Migración 1.2.2 y criterios 0.5. Qué commit o solicitud de revisión corresponde a cada cosa se consulta en Git; desde este corte la memoria no copia esos identificadores.
 - Conducción: Claude, desde Claude Code en el equipo de Felipe, con acceso comprobado a archivos, Git y GitHub. Felipe es la autoridad humana. Codex y OpenCode no participan en este corte.

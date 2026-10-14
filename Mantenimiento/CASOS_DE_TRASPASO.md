@@ -8,14 +8,15 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 
 | Caso | Fecha | Proyecto | Comando | Resultado |
 |---|---|---|---|---|
-| C-01 | 2026-10-12 | MultiAI-Work-Methodology | `/kit-recibir` | Informe correcto; respuesta humana pendiente |
+| C-01 | 2026-10-12 | MultiAI-Work-Methodology | `/kit-recibir` | Informe correcto; aceptado el 2026-10-13, conducción a Claude Code por excepción |
 | C-02 | 2026-10-13 | Web Tu Punto de Inicio | `/kit-recibir` | Recibido; conducción a Claude Code |
 | C-03 | 2026-10-13 | Web Tu Punto de Inicio | `/kit-adoptar` | Adoptado 2.5.27 desde 2.5.19 |
 | C-04 | 2026-10-13 | Web Tu Punto de Inicio | `/kit-retomar` | Pausa levantada; trabajo de negocio reanudado |
 | C-05 | 2026-10-13 | Web Tecno | `/kit-recibir` | Recibido; conducción a Claude Code; sigue pausado |
-| C-06 | 2026-10-13 | Web Tecno | `/kit-adoptar` | Propuesta presentada; aceptación pendiente al anotar |
+| C-06 | 2026-10-13 | Web Tecno | `/kit-adoptar` | Adoptado 2.5.27 el mismo día; sigue pausado |
 | C-07 | 2026-10-13 | Kit Universal, este repositorio | `/kit-revisar` | Revisión escrita; siete preguntas respondidas el mismo día |
 | C-08 | 2026-10-13 | Kit Universal, este repositorio | `/kit-adoptar` | Adoptado 2.6.0 en su propio mantenimiento |
+| C-09 | 2026-10-13 | Web Tecno | `/kit-revisar` | Revisión concluida durante la pausa, como excepción autorizada |
 
 Proyectos recibidos hasta ahora: tres de trece. Todos los casos ocurrieron en sesiones nuevas de Claude Code abiertas sobre la carpeta del proyecto, con el responsable humano escribiendo el comando.
 
@@ -38,6 +39,8 @@ Falló:
 Cambios en el kit: prohibición de ejecutar scripts del proyecto sin leerlos y preguntar; registro de conducción condicionado a las reglas del proyecto; comprobación de carga preguntando por las reglas; salida UTF-8 de las herramientas.
 
 Pendiente: el responsable no respondió el informe. Recomendación dada: recepción documental sin rol y no adoptar el kit.
+
+Seguimiento del 2026-10-13, contrastado en solo lectura en la memoria del proyecto: el responsable aceptó el informe y decidió distinto de lo recomendado. La conducción pasó a Claude Code, registrada como excepción expresa al requisito propio del proyecto para cambiar de proveedor, sin modificar esa regla. La línea sigue como antecedente y su destino depende de una decisión pendiente frente a otra metodología. Se registró solo por adición en la memoria, sin `CLAUDE.md`. La entrada avisa de un efecto que el comando no prevé: al escribir en la memoria cambia su huella, y el verificador del proyecto la señalará como fuente cambiada porque el paquete de traspaso no se regeneró. Las contradicciones detectadas en la recepción quedaron listadas como pendientes del proyecto.
 
 ## C-02 · Web Tu Punto de Inicio · `/kit-recibir`
 
@@ -77,6 +80,8 @@ Costó:
 - Su `AGENTS.md` pesa 16 KB porque cada adopción le sumó una sección.
 
 Cambios en el kit: identificadores de Git fuera de la documentación; integrar una versión antes de adoptarla; `/kit-adoptar` comprueba la rama del kit; `CLAUDE.md` de respaldo recomendado.
+
+Seguimiento del 2026-10-13, contrastado en solo lectura: el proyecto tiene su `CLAUDE.md` de respaldo, de una línea, creado como ajuste de la decisión de adopción, y comprobó la versión de la línea de comandos. Declara que no observó la carga de reglas con el respaldo presente ni comprobó la versión de la extensión del editor. Su archivo de reglas conserva la sección de controles de esa adopción: es el caso que la fusión de secciones de la 2.6.0 debe resolver cuando la adopte.
 
 ## C-04 · Web Tu Punto de Inicio · `/kit-retomar`
 
@@ -122,6 +127,8 @@ Funcionó:
 - Encontró que `AGENTS.md` conserva como permanentes instrucciones de la primera recepción, entre ellas leer tres PDF en cada inicio.
 
 Cambios en el kit: caso «sin versión declarada» y búsqueda de reglas de primera recepción incorporados a `/kit-adoptar`.
+
+Seguimiento del 2026-10-13, contrastado en solo lectura: el responsable aceptó la propuesta con sus dos recomendaciones, como ajuste documental excepcional durante la pausa, y quedó registrada como decisión WEB-D-041. Las reglas del kit se sumaron a las propias sin reemplazarlas; los pasos de la primera recepción quedaron situados como tales; no se reestructuró la memoria ni se adoptaron módulos. El proyecto sigue pausado.
 
 ## C-07 · Kit Universal · `/kit-revisar`
 
@@ -170,6 +177,21 @@ Hallazgo:
 Límite: es el mismo repositorio que define la regla, con el mismo mantenedor; no prueba que una sesión ajena al kit adopte bien la 2.6.0 desde 2.5.27.
 
 Cambios en el kit: ninguno en el núcleo ni en el comando.
+
+## C-09 · Web Tecno · `/kit-revisar`
+
+Contexto: proyecto pausado de 352 archivos, sin Git, recién recibido y adoptado. Segundo uso real del comando y primero sobre un proyecto usuario. Anotado desde el mantenimiento leyendo solo la cabecera, la tabla de cobertura y los títulos de la revisión, y su enlace en la memoria del proyecto; el contenido de sus hallazgos no se leyó aquí.
+
+Funcionó, según lo que el documento declara:
+
+- Pidió y registró la autorización de la revisión como excepción a la pausa, sin retomar el proyecto.
+- Clasificó el inventario en vigentes, históricos, sustituidos y binarios, y dividió la lectura en seis partes que figuran concluidas.
+- Declaró sus límites: cuatro archivos de datos leídos solo en estructura, y la maqueta sin revisión visual en navegador ni pruebas con usuarios.
+- No corrigió nada y dejó en la memoria un enlace fechado.
+
+Observación: la revisión pesa 49 KB y la memoria del proyecto, 118 KB. En un proyecto de ese tamaño el documento de revisión se vuelve otro texto largo que una sesión futura tendrá que leer.
+
+Cambios en el kit: ninguno.
 
 ## Aprendizajes que cruzan varios casos
 
