@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-10-14 — referencias de versión conciliadas, sin cambio metodológico
+
+Cuatro cabeceras seguían citando la versión 2.6.0 tras integrar la 2.7.0: el README del módulo de migración, su anexo, el iniciador de traspaso y los perfiles de aplicación. Pasan a 2.7.0. CONTRIBUTING añade como comprobación de cierre de versión buscar el número anterior en todo lo vigente. Las ramas ya integradas se retiraron de GitHub y del equipo local. Versión 2.7.0 sin cambio.
+
 ## 2026-10-14 — v2.7.0 — nivel de modelo según la tarea
 
 Qué cambia. El componente 05 suma la sección «Nivel de modelo según la tarea», con tres niveles sin nombres de producto: el más capaz para leer un proyecto entero y decidir, el intermedio para procedimientos acotados y para cerrar una sesión, el rápido para consultar. El bloque de reglas y la plantilla breve suman una regla: la IA dice qué nivel conviene solo si el modelo en uso es de otro, pregunta si se cambia y no cambia por su cuenta; al terminar sugiere el del paso siguiente. El adaptador de Claude Code suma `MODELOS.md`, la única tabla con nombres de modelos y cómo cambiarlos, y cada comando declara su nivel. El manual suma una sección de recomendaciones con la tabla por tarea y tres hábitos para ahorrar sesiones; el README la enlaza en una línea. El README y el manual se reescribieron en prosa clara y con sus secciones ordenadas, sin cambiar ninguna otra regla.
