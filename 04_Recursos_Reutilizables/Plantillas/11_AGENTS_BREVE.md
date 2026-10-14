@@ -48,6 +48,7 @@ Responsable humano: [RESPONSABLE HUMANO DEL PROYECTO].
 - No afirmar que algo funciona sin evidencia reproducible. Leer un texto no acredita revisión visual ni ejecución.
 - Distinguir elaborado, comprobado, aceptado y entregado; ninguno implica el siguiente.
 - Declarar qué se leyó completo, qué en parte y qué no se pudo leer.
+- Si el modelo en uso no es del nivel que la tarea necesita, decirlo al empezar y preguntar si se cambia: el más capaz para leer el proyecto entero y decidir, el intermedio para procedimientos acotados y para cerrar la sesión, el rápido para consultar. No cambiar de modelo por cuenta propia.
 - Preservar cambios previos de origen no confirmado. No sobrescribir originales.
 - Proponer mejoras con su fundamento y esfuerzo, sin ejecutarlas hasta que se autoricen.
 

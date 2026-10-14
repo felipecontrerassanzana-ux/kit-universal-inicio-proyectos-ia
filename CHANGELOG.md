@@ -1,5 +1,13 @@
 # Cambios del kit
 
+## 2026-10-14 — v2.7.0 — nivel de modelo según la tarea
+
+Qué cambia. El componente 05 suma la sección «Nivel de modelo según la tarea», con tres niveles sin nombres de producto: el más capaz para leer un proyecto entero y decidir, el intermedio para procedimientos acotados y para cerrar una sesión, el rápido para consultar. El bloque de reglas y la plantilla breve suman una regla: la IA dice qué nivel conviene solo si el modelo en uso es de otro, pregunta si se cambia y no cambia por su cuenta; al terminar sugiere el del paso siguiente. El adaptador de Claude Code suma `MODELOS.md`, la única tabla con nombres de modelos y cómo cambiarlos, y cada comando declara su nivel. El manual suma una sección de recomendaciones con la tabla por tarea y tres hábitos para ahorrar sesiones; el README la enlaza en una línea. El README y el manual se reescribieron en prosa clara y con sus secciones ordenadas, sin cambiar ninguna otra regla.
+
+Qué hace un proyecto que la adopta. Si usa la plantilla breve, sumar su línea nueva; si usa el bloque completo, actualizarlo. Nada más.
+
+Cómo se comprobó y límites. Documentación oficial de Claude Code consultada el 2026-10-14. Una recepción de prueba con el modelo intermedio, caso C-10, que llevó la recepción al nivel más capaz. Enlaces locales y pruebas del adaptador y del inventario. No observado: los comandos con su aviso de nivel en una sesión real. Autoría: Claude, por indicación humana.
+
 ## 2026-10-13 — MK-057 · el mantenimiento del kit adopta la 2.6.0, sin cambio metodológico
 
 Las reglas de mantenimiento del repositorio llevan línea de estado, nombran el bloque de reglas del componente 05 y dejan de exigir en cada sesión las lecturas de la primera. No cambia nada para los proyectos usuarios. Versión 2.6.0 sin cambio.

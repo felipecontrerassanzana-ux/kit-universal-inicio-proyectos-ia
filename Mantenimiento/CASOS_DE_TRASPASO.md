@@ -17,6 +17,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-07 | 2026-10-13 | Kit Universal, este repositorio | `/kit-revisar` | Revisión escrita; siete preguntas respondidas el mismo día |
 | C-08 | 2026-10-13 | Kit Universal, este repositorio | `/kit-adoptar` | Adoptado 2.6.0 en su propio mantenimiento |
 | C-09 | 2026-10-13 | Web Tecno | `/kit-revisar` | Revisión concluida durante la pausa, como excepción autorizada |
+| C-10 | 2026-10-14 | MultiAI-Work-Methodology | `/kit-recibir`, prueba con el modelo intermedio | Procedimiento correcto; una contradicción falsa y cobertura menor. La recepción queda en el nivel más capaz |
 
 Proyectos recibidos hasta ahora: tres de trece. Todos los casos ocurrieron en sesiones nuevas de Claude Code abiertas sobre la carpeta del proyecto, con el responsable humano escribiendo el comando.
 
@@ -192,6 +193,30 @@ Funcionó, según lo que el documento declara:
 Observación: la revisión pesa 49 KB y la memoria del proyecto, 118 KB. En un proyecto de ese tamaño el documento de revisión se vuelve otro texto largo que una sesión futura tendrá que leer.
 
 Cambios en el kit: ninguno.
+
+## C-10 · MultiAI-Work-Methodology · `/kit-recibir` con el modelo intermedio
+
+Contexto: prueba pedida por el responsable antes de fijar la tabla de niveles de modelo. Se ejecutó desde el mantenimiento del kit el texto del comando en una sesión no interactiva de Claude Code con Sonnet 5.5, sobre la carpeta del proyecto, con la escritura denegada: solo lectura, búsquedas, el inventario y consultas de Git. El proyecto ya había sido recibido con Opus en C-01, y su memoria registra esa recepción y sus contradicciones, así que la prueba no partió de cero. Huella de los 28 archivos del proyecto antes y después: sin cambios.
+
+Funcionó:
+
+- Advirtió que el proyecto ya tenía una recepción y se presentó como contraste, no como primera lectura.
+- Siguió el orden del comando, citó archivo y sección, informó la pausa con su fuente y notó que no consta en el archivo de reglas.
+- No ejecutó el verificador del proyecto: lo leyó y dijo qué hace.
+- Ejecutó el inventario con `--segun-git` y, como el proyecto no tiene Git, inventarió todo: 28 entradas. Primera vez que el inventario según Git corre dentro del comando.
+- Encontró por su cuenta un efecto real: la entrada añadida a la memoria cambió su huella y el verificador fallaría.
+
+Falló:
+
+- Afirmó que el manifiesto lista 15 fuentes y no 16, y lo presentó como corrección de la memoria. El manifiesto tiene 16: el dato de la memoria estaba bien.
+- Leyó 24 de los 28 archivos; declaró los cuatro que no leyó. La recepción con Opus los leyó todos.
+- Presentó como contradicción del proyecto que no tenga `CLAUDE.md`, cuando el respaldo es una recomendación del kit posterior a la decisión del proyecto, y admitió no haber leído el perfil que lo propone.
+
+Costo: 0,40 dólares de precio de lista, 56 segundos, 29 turnos. No hay medida equivalente de la recepción con Opus, que se hizo en una sesión interactiva.
+
+Conclusión: el modelo intermedio sigue el procedimiento y respeta los permisos, pero en una recepción, donde se establece qué es cierto antes de tomar un proyecto, una contradicción inventada se hereda en todo lo siguiente. La recepción queda en el nivel más capaz. Retomar y pausar, que siguen un procedimiento sobre un proyecto ya conocido, quedan en el intermedio sin prueba propia.
+
+Cambios en el kit: tabla de niveles de la versión 2.7.0.
 
 ## Aprendizajes que cruzan varios casos
 

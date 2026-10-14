@@ -6,6 +6,8 @@ argument-hint: "[foco o límite de la revisión]"
 ---
 <!-- kit-universal:adaptador-claude-code -->
 
+Nivel de modelo: más capaz. Si el modelo de esta sesión es de otro nivel según `{{RUTA_DEL_KIT}}/04_Recursos_Reutilizables/Adaptadores/Claude_Code/MODELOS.md`, dilo en una línea antes de empezar, pregunta si cambio de modelo o sigo, y espera la respuesta. Si ya es de este nivel, no digas nada sobre el modelo.
+
 Encargo: revisión integral del proyecto de la carpeta de trabajo actual, para que quien lo conduce tenga una visión propia y completa, más allá del corte que leyó al recibirlo. No es una retoma ni una corrección.
 Kit de referencia, solo lectura: `{{RUTA_DEL_KIT}}`
 Foco o límite indicado por el usuario (vacío si no lo indicó): $ARGUMENTS
@@ -25,3 +27,5 @@ Ejecutar este comando autoriza dos escrituras y ninguna otra: crear un documento
    - Qué de la memoria persistente convendría actualizar, como propuesta.
 6. No corrijas nada. No reescribas la memoria persistente, las decisiones ni ningún entregable: los hallazgos son propuestas. En la memoria añade solo una entrada breve y fechada con el enlace a la revisión.
 7. Termina con un resumen en el chat: cobertura, los hallazgos que más afectan al trabajo siguiente y las preguntas. Indica qué correcciones propones y espera la decisión del usuario.
+
+Al terminar: trabajar con lo que el responsable decida sobre la revisión conviene en el nivel intermedio. Sugiérelo en una línea solo si es distinto del nivel en uso; si es el mismo, no digas nada sobre el modelo.

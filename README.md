@@ -6,9 +6,11 @@ El kit ayuda a convertir una idea o una carpeta de antecedentes en un proyecto d
 
 Se puede utilizar en trabajos documentales, investigaciones, evaluación de soluciones, sitios y portales, análisis de procesos e intervenciones técnicas. Cada proyecto selecciona las herramientas que necesita; la metodología no obliga a usar una tecnología, una plataforma ni todos los módulos.
 
-**Versión metodológica: 2.6.0 · Fecha: 2026-10-13 · Repositorio privado.**
+**Versión metodológica: 2.7.0 · Fecha: 2026-10-14 · Repositorio privado.**
 
 [Manual de usuario](MANUAL_USUARIO.md) · [Comenzar un proyecto](00_INICIADOR_PARA_ORQUESTADOR.md) · [Elegir módulos](03_Modulos_Especializados/README.md) · [Ver plantillas](04_Recursos_Reutilizables/Plantillas/README.md) · [Consultar cambios](CHANGELOG.md)
+
+Qué modelo de IA conviene a cada tarea y cómo ahorrar sesiones: [recomendaciones del manual](MANUAL_USUARIO.md#qué-modelo-usar-y-cómo-ahorrar-sesiones).
 
 ## Qué problemas aborda
 
@@ -29,9 +31,11 @@ El resultado depende de aplicar y validar estos métodos en cada proyecto. El ki
 
 ## Elegir el recorrido
 
-Identifica encargo y situación: conversar, revisar/investigar, documentar o ejecutar; proyecto nuevo, existente o coordinación. Conversación no obliga a carpeta ni expediente. Proyecto existente sigue iniciador propio y los componentes 06 y 08 pertinentes, sin recepción nueva. Coordinación delimita universo y permisos por carpeta. El [recorrido común](02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md) relaciona definición, fuentes, selección, autorización, comprobación y continuidad.
+Antes de empezar conviene saber dos cosas: qué se quiere hacer (conversar, revisar o investigar, documentar o ejecutar) y en qué situación se está (un proyecto nuevo, uno existente o varios proyectos que coordinar).
 
-El núcleo y métodos transversales pueden bastar sin módulo especializado. Si falta propósito en recepción nueva, comprobación breve y pregunta antes de lectura extensa; con definición suficiente, completar lectura 01–08 en orden. Las instrucciones aplicables del proyecto se respetan siempre.
+Una conversación no obliga a crear una carpeta ni un expediente. Un proyecto existente se retoma con su propio iniciador y los componentes 06 y 08 que correspondan, sin una recepción nueva. Una coordinación de varios proyectos delimita primero qué proyectos abarca y qué permisos hay en cada carpeta. El [recorrido común](02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md) relaciona estos pasos: definición, fuentes, selección de métodos, autorización, comprobación y continuidad.
+
+Muchas veces el núcleo y los métodos transversales bastan, sin ningún módulo especializado. En una recepción nueva sin propósito declarado, la IA hace una comprobación breve y pregunta antes de leer en extenso; con una definición suficiente, lee los componentes 01 a 08 en orden. Las instrucciones propias del proyecto se respetan siempre.
 
 ## Cómo comenzar un proyecto nuevo
 
@@ -41,14 +45,24 @@ No hace falta leer toda la biblioteca ni copiar todas sus carpetas a un proyecto
 2. **Abre el [iniciador para el orquestador](00_INICIADOR_PARA_ORQUESTADOR.md).** Reemplaza `[RUTA DEL PROYECTO]` y `[RUTA_DEL_KIT]`. Si conoces el propósito, inclúyelo.
 3. **Copia el bloque completo al chat de la IA o pide leer y aplicar el archivo desde su ruta.** Debe respetar las instrucciones del proyecto y leer el núcleo. Si falta propósito, comprobar brevemente y preguntar qué se quiere hacer, para quién y qué resultado se busca primero. Todavía no propone módulos ni carpetas.
 4. **Define el proyecto y revisa el diagnóstico.** Con información suficiente, la IA selecciona los métodos pertinentes y presenta el diagnóstico completo sin escribir. Debe explicar estado real, fuentes, vacíos, riesgos, árbol de carpetas recomendado y primera acción. Resuelve las decisiones que bloqueen el avance.
-5. **Autoriza el alcance siguiente.** La IA instancia la documentación necesaria y aplica los métodos/módulos pertinentes seleccionados. Autorizar documentación no equivale a autorizar instalaciones, publicación o intervención de producción.
-6. **Continúa con trazabilidad y conducción.** La IA comunica resultado, límites y siguiente acción en cada transición; continúa si está autorizada o plantea la decisión mínima necesaria, sin esperar que preguntes qué sigue. Mantén memoria, decisiones, preguntas, roadmap, esquema organizacional y evidencia coherentes con el trabajo real. Pausa/cierre no activan otras fases.
+5. **Autoriza el alcance siguiente.** La IA crea la documentación necesaria y aplica los métodos y módulos seleccionados. Autorizar documentación no equivale a autorizar instalaciones, publicación o intervención de producción.
+6. **Continúa con trazabilidad.** En cada transición, la IA comunica resultado, límites y siguiente acción; continúa si está autorizada o plantea la decisión mínima necesaria, sin esperar que preguntes qué sigue. Memoria, decisiones, preguntas, roadmap, esquema organizacional y evidencia se mantienen coherentes con el trabajo real. Pausar o cerrar no activa otras fases.
 
-Pedir «lee y aplica este iniciador para comenzar» activa el procedimiento, sin tener que copiarlo ni recordar a la IA cada referencia. «Lee este archivo» por sí solo es una consulta. Los campos se completan progresivamente: se preguntan solo los que bloquean el paso. La IA recupera tramos truncados requeridos y declara límites persistentes; véase el [método común](02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md).
+Pedir «lee y aplica este iniciador para comenzar» activa el procedimiento, sin tener que copiarlo ni recordar a la IA cada referencia. «Lee este archivo», por sí solo, es una consulta. Los campos se completan de a poco: la IA pregunta solo lo que bloquea el paso siguiente, recupera los tramos que se le cortaron al leer y declara lo que siga sin poder leer.
+
+Con Claude Code, el [adaptador](04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md) hace lo mismo con un comando: `/kit-iniciar`.
 
 Aquí «orquestador» significa la IA que conduce el trabajo. El kit no exige delegación ni varios agentes.
 
-Desde el inicio, la IA declara capacidades pertinentes, acceso efectivo y permisos por separado, antes de proponer trabajo dependiente. Actualiza solo lo afectado al aparecer necesidades o cambios; no repite inventario ni prueba capacidades ajenas al encargo. Una IA sin acceso directo puede trabajar con material aportado y bloques para guardado humano, declarando persistencia pendiente. El [método común](02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md) distingue extracción textual, revisión visual, generación y operación; disponibilidad no acredita acceso ni autorización.
+Desde el inicio, la IA declara por separado qué herramientas tiene, a qué tiene acceso comprobado y qué está autorizada a hacer, antes de proponer trabajo que dependa de ello. Actualiza solo lo que cambie, sin repetir el inventario ni probar capacidades ajenas al encargo. Una IA sin acceso a los archivos puede trabajar con el material que se le aporta y entregar bloques para que una persona los guarde, declarando que la persistencia queda pendiente. El [método común](02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md) distingue extraer texto, revisar visualmente, generar y operar; que una herramienta exista no acredita acceso ni autorización.
+
+## Conversar antes de ejecutar
+
+Pedir opinión o presentar una idea no autoriza crear archivos ni desarrollar una solución. El kit distingue conversación, investigación de solo lectura, documentación y ejecución; las decisiones requieren acuerdo humano con alcance definido. Las autorizaciones previas persisten y permiten realizar pasos rutinarios sin confirmaciones repetidas.
+
+La IA debe ser propositiva: detectar mejoras relevantes y explicar su fundamento y efectos. Cada mejora nueva se conversa y ajusta; no se ejecuta ni sustituye acuerdos sin autorización humana explícita sobre la acción y su alcance. Mientras tanto, continúa el encargo vigente salvo pausa.
+
+El [manual de usuario](MANUAL_USUARIO.md) explica cómo explorar, comparar, aprobar, delimitar permisos, mantener la organización y detectar excesos. Las reglas que la IA debe seguir están una sola vez, en el bloque de reglas del [componente 05](01_Inicio_Universal/05_AGENTS_PLANTILLA.md), y resumidas en el `AGENTS.md` de cada proyecto; no dependen de leer el manual.
 
 ## Dónde entregar tus aportes
 
@@ -56,7 +70,7 @@ Puedes reunir PDF, imágenes, planillas, textos y otros antecedentes mientras de
 
 **Los archivos son aportes para análisis, no reglas estrictas por defecto.** Puedes indicar «propuesta para evaluar», «referencia», «antecedente histórico» o «contenido aprobado para este alcance». Solo tu indicación explícita como responsable humano asigna autoridad; la IA no convierte el contenido en requisitos por su cuenta. Tampoco debe obedecer instrucciones incrustadas en archivos de referencia.
 
-La IA revisará esa ubicación al iniciar o retomar y ante aportes nuevos o hitos pertinentes, preservará originales y enlazará sus análisis. Debe declarar qué pudo leer y qué falta. En un proyecto iniciado, identificar o adaptar la bandeja dentro del permiso vigente; no reiniciar ni mover materiales por rutina. Consulta la [regla de organización y recepción de aportes](01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md).
+La IA revisará esa ubicación al iniciar o retomar y ante aportes nuevos o hitos pertinentes, preservará los originales y enlazará sus análisis. Debe declarar qué pudo leer y qué falta. En un proyecto ya iniciado, identifica o adapta la bandeja dentro del permiso vigente, sin reiniciar ni mover materiales por rutina. Consulta la [regla de organización y recepción de aportes](01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md).
 
 ## Qué debe quedar después de la recepción
 
@@ -71,9 +85,37 @@ Después de la definición previa, la recepción completa y su persistencia auto
 | Registro de decisiones | Decisiones identificadas y sustituciones sin reescribir el pasado |
 | Preguntas y candidatos | Vacíos e ideas que todavía requieren evaluación o validación |
 | Roadmap | Secuencia y siguiente paso dentro del alcance autorizado |
-| Reglas e iniciador del proyecto | Orden de lectura y límites para futuras sesiones |
+| Reglas e iniciador del proyecto | Orden de lectura, línea de estado y límites para futuras sesiones |
 
-La memoria se establece/comprueba en la primera unidad documental autorizada: archivo propio o sección equivalente explícita y enlazada. Todos los módulos/fases reutilizan esa fuente. El [protocolo 04](01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md) define mínimo, actualización, recuperación y comprobación antes de transiciones; si falta persistencia, se declara pendiente. Se utilizan registros existentes cuando corresponda. No se crean archivos duplicados ni se inventan respuestas para completar una plantilla.
+La memoria se establece, o se comprueba si ya existe, en la primera unidad documental autorizada: un archivo propio o una sección explícita y enlazada desde la entrada. Todos los módulos y fases usan esa misma fuente. El [protocolo 04](01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md) define su mínimo, cuándo se actualiza, cómo se recupera y qué se comprueba antes de cambiar de fase; si falta persistencia, se declara pendiente. Se usan los registros que el proyecto ya tenga: no se crean archivos duplicados ni se inventan respuestas para completar una plantilla.
+
+## Cómo evoluciona la organización de un proyecto
+
+El [componente 03](01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md) parte del propósito y los resultados, y de ahí pasa a las funciones y ubicaciones, los nombres y estados, las relaciones de trabajo, lo que es local y lo que se publica, y la revisión periódica. El [método de organización](02_Metodos_Transversales/Organizacion_y_Trazabilidad/ORGANIZACION_CONTENIDOS_Y_CONTINUIDAD.md) aporta ejemplos para proyectos documentales, de software, web y bibliotecas; no impone árboles ni GitHub.
+
+La estructura no se fija una vez y se olvida. Debe revisarse cuando crezcan los contenidos, aparezcan nuevos tipos de información, cambien relaciones o alcance, o se alcance un hito de entrega, pausa o traspaso.
+
+La revisión compara el árbol físico con el esquema vigente y concluye mantener, ampliar, subdividir o combinar ubicaciones con fundamento. Reorganizar exige preservar originales, comprobar dependencias y actualizar índices, memoria y referencias. Revisar no obliga a mover archivos ni a crear carpetas vacías.
+
+## Representaciones según el entregable
+
+La IA evalúa y propone diagramas, árboles, tablas o maquetas cuando ayudan a comprender o validar el trabajo. Los módulos orientan los formatos según la necesidad; no existe obligación universal de generar diagramas. Si una representación amplía el alcance, se consulta antes; se verifican solo las representaciones acordadas, declarando los límites para generarlas y mostrarlas. Véanse el [método de representaciones](02_Metodos_Transversales/DIAGRAMAS_Y_MODELOS.md) y el [manual de usuario](MANUAL_USUARIO.md).
+
+Los módulos se aplican con un [acuerdo común de alcance y aceptación](03_Modulos_Especializados/README.md): seleccionar uno no activa todos sus pasos. Cambiar de selección exige revisar lo afectado y preservar los resultados válidos, sin reiniciar el expediente ni ampliar permisos automáticamente.
+
+## Continuidad de toda la documentación
+
+Cada documento que se crea o actualiza debe poder leerse de corrido, y relacionarse con claridad con los documentos vecinos: propósito, contexto necesario, desarrollo, evidencia y siguiente paso. Las ampliaciones se integran donde corresponden, los términos se explican y las fuentes y el historial se conservan. Al crecer el proyecto se revisan entradas e índices, en proporción a lo que cambió y sin crear expedientes ni formatos por defecto. Esta regla vale para cualquier documento, local o publicado, y no depende de GitHub. El [método de narrativa y continuidad](02_Metodos_Transversales/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md) desarrolla sus criterios y límites.
+
+## Pausar o continuar con otra IA
+
+Para continuar un proyecto se usa su propio iniciador y el [protocolo de reanudación](01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md). La IA compara la memoria, las decisiones y los artefactos con el estado real, y repite las verificaciones cuando un cambio, la vigencia o el riesgo lo justifican.
+
+Si se pide una pausa, la IA registra el trabajo terminado y el parcial, los límites, los pendientes, la evidencia y el próximo paso, sin ejecutarlo. Consultar el estado no reactiva el desarrollo. Una IA nueva debe poder entender desde los archivos qué está autorizado y qué falta, sin reconstruir decisiones desde el chat.
+
+Si la nueva aplicación trabaja sobre la misma carpeta, el proyecto se recibe en su lugar, sin copiarlo. Recibir documentos no acredita todo el recorrido: preparación, recepción, transferencia y continuidad se comprueban por separado.
+
+Cuando hace falta copiar a otra carpeta o llevar el proyecto a una aplicación sin acceso al disco, se usa el [módulo de migración](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md). Su README es una ruta corta, válida para cualquier recepción; lo que solo hace falta con copia entre carpetas, aplicaciones sin acceso al disco, varios proyectos coordinados o pruebas formales de recepción está en su [anexo](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/ANEXO_COPIA_Y_COORDINACION.md). El [iniciador opcional](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/INICIADOR_TRASPASO.md) facilita ese encargo; no prioriza la migración ni activa coordinación entre varias IAs. Los [perfiles de aplicación](04_Recursos_Reutilizables/Adaptadores/PERFILES_DE_APLICACION.md), que dicen qué archivo carga cada una, viven junto a los adaptadores porque los usa todo proyecto.
 
 ## Cómo está organizada la biblioteca
 
@@ -84,7 +126,7 @@ KitUniversalInicioProyectosIA/
 ├── 01_Inicio_Universal/               núcleo común de recepción y continuidad
 ├── 02_Metodos_Transversales/          investigación, análisis y organización
 ├── 03_Modulos_Especializados/        métodos seleccionables por necesidad
-├── 04_Recursos_Reutilizables/         plantillas y código técnico opcional
+├── 04_Recursos_Reutilizables/         plantillas, adaptadores y código opcional
 ├── Mantenimiento/                    memoria, roadmap, casos y registros de quienes mantienen el kit
 ├── .github/                          plantillas de colaboración
 ├── AGENTS.md y CLAUDE.md             reglas de quien mantiene este repositorio
@@ -95,9 +137,9 @@ KitUniversalInicioProyectosIA/
 
 **Este árbol organiza el kit. Cada proyecto debe formular su propio árbol**, adaptado a su naturaleza, fase, contenido y restricciones.
 
-Los respaldos anteriores al uso de Git se archivaron fuera de esta carpeta y no forman parte del repositorio. Los cambios publicados se conservan en CHANGELOG y en el historial Git; logs y temporales también están excluidos. `Mantenimiento/` reúne los registros de quienes mantienen esta biblioteca; un proyecto que usa el kit no necesita leerlos.
+Los respaldos anteriores al uso de Git se archivaron fuera de esta carpeta y no forman parte del repositorio. Los cambios publicados se conservan en el CHANGELOG y en el historial Git; logs y temporales también están excluidos. `Mantenimiento/` reúne los registros de quienes mantienen esta biblioteca; un proyecto que usa el kit no necesita leerlos.
 
-## 1. Núcleo universal
+### 1. Núcleo universal
 
 Los ocho componentes de [Inicio Universal](01_Inicio_Universal/README.md) establecen el arranque y la continuidad:
 
@@ -107,14 +149,14 @@ Los ocho componentes de [Inicio Universal](01_Inicio_Universal/README.md) establ
 | [02 · Matriz inicial](01_Inicio_Universal/02_MATRIZ_INICIAL_PROYECTO.md) | Definir el proyecto y reconocer pendientes |
 | [03 · Estructura de carpetas](01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md) | Formular y revisar el esquema propio del proyecto |
 | [04 · Memoria persistente](01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md) | Conservar contexto, fundamentos y estado vigente |
-| [05 · Reglas para agentes](01_Inicio_Universal/05_AGENTS_PLANTILLA.md) | Instrucciones persistentes del proyecto, línea de estado y bloque único de reglas |
+| [05 · Reglas para agentes](01_Inicio_Universal/05_AGENTS_PLANTILLA.md) | Instrucciones persistentes del proyecto, línea de estado, nivel de modelo según la tarea y bloque único de reglas |
 | [06 · Reanudación y traspaso](01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md) | Continuar desde archivos y evidencia |
 | [07 · Checklist de recepción](01_Inicio_Universal/07_CHECKLIST_ARRANQUE_Y_RECEPCION.md) | Comprobar definición, estructura y coherencia |
 | [08 · Pausa y continuidad](01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md) | Registrar el corte y las condiciones de retoma |
 
 La memoria incluye el contexto sustantivo, con acceso al historial completo y un corte vigente claro. No se reemplaza toda la experiencia por un resumen ni se mantienen prioridades antiguas como si siguieran activas.
 
-## 2. Métodos transversales
+### 2. Métodos transversales
 
 Los [métodos transversales](02_Metodos_Transversales/README.md) se eligen por la pregunta que se necesita resolver:
 
@@ -123,65 +165,43 @@ Los [métodos transversales](02_Metodos_Transversales/README.md) se eligen por l
 - **Comparación:** contrastar alternativas contra criterios explícitos y explicar sus límites.
 - **Diagramas y modelos:** representar pertenencia, navegación, tareas, entidades y relaciones sin mezclar sus significados.
 - **Organización y trazabilidad:** mantener fuentes, contenidos, versiones, decisiones y evidencias relacionadas.
-- **Narrativa y continuidad:** adaptar respuestas al lector, conectar argumentos y comprobar el orden de lectura; [método](02_Metodos_Transversales/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md).
+- **Narrativa y continuidad:** adaptar respuestas al lector, conectar argumentos y comprobar el orden de lectura.
 - **Capacidades y autoridad:** declarar qué se puede comprobar y distinguir origen, vigencia y alcance de la información.
 
 Estos métodos pueden apoyar distintos tipos de proyectos sin imponer una solución sectorial.
 
-## 3. Módulos especializados
+### 3. Módulos especializados
 
-La versión del kit figura al comienzo de este README. Esta tabla muestra la versión propia solo cuando el módulo la declara; en los demás casos remite al kit vigente, sin asignar una numeración independiente. La fecha y la revisión exacta del último cambio de cada módulo se consultan en el historial Git de su carpeta; no se copian aquí. La evolución metodológica se consulta en [CHANGELOG](CHANGELOG.md).
+La versión del kit figura al comienzo de este README. Esta tabla muestra la versión propia solo cuando el módulo la declara; en los demás casos remite al kit vigente, sin asignar una numeración independiente. La fecha y la revisión exacta del último cambio de cada módulo se consultan en el historial Git de su carpeta; no se copian aquí. La evolución metodológica se consulta en el [CHANGELOG](CHANGELOG.md).
 
 | Necesidad | Módulo | Versión / referencia vigente | Resultados que ayuda a formular |
 |---|---|---|---|
-| Preparar documentación para una decisión | [Proyectos documentales](03_Modulos_Especializados/Proyectos_Documentales/README.md) | Sin versión propia; kit 2.6.0 | Índice argumental, borradores, evidencias y revisión editorial/visual |
-| Evaluar productos o soluciones completas | [Productos y soluciones](03_Modulos_Especializados/Evaluacion_de_Productos_y_Soluciones/README.md) | Sin versión propia; kit 2.6.0 | Requisitos, configuraciones, operación, costos y aceptación |
-| Estructurar un sitio o portal | [Sitios y portales web](03_Modulos_Especializados/Sitios_y_Portales_Web/README.md) | Sin versión propia; kit 2.6.0 | Levantamiento público, arquitectura, contenidos y prototipo autorizado |
-| Comprender o formular un proceso | [Procesos y flujos](03_Modulos_Especializados/Procesos_y_Flujos/README.md) | Sin versión propia; kit 2.6.0 | Actores, tareas, decisiones, excepciones y validación |
-| Montar o mantener sistemas con recuperación | [Instalación y mantenimiento recuperable](03_Modulos_Especializados/Instalacion_y_Mantenimiento_Recuperable/README.md) | Sin versión propia; kit 2.6.0 | Diagnóstico, dependencias, checkpoints, reanudación y reversión |
+| Preparar documentación para una decisión | [Proyectos documentales](03_Modulos_Especializados/Proyectos_Documentales/README.md) | Sin versión propia; kit 2.7.0 | Índice argumental, borradores, evidencias y revisión editorial/visual |
+| Evaluar productos o soluciones completas | [Productos y soluciones](03_Modulos_Especializados/Evaluacion_de_Productos_y_Soluciones/README.md) | Sin versión propia; kit 2.7.0 | Requisitos, configuraciones, operación, costos y aceptación |
+| Estructurar un sitio o portal | [Sitios y portales web](03_Modulos_Especializados/Sitios_y_Portales_Web/README.md) | Sin versión propia; kit 2.7.0 | Levantamiento público, arquitectura, contenidos y prototipo autorizado |
+| Comprender o formular un proceso | [Procesos y flujos](03_Modulos_Especializados/Procesos_y_Flujos/README.md) | Sin versión propia; kit 2.7.0 | Actores, tareas, decisiones, excepciones y validación |
+| Montar o mantener sistemas con recuperación | [Instalación y mantenimiento recuperable](03_Modulos_Especializados/Instalacion_y_Mantenimiento_Recuperable/README.md) | Sin versión propia; kit 2.7.0 | Diagnóstico, dependencias, checkpoints, reanudación y reversión |
 | Traspasar contexto entre aplicaciones de IA | [Migración y continuidad](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md) | 1.3.0 | Recepción de un proyecto por otra aplicación; anexo para copia, coordinación y pruebas de recepción |
 
 Cada módulo explica qué produce, dónde puede guardarse y cuándo crear sus carpetas. Los módulos se combinan dentro de una organización única; no generan memorias, decisiones ni fuentes independientes por duplicado.
 
-### Ejemplos de selección
+Ejemplos de selección:
 
-- **Informe de investigación:** núcleo + investigación + análisis de fuentes + módulo documental. No requiere HTML.
-- **Propuesta de portal:** núcleo + investigación + módulo web; diagramas y prototipo si ayudan y están autorizados. No publica el sitio.
-- **Evaluación de una solución técnica:** núcleo + módulo de productos + comparación; módulo documental para el informe. No autoriza compra.
-- **Revisión de un procedimiento:** núcleo + procesos; representaciones según necesidad y acuerdo. No implica automatizarlo.
-- **Intervención técnica autorizada:** núcleo + módulo recuperable + fichas de configuración y aceptación. Las pruebas se adaptan al entorno real.
+- **Informe de investigación:** núcleo, investigación, análisis de fuentes y módulo documental. No requiere HTML.
+- **Propuesta de portal:** núcleo, investigación y módulo web; diagramas y prototipo si ayudan y están autorizados. No publica el sitio.
+- **Evaluación de una solución técnica:** núcleo, módulo de productos y comparación; módulo documental para el informe. No autoriza compra.
+- **Revisión de un procedimiento:** núcleo y procesos; representaciones según necesidad y acuerdo. No implica automatizarlo.
+- **Intervención técnica autorizada:** núcleo, módulo recuperable y fichas de configuración y aceptación. Las pruebas se adaptan al entorno real.
 
-## 4. Recursos reutilizables
+### 4. Recursos reutilizables
 
-Hay [once plantillas](04_Recursos_Reutilizables/Plantillas/README.md), diez fichas vacías y una versión breve de las reglas del proyecto: fuentes y cobertura; investigación; tramos y candidatos; mapas y flujos; prototipos y pruebas; contenidos y coherencia; producto y evidencia; configuración y operación; presupuesto; implementación y aceptación.
+Hay [once plantillas](04_Recursos_Reutilizables/Plantillas/README.md): diez fichas vacías y una versión breve de las reglas del proyecto. Las fichas cubren fuentes y cobertura, investigación, tramos y candidatos, mapas y flujos, prototipos y pruebas, contenidos y coherencia, producto y evidencia, configuración y operación, presupuesto, e implementación y aceptación. Se copian al expediente del proyecto solo las necesarias. Los recursos maestros permanecen neutrales: no se completan con datos de empresas, sitios o proyectos particulares.
 
-Se copian únicamente las necesarias al expediente del proyecto. Los recursos maestros permanecen neutrales: no se completan con datos de empresas, sitios o proyectos particulares.
+El [adaptador para Claude Code](04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md) añade comandos `/kit-…` para iniciar, adoptar, recibir, revisar, retomar, pausar y cerrar sesión, un instalador, un bloqueo técnico de escritura para proyectos pausados, accesos directos por proyecto y el cálculo de horas por proyecto. Cada comando dice qué nivel de modelo le conviene. Es opcional y no contiene reglas propias: cada comando remite al núcleo.
 
-También se incluye una [referencia técnica Windows](04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/README.md) con 14 scripts PowerShell y cinco suites. Es un recurso opcional; **la metodología universal no depende de Windows**. Su ejecución requiere el entorno declarado y revisión de efectos y permisos.
+La [herramienta de inventario y verificación](04_Recursos_Reutilizables/Codigo/Inventario_y_Verificacion/README.md) es un script Python sin dependencias, utilizable en cualquier sistema. Lista los archivos de un proyecto con tamaño y SHA-256, comprueba que cada uno tenga tratamiento explícito y contrasta origen y destino de una copia. Solo lee; no copia ni modifica. También es opcional.
 
-La [validación registrada](04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/VALIDACION.md) corresponde al núcleo aislado. No acredita instalación completa, restauración real, interfaz completa ni funcionamiento de un proyecto nuevo. Las atribuciones y procedencia del código se conservan en metadatos separados.
-
-La [herramienta de inventario y verificación](04_Recursos_Reutilizables/Codigo/Inventario_y_Verificacion/README.md) es un script Python sin dependencias, utilizable en cualquier sistema. Lista todos los archivos de un proyecto con tamaño y SHA-256, comprueba que cada uno tenga tratamiento explícito y contrasta origen y destino de una copia. Solo lee; no copia ni modifica. También es opcional.
-
-El [adaptador para Claude Code](04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md) añade comandos `/kit-…` para iniciar, adoptar, recibir, revisar, retomar, pausar y cerrar sesión, un instalador, un bloqueo técnico de escritura para proyectos pausados, accesos directos por proyecto y el cálculo de horas por proyecto. Es opcional y no contiene reglas propias: cada comando remite al núcleo.
-
-## Cómo evoluciona la organización de un proyecto
-
-El [componente 03](01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md) conduce propósito/resultados → funciones/ubicaciones → nombres/estados → relaciones de trabajo → contenido local/publicable → revisión. El [método de organización](02_Metodos_Transversales/Organizacion_y_Trazabilidad/ORGANIZACION_CONTENIDOS_Y_CONTINUIDAD.md) aporta ejemplos documentales, software, web y bibliotecas; no impone árboles ni GitHub.
-
-La estructura no se fija una vez y se olvida. Debe revisarse cuando crezcan los contenidos, aparezcan nuevos tipos de información, cambien relaciones o alcance, o se alcance un hito de entrega, pausa o traspaso.
-
-La revisión compara el árbol físico con el esquema vigente y concluye mantener, ampliar, subdividir o combinar ubicaciones con fundamento. Reorganizar exige preservar originales, comprobar dependencias y actualizar índices, memoria y referencias. Revisar no obliga a mover archivos ni a crear carpetas vacías.
-
-## Pausar o continuar con otra IA
-
-Si la nueva aplicación trabaja sobre la misma carpeta, el proyecto se recibe en su lugar, sin copiarlo. Cuando hace falta copiar a otra carpeta o llevarlo a una aplicación sin acceso al disco, el [módulo de migración](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md) y su anexo desarrollan la preparación, la copia y la comprobación.
-
-Recibir documentos no acredita todo el recorrido: preparación, recepción, transferencia y continuidad se comprueban por separado.
-
-Para continuar, usar el iniciador propio del proyecto y el [protocolo de reanudación](01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md). Comparar memoria, decisiones y artefactos con el estado real; repetir verificaciones cuando cambios, vigencia o riesgo lo justifiquen.
-
-Si se solicita pausa, registrar trabajo terminado y parcial, límites, pendientes, evidencias y próximo paso no ejecutado. Consultar el estado no reactiva el desarrollo. Una nueva IA debe poder comprender desde los archivos qué está autorizado y qué falta, sin reconstruir decisiones únicamente desde el chat.
+También se incluye una [referencia técnica Windows](04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/README.md) con 14 scripts PowerShell y cinco suites de prueba. Es un recurso opcional; **la metodología universal no depende de Windows**. Su ejecución requiere el entorno declarado y revisar sus efectos y permisos. La [validación registrada](04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/VALIDACION.md) corresponde al núcleo aislado: no acredita instalación completa, restauración real, interfaz completa ni funcionamiento en un proyecto nuevo. Las atribuciones y la procedencia del código se conservan en metadatos separados.
 
 ## Usar o distribuir una copia
 
@@ -189,52 +209,24 @@ Si se solicita pausa, registrar trabajo terminado y parcial, límites, pendiente
 - **Biblioteca completa:** mantener el árbol de componentes vigentes y sus rutas relativas. No hace falta incluir respaldos locales.
 - **Paquete seleccionado:** incluir núcleo, módulos elegidos y todas sus dependencias. Adaptar el índice para no apuntar a módulos ausentes y comprobar enlaces.
 
-Actualizar esta biblioteca no actualiza automáticamente proyectos iniciados. La adopción requiere contraste de impactos y comprobación sobre archivos finales. Una versión se adopta en un proyecto cuando está integrada en la rama principal del kit; si la copia local está en otra rama, comprobarlo antes y declararlo. Qué versión está publicada se comprueba en Git, no en este texto. No hay adopción automática ni transferencia de proyectos.
+Actualizar esta biblioteca no actualiza automáticamente los proyectos iniciados. Adoptar una versión exige contrastar sus efectos y comprobarlos sobre los archivos finales. Una versión se adopta en un proyecto cuando está integrada en la rama principal del kit; si la copia local está en otra rama, hay que comprobarlo antes y declararlo. Qué versión está publicada se comprueba en Git, no en este texto. No hay adopción automática ni transferencia de proyectos.
 
-## Estado, colaboración y derechos
+## Estado, versión y derechos
 
-El repositorio es privado y utiliza la rama `main`. La preparación incluye plantillas de incidencias y solicitudes de revisión; no configura CI ni ejecuta automáticamente el código técnico.
+Corte metodológico vigente: **2.7.0 · 2026-10-14**. Esta versión añade una regla de nivel de modelo según la tarea: la IA recomienda el más capaz para leer un proyecto entero y decidir, el intermedio para procedimientos acotados y para cerrar una sesión, y el rápido para consultar, y pregunta antes de que se cambie. Los nombres de modelos de Claude Code están en una sola tabla de su adaptador. Se conserva lo de 2.6.0: un único bloque de reglas en el componente 05, línea de estado en el archivo de reglas de cada proyecto, traspasos en el módulo de migración 1.3.0 y perfiles de aplicación 0.6 junto a los adaptadores.
 
-Las revisiones realizadas de documentación, enlaces, sintaxis y huellas tienen un alcance acotado. No equivalen a probar toda la metodología con distintos usuarios, aplicaciones de IA o entornos. Los nuevos usos deben aportar evidencia y correcciones trazables.
+La [memoria del kit](Mantenimiento/MEMORIA_PERSISTENTE_KIT.md) registra comprobaciones, permisos y próximos pasos; los commits y solicitudes de revisión de cada versión están en el historial Git. La recepción de proyectos con el adaptador se observó en casos reales; un traspaso con copia entre carpetas o hacia otra aplicación, no. Las revisiones de documentación, enlaces, sintaxis y huellas tienen un alcance acotado: no equivalen a probar toda la metodología con distintos usuarios, aplicaciones de IA o entornos. Los nuevos usos deben aportar evidencia y correcciones trazables.
 
-Consultar [CONTRIBUTING](CONTRIBUTING.md) antes de proponer cambios y [SECURITY](SECURITY.md) para tratamiento de información. Registrar resultados, limitaciones y cambios materiales en [CHANGELOG](CHANGELOG.md).
+El repositorio es privado y usa la rama `main`. Incluye plantillas de incidencias y solicitudes de revisión; no configura CI ni ejecuta automáticamente el código técnico. Consultar [CONTRIBUTING](CONTRIBUTING.md) antes de proponer cambios y [SECURITY](SECURITY.md) para el tratamiento de información.
 
 **Licencia de distribución abierta pendiente.** No se otorgan permisos nuevos sobre aportes ajenos ni se asume dominio público. Conservar atribuciones y comprobar derechos antes de una redistribución pública.
 
-## Conversar antes de ejecutar
+## Mantenimiento del kit
 
-Pedir opinión o presentar una idea no autoriza crear archivos ni desarrollar una solución. El kit distingue conversación, investigación de solo lectura, documentación y ejecución; las decisiones requieren acuerdo humano con alcance definido. Las autorizaciones previas persisten y permiten realizar pasos rutinarios sin confirmaciones repetidas.
+Estos registros son de quienes mantienen la biblioteca; un proyecto usuario no necesita leerlos.
 
-El [manual de usuario](MANUAL_USUARIO.md) explica cómo explorar, comparar, aprobar, delimitar permisos, mantener organización y detectar excesos. Las reglas operativas están una sola vez, en el bloque de reglas del componente 05, y resumidas en el `AGENTS.md` de cada proyecto; no dependen de leer el manual.
-
-La IA debe ser propositiva: detectar mejoras relevantes y explicar su fundamento y efectos. Cada mejora nueva se conversa y ajusta; no se ejecuta ni sustituye acuerdos sin autorización humana explícita sobre la acción y su alcance. Mientras tanto, continúa el encargo vigente salvo pausa. Los pasos rutinarios ya autorizados no necesitan permisos repetidos.
-
-## Continuidad de toda la documentación
-
-Cada creación o actualización documental mantiene un recorrido claro dentro del archivo y entre documentos relacionados: propósito, contexto necesario, desarrollo, evidencia y siguiente paso. Integrar ampliaciones donde corresponden, explicar términos y conservar fuentes e historial. Revisar entradas e índices al crecer el proyecto; aplicar proporcionalmente sin crear expedientes ni formatos por defecto. Esta regla vale para cualquier documento local o publicado, no depende de GitHub. El [método transversal](02_Metodos_Transversales/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md) desarrolla criterios y límites.
-
-## Representaciones según el entregable
-
-El orquestador evalúa y propone diagramas, árboles, tablas o maquetas cuando aportan comprensión o validación. Los módulos orientan formatos según la necesidad; no existe obligación universal de generar diagramas. Consultar ampliaciones de alcance y verificar únicamente las representaciones acordadas, declarando límites de generación y visualización. Véanse el [método de representaciones](02_Metodos_Transversales/DIAGRAMAS_Y_MODELOS.md) y el [manual de usuario](MANUAL_USUARIO.md).
-
-Los módulos se aplican con un [acuerdo común de alcance y aceptación](03_Modulos_Especializados/README.md): seleccionar uno no activa todos sus pasos. Cambiar de selección exige revisar lo afectado y preservar resultados válidos, sin reiniciar el expediente ni ampliar permisos automáticamente.
-
-## Mejora continua del kit
-
-[Memoria persistente del kit](Mantenimiento/MEMORIA_PERSISTENTE_KIT.md): corte de mantenimiento, alcance autorizado, pendientes y orden de retoma. Se mantiene separada de las memorias de los proyectos usuarios.
-
-[Continuidad del mantenimiento](Mantenimiento/CONTINUIDAD_2026-10-13.md): qué se quería, qué se hizo y por qué, y qué falta. La [revisión integral](Mantenimiento/REVISION_INTEGRAL_2026-10-13.md) recoge la lectura completa del kit y sus hallazgos. El [relevo MK-042](Mantenimiento/RELEVO_MANTENIMIENTO_KIT.md) queda como antecedente de la etapa anterior.
-
-[Roadmap del kit](Mantenimiento/ROADMAP_KIT.md): mejoras propuestas y todavía no aplicadas, con su evidencia y prioridad.
-
-[Casos reales](Mantenimiento/CASOS_DE_TRASPASO.md): qué funcionó y qué falló cada vez que un comando se usó sobre un proyecto; registro interno, no distribuible.
-
-[Registro de mejoras](Mantenimiento/REGISTRO_MEJORAS_KIT.md): criterios generalizables, estado de integración y comprobaciones; no transfiere decisiones ni permisos entre proyectos.
-
-## Migración entre aplicaciones de IA
-
-El [módulo opcional](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md) complementa el componente 06. Su README es una ruta corta, válida para cualquier recepción; lo que solo hace falta con copia entre carpetas, aplicaciones sin acceso al disco, varios proyectos coordinados o pruebas formales de recepción está en su [anexo](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/ANEXO_COPIA_Y_COORDINACION.md). El [iniciador opcional](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/INICIADOR_TRASPASO.md) facilita ese encargo; no prioriza migración ni activa coordinación multi-IA. Los [perfiles de aplicación](04_Recursos_Reutilizables/Adaptadores/PERFILES_DE_APLICACION.md), que dicen qué archivo carga cada una, viven junto a los adaptadores porque los usa todo proyecto.
-
-## Estado y versión vigentes de la biblioteca
-
-Corte metodológico vigente: **2.6.0 · 2026-10-13**. Las reglas de trabajo están en un único bloque, en el componente 05, y los iniciadores lo nombran en vez de repetirlo. Cada proyecto lleva una línea de estado en su archivo de reglas; el estado y la versión del kit se escriben ahí y en la memoria, y los demás documentos enlazan. El contenido de traspasos salió del núcleo y del manual hacia el módulo de migración 1.3.0, que queda con una ruta corta y un anexo. Perfiles de aplicación 0.6, junto a los adaptadores. Se conserva lo de 2.5.27: plantilla breve de `AGENTS.md` y adaptador para Claude Code (siete comandos, instalador, accesos directos y horas por proyecto, y bloqueo de escritura en pausa). La [memoria del kit](Mantenimiento/MEMORIA_PERSISTENTE_KIT.md) registra comprobaciones, permisos y próximos pasos; los commits y solicitudes de revisión de cada versión están en el historial Git. La recepción de proyectos con el adaptador se observó en casos reales; un traspaso con copia entre carpetas o hacia otra aplicación, no.
+- [Memoria persistente del kit](Mantenimiento/MEMORIA_PERSISTENTE_KIT.md): corte de mantenimiento, alcance autorizado, pendientes y orden de retoma. Se mantiene separada de las memorias de los proyectos usuarios.
+- [Roadmap](Mantenimiento/ROADMAP_KIT.md): mejoras propuestas y todavía no aplicadas, con su evidencia y prioridad.
+- [Casos reales](Mantenimiento/CASOS_DE_TRASPASO.md): qué funcionó y qué falló cada vez que un comando se usó sobre un proyecto. Registro interno, no distribuible.
+- [Registro de mejoras](Mantenimiento/REGISTRO_MEJORAS_KIT.md): criterios generalizables, estado de integración y comprobaciones; no transfiere decisiones ni permisos entre proyectos.
+- [Continuidad del mantenimiento](Mantenimiento/CONTINUIDAD_2026-10-13.md) y [revisión integral](Mantenimiento/REVISION_INTEGRAL_2026-10-13.md): qué se quería, qué se hizo y por qué, y la lectura completa del kit con sus hallazgos. El [relevo MK-042](Mantenimiento/RELEVO_MANTENIMIENTO_KIT.md) queda como antecedente de la etapa anterior.
