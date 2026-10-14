@@ -16,4 +16,4 @@ El usuario indica pausar el proyecto de la carpeta de trabajo actual. Motivo dec
 4. Ofrece el bloqueo técnico de escritura: copiar `{{RUTA_DEL_KIT}}/04_Recursos_Reutilizables/Adaptadores/Claude_Code/pausa.settings.json` como `.claude/settings.json` del proyecto, o fusionar su regla si ese archivo ya existe. Hazlo en último lugar, porque después Claude Code ya no podrá editar archivos de la carpeta. Explica que se retira borrando esa regla a mano y que no impide escrituras hechas por scripts.
 5. Informa el estado final y dónde queda la ruta de retoma. No pidas retomar.
 
-Al terminar: la retoma, cuando el responsable la decida, conviene en el nivel intermedio; cerrar la sesión ahora, en el rápido. Sugiérelo en una línea solo si es distinto del nivel en uso; si es el mismo, no digas nada sobre el modelo.
+Al terminar: la retoma, cuando el responsable la decida, conviene en el nivel intermedio, igual que cerrar la sesión ahora. Sugiérelo en una línea solo si es distinto del nivel en uso; si es el mismo, no digas nada sobre el modelo.

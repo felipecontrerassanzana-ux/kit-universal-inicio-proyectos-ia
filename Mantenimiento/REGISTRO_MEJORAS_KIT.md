@@ -884,3 +884,5 @@ Caso C-08. Excepción aceptada por el responsable: la línea de estado remite la
 | README y manual con párrafos telegráficos y secciones añadidas al final | Método de narrativa y continuidad | Se incumplía la regla propia, RK-19 | Prosa clara y secciones ordenadas, sin cambiar reglas | README, manual |
 
 Decisión: pedido escrito del responsable del 2026-10-14, en ocho puntos. Prueba previa: caso C-10. Alternativa evaluada y no aplicada, a su decisión: el campo `model` de la cabecera de los comandos; queda en el roadmap. Comprobación: enlaces locales y pruebas de Python. Límite: el aviso de nivel no se ha observado en uso.
+
+Ajuste del mismo día, por decisión del responsable al ver la versión: `/kit-cierre` pasa al nivel intermedio, porque cerrar una sesión escribe el corte de la memoria, y de él depende la continuidad. El nivel rápido queda solo para consultas. El campo `model` no se aplica en ningún comando; RK-20 se cierra con ese motivo.

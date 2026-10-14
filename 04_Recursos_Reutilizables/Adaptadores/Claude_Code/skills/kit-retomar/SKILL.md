@@ -20,4 +20,4 @@ Retoma el proyecto de la carpeta de trabajo actual desde sus archivos. No escrib
 
 Detalle de las reglas, solo si hace falta: `{{RUTA_DEL_KIT}}/01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md`.
 
-Al terminar: si el trabajo de hoy exige leer el proyecto entero o decidir su estructura, el más capaz; para cerrar la sesión, el rápido. Sugiérelo en una línea solo si es distinto del nivel en uso; si es el mismo, no digas nada sobre el modelo.
+Al terminar: si el trabajo de hoy exige leer el proyecto entero o decidir su estructura, el más capaz; para cerrar la sesión, el mismo intermedio. Sugiérelo en una línea solo si es distinto del nivel en uso; si es el mismo, no digas nada sobre el modelo.

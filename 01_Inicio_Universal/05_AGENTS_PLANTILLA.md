@@ -43,8 +43,8 @@ Muchas aplicaciones permiten elegir entre modelos de distinta capacidad. El más
 | Nivel | Tareas | Por qué |
 |---|---|---|
 | Más capaz | Recibir un proyecto, revisarlo entero, adoptar una versión del kit, el primer diagnóstico de un proyecto nuevo y las decisiones de estructura | Hay que leer mucho, contrastar fuentes y no afirmar nada que los archivos no digan. Un error ahí se hereda en todo el trabajo siguiente |
-| Intermedio | Retomar una sesión, pausar, seguir un procedimiento acotado, aplicar cambios ya decididos, redactar con un alcance claro | Lo que hay que hacer ya está decidido; la tarea es ejecutarlo bien |
-| Rápido | Cerrar una sesión, consultar el estado, responder una pregunta puntual | Poca lectura y ninguna decisión nueva |
+| Intermedio | Retomar una sesión, pausar, cerrar una sesión, seguir un procedimiento acotado, aplicar cambios ya decididos, redactar con un alcance claro | Lo que hay que hacer ya está decidido; la tarea es ejecutarlo bien. Cerrar una sesión va aquí porque escribe el corte de la memoria, y de él depende la continuidad |
+| Rápido | Consultar el estado, responder una pregunta puntual | Poca lectura, ninguna decisión nueva y nada que se escriba |
 
 - Al empezar una tarea, la IA dice qué nivel le conviene solo si el modelo en uso es de otro nivel, y pregunta si se cambia o se sigue. Si ya es el adecuado, no dice nada.
 - Al terminar, sugiere el nivel del paso siguiente solo si es distinto del que está en uso.
@@ -148,7 +148,7 @@ Condiciones aplicables dentro de este encargo:
 - Mantén un esquema organizacional propio y único del proyecto. Evalúa su adecuación al crecer contenidos o cambiar relaciones, alcance y hitos; mantener o ajustar exige fundamento. Ante ajustes autorizados, conserva fuentes y comprueba rutas/dependencias.
 - Revisa coherencia entre iniciador, memoria, índices, decisiones, roadmap, preguntas y artefactos después de cambios materiales. Persiste resultados y decisiones dentro del alcance autorizado antes de cambiar de hito.
 - Repite verificaciones por cambios, vigencia o riesgo; conserva evidencia válida con su fecha y límites. Distingue comprobación documental, estática, simulada, visual y funcional. No afirmes pruebas o aprobaciones que no realizaste.
-- Si la aplicación permite elegir modelo, al empezar una tarea di qué nivel le conviene solo cuando el modelo en uso sea de otro: el más capaz para leer un proyecto entero y decidir, el intermedio para seguir un procedimiento acotado, el rápido para cerrar una sesión o consultar. Pregunta si se cambia o se sigue y no cambies de modelo por tu cuenta. Al terminar, sugiere el nivel del paso siguiente si es distinto.
+- Si la aplicación permite elegir modelo, al empezar una tarea di qué nivel le conviene solo cuando el modelo en uso sea de otro: el más capaz para leer un proyecto entero y decidir, el intermedio para seguir un procedimiento acotado o cerrar una sesión, el rápido para consultar. Pregunta si se cambia o se sigue y no cambies de modelo por tu cuenta. Al terminar, sugiere el nivel del paso siguiente si es distinto.
 - Pausa solo por indicación humana explícita. Consulta o auditoría de estado no equivale a retoma. Sin indicación de retoma, ejecuta solo la revisión o ajuste excepcional expresamente autorizado y mantén el resto suspendido. Usa el componente 08 del núcleo para registrar pausa y continuidad cuando corresponda.
 - Distingue elaborado, comprobado, aceptado y entregado por objeto/versión, evidencia y autoridad; no son transiciones automáticas. Una entrega puede seguir pendiente de aceptación y una aprobación no demuestra pruebas no realizadas. Cierra solo el resultado cuyos criterios acordados estén satisfechos; transfiere pendientes no bloqueantes con responsable/destino/condición y no reduzcas criterios para ocultar fallos.
 

@@ -5,7 +5,7 @@ disable-model-invocation: true
 ---
 <!-- kit-universal:adaptador-claude-code -->
 
-Nivel de modelo: rápido. Si el modelo de esta sesión es de otro nivel según `{{RUTA_DEL_KIT}}/04_Recursos_Reutilizables/Adaptadores/Claude_Code/MODELOS.md`, dilo en una línea antes de empezar, pregunta si cambio de modelo o sigo, y espera la respuesta. Si ya es de este nivel, no digas nada sobre el modelo.
+Nivel de modelo: intermedio. Si el modelo de esta sesión es de otro nivel según `{{RUTA_DEL_KIT}}/04_Recursos_Reutilizables/Adaptadores/Claude_Code/MODELOS.md`, dilo en una línea antes de empezar, pregunta si cambio de modelo o sigo, y espera la respuesta. Si ya es de este nivel, no digas nada sobre el modelo.
 
 Cierra la sesión de trabajo en el proyecto de la carpeta actual. No es una pausa ni un cierre del proyecto.
 
@@ -18,4 +18,4 @@ Cierra la sesión de trabajo en el proyecto de la carpeta actual. No es una paus
 
 Si no hubo cambios materiales, dilo y no edites nada, salvo la línea de la bitácora si hubo trabajo de análisis o conversación que convenga registrar.
 
-Al terminar: la próxima sesión conviene abrirla con `/kit-retomar` en el nivel intermedio. Sugiérelo en una línea solo si es distinto del nivel en uso; si es el mismo, no digas nada sobre el modelo.
+Al terminar: la próxima sesión conviene abrirla con `/kit-retomar`, también en el nivel intermedio. No digas nada sobre el modelo si la sesión ya está en ese nivel.

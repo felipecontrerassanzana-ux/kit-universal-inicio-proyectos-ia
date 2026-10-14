@@ -46,7 +46,8 @@ Muchas aplicaciones de IA dejan elegir entre modelos de distinta capacidad. El m
 | Iniciar un proyecto nuevo, recibir uno de otra aplicación, revisarlo entero o adoptar una versión del kit | Más capaz | Hay que leer mucho y no afirmar nada que los archivos no digan. Un error en esta etapa se hereda en todo lo que sigue |
 | Decidir la estructura de un proyecto o resolver una contradicción entre documentos | Más capaz | Es una decisión con consecuencias, no un procedimiento |
 | Retomar una sesión, pausar, aplicar cambios ya decididos, redactar con un alcance claro | Intermedio | Lo que hay que hacer ya está decidido; la tarea es hacerlo bien |
-| Cerrar una sesión, consultar el estado, una pregunta puntual | Rápido | Poca lectura y ninguna decisión nueva |
+| Cerrar una sesión | Intermedio | Escribe el corte de la memoria, y de él depende que la próxima sesión retome bien |
+| Consultar el estado, una pregunta puntual | Rápido | Poca lectura, ninguna decisión nueva y nada que se escriba |
 
 La recepción está en el nivel más capaz por una prueba: con el intermedio, una recepción siguió bien el procedimiento, pero dejó archivos sin leer y afirmó una contradicción que no existía. La IA te dice al empezar qué nivel le conviene a la tarea, solo si estás en otro, y te pregunta si cambias o sigues. Seguir es una decisión válida tuya. Con Claude Code, qué modelo corresponde a cada nivel y cómo cambiarlo está en [MODELOS.md](04_Recursos_Reutilizables/Adaptadores/Claude_Code/MODELOS.md).
 

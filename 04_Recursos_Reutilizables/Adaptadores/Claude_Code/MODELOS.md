@@ -9,10 +9,12 @@ Consulta de la documentación oficial: [configuración de modelos](https://code.
 | Nivel del kit | Alias en Claude Code | Modelo al 2026-10-14 | Comandos del kit que lo usan |
 |---|---|---|---|
 | Más capaz | `opus` | Opus 5.5 | `/kit-iniciar`, `/kit-recibir`, `/kit-adoptar`, `/kit-revisar` |
-| Intermedio | `sonnet` | Sonnet 5.5 | `/kit-retomar`, `/kit-pausar` |
-| Rápido | `haiku` | Haiku 5.5 | `/kit-cierre` |
+| Intermedio | `sonnet` | Sonnet 5.5 | `/kit-retomar`, `/kit-pausar`, `/kit-cierre` |
+| Rápido | `haiku` | Haiku 5.5 | Ninguno; consultas y preguntas puntuales |
 
 Un modelo cuenta como del nivel si es el de la tabla o uno de su misma familia: Opus para el más capaz, Sonnet para el intermedio, Haiku para el rápido.
+
+`/kit-cierre` figura en el nivel intermedio y no en el rápido por decisión del responsable: cerrar una sesión escribe el corte de la memoria, y de él depende la continuidad.
 
 Fable, que la documentación presenta como el modelo más capaz de Claude Code, queda fuera de la tabla a propósito. No es el predeterminado de ninguna cuenta, puede cobrarse con créditos de uso aparte del plan, y ninguna tarea del kit observada hasta ahora lo ha necesitado.
 

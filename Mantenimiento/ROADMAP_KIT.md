@@ -28,7 +28,6 @@ Preparada en MK-055. Reúne los cambios que tocaban reglas del núcleo: RK-01, R
 | RK-07 | Observar en uso real `/kit-iniciar`, `/kit-pausar` y la bitácora de `/kit-cierre`. `/kit-iniciar` es el más pesado y el de todo proyecto nuevo | Ninguno se ha ejecutado sobre un proyecto | Alta | Pendiente de casos |
 | RK-16 | Que `/kit-revisar` diga qué hacer con Git, cómo tratar una carpeta local fuera de Git y que pida anotar riesgos y preguntas en cada parte | C-07 | Baja | Propuesta |
 | RK-17 | Que `instalar.py` retire los comandos instalados que ya no existen en el kit | Revisión, parte 5 | Baja | Propuesta |
-| RK-20 | Declarar el modelo en la cabecera de los comandos con el campo `model`, en vez de solo avisar. La documentación lo admite, pero vale solo para el primer turno, cambia sin preguntar y se ignora sin aviso si la organización bloquea el modelo. Donde más sentido tiene es `/kit-cierre` | Documentación oficial, 2026-10-14; detalle en `MODELOS.md` del adaptador | Media | A decisión del responsable |
 | RK-21 | Observar el aviso de nivel de modelo de los comandos en sesiones reales, y probar retomar con el modelo intermedio | Versión 2.7.0; C-10 solo probó la recepción | Alta | Pendiente de casos |
 | RK-09 | Guardar periódicamente el detalle de horas por proyecto, porque la aplicación puede depurar sus registros | Sin caso todavía; riesgo conocido | Baja | Propuesta |
 | RK-10 | Estimar la duración de un proyecto o etapa a partir de la historia de horas | Pedido del responsable. Hoy hay dos días de datos | Baja | Esperar historia suficiente |
@@ -57,6 +56,7 @@ Preparada en MK-055. Reúne los cambios que tocaban reglas del núcleo: RK-01, R
 | ID | Qué pasó |
 |---|---|
 | RK-14 | Aplicada: revisión integral del 2026-10-13 |
+| RK-20 | Descartada por ahora, por decisión del responsable del 2026-10-14: el campo `model` no se aplica en ningún comando. Vale solo para el primer turno, cambia de modelo sin preguntar y se ignora sin aviso si la organización bloquea el modelo; el aviso de nivel de cada comando cubre la necesidad |
 | RK-05 | Aplicada en 2.6.0: un solo bloque de reglas, en el componente 05 |
 | RK-01 | Aplicada en 2.6.0: línea de estado en el archivo de reglas |
 | RK-02 | Aplicada en 2.6.0: adoptar actualiza el bloque de reglas del proyecto |
