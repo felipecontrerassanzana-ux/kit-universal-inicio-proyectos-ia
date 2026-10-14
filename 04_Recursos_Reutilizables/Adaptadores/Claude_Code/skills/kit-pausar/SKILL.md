@@ -6,6 +6,8 @@ argument-hint: "[motivo de la pausa]"
 ---
 <!-- kit-universal:adaptador-claude-code -->
 
+Nivel de modelo: intermedio. Si el modelo de esta sesión es de otro nivel según `{{RUTA_DEL_KIT}}/04_Recursos_Reutilizables/Adaptadores/Claude_Code/MODELOS.md`, dilo en una línea antes de empezar, pregunta si cambio de modelo o sigo, y espera la respuesta. Si ya es de este nivel, no digas nada sobre el modelo.
+
 El usuario indica pausar el proyecto de la carpeta de trabajo actual. Motivo declarado (vacío si no lo indicó): $ARGUMENTS
 
 1. Lee `{{RUTA_DEL_KIT}}/01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md` y aplica su revisión previa.
@@ -13,3 +15,5 @@ El usuario indica pausar el proyecto de la carpeta de trabajo actual. Motivo dec
 3. Si el proyecto tiene Git, propone el commit de ese corte.
 4. Ofrece el bloqueo técnico de escritura: copiar `{{RUTA_DEL_KIT}}/04_Recursos_Reutilizables/Adaptadores/Claude_Code/pausa.settings.json` como `.claude/settings.json` del proyecto, o fusionar su regla si ese archivo ya existe. Hazlo en último lugar, porque después Claude Code ya no podrá editar archivos de la carpeta. Explica que se retira borrando esa regla a mano y que no impide escrituras hechas por scripts.
 5. Informa el estado final y dónde queda la ruta de retoma. No pidas retomar.
+
+Al terminar: la retoma, cuando el responsable la decida, conviene en el nivel intermedio; cerrar la sesión ahora, en el rápido. Sugiérelo en una línea solo si es distinto del nivel en uso; si es el mismo, no digas nada sobre el modelo.

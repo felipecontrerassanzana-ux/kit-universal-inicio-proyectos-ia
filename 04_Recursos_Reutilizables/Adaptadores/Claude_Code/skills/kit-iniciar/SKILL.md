@@ -6,6 +6,8 @@ argument-hint: "[propósito del proyecto, si ya se conoce]"
 ---
 <!-- kit-universal:adaptador-claude-code -->
 
+Nivel de modelo: más capaz. Si el modelo de esta sesión es de otro nivel según `{{RUTA_DEL_KIT}}/04_Recursos_Reutilizables/Adaptadores/Claude_Code/MODELOS.md`, dilo en una línea antes de empezar, pregunta si cambio de modelo o sigo, y espera la respuesta. Si ya es de este nivel, no digas nada sobre el modelo.
+
 Encargo: recepción nueva de un proyecto en la carpeta de trabajo actual.
 Kit de referencia, solo lectura: `{{RUTA_DEL_KIT}}`
 Propósito declarado por el usuario (vacío si no lo indicó): $ARGUMENTS
@@ -15,3 +17,5 @@ Propósito declarado por el usuario (vacío si no lo indicó): $ARGUMENTS
 3. No escribas en la carpeta hasta presentar el diagnóstico y recibir la indicación correspondiente.
 4. Cuando se autorice la documentación, crea `AGENTS.md` con la plantilla breve `{{RUTA_DEL_KIT}}/04_Recursos_Reutilizables/Plantillas/11_AGENTS_BREVE.md`. Crea junto a él el `CLAUDE.md` de respaldo del perfil P-02 de `{{RUTA_DEL_KIT}}/04_Recursos_Reutilizables/Adaptadores/PERFILES_DE_APLICACION.md`: una importación de `AGENTS.md`, sin reglas propias. Completa la línea de estado de `AGENTS.md` con el estado, la decisión y la versión del kit; no repitas ese dato en los demás documentos: que enlacen la memoria persistente.
 5. Al terminar la primera organización, recuerda al usuario regenerar sus accesos directos por proyecto, si los usa, para que este proyecto tenga el suyo.
+
+Al terminar: el trabajo documental que siga al diagnóstico conviene en el nivel intermedio. Sugiérelo en una línea solo si es distinto del nivel en uso; si es el mismo, no digas nada sobre el modelo.

@@ -5,6 +5,8 @@ disable-model-invocation: true
 ---
 <!-- kit-universal:adaptador-claude-code -->
 
+Nivel de modelo: más capaz. Si el modelo de esta sesión es de otro nivel según `{{RUTA_DEL_KIT}}/04_Recursos_Reutilizables/Adaptadores/Claude_Code/MODELOS.md`, dilo en una línea antes de empezar, pregunta si cambio de modelo o sigo, y espera la respuesta. Si ya es de este nivel, no digas nada sobre el modelo.
+
 Encargo: recepción, en la carpeta de trabajo actual, de un proyecto con entrada y reglas propias que conducía otra aplicación de IA, siga o no el kit. No es retoma de negocio ni implementación.
 Kit de referencia, solo lectura: `{{RUTA_DEL_KIT}}`
 
@@ -17,3 +19,5 @@ Hasta el paso 4 trabaja en solo lectura. Puedes ejecutar el inventario del paso 
 5. Tras la aceptación, y solo entonces: registra en la memoria persistente del proyecto la fecha de la recepción y que la pausa, si existe, se conserva. Registra además que la conducción pasa a Claude Code solo si las reglas del proyecto lo permiten sin más: si fijan condiciones para cambiar de conductor, de proveedor o de roles, muéstralas en el informe y deja que el usuario decida entre cumplirlas, exceptuarlas expresamente o registrar solo una recepción documental sin rol. En un proyecto detenido, propone por defecto la recepción documental. Propón además el `CLAUDE.md` de respaldo del perfil P-02 de `{{RUTA_DEL_KIT}}/04_Recursos_Reutilizables/Adaptadores/PERFILES_DE_APLICACION.md`: una importación de `AGENTS.md`, sin reglas propias. Si el proyecto ya tiene un `CLAUDE.md`, no lo reemplaces; comprueba que importe `AGENTS.md` y dilo. Si una pausa no consta en los archivos que se cargan en cada sesión, propón añadir ahí una línea de estado con la decisión y la condición de retoma, como único ajuste.
 
 Recibir no es adoptar: este comando no cambia las reglas ni la versión del kit del proyecto. Si no sigue el kit o sigue una versión anterior, dilo al final y propone `/kit-adoptar` como paso aparte, a decisión del usuario.
+
+Al terminar: si lo siguiente es `/kit-adoptar` o `/kit-revisar`, el nivel sigue siendo el más capaz; si el responsable va a trabajar el proyecto directamente, el intermedio. Sugiérelo en una línea solo si es distinto del nivel en uso; si es el mismo, no digas nada sobre el modelo.

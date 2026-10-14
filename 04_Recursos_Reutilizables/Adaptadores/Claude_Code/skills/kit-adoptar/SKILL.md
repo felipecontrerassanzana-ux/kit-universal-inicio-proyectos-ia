@@ -6,6 +6,8 @@ argument-hint: "[contexto adicional que no esté en archivos]"
 ---
 <!-- kit-universal:adaptador-claude-code -->
 
+Nivel de modelo: más capaz. Si el modelo de esta sesión es de otro nivel según `{{RUTA_DEL_KIT}}/04_Recursos_Reutilizables/Adaptadores/Claude_Code/MODELOS.md`, dilo en una línea antes de empezar, pregunta si cambio de modelo o sigo, y espera la respuesta. Si ya es de este nivel, no digas nada sobre el modelo.
+
 Encargo: adoptar el kit en el proyecto existente de la carpeta de trabajo actual. No es una recepción nueva, y adoptar no pausa ni retoma el proyecto.
 Kit de referencia, solo lectura: `{{RUTA_DEL_KIT}}`
 Contexto aportado por el usuario (vacío si no lo indicó): $ARGUMENTS
@@ -20,3 +22,5 @@ Contexto aportado por el usuario (vacío si no lo indicó): $ARGUMENTS
    - En los tres casos: si el proyecto no tiene `CLAUDE.md`, incluye en la propuesta el de respaldo del perfil P-02 de `{{RUTA_DEL_KIT}}/04_Recursos_Reutilizables/Adaptadores/PERFILES_DE_APLICACION.md`, que solo importa `AGENTS.md`. Si ya tiene uno, comprueba que lo importe y no lo reemplaces.
    - En los tres casos: revisa los archivos que se cargan en cada sesión, es decir, reglas, entrada y `CLAUDE.md`. Señala las instrucciones escritas para la primera recepción que quedaron como permanentes, por ejemplo lecturas iniciales extensas, y si el estado del proyecto, incluida una pausa, no consta en ellos. Propón la línea de estado del componente 05, con estado, decisión y versión del kit. Si el proyecto repite el estado o la versión del kit en otros documentos, propón sustituir esas repeticiones por un enlace a la memoria, como cambio aparte que el usuario puede aceptar o no.
 6. No muevas, renombres ni borres nada. Escribe solo después de que el usuario acepte, y registra la versión del kit adoptada en la línea de estado y en la memoria persistente; en la memoria, además, la fecha y qué se dejó sin adoptar.
+
+Al terminar: si lo siguiente es `/kit-revisar`, el nivel sigue siendo el más capaz; si es retomar el trabajo, el intermedio. Sugiérelo en una línea solo si es distinto del nivel en uso; si es el mismo, no digas nada sobre el modelo.

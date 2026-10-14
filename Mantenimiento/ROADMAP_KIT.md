@@ -19,7 +19,7 @@ Preparada en MK-055. Reúne los cambios que tocaban reglas del núcleo: RK-01, R
 | ID | Mejora | Por qué importa | Prioridad | Estado |
 |---|---|---|---|---|
 | RK-18 | Observar la versión 2.6.0 en uso: un iniciador que nombra el bloque de reglas, una adopción desde 2.5.27 y una pausa con línea de estado | Nada de la versión se ha visto funcionar; el pegado del bloque en un chat sin archivos tampoco | Alta | Pendiente de casos |
-| RK-19 | Fundir las secciones del checklist 07 que tratan lo mismo y revisar el estilo telegráfico de los párrafos añadidos al README y al manual | Revisión, partes 1 y 2. No cambia reglas | Baja | Propuesta |
+| RK-19 | Fundir las secciones del checklist 07 que tratan lo mismo | Revisión, parte 2. No cambia reglas. La parte del README y el manual se aplicó en 2.7.0 | Baja | Propuesta |
 
 ## Comandos y herramientas
 
@@ -28,6 +28,8 @@ Preparada en MK-055. Reúne los cambios que tocaban reglas del núcleo: RK-01, R
 | RK-07 | Observar en uso real `/kit-iniciar`, `/kit-pausar` y la bitácora de `/kit-cierre`. `/kit-iniciar` es el más pesado y el de todo proyecto nuevo | Ninguno se ha ejecutado sobre un proyecto | Alta | Pendiente de casos |
 | RK-16 | Que `/kit-revisar` diga qué hacer con Git, cómo tratar una carpeta local fuera de Git y que pida anotar riesgos y preguntas en cada parte | C-07 | Baja | Propuesta |
 | RK-17 | Que `instalar.py` retire los comandos instalados que ya no existen en el kit | Revisión, parte 5 | Baja | Propuesta |
+| RK-20 | Declarar el modelo en la cabecera de los comandos con el campo `model`, en vez de solo avisar. La documentación lo admite, pero vale solo para el primer turno, cambia sin preguntar y se ignora sin aviso si la organización bloquea el modelo. Donde más sentido tiene es `/kit-cierre` | Documentación oficial, 2026-10-14; detalle en `MODELOS.md` del adaptador | Media | A decisión del responsable |
+| RK-21 | Observar el aviso de nivel de modelo de los comandos en sesiones reales, y probar retomar con el modelo intermedio | Versión 2.7.0; C-10 solo probó la recepción | Alta | Pendiente de casos |
 | RK-09 | Guardar periódicamente el detalle de horas por proyecto, porque la aplicación puede depurar sus registros | Sin caso todavía; riesgo conocido | Baja | Propuesta |
 | RK-10 | Estimar la duración de un proyecto o etapa a partir de la historia de horas | Pedido del responsable. Hoy hay dos días de datos | Baja | Esperar historia suficiente |
 

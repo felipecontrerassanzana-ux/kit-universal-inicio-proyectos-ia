@@ -873,3 +873,14 @@ Pedido por el responsable antes de recibir ese proyecto. Comprobación: once pru
 | Las reglas de mantenimiento no declaraban decisión ni versión en su línea de estado, mandaban actualizar «los documentos que repiten el dato» y exigían en cada sesión dos lecturas escritas para la primera | Componente 05, versión 2.6.0 | El kit no se había aplicado su propia versión | Adopción con `/kit-adoptar`: cuatro cambios en las reglas de mantenimiento | `AGENTS.md`, memoria, casos |
 
 Caso C-08. Excepción aceptada por el responsable: la línea de estado remite la versión al README. Comprobación: enlaces locales. Sin cambio de versión metodológica.
+
+## MK-058 — versión 2.7.0: nivel de modelo según la tarea · 2026-10-14
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El responsable agota las sesiones rápido porque el modelo más capaz queda como predeterminado y se usa también para cerrar o consultar | Ninguna | El kit no decía qué modelo conviene a cada tarea | Tres niveles en el componente 05 y una regla en el bloque y en la plantilla breve | 05, plantilla 11 |
+| Los nombres de modelos cambian con el tiempo | Ninguna | No había un lugar único para ellos | `MODELOS.md` en el adaptador de Claude Code, único archivo con nombres | Adaptador |
+| Ningún comando sabía qué nivel le conviene | Ninguna | — | Cada comando avisa al empezar solo si el modelo es de otro nivel y sugiere el del paso siguiente | Siete comandos |
+| README y manual con párrafos telegráficos y secciones añadidas al final | Método de narrativa y continuidad | Se incumplía la regla propia, RK-19 | Prosa clara y secciones ordenadas, sin cambiar reglas | README, manual |
+
+Decisión: pedido escrito del responsable del 2026-10-14, en ocho puntos. Prueba previa: caso C-10. Alternativa evaluada y no aplicada, a su decisión: el campo `model` de la cabecera de los comandos; queda en el roadmap. Comprobación: enlaces locales y pruebas de Python. Límite: el aviso de nivel no se ha observado en uso.

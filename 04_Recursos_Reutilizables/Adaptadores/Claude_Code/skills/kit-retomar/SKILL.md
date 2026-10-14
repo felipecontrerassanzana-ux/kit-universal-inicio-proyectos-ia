@@ -6,6 +6,8 @@ argument-hint: "[encargo de esta sesión]"
 ---
 <!-- kit-universal:adaptador-claude-code -->
 
+Nivel de modelo: intermedio. Si el modelo de esta sesión es de otro nivel según `{{RUTA_DEL_KIT}}/04_Recursos_Reutilizables/Adaptadores/Claude_Code/MODELOS.md`, dilo en una línea antes de empezar, pregunta si cambio de modelo o sigo, y espera la respuesta. Si ya es de este nivel, no digas nada sobre el modelo.
+
 Encargo de esta sesión, según el usuario (vacío si no lo indicó): $ARGUMENTS
 
 Retoma el proyecto de la carpeta de trabajo actual desde sus archivos. No escribas hasta terminar el informe.
@@ -17,3 +19,5 @@ Retoma el proyecto de la carpeta de trabajo actual desde sus archivos. No escrib
 5. Informa en pocas líneas: estado, qué trabajo está habilitado, siguiente acción y discrepancias encontradas. Después continúa con lo autorizado.
 
 Detalle de las reglas, solo si hace falta: `{{RUTA_DEL_KIT}}/01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md`.
+
+Al terminar: si el trabajo de hoy exige leer el proyecto entero o decidir su estructura, el más capaz; para cerrar la sesión, el rápido. Sugiérelo en una línea solo si es distinto del nivel en uso; si es el mismo, no digas nada sobre el modelo.
