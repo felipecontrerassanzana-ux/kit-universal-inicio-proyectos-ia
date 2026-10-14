@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-10-14 — regla de numeración de versiones, sin cambio metodológico
+
+CONTRIBUTING fija cuándo sube cada número de la versión: MAYOR si un proyecto ya organizado tiene que reorganizarse, MENOR si se agrega o cambia una regla del núcleo o lo que un proyecto debe tener, PARCHE si se corrige una regla sin agregar obligaciones. Los comandos, herramientas y cambios editoriales no cambian la versión. Formaliza el criterio aplicado desde la 2.6.0; las versiones anteriores no se renumeran. Versión 2.7.0 sin cambio.
+
 ## 2026-10-14 — referencias de versión conciliadas, sin cambio metodológico
 
 Cuatro cabeceras seguían citando la versión 2.6.0 tras integrar la 2.7.0: el README del módulo de migración, su anexo, el iniciador de traspaso y los perfiles de aplicación. Pasan a 2.7.0. CONTRIBUTING añade como comprobación de cierre de versión buscar el número anterior en todo lo vigente. Las ramas ya integradas se retiraron de GitHub y del equipo local. Versión 2.7.0 sin cambio.
