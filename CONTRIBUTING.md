@@ -31,6 +31,26 @@ Para cambios de continuidad entre espacios, contrastar recepción documental, co
 
 No añadir una licencia o declarar permisos sobre contribuciones ajenas sin confirmar autoridad. La falta de LICENSE no equivale a dominio público. Antes de una redistribución abierta, resolver los permisos del código y documentación.
 
+## Numeración de versiones
+
+La versión del kit tiene tres números, `MAYOR.MENOR.PARCHE`. Cuál sube depende de qué le cambia a un proyecto que ya sigue el kit, no del tamaño del cambio:
+
+| Sube | Cuándo | Qué hace un proyecto para adoptarla |
+|---|---|---|
+| MAYOR | Cambia la estructura del kit de modo que un proyecto ya organizado tiene que reorganizarse: componentes que desaparecen o cambian de función, una forma distinta de llevar estado o memoria | Una adopción con trabajo propio, decidida por el responsable humano |
+| MENOR | Se agrega, se quita o se cambia una regla del núcleo, o cambia lo que un proyecto debe tener, como una línea de estado o un archivo de entrada | `/kit-adoptar`, que suma o ajusta lo nuevo sin reorganizar |
+| PARCHE | Se corrige una regla del núcleo que estaba mal escrita, era ambigua o contradecía a otra, sin agregar obligaciones | Ninguna acción obligatoria; se toma en la siguiente adopción |
+
+No cambian la versión del kit: las correcciones editoriales, los comandos, las herramientas, las plantillas opcionales, los registros de mantenimiento ni el orden del repositorio. Se anotan en el CHANGELOG como unidades sin cambio de versión.
+
+- Al subir MAYOR o MENOR, los números de la derecha vuelven a cero: de 2.7.3 se pasa a 2.8.0 o a 3.0.0.
+- Un cambio que mezcla niveles sube por el más alto. Varias reglas nuevas en una misma tanda son una sola versión MENOR.
+- Quien mantiene el kit propone el número en la solicitud de revisión, con el motivo según esta tabla. Una versión MAYOR requiere la aprobación del responsable humano antes de integrarse.
+- Cada versión tiene su entrada en el CHANGELOG con tres partes: qué cambia, qué se conserva y qué tiene que hacer un proyecto para adoptarla.
+- Los módulos y recursos con versión propia, como el módulo de migración o los perfiles de aplicación, siguen la misma tabla aplicada a su propio contenido. Su cabecera indica además la versión del kit de referencia, que se concilia al subir la del kit.
+
+Esta regla rige desde la versión 2.6.0. Hasta la 2.5.27 cada cambio de regla subía solo el tercer número; esas versiones no se renumeran.
+
 ## Referencias de versiones en el README
 
 Cuando cambie un módulo, contrastar su versión declarada y su ruta con su fila en el README principal. Si cambia la versión del kit, actualizar también las referencias de los módulos sin numeración propia, aunque sus carpetas no hayan cambiado. Mantener el README como fotografía vigente, CHANGELOG como evolución e historial Git como revisiones exactas; no propagar adopciones a proyectos usuarios. Cambios meramente editoriales del índice no incrementan por sí solos la versión metodológica.
