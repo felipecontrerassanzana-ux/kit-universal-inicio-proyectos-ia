@@ -23,6 +23,7 @@ Creado el 2026-10-17, al terminar de adoptar la versión 3.0.0 en el propio mant
 | DK-013 | 2026-10-17 | Diez cambios a partir del trabajo en Web Tu Punto de Inicio, agrupados en una sola versión, que se muestra antes de integrarla | Núcleo, métodos, módulo web, comandos | Caso C-11 |
 | DK-014 | 2026-10-17 | Se aprueba la versión 3.0.0, MAYOR, y se integra. Se adopta en el propio mantenimiento. Felipe adopta la 3.0.0 en Web Tu Punto de Inicio desde su ventana, y en Web Tecno cuando lo reactive | Kit y proyectos | Historia, 2026-10-17 |
 | DK-015 | 2026-10-17 | Delegación del mantenimiento, ver abajo | Mantenimiento | Esta conversación: «hace la tanda», sobre la propuesta con la lista de lo reservado |
+| DK-016 | 2026-10-14 | Regla de numeración de versiones del kit, MAYOR.MENOR.PARCHE según lo que le cambia a un proyecto que ya sigue el kit, en `CONTRIBUTING.md`. Felipe la hizo; se registra el 2026-10-17, cuando lo informó | Versiones del kit | `CONTRIBUTING.md`, «Numeración de versiones»; changelog, 2026-10-14 |
 
 ## DK-015 · Delegación del mantenimiento
 
@@ -43,4 +44,4 @@ Una propuesta que toque algo reservado se presenta y espera su decisión.
 
 La autorización del 2026-10-12, dada en la etapa en que conducían Codex y Claude, decía: permiso persistente para commits, solicitudes de revisión e integración en la rama principal; sin permiso para distribución pública, secretos, reescritura de Git, modificación de proyectos consumidores, migración o retoma de negocio. Consta en la historia de la memoria. DK-015 la recoge.
 
-La regla de numeración de versiones de `CONTRIBUTING.md` se añadió el 2026-10-14. Su origen no quedó registrado en la memoria; consta en el changelog.
+La regla de numeración de versiones de `CONTRIBUTING.md` se añadió el 2026-10-14 sin registrar su origen. Corrección del 2026-10-17: Felipe informó que la hizo él; queda como DK-016.
