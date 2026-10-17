@@ -903,3 +903,7 @@ Ajuste del mismo día, por decisión del responsable al ver la versión: `/kit-c
 | `/kit-retomar` mezclaba abrir sesión y levantar una pausa | — | — | `/kit-reactivar`, simétrico de `/kit-pausar` | Dos comandos y el adaptador |
 
 Origen: observaciones del responsable sobre el trabajo en un proyecto real, caso C-11. Número de versión según la regla de CONTRIBUTING: MAYOR, porque cambia la forma de llevar la memoria; requiere su aprobación antes de integrarse. Comprobación: enlaces locales y pruebas. Límite: nada observado en uso.
+
+## MK-060 — el mantenimiento del kit adopta la 3.0.0 · 2026-10-17
+
+Por indicación de Felipe. La memoria del kit tenía su corte vigente y unos 30 KB de historia en el mismo archivo. Queda un estado vigente breve en la memoria y la historia aparte, trasladada sin cambios. Las reglas de mantenimiento registran cada cambio según el componente 04. Comprobación: tamaño del estado vigente, que el texto trasladado sea idéntico al anterior, y enlaces locales. Sin cambio de versión metodológica.

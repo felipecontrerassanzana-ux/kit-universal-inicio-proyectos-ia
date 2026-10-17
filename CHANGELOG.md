@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-10-17 — MK-060 · el mantenimiento del kit adopta la 3.0.0, sin cambio metodológico
+
+La memoria del mantenimiento queda con un estado vigente breve, y todo lo anterior pasa sin cambios a `Mantenimiento/MEMORIA_HISTORIA_KIT.md`. Las reglas de mantenimiento registran cada cambio según su tipo. Nada cambia para los proyectos usuarios. Versión 3.0.0 sin cambio.
+
 ## 2026-10-17 — v3.0.0 — memoria con estado vigente, registro mínimo y delegaciones
 
 Por qué MAYOR. Según la regla de numeración de CONTRIBUTING, cambia la forma de llevar estado y memoria: un proyecto con memoria larga o con el estado repetido en muchos documentos tiene que reorganizarse para cumplirla.

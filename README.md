@@ -225,7 +225,7 @@ El repositorio es privado y usa la rama `main`. Incluye plantillas de incidencia
 
 Estos registros son de quienes mantienen la biblioteca; un proyecto usuario no necesita leerlos.
 
-- [Memoria persistente del kit](Mantenimiento/MEMORIA_PERSISTENTE_KIT.md): corte de mantenimiento, alcance autorizado, pendientes y orden de retoma. Se mantiene separada de las memorias de los proyectos usuarios.
+- [Memoria persistente del kit](Mantenimiento/MEMORIA_PERSISTENTE_KIT.md): estado vigente del mantenimiento, alcance autorizado, pendientes y orden de retoma; lo fechado, en su [historia](Mantenimiento/MEMORIA_HISTORIA_KIT.md). Se mantiene separada de las memorias de los proyectos usuarios.
 - [Roadmap](Mantenimiento/ROADMAP_KIT.md): mejoras propuestas y todavía no aplicadas, con su evidencia y prioridad.
 - [Casos reales](Mantenimiento/CASOS_DE_TRASPASO.md): qué funcionó y qué falló cada vez que un comando se usó sobre un proyecto. Registro interno, no distribuible.
 - [Registro de mejoras](Mantenimiento/REGISTRO_MEJORAS_KIT.md): criterios generalizables, estado de integración y comprobaciones; no transfiere decisiones ni permisos entre proyectos.

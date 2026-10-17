@@ -2,13 +2,13 @@
 
 Estas reglas son del mantenimiento de este repositorio. No son la plantilla de reglas para proyectos, que está en `01_Inicio_Universal/05_AGENTS_PLANTILLA.md`. Aquí se mantiene el kit; ningún proyecto usuario se trabaja desde esta carpeta.
 
-Estado: EN_EJECUCION desde 2026-10-12 · decisión: Felipe encargó el mantenimiento a Claude (memoria, «Permisos vigentes»). La versión del kit está en `README.md`. Detalle en `Mantenimiento/MEMORIA_PERSISTENTE_KIT.md`.
+Estado: EN_EJECUCION desde 2026-10-12 · decisión: Felipe encargó el mantenimiento a Claude (memoria, «Permisos»). La versión del kit está en `README.md`. Detalle en `Mantenimiento/MEMORIA_PERSISTENTE_KIT.md`.
 
 ## Inicio de cada sesión
 
-- Leer el corte vigente de `Mantenimiento/MEMORIA_PERSISTENTE_KIT.md`: dice quién conduce, qué permisos hay y qué sigue.
+- Leer el estado vigente de `Mantenimiento/MEMORIA_PERSISTENTE_KIT.md`: dice quién conduce, qué permisos hay y qué sigue.
 - Leer `Mantenimiento/ROADMAP_KIT.md` y el resumen de `Mantenimiento/CASOS_DE_TRASPASO.md`.
-- Para el porqué de una decisión o el detalle de un hallazgo, consultar `Mantenimiento/CONTINUIDAD_2026-10-13.md` y `Mantenimiento/REVISION_INTEGRAL_2026-10-13.md`; no hace falta leerlos en cada sesión.
+- Para el porqué de una decisión o el detalle de un hallazgo, consultar `Mantenimiento/MEMORIA_HISTORIA_KIT.md`, `Mantenimiento/CONTINUIDAD_2026-10-13.md` y `Mantenimiento/REVISION_INTEGRAL_2026-10-13.md`; no hace falta leerlos en cada sesión.
 - Comprobar Git antes de creer cualquier estado escrito: `git fetch`, `git status` y que la rama principal esté al día con el remoto.
 - El chat no es la fuente de contexto. Tras una compresión o una sesión nueva, releer estos archivos.
 
@@ -44,4 +44,4 @@ Estado: EN_EJECUCION desde 2026-10-12 · decisión: Felipe encargó el mantenimi
 
 - Cada resultado de un comando sobre un proyecto real se anota como caso cuando se conoce.
 - Cada mejora propuesta y no aplicada se anota en el roadmap, con su evidencia.
-- Al cerrar una unidad, actualizar el corte vigente de la memoria del kit y, si cambió el estado, la línea de estado de este archivo. La versión se actualiza en `README.md` y en los documentos que `CONTRIBUTING.md` manda conciliar.
+- Al cerrar una unidad, reemplazar el estado vigente de la memoria del kit, pasar lo fechado a su historia y, si cambió el estado, actualizar la línea de estado de este archivo. Cada cambio se registra donde corresponde a su tipo, según el componente 04. La versión se actualiza en `README.md` y en los documentos que `CONTRIBUTING.md` manda conciliar.
