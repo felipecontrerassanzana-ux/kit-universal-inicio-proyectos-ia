@@ -73,4 +73,4 @@ La revisión se conserva en el registro vigente solo cuando la escritura esté a
 
 Aplicar con [control de colaboración](CONTROL_COLABORACION_Y_DECISIONES.md) y la [guía de informes](../03_Modulos_Especializados/Proyectos_Documentales/LECTURA_Y_VALIDACION_DE_INFORMES.md).
 
-Ante un dato material cambiado, revisar también documentos del recorrido que lo reproducen, aunque no se editaran. Concordancia con corte MP según el [núcleo 04](../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md), dentro del permiso y con historia explícita; enlaces correctos no acreditan esa concordancia.
+Ante un dato material cambiado, registrarlo donde corresponde a su tipo según el [núcleo 04](../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md), dentro del permiso y con historia explícita. Las etiquetas de clasificación de afirmaciones no van en documentos para personas: ahí se escribe en lenguaje claro y los límites se declaran con palabras.

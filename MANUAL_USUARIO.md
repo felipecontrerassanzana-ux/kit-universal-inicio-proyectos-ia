@@ -1,6 +1,6 @@
 # Manual de usuario del Kit Universal de Inicio de Proyectos con IA
 
-Versión del kit 2.7.0 · 2026-10-14. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
+Versión del kit 3.0.0 · 2026-10-17. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
 
 ## Qué función cumple cada participante
 
@@ -34,6 +34,7 @@ El [adaptador para Claude Code](04_Recursos_Reutilizables/Adaptadores/Claude_Cod
 | `/kit-recibir`, `/kit-adoptar`, `/kit-revisar` | Proyecto que viene de otra aplicación, en ese orden |
 | `/kit-retomar` y `/kit-cierre` | Al empezar y al terminar una sesión |
 | `/kit-pausar` | Cuando decides detener el proyecto |
+| `/kit-reactivar` | Cuando decides levantar una pausa, con el alcance que indiques |
 
 Una decisión la escribes tú. Si pegas en el chat un texto preparado en otra conversación y ese texto contiene una decisión reservada a ti, como pausar, retomar, adoptar o cambiar quién conduce, la IA te pedirá confirmarla con tus palabras. Una frase tuya antes del texto pegado, por ejemplo «estas son mis decisiones», evita esa ida y vuelta.
 

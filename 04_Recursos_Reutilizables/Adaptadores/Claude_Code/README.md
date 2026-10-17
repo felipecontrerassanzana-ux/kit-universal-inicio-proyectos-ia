@@ -1,6 +1,6 @@
 # Adaptador para Claude Code
 
-Recurso opcional. Reúne lo específico de Claude Code para trabajar con proyectos que siguen el kit: comandos para iniciar, adoptar, recibir, revisar, retomar, pausar y cerrar sesión, y un bloqueo técnico de escritura para proyectos pausados. Las reglas siguen estando en el núcleo; aquí no hay reglas nuevas.
+Recurso opcional. Reúne lo específico de Claude Code para trabajar con proyectos que siguen el kit: comandos para iniciar, adoptar, recibir, revisar, retomar, pausar, reactivar y cerrar sesión, y un bloqueo técnico de escritura para proyectos pausados. Las reglas siguen estando en el núcleo; aquí no hay reglas nuevas.
 
 Cada proyecto lleva, como respaldo, un `CLAUDE.md` de una línea que importa `AGENTS.md`; los comandos lo proponen. El mecanismo de carga de instrucciones y ese archivo están descritos en el [perfil P-02](../PERFILES_DE_APLICACION.md).
 
@@ -12,8 +12,9 @@ Cada proyecto lleva, como respaldo, un `CLAUDE.md` de una línea que importa `AG
 | `/kit-adoptar [contexto]` | Proyecto existente que no sigue el kit, o sigue una versión anterior | Propone qué crear o ajustar sin mover nada y conservando sus reglas propias; escribe solo tras aceptación |
 | `/kit-recibir` | Proyecto que conducía otra aplicación | Inventario, lectura, informe de recepción y, tras aceptación, nota de sucesión. No adopta el kit |
 | `/kit-revisar [foco]` | Después de recibir un proyecto y antes de trabajarlo; en uno pausado, al retomarlo | Lee completo lo vigente, por partes, y deja una revisión escrita en el proyecto: cobertura, mapa, diferencias, riesgos y preguntas. No corrige |
-| `/kit-retomar [encargo]` | Inicio de una sesión en un proyecto ya recibido | Lee entrada y memoria, compara con los archivos, respeta la pausa e informa |
-| `/kit-pausar [motivo]` | El responsable decide pausar | Acta de pausa, memoria al día y, si se acepta, bloqueo de escritura |
+| `/kit-retomar [encargo]` | Inicio de una sesión en un proyecto ya recibido | Lee la línea de estado, la entrada y la memoria, compara con los archivos e informa. No levanta pausas: si encuentra una, sugiere `/kit-reactivar` |
+| `/kit-pausar [motivo]` | El responsable decide pausar | Pausa registrada como decisión, memoria y línea de estado al día y, si se acepta, bloqueo de escritura |
+| `/kit-reactivar [alcance]` | El responsable decide levantar una pausa | Registra la reactivación como decisión con su alcance, actualiza la memoria y la línea de estado y pide retirar a mano el bloqueo de escritura si lo hay |
 | `/kit-cierre` | Fin de una sesión de trabajo | Actualiza la memoria persistente, anota la sesión en la bitácora y propone o hace el commit |
 
 Cada comando dice al empezar qué nivel de modelo le conviene, solo si el de la sesión es de otro nivel, y pregunta si se cambia; al terminar sugiere el del paso siguiente. Los niveles, los modelos que les corresponden y cómo cambiar de uno a otro están en [MODELOS.md](MODELOS.md), el único archivo del kit con nombres de modelos.
@@ -35,7 +36,7 @@ El instalador solo reemplaza o retira comandos que llevan la marca de este adapt
 [pausa.settings.json](pausa.settings.json) contiene una regla que deniega a Claude Code editar o crear archivos en la carpeta del proyecto. Se copia como `.claude/settings.json` dentro del proyecto pausado; si ese archivo ya existe, se agrega la regla a su lista `deny`.
 
 - Refuerza la pausa, no la reemplaza: el acta y la indicación humana siguen siendo el registro de la pausa.
-- Se retira a mano, borrando la regla o el archivo. Claude Code no puede quitarla, porque la regla también cubre ese archivo. Retirarla es parte de la retoma.
+- Se retira a mano, borrando la regla o el archivo. Claude Code no puede quitarla, porque la regla también cubre ese archivo. Retirarla es parte de la reactivación: `/kit-reactivar` pide hacerlo antes de escribir.
 - Cubre las herramientas de edición de Claude Code y las redirecciones de comandos que reconoce. No impide que un script escriba por su cuenta ni afecta a otras aplicaciones.
 - Para una revisión excepcional autorizada durante la pausa, el responsable retira la regla, se hace el ajuste y se vuelve a colocar.
 
@@ -89,4 +90,4 @@ En un proyecto real abierto con la extensión de VS Code 2.1.296, las reglas de 
 
 `tiempo_por_proyecto.py`: siete pruebas automáticas con registros sintéticos y una ejecución sobre los registros reales del equipo, cuyo resultado coincidió con las horas de inicio y fin conocidas de las conversaciones.
 
-Observado en sesiones interactivas sobre proyectos reales: `/kit-recibir`, `/kit-adoptar`, `/kit-retomar` y `/kit-revisar`. No observado: `/kit-iniciar`, `/kit-pausar` y `/kit-cierre`. El instalador tiene seis pruebas automáticas en `pruebas/`, incluida la comprobación de que todas las rutas escritas en los comandos existen.
+Observado en sesiones interactivas sobre proyectos reales: `/kit-recibir`, `/kit-adoptar`, `/kit-retomar` y `/kit-revisar`. No observado: `/kit-iniciar`, `/kit-pausar`, `/kit-reactivar` y `/kit-cierre`. El instalador tiene seis pruebas automáticas en `pruebas/`, incluida la comprobación de que todas las rutas escritas en los comandos existen.

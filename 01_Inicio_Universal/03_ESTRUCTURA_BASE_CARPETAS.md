@@ -63,7 +63,8 @@ proyecto/
 │   ├── 03-arquitectura/
 │   ├── 04-operacion/
 │   ├── 05-decisiones/
-│   │   ├── MEMORIA_PERSISTENTE.md
+│   │   ├── MEMORIA_PERSISTENTE.md   estado vigente, al inicio y breve
+│   │   ├── MEMORIA_HISTORIA.md      lo fechado, que no se reescribe
 │   │   ├── DECISIONES.md
 │   │   └── PREGUNTAS_ABIERTAS.md
 │   ├── 06-versiones/
@@ -92,6 +93,7 @@ proyecto/
 - Los datos reales no se usan como fixtures ni demostraciones.
 - Un entregable aprobado se separa de borradores y renders temporales.
 - Respaldar no equivale a versionar; versionar no equivale a publicar.
+- Para conservar el historial se recomienda Git local, también en proyectos que no son de código y sin remoto. Inicializarlo requiere autorización. Sin Git, los respaldos se hacen solo por hito o entrega, no como carpetas de copias por cada cambio.
 - Antes de mover archivos existentes se revisan referencias, automatizaciones y
   rutas configuradas.
 

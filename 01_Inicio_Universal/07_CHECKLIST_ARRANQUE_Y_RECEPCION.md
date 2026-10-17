@@ -28,7 +28,9 @@ Los apartados siguientes se aplican cuando la definición permite orientar el tr
 - [ ] Código, documentación, configuración, datos, pruebas y temporales separados.
 - [ ] `AGENTS.md`, `INICIO_PROYECTO.md`, README, roadmap, seguridad y changelog creados o justificados.
 - [ ] Cada aplicación de IA en uso carga `AGENTS.md` por sí sola o tiene un adaptador que lo importa; comprobado en una sesión real o declarado pendiente.
-- [ ] Línea de estado presente en el archivo de reglas, con estado, decisión y versión del kit; los demás documentos enlazan la memoria y no repiten ese dato.
+- [ ] Línea de estado presente en el archivo de reglas, con estado y decisión; el archivo de reglas no lleva versiones de entregables, cortes ni historia.
+- [ ] Memoria con un único estado vigente al inicio, dentro del tamaño máximo; lo fechado, en su archivo de historia.
+- [ ] Historial de archivos conservado con Git local, o, sin Git, con respaldos solo por hito o entrega.
 - [ ] Memoria, decisiones y preguntas abiertas tienen ubicación única.
 
 ## Estado y evidencia
@@ -84,7 +86,7 @@ Aplicar el [protocolo 04](04_MEMORIA_PERSISTENTE_PLANTILLA.md) al establecer con
 - [ ] Archivo/sección MP responsable identificado y enlazado; existencia no inferida por encontrar planes/entradas.
 - [ ] Primera propuesta de escritura incluye establecimiento/reutilización, ubicación y mínimo; permiso limitado no se amplía automáticamente.
 - [ ] Con escritura autorizada, guardado/acceso y mínimo contrastados: alcance, fuentes, autoridad, resultados/evidencia, pendientes y siguiente paso/condición.
-- [ ] Recorrido afectado examinado también en documentos no editados; datos operativos anteriores conciliados o históricos localizados.
+- [ ] Cada cambio registrado donde corresponde a su tipo, según la tabla del componente 04; sin recorrer todos los documentos que repiten un dato.
 - [ ] Coherencia del contenido distinta de enlaces/huellas; cobertura y discrepancias pendientes declaradas.
 - [ ] Recuperación tras compresión/nueva sesión usa fuentes; MP ausente/desfasada no se inventa desde un resumen.
 - [ ] Coordinador tiene corte propio y referencias a proyectos; no fusión de memorias/permisos.

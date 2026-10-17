@@ -49,11 +49,11 @@ Aplicar el [protocolo obligatorio del núcleo 04](../../01_Inicio_Universal/04_M
 
 ## Memoria contundente y manejable
 
-Conservar fundamentos y evolución sustantiva, con una entrada vigente clara y enlaces al historial completo. Evitar tanto reemplazar todo por un resumen como acumular aclaraciones sin actualizar prioridades.
+Conservar fundamentos y evolución sustantiva con un estado vigente breve al inicio de la memoria, que se reemplaza en cada cambio, y un archivo de historia aparte para lo fechado, según el [núcleo 04](../../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md). Evitar tanto reemplazar todo por un resumen como acumular aclaraciones sin actualizar prioridades.
 
 Registrar decisiones sin reescribir el pasado: una decisión nueva sustituye o delimita otra con referencia. Preguntas, candidatos y temas emergentes tienen funciones distintas; pueden compartir archivo si se distinguen sus estados.
 
-Revisar coherencia cuando cambie alcance, arquitectura, versión de prototipo o autorización: iniciador, README, índices, MP, roadmap, preguntas y evidencia. Un archivo actualizado no garantiza que sus puertas de entrada lo reflejen.
+Cuando cambie alcance, arquitectura, versión de prototipo o autorización, registrar el cambio donde corresponde a su tipo, según la tabla del núcleo 04, en vez de recorrer todos los documentos que lo repiten.
 
 Durante pausa aplicar el componente 08. Registrar corte, límites y próximo paso no ejecutado. No afirmar una fase finalizada si incumple sus criterios; los pendientes transferibles deben tener destino y responsable.
 
@@ -111,7 +111,7 @@ Aplicar el [acuerdo de trabajo por módulo](../../03_Modulos_Especializados/READ
 
 ## Comprobación práctica del corte vigente
 
-Ante cambios materiales, contrastar en conjunto entrada, índice, memoria, roadmap, preguntas, entregables y evidencia: estado, versión, autoridad, prioridad y próximo paso deben ser compatibles. Registrar discrepancias y su corrección en el gobierno existente. Una cabecera histórica que diga vigente debe quedar inequívocamente situada en su corte anterior.
+Ante cambios materiales, comprobar que el estado vigente de la memoria, la línea de estado y el documento afectado digan lo mismo: estado, versión, autoridad, prioridad y próximo paso. El contraste de cobertura completo se hace al cerrar una fase o adoptar una versión. Una cabecera histórica que diga vigente debe quedar inequívocamente situada en su corte anterior.
 
 Preparar progresivamente la entrega acordada enlazando resultados, fundamentos, diagramas y anexos desde sus fuentes únicas. Antes de entregarla, identificar versiones compatibles, objeto de aceptación, exclusiones y pendientes con destino/responsable. Un manifiesto organiza una entrega; no la aprueba ni exige copiar sus fuentes.
 

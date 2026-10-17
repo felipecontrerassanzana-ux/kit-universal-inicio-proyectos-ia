@@ -28,6 +28,8 @@ Preparada en MK-055. Reúne los cambios que tocaban reglas del núcleo: RK-01, R
 | RK-07 | Observar en uso real `/kit-iniciar`, `/kit-pausar` y la bitácora de `/kit-cierre`. `/kit-iniciar` es el más pesado y el de todo proyecto nuevo | Ninguno se ha ejecutado sobre un proyecto | Alta | Pendiente de casos |
 | RK-16 | Que `/kit-revisar` diga qué hacer con Git, cómo tratar una carpeta local fuera de Git y que pida anotar riesgos y preguntas en cada parte | C-07 | Baja | Propuesta |
 | RK-17 | Que `instalar.py` retire los comandos instalados que ya no existen en el kit | Revisión, parte 5 | Baja | Propuesta |
+| RK-22 | Observar la versión 3.0.0 en uso: una adopción que separe estado vigente e historia, un cierre con registro mínimo y una reactivación | Nada de la versión se ha visto funcionar | Alta | Pendiente de casos |
+| RK-23 | Aplicar la 3.0.0 al propio mantenimiento del kit: estado vigente de la memoria aparte de su historia | La memoria del kit tiene corte e historia en el mismo archivo | Media | Propuesta |
 | RK-21 | Observar el aviso de nivel de modelo de los comandos en sesiones reales, y probar retomar con el modelo intermedio | Versión 2.7.0; C-10 solo probó la recepción | Alta | Pendiente de casos |
 | RK-09 | Guardar periódicamente el detalle de horas por proyecto, porque la aplicación puede depurar sus registros | Sin caso todavía; riesgo conocido | Baja | Propuesta |
 | RK-10 | Estimar la duración de un proyecto o etapa a partir de la historia de horas | Pedido del responsable. Hoy hay dos días de datos | Baja | Esperar historia suficiente |

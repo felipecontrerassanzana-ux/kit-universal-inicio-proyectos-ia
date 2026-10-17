@@ -1,0 +1,23 @@
+---
+name: kit-reactivar
+description: Levanta la pausa del proyecto de la carpeta actual con el alcance que indica el responsable, y la registra como decisión.
+disable-model-invocation: true
+argument-hint: "[alcance de la reactivación]"
+---
+<!-- kit-universal:adaptador-claude-code -->
+
+Nivel de modelo: intermedio. Si el modelo de esta sesión es de otro nivel según `{{RUTA_DEL_KIT}}/04_Recursos_Reutilizables/Adaptadores/Claude_Code/MODELOS.md`, dilo en una línea antes de empezar, pregunta si cambio de modelo o sigo, y espera la respuesta. Si ya es de este nivel, no digas nada sobre el modelo.
+
+El usuario indica reactivar el proyecto de la carpeta de trabajo actual. Alcance declarado (vacío si no lo indicó): $ARGUMENTS
+
+Es el paso simétrico de `/kit-pausar`. Reactivar es una decisión del responsable: este comando la registra, no la toma.
+
+1. Comprueba que el proyecto esté pausado: lee la línea de estado del archivo de reglas, el estado vigente de la memoria persistente y el acta de pausa. Si no está pausado, dilo y no escribas nada.
+2. Si el alcance está vacío, pregunta qué se reactiva: todo el proyecto o una parte, y qué queda suspendido. No supongas un alcance. Si el usuario no lo escribió con sus palabras, pídele que lo confirme.
+3. Lee `{{RUTA_DEL_KIT}}/01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md`, «Orden de retoma», y contrasta lo que cambió desde el corte de la pausa: archivos y, si hay Git, `git status` y los últimos commits.
+4. Si el proyecto tiene la regla de bloqueo de escritura en `.claude/settings.json`, Claude Code no puede quitarla: pide al usuario que la borre a mano antes de seguir, y espera.
+5. Registra la reactivación como decisión, con fecha, alcance y lo que sigue suspendido, sin reescribir el acta de pausa. Reemplaza el estado vigente de la memoria: estado, alcance reactivado y primera acción. Lo que era vigente durante la pausa pasa a la historia de la memoria. Actualiza la línea de estado del archivo de reglas con el estado y la decisión. No recorras los demás documentos.
+6. Si el proyecto tiene Git, propone el commit.
+7. Informa en pocas líneas el estado nuevo, el alcance y la primera acción, y continúa con ella si el usuario la autorizó.
+
+Al terminar: el trabajo que sigue conviene en el nivel intermedio; si exige leer el proyecto entero o decidir su estructura, en el más capaz. Sugiérelo en una línea solo si es distinto del nivel en uso; si es el mismo, no digas nada sobre el modelo.

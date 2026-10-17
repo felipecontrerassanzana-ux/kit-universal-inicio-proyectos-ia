@@ -886,3 +886,20 @@ Caso C-08. Excepción aceptada por el responsable: la línea de estado remite la
 Decisión: pedido escrito del responsable del 2026-10-14, en ocho puntos. Prueba previa: caso C-10. Alternativa evaluada y no aplicada, a su decisión: el campo `model` de la cabecera de los comandos; queda en el roadmap. Comprobación: enlaces locales y pruebas de Python. Límite: el aviso de nivel no se ha observado en uso.
 
 Ajuste del mismo día, por decisión del responsable al ver la versión: `/kit-cierre` pasa al nivel intermedio, porque cerrar una sesión escribe el corte de la memoria, y de él depende la continuidad. El nivel rápido queda solo para consultas. El campo `model` no se aplica en ningún comando; RK-20 se cierra con ese motivo.
+
+## MK-059 — versión 3.0.0: memoria con estado vigente, registro mínimo y delegaciones · 2026-10-17
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Cada cambio obligaba a recorrer todos los documentos que repiten un dato | Componentes 04 y 08 | La obligación de recorrer, añadida para compensar la repetición | Tabla de registro mínimo por tipo de cambio | 04, 05, 07, 08, métodos, `/kit-cierre`, `/kit-pausar` |
+| El archivo de reglas acumuló versiones de entregables y cortes, y se carga en cada sesión | Componente 05: línea de estado con versión del kit | La línea admitía datos que cambian a menudo | Solo reglas y estado con decisión; lo demás en la memoria | 05, plantilla 11, comandos |
+| Memorias de decenas de KB que una sesión no lee enteras | Componente 04: un corte vigente claro | Sin forma ni tamaño | Estado vigente al inicio, unos 4 KB, e historia aparte | 04, 03, comandos |
+| Carpetas de respaldo con copias y manifiestos por cada ajuste | Componente 08 | Sin alternativa | Git local recomendado; sin Git, respaldo por hito | 03, 04, 08, comandos |
+| Autorizar acción por acción frena el trabajo avanzado | Bloque de reglas: autorizaciones dentro de su alcance | Sin forma de delegar por tema | Delegación por tema con lo reservado explícito | 04, 05, control de colaboración |
+| Instrucciones humanas registradas como fuentes | Ninguna explícita | — | Instrucciones en decisiones; fuentes solo citables | 04, 05 |
+| Verificaciones que pasaban por buenas sin serlo | Métodos y módulo web | Trampas no documentadas | Trampas en el módulo web, en investigación y en el método común | Tres archivos |
+| Consultas públicas sin criterio de volumen ni de bloqueo | Investigación | — | Solo lectura, sin cuenta, volumen bajo; detenerse ante credenciales o bloqueos | Investigación |
+| Etiquetas de auditoría en documentos para personas | Método común | — | Etiquetas solo en evidencia y cobertura | Método común, narrativa, 05 |
+| `/kit-retomar` mezclaba abrir sesión y levantar una pausa | — | — | `/kit-reactivar`, simétrico de `/kit-pausar` | Dos comandos y el adaptador |
+
+Origen: observaciones del responsable sobre el trabajo en un proyecto real, caso C-11. Número de versión según la regla de CONTRIBUTING: MAYOR, porque cambia la forma de llevar la memoria; requiere su aprobación antes de integrarse. Comprobación: enlaces locales y pruebas. Límite: nada observado en uso.

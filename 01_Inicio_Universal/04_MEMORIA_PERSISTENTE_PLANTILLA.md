@@ -10,6 +10,14 @@ Con definición suficiente, localizar la MP existente y comprobar función, acce
 
 Un proyecto pequeño puede usar una sección «Memoria y corte vigente» en su plan o índice. Identificar explícitamente archivo/sección responsable y enlazarlo desde la entrada; no presumir equivalencia por encontrar próximos pasos dispersos. Proyecto organizado reutiliza su MP. Todos sus módulos y fases actualizan esa misma fuente, sin memorias por módulo, fase, sesión o proveedor.
 
+### Estado vigente e historia
+
+La memoria empieza con un único **estado vigente**: lo que hoy es verdad del proyecto y lo que sigue. Se reemplaza en cada cambio, no se le añaden entradas. Lo fechado, como unidades terminadas, cortes anteriores o decisiones ya aplicadas, pasa a un archivo de historia aparte, por ejemplo `MEMORIA_HISTORIA.md`, que el estado vigente enlaza. La historia no se reescribe.
+
+- Tamaño máximo propuesto del estado vigente: unos 4 KB, del orden de 40 líneas. Es lo que una sesión puede leer completo al empezar sin gastar la sesión en ello.
+- Si lo supera, lo que sobra es historia, o detalle que pertenece a otro registro: decisiones, preguntas, roadmap o el propio entregable.
+- Un proyecto pequeño puede tener el estado vigente como sección y la historia al final del mismo archivo, separadas por un título claro, mientras el estado siga dentro del tamaño.
+
 Si el permiso se limita a determinados archivos, respetarlo: sección equivalente dentro de ellos solo si corresponde a su objeto autorizado, o propuesta de ampliación mínima. No crear un tercer archivo por inferencia. Si falta establecer o actualizar el corte y no hay permiso/capacidad de guardado, informar «continuidad persistente pendiente», entregar corte revisable en pantalla cuando corresponda y continuar únicamente trabajo independiente autorizado. No declarar recepción persistida ni retoma autónoma preparada mientras falte el registro esencial. Guardado humano o bloque entregado no acreditan archivo accesible hasta comprobarlo.
 
 ### Contenido mínimo comprobable
@@ -23,13 +31,26 @@ Si el permiso se limita a determinados archivos, respetarlo: sección equivalent
 | Pendientes | Incógnitas, contradicciones, riesgos, responsable asignado o por confirmar y efecto |
 | Continuación | Próxima acción exacta, resultado/criterio, estado autorizada/propuesta/suspendida y condición de avance |
 
-Enlazar registros responsables sin reproducirlos como otras copias editables. MP orienta el corte, pero no sustituye evidencia primaria ni otorga autoridad por resumir una decisión. Documentar fielmente permisos recibidos en chat dentro del alcance, con objeto/fecha y referencia identificable; no inventar aprobación ni heredar permisos de otro proyecto.
+Enlazar registros responsables sin reproducirlos como otras copias editables. MP orienta el corte, pero no sustituye evidencia primaria ni otorga autoridad por resumir una decisión. Las instrucciones, autorizaciones y decisiones del responsable humano dadas en el chat se registran en el registro de decisiones, con fecha, objeto y alcance, y la memoria las enlaza; el registro de fuentes queda solo para fuentes citables. No inventar aprobación ni heredar permisos de otro proyecto.
+
+### Autorizaciones amplias por tema
+
+El responsable puede delegar por tema, por ejemplo «documentar y mejorar la propuesta completa de la tienda», en vez de autorizar acción por acción. Una delegación así vale hasta nuevo aviso y se registra como decisión con fecha, tema y alcance, junto con la lista explícita de lo que sigue reservado. Siempre quedan reservados, salvo indicación específica: la oferta comercial (precios, condiciones y promesas a clientes), la publicación, el gasto y cualquier compromiso o contacto con terceros. Dentro del tema delegado, los pasos no requieren confirmación; fuera de él o en lo reservado, sí.
 
 ### Mantener y comprobar antes de transitar
 
 1. Nueva sesión, compresión de contexto o cambio de aplicación: leer entrada, MP, reglas, decisiones y fuentes necesarias según orden propio; contrastar corte y cambios reales. No reconstruir desde el resumen del chat. Si falta MP, diagnosticar desde fuentes responsables y proponer recuperación autorizada, sin inventar antecedentes.
 2. Cambio material de alcance, permiso, decisión, resultado, estado, entorno o prioridad: persistir durante la unidad, antes de pasar a otra fase/rama o entregar su cierre. En tareas extensas dejar puntos de continuidad al concluir unidades verificables, sin esperar al final ni registrar cada comando/mensaje.
-3. El estado del proyecto y la versión del kit se escriben en dos lugares: esta memoria y la línea de estado del archivo de reglas que se carga en cada sesión, según el [componente 05](05_AGENTS_PLANTILLA.md). Los demás documentos los enlazan. Si el proyecto todavía repite esos u otros datos, recorrer entradas y documentos que reproducen el dato cambiado, aunque no se hayan editado: índice, plan, diagnóstico, instrucciones, pendientes y derivados pertinentes. Actualizar lo autorizado o identificar el tramo como histórico con corte/enlace al vigente; preservar fundamentos. MP nueva no corrige por sí sola instrucciones antiguas.
+3. Registrar cada cambio solo donde corresponde a su tipo, según la tabla siguiente, y no recorrer todos los documentos que repiten un dato. Si el proyecto todavía repite el estado o la versión en otros documentos, proponer una vez sustituir esas repeticiones por un enlace a la memoria; mientras no se acepte, se actualizan solo cuando cambia ese dato.
+
+| Tipo de cambio | Dónde se registra | Dónde no |
+|---|---|---|
+| Decisión del responsable, incluidas sus instrucciones y autorizaciones | Registro de decisiones, estado vigente de la memoria y el documento que la decisión cambia. El changelog, si existe, la enlaza en una línea sin repetirla | No en el registro de fuentes ni en el archivo de reglas, salvo la línea de estado |
+| Cambio de estado: pausa, retoma, cierre | Decisión, estado vigente de la memoria y línea de estado del archivo de reglas | No en el README, el índice ni el roadmap: enlazan la memoria |
+| Avance del trabajo | El entregable y el estado vigente de la memoria | No en documentos que solo lo enlazan |
+| Cobertura y contraste requisito → evidencia | Solo al cerrar una fase y al adoptar una versión del kit | No en cada sesión ni en cada cambio |
+| Lo que ya no es vigente | Archivo de historia de la memoria, fechado | No en el estado vigente |
+
 4. Releer estado final: comparar contenido, versión, autoridad, permisos, pendientes y próximo paso, además de rutas. Registrar cobertura, resultados y discrepancias en gobierno existente. Si faltan escrituras necesarias, explicar efecto y pedir solo esa ampliación; limitar la conclusión dependiente sin declarar coherencia completa ni detener unidades independientes.
 5. Entregar ubicación del corte y siguiente acción compatible en conversación; continuar si autorizada/no bloqueada. Responder una pregunta lateral y seguir el encargo vigente, salvo pausa, cancelación o dependencia real. Aceptación, pausa y cierre conservan sus condiciones.
 
@@ -41,7 +62,7 @@ Comprobar adecuación sobre los artefactos reales finales y las fuentes esencial
 
 ### Control de aplicación y cierre con evidencia
 
-Adoptar una versión registra una referencia; no demuestra que sus reglas estén aplicadas. Ante adopción autorizada, cambio material o cierre de unidad, identificar requisitos pertinentes del núcleo, métodos, módulos y criterios acordados. Contrastar su aplicación en los artefactos finales y documentos que repitan el dato, aunque no se hayan editado. No auditar toda la biblioteca ni registrar cada mensaje.
+Adoptar una versión registra una referencia; no demuestra que sus reglas estén aplicadas. Al adoptar una versión del kit y al cerrar una fase, y solo entonces, identificar requisitos pertinentes del núcleo, métodos, módulos y criterios acordados. Contrastar su aplicación en los artefactos finales y documentos que repitan el dato, aunque no se hayan editado. No auditar toda la biblioteca ni registrar cada mensaje.
 
 Conservar en la MP o registro de comprobaciones ya responsable un contraste proporcional, en tabla o texto equivalente: **requisito y localizador → artefacto/versión y sección → comprobación realizada → evidencia localizada → resultado y efecto**. Una casilla marcada, una declaración de relectura o una cifra de enlaces no sustituyen esa evidencia. Puede agrupar requisitos con la misma comprobación; no exige otro archivo ni guardar razonamiento interno, sino justificaciones y resultados verificables.
 
@@ -59,11 +80,13 @@ Coordinador autorizado conserva memoria de su propio encargo: universo/selecció
 
 Memoria automática del proveedor, instrucciones de aplicación, estado técnico/checkpoints y MP documental tienen funciones diferentes. Ninguno demuestra por sí solo continuidad, comprensión o vigencia de los otros. Si hay escritura concurrente, acordar responsables/integración antes de modificar fuente compartida; no activar delegación por este protocolo.
 
+Para conservar el historial de los archivos, la forma recomendada es Git local, también en proyectos que no son de código y sin remoto obligatorio: cada unidad de trabajo queda como un commit y se puede volver a cualquier punto sin copiar carpetas. Inicializarlo requiere autorización, como cualquier escritura nueva. Sin Git, se respalda solo en un hito o una entrega, no por cada cambio, y sin manifiestos de huellas salvo que el riesgo lo justifique.
+
 Ante interrupción conservar último corte comprobado y cambios parciales identificados; contrastar artefactos antes de repetir acciones. No afirmar ausencia de pérdida ni recuperación completa sin evidencia. Para recepción en otra sesión usar casos pertinentes del [checklist 07](07_CHECKLIST_ARRANQUE_Y_RECEPCION.md): instrucciones/enlaces correctos no prueban conducta real.
 
 ## Plantilla adaptable
 
-Usar los apartados pertinentes en la ubicación responsable; omitir campos ajenos con fundamento y conservar siempre el mínimo anterior.
+Usar los apartados pertinentes en la ubicación responsable; omitir campos ajenos con fundamento y conservar siempre el mínimo anterior. El estado vigente va primero y respeta el tamaño máximo; los apartados estables, como fuentes de verdad o reglas de organización, pueden seguir en el mismo archivo; lo fechado va al archivo de historia.
 
 ## Identidad y fotografía
 
@@ -144,9 +167,7 @@ La memoria conserva continuidad pero no sustituye conducirla en conversación: a
 
 ## Cambios desde la fotografía anterior
 
-Registrar únicamente cambios de contexto materiales, evidencia asociada y qué
-afirmación anterior quedó reemplazada. El historial detallado vive en CHANGELOG y
-las decisiones no se reescriben.
+Lo que deja de ser vigente pasa al archivo de historia, fechado, con qué afirmación anterior quedó reemplazada. El estado vigente no acumula estos cambios. Las decisiones no se reescriben.
 
 ## Corte vigente e historial íntegro
 
@@ -155,7 +176,7 @@ las decisiones no se reescriben.
 - Fecha y decisión que sustentan el estado: [ ].
 - Línea de estado del archivo de reglas concordante con este corte: [ ].
 - Qué documentos constituyen el corte vigente: [ ].
-- Dónde está el historial íntegro y sus fundamentos: [ ].
+- Archivo de historia de la memoria y dónde están los fundamentos: [ ].
 - Qué cortes anteriores quedan como históricos: [ ].
 
 Conservar contexto sustantivo: motivo de decisiones, alternativas evaluadas, límites, cambios de alcance, evidencias y pendientes. No sustituirlo por un resumen al comprimir el chat. Usar capas e índices cuando crezca; no acumular prioridades antiguas como si fueran simultáneamente vigentes. CHANGELOG enumera cambios; no reemplaza su análisis o fundamento.

@@ -28,6 +28,15 @@ Revisar archivos y recursos locales, IDs duplicados, enlaces rotos, rutas, consi
 
 Si puede abrirse, recorrer tareas y verificar foco, teclado, tamaños de pantalla, legibilidad y movimiento. Si no puede abrirse, declarar esa limitación y entregar instrucciones de revisión. Nunca afirmar QA visual a partir del código.
 
+## Trampas conocidas del navegador
+
+Errores que hacen pasar por verificado lo que no lo está, observados en un caso real con Chrome sin interfaz sobre una maqueta HTML local. El mantenimiento del kit no los reprodujo:
+
+- **Anchos de teléfono.** Chrome sin interfaz ignora anchos de ventana menores de unos 500 píxeles: maqueta la página más ancha y la captura sale recortada, lo que parece un desborde y no lo es. Para ver un ancho de teléfono, cargar la maqueta dentro de un `<iframe>` de ese ancho en una página envoltorio y medir su ancho de contenido.
+- **Texto que incluye el código.** `document.body.textContent` incluye el código fuente de los `<script>`, así que una búsqueda de texto sobre él encuentra cadenas que no se ven. Medir el contenido visible con `innerText` del contenedor que se muestra.
+- **Navegador que no arranca.** Si el navegador visual falla antes de abrir la página, no hubo inspección visual: declararlo y no deducir la composición del texto extraído.
+- **Datos que no coinciden entre listado y ficha.** En un sitio observado, un dato distinto entre la categoría y la ficha puede venir de una variante o de una copia guardada; verificarlo en la ficha antes de registrarlo como contradicción.
+
 ## Comprobar tareas y recuperación ante errores
 
 Antes del recorrido, acordar tarea, condición inicial, criterio observable y nivel de comprobación: revisión del modelo, navegación simulada o funcionamiento real. Seleccionar casos que reduzcan incertidumbre, no todas las pantallas por defecto. Para la tarea prioritaria incluir acceso habitual y, si importa, entrada directa, alternativa/error y retorno o siguiente paso.
