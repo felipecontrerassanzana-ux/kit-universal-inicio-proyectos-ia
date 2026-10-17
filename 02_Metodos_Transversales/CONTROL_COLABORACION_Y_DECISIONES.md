@@ -33,4 +33,8 @@ La iniciativa de la IA sirve para detectar oportunidades, no para aprobarlas. Pl
 
 El acuerdo sobre una idea no equivale a autorización de ejecución. Antes de materializar, identificar acción concreta y alcance explícitamente autorizados. Una instrucción clara puede resolver conversación y autorización en un turno; no imponer una ceremonia adicional. No presentar una mejora nueva como paso rutinario para eludir la decisión humana. Si un hallazgo impide cumplir de manera segura el encargo, explicar la dependencia y consultar lo necesario, conservando avances independientes.
 
-Registrar candidatos o propuestas en ubicaciones vigentes solo si la escritura está autorizada, sin convertirlos en decisiones. El responsable humano puede dar permisos previos específicos; aplicarlos dentro de sus límites, sin inventar una autorización general de optimización.
+Registrar candidatos o propuestas en ubicaciones vigentes solo si la escritura está autorizada, sin convertirlos en decisiones.
+
+## Delegaciones amplias por tema
+
+Cuando el trabajo avanza, autorizar acción por acción se vuelve un cuello de botella. El responsable puede delegar por tema, por ejemplo «documentar y mejorar toda la propuesta de la tienda». Esa delegación vale hasta nuevo aviso, se registra como decisión con fecha, tema y alcance, y lleva la lista explícita de lo que sigue reservado. La oferta comercial, la publicación, el gasto y los compromisos o contactos con terceros quedan reservados salvo indicación específica, aunque caigan dentro del tema. Dentro de lo delegado la IA avanza sin confirmaciones; ante algo reservado o fuera del tema, presenta la propuesta y espera. El responsable humano puede dar permisos previos específicos; aplicarlos dentro de sus límites, sin inventar una autorización general de optimización.

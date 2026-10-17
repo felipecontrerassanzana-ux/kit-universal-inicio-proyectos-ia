@@ -17,6 +17,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-07 | 2026-10-13 | Kit Universal, este repositorio | `/kit-revisar` | Revisión escrita; siete preguntas respondidas el mismo día |
 | C-08 | 2026-10-13 | Kit Universal, este repositorio | `/kit-adoptar` | Adoptado 2.6.0 en su propio mantenimiento |
 | C-09 | 2026-10-13 | Web Tecno | `/kit-revisar` | Revisión concluida durante la pausa, como excepción autorizada |
+| C-11 | 2026-10-17 | Web Tu Punto de Inicio | Trabajo avanzado, sin comando | Diez observaciones del responsable, contrastadas en solo lectura; dan origen a la versión 3.0.0 |
 | C-10 | 2026-10-14 | MultiAI-Work-Methodology | `/kit-recibir`, prueba con el modelo intermedio | Procedimiento correcto; una contradicción falsa y cobertura menor. La recepción queda en el nivel más capaz |
 
 Proyectos recibidos hasta ahora: tres de trece. Todos los casos ocurrieron en sesiones nuevas de Claude Code abiertas sobre la carpeta del proyecto, con el responsable humano escribiendo el comando.
@@ -217,6 +218,24 @@ Costo: 0,40 dólares de precio de lista, 56 segundos, 29 turnos. No hay medida e
 Conclusión: el modelo intermedio sigue el procedimiento y respeta los permisos, pero en una recepción, donde se establece qué es cierto antes de tomar un proyecto, una contradicción inventada se hereda en todo lo siguiente. La recepción queda en el nivel más capaz. Retomar y pausar, que siguen un procedimiento sobre un proyecto ya conocido, quedan en el intermedio sin prueba propia.
 
 Cambios en el kit: tabla de niveles de la versión 2.7.0.
+
+## C-11 · Web Tu Punto de Inicio · observaciones del trabajo avanzado
+
+Contexto: el responsable trajo diez observaciones del trabajo real en este proyecto, el primero con trabajo de negocio avanzado bajo el kit. No es el uso de un comando. El mantenimiento las contrastó en solo lectura con los archivos del proyecto el 2026-10-17, sin escribir en él.
+
+Lo que se encontró en los archivos:
+
+- `AGENTS.md` pesa 17,6 KB y cita nueve versiones de entregables o cortes. La memoria pesa 51 KB y las decisiones 52 KB.
+- El registro de fuentes guarda 48 entradas de instrucciones humanas, con identificador propio, junto a las fuentes citables.
+- El proyecto no usa Git; su carpeta de histórico tiene 40 entradas, varias de ellas respaldos de adopciones y retomas.
+- Las trampas de verificación están documentadas: Chrome sin interfaz ignora anchos menores de unos 500 píxeles y las capturas de teléfono salen recortadas; `textContent` incluye el código de los scripts y produjo dos falsos fallos; la herramienta de búsqueda entrega un resumen hecho por otro modelo, y sus citas no se contrastaron con la página; un salto de línea duplicado al reescribir un archivo, detectado por un conteo.
+- Las consultas públicas se hicieron sin cuenta, con pausas entre solicitudes, respetando `robots.txt` y deteniendo una descarga demasiado grande; un servicio que pidió credenciales quedó fuera.
+
+Las diez observaciones: registro mínimo según el tipo de cambio; archivo de reglas solo con reglas y estado; memoria con estado vigente e historia aparte; Git local en vez de respaldos; delegaciones por tema; instrucciones humanas en decisiones; trampas de verificación; consultas públicas de solo lectura; etiquetas solo en evidencia; un comando para reactivar separado de retomar.
+
+Límite: las trampas no se reprodujeron desde el mantenimiento; se toman del registro del proyecto.
+
+Cambios en el kit: versión 3.0.0.
 
 ## Aprendizajes que cruzan varios casos
 

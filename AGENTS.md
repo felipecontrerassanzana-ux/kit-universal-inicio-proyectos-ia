@@ -2,7 +2,7 @@
 
 Estas reglas son del mantenimiento de este repositorio. No son la plantilla de reglas para proyectos, que está en `01_Inicio_Universal/05_AGENTS_PLANTILLA.md`. Aquí se mantiene el kit; ningún proyecto usuario se trabaja desde esta carpeta.
 
-Estado: EN_EJECUCION desde 2026-10-12 · decisión: Felipe encargó el mantenimiento a Claude (memoria, «Permisos vigentes») · kit: la versión que declara `README.md`. Detalle en `Mantenimiento/MEMORIA_PERSISTENTE_KIT.md`.
+Estado: EN_EJECUCION desde 2026-10-12 · decisión: Felipe encargó el mantenimiento a Claude (memoria, «Permisos vigentes»). La versión del kit está en `README.md`. Detalle en `Mantenimiento/MEMORIA_PERSISTENTE_KIT.md`.
 
 ## Inicio de cada sesión
 

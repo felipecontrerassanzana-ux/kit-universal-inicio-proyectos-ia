@@ -6,7 +6,7 @@ El kit ayuda a convertir una idea o una carpeta de antecedentes en un proyecto d
 
 Se puede utilizar en trabajos documentales, investigaciones, evaluación de soluciones, sitios y portales, análisis de procesos e intervenciones técnicas. Cada proyecto selecciona las herramientas que necesita; la metodología no obliga a usar una tecnología, una plataforma ni todos los módulos.
 
-**Versión metodológica: 2.7.0 · Fecha: 2026-10-14 · Repositorio privado.**
+**Versión metodológica: 3.0.0 · Fecha: 2026-10-17 · Repositorio privado.**
 
 [Manual de usuario](MANUAL_USUARIO.md) · [Comenzar un proyecto](00_INICIADOR_PARA_ORQUESTADOR.md) · [Elegir módulos](03_Modulos_Especializados/README.md) · [Ver plantillas](04_Recursos_Reutilizables/Plantillas/README.md) · [Consultar cambios](CHANGELOG.md)
 
@@ -148,7 +148,7 @@ Los ocho componentes de [Inicio Universal](01_Inicio_Universal/README.md) establ
 | [01 · Prompt de inicio](01_Inicio_Universal/01_PROMPT_INICIO_UNIVERSAL.md) | Encargo, recepción y condiciones en bloques copiables |
 | [02 · Matriz inicial](01_Inicio_Universal/02_MATRIZ_INICIAL_PROYECTO.md) | Definir el proyecto y reconocer pendientes |
 | [03 · Estructura de carpetas](01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md) | Formular y revisar el esquema propio del proyecto |
-| [04 · Memoria persistente](01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md) | Conservar contexto, fundamentos y estado vigente |
+| [04 · Memoria persistente](01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md) | Estado vigente breve, historia aparte y qué se registra según el tipo de cambio |
 | [05 · Reglas para agentes](01_Inicio_Universal/05_AGENTS_PLANTILLA.md) | Instrucciones persistentes del proyecto, línea de estado, nivel de modelo según la tarea y bloque único de reglas |
 | [06 · Reanudación y traspaso](01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md) | Continuar desde archivos y evidencia |
 | [07 · Checklist de recepción](01_Inicio_Universal/07_CHECKLIST_ARRANQUE_Y_RECEPCION.md) | Comprobar definición, estructura y coherencia |
@@ -176,11 +176,11 @@ La versión del kit figura al comienzo de este README. Esta tabla muestra la ver
 
 | Necesidad | Módulo | Versión / referencia vigente | Resultados que ayuda a formular |
 |---|---|---|---|
-| Preparar documentación para una decisión | [Proyectos documentales](03_Modulos_Especializados/Proyectos_Documentales/README.md) | Sin versión propia; kit 2.7.0 | Índice argumental, borradores, evidencias y revisión editorial/visual |
-| Evaluar productos o soluciones completas | [Productos y soluciones](03_Modulos_Especializados/Evaluacion_de_Productos_y_Soluciones/README.md) | Sin versión propia; kit 2.7.0 | Requisitos, configuraciones, operación, costos y aceptación |
-| Estructurar un sitio o portal | [Sitios y portales web](03_Modulos_Especializados/Sitios_y_Portales_Web/README.md) | Sin versión propia; kit 2.7.0 | Levantamiento público, arquitectura, contenidos y prototipo autorizado |
-| Comprender o formular un proceso | [Procesos y flujos](03_Modulos_Especializados/Procesos_y_Flujos/README.md) | Sin versión propia; kit 2.7.0 | Actores, tareas, decisiones, excepciones y validación |
-| Montar o mantener sistemas con recuperación | [Instalación y mantenimiento recuperable](03_Modulos_Especializados/Instalacion_y_Mantenimiento_Recuperable/README.md) | Sin versión propia; kit 2.7.0 | Diagnóstico, dependencias, checkpoints, reanudación y reversión |
+| Preparar documentación para una decisión | [Proyectos documentales](03_Modulos_Especializados/Proyectos_Documentales/README.md) | Sin versión propia; kit 3.0.0 | Índice argumental, borradores, evidencias y revisión editorial/visual |
+| Evaluar productos o soluciones completas | [Productos y soluciones](03_Modulos_Especializados/Evaluacion_de_Productos_y_Soluciones/README.md) | Sin versión propia; kit 3.0.0 | Requisitos, configuraciones, operación, costos y aceptación |
+| Estructurar un sitio o portal | [Sitios y portales web](03_Modulos_Especializados/Sitios_y_Portales_Web/README.md) | Sin versión propia; kit 3.0.0 | Levantamiento público, arquitectura, contenidos y prototipo autorizado |
+| Comprender o formular un proceso | [Procesos y flujos](03_Modulos_Especializados/Procesos_y_Flujos/README.md) | Sin versión propia; kit 3.0.0 | Actores, tareas, decisiones, excepciones y validación |
+| Montar o mantener sistemas con recuperación | [Instalación y mantenimiento recuperable](03_Modulos_Especializados/Instalacion_y_Mantenimiento_Recuperable/README.md) | Sin versión propia; kit 3.0.0 | Diagnóstico, dependencias, checkpoints, reanudación y reversión |
 | Traspasar contexto entre aplicaciones de IA | [Migración y continuidad](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md) | 1.3.0 | Recepción de un proyecto por otra aplicación; anexo para copia, coordinación y pruebas de recepción |
 
 Cada módulo explica qué produce, dónde puede guardarse y cuándo crear sus carpetas. Los módulos se combinan dentro de una organización única; no generan memorias, decisiones ni fuentes independientes por duplicado.
@@ -197,7 +197,7 @@ Ejemplos de selección:
 
 Hay [once plantillas](04_Recursos_Reutilizables/Plantillas/README.md): diez fichas vacías y una versión breve de las reglas del proyecto. Las fichas cubren fuentes y cobertura, investigación, tramos y candidatos, mapas y flujos, prototipos y pruebas, contenidos y coherencia, producto y evidencia, configuración y operación, presupuesto, e implementación y aceptación. Se copian al expediente del proyecto solo las necesarias. Los recursos maestros permanecen neutrales: no se completan con datos de empresas, sitios o proyectos particulares.
 
-El [adaptador para Claude Code](04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md) añade comandos `/kit-…` para iniciar, adoptar, recibir, revisar, retomar, pausar y cerrar sesión, un instalador, un bloqueo técnico de escritura para proyectos pausados, accesos directos por proyecto y el cálculo de horas por proyecto. Cada comando dice qué nivel de modelo le conviene. Es opcional y no contiene reglas propias: cada comando remite al núcleo.
+El [adaptador para Claude Code](04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md) añade comandos `/kit-…` para iniciar, adoptar, recibir, revisar, retomar, pausar, reactivar y cerrar sesión, un instalador, un bloqueo técnico de escritura para proyectos pausados, accesos directos por proyecto y el cálculo de horas por proyecto. Cada comando dice qué nivel de modelo le conviene. Es opcional y no contiene reglas propias: cada comando remite al núcleo.
 
 La [herramienta de inventario y verificación](04_Recursos_Reutilizables/Codigo/Inventario_y_Verificacion/README.md) es un script Python sin dependencias, utilizable en cualquier sistema. Lista los archivos de un proyecto con tamaño y SHA-256, comprueba que cada uno tenga tratamiento explícito y contrasta origen y destino de una copia. Solo lee; no copia ni modifica. También es opcional.
 
@@ -213,7 +213,7 @@ Actualizar esta biblioteca no actualiza automáticamente los proyectos iniciados
 
 ## Estado, versión y derechos
 
-Corte metodológico vigente: **2.7.0 · 2026-10-14**. Esta versión añade una regla de nivel de modelo según la tarea: la IA recomienda el más capaz para leer un proyecto entero y decidir, el intermedio para procedimientos acotados y para cerrar una sesión, y el rápido para consultar, y pregunta antes de que se cambie. Los nombres de modelos de Claude Code están en una sola tabla de su adaptador. Se conserva lo de 2.6.0: un único bloque de reglas en el componente 05, línea de estado en el archivo de reglas de cada proyecto, traspasos en el módulo de migración 1.3.0 y perfiles de aplicación 0.6 junto a los adaptadores.
+Corte metodológico vigente: **3.0.0 · 2026-10-17**. Cambia la forma de llevar la memoria y el registro: la memoria empieza con un único estado vigente breve, que se reemplaza en cada cambio, y lo fechado pasa a un archivo de historia; cada cambio se registra solo donde corresponde a su tipo, sin recorrer todos los documentos que repiten un dato; el archivo de reglas lleva solo reglas y una línea de estado con estado y decisión. Suma Git local como forma recomendada de conservar el historial, delegaciones amplias por tema con lo reservado explícito, instrucciones humanas en decisiones y no en fuentes, consultas públicas de solo lectura, etiquetas de clasificación solo en evidencia, y trampas conocidas de verificación. Se conserva lo de 2.7.0 y 2.6.0: nivel de modelo según la tarea, un único bloque de reglas, traspasos en el módulo de migración 1.3.0 y perfiles de aplicación 0.6.
 
 La [memoria del kit](Mantenimiento/MEMORIA_PERSISTENTE_KIT.md) registra comprobaciones, permisos y próximos pasos; los commits y solicitudes de revisión de cada versión están en el historial Git. La recepción de proyectos con el adaptador se observó en casos reales; un traspaso con copia entre carpetas o hacia otra aplicación, no. Las revisiones de documentación, enlaces, sintaxis y huellas tienen un alcance acotado: no equivalen a probar toda la metodología con distintos usuarios, aplicaciones de IA o entornos. Los nuevos usos deben aportar evidencia y correcciones trazables.
 

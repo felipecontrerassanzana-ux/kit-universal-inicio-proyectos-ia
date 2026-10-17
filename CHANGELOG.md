@@ -1,5 +1,24 @@
 # Cambios del kit
 
+## 2026-10-17 — v3.0.0 — memoria con estado vigente, registro mínimo y delegaciones
+
+Por qué MAYOR. Según la regla de numeración de CONTRIBUTING, cambia la forma de llevar estado y memoria: un proyecto con memoria larga o con el estado repetido en muchos documentos tiene que reorganizarse para cumplirla.
+
+Qué cambia.
+
+- Componente 04: la memoria empieza con un único estado vigente, que se reemplaza en cada cambio, con un tamaño máximo propuesto de unos 4 KB; lo fechado pasa a un archivo de historia. Una tabla dice dónde se registra cada tipo de cambio: una decisión, en decisiones, en la memoria y en el documento afectado, y el changelog la enlaza; la cobertura, solo en cierres de fase y adopciones. Se quita la obligación de recorrer todos los documentos que repiten un dato. Las instrucciones humanas van en decisiones y el registro de fuentes queda para fuentes citables. Delegaciones amplias por tema, vigentes hasta nuevo aviso, con oferta, publicación, gasto y terceros reservados. Git local como forma recomendada de conservar el historial.
+- Componente 05: el archivo de reglas lleva solo reglas y una línea de estado con estado y decisión; la versión del kit, las versiones de entregables y los cortes van en la memoria. El bloque de reglas recoge lo anterior y las etiquetas de clasificación solo en evidencia.
+- Componentes 03, 07 y 08 y métodos de organización, narrativa, capacidades y control de colaboración, alineados.
+- Método de investigación: consultas públicas de solo lectura, sin cuenta y en volumen bajo, que se detienen ante credenciales o bloqueos; los resúmenes hechos por otro modelo no son evidencia.
+- Módulo de sitios web: trampas conocidas del navegador. Método común: la trampa de saltos de línea en Windows y un índice de las demás.
+- Adaptador de Claude Code: comando nuevo `/kit-reactivar`; `/kit-retomar` solo abre la sesión y sugiere reactivar si encuentra una pausa; los demás comandos siguen estas reglas.
+
+Qué se conserva. Las reglas de permisos, pausa, autoridad, aceptación y nivel de modelo no cambian de sentido. Los módulos de dominio, el de migración y las fichas no cambian.
+
+Qué hace un proyecto que la adopta. Con `/kit-adoptar`: dejar la línea de estado con estado y decisión, y pasar a la memoria la versión del kit, las versiones de entregables y los cortes que lleve el archivo de reglas; separar el estado vigente de la memoria y pasar lo fechado a un archivo de historia. Proponer, sin obligación, mover a decisiones las instrucciones humanas que estén en fuentes, sustituir por enlaces el estado repetido y adoptar Git local.
+
+Cómo se comprobó y límites. Las observaciones vienen del trabajo real en un proyecto con trabajo avanzado, contrastadas en solo lectura con sus archivos; caso C-11. Las trampas de verificación no las reprodujo el mantenimiento. Enlaces locales y pruebas del adaptador y del inventario. No observado: ninguna regla ni comando de esta versión en uso. Autoría: Claude, por indicación humana.
+
 ## 2026-10-14 — regla de numeración de versiones, sin cambio metodológico
 
 CONTRIBUTING fija cuándo sube cada número de la versión: MAYOR si un proyecto ya organizado tiene que reorganizarse, MENOR si se agrega o cambia una regla del núcleo o lo que un proyecto debe tener, PARCHE si se corrige una regla sin agregar obligaciones. Los comandos, herramientas y cambios editoriales no cambian la versión. Formaliza el criterio aplicado desde la 2.6.0; las versiones anteriores no se renumeran. Versión 2.7.0 sin cambio.

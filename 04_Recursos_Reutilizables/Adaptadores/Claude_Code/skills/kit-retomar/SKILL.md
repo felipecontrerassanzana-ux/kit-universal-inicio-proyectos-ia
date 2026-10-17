@@ -1,6 +1,6 @@
 ---
 name: kit-retomar
-description: Retoma desde sus archivos un proyecto que sigue el Kit Universal, sin depender del chat anterior.
+description: Abre una sesión de trabajo en un proyecto que sigue el Kit Universal, desde sus archivos y sin depender del chat anterior.
 disable-model-invocation: true
 argument-hint: "[encargo de esta sesión]"
 ---
@@ -10,11 +10,11 @@ Nivel de modelo: intermedio. Si el modelo de esta sesión es de otro nivel segú
 
 Encargo de esta sesión, según el usuario (vacío si no lo indicó): $ARGUMENTS
 
-Retoma el proyecto de la carpeta de trabajo actual desde sus archivos. No escribas hasta terminar el informe.
+Abre la sesión de trabajo en el proyecto de la carpeta actual, desde sus archivos. No escribas hasta terminar el informe. Este comando no levanta pausas: eso lo hace `/kit-reactivar`.
 
-1. Lee la línea de estado del archivo de reglas, luego `INICIO_PROYECTO.md` y sigue su orden. Lee el corte vigente de la memoria persistente. Si la línea de estado y la memoria no coinciden, dilo: vale la memoria con su decisión.
+1. Lee la línea de estado del archivo de reglas, luego `INICIO_PROYECTO.md` y sigue su orden. Lee el estado vigente de la memoria persistente. Si la línea de estado y la memoria no coinciden, dilo: vale la memoria con su decisión.
 2. Compara ese corte con los archivos reales y, si hay Git, con `git status` y los últimos commits. Señala lo que cambió desde el corte.
-3. Comprueba el estado. Si el proyecto está PAUSADO, no lo retomes: informa la pausa y limita el trabajo a lo que el usuario autorice expresamente como revisión o ajuste excepcional. Si el usuario levanta la pausa de forma expresa y con alcance, regístralo como decisión y actualiza la línea de estado de los archivos que se cargan en cada sesión.
+3. Comprueba el estado. Si el proyecto está PAUSADO, no lo retomes: informa la pausa con su decisión y su condición de retoma, limita el trabajo a lo que el usuario autorice expresamente como revisión o ajuste excepcional, y si quiere levantarla, sugiere `/kit-reactivar` con el alcance que decida.
 4. Contrasta el encargo de hoy con la siguiente acción registrada. Si difieren, dilo antes de actuar.
 5. Informa en pocas líneas: estado, qué trabajo está habilitado, siguiente acción y discrepancias encontradas. Después continúa con lo autorizado.
 

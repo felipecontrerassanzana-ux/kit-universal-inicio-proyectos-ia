@@ -57,3 +57,11 @@ Para cada recomendación material, relacionar pregunta, fuente/localizador, obse
 | [ ] | [ ] | [ ] | [ ] | [ ] |
 
 Trabajar por unidades acotadas cuando ayude: pregunta a resolver, cobertura prevista, resultado, criterio de suficiencia y próximo paso. Consolidar al terminar una unidad antes de ampliar la investigación. Reutilizar el plan y registros existentes; no abrir un expediente por búsqueda.
+
+## Consultas públicas de solo lectura
+
+Leer páginas públicas, buscadores y servicios abiertos está permitido dentro del encargo de investigación, sin cuenta y en volumen bajo: pocas solicitudes, con pausas entre las dirigidas al mismo sitio, respetando lo que su archivo `robots.txt` excluye y deteniendo una descarga que resulta mucho más grande de lo previsto. Si el servicio pide credenciales, responde con un rechazo o muestra un bloqueo, se detiene ahí y se registra como límite de cobertura. No se crean cuentas ni se intenta saltar el bloqueo por otra vía.
+
+## Resúmenes hechos por otro modelo
+
+Algunas herramientas de búsqueda o lectura web no entregan la página, sino un resumen elaborado por otro modelo. Ese resumen sirve para orientarse, no como evidencia: una cita que viene de él puede no estar en la fuente, o estar en otro contexto. Antes de usar una cita o una cifra como evidencia, contrastarla con el texto original de la página. Si no se pudo, decir que proviene de un resumen y no se contrastó. Esta trampa viene de un caso real; el mantenimiento del kit no la reprodujo.
