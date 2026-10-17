@@ -4,6 +4,12 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-10-17 · MK-061
+
+- Las decisiones del responsable pasan a un registro propio, `DECISIONES_KIT.md`, extraídas de esta historia, de la continuidad y de los casos. El estado vigente las enlaza en vez de resumirlas.
+- La autorización del mantenimiento queda registrada como delegación, DK-015, con la lista de lo reservado.
+- Las unidades sin cambio de versión se anotan en el changelog con una línea que enlaza su entrada del registro de mejoras.
+
 ## 2026-10-17 · MK-059 y MK-060
 
 - Felipe trajo diez observaciones de su trabajo en Web Tu Punto de Inicio, escritas por él; caso C-11. De ellas salió la versión 3.0.0, preparada en MK-059.

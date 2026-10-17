@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-10-17 — MK-061 · registro de decisiones del mantenimiento, sin cambio metodológico
+
+Detalle en el [registro de mejoras, MK-061](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-061--registro-de-decisiones-delegación-y-changelog-que-enlaza--2026-10-17).
+
 ## 2026-10-17 — MK-060 · el mantenimiento del kit adopta la 3.0.0, sin cambio metodológico
 
 La memoria del mantenimiento queda con un estado vigente breve, y todo lo anterior pasa sin cambios a `Mantenimiento/MEMORIA_HISTORIA_KIT.md`. Las reglas de mantenimiento registran cada cambio según su tipo. Nada cambia para los proyectos usuarios. Versión 3.0.0 sin cambio.

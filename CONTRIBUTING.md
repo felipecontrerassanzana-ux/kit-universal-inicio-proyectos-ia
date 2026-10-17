@@ -41,7 +41,7 @@ La versión del kit tiene tres números, `MAYOR.MENOR.PARCHE`. Cuál sube depend
 | MENOR | Se agrega, se quita o se cambia una regla del núcleo, o cambia lo que un proyecto debe tener, como una línea de estado o un archivo de entrada | `/kit-adoptar`, que suma o ajusta lo nuevo sin reorganizar |
 | PARCHE | Se corrige una regla del núcleo que estaba mal escrita, era ambigua o contradecía a otra, sin agregar obligaciones | Ninguna acción obligatoria; se toma en la siguiente adopción |
 
-No cambian la versión del kit: las correcciones editoriales, los comandos, las herramientas, las plantillas opcionales, los registros de mantenimiento ni el orden del repositorio. Se anotan en el CHANGELOG como unidades sin cambio de versión.
+No cambian la versión del kit: las correcciones editoriales, los comandos, las herramientas, las plantillas opcionales, los registros de mantenimiento ni el orden del repositorio. Se anotan en el CHANGELOG como unidades sin cambio de versión, en una línea que enlaza su entrada del registro de mejoras sin repetirla; el detalle vive en el registro.
 
 - Al subir MAYOR o MENOR, los números de la derecha vuelven a cero: de 2.7.3 se pasa a 2.8.0 o a 3.0.0.
 - Un cambio que mezcla niveles sube por el más alto. Varias reglas nuevas en una misma tanda son una sola versión MENOR.
