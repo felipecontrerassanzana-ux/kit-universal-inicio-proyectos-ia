@@ -907,3 +907,13 @@ Origen: observaciones del responsable sobre el trabajo en un proyecto real, caso
 ## MK-060 — el mantenimiento del kit adopta la 3.0.0 · 2026-10-17
 
 Por indicación de Felipe. La memoria del kit tenía su corte vigente y unos 30 KB de historia en el mismo archivo. Queda un estado vigente breve en la memoria y la historia aparte, trasladada sin cambios. Las reglas de mantenimiento registran cada cambio según el componente 04. Comprobación: tamaño del estado vigente, que el texto trasladado sea idéntico al anterior, y enlaces locales. Sin cambio de versión metodológica.
+
+## MK-061 — registro de decisiones, delegación y changelog que enlaza · 2026-10-17
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Las decisiones del responsable estaban repartidas entre el estado vigente, la historia y los casos | Componente 04, 3.0.0: una decisión va en decisiones, en la memoria y en el documento afectado | El mantenimiento no tenía registro de decisiones | `DECISIONES_KIT.md`, con DK-001 a DK-015 extraídas de las fuentes que se citan; el estado vigente las enlaza | Decisiones, memoria, historia, `AGENTS.md`, README |
+| La autorización del mantenimiento no decía qué seguía reservado | Componente 04, 3.0.0: delegación por tema con lo reservado explícito | Sin lista | DK-015 con su lista: versión MAYOR, distribución y licencia, borrar o reescribir lo publicado, escribir en proyectos usuarios | Decisiones, `AGENTS.md` |
+| Cada unidad se describía en el changelog y en este registro con párrafos parecidos | Componente 04, 3.0.0: el changelog enlaza sin repetir | Práctica del mantenimiento | Las unidades sin cambio de versión, en una línea con enlace a este registro | `CONTRIBUTING.md`, `AGENTS.md` |
+
+Por indicación de Felipe, que aceptó la propuesta de lista de lo reservado sin ajustes. Las entradas anteriores del changelog no se reescriben. Comprobación: cada decisión cita su fuente; enlaces locales. Límite: la regla de numeración del 2026-10-14 no tiene origen registrado y no se tomó como decisión. Sin cambio de versión metodológica.

@@ -1,0 +1,46 @@
+# Decisiones del mantenimiento del kit
+
+Decisiones del responsable humano, Felipe, sobre el kit y su mantenimiento. Cada una tiene fecha, alcance y la fuente donde consta. Una decisión no se reescribe: si cambia, se añade otra que la sustituye y se marca la anterior.
+
+Creado el 2026-10-17, al terminar de adoptar la versión 3.0.0 en el propio mantenimiento. Las decisiones anteriores a esa fecha se extrajeron de la [historia de la memoria](MEMORIA_HISTORIA_KIT.md), del [documento de continuidad](CONTINUIDAD_2026-10-13.md) y de los [casos reales](CASOS_DE_TRASPASO.md); su texto original sigue allí. El [estado vigente](MEMORIA_PERSISTENTE_KIT.md) enlaza este registro en vez de resumirlo.
+
+## Vigentes
+
+| ID | Fecha | Decisión | Alcance | Fuente |
+|---|---|---|---|---|
+| DK-001 | 2026-10-12 | Los proyectos siguen en `Documents/Proyectos IA/ChatGPT/`; la carpeta no se renombra, porque hay rutas absolutas en documentos y scripts | Ubicación de los proyectos | Continuidad, sección 1 |
+| DK-002 | 2026-10-12 | Todo proyecto, nuevo o antiguo, tiene un acceso directo que abre VS Code en su carpeta | Regla de uso del adaptador | Historia, MK-046; continuidad, sección 1 |
+| DK-003 | 2026-10-13 | El kit sigue sirviendo para pegar en un chat que no lee archivos, con un solo bloque completo de reglas y no seis | Núcleo | Historia, decisiones del 2026-10-13, respuesta 1 |
+| DK-004 | 2026-10-13 | El estado de un proyecto va en una línea de su archivo de reglas y en su memoria. Desde la versión 3.0.0, por DK-013, la línea lleva solo estado y decisión | Núcleo | Historia, respuesta 2 |
+| DK-005 | 2026-10-13 | No se prevé un traspaso con copia: esa parte del módulo de migración pasa a un anexo, sin borrarla | Módulo de migración | Historia, respuesta 3 |
+| DK-006 | 2026-10-13 | `Historico/` se archiva fuera de la carpeta del kit, sin borrarlo; `temp/` y la carpeta vacía de los métodos se borran | Archivos locales del kit | Historia, respuesta 4 |
+| DK-007 | 2026-10-13 | Los datos del proyecto de origen en el núcleo de Windows se dejan hasta que haya distribución | Recurso de código | Historia, respuesta 5 |
+| DK-008 | 2026-10-13 | El mantenimiento del kit adopta el kit; en su línea de estado la versión se remite al README en vez de escribir el número | Mantenimiento | Caso C-08 |
+| DK-009 | 2026-10-13 | En un proyecto con Git, `/kit-recibir` y `/kit-revisar` inventarían solo lo que Git no ignora | Comandos | Historia, MK-056 |
+| DK-010 | 2026-10-14 | El kit recomienda un nivel de modelo según la tarea: regla por niveles en el núcleo sin nombres de producto, una sola tabla con los nombres en el adaptador, aviso en cada comando, recomendaciones en el manual. Antes, una recepción de prueba con el modelo intermedio | Núcleo, adaptador, manual | Historia, decisión del 2026-10-14; caso C-10 |
+| DK-011 | 2026-10-14 | `/kit-cierre` va en el nivel intermedio, porque escribe el estado de la memoria y de él depende la continuidad. El campo `model` no se aplica en ningún comando por ahora | Comandos | Historia, decisión del 2026-10-14; roadmap, RK-20 |
+| DK-012 | 2026-10-14 | En GitHub solo queda la rama principal: las ramas integradas se borran, comprobando antes cada una | Repositorio remoto | Changelog, 2026-10-14 |
+| DK-013 | 2026-10-17 | Diez cambios a partir del trabajo en Web Tu Punto de Inicio, agrupados en una sola versión, que se muestra antes de integrarla | Núcleo, métodos, módulo web, comandos | Caso C-11 |
+| DK-014 | 2026-10-17 | Se aprueba la versión 3.0.0, MAYOR, y se integra. Se adopta en el propio mantenimiento. Felipe adopta la 3.0.0 en Web Tu Punto de Inicio desde su ventana, y en Web Tecno cuando lo reactive | Kit y proyectos | Historia, 2026-10-17 |
+| DK-015 | 2026-10-17 | Delegación del mantenimiento, ver abajo | Mantenimiento | Esta conversación: «hace la tanda», sobre la propuesta con la lista de lo reservado |
+
+## DK-015 · Delegación del mantenimiento
+
+Vigente hasta nuevo aviso. Sustituye, como forma de registro, a la autorización del 2026-10-12 que la memoria resumía como «cambios necesarios en el kit e integrarlos en la rama principal»; no cambia su alcance.
+
+**Delegado.** Claude puede hacer en el kit los cambios que el mantenimiento necesite y que el roadmap, un caso o una decisión sostengan: abrir ramas y solicitudes de revisión, integrarlas en la rama principal, reinstalar los comandos y borrar en GitHub las ramas ya integradas. No hace falta confirmar cada paso.
+
+**Reservado a Felipe**, aunque caiga dentro de lo delegado:
+
+- Integrar una versión MAYOR.
+- Distribuir el kit públicamente o elegir su licencia.
+- Borrar o reescribir lo que ya está en GitHub, salvo las ramas integradas: historial, solicitudes de revisión o archivos publicados.
+- Escribir en un proyecto usuario desde el mantenimiento del kit.
+
+Una propuesta que toque algo reservado se presenta y espera su decisión.
+
+## Antecedentes
+
+La autorización del 2026-10-12, dada en la etapa en que conducían Codex y Claude, decía: permiso persistente para commits, solicitudes de revisión e integración en la rama principal; sin permiso para distribución pública, secretos, reescritura de Git, modificación de proyectos consumidores, migración o retoma de negocio. Consta en la historia de la memoria. DK-015 la recoge.
+
+La regla de numeración de versiones de `CONTRIBUTING.md` se añadió el 2026-10-14. Su origen no quedó registrado en la memoria; consta en el changelog.

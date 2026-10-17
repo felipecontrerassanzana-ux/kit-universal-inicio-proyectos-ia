@@ -2,7 +2,7 @@
 
 Estas reglas son del mantenimiento de este repositorio. No son la plantilla de reglas para proyectos, que está en `01_Inicio_Universal/05_AGENTS_PLANTILLA.md`. Aquí se mantiene el kit; ningún proyecto usuario se trabaja desde esta carpeta.
 
-Estado: EN_EJECUCION desde 2026-10-12 · decisión: Felipe encargó el mantenimiento a Claude (memoria, «Permisos»). La versión del kit está en `README.md`. Detalle en `Mantenimiento/MEMORIA_PERSISTENTE_KIT.md`.
+Estado: EN_EJECUCION desde 2026-10-12 · decisión: DK-015, delegación del mantenimiento. La versión del kit está en `README.md`. Detalle en `Mantenimiento/MEMORIA_PERSISTENTE_KIT.md`.
 
 ## Inicio de cada sesión
 
@@ -14,7 +14,8 @@ Estado: EN_EJECUCION desde 2026-10-12 · decisión: Felipe encargó el mantenimi
 
 ## Fuentes de verdad
 
-- Estado del mantenimiento, conducción y permisos: `Mantenimiento/MEMORIA_PERSISTENTE_KIT.md`.
+- Estado del mantenimiento y conducción: `Mantenimiento/MEMORIA_PERSISTENTE_KIT.md`.
+- Decisiones del responsable, incluida la delegación y lo que sigue reservado: `Mantenimiento/DECISIONES_KIT.md`.
 - Mejoras pendientes: `Mantenimiento/ROADMAP_KIT.md`.
 - Qué pasó en cada uso real: `Mantenimiento/CASOS_DE_TRASPASO.md`.
 - Mejoras aplicadas y su fundamento: `Mantenimiento/REGISTRO_MEJORAS_KIT.md`.
@@ -25,7 +26,7 @@ Estado: EN_EJECUCION desde 2026-10-12 · decisión: Felipe encargó el mantenimi
 ## Autoridad y permisos
 
 - Las reglas de trabajo del bloque de reglas del componente 05 valen también en este mantenimiento; las de este archivo las complementan.
-- La autoridad es el responsable humano que indica la memoria del kit. Sus permisos vigentes están ahí; no se amplían por inferencia.
+- La autoridad es el responsable humano. Lo delegado y lo reservado están en `Mantenimiento/DECISIONES_KIT.md`, DK-015; no se amplía por inferencia. Una decisión nueva se registra ahí, en el estado vigente de la memoria y en el documento que cambia.
 - Una opinión o una pregunta se responde en el chat, sin crear ni modificar archivos.
 - Desde este repositorio no se escribe en proyectos usuarios. Se pueden leer para contrastar lo que el responsable informa de ellos; cada proyecto se modifica en su propia sesión y con sus reglas.
 - No reescribir el historial de Git ni los registros históricos. Una corrección se añade con su fecha.
@@ -44,4 +45,5 @@ Estado: EN_EJECUCION desde 2026-10-12 · decisión: Felipe encargó el mantenimi
 
 - Cada resultado de un comando sobre un proyecto real se anota como caso cuando se conoce.
 - Cada mejora propuesta y no aplicada se anota en el roadmap, con su evidencia.
+- Una unidad sin cambio de versión se anota en el changelog con una línea que enlaza su entrada del registro de mejoras, sin repetirla.
 - Al cerrar una unidad, reemplazar el estado vigente de la memoria del kit, pasar lo fechado a su historia y, si cambió el estado, actualizar la línea de estado de este archivo. Cada cambio se registra donde corresponde a su tipo, según el componente 04. La versión se actualiza en `README.md` y en los documentos que `CONTRIBUTING.md` manda conciliar.

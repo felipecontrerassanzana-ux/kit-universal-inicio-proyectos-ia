@@ -57,6 +57,7 @@ Preparada en MK-055. Reúne los cambios que tocaban reglas del núcleo: RK-01, R
 | ID | Qué pasó |
 |---|---|
 | RK-14 | Aplicada: revisión integral del 2026-10-13 |
+| RK-24 | Aplicada en MK-061: el mantenimiento tiene registro de decisiones, la delegación tiene su lista de lo reservado y el changelog enlaza el registro de mejoras en las unidades sin cambio de versión. RK-06 queda tratada en parte |
 | RK-23 | Aplicada en MK-060: la memoria del kit tiene un estado vigente breve y su historia aparte |
 | RK-20 | Descartada por ahora, por decisión del responsable del 2026-10-14: el campo `model` no se aplica en ningún comando. Vale solo para el primer turno, cambia de modelo sin preguntar y se ignora sin aviso si la organización bloquea el modelo; el aviso de nivel de cada comando cubre la necesidad |
 | RK-05 | Aplicada en 2.6.0: un solo bloque de reglas, en el componente 05 |
