@@ -917,3 +917,16 @@ Por indicación de Felipe. La memoria del kit tenía su corte vigente y unos 30 
 | Cada unidad se describía en el changelog y en este registro con párrafos parecidos | Componente 04, 3.0.0: el changelog enlaza sin repetir | Práctica del mantenimiento | Las unidades sin cambio de versión, en una línea con enlace a este registro | `CONTRIBUTING.md`, `AGENTS.md` |
 
 Por indicación de Felipe, que aceptó la propuesta de lista de lo reservado sin ajustes. Las entradas anteriores del changelog no se reescriben. Comprobación: cada decisión cita su fuente; enlaces locales. Límite: la regla de numeración del 2026-10-14 no tiene origen registrado y no se tomó como decisión. Sin cambio de versión metodológica.
+
+## MK-062 — versión 3.1.0: intervenciones, borrados y respuesta a incidentes · 2026-10-18
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La memoria pasó de 4 a 6 KB en una sesión de intervención por la tabla de pendientes | Componente 04: estado vigente de unos 4 KB | Sin criterio para intervenciones | Pendientes operativos al plan; tamaño revisado al cerrar cada unidad | 04, 05, plantilla 11 |
+| Una delegación registrada no evitó que el modo automático bloqueara la escritura en el servidor | Componente 04: delegaciones por tema | Nada decía que el modo de permisos es aparte | Sección en el adaptador y aviso en `/kit-retomar` y `/kit-iniciar`, con la documentación oficial | Adaptador, dos comandos |
+| Un borrado de cuenta con su contenido se llevó la portada del sitio | Módulo recuperable: vista previa antes de retirar | La vista previa no exigía listar lo que el borrado arrastra | Vista previa por tipo de contenido; sin ella, reasignar o desactivar | Módulo recuperable |
+| Un respaldo tomado antes de cambiar la clave no restauraba; una actualización sin mirar la versión de PHP botó el sitio | Módulo recuperable | Sin secuencias | Secuencias seguras | Módulo recuperable |
+| No había recorrido para un incidente de seguridad | — | — | Anexo de respuesta a incidentes; módulo propio si hay un segundo caso | Anexo nuevo |
+| `/model opus` cambió el predeterminado de las sesiones siguientes | `MODELOS.md` lo advertía | Los comandos no daban el atajo | Los ocho comandos indican `/model` y la tecla `s` | Comandos, `MODELOS.md` |
+
+Origen: caso C-12. Prioridad alta para el borrado, las secuencias y los modos de permisos, por decisión de Felipe, porque hubo daño real: DK-017. Comprobación: enlaces y pruebas. Límite: nada observado en uso.

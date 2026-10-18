@@ -16,6 +16,7 @@ La memoria empieza con un único **estado vigente**: lo que hoy es verdad del pr
 
 - Tamaño máximo propuesto del estado vigente: unos 4 KB, del orden de 40 líneas. Es lo que una sesión puede leer completo al empezar sin gastar la sesión en ello.
 - Si lo supera, lo que sobra es historia, o detalle que pertenece a otro registro: decisiones, preguntas, roadmap o el propio entregable.
+- En una intervención o un incidente, donde cada paso cambia el estado, los pendientes operativos van al plan de la intervención y no a la memoria, que enlaza el plan. El tamaño del estado vigente se revisa al cerrar cada unidad de trabajo, no solo al cerrar la sesión: en un caso real una memoria pasó de 4 a 6 KB en una sola sesión de intervención.
 - Un proyecto pequeño puede tener el estado vigente como sección y la historia al final del mismo archivo, separadas por un título claro, mientras el estado siga dentro del tamaño.
 
 Si el permiso se limita a determinados archivos, respetarlo: sección equivalente dentro de ellos solo si corresponde a su objeto autorizado, o propuesta de ampliación mínima. No crear un tercer archivo por inferencia. Si falta establecer o actualizar el corte y no hay permiso/capacidad de guardado, informar «continuidad persistente pendiente», entregar corte revisable en pantalla cuando corresponda y continuar únicamente trabajo independiente autorizado. No declarar recepción persistida ni retoma autónoma preparada mientras falte el registro esencial. Guardado humano o bloque entregado no acreditan archivo accesible hasta comprobarlo.
@@ -48,6 +49,7 @@ El responsable puede delegar por tema, por ejemplo «documentar y mejorar la pro
 | Decisión del responsable, incluidas sus instrucciones y autorizaciones | Registro de decisiones, estado vigente de la memoria y el documento que la decisión cambia. El changelog, si existe, la enlaza en una línea sin repetirla | No en el registro de fuentes ni en el archivo de reglas, salvo la línea de estado |
 | Cambio de estado: pausa, retoma, cierre | Decisión, estado vigente de la memoria y línea de estado del archivo de reglas | No en el README, el índice ni el roadmap: enlazan la memoria |
 | Avance del trabajo | El entregable y el estado vigente de la memoria | No en documentos que solo lo enlazan |
+| Pendiente operativo de una intervención o un incidente | El plan de la intervención | No en la memoria, que enlaza el plan |
 | Cobertura y contraste requisito → evidencia | Solo al cerrar una fase y al adoptar una versión del kit | No en cada sesión ni en cada cambio |
 | Lo que ya no es vigente | Archivo de historia de la memoria, fechado | No en el estado vigente |
 

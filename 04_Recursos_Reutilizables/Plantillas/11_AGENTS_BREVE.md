@@ -57,7 +57,7 @@ Responsable humano: [RESPONSABLE HUMANO DEL PROYECTO].
 
 - Una sola memoria persistente por proyecto. El estado, las decisiones y los pendientes se escriben ahí, no en la memoria automática de la aplicación.
 - El estado se escribe en dos lugares: la línea de estado de este archivo y la memoria. La versión del kit, las versiones de entregables y los cortes van solo en la memoria.
-- La memoria empieza con un único estado vigente, breve, que se reemplaza en cada cambio; lo fechado pasa a su archivo de historia.
+- La memoria empieza con un único estado vigente, breve, que se reemplaza en cada cambio; lo fechado pasa a su archivo de historia. En una intervención, los pendientes operativos van al plan, y el tamaño se revisa al cerrar cada unidad.
 - Cada cambio se registra solo donde corresponde a su tipo: una decisión, en decisiones, en la memoria y en el documento afectado; la cobertura, solo al cerrar una fase o adoptar una versión.
 - Para el historial, Git local si el responsable lo autoriza; sin Git, respaldos solo por hito o entrega.
 - Actualizar memoria, decisiones y documentos afectados después de un cambio material y antes de cambiar de hito o cerrar la sesión.

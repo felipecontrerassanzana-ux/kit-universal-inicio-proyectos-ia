@@ -6,7 +6,7 @@ argument-hint: "[foco o límite de la revisión]"
 ---
 <!-- kit-universal:adaptador-claude-code -->
 
-Nivel de modelo: más capaz. Si el modelo de esta sesión es de otro nivel según `{{RUTA_DEL_KIT}}/04_Recursos_Reutilizables/Adaptadores/Claude_Code/MODELOS.md`, dilo en una línea antes de empezar, pregunta si cambio de modelo o sigo, y espera la respuesta. Si ya es de este nivel, no digas nada sobre el modelo.
+Nivel de modelo: más capaz. Si el modelo de esta sesión es de otro nivel según `{{RUTA_DEL_KIT}}/04_Recursos_Reutilizables/Adaptadores/Claude_Code/MODELOS.md`, dilo en una línea antes de empezar, pregunta si cambio de modelo o sigo, y espera la respuesta. Si cambio, indica cómo hacerlo solo para esta sesión: `/model` sin nada más y, en el selector, la tecla `s` sobre el modelo; escribir `/model` seguido del nombre cambia también el predeterminado de las sesiones siguientes. Si ya es de este nivel, no digas nada sobre el modelo.
 
 Encargo: revisión integral del proyecto de la carpeta de trabajo actual, para que quien lo conduce tenga una visión propia y completa, más allá del corte que leyó al recibirlo. No es una retoma ni una corrección.
 Kit de referencia, solo lectura: `{{RUTA_DEL_KIT}}`

@@ -24,6 +24,7 @@ Creado el 2026-10-17, al terminar de adoptar la versión 3.0.0 en el propio mant
 | DK-014 | 2026-10-17 | Se aprueba la versión 3.0.0, MAYOR, y se integra. Se adopta en el propio mantenimiento. Felipe adopta la 3.0.0 en Web Tu Punto de Inicio desde su ventana, y en Web Tecno cuando lo reactive | Kit y proyectos | Historia, 2026-10-17 |
 | DK-015 | 2026-10-17 | Delegación del mantenimiento, ver abajo | Mantenimiento | Esta conversación: «hace la tanda», sobre la propuesta con la lista de lo reservado |
 | DK-016 | 2026-10-14 | Regla de numeración de versiones del kit, MAYOR.MENOR.PARCHE según lo que le cambia a un proyecto que ya sigue el kit, en `CONTRIBUTING.md`. Felipe la hizo; se registra el 2026-10-17, cuando lo informó | Versiones del kit | `CONTRIBUTING.md`, «Numeración de versiones»; changelog, 2026-10-14 |
+| DK-017 | 2026-10-18 | Las observaciones de la intervención en el sitio se anotan como caso y se agrupan en una sola versión. Prioridad alta para el borrado con vista previa, las secuencias seguras y los modos de permisos, porque hubo daño real. La respuesta a incidentes va como anexo del módulo recuperable, no como módulo nuevo, hasta un segundo caso | Kit, módulo recuperable, adaptador | Caso C-12 |
 
 ## DK-015 · Delegación del mantenimiento
 
