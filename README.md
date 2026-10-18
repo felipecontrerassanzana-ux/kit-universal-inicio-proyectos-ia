@@ -6,7 +6,7 @@ El kit ayuda a convertir una idea o una carpeta de antecedentes en un proyecto d
 
 Se puede utilizar en trabajos documentales, investigaciones, evaluación de soluciones, sitios y portales, análisis de procesos e intervenciones técnicas. Cada proyecto selecciona las herramientas que necesita; la metodología no obliga a usar una tecnología, una plataforma ni todos los módulos.
 
-**Versión metodológica: 3.0.0 · Fecha: 2026-10-17 · Repositorio privado.**
+**Versión metodológica: 3.1.0 · Fecha: 2026-10-18 · Repositorio privado.**
 
 [Manual de usuario](MANUAL_USUARIO.md) · [Comenzar un proyecto](00_INICIADOR_PARA_ORQUESTADOR.md) · [Elegir módulos](03_Modulos_Especializados/README.md) · [Ver plantillas](04_Recursos_Reutilizables/Plantillas/README.md) · [Consultar cambios](CHANGELOG.md)
 
@@ -176,11 +176,11 @@ La versión del kit figura al comienzo de este README. Esta tabla muestra la ver
 
 | Necesidad | Módulo | Versión / referencia vigente | Resultados que ayuda a formular |
 |---|---|---|---|
-| Preparar documentación para una decisión | [Proyectos documentales](03_Modulos_Especializados/Proyectos_Documentales/README.md) | Sin versión propia; kit 3.0.0 | Índice argumental, borradores, evidencias y revisión editorial/visual |
-| Evaluar productos o soluciones completas | [Productos y soluciones](03_Modulos_Especializados/Evaluacion_de_Productos_y_Soluciones/README.md) | Sin versión propia; kit 3.0.0 | Requisitos, configuraciones, operación, costos y aceptación |
-| Estructurar un sitio o portal | [Sitios y portales web](03_Modulos_Especializados/Sitios_y_Portales_Web/README.md) | Sin versión propia; kit 3.0.0 | Levantamiento público, arquitectura, contenidos y prototipo autorizado |
-| Comprender o formular un proceso | [Procesos y flujos](03_Modulos_Especializados/Procesos_y_Flujos/README.md) | Sin versión propia; kit 3.0.0 | Actores, tareas, decisiones, excepciones y validación |
-| Montar o mantener sistemas con recuperación | [Instalación y mantenimiento recuperable](03_Modulos_Especializados/Instalacion_y_Mantenimiento_Recuperable/README.md) | Sin versión propia; kit 3.0.0 | Diagnóstico, dependencias, checkpoints, reanudación y reversión |
+| Preparar documentación para una decisión | [Proyectos documentales](03_Modulos_Especializados/Proyectos_Documentales/README.md) | Sin versión propia; kit 3.1.0 | Índice argumental, borradores, evidencias y revisión editorial/visual |
+| Evaluar productos o soluciones completas | [Productos y soluciones](03_Modulos_Especializados/Evaluacion_de_Productos_y_Soluciones/README.md) | Sin versión propia; kit 3.1.0 | Requisitos, configuraciones, operación, costos y aceptación |
+| Estructurar un sitio o portal | [Sitios y portales web](03_Modulos_Especializados/Sitios_y_Portales_Web/README.md) | Sin versión propia; kit 3.1.0 | Levantamiento público, arquitectura, contenidos y prototipo autorizado |
+| Comprender o formular un proceso | [Procesos y flujos](03_Modulos_Especializados/Procesos_y_Flujos/README.md) | Sin versión propia; kit 3.1.0 | Actores, tareas, decisiones, excepciones y validación |
+| Montar o mantener sistemas con recuperación | [Instalación y mantenimiento recuperable](03_Modulos_Especializados/Instalacion_y_Mantenimiento_Recuperable/README.md) | Sin versión propia; kit 3.1.0 | Diagnóstico, dependencias, checkpoints, reanudación, reversión, secuencias seguras y anexo de respuesta a incidentes |
 | Traspasar contexto entre aplicaciones de IA | [Migración y continuidad](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md) | 1.3.0 | Recepción de un proyecto por otra aplicación; anexo para copia, coordinación y pruebas de recepción |
 
 Cada módulo explica qué produce, dónde puede guardarse y cuándo crear sus carpetas. Los módulos se combinan dentro de una organización única; no generan memorias, decisiones ni fuentes independientes por duplicado.
@@ -213,7 +213,7 @@ Actualizar esta biblioteca no actualiza automáticamente los proyectos iniciados
 
 ## Estado, versión y derechos
 
-Corte metodológico vigente: **3.0.0 · 2026-10-17**. Cambia la forma de llevar la memoria y el registro: la memoria empieza con un único estado vigente breve, que se reemplaza en cada cambio, y lo fechado pasa a un archivo de historia; cada cambio se registra solo donde corresponde a su tipo, sin recorrer todos los documentos que repiten un dato; el archivo de reglas lleva solo reglas y una línea de estado con estado y decisión. Suma Git local como forma recomendada de conservar el historial, delegaciones amplias por tema con lo reservado explícito, instrucciones humanas en decisiones y no en fuentes, consultas públicas de solo lectura, etiquetas de clasificación solo en evidencia, y trampas conocidas de verificación. Se conserva lo de 2.7.0 y 2.6.0: nivel de modelo según la tarea, un único bloque de reglas, traspasos en el módulo de migración 1.3.0 y perfiles de aplicación 0.6.
+Corte metodológico vigente: **3.1.0 · 2026-10-18**. Suma, desde una intervención real en un sitio: en intervenciones e incidentes, los pendientes operativos van al plan y no a la memoria, cuyo tamaño se revisa al cerrar cada unidad; en el módulo recuperable, una vista previa de borrado que lista todo lo que arrastra, secuencias seguras y un anexo de respuesta a incidentes. Se conserva lo de 3.0.0: memoria con estado vigente e historia aparte, registro según el tipo de cambio, archivo de reglas con estado y decisión, Git local, delegaciones por tema y `/kit-reactivar`. Se conserva lo de 2.7.0 y 2.6.0: nivel de modelo según la tarea, un único bloque de reglas, traspasos en el módulo de migración 1.3.0 y perfiles de aplicación 0.6.
 
 La [memoria del kit](Mantenimiento/MEMORIA_PERSISTENTE_KIT.md) registra comprobaciones, permisos y próximos pasos; los commits y solicitudes de revisión de cada versión están en el historial Git. La recepción de proyectos con el adaptador se observó en casos reales; un traspaso con copia entre carpetas o hacia otra aplicación, no. Las revisiones de documentación, enlaces, sintaxis y huellas tienen un alcance acotado: no equivalen a probar toda la metodología con distintos usuarios, aplicaciones de IA o entornos. Los nuevos usos deben aportar evidencia y correcciones trazables.
 

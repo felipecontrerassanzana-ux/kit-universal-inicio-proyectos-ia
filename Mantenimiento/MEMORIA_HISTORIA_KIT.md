@@ -4,6 +4,10 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-10-18 · MK-062
+
+- Felipe trajo seis observaciones de la intervención en el sitio del proyecto de limpieza web, caso C-12, y decidió prioridades y la forma del recorrido de incidentes: DK-017. Versión 3.1.0, MENOR, integrada dentro de la delegación DK-015.
+
 ## 2026-10-17 · MK-061
 
 - Las decisiones del responsable pasan a un registro propio, `DECISIONES_KIT.md`, extraídas de esta historia, de la continuidad y de los casos. El estado vigente las enlaza en vez de resumirlas.

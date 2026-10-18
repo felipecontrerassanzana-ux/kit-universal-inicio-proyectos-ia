@@ -40,6 +40,14 @@ El instalador solo reemplaza o retira comandos que llevan la marca de este adapt
 - Cubre las herramientas de edición de Claude Code y las redirecciones de comandos que reconoce. No impide que un script escriba por su cuenta ni afecta a otras aplicaciones.
 - Para una revisión excepcional autorizada durante la pausa, el responsable retira la regla, se hace el ajuste y se vuelve a colocar.
 
+## Delegaciones y modos de permisos
+
+Una delegación registrada en el proyecto, aunque sea amplia, es una decisión del responsable; no cambia el modo de permisos de Claude Code. Son dos cosas distintas y hay que atender las dos.
+
+En el modo automático, un segundo modelo revisa cada acción antes de ejecutarla. Según la [documentación oficial](https://code.claude.com/docs/en/permission-modes), consultada el 2026-10-18, confía en la carpeta de trabajo y en sus remotos de Git configurados, y trata todo lo demás como externo. Bloquea, entre otras cosas, las acciones destructivas sobre sistemas que no reconoce. Una aprobación dada en la conversación cubre una sola acción, y tiene que nombrar la acción y lo que la hace peligrosa; algunos bloqueos no se levantan sin salir del modo automático.
+
+Por eso, para intervenir un sistema remoto, como un servidor, un panel de control o un sitio por FTP, conviene trabajar en modo Manual, donde cada acción se aprueba al ejecutarla. Se cambia con `Shift+Tab` en la terminal o con el indicador de modo en la extensión de VS Code. Avisarlo al planificar la intervención, no al chocar con el bloqueo: en un caso real, la delegación del proyecto estaba registrada y el modo automático bloqueó igual la escritura en el servidor.
+
 ## Un acceso directo por proyecto
 
 Claude Code carga las reglas, el historial de charlas y su memoria automática según la carpeta abierta. Por eso cada proyecto se trabaja en su propia ventana de VS Code, abierta sobre su carpeta, y no desde la carpeta que los contiene.

@@ -17,6 +17,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-07 | 2026-10-13 | Kit Universal, este repositorio | `/kit-revisar` | Revisión escrita; siete preguntas respondidas el mismo día |
 | C-08 | 2026-10-13 | Kit Universal, este repositorio | `/kit-adoptar` | Adoptado 2.6.0 en su propio mantenimiento |
 | C-09 | 2026-10-13 | Web Tecno | `/kit-revisar` | Revisión concluida durante la pausa, como excepción autorizada |
+| C-12 | 2026-10-18 | limpieza-web-tecnoingenieria | `/kit-recibir` con la 3.0.0 e intervención real | Primer uso de la 3.0.0 en un proyecto; seis observaciones, tres con daño real |
 | C-11 | 2026-10-17 | Web Tu Punto de Inicio | Trabajo avanzado, sin comando | Diez observaciones del responsable, contrastadas en solo lectura; dan origen a la versión 3.0.0 |
 | C-10 | 2026-10-14 | MultiAI-Work-Methodology | `/kit-recibir`, prueba con el modelo intermedio | Procedimiento correcto; una contradicción falsa y cobertura menor. La recepción queda en el nivel más capaz |
 
@@ -236,6 +237,25 @@ Las diez observaciones: registro mínimo según el tipo de cambio; archivo de re
 Límite: las trampas no se reprodujeron desde el mantenimiento; se toman del registro del proyecto.
 
 Cambios en el kit: versión 3.0.0.
+
+## C-12 · limpieza-web-tecnoingenieria · intervención en un sitio comprometido
+
+Contexto: proyecto nuevo, fuera de la carpeta `ChatGPT/`, para limpiar y endurecer un sitio WordPress con código malicioso. Se recibió con el kit 3.0.0 el 2026-10-17, en Claude Code, y la intervención sobre el servidor fue real. Las seis observaciones las escribió la sesión del proyecto y las trajo el responsable; el mantenimiento las contrastó en solo lectura el 2026-10-18, sin abrir el archivo de credenciales del proyecto.
+
+Primer uso de la 3.0.0 en un proyecto, y funcionó en lo estructural: Git local con un commit por unidad, 28 al contrastar; memoria con estado vigente e historia aparte; línea de estado con estado y decisión; decisiones registradas, entre ellas la delegación amplia D-009.
+
+Lo que pasó, contrastado con sus archivos:
+
+1. La memoria superó el máximo: 6 KB al contrastar. Cada paso de la intervención cambiaba el estado y la tabla de pendientes la infló; hubo que compactarla a mitad de sesión.
+2. La delegación D-009 no cambió el modo de permisos: el modo automático de Claude Code bloqueó la escritura en el servidor remoto y hubo que pasar a Manual.
+3. Un borrado más amplio de lo previsto. La cuenta de un usuario se borró con todo su contenido sin listar antes qué tipos de contenido tenía, y se fue la portada. Consta en D-004 y D-005: hubo un plan para bloquear la cuenta antes de borrarla, y el borrado se hizo directamente.
+4. El orden importó: un respaldo tomado antes de cambiar la clave de la base no restauraba, y la actualización de un complemento que exigía PHP 8.3, con el servidor en 7.4, dejó el sitio con error 500. Consta en D-008.
+5. El kit no tenía un recorrido para incidentes: preservar evidencia, rotar todas las credenciales, revisar fuera del sitio, comunicar a la gerencia.
+6. Al usar `/model opus` cambió también el modelo predeterminado de las sesiones siguientes.
+
+Daño real: la portada borrada y el sitio caído. Ambos se recuperaron según el proyecto; el mantenimiento no lo verificó.
+
+Cambios en el kit: versión 3.1.0. El recorrido de incidentes queda como anexo del módulo recuperable hasta que haya un segundo caso, por decisión del responsable.
 
 ## Aprendizajes que cruzan varios casos
 

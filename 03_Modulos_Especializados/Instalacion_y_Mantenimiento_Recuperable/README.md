@@ -73,9 +73,22 @@ Una reversión restaura recursos modificados desde evidencia anterior suficiente
 
 Para retiro o limpieza: inventario → vista previa → protección de datos → autorización exacta → acciones en orden inverso de dependencias → comprobación posterior → informe. Preferir mecanismos recuperables. No eliminar los logs dentro de la operación que documentan.
 
+**La vista previa de un borrado lista todo lo que el borrado arrastra, no solo lo que se quiere quitar.** Borrar una cuenta, un usuario, una carpeta o un registro puede llevarse todo lo que depende de él. En un gestor de contenidos como WordPress, borrar un usuario con su contenido borra sus entradas, sus páginas y sus medios, y entre ellas puede estar la portada del sitio. Antes de recomendar un borrado, ver esa lista por tipo de contenido y presentarla al responsable; si no se pudo ver, recomendar reasignar el contenido o desactivar la cuenta en vez de borrarla. Esta regla viene de un caso real en el que un borrado así se llevó la portada.
+
 Antes de retirar datos, comprobar una exportación consistente y recuperable o registrar una renuncia explícita separada. Una copia existente no demuestra integridad, vigencia ni capacidad de restauración. Evitar copias mientras servicios escriben sin un mecanismo de consistencia apropiado. No guardar claves en fichas ordinarias.
 
 Solo registrar retiro completo después de observar ausencia y residuos pertinentes. Volver a verificar al reanudar. Repetir una operación sobre recursos ya ausentes debe ser inocuo.
+
+## Secuencias seguras
+
+En una intervención el orden de los pasos decide si se puede volver atrás. Estas secuencias vienen de un caso real en que hacerlas al revés dejó un respaldo que no restauraba y un sitio caído; el mantenimiento del kit no las reprodujo.
+
+- **Cambiar claves primero y respaldar después.** Un respaldo tomado antes de cambiar la clave de la base de datos guarda la configuración con la clave vieja: al restaurarlo, el sistema no puede conectarse. Si hace falta un respaldo previo como red de seguridad, tomar otro después del cambio y verificar que restaura.
+- **Comprobar la compatibilidad antes de actualizar.** Antes de actualizar un complemento, un tema o una dependencia, mirar qué versión del intérprete exige, por ejemplo de PHP, y compararla con la del servidor. Una actualización que exige una versión más nueva puede botar el sistema completo. Tener a mano la versión anterior para volver.
+- **Un cambio por vez, y comprobar después de cada uno.** Si algo falla, se sabe qué lo causó y qué revertir.
+- **Respaldo restaurable antes de cualquier cambio destructivo.** Tener el archivo de respaldo no basta: comprobar que contiene lo necesario y que se puede restaurar.
+
+Para un sistema comprometido, el recorrido completo está en el [anexo de respuesta a incidentes](ANEXO_RESPUESTA_A_INCIDENTES.md).
 
 ## 5. Pruebas, versiones y entrega
 

@@ -1,5 +1,17 @@
 # Cambios del kit
 
+## 2026-10-18 — v3.1.0 — intervenciones, borrados y respuesta a incidentes
+
+Por qué MENOR. Según la regla de numeración de CONTRIBUTING, se agrega una regla al núcleo, sobre la memoria en intervenciones, sin obligar a reorganizar un proyecto.
+
+Qué cambia. Componente 04: en una intervención o un incidente, los pendientes operativos van al plan de la intervención y no a la memoria, y el tamaño del estado vigente se revisa al cerrar cada unidad; el bloque de reglas y la plantilla breve lo recogen. Módulo de instalación y mantenimiento recuperable: la vista previa de un borrado lista todo lo que arrastra, secuencias seguras para claves, respaldos y actualizaciones, y un anexo de respuesta a incidentes de seguridad. Adaptador de Claude Code: una delegación del proyecto no cambia el modo de permisos, y para intervenir sistemas remotos conviene el modo Manual, avisado al planificar; los comandos indican el atajo para cambiar de modelo solo en la sesión.
+
+Qué se conserva. Todo lo de 3.0.0.
+
+Qué hace un proyecto que la adopta. Nada obligatorio salvo que intervenga sistemas: entonces llevar sus pendientes operativos en un plan de intervención. Si usa la plantilla breve, actualizar su línea de memoria; si usa el bloque completo, actualizarlo.
+
+Cómo se comprobó y límites. Observaciones del trabajo real en un proyecto de intervención sobre un sitio comprometido, caso C-12, contrastadas en solo lectura con sus archivos. Documentación oficial de permisos de Claude Code consultada el 2026-10-18. Las secuencias seguras y el anexo vienen de ese único caso y no se reprodujeron. Enlaces locales y pruebas. Autoría: Claude, por indicación humana.
+
 ## 2026-10-17 — MK-061 · registro de decisiones del mantenimiento, sin cambio metodológico
 
 Detalle en el [registro de mejoras, MK-061](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-061--registro-de-decisiones-delegación-y-changelog-que-enlaza--2026-10-17).

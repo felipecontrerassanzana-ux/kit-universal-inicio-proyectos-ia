@@ -28,6 +28,8 @@ Fable, que la documentación presenta como el modelo más capaz de Claude Code, 
 | Abrir una sesión nueva con un modelo | Desde la terminal, `claude --model sonnet`. Vale solo para esa sesión |
 | Cambiar el predeterminado de todas las sesiones nuevas | Escribir `/model sonnet`, o pulsar `Enter` en el selector. Queda guardado en el campo `model` de la configuración del usuario |
 
+Los comandos del kit, cuando proponen cambiar de nivel, indican este atajo: `/model` y luego `s`.
+
 Cuidado con la tercera fila: `/model opus` seguido de un nombre no cambia solo la sesión, sino también el predeterminado. Si el predeterminado guardado es el modelo más capaz, toda sesión nueva empieza con él, aunque sea para cerrar o consultar. Conviene dejar como predeterminado el intermedio y subir al más capaz solo para los comandos que lo piden.
 
 En la extensión de VS Code el selector puede verse distinto; esta página no lo comprobó allí.
