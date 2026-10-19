@@ -4,6 +4,10 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-10-18 · MK-065
+
+- Corrección: el estado vigente decía que ningún proyecto usuario había adoptado la 3.0.0. Web Tecno y Tu Punto la adoptaron el 2026-10-17 y la limpieza web declara la 3.1.0. Casos C-13 a C-15.
+
 ## 2026-10-18 · MK-064
 
 - Felipe aprobó e indicó integrar la 3.2.0, y pidió `/kit-informe`: DK-019.
