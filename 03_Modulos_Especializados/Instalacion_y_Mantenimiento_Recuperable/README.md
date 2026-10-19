@@ -79,6 +79,17 @@ Antes de retirar datos, comprobar una exportación consistente y recuperable o r
 
 Solo registrar retiro completo después de observar ausencia y residuos pertinentes. Volver a verificar al reanudar. Repetir una operación sobre recursos ya ausentes debe ser inocuo.
 
+## Credenciales y controles en una intervención real
+
+Para todo proyecto que interviene sistemas reales, como un servidor, un sitio publicado o una base de datos en uso:
+
+- **Credenciales en un archivo local fuera de Git**, por ejemplo uno excluido en `.gitignore`, que la IA lee cuando las necesita. Nunca pegadas en el chat, que queda registrado. No abrir claves privadas: se usan sin leer su contenido.
+- **Al cerrar la intervención,** borrar las cuentas temporales creadas para ella y vaciar el archivo de credenciales.
+- **Preservar la evidencia antes de borrar:** una copia fechada, fuera del sistema, de lo que se va a eliminar.
+- **Una autorización del responsable no equivale al modo de permisos de la herramienta.** Puede seguir pidiendo aprobación o bloqueando acciones sobre sistemas externos. Preverlo al planificar; el adaptador de cada aplicación dice cómo.
+
+Viene de un solo caso real, el mismo de la versión 3.1.0; el mantenimiento del kit no lo reprodujo.
+
 ## Secuencias seguras
 
 En una intervención el orden de los pasos decide si se puede volver atrás. Estas secuencias vienen de un caso real en que hacerlas al revés dejó un respaldo que no restauraba y un sitio caído; el mantenimiento del kit no las reprodujo.

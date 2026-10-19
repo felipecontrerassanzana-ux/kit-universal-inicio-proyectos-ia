@@ -2,7 +2,7 @@
 
 Referencia ejecutable seleccionable: [núcleo recuperable Windows](Codigo/Nucleo_Recuperable_Windows/README.md), con código, pruebas, verificador local y procedencia incluidos. No copiar automáticamente a todos los proyectos.
 
-Herramienta opcional multiplataforma: [inventario y verificación para traspasos](Codigo/Inventario_y_Verificacion/README.md), en Python sin dependencias. Solo lee las carpetas indicadas y escribe el inventario donde se le pida.
+Herramientas opcionales multiplataforma, en Python sin dependencias: [inventario y verificación para traspasos](Codigo/Inventario_y_Verificacion/README.md), que solo lee las carpetas indicadas y escribe el inventario donde se le pida; [revisión automática de redacción](Codigo/Revision_de_Redaccion/README.md), que señala repeticiones y oraciones largas sin modificar nada; y [generador de informes en PDF](Codigo/Generador_PDF/README.md), de Markdown a HTML y PDF con Chrome o Edge.
 
 Adaptadores por aplicación: [Claude Code](Adaptadores/Claude_Code/README.md), con comandos para iniciar, adoptar, recibir, revisar, retomar, pausar, reactivar y cerrar sesión, su instalador, un bloqueo de escritura para proyectos pausados, accesos directos y horas por proyecto. Los [perfiles de aplicación](Adaptadores/PERFILES_DE_APLICACION.md) dicen qué archivo carga cada una por sí sola. Lo específico de una aplicación vive aquí; las reglas siguen en el núcleo.
 

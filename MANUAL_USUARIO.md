@@ -1,6 +1,6 @@
 # Manual de usuario del Kit Universal de Inicio de Proyectos con IA
 
-Versión del kit 3.1.0 · 2026-10-18. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
+Versión del kit 3.2.0 · 2026-10-18. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
 
 ## Qué función cumple cada participante
 
@@ -69,6 +69,8 @@ Tres hábitos ahorran más que elegir bien el modelo:
 | Documentación | «Crea estos documentos en esta carpeta y conserva los pendientes como pendientes.» | Archivos delimitados y continuidad actualizada |
 | Prototipo | «Implementa esta maqueta local aprobada, sin conectar servicios ni publicar.» | Artefacto auxiliar y verificaciones dentro del alcance |
 | Pausa | «Detén el trabajo y registra la continuidad de la pausa, sin avances nuevos.» | Corte de retoma y estado pausado dentro del permiso dado |
+
+Si en un mismo mensaje pides algo y preguntas qué opina la IA, ella responde la pregunta, te muestra lo que haría y espera tu visto bueno antes de hacerlo. Si quieres que lo haga sin más, pídelo sin preguntar.
 
 Investigar y guardar resultados son dos acciones distintas. Puedes autorizar ambas juntas: «Investiga estas preguntas y guarda fuentes, análisis y pendientes en las ubicaciones acordadas». Delimita aparte cualquier implementación o publicación.
 

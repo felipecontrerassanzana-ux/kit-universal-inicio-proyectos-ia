@@ -48,6 +48,19 @@ Vincular afirmación → fuente o evidencia → interpretación → implicación
 
 Una tabla o gráfico necesita una pregunta y una explicación de su significado. Ubicarlo donde apoya la lectura y definir unidades o leyenda. Los anexos conservan detalle necesario y fundamentos completos; no esconden condiciones esenciales de la recomendación. Síntesis de entrada y lectura por capas no eliminan el historial sustantivo ni los registros fuente.
 
+## Informes según quién firma y quién lee
+
+Un informe para alguien que no es técnico, como una gerencia o un cliente, se escribe pensando en quien lo firma y en quien lo lee. Viene de un solo caso real, el mismo de la versión 3.1.0; el mantenimiento del kit no lo reprodujo.
+
+- **Voz.** Si el responsable humano firma, el informe va en primera persona.
+- **Tono.** Sobrio para no técnicos: «acceso no autorizado» o «intrusión» mejor que «ataque». No atribuir culpas por defecto.
+- **Exclusiones.** Lo que el responsable decide dejar fuera se registra en decisiones con su motivo; no se omite en silencio.
+- **Estructura.** Un resumen ejecutivo que cubra todos los temas, con palabras propias; una idea por sección; la recomendación al principio y al final; cifras que el lector pueda verificar; sin plazos que comprometan si no están acordados.
+- **Hilo.** Contexto, qué pasó, qué se hizo, estado, costo, riesgos, lo que viene y recomendación. Cada sección prepara la siguiente.
+- **Para pedir una decisión,** mostrar avance concreto, no intenciones.
+
+La [plantilla de informe ejecutivo](../04_Recursos_Reutilizables/Plantillas/12_INFORME_EJECUTIVO.md) trae esta estructura.
+
 ## Orden de lectura entre archivos
 
 La puerta de entrada explica propósito, versión, estado y ruta de lectura vigente. Separar textos operativos copiables, orientación de usuario, referencias opcionales e historial. Enlazar desde cada necesidad al documento responsable y evitar cadenas circulares que impidan encontrar la regla.
@@ -70,6 +83,21 @@ Leer como el destinatario desde el comienzo hasta el cierre, incluidos cuadros y
 Corregir el alcance afectado y volver a leerlo; ampliar revisión si cambia el argumento global. Registrar revisión editorial, versión, cobertura y límites en el registro existente para entregables documentales. Una lectura de la IA es revisión editorial, no prueba de comprensión con personas. Si se acuerda validar con destinatarios, pedirles explicar el mensaje y decisión con sus palabras y registrar los resultados dentro del alcance autorizado, sin exigir entrevistas por defecto.
 
 La revisión se conserva en el registro vigente solo cuando la escritura esté autorizada: objeto/versión, fecha, cobertura, hallazgo o corrección y límites. No crear un acta por cada párrafo. Historial conserva fundamentos; entrada vigente guía al lector sin reconstruir la conversación.
+
+## Control de redacción antes de entregar a terceros
+
+Antes de entregar un documento a alguien de fuera del trabajo, releer solo lo que cambió no basta: después de varias versiones quedan redundancias que ninguna relectura parcial ve. Se revisa el documento completo, de principio a fin, buscando:
+
+- palabras repetidas en una misma oración, salvo que sean un énfasis deliberado;
+- un resumen que copia frases del cuerpo en vez de decirlas con palabras propias;
+- el mismo dato dicho varias veces;
+- oraciones de más de unas 30 palabras;
+- fechas que se contradicen entre secciones;
+- tablas que no siguen el orden del relato: cronológico en un texto que narra; lo más reciente primero solo en registros.
+
+Si el documento se entrega en PDF, se revisa también el archivo generado, página por página: títulos sueltos al pie, páginas casi vacías y espacio suficiente para la firma.
+
+La [revisión automática de redacción](../04_Recursos_Reutilizables/Codigo/Revision_de_Redaccion/README.md) señala las cuatro primeras cosas como candidatas; no decide ni reemplaza la lectura completa. Viene de un solo caso real, el mismo de la versión 3.1.0; el mantenimiento del kit no lo reprodujo.
 
 Aplicar con [control de colaboración](CONTROL_COLABORACION_Y_DECISIONES.md) y la [guía de informes](../03_Modulos_Especializados/Proyectos_Documentales/LECTURA_Y_VALIDACION_DE_INFORMES.md).
 

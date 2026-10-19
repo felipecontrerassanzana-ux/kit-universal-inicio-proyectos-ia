@@ -4,10 +4,10 @@
 
 Este apartado se reemplaza en cada cambio y no pasa de unos 4 KB. Lo fechado está en la [historia de la memoria](MEMORIA_HISTORIA_KIT.md), que no se reescribe.
 
-- Versión: kit 3.1.0, integrada el 2026-10-18 dentro de la delegación DK-015, por ser MENOR. Módulo de migración 1.3.0 y perfiles de aplicación 0.6. Commits y solicitudes de revisión, en Git.
+- Versión: kit 3.1.0 integrada. La 3.2.0, del mismo caso C-12, está preparada en MK-063 y Felipe la verá antes de integrarla; si la rama principal ya dice 3.2.0, se integró. Módulo de migración 1.3.0 y perfiles de aplicación 0.6.
 - Conducción: Claude, desde Claude Code en el equipo de Felipe, con acceso comprobado a archivos, Git y GitHub. Felipe es la autoridad humana.
 - Permisos: delegación del mantenimiento con lo reservado explícito, en [DK-015](DECISIONES_KIT.md#dk-015--delegación-del-mantenimiento). No cubre escribir en proyectos usuarios.
-- Decisiones vigentes de Felipe: en el [registro de decisiones](DECISIONES_KIT.md), DK-001 a DK-017.
+- Decisiones vigentes de Felipe: en el [registro de decisiones](DECISIONES_KIT.md), DK-001 a DK-018.
 - Adopción propia: el mantenimiento sigue el kit 3.0.0 desde el 2026-10-17, por indicación de Felipe. Estado vigente en este archivo, historia aparte y línea de estado en `AGENTS.md`, que remite la versión al README.
 - Proyectos: `limpieza-web-tecnoingenieria`, en `Proyectos IA/` fuera de `ChatGPT/`, se recibió con la 3.0.0 el 2026-10-17: primer proyecto con esa versión, caso C-12. Felipe adopta la versión vigente en Web Tu Punto de Inicio desde su ventana, y en Web Tecno al reactivarlo.
 - Uso real: doce casos, en [casos reales](CASOS_DE_TRASPASO.md). No observados: `/kit-iniciar`, `/kit-pausar`, `/kit-reactivar`, la bitácora de `/kit-cierre`, una adopción con la 3.0.0 y lo nuevo de la 3.1.0.
