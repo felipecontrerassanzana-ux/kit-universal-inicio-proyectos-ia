@@ -952,3 +952,11 @@ Origen: caso C-12, segunda tanda de observaciones. Prioridades: DK-018. Comproba
 | Tres proyectos necesitan informes para alguien de fuera del trabajo, y cada uno los armó a mano | Narrativa: informes según quién firma y control de redacción; plantilla 12 | Sin variantes por propósito ni un recorrido que las aplique | Variantes de cierre y avance, cada una sacada de un informe real aceptado, y de propuesta para decidir, sin caso; comando que las aplica sin reglas propias | Plantilla 12, comando nuevo, adaptador, manual, índices |
 
 Por indicación de Felipe: DK-019. La estructura se extrajo en solo lectura de dos informes reales, el de cierre del proyecto de limpieza web y el preinforme de avance de Web Tu Punto de Inicio, leyendo solo sus títulos y rasgos de forma, sin contenido ni datos de los clientes. El tercer caso, un informe de avance de Web Tecno, está por hacer y será el primer uso del comando. Comprobación: enlaces locales y pruebas del instalador, que verifican las rutas del comando. Sin cambio de versión: es un comando y una plantilla opcional.
+
+## MK-066 — pertinencia de cada sección en informes a terceros · 2026-10-18
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Un informe a una gerencia, ya revisado y entregado, traía una lista de medidas técnicas que el lector no decide ni ejecuta | Narrativa: una idea por sección; revisión observable: función de cada sección | Nada decía qué hacer con lo que el lector no decide; la plantilla definía los riesgos como «qué lo reduciría», y el comando no revisaba la estructura antes del primer borrador | Punto de pertinencia en el método y pregunta en el control de redacción, ambos en la primera versión; riesgos en la plantilla como riesgo, responsable y solución de fondo; paso en el comando | Narrativa, plantilla 12, `/kit-informe` |
+
+Origen: caso C-12, tercer seguimiento. Por indicación de Felipe: DK-020. Un solo caso y un solo tipo de informe, el cierre de un incidente para una gerencia no técnica; no se probó en otros. Nada propio del caso se copió al kit. Sin cambio de versión: el método, una plantilla opcional y un comando no son reglas del núcleo. Comprobación: enlaces locales e instalación del comando.

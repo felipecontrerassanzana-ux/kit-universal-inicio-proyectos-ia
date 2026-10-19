@@ -56,6 +56,7 @@ Un informe para alguien que no es técnico, como una gerencia o un cliente, se e
 - **Tono.** Sobrio para no técnicos: «acceso no autorizado» o «intrusión» mejor que «ataque». No atribuir culpas por defecto.
 - **Exclusiones.** Lo que el responsable decide dejar fuera se registra en decisiones con su motivo; no se omite en silencio.
 - **Estructura.** Un resumen ejecutivo que cubra todos los temas, con palabras propias; una idea por sección; la recomendación al principio y al final; cifras que el lector pueda verificar; sin plazos que comprometan si no están acordados.
+- **Pertinencia.** Cada sección le sirve a quien lee para entender o para decidir. Lo que el lector no decide ni ejecuta, como las tareas técnicas que corresponden a quien firma o a otra área, no va como lista: queda en una frase sobre quién se encarga, y el detalle va al plan o al documento operativo.
 - **Hilo.** Contexto, qué pasó, qué se hizo, estado, costo, riesgos, lo que viene y recomendación. Cada sección prepara la siguiente.
 - **Para pedir una decisión,** mostrar avance concreto, no intenciones.
 
@@ -94,6 +95,8 @@ Antes de entregar un documento a alguien de fuera del trabajo, releer solo lo qu
 - oraciones de más de unas 30 palabras;
 - fechas que se contradicen entre secciones;
 - tablas que no siguen el orden del relato: cronológico en un texto que narra; lo más reciente primero solo en registros.
+
+Antes de la forma, la pertinencia: ¿cada sección le sirve a este lector para entender o decidir? Si no, ¿qué parte va al plan? Esta revisión, junto con la del hilo y la voz, se hace en la primera versión que se entrega, no a pedido del responsable versión tras versión.
 
 Si el documento se entrega en PDF, se revisa también el archivo generado, página por página: títulos sueltos al pie, páginas casi vacías y espacio suficiente para la firma.
 

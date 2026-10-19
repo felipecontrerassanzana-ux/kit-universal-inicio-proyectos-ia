@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-10-18 — MK-066 · pertinencia de cada sección en informes a terceros, sin cambio metodológico
+
+Detalle en el [registro de mejoras, MK-066](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-066--pertinencia-de-cada-sección-en-informes-a-terceros--2026-10-18).
+
 ## 2026-10-18 — MK-065 · adopciones registradas, sin cambio metodológico
 
 La memoria del mantenimiento y los casos registran que Web Tecno y Web Tu Punto de Inicio adoptaron la 3.0.0 y que la limpieza web declara la 3.1.0, contrastado en solo lectura. Casos C-13 a C-15.
