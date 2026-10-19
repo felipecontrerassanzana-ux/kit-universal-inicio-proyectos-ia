@@ -17,6 +17,9 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-07 | 2026-10-13 | Kit Universal, este repositorio | `/kit-revisar` | Revisión escrita; siete preguntas respondidas el mismo día |
 | C-08 | 2026-10-13 | Kit Universal, este repositorio | `/kit-adoptar` | Adoptado 2.6.0 en su propio mantenimiento |
 | C-09 | 2026-10-13 | Web Tecno | `/kit-revisar` | Revisión concluida durante la pausa, como excepción autorizada |
+| C-15 | 2026-10-18 | limpieza-web-tecnoingenieria | Adopción de la 3.1.0 | Declarada en su memoria |
+| C-14 | 2026-10-17 | Web Tu Punto de Inicio | `/kit-adoptar` a la 3.0.0 | Adoptada, D-056 |
+| C-13 | 2026-10-17 | Web Tecno | `/kit-adoptar` a la 3.0.0 | Adoptada, WEB-D-043 |
 | C-12 | 2026-10-18 | limpieza-web-tecnoingenieria | `/kit-recibir` con la 3.0.0 e intervención real | Primer uso de la 3.0.0 en un proyecto; seis observaciones, tres con daño real |
 | C-11 | 2026-10-17 | Web Tu Punto de Inicio | Trabajo avanzado, sin comando | Diez observaciones del responsable, contrastadas en solo lectura; dan origen a la versión 3.0.0 |
 | C-10 | 2026-10-14 | MultiAI-Work-Methodology | `/kit-recibir`, prueba con el modelo intermedio | Procedimiento correcto; una contradicción falsa y cobertura menor. La recepción queda en el nivel más capaz |
@@ -258,6 +261,10 @@ Daño real: la portada borrada y el sitio caído. Ambos se recuperaron según el
 Cambios en el kit: versión 3.1.0. El recorrido de incidentes queda como anexo del módulo recuperable hasta que haya un segundo caso, por decisión del responsable.
 
 Seguimiento del 2026-10-18: el responsable trajo una segunda tanda de nueve observaciones del mismo caso, escritas por la sesión del proyecto. El sitio llevaba casi dos años comprometido; la intervención tomó unas nueve horas con Claude Code por FTPS, y cerró con un informe en PDF para la gerencia que pasó por unas quince versiones antes de quedar aceptado. Las observaciones: control de redacción antes de entregar; mensajes que mezclan instrucción y pregunta; informes según quién firma y quién lee; una plantilla de informe ejecutivo; un generador de PDF; avisos entre proyectos relacionados, porque un proyecto vecino quedó con un dato falso; ampliar el anexo de incidentes; reglas de credenciales para intervenciones reales; y el módulo de incidentes, que sigue esperando un segundo caso. Límite que el propio insumo declara: un solo caso y un solo tipo de sistema. Cambios en el kit: versión 3.2.0. Nada propio del caso se copió al kit.
+
+## C-13 a C-15 · adopciones de la 3.0.0 y la 3.1.0
+
+Anotadas el 2026-10-18 desde el mantenimiento, contrastando en solo lectura la memoria de cada proyecto; las sesiones ocurrieron en sus ventanas y el mantenimiento no las observó. Web Tecno adoptó la 3.0.0 el 2026-10-17, decisión WEB-D-043, junto con su reactivación, WEB-D-044. Web Tu Punto de Inicio adoptó la 3.0.0 el mismo día, decisión D-056, y su memoria la declara en su estado vigente. La limpieza web, recibida con la 3.0.0, declara la 3.1.0. Las tres son las primeras adopciones de la 3.0.0 en proyectos usuarios; su detalle, qué se adoptó y qué no, vive en cada proyecto y no se revisó aquí.
 
 ## Aprendizajes que cruzan varios casos
 

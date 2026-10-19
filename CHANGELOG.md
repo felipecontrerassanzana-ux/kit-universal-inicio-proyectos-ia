@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-10-18 — MK-065 · adopciones registradas, sin cambio metodológico
+
+La memoria del mantenimiento y los casos registran que Web Tecno y Web Tu Punto de Inicio adoptaron la 3.0.0 y que la limpieza web declara la 3.1.0, contrastado en solo lectura. Casos C-13 a C-15.
+
 ## 2026-10-18 — MK-064 · comando `/kit-informe` y variantes de informe, sin cambio metodológico
 
 Detalle en el [registro de mejoras, MK-064](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-064--comando-kit-informe-y-variantes-de-informe--2026-10-18).
