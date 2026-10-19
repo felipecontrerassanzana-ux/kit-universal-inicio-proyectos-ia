@@ -4,6 +4,10 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-10-18 · MK-066
+
+- Tercer seguimiento del caso C-12: pertinencia de cada sección en informes a terceros, aprobado por Felipe en DK-020. Sin cambio de versión.
+
 ## 2026-10-18 · RK-30
 
 - Felipe planteó que el criterio de tamaño de la memoria se fijó en una sesión extrema de la limpieza web. Anotado en el roadmap para observar, sin cambiar la regla.

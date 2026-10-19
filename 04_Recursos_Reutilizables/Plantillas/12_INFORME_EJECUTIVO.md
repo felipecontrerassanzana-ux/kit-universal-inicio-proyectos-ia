@@ -37,7 +37,8 @@ Sin atribuir culpas por defecto.]
 
 ## Riesgos
 
-[Lo que sigue pudiendo pasar y qué lo reduciría.]
+[El riesgo que persiste, quién se encarga y cuál es la solución de fondo, en un párrafo.
+Las medidas técnicas que el lector no decide ni ejecuta van al plan, no aquí.]
 
 ## Lo que viene
 
@@ -50,7 +51,7 @@ Sin atribuir culpas por defecto.]
 [Bloque de firma: nombre, cargo y fecha, con espacio libre suficiente para firmar.]
 ```
 
-Antes de entregar, revisar el documento completo y el PDF generado según el control de redacción del método: no basta con releer lo que cambió.
+Antes de entregar la primera versión, comprobar que cada sección le sirve a este lector para entender o decidir; lo que no, va al plan. En cada versión, revisar el documento completo y el PDF generado según el control de redacción del método: no basta con releer lo que cambió.
 
 ## Variantes por propósito
 
@@ -63,6 +64,7 @@ Para informar que algo terminó: una intervención, una fase, un incidente. Lo l
 Resumen ejecutivo · Qué pasó · Consecuencias · Cómo se abordó · Qué se hizo · Cómo está hoy · Tiempo y costo · Riesgo que queda · Lo que viene · Recomendación · Firma.
 
 - «Cómo se abordó» explica el criterio con que se trabajó antes de listar las acciones, para que el lector entienda por qué se hizo en ese orden.
+- «Riesgo que queda» dice qué persiste, quién se encarga y la solución de fondo; las medidas técnicas que el lector no ejecuta van al plan.
 - La recomendación final repite la del resumen y la fundamenta.
 
 ### Avance
