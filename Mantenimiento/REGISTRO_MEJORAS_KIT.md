@@ -944,3 +944,11 @@ Origen: caso C-12. Prioridad alta para el borrado, las secuencias y los modos de
 | Credenciales de una intervención sin reglas propias | Bloque: secretos fuera de archivos ordinarios | Nada específico para sistemas reales | Archivo local fuera de Git, sin chat, sin abrir claves privadas, limpieza al cerrar | Bloque, plantilla 11, módulo recuperable |
 
 Origen: caso C-12, segunda tanda de observaciones. Prioridades: DK-018. Comprobación: 12 pruebas de la revisión de redacción y 11 del generador, una de ellas con Chrome real; un fallo con rutas relativas se encontró al usarlo y se corrigió con su prueba; PDF de prueba revisado visualmente; enlaces locales. Límite: un solo caso y un solo tipo de sistema; las reglas no se observaron en uso.
+
+## MK-064 — comando `/kit-informe` y variantes de informe · 2026-10-18
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Tres proyectos necesitan informes para alguien de fuera del trabajo, y cada uno los armó a mano | Narrativa: informes según quién firma y control de redacción; plantilla 12 | Sin variantes por propósito ni un recorrido que las aplique | Variantes de cierre y avance, cada una sacada de un informe real aceptado, y de propuesta para decidir, sin caso; comando que las aplica sin reglas propias | Plantilla 12, comando nuevo, adaptador, manual, índices |
+
+Por indicación de Felipe: DK-019. La estructura se extrajo en solo lectura de dos informes reales, el de cierre del proyecto de limpieza web y el preinforme de avance de Web Tu Punto de Inicio, leyendo solo sus títulos y rasgos de forma, sin contenido ni datos de los clientes. El tercer caso, un informe de avance de Web Tecno, está por hacer y será el primer uso del comando. Comprobación: enlaces locales y pruebas del instalador, que verifican las rutas del comando. Sin cambio de versión: es un comando y una plantilla opcional.

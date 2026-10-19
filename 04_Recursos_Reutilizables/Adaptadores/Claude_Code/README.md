@@ -1,6 +1,6 @@
 # Adaptador para Claude Code
 
-Recurso opcional. Reúne lo específico de Claude Code para trabajar con proyectos que siguen el kit: comandos para iniciar, adoptar, recibir, revisar, retomar, pausar, reactivar y cerrar sesión, y un bloqueo técnico de escritura para proyectos pausados. Las reglas siguen estando en el núcleo; aquí no hay reglas nuevas.
+Recurso opcional. Reúne lo específico de Claude Code para trabajar con proyectos que siguen el kit: comandos para iniciar, adoptar, recibir, revisar, retomar, pausar, reactivar, preparar informes y cerrar sesión, y un bloqueo técnico de escritura para proyectos pausados. Las reglas siguen estando en el núcleo; aquí no hay reglas nuevas.
 
 Cada proyecto lleva, como respaldo, un `CLAUDE.md` de una línea que importa `AGENTS.md`; los comandos lo proponen. El mecanismo de carga de instrucciones y ese archivo están descritos en el [perfil P-02](../PERFILES_DE_APLICACION.md).
 
@@ -15,6 +15,7 @@ Cada proyecto lleva, como respaldo, un `CLAUDE.md` de una línea que importa `AG
 | `/kit-retomar [encargo]` | Inicio de una sesión en un proyecto ya recibido | Lee la línea de estado, la entrada y la memoria, compara con los archivos e informa. No levanta pausas: si encuentra una, sugiere `/kit-reactivar` |
 | `/kit-pausar [motivo]` | El responsable decide pausar | Pausa registrada como decisión, memoria y línea de estado al día y, si se acepta, bloqueo de escritura |
 | `/kit-reactivar [alcance]` | El responsable decide levantar una pausa | Registra la reactivación como decisión con su alcance, actualiza la memoria y la línea de estado y pide retirar a mano el bloqueo de escritura si lo hay |
+| `/kit-informe [destinatario y propósito]` | Hay que entregar un informe a alguien de fuera del trabajo: gerencia, dueño, cliente | Acuerda quién firma, quién lee y qué decisión busca; escribe con la variante de cierre, avance o propuesta; pasa la revisión de redacción en cada versión, genera y revisa el PDF, y registra las exclusiones como decisiones |
 | `/kit-cierre` | Fin de una sesión de trabajo | Actualiza la memoria persistente, anota la sesión en la bitácora y propone o hace el commit |
 
 Cada comando dice al empezar qué nivel de modelo le conviene, solo si el de la sesión es de otro nivel, y pregunta si se cambia; al terminar sugiere el del paso siguiente. Los niveles, los modelos que les corresponden y cómo cambiar de uno a otro están en [MODELOS.md](MODELOS.md), el único archivo del kit con nombres de modelos.
@@ -98,4 +99,4 @@ En un proyecto real abierto con la extensión de VS Code 2.1.296, las reglas de 
 
 `tiempo_por_proyecto.py`: siete pruebas automáticas con registros sintéticos y una ejecución sobre los registros reales del equipo, cuyo resultado coincidió con las horas de inicio y fin conocidas de las conversaciones.
 
-Observado en sesiones interactivas sobre proyectos reales: `/kit-recibir`, `/kit-adoptar`, `/kit-retomar` y `/kit-revisar`. No observado: `/kit-iniciar`, `/kit-pausar`, `/kit-reactivar` y `/kit-cierre`. El instalador tiene seis pruebas automáticas en `pruebas/`, incluida la comprobación de que todas las rutas escritas en los comandos existen.
+Observado en sesiones interactivas sobre proyectos reales: `/kit-recibir`, `/kit-adoptar`, `/kit-retomar` y `/kit-revisar`. No observado: `/kit-iniciar`, `/kit-pausar`, `/kit-reactivar`, `/kit-informe` y `/kit-cierre`. El instalador tiene seis pruebas automáticas en `pruebas/`, incluida la comprobación de que todas las rutas escritas en los comandos existen.

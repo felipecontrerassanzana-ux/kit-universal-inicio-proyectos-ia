@@ -69,6 +69,11 @@ def bloques(texto: str) -> list[tuple[int, str, str]]:
     actual: list[str] = []
     inicio = 0
     en_codigo = False
+    lineas = texto.splitlines()
+    # Una cabecera YAML al inicio, entre dos líneas «---», no es texto del documento.
+    if lineas and lineas[0].strip() == "---" and "---" in [l.strip() for l in lineas[1:]]:
+        fin = 1 + [l.strip() for l in lineas[1:]].index("---")
+        lineas = [""] * (fin + 1) + lineas[fin + 1:]
 
     def cerrar() -> None:
         nonlocal actual
@@ -76,7 +81,7 @@ def bloques(texto: str) -> list[tuple[int, str, str]]:
             salida.append((inicio, seccion, " ".join(actual)))
         actual = []
 
-    for numero, cruda in enumerate(texto.splitlines(), start=1):
+    for numero, cruda in enumerate(lineas, start=1):
         if cruda.strip().startswith("```"):
             cerrar()
             en_codigo = not en_codigo

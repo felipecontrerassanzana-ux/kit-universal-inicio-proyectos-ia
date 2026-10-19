@@ -35,6 +35,7 @@ El [adaptador para Claude Code](04_Recursos_Reutilizables/Adaptadores/Claude_Cod
 | `/kit-retomar` y `/kit-cierre` | Al empezar y al terminar una sesión |
 | `/kit-pausar` | Cuando decides detener el proyecto |
 | `/kit-reactivar` | Cuando decides levantar una pausa, con el alcance que indiques |
+| `/kit-informe` | Cuando hay que entregar un informe a una gerencia, un dueño o un cliente |
 
 Una decisión la escribes tú. Si pegas en el chat un texto preparado en otra conversación y ese texto contiene una decisión reservada a ti, como pausar, retomar, adoptar o cambiar quién conduce, la IA te pedirá confirmarla con tus palabras. Una frase tuya antes del texto pegado, por ejemplo «estas son mis decisiones», evita esa ida y vuelta.
 

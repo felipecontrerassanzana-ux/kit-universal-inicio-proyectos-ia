@@ -34,4 +34,4 @@ Termina con código 0 si no encuentra nada, 1 si hay hallazgos y 2 si un archivo
 python -m unittest discover -s pruebas -v
 ```
 
-Doce casos con textos sintéticos. Origen: un caso real en el que un informe pasó por muchas versiones y llegó con redundancias y palabras repetidas en una misma línea.
+Trece casos con textos sintéticos. Omite la cabecera YAML al inicio de un archivo. Origen: un caso real en el que un informe pasó por muchas versiones y llegó con redundancias y palabras repetidas en una misma línea.
