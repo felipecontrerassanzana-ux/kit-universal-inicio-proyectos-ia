@@ -1,5 +1,23 @@
 # Cambios del kit
 
+## 2026-10-18 — v3.2.0 — redacción para terceros, mensajes mixtos, credenciales y avisos entre proyectos
+
+Por qué MENOR. Según la regla de numeración de CONTRIBUTING, se agregan reglas al bloque del núcleo sin obligar a reorganizar un proyecto.
+
+Qué cambia.
+
+- Bloque de reglas y plantilla breve: un mensaje que trae una instrucción nueva y una pregunta de opinión se trata entero como conversación; en proyectos que intervienen sistemas reales, credenciales en un archivo local fuera de Git, evidencia preservada antes de borrar y la autorización del responsable separada del modo de permisos; un hecho que cambia en un proyecto y que otro registra se avisa sin escribir en el otro.
+- Componente 04: avisos entre proyectos relacionados, y la delegación no cambia los controles de la aplicación.
+- Método de narrativa: control de redacción del documento completo antes de entregarlo a terceros, y una guía de informes según quién firma y quién lee. Método de control de colaboración: mensajes mixtos.
+- Módulo recuperable: credenciales y controles en una intervención real; el anexo de respuesta a incidentes suma registros del servidor como paso urgente, la causa humana fuera del sistema, la revisión hacia afuera con SPF, DKIM y DMARC, y el endurecimiento.
+- Recursos: plantilla 12 de informe ejecutivo; herramientas de revisión automática de redacción y de generación de PDF, con sus pruebas.
+
+Qué se conserva. Todo lo de 3.1.0. Las reglas sobre preguntas laterales durante un trabajo ya autorizado no cambian.
+
+Qué hace un proyecto que la adopta. Actualizar su bloque de reglas o su plantilla breve. Nada más es obligatorio.
+
+Cómo se comprobó y límites. Todo viene de un solo caso, el C-12, el mismo que originó la 3.1.0, y de un solo tipo de sistema. Nada de él se copió al kit: ni nombres, ni identidad visual, ni cifras. Las dos herramientas tienen pruebas automáticas, y un PDF de prueba generado con la plantilla se revisó visualmente. Las reglas no se han observado en uso. Autoría: Claude, por indicación humana.
+
 ## 2026-10-18 — v3.1.0 — intervenciones, borrados y respuesta a incidentes
 
 Por qué MENOR. Según la regla de numeración de CONTRIBUTING, se agrega una regla al núcleo, sobre la memoria en intervenciones, sin obligar a reorganizar un proyecto.

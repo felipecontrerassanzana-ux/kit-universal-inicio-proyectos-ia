@@ -257,6 +257,8 @@ Daño real: la portada borrada y el sitio caído. Ambos se recuperaron según el
 
 Cambios en el kit: versión 3.1.0. El recorrido de incidentes queda como anexo del módulo recuperable hasta que haya un segundo caso, por decisión del responsable.
 
+Seguimiento del 2026-10-18: el responsable trajo una segunda tanda de nueve observaciones del mismo caso, escritas por la sesión del proyecto. El sitio llevaba casi dos años comprometido; la intervención tomó unas nueve horas con Claude Code por FTPS, y cerró con un informe en PDF para la gerencia que pasó por unas quince versiones antes de quedar aceptado. Las observaciones: control de redacción antes de entregar; mensajes que mezclan instrucción y pregunta; informes según quién firma y quién lee; una plantilla de informe ejecutivo; un generador de PDF; avisos entre proyectos relacionados, porque un proyecto vecino quedó con un dato falso; ampliar el anexo de incidentes; reglas de credenciales para intervenciones reales; y el módulo de incidentes, que sigue esperando un segundo caso. Límite que el propio insumo declara: un solo caso y un solo tipo de sistema. Cambios en el kit: versión 3.2.0. Nada propio del caso se copió al kit.
+
 ## Aprendizajes que cruzan varios casos
 
 - **Los comandos cortos bastan.** Las recepciones funcionaron con un comando de unas veinte líneas más los archivos del proyecto, sin leer el módulo de migración.

@@ -35,6 +35,10 @@ El acuerdo sobre una idea no equivale a autorización de ejecución. Antes de ma
 
 Registrar candidatos o propuestas en ubicaciones vigentes solo si la escritura está autorizada, sin convertirlos en decisiones.
 
+## Mensajes que mezclan una instrucción y una pregunta
+
+A veces un mismo mensaje trae una instrucción y una pregunta de opinión, por ejemplo «cambia el título; ¿te parece mejor así?». En un caso real, la IA ejecutó la instrucción varias veces sin esperar la respuesta a la pregunta, y la pregunta era justamente si convenía hacerlo. Por eso un mensaje así se trata entero como conversación: se responde la opinión, se lista lo que se ejecutaría y se espera un visto bueno explícito antes de escribir. No afecta lo que ya estaba autorizado antes: una pregunta lateral sin instrucción nueva sigue sin detener el trabajo en curso.
+
 ## Delegaciones amplias por tema
 
 Cuando el trabajo avanza, autorizar acción por acción se vuelve un cuello de botella. El responsable puede delegar por tema, por ejemplo «documentar y mejorar toda la propuesta de la tienda». Esa delegación vale hasta nuevo aviso, se registra como decisión con fecha, tema y alcance, y lleva la lista explícita de lo que sigue reservado. La oferta comercial, la publicación, el gasto y los compromisos o contactos con terceros quedan reservados salvo indicación específica, aunque caigan dentro del tema. Dentro de lo delegado la IA avanza sin confirmaciones; ante algo reservado o fuera del tema, presenta la propuesta y espera. El responsable humano puede dar permisos previos específicos; aplicarlos dentro de sus límites, sin inventar una autorización general de optimización.

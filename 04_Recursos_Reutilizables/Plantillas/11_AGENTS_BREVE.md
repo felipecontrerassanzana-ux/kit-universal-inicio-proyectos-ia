@@ -33,7 +33,7 @@ Responsable humano: [RESPONSABLE HUMANO DEL PROYECTO].
 ## Autoridad y permisos
 
 - Conversar, investigar en solo lectura, documentar e implementar son permisos distintos. Autorizar uno no habilita los demás.
-- Una opinión o una idea se responde en el chat, sin crear ni modificar archivos.
+- Una opinión o una idea se responde en el chat, sin crear ni modificar archivos. Si un mensaje trae a la vez una instrucción y una pregunta de opinión, se trata entero como conversación: responder, listar lo que se haría y esperar el visto bueno.
 - Las decisiones son propuestas hasta que el responsable aprueba su objeto y alcance. El silencio, el entusiasmo o el acuerdo entre IAs no son permiso.
 - «Hazlo» habilita solo la acción concreta descrita inmediatamente antes. Si hay alternativas o alcance ambiguo, preguntar lo mínimo.
 - Mantener las autorizaciones ya dadas y ejecutar sus pasos rutinarios sin volver a pedir permiso por cada archivo.
@@ -67,6 +67,8 @@ Responsable humano: [RESPONSABLE HUMANO DEL PROYECTO].
 
 ## Datos y organización
 
+- Si se intervienen sistemas reales: credenciales en un archivo local fuera de Git, no en el chat; no abrir claves privadas; al cerrar, borrar cuentas temporales y vaciar el archivo; preservar evidencia antes de borrar.
+- Un hecho que cambia aquí y que otro proyecto registra: aviso en este proyecto y al responsable, nunca escribir en el otro.
 - No guardar contraseñas, tokens ni secretos en archivos ordinarios. No copiar datos personales o sensibles fuera del alcance autorizado.
 - Usar datos sintéticos en pruebas y demostraciones por defecto.
 - Mantener un único esquema de carpetas propio del proyecto y revisarlo cuando crezca; no crear un expediente por módulo.

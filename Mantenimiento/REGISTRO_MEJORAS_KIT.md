@@ -930,3 +930,17 @@ Por indicación de Felipe, que aceptó la propuesta de lista de lo reservado sin
 | `/model opus` cambió el predeterminado de las sesiones siguientes | `MODELOS.md` lo advertía | Los comandos no daban el atajo | Los ocho comandos indican `/model` y la tecla `s` | Comandos, `MODELOS.md` |
 
 Origen: caso C-12. Prioridad alta para el borrado, las secuencias y los modos de permisos, por decisión de Felipe, porque hubo daño real: DK-017. Comprobación: enlaces y pruebas. Límite: nada observado en uso.
+
+## MK-063 — versión 3.2.0: redacción para terceros, mensajes mixtos, credenciales y avisos · 2026-10-18
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Un informe a la gerencia pasó por muchas versiones y llegó con redundancias y palabras repetidas en una misma línea | Narrativa: releer el alcance afectado | La relectura parcial no ve lo que acumulan las versiones | Revisión del documento completo y del PDF; herramienta que señala candidatos | Narrativa, herramienta nueva |
+| Mensajes con una instrucción y una pregunta: la IA ejecutó la instrucción | Bloque: una pregunta lateral no revoca lo autorizado | El caso inverso no estaba cubierto | El mensaje mixto se trata como conversación | Bloque, plantilla 11, control de colaboración, manual |
+| Un informe para no técnicos necesitó voz, tono y estructura que el kit no daba | Módulo documental | Sin guía según quién firma y quién lee | Sección en narrativa y plantilla 12 | Narrativa, plantilla nueva |
+| El PDF del informe dejó páginas casi vacías y una firma sin espacio | — | — | Generador opcional sin saltos forzados y con bloque de firma | Herramienta nueva |
+| Un proyecto vecino quedó con un dato falso porque el hecho cambió en otro | Un proyecto no escribe en otro | Sin forma de avisar | Aviso en el proyecto de origen y al responsable, que lo lleva | 04, bloque, plantilla 11 |
+| El anexo de incidentes no tenía los registros como urgencia, la causa humana, la revisión de correo ni el endurecimiento | Anexo de 3.1.0 | Primera versión del anexo | Ampliado, sin repetir lo del borrado | Anexo |
+| Credenciales de una intervención sin reglas propias | Bloque: secretos fuera de archivos ordinarios | Nada específico para sistemas reales | Archivo local fuera de Git, sin chat, sin abrir claves privadas, limpieza al cerrar | Bloque, plantilla 11, módulo recuperable |
+
+Origen: caso C-12, segunda tanda de observaciones. Prioridades: DK-018. Comprobación: 12 pruebas de la revisión de redacción y 11 del generador, una de ellas con Chrome real; un fallo con rutas relativas se encontró al usarlo y se corrigió con su prueba; PDF de prueba revisado visualmente; enlaces locales. Límite: un solo caso y un solo tipo de sistema; las reglas no se observaron en uso.

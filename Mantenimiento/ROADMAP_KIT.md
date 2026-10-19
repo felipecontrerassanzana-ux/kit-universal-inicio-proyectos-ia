@@ -29,7 +29,9 @@ Preparada en MK-055. Reúne los cambios que tocaban reglas del núcleo: RK-01, R
 | RK-16 | Que `/kit-revisar` diga qué hacer con Git, cómo tratar una carpeta local fuera de Git y que pida anotar riesgos y preguntas en cada parte | C-07 | Baja | Propuesta |
 | RK-17 | Que `instalar.py` retire los comandos instalados que ya no existen en el kit | Revisión, parte 5 | Baja | Propuesta |
 | RK-22 | Observar la versión 3.0.0 en uso: una adopción que separe estado vigente e historia, un cierre con registro mínimo y una reactivación | C-12 mostró la recepción, la memoria con historia, Git local y una delegación funcionando; faltan una adopción y una reactivación | Alta | En parte |
-| RK-25 | Convertir el anexo de respuesta a incidentes en un módulo propio | Un solo caso, C-12; el responsable decidió esperar un segundo | Media | Esperar un segundo caso |
+| RK-25 | Convertir el anexo de respuesta a incidentes en un módulo propio | Un solo caso, C-12, con dos tandas de observaciones; el responsable decidió esperar un segundo caso, distinto | Media | Esperar un segundo caso |
+| RK-27 | Observar en uso la 3.2.0: un mensaje mixto, un informe revisado con el control de redacción, un aviso entre proyectos y las dos herramientas en un proyecto | Versión nueva | Alta | Pendiente de casos |
+| RK-28 | Pasar la revisión de redacción por el README y el manual del kit, que dan 23 y 17 hallazgos, y corregir lo que no sea deliberado | Prueba de la herramienta sobre el propio kit | Baja | Propuesta |
 | RK-26 | Observar en uso la 3.1.0: un borrado con vista previa por tipo de contenido, las secuencias seguras y el aviso de modo Manual al planificar | Versión nueva | Alta | Pendiente de casos |
 | RK-21 | Observar el aviso de nivel de modelo de los comandos en sesiones reales, y probar retomar con el modelo intermedio | Versión 2.7.0; C-10 solo probó la recepción | Alta | Pendiente de casos |
 | RK-09 | Guardar periódicamente el detalle de horas por proyecto, porque la aplicación puede depurar sus registros | Sin caso todavía; riesgo conocido | Baja | Propuesta |

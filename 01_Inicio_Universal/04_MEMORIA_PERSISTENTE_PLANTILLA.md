@@ -36,7 +36,11 @@ Enlazar registros responsables sin reproducirlos como otras copias editables. MP
 
 ### Autorizaciones amplias por tema
 
-El responsable puede delegar por tema, por ejemplo «documentar y mejorar la propuesta completa de la tienda», en vez de autorizar acción por acción. Una delegación así vale hasta nuevo aviso y se registra como decisión con fecha, tema y alcance, junto con la lista explícita de lo que sigue reservado. Siempre quedan reservados, salvo indicación específica: la oferta comercial (precios, condiciones y promesas a clientes), la publicación, el gasto y cualquier compromiso o contacto con terceros. Dentro del tema delegado, los pasos no requieren confirmación; fuera de él o en lo reservado, sí.
+El responsable puede delegar por tema, por ejemplo «documentar y mejorar la propuesta completa de la tienda», en vez de autorizar acción por acción. Una delegación así vale hasta nuevo aviso y se registra como decisión con fecha, tema y alcance, junto con la lista explícita de lo que sigue reservado. Siempre quedan reservados, salvo indicación específica: la oferta comercial (precios, condiciones y promesas a clientes), la publicación, el gasto y cualquier compromiso o contacto con terceros. Dentro del tema delegado, los pasos no requieren confirmación; fuera de él o en lo reservado, sí. Una delegación es una decisión del proyecto: no cambia los controles de permisos de la aplicación que se usa, que pueden seguir pidiendo aprobación o bloqueando acciones. Conviene preverlo al planificar.
+
+### Avisos entre proyectos relacionados
+
+Dos proyectos pueden registrar el mismo hecho, por ejemplo el estado de un sitio o de una cuenta. Si el hecho cambia en uno, la memoria del otro queda diciendo algo falso. El proyecto donde cambió no escribe en la memoria ni en las reglas del otro, ni en ningún archivo suyo: registra el aviso en su propio estado vigente, como pendiente para el otro proyecto, y se lo dice al responsable en el chat. El responsable lo lleva al otro proyecto, en su propia sesión, por ejemplo dejándolo en su bandeja de aportes o diciéndoselo al abrirlo. Allí se trata como un antecedente fechado que se contrasta con los archivos, no como una orden. Viene de un solo caso real.
 
 ### Mantener y comprobar antes de transitar
 
