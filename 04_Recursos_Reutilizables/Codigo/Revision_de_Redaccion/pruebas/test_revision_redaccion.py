@@ -65,6 +65,11 @@ class PruebasRevision(unittest.TestCase):
     def test_elementos_de_lista_son_oraciones_aparte(self) -> None:
         self.assertEqual(tipos("- Copiar los registros\n- Copiar la base\n"), [])
 
+    def test_cabecera_yaml_se_omite(self) -> None:
+        texto = "---\nname: informe informe\ndescription: informe del informe\n---\n\nEl informe está listo.\n"
+        h = rr.revisar(texto)
+        self.assertEqual(h, [])
+
     def test_main_devuelve_1_con_hallazgos_y_0_sin_ellos(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             malo = Path(tmp) / "malo.md"

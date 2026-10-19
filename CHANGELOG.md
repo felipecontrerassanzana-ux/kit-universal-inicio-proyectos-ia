@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-10-18 — MK-064 · comando `/kit-informe` y variantes de informe, sin cambio metodológico
+
+Detalle en el [registro de mejoras, MK-064](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-064--comando-kit-informe-y-variantes-de-informe--2026-10-18).
+
 ## 2026-10-18 — v3.2.0 — redacción para terceros, mensajes mixtos, credenciales y avisos entre proyectos
 
 Por qué MENOR. Según la regla de numeración de CONTRIBUTING, se agregan reglas al bloque del núcleo sin obligar a reorganizar un proyecto.

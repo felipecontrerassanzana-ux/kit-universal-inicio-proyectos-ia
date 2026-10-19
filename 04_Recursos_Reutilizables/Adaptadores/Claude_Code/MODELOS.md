@@ -8,7 +8,7 @@ Consulta de la documentación oficial: [configuración de modelos](https://code.
 
 | Nivel del kit | Alias en Claude Code | Modelo al 2026-10-14 | Comandos del kit que lo usan |
 |---|---|---|---|
-| Más capaz | `opus` | Opus 5.5 | `/kit-iniciar`, `/kit-recibir`, `/kit-adoptar`, `/kit-revisar` |
+| Más capaz | `opus` | Opus 5.5 | `/kit-iniciar`, `/kit-recibir`, `/kit-adoptar`, `/kit-revisar`, `/kit-informe` en su primer borrador y su revisión final |
 | Intermedio | `sonnet` | Sonnet 5.5 | `/kit-retomar`, `/kit-pausar`, `/kit-reactivar`, `/kit-cierre` |
 | Rápido | `haiku` | Haiku 5.5 | Ninguno; consultas y preguntas puntuales |
 

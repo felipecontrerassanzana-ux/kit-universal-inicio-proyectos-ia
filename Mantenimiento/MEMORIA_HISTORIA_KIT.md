@@ -4,6 +4,10 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-10-18 · MK-064
+
+- Felipe aprobó e indicó integrar la 3.2.0, y pidió `/kit-informe`: DK-019.
+
 ## 2026-10-18 · MK-063
 
 - Segunda tanda de observaciones del caso C-12, con las prioridades de DK-018. Versión 3.2.0 preparada para que Felipe la vea antes de integrarla.

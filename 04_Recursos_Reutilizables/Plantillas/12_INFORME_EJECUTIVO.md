@@ -51,3 +51,37 @@ Sin atribuir culpas por defecto.]
 ```
 
 Antes de entregar, revisar el documento completo y el PDF generado según el control de redacción del método: no basta con releer lo que cambió.
+
+## Variantes por propósito
+
+El bloque anterior sirve tal cual para un informe de cierre. Para otros propósitos cambia el orden y lo que se pide al lector. Las dos primeras variantes vienen de informes reales que el responsable aceptó; la tercera está definida pero todavía sin caso.
+
+### Cierre
+
+Para informar que algo terminó: una intervención, una fase, un incidente. Lo lee quien no estuvo en el trabajo y necesita saber cómo queda y qué hacer. Caso real: el cierre de una intervención, entregado a una gerencia.
+
+Resumen ejecutivo · Qué pasó · Consecuencias · Cómo se abordó · Qué se hizo · Cómo está hoy · Tiempo y costo · Riesgo que queda · Lo que viene · Recomendación · Firma.
+
+- «Cómo se abordó» explica el criterio con que se trabajó antes de listar las acciones, para que el lector entienda por qué se hizo en ese orden.
+- La recomendación final repite la del resumen y la fundamenta.
+
+### Avance
+
+Para mostrar lo que hay mientras el trabajo sigue, y conseguir las decisiones que faltan para continuar. Lo lee quien encarga y decide: un dueño, un cliente. Caso real: un preinforme de avance para el dueño de un proyecto.
+
+- **Resumen** en cuatro partes cortas: qué hay hecho, qué se decidió, qué necesito de ti y cómo leer este documento.
+- **Una sección numerada por tema** del trabajo, cada una con lo propuesto y su porqué, y con lo que queda fuera por ahora.
+- **Hoja de decisiones**: lo que el lector tiene que decidir, agrupado por tema, con las opciones y la recomendación en cada una.
+- **Qué sigue**, condicionado a esas decisiones.
+- **Anexos** para el detalle, las fuentes y un glosario, enlazados desde las secciones que los usan.
+
+Mostrar avance concreto, como capturas o tablas del trabajo hecho, no intenciones.
+
+### Propuesta para decidir
+
+Sin caso real todavía: usarla y anotar cómo resulta. Para pedir una decisión antes de empezar algo. Lo lee quien aprueba o descarta.
+
+Resumen con la recomendación · La necesidad o el problema · Opciones, comparadas con los mismos criterios · Recomendación y su fundamento · Costo y riesgos de cada opción · Qué pasa si no se decide · Decisión que se pide · Firma.
+
+- Cada opción se describe con el mismo nivel de detalle; si se recomienda una, decirlo desde el resumen.
+- Aplicar también el método de [comparación de alternativas](../../02_Metodos_Transversales/Comparacion_de_Alternativas/COMPARACION_DE_ALTERNATIVAS.md).
