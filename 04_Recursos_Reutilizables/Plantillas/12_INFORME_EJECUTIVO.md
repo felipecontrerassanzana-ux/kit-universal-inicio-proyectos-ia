@@ -2,7 +2,7 @@
 
 Estructura para un informe que lee alguien que no es técnico y que tiene que decidir o quedar informado: una gerencia, un cliente, un directorio. Aplica el método de [narrativa y continuidad de lectura](../../02_Metodos_Transversales/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md), sección «Informes según quién firma y quién lee», y su «Control de redacción antes de entregar a terceros».
 
-Copiar al proyecto, reemplazar lo que va entre corchetes y borrar estas instrucciones. Si el responsable firma, el informe va en primera persona. Lo que el responsable decida dejar fuera se registra en decisiones con su motivo, no se omite en silencio. Para generar el PDF, el proyecto puede usar el [generador opcional](../Codigo/Generador_PDF/README.md). El borrador de trabajo lleva nombre sin espacios; el entregable final, un nombre natural con fecha, como «Informe de avance 2026-10-20.pdf».
+Copiar al proyecto, reemplazar lo que va entre corchetes y borrar estas instrucciones. Si el responsable firma, el informe va en primera persona. Lo que el responsable decida dejar fuera se registra en decisiones con su motivo, no se omite en silencio. Para generar el PDF, el proyecto puede usar el [generador opcional](../Codigo/Generador_PDF/README.md). El borrador y el PDF llevan nombre natural, sin tildes ni ñ; el entregable final, con fecha, como «Informe de avance 2026-10-20.pdf».
 
 ```text
 # [Título: qué pasó o qué se propone, en una línea]

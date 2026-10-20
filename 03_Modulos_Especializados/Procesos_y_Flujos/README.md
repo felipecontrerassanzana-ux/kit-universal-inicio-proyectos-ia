@@ -63,20 +63,20 @@ Antes de crear carpetas, aplicar la [estructura base e integración de módulos]
 
 ```text
 Documentos/
-├── 00_Contexto/Fuentes/                 observaciones y antecedentes autorizados
-├── 01_Requisitos/Procesos/              alcance, actores y condiciones
-├── 03_Arquitectura/Procesos/            mapas actuales y propuestos
-├── 04_Operación/Procesos/               procedimientos y excepciones
-└── 07_Evidencias/Procesos/              recorridos y validaciones
+├── 00 Contexto/Fuentes/                 observaciones y antecedentes autorizados
+├── 01 Requisitos/Procesos/              alcance, actores y condiciones
+├── 03 Arquitectura/Procesos/            mapas actuales y propuestos
+├── 04 Operacion/Procesos/               procedimientos y excepciones
+└── 07 Evidencias/Procesos/              recorridos y validaciones
 Entregables/                            procedimientos o mapas aprobados
 ```
 
 | Resultado | Ubicación candidata | Cuándo crear / control |
 |---|---|---|
-| Levantamiento y actores | Fuentes compartidas y `Documentos/01_Requisitos/Procesos/` | No guardar información sensible sin controles |
-| Mapas actuales/propuestos | `Documentos/03_Arquitectura/Procesos/` | Distinguir observación de hipótesis |
-| Procedimiento operativo | `Documentos/04_Operación/Procesos/` | Crear cuando se formule uso y responsabilidades |
-| Casos recorridos y validación | `Documentos/07_Evidencias/Procesos/` | Registrar entradas, excepciones y resultado |
+| Levantamiento y actores | Fuentes compartidas y `Documentos/01 Requisitos/Procesos/` | No guardar información sensible sin controles |
+| Mapas actuales/propuestos | `Documentos/03 Arquitectura/Procesos/` | Distinguir observación de hipótesis |
+| Procedimiento operativo | `Documentos/04 Operacion/Procesos/` | Crear cuando se formule uso y responsabilidades |
+| Casos recorridos y validación | `Documentos/07 Evidencias/Procesos/` | Registrar entradas, excepciones y resultado |
 | Mapas/procedimientos aprobados | `Entregables/` | Enlazar el registro de decisión común |
 
 Un proceso descrito en un informe mantiene un modelo fuente único. Si se automatiza, el código y sus pruebas pertenecen a las ubicaciones técnicas del proyecto; no crear una segunda memoria ni tratar el mapa como implementación.

@@ -6,16 +6,17 @@ Por qué MENOR. Según la regla de numeración de CONTRIBUTING, se agrega una re
 
 Qué cambia.
 
-- Componente 03: el nombre de lo que se crea depende de quién lo usa. Los archivos que el kit lee por nombre conservan el suyo; código, web y datos de herramientas van sin espacios, tildes ni ñ; carpetas y documentos de trabajo, en español, sin espacios, con tildes y ñ; entregables para personas, con nombre natural y fecha.
-- El árbol de ejemplo del componente 03 y de los módulos queda en español y cumple la convención: `Documentos/02_Diseño/`, `Entregables/`. Antes mezclaba cinco estilos. La bandeja de aportes pasa a `Documentos/00_Aportes_del_usuario/`.
+- Componente 03: lo nuevo lleva nombre natural, con espacios, en todo lo que lee una persona, incluidos carpetas y documentos de trabajo. Nombre técnico solo donde los espacios rompen algo: archivos que una aplicación o el kit buscan por nombre exacto, código y scripts, lo que se publica en la web y lo que un comando ejecuta por ruta. Ningún nombre lleva tildes ni ñ. Los enlaces Markdown a rutas con espacios van entre ángulos.
+- El árbol de ejemplo del componente 03 y de los módulos cumple la convención: `Documentos/02 Diseno/`, `Entregables/`. Antes mezclaba cinco estilos. La bandeja de aportes pasa a `Documentos/00 Aportes del usuario/`.
 - Bloque de reglas y plantilla breve: una línea con la convención.
-- Plantilla 12 y `/kit-informe`: el entregable final lleva nombre natural con fecha.
+- Plantilla 12 y `/kit-informe`: el entregable final con nombre natural y fecha.
+- Comandos: las rutas que se completan van entre comillas; `/kit-adoptar` propone renombrar lo existente solo si el usuario lo pide.
 
-Qué se conserva. Todo lo de 3.2.0. Los nombres que el kit lee por nombre exacto no cambian.
+Qué se conserva. Todo lo de 3.2.0. Los nombres que el kit o una aplicación buscan por nombre exacto no cambian, ni las carpetas del kit.
 
-Qué hace un proyecto que la adopta. Actualizar su bloque de reglas o su plantilla breve. No renombra nada de lo existente: la convención rige para lo que se cree desde la adopción.
+Qué hace un proyecto que la adopta. Actualizar su bloque de reglas o su plantilla breve. No renombra nada, salvo que el responsable lo pida al adoptar.
 
-Cómo se comprobó y límites. Observación del responsable en el caso C-12: nombres con guion bajo y mayúsculas en todo, incluido un entregable para la gerencia; el árbol del kit enseñaba esa mezcla. Se probaron tildes, ñ y espacios en Git, en el generador de PDF con Chrome y en ZIP con Windows PowerShell 5.1, PowerShell 7 y Python. No se probaron FTP, clientes de correo ni equipos Mac. Autoría: Claude, por indicación humana.
+Cómo se comprobó y límites. Observación y criterio del responsable en el caso C-12: nombres con guion bajo y mayúsculas en todo, incluido un entregable para la gerencia, y un árbol del kit que enseñaba esa mezcla. Las tres herramientas de Python, de inventario, revisión de redacción y generación de PDF, se probaron con rutas y nombres con espacios, logo incluido. No se revisaron los scripts de PowerShell del núcleo recuperable. Las tildes y la ñ funcionaron en Git, el generador y los ZIP probados; se excluyen por decisión del responsable, como precaución. Autoría: Claude, por indicación humana.
 
 ## 2026-10-18 — MK-066 · pertinencia de cada sección en informes a terceros, sin cambio metodológico
 

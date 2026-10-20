@@ -27,23 +27,23 @@ Antes de crear carpetas, aplicar la [estructura base e integración de módulos]
 
 ```text
 Documentos/
-├── 00_Contexto/Fuentes/                 levantamiento y fuentes compartidas
-├── 02_Diseño/Web/
+├── 00 Contexto/Fuentes/                 levantamiento y fuentes compartidas
+├── 02 Diseno/Web/
 │   ├── Contenidos/                     inventario y borradores por ubicación
 │   └── Recursos/                       inventario de imágenes y derechos
-├── 03_Arquitectura/Web/                 jerarquía, navegación y flujos
-└── 07_Evidencias/Web/                   cobertura y pruebas de tareas
+├── 03 Arquitectura/Web/                 jerarquía, navegación y flujos
+└── 07 Evidencias/Web/                   cobertura y pruebas de tareas
 prototypes/web/                         HTML auxiliar y sus instrucciones
 Entregables/                            briefs y propuestas aprobados
 ```
 
 | Resultado | Ubicación candidata | Cuándo crear / control |
 |---|---|---|
-| Levantamiento público y cobertura | `Documentos/00_Contexto/Fuentes/` y análisis enlazado | Separar extracción de interpretación |
-| Mapas y flujos | `Documentos/03_Arquitectura/Web/` | Identificadores coherentes con prototipo |
-| Textos y recursos | `Documentos/02_Diseño/Web/` | Inventarios, borradores, créditos y derechos |
+| Levantamiento público y cobertura | `Documentos/00 Contexto/Fuentes/` y análisis enlazado | Separar extracción de interpretación |
+| Mapas y flujos | `Documentos/03 Arquitectura/Web/` | Identificadores coherentes con prototipo |
+| Textos y recursos | `Documentos/02 Diseno/Web/` | Inventarios, borradores, créditos y derechos |
 | HTML auxiliar | `prototypes/web/` | Solo cuando esté autorizado; incluir README de alcance |
-| Pruebas y observaciones | `Documentos/07_Evidencias/Web/` | Separar controles estáticos, visuales y con usuarios |
+| Pruebas y observaciones | `Documentos/07 Evidencias/Web/` | Separar controles estáticos, visuales y con usuarios |
 | Briefs y propuesta aprobada | `Entregables/` | Identificar versión y objeto de aprobación |
 
 No ubicar la maqueta auxiliar como producto de producción en `src/`. Si se autoriza desarrollo, definir `src/`, configuración y pruebas según la tecnología elegida. Los originales gráficos tienen ubicación única; los derivados usados por el prototipo deben indicar origen y versión.

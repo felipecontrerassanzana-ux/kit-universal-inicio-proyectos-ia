@@ -150,10 +150,10 @@ Antes de crear carpetas, aplicar la [estructura base e integración de módulos]
 
 ```text
 Documentos/
-├── 01_Requisitos/Sistema/               alcance y requisitos operativos
-├── 03_Arquitectura/Sistema/             contratos, dependencias y plan
-├── 04_Operación/Sistema/                instalación, diagnóstico y reversión
-└── 07_Evidencias/Sistema/               resultados y evidencia seleccionada
+├── 01 Requisitos/Sistema/               alcance y requisitos operativos
+├── 03 Arquitectura/Sistema/             contratos, dependencias y plan
+├── 04 Operacion/Sistema/                instalación, diagnóstico y reversión
+└── 07 Evidencias/Sistema/               resultados y evidencia seleccionada
 scripts/                                operaciones y verificadores mantenibles
 config/                                 configuración sin secretos
 schemas/                                contratos y esquemas si se necesitan
@@ -167,12 +167,12 @@ Entregables/                            documentación/paquete aprobado
 
 | Resultado | Ubicación candidata | Cuándo crear / control |
 |---|---|---|
-| Inventario, contratos y plan | `Documentos/01_Requisitos/Sistema/` y `Documentos/03_Arquitectura/Sistema/` | Separar observado y esperado |
+| Inventario, contratos y plan | `Documentos/01 Requisitos/Sistema/` y `Documentos/03 Arquitectura/Sistema/` | Separar observado y esperado |
 | Operaciones y verificadores | `scripts/` o estructura técnica existente | Solo si implementación autorizada |
 | Configuración y esquemas | `config/` y `schemas/` | Crear solo cuando existan; sin secretos |
 | Pruebas y fixtures | `tests/` | Datos sintéticos; no guardar resultados como prueba fuente |
 | Estado y checkpoints | `data/state/` o ruta operativa definida | Ubicación durable con permisos; nunca solo `temp/` |
-| Logs y evidencia | `logs/` y `Documentos/07_Evidencias/Sistema/` | Enlazar o preservar la evidencia necesaria; sanear secretos |
+| Logs y evidencia | `logs/` y `Documentos/07 Evidencias/Sistema/` | Enlazar o preservar la evidencia necesaria; sanear secretos |
 | Respaldos y temporales | `data/backups/` y `temp/` | Distinguir retención y carácter regenerable |
 | Entrega aprobada | `Entregables/` | Documentar versión, límites y operación |
 

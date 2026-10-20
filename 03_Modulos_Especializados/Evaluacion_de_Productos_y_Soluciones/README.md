@@ -87,11 +87,11 @@ Antes de crear carpetas, aplicar la [estructura base e integración de módulos]
 
 ```text
 Documentos/
-├── 00_Contexto/Fuentes/                 documentación y ofertas autorizadas
-├── 01_Requisitos/Evaluación/            necesidades y criterios vigentes
-├── 02_Diseño/Evaluación/                alternativas y comparación
-├── 03_Arquitectura/Soluciones/          configuraciones y operación
-└── 07_Evidencias/Evaluación/            verificaciones y conciliación
+├── 00 Contexto/Fuentes/                 documentación y ofertas autorizadas
+├── 01 Requisitos/Evaluacion/            necesidades y criterios vigentes
+├── 02 Diseno/Evaluacion/                alternativas y comparación
+├── 03 Arquitectura/Soluciones/          configuraciones y operación
+└── 07 Evidencias/Evaluacion/            verificaciones y conciliación
 data/input/                             cotizaciones/datos locales según controles
 data/output/presupuestos/               planilla fuente de costos
 Entregables/                           informes y presupuestos aprobados
@@ -99,11 +99,11 @@ Entregables/                           informes y presupuestos aprobados
 
 | Resultado | Ubicación candidata | Cuándo crear / control |
 |---|---|---|
-| Requisitos y fichas de producto | `Documentos/01_Requisitos/Evaluación/` y fuentes compartidas | Referenciar fuente y vigencia |
-| Comparación y recomendación | `Documentos/02_Diseño/Evaluación/` | Usar criterios comunes y estados claros |
-| Configuración y diagramas | `Documentos/03_Arquitectura/Soluciones/` | Registro único por alternativa |
+| Requisitos y fichas de producto | `Documentos/01 Requisitos/Evaluacion/` y fuentes compartidas | Referenciar fuente y vigencia |
+| Comparación y recomendación | `Documentos/02 Diseno/Evaluacion/` | Usar criterios comunes y estados claros |
+| Configuración y diagramas | `Documentos/03 Arquitectura/Soluciones/` | Registro único por alternativa |
 | Presupuesto fuente | `data/output/presupuestos/` o ubicación documental equivalente | Elegir una ubicación única; controlar sensibilidad |
-| Conciliación y comprobaciones | `Documentos/07_Evidencias/Evaluación/` | Relacionar requisito, componente, costo y aceptación |
+| Conciliación y comprobaciones | `Documentos/07 Evidencias/Evaluacion/` | Relacionar requisito, componente, costo y aceptación |
 | Informe y presupuesto aprobados | `Entregables/` | Mantener corte compatible y referencia a la fuente |
 
 La planilla fuente y una exportación final tienen funciones distintas. No mantener dos presupuestos editables independientes. Investigación y cotizaciones se conservan con fecha y tratamiento apropiado; la evaluación no crea por sí misma carpetas de instalación ni activa compras.
