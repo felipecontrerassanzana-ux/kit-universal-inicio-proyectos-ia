@@ -4,6 +4,10 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-10-20 · MK-069
+
+- Instalador de los comandos para ChatGPT Codex y OpenCode y borrador de sus guías, por indicación de Felipe en DK-022.
+
 ## 2026-10-20 · MK-068
 
 - Felipe aprobó la estructura del manual común. Versión 3.3.1 preparada para que la vea antes de integrarla.

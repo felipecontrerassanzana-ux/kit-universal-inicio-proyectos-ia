@@ -79,5 +79,64 @@ class PruebasInstalador(unittest.TestCase):
         self.assertEqual(codigo, 2)
 
 
+class PruebasOtrasAplicaciones(unittest.TestCase):
+    """Versión para ChatGPT Codex y OpenCode: sin lo propio de Claude Code."""
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.destino = Path(self._tmp.name) / "skills"
+
+    def tearDown(self) -> None:
+        self._tmp.cleanup()
+
+    def instalar(self, aplicacion: str = "codex") -> None:
+        codigo, texto = ejecutar("--aplicacion", aplicacion, "--destino", str(self.destino))
+        self.assertEqual(codigo, 0, texto)
+
+    def test_sin_texto_propio_de_claude_code(self) -> None:
+        self.instalar()
+        for nombre in (p.name for p in instalar.skills_del_kit()):
+            contenido = (self.destino / nombre / "SKILL.md").read_text(encoding="utf-8")
+            for propio in ("Claude Code", "$ARGUMENTS", "`/kit-", "/model", "MODELOS.md", ".claude/settings.json",
+                           "disable-model-invocation", "argument-hint", "RUTA_DEL_KIT"):
+                self.assertNotIn(propio, contenido, f"{nombre}: queda {propio}")
+            self.assertIn(instalar.MARCA, contenido)
+
+    def test_cabecera_valida_con_metadatos_de_opencode(self) -> None:
+        import re
+
+        self.instalar("opencode")
+        for nombre in (p.name for p in instalar.skills_del_kit()):
+            self.assertRegex(nombre, r"^[a-z0-9]+(-[a-z0-9]+)*$")
+            contenido = (self.destino / nombre / "SKILL.md").read_text(encoding="utf-8")
+            cabecera = contenido.split("\n---\n", 1)[0]
+            self.assertTrue(cabecera.startswith("---\nname: " + nombre + "\ndescription: "), nombre)
+            self.assertIn('opencode/slash: "true"', cabecera)
+            self.assertIn('opencode/autoinvoke: "false"', cabecera)
+            self.assertEqual(len(re.findall(r"^Nivel de modelo: ", contenido, re.MULTILINE)), 1, nombre)
+
+    def test_codex_no_los_ejecuta_por_su_cuenta(self) -> None:
+        self.instalar()
+        for nombre in (p.name for p in instalar.skills_del_kit()):
+            yaml = self.destino / nombre / "agents" / "openai.yaml"
+            self.assertEqual(yaml.read_text(encoding="utf-8"), "policy:\n  allow_implicit_invocation: false\n")
+
+    def test_las_rutas_instaladas_existen(self) -> None:
+        import re
+
+        self.instalar()
+        raiz = instalar.RAIZ_KIT.as_posix()
+        for nombre in (p.name for p in instalar.skills_del_kit()):
+            contenido = (self.destino / nombre / "SKILL.md").read_text(encoding="utf-8")
+            for ruta in re.findall(re.escape(raiz) + r"[^`\"\s]*", contenido):
+                self.assertTrue(Path(ruta).exists(), f"{nombre}: no existe {ruta}")
+
+    def test_desinstalar_retira_tambien_el_archivo_de_codex(self) -> None:
+        self.instalar()
+        codigo, _ = ejecutar("--aplicacion", "codex", "--destino", str(self.destino), "--desinstalar")
+        self.assertEqual(codigo, 0)
+        self.assertFalse((self.destino / "kit-cierre").exists())
+
+
 if __name__ == "__main__":
     unittest.main()
