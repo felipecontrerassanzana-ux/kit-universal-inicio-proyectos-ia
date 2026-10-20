@@ -968,3 +968,12 @@ Origen: caso C-12, tercer seguimiento. Por indicación de Felipe: DK-020. Un sol
 | Los proyectos nombran todo con guion bajo y mayúsculas, incluso lo que leen personas; un entregable salió así | Componente 03: nombres descriptivos y consistentes | Sin criterio, y un árbol de ejemplo con cinco estilos que la IA copia | Nombres naturales con espacios, tildes y ñ por defecto, técnicos sin ellos donde rompen algo; árbol que la cumple; línea en el bloque; rutas entre comillas en los comandos | 03, 05, plantillas 11 y 12, comandos, módulos, README |
 
 Origen: observación del responsable en el caso C-12. Decisión: DK-021. Comprobación: inventario, revisión de redacción y generador de PDF con rutas y nombres con espacios; enlaces locales; pruebas del instalador y de las herramientas. Límite: un solo proyecto; no se probaron FTP, correo ni Mac; los scripts de PowerShell del núcleo recuperable no se revisaron con espacios; no se observó aún la IA escribiendo enlaces con ángulos.
+
+## MK-068 — versión 3.3.1: requisito de acceso a archivos y manual común · 2026-10-20
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El manual estaba escrito desde Claude Code, se leía como un reglamento y no decía qué es el kit ni qué se necesita | Narrativa y continuidad de lectura | Sin ruta de inicio, términos sin explicar, orden que no sigue la vida de un proyecto, voz mezclada, repeticiones y contenido desactualizado | Manual reescrito en segunda persona, independiente de la aplicación, con glosario | Manual |
+| El kit contemplaba un chat que no lee archivos y una aplicación sin acceso al disco | — | Contradecía DK-022 | Requisito declarado; esos usos retirados | Iniciador, 05, README, módulo de migración |
+
+Por indicación de Felipe: DK-022, que pide mostrarlo antes de integrarlo. Diagnóstico previo en la conversación. Comprobación: enlaces locales; revisión automática del manual, de 17 hallazgos a 2 deliberados. Límite: las guías de ChatGPT Codex y OpenCode siguen pendientes (RK-32).

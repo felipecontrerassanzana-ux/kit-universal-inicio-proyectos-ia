@@ -127,9 +127,8 @@ El núcleo y métodos transversales pueden bastar sin seleccionar un módulo esp
 
 ## Bloque de reglas
 
-Es el único bloque completo de reglas del kit. Los iniciadores y prompts lo nombran en lugar de repetirlo. Se usa de tres formas:
+Es el único bloque completo de reglas del kit. Los iniciadores y prompts lo nombran en lugar de repetirlo. Se usa de dos formas:
 
-- pegado en un chat que no lee archivos, a continuación de cualquier iniciador o prompt del kit;
 - copiado al `AGENTS.md` del proyecto, cuando la IA no tendrá acceso al kit;
 - como detalle de la plantilla breve, cuando sí lo tendrá.
 

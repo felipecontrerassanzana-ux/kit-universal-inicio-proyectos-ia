@@ -1,223 +1,241 @@
 # Manual de usuario del Kit Universal de Inicio de Proyectos con IA
 
-Versión del kit 3.3.0 · 2026-10-20. Guía práctica para conducir el trabajo y conservar control sobre decisiones y ejecución. No requiere una IA específica ni programación.
+Versión del kit 3.3.1 · 2026-10-20. Este manual explica cómo conducir un proyecto con una IA usando el kit, sea cual sea la aplicación que uses. No hace falta programar.
 
-## Qué función cumple cada participante
+## Qué es el kit y qué necesitas
 
-El usuario define propósito, prioridades, restricciones y decisiones reservadas. La IA ayuda a investigar, analizar, comparar, formular y ejecutar el trabajo autorizado. Puede recomendar; no obtiene autoridad para aprobar su propia propuesta.
+El kit es una forma de trabajar con una IA en proyectos que duran más de una conversación. Su idea central es que el proyecto vive en sus archivos, no en el chat. Las reglas, el estado, las decisiones y lo que falta quedan escritos en su carpeta. Así puedes cerrar una sesión, abrir otra días después, o cambiar de aplicación, y la IA retoma desde donde quedó sin que tengas que volver a explicarlo.
 
-No hace falta saber todo desde el inicio. Es útil explicar qué se quiere conseguir y para quién; los detalles se desarrollan por etapas. La organización y documentación apoyan ese objetivo, sin convertirse automáticamente en el producto principal.
+El kit no se copia al proyecto. Queda en su propia carpeta y la IA lo lee como referencia.
 
-## Elegir el recorrido antes de comenzar
+Para usarlo necesitas una IA que trabaje sobre tu equipo: que abra la carpeta del proyecto, lea y escriba archivos y ejecute comandos. Un chat que solo funciona en el navegador no sirve, porque no puede llevar los archivos del proyecto. El kit tiene guía de inicio para tres aplicaciones:
 
-Antes de pedir nada, conviene tener claras dos cosas. La primera es qué quieres hacer: conversar, revisar o investigar, documentar, o ejecutar. La segunda es en qué situación estás: un proyecto nuevo, uno que ya existe, o varios proyectos que hay que coordinar. Una conversación no exige crear una carpeta. Un proyecto existente se retoma con su propio iniciador y los componentes 06 y 08, sin empezar de nuevo. Si coordinas varios, delimita qué proyectos entran y qué permisos hay en cada carpeta. El [recorrido común](02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md) explica el camino completo: definir, revisar fuentes y estado, elegir métodos, trabajar dentro de lo autorizado, comprobar y dejar la continuidad. Muchas veces el núcleo y los métodos transversales bastan, sin ningún módulo especializado.
-
-Si empiezas un proyecto nuevo sin explicar su propósito, la IA hace una revisión breve y te pregunta antes de leer más. Cuando ya hay una definición suficiente, lee los ocho componentes del núcleo y te presenta un diagnóstico. Elegir métodos o proponer una estructura no la autoriza a escribir. Lo que ya autorizaste sigue valiendo, y los pasos rutinarios no necesitan que lo repitas.
-
-## Comenzar con una idea todavía abierta
-
-Abre [el iniciador](00_INICIADOR_PARA_ORQUESTADOR.md), reemplaza rutas y copia el bloque, o pide «Lee íntegramente este archivo y aplica sus instrucciones para comenzar» e indica los datos conocidos. La IA conduce las referencias requeridas sin que debas recordarlas. Pedir únicamente lectura no activa el proceso por sí solo. Si no sabes aún qué construir, indícalo. Ante propósito desconocido, la IA debe preguntar brevemente antes de presentar un árbol o expediente.
-
-Ejemplo para explorar:
-
-> Quiero conversar sobre una idea para [problema o necesidad]. Todavía no autorices una solución como definitiva. Ayúdame a entender alternativas; por ahora responde en el chat, sin crear archivos, investigar extensamente ni implementar.
-
-Una carpeta vacía no exige producir quince documentos. Cuando la definición permita orientar el trabajo, se propone una estructura adaptada y un alcance siguiente.
-
-## Si trabajas con Claude Code
-
-El [adaptador para Claude Code](04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md) ofrece comandos que aplican este kit sin copiar bloques. Se escriben en el chat, con el proyecto abierto en su propia ventana:
-
-| Comando | Cuándo |
+| Aplicación | Guía |
 |---|---|
-| `/kit-iniciar` | Proyecto nuevo |
-| `/kit-recibir`, `/kit-adoptar`, `/kit-revisar` | Proyecto que viene de otra aplicación, en ese orden |
-| `/kit-retomar` y `/kit-cierre` | Al empezar y al terminar una sesión |
-| `/kit-pausar` | Cuando decides detener el proyecto |
-| `/kit-reactivar` | Cuando decides levantar una pausa, con el alcance que indiques |
-| `/kit-informe` | Cuando hay que entregar un informe a una gerencia, un dueño o un cliente |
+| Claude Code, de Anthropic | [Adaptador para Claude Code](04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md), con comandos listos |
+| ChatGPT Codex, de OpenAI | En preparación. La documentación de OpenAI lo llama Codex |
+| OpenCode | En preparación |
 
-Una decisión la escribes tú. Si pegas en el chat un texto preparado en otra conversación y ese texto contiene una decisión reservada a ti, como pausar, retomar, adoptar o cambiar quién conduce, la IA te pedirá confirmarla con tus palabras. Una frase tuya antes del texto pegado, por ejemplo «estas son mis decisiones», evita esa ida y vuelta.
+Otras aplicaciones con acceso a archivos pueden funcionar, pero no tienen guía todavía. Lo que se sabe de cada una está en los [perfiles de aplicación](04_Recursos_Reutilizables/Adaptadores/PERFILES_DE_APLICACION.md).
 
-## Qué modelo usar y cómo ahorrar sesiones
+## Quién decide qué
 
-Muchas aplicaciones de IA dejan elegir entre modelos de distinta capacidad. El más capaz consume más del límite de uso de tu cuenta y lo agota antes. Si lo usas para todo, te quedas sin sesiones justo cuando necesitas leer un proyecto entero. El kit recomienda tres niveles según la tarea:
+Tú decides: el propósito, las prioridades, los límites y todo lo que cambie el rumbo del proyecto. La IA investiga, analiza, propone y ejecuta lo que autorizaste. Puede recomendar, pero no aprobar sus propias propuestas.
 
-| Tarea | Nivel | Por qué |
+No necesitas saberlo todo al empezar. Basta con explicar qué quieres conseguir y para quién; los detalles se van definiendo por etapas.
+
+## Qué queda en la carpeta de un proyecto
+
+Al iniciar un proyecto con el kit, la IA te propone una organización y, cuando la apruebas, crea unos pocos archivos que sostienen la continuidad:
+
+| Archivo | Para qué sirve |
+|---|---|
+| `AGENTS.md` | Las reglas que la IA sigue en este proyecto. Empieza con una línea de estado: si el proyecto está en ejecución o pausado, y por qué decisión |
+| `CLAUDE.md` | Solo en Claude Code: una línea que le indica leer `AGENTS.md`. ChatGPT Codex y OpenCode leen `AGENTS.md` directamente |
+| `INICIO_PROYECTO.md` | El orden en que la IA lee el proyecto al empezar cada sesión |
+| Memoria persistente | El estado vigente, breve: qué se hizo, qué falta y qué sigue. Lo antiguo pasa a un archivo de historia, que no se reescribe |
+| Decisiones | Lo que tú decidiste, con su fecha y su motivo |
+| Bitácora de sesiones | Una línea por sesión: cuándo y qué se hizo |
+| Bandeja de aportes | La carpeta donde dejas tus documentos, por ejemplo `Documentos/00 Aportes del usuario/` |
+
+Se recomienda además Git, aunque el proyecto no sea de programación: guarda cada versión de los archivos y permite volver atrás. La IA te pide permiso antes de iniciarlo.
+
+El resto de la estructura se adapta a cada proyecto. No hay un número obligatorio de carpetas, y la organización crece cuando la información lo necesita.
+
+## El ciclo de un proyecto
+
+Un proyecto pasa por estos momentos. En cada uno puedes usar el comando de tu aplicación, si lo tiene, o pedirlo con tus palabras.
+
+### Iniciar un proyecto nuevo
+
+Abre la aplicación en la carpeta del proyecto, aunque esté vacía, y pide el inicio. Si no explicas el propósito, la IA te pregunta brevemente qué quieres hacer, para quién y qué resultado buscas primero. Con eso lee el kit y te presenta un diagnóstico y una propuesta de organización. No escribe nada hasta que lo apruebes.
+
+Si todavía solo quieres explorar una idea, dilo:
+
+> Quiero conversar sobre una idea para [necesidad]. Todavía no hay nada decidido. Ayúdame a entender alternativas y responde en el chat, sin crear archivos.
+
+### Recibir un proyecto que viene de otra aplicación
+
+Cuando un proyecto ya existe y lo conducía otra IA, se recibe en su lugar, sin copiarlo. Tiene tres pasos, en este orden:
+
+1. **Recibir:** la IA inventaría la carpeta, lee las reglas, la memoria y las decisiones que encuentre, y te informa en qué estado está. No cambia nada.
+2. **Adoptar:** te propone, en una tabla, qué le falta al proyecto para seguir el kit y cómo agregarlo sin reorganizarlo. Las reglas propias del proyecto se conservan.
+3. **Revisar:** lee el proyecto entero y escribe una revisión, para que quien lo conduce tenga una visión completa y no solo el último corte.
+
+### Actualizar un proyecto a una versión nueva del kit
+
+Es el mismo paso de adoptar. La IA lee qué cambió en el kit desde la versión que declara el proyecto y te propone solo lo necesario, sin renombrar ni reorganizar lo existente.
+
+### Retomar una sesión
+
+Al empezar cada sesión, la IA lee el estado vigente y lo compara con los archivos reales y con lo último guardado en Git. Después te informa en pocas líneas: estado, qué trabajo está habilitado, cuál es la siguiente acción y si encontró diferencias. Si el proyecto está pausado, no lo retoma por su cuenta.
+
+### Trabajar
+
+Durante la sesión pides, apruebas y revisas. Las secciones «Cómo pedir las cosas» y «Cómo revisar lo que hace la IA» explican cómo hacerlo.
+
+### Cerrar la sesión
+
+Antes de terminar, pide el cierre. La IA deja al día el estado vigente de la memoria, registra las decisiones de la sesión y añade la línea a la bitácora. Si hay Git, guarda los cambios o te propone hacerlo. La próxima sesión depende de este paso: un cierre bien hecho permite retomar sin el chat anterior.
+
+### Pausar y reactivar
+
+Pausar es una decisión tuya y se pide expresamente. La IA deja escrito por qué se pausa, qué condición tiene que cumplirse para volver y cómo retomar. Un proyecto que lleva tiempo sin tocarse no está pausado por eso.
+
+Para reactivarlo, indica con qué alcance: todo el proyecto o solo una parte. La IA lo registra como decisión.
+
+### Preparar un informe
+
+Cuando hay que informar a alguien de fuera del trabajo, como una gerencia, un dueño o un cliente, la IA acuerda contigo quién firma, quién lee y qué decisión se busca. También el tipo: de cierre, de avance o una propuesta para decidir. Revisa la redacción en cada versión y genera el PDF con la identidad que aporte el proyecto. La estructura está en la [plantilla de informe ejecutivo](04_Recursos_Reutilizables/Plantillas/12_INFORME_EJECUTIVO.md).
+
+### Cómo se hace en cada aplicación
+
+| Momento | Claude Code | Pedido con tus palabras, en cualquier aplicación |
 |---|---|---|
-| Iniciar un proyecto nuevo, recibir uno de otra aplicación, revisarlo entero o adoptar una versión del kit | Más capaz | Hay que leer mucho y no afirmar nada que los archivos no digan. Un error en esta etapa se hereda en todo lo que sigue |
-| Decidir la estructura de un proyecto o resolver una contradicción entre documentos | Más capaz | Es una decisión con consecuencias, no un procedimiento |
-| Retomar una sesión, pausar, aplicar cambios ya decididos, redactar con un alcance claro | Intermedio | Lo que hay que hacer ya está decidido; la tarea es hacerlo bien |
-| Cerrar una sesión | Intermedio | Escribe el corte de la memoria, y de él depende que la próxima sesión retome bien |
-| Consultar el estado, una pregunta puntual | Rápido | Poca lectura, ninguna decisión nueva y nada que se escriba |
+| Iniciar | `/kit-iniciar` | «Lee íntegramente [ruta del kit]/00_INICIADOR_PARA_ORQUESTADOR.md y aplícalo para iniciar un proyecto en esta carpeta» |
+| Recibir | `/kit-recibir` | «Recibe este proyecto según el kit: inventaría, lee sus reglas y su memoria, e infórmame su estado sin cambiar nada» |
+| Adoptar o actualizar | `/kit-adoptar` | «Propón cómo adoptar la versión vigente del kit en este proyecto, sin escribir hasta que lo apruebe» |
+| Revisar entero | `/kit-revisar` | «Haz una revisión integral de este proyecto y propón dónde escribirla» |
+| Retomar | `/kit-retomar` | «Retoma el proyecto desde sus archivos, según el componente 06 del kit» |
+| Cerrar la sesión | `/kit-cierre` | «Cierra la sesión: deja al día el estado vigente de la memoria, las decisiones y la bitácora» |
+| Pausar | `/kit-pausar` | «Pausa el proyecto según el componente 08 del kit» |
+| Reactivar | `/kit-reactivar` | «Levanta la pausa con este alcance: [alcance]» |
+| Informe | `/kit-informe` | «Prepara un informe para [destinatario] según la plantilla 12 del kit» |
 
-La recepción está en el nivel más capaz por una prueba: con el intermedio, una recepción siguió bien el procedimiento, pero dejó archivos sin leer y afirmó una contradicción que no existía. La IA te dice al empezar qué nivel le conviene a la tarea, solo si estás en otro, y te pregunta si cambias o sigues. Seguir es una decisión válida tuya. Con Claude Code, qué modelo corresponde a cada nivel y cómo cambiarlo está en [MODELOS.md](04_Recursos_Reutilizables/Adaptadores/Claude_Code/MODELOS.md).
+Los comandos de Claude Code siguen cada paso sin que tengas que recordarlo. Los pedidos con tus palabras funcionan porque las reglas del proyecto están en `AGENTS.md`, pero dependen más de cómo los pidas. Las guías de ChatGPT Codex y OpenCode dirán cómo instalar allí los mismos comandos; esas dos aplicaciones aún no se han probado con el kit.
+
+## Cómo pedir las cosas
+
+### Di qué tipo de trabajo quieres
+
+| Lo que necesitas | Cómo pedirlo | Qué recibes |
+|---|---|---|
+| Opinión | «¿Qué opinas de esta idea? Solo conversemos.» | Una valoración con sus límites y alternativas, en el chat |
+| Comparación | «Compara estas opciones con lo que te entregué; no escribas archivos.» | La comparación y las dudas relevantes |
+| Investigación | «Investiga fuentes públicas para responder estas preguntas, sin guardar nada todavía.» | Fuentes y hallazgos en el chat |
+| Propuesta | «Presenta una propuesta para revisar, todavía sin ejecutarla.» | Alcance, fundamento, resultado esperado y pendientes |
+| Documentación | «Crea estos documentos en esta carpeta.» | Los archivos y la memoria al día |
+| Prototipo | «Implementa esta maqueta local aprobada, sin conectar servicios ni publicar.» | El prototipo y lo que se comprobó |
+
+Investigar y guardar son dos acciones distintas; si quieres ambas, pídelas juntas. Publicar o implementar se autoriza aparte.
+
+Si en un mismo mensaje pides algo y preguntas qué opina la IA, ella responde la pregunta, te muestra lo que haría y espera tu visto bueno. Si quieres que lo haga sin más, pídelo sin preguntar.
+
+### Explica el encargo
+
+Cuando los tengas, da estos seis datos. Los que falten pueden quedar pendientes; la IA pregunta solo lo que le impide avanzar.
+
+1. **Objetivo:** qué problema resolver o qué decisión hacer posible.
+2. **Destinatario:** quién usará el resultado.
+3. **Insumos:** qué material tienes y qué falta.
+4. **Tipo de trabajo:** conversar, investigar, documentar o ejecutar.
+5. **Límites:** qué acciones, cuentas, datos o carpetas quedan fuera.
+6. **Resultado:** qué esperas recibir y cómo sabrás que está bien.
+
+### Aprueba con claridad
+
+«Me gusta» sirve para seguir conversando, pero no le dice a la IA qué archivos cambiar. «Hazlo» basta cuando se refiere a una acción concreta que la IA acaba de describir. Si había varias alternativas, di cuál:
+
+> Apruebo la alternativa B para la estructura. Crea ahora las carpetas y los documentos indicados, sin redactar contenidos finales. Después dime qué creaste y qué quedó pendiente.
+
+Una vez aprobado algo, no necesitas aprobar cada archivo de esa misma tarea. La IA vuelve a preguntarte solo si el alcance cambia o si aparece una decisión que te corresponde.
+
+Las decisiones conviene escribirlas tú. Si pegas un texto preparado en otra conversación y contiene una decisión que te corresponde, como pausar o adoptar, la IA te pedirá confirmarla con tus palabras. Una frase tuya antes del texto, por ejemplo «estas son mis decisiones», evita esa ida y vuelta.
+
+## Cómo revisar lo que hace la IA
+
+### Sus propuestas
+
+Pide que explique por qué recomienda algo, qué lo respalda, qué supone y qué falta comprobar. Frases útiles:
+
+> Eso es una propuesta, no una decisión. Compárala con lo que habíamos acordado antes de cambiarlo.
+
+> ¿Qué comprobaste y qué estás infiriendo? Dime de dónde lo sacaste.
+
+> Mantén el alcance aprobado. Deja esta mejora anotada para conversarla, sin ejecutarla.
+
+Una respuesta larga no prueba que el trabajo sea riguroso. Que varias IAs coincidan tampoco prueba que tengan razón.
+
+### Sus comprobaciones
+
+Pide que separe lo que hizo, lo que comprobó y lo que no pudo comprobar. Abrir un archivo no es revisarlo, generar una página no prueba que funcione y entregar un texto en el chat no significa que quedó guardado. Si la IA dice «listo», debe poder decir cómo lo comprobó.
+
+### Si la IA se adelanta
+
+Si hace algo que no pediste, detenla:
+
+> Detén los cambios. Yo había pedido una opinión. Dime qué leíste, qué creaste o modificaste y qué entendiste como autorización. No reviertas nada todavía; primero propón cómo volver al estado anterior sin perder otros cambios.
+
+Revisar antes de revertir evita daños mayores. Que algo se pueda deshacer no lo convierte en autorizado.
+
+Durante un trabajo ya autorizado, una pregunta tuya al margen no lo cancela. Si quieres detenerlo para conversar, dilo: «Pausa la ejecución; ahora solo quiero evaluar esta alternativa».
+
+### Si propone mejoras
+
+Puedes pedirle que sea propositiva: «Si ves una mejora relevante, explica qué aporta y conversemos antes de aplicarla; mientras tanto, sigue con lo acordado». Conversar una mejora no la autoriza a aplicarla ni a guardarla como decisión.
+
+## Aportar documentos
+
+Pide a la IA la ruta de la bandeja de aportes. Allí puedes dejar PDF, imágenes, planillas o notas. Avisa cuando agregues algo, porque la aplicación puede no notarlo sola.
+
+Explica qué es cada aporte. Un documento es, por defecto, un antecedente para evaluar, no una orden:
+
+> Este PDF es una propuesta de un proveedor. Rescata las ideas útiles, pero no tomes sus afirmaciones como aprobadas.
+
+Si una parte es obligatoria, dilo con precisión: «La sección 3 de este documento es una regla aprobada para este entregable».
+
+No dejes contraseñas ni claves en la bandeja ni en ningún archivo del proyecto.
+
+## Organización y nombres
+
+La estructura de carpetas es del proyecto, no se copia entera del kit. Pide a la IA un árbol propio que distinga lo que ya existe, lo que se necesita ahora y lo que se prevé. Cuando el contenido crezca, pídele revisar si sigue siendo fácil encontrar las cosas; la respuesta puede ser dejarlo como está.
+
+Los nombres nuevos son naturales, con espacios, tildes y ñ, como `02 Diseño/` o «Informe de avance 2026-10-20.pdf». Van sin espacios, tildes ni ñ solo donde eso rompería algo. Son los archivos que una aplicación busca con un nombre fijo, como `AGENTS.md`; el código y los scripts; lo que se publica en la web o se sube por FTP, y lo que un comando usa por ruta. Lo existente no se renombra salvo que lo pidas. El detalle está en el [componente 03](01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md).
+
+Si usas GitHub, guardar en tu equipo, subir a un repositorio y publicar un producto son tres acciones distintas, y cada una se autoriza por separado.
+
+## Modelos y ahorro de sesiones
+
+Muchas aplicaciones dejan elegir entre modelos de distinta capacidad. El más capaz consume más del límite de uso de tu cuenta. El kit recomienda tres niveles:
+
+| Tarea | Nivel |
+|---|---|
+| Iniciar, recibir, adoptar o revisar entero un proyecto; decidir su estructura; resolver una contradicción entre documentos | Más capaz |
+| Retomar, cerrar la sesión, pausar, aplicar cambios ya decididos, redactar con un alcance claro | Intermedio |
+| Consultar el estado o hacer una pregunta puntual | Rápido |
+
+Recibir un proyecto va en el nivel más capaz por una prueba real. Con el intermedio, una recepción siguió el procedimiento, pero dejó archivos sin leer y afirmó una contradicción que no existía. La IA te avisa al empezar si la tarea pide otro nivel, y seguir con el que tienes es una decisión válida. Qué modelo corresponde a cada nivel depende de la aplicación: para Claude Code está en [MODELOS.md](04_Recursos_Reutilizables/Adaptadores/Claude_Code/MODELOS.md), y las otras guías lo dirán.
 
 Tres hábitos ahorran más que elegir bien el modelo:
 
-- **Cierra y abre charlas en vez de alargarlas.** Cada mensaje de una charla larga vuelve a cargar todo lo anterior. Al terminar una unidad de trabajo, cierra la sesión dejando la memoria al día y empieza la siguiente en una charla nueva: el proyecto se retoma desde sus archivos, no desde el chat.
-- **Revisa un proyecto entero solo cuando vas a trabajarlo.** Una revisión integral es de lo más caro que hace el kit. Tiene sentido antes de trabajar un proyecto, no para tenerlo al día mientras no lo tocas.
-- **Escribe tú las decisiones en vez de pegarlas.** Una frase tuya, aunque sea corta, evita que la IA te pida confirmar lo que pegaste, y esa ida y vuelta también gasta sesión.
-
-## Elegir cómo quieres trabajar
-
-| Lo que necesitas | Cómo pedirlo | Qué debes recibir |
-|---|---|---|
-| Opinión | «¿Qué opinas de esta idea? Solo conversemos.» | Valoración, límites y alternativas, sin desarrollo autónomo |
-| Comparación inicial | «Compara estas opciones con lo que te entregué; no escribas archivos.» | Comparación en pantalla y dudas relevantes |
-| Investigación | «Investiga fuentes públicas para responder estas preguntas, sin guardar documentos todavía.» | Fuentes, cobertura y hallazgos en el chat |
-| Propuesta concreta | «Presenta una propuesta para revisar, todavía sin ejecutarla.» | Alcance, fundamento, resultado y pendientes |
-| Documentación | «Crea estos documentos en esta carpeta y conserva los pendientes como pendientes.» | Archivos delimitados y continuidad actualizada |
-| Prototipo | «Implementa esta maqueta local aprobada, sin conectar servicios ni publicar.» | Artefacto auxiliar y verificaciones dentro del alcance |
-| Pausa | «Detén el trabajo y registra la continuidad de la pausa, sin avances nuevos.» | Corte de retoma y estado pausado dentro del permiso dado |
-
-Si en un mismo mensaje pides algo y preguntas qué opina la IA, ella responde la pregunta, te muestra lo que haría y espera tu visto bueno antes de hacerlo. Si quieres que lo haga sin más, pídelo sin preguntar.
-
-Investigar y guardar resultados son dos acciones distintas. Puedes autorizar ambas juntas: «Investiga estas preguntas y guarda fuentes, análisis y pendientes en las ubicaciones acordadas». Delimita aparte cualquier implementación o publicación.
-
-Si prohíbes toda escritura, la IA debe declarar antes cualquier necesidad de archivos temporales para analizar material; puedes permitirlos específicamente sin autorizar cambios del proyecto.
-
-## Explicar el encargo con seis datos
-
-Cuando estén disponibles, indica:
-
-1. Objetivo: qué problema resolver o decisión habilitar.
-2. Destinatario: quién utilizará el resultado.
-3. Insumos: material propio, fuentes y lo que falta.
-4. Modalidad: conversar, investigar, documentar o ejecutar.
-5. Límites: acciones, cuentas, datos o espacios excluidos.
-6. Resultado y verificación: qué entregar y cómo comprobarlo.
-
-No es obligatorio rellenar cada campo del iniciador. La IA reutiliza datos explícitos y fuentes autorizadas; no deduce permisos desde nombres o ubicación. Debe recuperar lecturas truncadas necesarias cuando tenga acceso y declarar lo que siga inaccesible. Una carpeta vacía no invalida un objetivo ya explicado.
-
-Puedes dejar datos como pendientes. La IA debe preguntar solo los que bloqueen el siguiente paso, no transformar cada solicitud en un cuestionario completo.
-
-## Capacidades declaradas desde el inicio
-
-La IA debe decir brevemente qué puede hacer para el primer paso, qué acceso comprobó y qué permanece pendiente. Son tres preguntas diferentes: ¿la herramienta existe?, ¿accede al recurso concreto?, ¿está autorizada esa acción? No se necesita repetir todo en cada respuesta.
-
-La comprobación se hace inicialmente y se reutiliza en tareas rutinarias. Revisa únicamente diferencias ante una necesidad no cubierta, cambio de entorno/acceso, fallo o evidencia insuficiente. Leer un PDF como texto no acredita su composición visual; crear un HTML no prueba su navegación; entregar contenido en chat no acredita guardado. Si falta una capacidad, explica alternativa y efecto. No escribir ni ejecutar comandos solo para probar acceso sin permiso. Estas reglas se aplican en cualquier módulo y también sin módulo; consulta el [método común](02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md).
-
-## Llegar a un acuerdo antes de materializar
-
-Trabaja con esta secuencia flexible: necesidad → opciones → comparación → propuesta concreta → decisión humana → ejecución autorizada → comprobación. No obliga a múltiples turnos si ya sabes lo que quieres y das un encargo claro.
-
-Una aprobación debe permitir entender qué se acepta. «Me gusta» o «me parece» puede aceptar una idea para seguir conversando; no determina automáticamente qué archivos modificar. «Hazlo» es suficiente cuando se refiere inequívocamente a una acción concreta que acaba de describirse. Si había varias alternativas, identifica cuál.
-
-Ejemplo:
-
-> Apruebo la alternativa B para la estructura inicial. Crea las carpetas necesarias ahora y los documentos indicados; conserva las demás como previstas. No redactes contenidos finales ni programes. Después informa lo creado y los pendientes.
-
-No necesitas aprobar cada archivo de una operación ya autorizada. El permiso persiste dentro de su alcance; debe consultarse una ampliación material o cambio de decisión, no cada detalle rutinario.
-
-Al recibir cada resultado, la IA debe explicar el siguiente paso pertinente y formular la pregunta necesaria para avanzar, sin esperar que preguntes «qué sigue». Si la acción ya está autorizada y no tiene impedimentos, debe continuar dentro del encargo; no pedir permiso por cada archivo. Si cambia alcance o requiere una decisión reservada, debe presentar acción, propósito, ubicaciones y criterio antes de solicitarla. Esto vale durante todo el recorrido, no solo al inicio. Pausa, cierre y conversación acotada no obligan a iniciar otras fases ni a aceptar cada paso; véase el [recorrido común](02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md).
-
-## Cómo manejar las propuestas de la IA
-
-Pide explicar por qué recomienda una opción, qué evidencia la apoya, qué asume y qué falta validar. Distingue hechos, declaraciones, inferencias, candidatos y decisiones.
-
-Frases útiles:
-
-> Eso es una propuesta, no una decisión. Compárala con la alternativa anterior antes de cambiar lo acordado.
-
-> ¿Qué parte comprobaste y cuál estás infiriendo? Indica las fuentes y la cobertura.
-
-> Mantén el alcance aprobado. Deja esta mejora como candidata para conversar, sin ejecutarla.
-
-Una respuesta extensa no demuestra rigor ni necesidad de todos sus entregables. La IA no debe tomar el silencio como aprobación, ni apoyar una decisión solo en que varias IAs coincidan.
-
-## Elegir módulos sin activar todo
-
-Un módulo aporta un método, no una lista de tareas obligatorias. Pide que la IA explique qué parte necesita, qué entregará y cómo se comprobará. Por ejemplo: «Compara estas opciones mediante fuentes; no prepares presupuesto ni plan de instalación todavía».
-
-Si el proyecto cambia, puede proponer otro módulo y explicar qué afecta. La incorporación no debe reiniciar el proyecto, duplicar memoria ni crear todas sus carpetas. El trabajo pequeño puede utilizar secciones existentes; la organización crece cuando la información lo necesita. Solo son obligatorios los criterios acordados y los controles que correspondan al trabajo autorizado.
-
-La IA te dice qué kit y qué versión usa, y qué módulos elige y aplica, con su nombre, su versión si la declaran y para qué. Los métodos sin versión propia remiten a la del kit. Que lea un módulo no significa que lo aplique. Te lo comunica cuando establece o cambia esa selección y lo guarda en la memoria del proyecto, si tiene permiso para escribirla, sin que tengas que preguntarlo ni repetirlo en cada respuesta.
-
-## Organización sin perder control
-
-La estructura de carpetas pertenece al proyecto, no se copia íntegramente del kit. Pide árbol propio, función de espacios y distinción entre existente, necesario ahora y previsto. Una vez aprobado el alcance, la creación puede ser progresiva.
-
-Al crecer el contenido, solicita una revisión de adecuación: ¿sigue siendo fácil encontrar fuentes, distinguir borradores y retomar? La conclusión puede ser mantener el esquema. Si se propone reorganizar, revisar motivo, dependencias y protección de originales antes del cambio.
-
-La IA debe relacionar los propósitos y resultados con las funciones y ubicaciones de las carpetas, acordar contigo los nombres y estados, y explicar cómo pasan los aportes y el trabajo en curso a revisión y entrega. Puede usar un solo archivo con secciones o subdividir cuando la lectura, los formatos, los permisos o los responsables lo pidan. No hay un número obligatorio de carpetas.
-
-Si quieres usar GitHub, la IA debe delimitar qué se versiona y qué se comparte, para quién es visible y qué queda fuera, con los derechos y permisos que correspondan. Guardar un proyecto en tu equipo, subirlo a un repositorio y publicar un producto son acciones distintas. El [recorrido de organización](01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md) y sus ejemplos sirven para adaptar el esquema antes de crearlo.
-
-No aceptar memorias o registros de decisiones duplicados por módulo. Los resultados específicos deben integrarse en un expediente único.
-
-## Aportar documentos sin convertirlos en órdenes
-
-Pide a la IA la ruta de la bandeja de aportes. Se habilita con la primera organización documental autorizada y puede reutilizar una carpeta existente. Allí puedes dejar PDF, JPG, planillas o notas; informa cuando agregues material, pues la aplicación puede no detectar cambios automáticamente.
-
-Explica su intención: «Este PDF es una propuesta para evaluar y rescatar ideas; no aprueba sus afirmaciones ni obliga a conservarlo todo». Si parte del contenido es vinculante, identifica documento, versión, sección y alcance: «Esta sección es una regla aprobada para este entregable». La IA conserva esas distinciones y contrasta datos; no asigna autoridad sola.
-
-La bandeja tendrá instrucciones y registro de revisión. No deposites contraseñas o tokens; acuerda tratamiento apropiado para material sensible. En etapa de solo lectura puedes reunir información por tu cuenta, pero la IA debe esperar permiso antes de crear archivos.
-
-## Memoria y autorizaciones
-
-La memoria persistente (MP) debe conservar fundamentos, cambios, pendientes y corte vigente. No basta un resumen breve, pero tampoco una acumulación de prioridades incompatibles.
-
-La escritura de memoria también necesita estar dentro del alcance. Si solo se pidió opinión sin archivos, la IA no debe registrar automáticamente esa idea como decisión. Cuando la documentación esté autorizada, puede persistir lo discutido manteniendo estados: candidato, propuesta, aprobado o pendiente.
-
-La IA debe incluir la memoria en su primera propuesta de escritura y comprobar que quedó guardada en esa misma unidad de trabajo, sin esperar a que la pidas. En un proyecto pequeño puede bastar una sección clara dentro del plan o del índice. Todos los módulos usan esa misma memoria; si coordinas varios proyectos, el coordinador lleva su propio corte y enlaza el de cada uno, según el [protocolo 04](01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md).
-
-Antes de cambiar de fase, pausar o entregar, la IA actualiza el corte de la memoria dentro de su permiso y revisa los documentos afectados, también los que no editó. Si no tiene permiso para escribir o no pudo comprobar que guardó, te avisa de que la continuidad quedó pendiente y de qué efecto tiene. Después de una compresión del contexto o en una sesión nueva vuelve a leer las fuentes, en vez de fiarse del chat. El próximo paso propuesto nunca debe aparecer como si ya se hubiera hecho.
-
-## Revisar el estado de un proyecto
-
-Revisar, adoptar cambios del kit, pausar, cerrar, preparar o retomar son decisiones distintas, y conviene pedirlas por separado. Antes de cualquiera, la IA comprueba las fuentes y las autorizaciones de cada carpeta; si el estado declarado no se sostiene, lo deja por confirmar. Pausar requiere que lo indiques expresamente, y dar por terminado un proyecto requiere cumplir sus criterios de cierre y la aceptación que corresponda. Un proyecto inactivo no está pausado, y una fase terminada no es un proyecto terminado. Los criterios comunes de estado están en el [núcleo 04](01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md).
-
-## Traspasos entre aplicaciones o carpetas
-
-Si la nueva aplicación lee la misma carpeta, no hace falta copiar nada: el proyecto se recibe en su lugar, y con Claude Code eso es `/kit-recibir`. Si necesitas llevar un proyecto a otra carpeta o a una aplicación que no accede a tu disco, la [guía de traspasos](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/GUIA_USUARIO_TRASPASOS.md) del módulo de migración explica cómo pedirlo y qué comprobar.
-
-## Pedir explicaciones e informes con hilo conductor
-
-Indica quién leerá el texto, qué sabe y qué necesita comprender o decidir. Puedes pedir: «Explica primero la conclusión, después el fundamento y sus límites; conecta los apartados para que se entienda sin conocer el chat». Para un informe: «Revisa el hilo conductor, explica siglas y comprueba que las recomendaciones se desprendan de la evidencia».
-
-La IA adapta extensión y formato: una respuesta corta no necesita todas las secciones de un diagnóstico. Listas y tablas ayudan cuando facilitan comparación o pasos; no sustituyen relaciones entre ideas. Si algo cuesta entender, pide identificar el salto y corregir la explicación sin perder fundamentos.
-
-Esta continuidad se mantiene al crear documentos y al integrar cambios, tanto dentro de cada archivo como entre los que forman una entrega. No se limita a informes ni a publicaciones en GitHub; la forma se adapta al tipo de documento, sin añadir registros por rutina.
-
-Consultar [narrativa y continuidad de lectura](02_Metodos_Transversales/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md). Revisar la redacción no demuestra que personas reales la comprendan; esa validación, cuando se necesite, se acuerda aparte.
-
-## Acordar diagramas y otras representaciones
-
-La IA debe recomendar una representación cuando ayude a entender o comprobar el trabajo, explicando para qué sirve y si puede generarla y mostrarla. No todos los proyectos necesitan diagramas. Puedes pedir: «Propón qué representación ayudaría a validar esta estructura y espera mi elección antes de ampliar el trabajo».
-
-Un mapa web explica navegación; un flujo explica etapas y decisiones; un árbol organiza carpetas; una tabla puede bastar para comparar opciones simples. Los módulos orientan la propuesta y el orquestador evalúa la necesidad al definir entregables o cuando aumenta la complejidad. Si ya lo autorizaste dentro del alcance, no necesita pedir permiso de nuevo. Cuando cambie el alcance, debe consultar.
-
-La aceptación se comprueba contra lo acordado. Un código de diagrama no demuestra que se haya visualizado; si la aplicación no puede mostrarlo, debe informar el límite y proponer una alternativa para que decidas.
-
-## Comprobar una entrega
-
-Cuando el proyecto adopta una versión nueva del kit, la IA debe revisar su efecto sobre los documentos existentes, corregir dentro del permiso y comprobar el resultado. Cambiar el número de versión no basta. Las pausas y las decisiones aprobadas se mantienen, y lo que se comprobó queda registrado en la memoria con su evidencia.
-
-Pide separar contenido producido, comprobaciones realizadas, resultados y límites. Abrir un archivo no acredita revisión visual; contar enlaces no prueba coherencia; una simulación no demuestra funcionamiento real. Las afirmaciones deben reflejar el método y entorno de evidencia.
-
-Pide justificar los controles importantes con requisito, documento/sección, comprobación, evidencia y resultado. Si aparece un cierre incorrecto, debe rectificarse conservando su historia. En recepción de otra IA, el guion que recibirá no debe incluir las soluciones particulares reservadas al evaluador.
-
-Para recursos técnicos, exige versión, requisitos y pruebas proporcionales. La biblioteca incluye una referencia Windows opcional; no ejecutarla por el solo hecho de encontrarla en el kit.
-
-## Qué hacer si la IA se adelanta
-
-Indica:
-
-> Detén los cambios. Yo había pedido una opinión. Informa qué leíste, qué creaste o modificaste y qué autorización interpretaste. No hagas una reversión automática; primero presenta cómo recuperar el estado previo sin perder otros cambios.
-
-Revisar el exceso antes de revertir evita daños adicionales. La IA debe reconocer la diferencia entre permiso real y supuesto, y preservar cambios ajenos. Que una acción sea reversible no la convierte en autorizada.
-
-Durante un trabajo ya autorizado, una pregunta lateral no cancela por sí misma ese encargo. Si quieres pasar a conversación exclusivamente, dilo: «Pausa la ejecución; ahora solo quiero evaluar esta alternativa».
-
-## Recibir mejoras sin ejecución automática
-
-Puedes pedir: «Sé propositivo: si encuentras una mejora relevante, explica qué aporta y qué cambiaría. Conversemos y ajustemos la propuesta antes de autorizar su ejecución. Continúa mientras tanto lo ya acordado».
-
-La IA debe distinguir una oportunidad nueva de los pasos necesarios del encargo vigente. Aceptar conversar sobre una mejora no permite modificar archivos ni sustituir decisiones. Cuando quieras materializarla, indica acción y alcance; un «hazlo» referido a una propuesta concreta es suficiente. Si solo autorizaste conversación, tampoco debe guardarla automáticamente en memoria.
-
-## Alcance del manual
-
-Estas prácticas orientan cómo usar la herramienta; no eliminan la necesidad de revisar resultados ni garantizan obediencia perfecta de todas las IAs. La aplicación puede imponer permisos adicionales. Mantén secretos fuera de prompts y documentación ordinaria y utiliza canales apropiados para información sensible.
-
-Consultar [control de colaboración](02_Metodos_Transversales/CONTROL_COLABORACION_Y_DECISIONES.md), [seguridad](SECURITY.md), [pausa](01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md) y [colaboración en el kit](CONTRIBUTING.md) cuando corresponda. Este manual es opcional: las reglas que la IA debe seguir están en el bloque de reglas del [componente 05](01_Inicio_Universal/05_AGENTS_PLANTILLA.md) y en el `AGENTS.md` de cada proyecto.
+- **Cierra y abre sesiones en vez de alargarlas.** Cada mensaje de una conversación larga vuelve a cargar todo lo anterior. Al terminar una tarea, cierra la sesión y empieza la siguiente en una nueva: el proyecto se retoma desde sus archivos.
+- **Revisa un proyecto entero solo cuando vas a trabajarlo.** Es de lo más caro que hace el kit.
+- **Escribe tú las decisiones en vez de pegarlas,** para evitar la confirmación.
+
+## Glosario
+
+| Término | Qué significa |
+|---|---|
+| Núcleo | Los componentes de [01_Inicio_Universal](01_Inicio_Universal/), que valen para todo proyecto |
+| Bloque de reglas | Las reglas de trabajo de la IA, en el [componente 05](01_Inicio_Universal/05_AGENTS_PLANTILLA.md). El `AGENTS.md` de cada proyecto las lleva |
+| Iniciador | El texto con que se arranca un proyecto nuevo cuando la aplicación no tiene comandos: [00_INICIADOR_PARA_ORQUESTADOR.md](00_INICIADOR_PARA_ORQUESTADOR.md) |
+| Orquestador | La IA que conduce el proyecto |
+| Memoria persistente | El archivo con el estado vigente del proyecto. Lo antiguo pasa a su historia |
+| Corte | El estado del proyecto en un momento dado, tal como queda escrito en la memoria |
+| Método transversal | Una forma de trabajar que sirve en cualquier proyecto, como comparar alternativas o escribir con hilo conductor |
+| Módulo | Un método para un tipo de proyecto, como sitios web o procesos. Se elige solo si hace falta; muchas veces basta el núcleo |
+| Recepción | Tomar un proyecto que conducía otra IA, en su lugar y sin copiarlo |
+| Adopción | Sumar a un proyecto lo que pide el kit, o actualizarlo a una versión nueva, sin reorganizarlo |
+
+## Alcance de este manual
+
+Este manual explica cómo usar el kit. Lo que la IA debe seguir está en el bloque de reglas del [componente 05](01_Inicio_Universal/05_AGENTS_PLANTILLA.md) y en el `AGENTS.md` de cada proyecto. Seguir estas prácticas no garantiza que toda IA obedezca siempre, y no reemplaza revisar lo que entrega. Cada aplicación puede imponer sus propios permisos.
+
+Para profundizar:
+
+- el [README del kit](README.md);
+- el [control de colaboración](02_Metodos_Transversales/CONTROL_COLABORACION_Y_DECISIONES.md);
+- la [narrativa y continuidad de lectura](02_Metodos_Transversales/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md);
+- la [pausa](01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md);
+- la [seguridad](SECURITY.md);
+- para copiar un proyecto a otra carpeta, la [guía de traspasos](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/GUIA_USUARIO_TRASPASOS.md).

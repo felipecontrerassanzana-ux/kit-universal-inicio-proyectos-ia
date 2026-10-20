@@ -4,6 +4,10 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-10-20 · MK-068
+
+- Felipe aprobó la estructura del manual común. Versión 3.3.1 preparada para que la vea antes de integrarla.
+
 ## 2026-10-20 · DK-022
 
 - Felipe definió el alcance del kit, agentes con acceso a archivos, y pidió un manual común con guías para Claude Code, ChatGPT Codex y OpenCode: DK-022 y RK-32.
