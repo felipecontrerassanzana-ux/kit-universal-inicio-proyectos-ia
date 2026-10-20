@@ -1,38 +1,14 @@
 # Adaptador para Claude Code
 
-Recurso opcional. Reúne lo específico de Claude Code para trabajar con proyectos que siguen el kit: comandos para iniciar, adoptar, recibir, revisar, retomar, pausar, reactivar, preparar informes y cerrar sesión, y un bloqueo técnico de escritura para proyectos pausados. Las reglas siguen estando en el núcleo; aquí no hay reglas nuevas.
+Recurso opcional. Reúne lo específico de Claude Code para trabajar con proyectos que siguen el kit: los niveles de modelo, un bloqueo técnico de escritura para proyectos pausados, accesos directos por proyecto y el cálculo de horas. Los comandos y su instalador, comunes a las tres aplicaciones, están en [Comandos del kit](../Comandos_del_kit/README.md). Las reglas siguen estando en el núcleo; aquí no hay reglas nuevas.
 
 Cada proyecto lleva, como respaldo, un `CLAUDE.md` de una línea que importa `AGENTS.md`; los comandos lo proponen. El mecanismo de carga de instrucciones y ese archivo están descritos en el [perfil P-02](../PERFILES_DE_APLICACION.md).
 
 ## Comandos
 
-| Comando | Cuándo usarlo | Qué hace |
-|---|---|---|
-| `/kit-iniciar [propósito]` | Carpeta de un proyecto nuevo | Aplica el iniciador 00: etapa 0 si falta propósito, diagnóstico sin escribir |
-| `/kit-adoptar [contexto]` | Proyecto existente que no sigue el kit, o sigue una versión anterior | Propone qué crear o ajustar sin mover nada y conservando sus reglas propias; escribe solo tras aceptación |
-| `/kit-recibir` | Proyecto que conducía otra aplicación | Inventario, lectura, informe de recepción y, tras aceptación, nota de sucesión. No adopta el kit |
-| `/kit-revisar [foco]` | Después de recibir un proyecto y antes de trabajarlo; en uno pausado, al retomarlo | Lee completo lo vigente, por partes, y deja una revisión escrita en el proyecto: cobertura, mapa, diferencias, riesgos y preguntas. No corrige |
-| `/kit-retomar [encargo]` | Inicio de una sesión en un proyecto ya recibido | Lee la línea de estado, la entrada y la memoria, compara con los archivos e informa. No levanta pausas: si encuentra una, sugiere `/kit-reactivar` |
-| `/kit-pausar [motivo]` | El responsable decide pausar | Pausa registrada como decisión, memoria y línea de estado al día y, si se acepta, bloqueo de escritura |
-| `/kit-reactivar [alcance]` | El responsable decide levantar una pausa | Registra la reactivación como decisión con su alcance, actualiza la memoria y la línea de estado y pide retirar a mano el bloqueo de escritura si lo hay |
-| `/kit-informe [destinatario y propósito]` | Hay que entregar un informe a alguien de fuera del trabajo: gerencia, dueño, cliente | Acuerda quién firma, quién lee y qué decisión busca; escribe con la variante de cierre, avance o propuesta; pasa la revisión de redacción en cada versión, genera y revisa el PDF, y registra las exclusiones como decisiones |
-| `/kit-cierre` | Fin de una sesión de trabajo | Actualiza la memoria persistente, anota la sesión en la bitácora y propone o hace el commit |
+Los comandos `/kit-…` y su instalador son comunes a las tres aplicaciones y viven en [Comandos del kit](../Comandos_del_kit/README.md): iniciar, adoptar, recibir, revisar, retomar, pausar, reactivar, preparar informes y cerrar sesión. Cada uno dice al empezar qué nivel de modelo le conviene, solo si el de la sesión es de otro nivel. Los niveles, los modelos que les corresponden y cómo cambiar de uno a otro están en [MODELOS.md](MODELOS.md), el único archivo del kit con nombres de modelos.
 
-Cada comando dice al empezar qué nivel de modelo le conviene, solo si el de la sesión es de otro nivel, y pregunta si se cambia; al terminar sugiere el del paso siguiente. Los niveles, los modelos que les corresponden y cómo cambiar de uno a otro están en [MODELOS.md](MODELOS.md), el único archivo del kit con nombres de modelos.
-
-Ninguno se activa solo: se ejecutan únicamente cuando el usuario los escribe. Cada uno ocupa pocas líneas y lee del kit solo el documento que necesita, salvo `/kit-iniciar`, que aplica el iniciador 00 y con él la lectura del núcleo completo.
-
-## Instalación
-
-```text
-python instalar.py
-```
-
-Copia los comandos a la carpeta personal de skills de Claude Code (`~/.claude/skills/`), de modo que estén disponibles en cualquier proyecto del equipo, y escribe en ellos la ubicación real del kit. Opciones: `--simular` muestra lo que haría sin escribir; `--desinstalar` los retira; `--destino` y `--kit` cambian las carpetas.
-
-Los mismos comandos pueden instalarse para ChatGPT Codex y OpenCode con `python instalar.py --aplicacion codex` o `--aplicacion opencode`. Las dos aplicaciones leen la carpeta `~/.agents/skills/`, así que basta con una de las dos opciones. Ahí se instala una versión sin lo propio de Claude Code: sin `$ARGUMENTS`, con el nivel de modelo remitido al manual y con lo necesario para que no se ejecuten solos. Esa versión no se ha probado todavía en ninguna de las dos aplicaciones; su guía está en preparación.
-
-El instalador solo reemplaza o retira comandos que llevan la marca de este adaptador. Si ya existe una skill ajena con el mismo nombre, la deja intacta y lo informa. Si el kit se mueve a otra carpeta, hay que volver a ejecutarlo. Claude Code detecta los comandos nuevos sin reiniciar; si la carpeta de skills no existía al abrir la sesión, usar `/reload-skills`.
+Para instalarlos: `python ../Comandos_del_kit/instalar.py`.
 
 ## Bloqueo de escritura durante una pausa
 
@@ -101,4 +77,4 @@ En un proyecto real abierto con la extensión de VS Code 2.1.296, las reglas de 
 
 `tiempo_por_proyecto.py`: siete pruebas automáticas con registros sintéticos y una ejecución sobre los registros reales del equipo, cuyo resultado coincidió con las horas de inicio y fin conocidas de las conversaciones.
 
-Observado en sesiones interactivas sobre proyectos reales: `/kit-recibir`, `/kit-adoptar`, `/kit-retomar` y `/kit-revisar`. No observado: `/kit-iniciar`, `/kit-pausar`, `/kit-reactivar`, `/kit-informe` y `/kit-cierre`. El instalador tiene seis pruebas automáticas en `pruebas/`, incluida la comprobación de que todas las rutas escritas en los comandos existen.
+Qué comandos se observaron y cuáles no, y las pruebas del instalador, están en [Comandos del kit](../Comandos_del_kit/README.md#comprobado-y-no-comprobado).

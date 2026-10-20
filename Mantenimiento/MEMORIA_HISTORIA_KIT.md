@@ -4,6 +4,10 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-10-20 · MK-072
+
+- Etapa 1 del instalador: los comandos y `instalar.py` pasaron a `Adaptadores/Comandos_del_kit/`; cada comando instalado lleva la versión del kit; `--versiones` y `--retirar-obsoletos` (RK-17 cerrada). Comandos reinstalados en Claude Code.
+
 ## 2026-10-20 · Revisión de los registros
 
 - A pedido de Felipe se revisó que todo quedara registrado. Se actualizaron el título del estado vigente, la versión recomendada para los proyectos, lo no observado, los comandos instalados y la adopción propia; se añadió la entrada de MK-065 que faltaba en el registro de mejoras y se actualizó RK-28.

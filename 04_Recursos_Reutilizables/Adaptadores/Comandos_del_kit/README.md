@@ -1,0 +1,44 @@
+# Comandos del kit
+
+Recurso opcional, común a Claude Code, ChatGPT Codex y OpenCode. Reúne los comandos que llevan el método a la práctica y el instalador que los pone en cada aplicación. Las reglas siguen estando en el núcleo; aquí no hay reglas nuevas.
+
+Lo que solo vale para Claude Code, como el bloqueo de escritura para proyectos pausados, los accesos directos y el cálculo de horas, está en el [adaptador de Claude Code](../Claude_Code/README.md).
+
+## Comandos
+
+| Comando | Cuándo usarlo | Qué hace |
+|---|---|---|
+| `/kit-iniciar [propósito]` | Carpeta de un proyecto nuevo | Aplica el iniciador 00: etapa 0 si falta propósito, diagnóstico sin escribir |
+| `/kit-adoptar [contexto]` | Proyecto existente que no sigue el kit, o sigue una versión anterior | Propone qué crear o ajustar sin mover nada y conservando sus reglas propias; escribe solo tras aceptación |
+| `/kit-recibir` | Proyecto que conducía otra aplicación | Inventario, lectura, informe de recepción y, tras aceptación, nota de sucesión. No adopta el kit |
+| `/kit-revisar [foco]` | Después de recibir un proyecto y antes de trabajarlo; en uno pausado, al retomarlo | Lee completo lo vigente, por partes, y deja una revisión escrita en el proyecto: cobertura, mapa, diferencias, riesgos y preguntas. No corrige |
+| `/kit-retomar [encargo]` | Inicio de una sesión en un proyecto ya recibido | Lee la línea de estado, la entrada y la memoria, compara con los archivos e informa. No levanta pausas: si encuentra una, sugiere `/kit-reactivar` |
+| `/kit-pausar [motivo]` | El responsable decide pausar | Pausa registrada como decisión, memoria y línea de estado al día y, si se acepta, bloqueo de escritura |
+| `/kit-reactivar [alcance]` | El responsable decide levantar una pausa | Registra la reactivación como decisión con su alcance, actualiza la memoria y la línea de estado y pide retirar a mano el bloqueo de escritura si lo hay |
+| `/kit-informe [destinatario y propósito]` | Hay que entregar un informe a alguien de fuera del trabajo: gerencia, dueño, cliente | Acuerda quién firma, quién lee y qué decisión busca; escribe con la variante de cierre, avance o propuesta; pasa la revisión de redacción en cada versión, genera y revisa el PDF, y registra las exclusiones como decisiones |
+| `/kit-cierre` | Fin de una sesión de trabajo | Actualiza la memoria persistente, anota la sesión en la bitácora y propone o hace el commit |
+
+Cada comando dice al empezar qué nivel de modelo le conviene, solo si el de la sesión es de otro nivel, y pregunta si se cambia; al terminar sugiere el del paso siguiente. Los niveles, los modelos que les corresponden y cómo cambiar de uno a otro están en [MODELOS.md](../Claude_Code/MODELOS.md), el único archivo del kit con nombres de modelos.
+
+Ninguno se activa solo: se ejecutan únicamente cuando el usuario los escribe. Cada uno ocupa pocas líneas y lee del kit solo el documento que necesita, salvo `/kit-iniciar`, que aplica el iniciador 00 y con él la lectura del núcleo completo.
+
+## Instalación
+
+```text
+python instalar.py
+```
+
+Copia los comandos a la carpeta personal de skills de Claude Code (`~/.claude/skills/`), de modo que estén disponibles en cualquier proyecto del equipo, y escribe en ellos la ubicación real del kit y la versión del kit de la que vienen. Opciones: `--simular` muestra lo que haría sin escribir; `--desinstalar` los retira; `--destino` y `--kit` cambian las carpetas.
+
+Los mismos comandos pueden instalarse para ChatGPT Codex y OpenCode con `python instalar.py --aplicacion codex` o `--aplicacion opencode`. Las dos aplicaciones leen la carpeta `~/.agents/skills/`, así que basta con una de las dos opciones. Ahí se instala una versión sin lo propio de Claude Code: sin `$ARGUMENTS`, con el nivel de modelo remitido al manual y con lo necesario para que no se ejecuten solos. Esa versión no se ha probado todavía en ninguna de las dos aplicaciones; su guía está en preparación.
+
+Para mantenerlos:
+
+- `python instalar.py --versiones` lista la versión de cada comando instalado frente a la del kit, y avisa de los que quedaron atrás.
+- `python instalar.py --retirar-obsoletos` retira los comandos instalados con la marca del kit cuyo nombre ya no está en él. Con `--simular` solo los muestra.
+
+El instalador solo reemplaza o retira comandos que llevan la marca de este adaptador. Si ya existe una skill ajena con el mismo nombre, la deja intacta y lo informa. Si el kit se mueve a otra carpeta, hay que volver a ejecutarlo. Claude Code detecta los comandos nuevos sin reiniciar; si la carpeta de skills no existía al abrir la sesión, usar `/reload-skills`.
+
+## Comprobado y no comprobado
+
+El instalador tiene diecinueve pruebas automáticas en `pruebas/`, incluida la comprobación de que todas las rutas escritas en los comandos existen, la de que cada comando instalado lleva la versión del kit y la del retiro de obsoletos. Los comandos se observaron en sesiones interactivas sobre proyectos reales con Claude Code: `/kit-recibir`, `/kit-adoptar`, `/kit-retomar` y `/kit-revisar`. No observados: `/kit-iniciar`, `/kit-pausar`, `/kit-reactivar`, `/kit-informe` y `/kit-cierre`, ni ninguno en ChatGPT Codex u OpenCode.

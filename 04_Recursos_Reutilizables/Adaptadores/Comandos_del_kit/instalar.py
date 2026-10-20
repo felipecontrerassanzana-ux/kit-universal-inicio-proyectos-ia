@@ -4,6 +4,10 @@ Copia cada carpeta de skills/ a la carpeta de skills del usuario y sustituye
 el marcador {{RUTA_DEL_KIT}} por la ubicación real de este kit. Solo reemplaza
 skills que llevan la marca de este adaptador; cualquier otra se deja intacta.
 
+Escribe en cada comando instalado la versión del kit de la que viene, para saber
+cuáles quedaron atrás. Con --versiones las lista; con --retirar-obsoletos retira
+los comandos instalados con la marca del kit que el kit ya no tiene.
+
 Para Claude Code instala el texto tal cual en ~/.claude/skills/. Para ChatGPT
 Codex y OpenCode, que leen ~/.agents/skills/, instala una versión sin lo propio
 de Claude Code, con agents/openai.yaml para que Codex no ejecute el comando por
@@ -21,10 +25,12 @@ import sys
 from pathlib import Path
 
 MARCA = "<!-- kit-universal:adaptador-claude-code -->"
+MARCA_VERSION = "<!-- kit-universal:version "
+VERSION_EN_README = re.compile(r"Versión metodológica: (\d+\.\d+\.\d+)")
 MARCADOR_RUTA = "{{RUTA_DEL_KIT}}"
 AQUI = Path(__file__).resolve().parent
 ORIGEN = AQUI / "skills"
-# instalar.py vive en <kit>/04_Recursos_Reutilizables/Adaptadores/Claude_Code/
+# instalar.py vive en <kit>/04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/
 RAIZ_KIT = AQUI.parents[2]
 
 APLICACIONES = {
@@ -71,6 +77,22 @@ def es_del_kit(archivo: Path) -> bool:
     return archivo.is_file() and MARCA in archivo.read_text(encoding="utf-8", errors="replace")
 
 
+def version_del_kit(kit: Path) -> str:
+    """Versión que declara el README del kit, o «desconocida» si no se puede leer."""
+    try:
+        encontrada = VERSION_EN_README.search((kit / "README.md").read_text(encoding="utf-8"))
+    except OSError:
+        return "desconocida"
+    return encontrada.group(1) if encontrada else "desconocida"
+
+
+def version_instalada(archivo: Path) -> str | None:
+    """Versión escrita en un comando instalado; None si no la lleva (instalado con una versión anterior del instalador)."""
+    texto = archivo.read_text(encoding="utf-8", errors="replace")
+    encontrada = re.search(re.escape(MARCA_VERSION) + r"([^ >]+) -->", texto)
+    return encontrada.group(1) if encontrada else None
+
+
 def neutralizar(texto: str) -> str:
     """Quita del texto de un comando lo que solo funciona en Claude Code."""
     inicio = texto.index("---\n") + 4
@@ -91,15 +113,17 @@ def neutralizar(texto: str) -> str:
     return "---\n" + cabecera_texto + "\n" + METADATOS_OPENCODE + "---\n" + cuerpo
 
 
-def contenido_para(carpeta: Path, aplicacion: str, ruta_kit: str) -> str:
+def contenido_para(carpeta: Path, aplicacion: str, ruta_kit: str, version: str) -> str:
     texto = (carpeta / "SKILL.md").read_text(encoding="utf-8")
     if aplicacion != "claude-code":
         texto = neutralizar(texto)
+    texto = texto.replace(MARCA, MARCA + "\n" + MARCA_VERSION + version + " -->", 1)
     return texto.replace(MARCADOR_RUTA, ruta_kit)
 
 
 def instalar(destino: Path, kit: Path, aplicacion: str, simular: bool) -> int:
     ruta_kit = kit.as_posix()
+    version = version_del_kit(kit)
     conflictos = 0
     for carpeta in skills_del_kit():
         objetivo = destino / carpeta.name / "SKILL.md"
@@ -107,7 +131,7 @@ def instalar(destino: Path, kit: Path, aplicacion: str, simular: bool) -> int:
             print(f"OMITIDO  {carpeta.name}: ya existe una skill con ese nombre que no es de este kit.")
             conflictos += 1
             continue
-        contenido = contenido_para(carpeta, aplicacion, ruta_kit)
+        contenido = contenido_para(carpeta, aplicacion, ruta_kit, version)
         accion = "actualizado" if objetivo.exists() else "instalado"
         if not simular:
             objetivo.parent.mkdir(parents=True, exist_ok=True)
@@ -117,10 +141,22 @@ def instalar(destino: Path, kit: Path, aplicacion: str, simular: bool) -> int:
                 yaml.parent.mkdir(exist_ok=True)
                 yaml.write_text(OPENAI_YAML, encoding="utf-8", newline="\n")
         print(f"{'simulado' if simular else accion:<11}/{carpeta.name}  ->  {objetivo}")
-    print(f"Aplicación: {aplicacion}. Kit referenciado: {ruta_kit}")
+    print(f"Aplicación: {aplicacion}. Kit referenciado: {ruta_kit} (versión {version})")
     if not simular:
         print("Si mueve el kit a otra carpeta, vuelva a ejecutar este instalador.")
     return 1 if conflictos else 0
+
+
+def retirar(objetivo: Path) -> None:
+    """Borra un comando instalado y, si quedan vacíos, los archivos y carpetas que el instalador le puso."""
+    objetivo.unlink()
+    yaml = objetivo.parent / "agents" / "openai.yaml"
+    if yaml.is_file() and yaml.read_text(encoding="utf-8") == OPENAI_YAML:
+        yaml.unlink()
+        if not any(yaml.parent.iterdir()):
+            yaml.parent.rmdir()
+    if not any(objetivo.parent.iterdir()):
+        objetivo.parent.rmdir()
 
 
 def desinstalar(destino: Path, simular: bool) -> int:
@@ -132,15 +168,45 @@ def desinstalar(destino: Path, simular: bool) -> int:
             print(f"OMITIDO  {carpeta.name}: no es de este kit.")
             continue
         if not simular:
-            objetivo.unlink()
-            yaml = objetivo.parent / "agents" / "openai.yaml"
-            if yaml.is_file() and yaml.read_text(encoding="utf-8") == OPENAI_YAML:
-                yaml.unlink()
-                if not any(yaml.parent.iterdir()):
-                    yaml.parent.rmdir()
-            if not any(objetivo.parent.iterdir()):
-                objetivo.parent.rmdir()
+            retirar(objetivo)
         print(f"{'simulado' if simular else 'retirado':<11}/{carpeta.name}")
+    return 0
+
+
+def retirar_obsoletos(destino: Path, simular: bool) -> int:
+    """Retira los comandos con la marca del kit cuyo nombre ya no está en el kit."""
+    vigentes = {p.name for p in skills_del_kit()}
+    retirados = 0
+    if destino.is_dir():
+        for carpeta in sorted(p for p in destino.iterdir() if p.is_dir() and p.name not in vigentes):
+            objetivo = carpeta / "SKILL.md"
+            if not es_del_kit(objetivo):
+                continue
+            if not simular:
+                retirar(objetivo)
+            print(f"{'simulado' if simular else 'retirado':<11}/{carpeta.name}  (ya no está en el kit)")
+            retirados += 1
+    if not retirados:
+        print("No hay comandos obsoletos.")
+    return 0
+
+
+def versiones(destino: Path, kit: Path) -> int:
+    """Lista la versión de cada comando instalado y avisa de los que quedaron atrás."""
+    actual = version_del_kit(kit)
+    atrasados = 0
+    encontrados = 0
+    for carpeta in skills_del_kit():
+        objetivo = destino / carpeta.name / "SKILL.md"
+        if not es_del_kit(objetivo):
+            continue
+        encontrados += 1
+        instalada = version_instalada(objetivo) or "sin versión"
+        atrasados += instalada != actual
+        print(f"{carpeta.name:<14}{instalada}")
+    print(f"Versión del kit: {actual}. Comandos instalados: {encontrados}.")
+    if atrasados:
+        print(f"{atrasados} no coinciden con el kit: vuelva a ejecutar el instalador.")
     return 0
 
 
@@ -153,6 +219,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--kit", default=str(RAIZ_KIT), help="Raíz del kit que los comandos deben referenciar.")
     parser.add_argument("--simular", action="store_true", help="Muestra lo que haría sin escribir.")
     parser.add_argument("--desinstalar", action="store_true", help="Retira los comandos instalados por este kit.")
+    parser.add_argument("--retirar-obsoletos", action="store_true",
+                        help="Retira los comandos instalados con la marca del kit que el kit ya no tiene.")
+    parser.add_argument("--versiones", action="store_true",
+                        help="Lista la versión de cada comando instalado frente a la del kit.")
     args = parser.parse_args(argv)
 
     for flujo in (sys.stdout, sys.stderr):
@@ -165,10 +235,14 @@ def main(argv: list[str] | None = None) -> int:
     destino = Path(args.destino or APLICACIONES[args.aplicacion]).expanduser().resolve()
     if args.desinstalar:
         return desinstalar(destino, args.simular)
+    if args.retirar_obsoletos:
+        return retirar_obsoletos(destino, args.simular)
     kit = Path(args.kit).expanduser().resolve()
     if not (kit / "00_INICIADOR_PARA_ORQUESTADOR.md").is_file():
         print(f"Error: {kit} no parece la raíz del kit.", file=sys.stderr)
         return 2
+    if args.versiones:
+        return versiones(destino, kit)
     return instalar(destino, kit, args.aplicacion, args.simular)
 
 

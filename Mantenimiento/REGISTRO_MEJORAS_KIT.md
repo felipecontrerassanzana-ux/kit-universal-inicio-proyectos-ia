@@ -1002,6 +1002,14 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-072 — instalador, etapa 1: comandos comunes, versión escrita y retiro de obsoletos · 2026-10-20
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Los comandos y su instalador estaban dentro del adaptador de Claude Code, aunque sirven a tres aplicaciones; un comando instalado no decía de qué versión del kit venía; los comandos que el kit dejaba de tener seguían instalados (RK-17) | DK-023 y DK-024; diseño del instalador, etapa 1 | Ubicación, trazabilidad de la versión instalada y limpieza | `skills/`, `instalar.py` y su prueba pasan a `Adaptadores/Comandos_del_kit/`, con README propio; cada comando instalado lleva `<!-- kit-universal:version X -->`, leída del README del kit; opciones `--versiones` y `--retirar-obsoletos`; el adaptador de Claude Code conserva solo lo propio de esa aplicación | Comandos del kit, adaptador de Claude Code, README del kit y de recursos, manual, perfiles, reglas del mantenimiento, CONTRIBUTING, borrador de guías |
+
+Por indicación de Felipe: construir la etapa 1 del instalador. Comprobación: 19 pruebas del instalador y 7 del cálculo de horas, con las advertencias de Python como errores; comandos reinstalados en Claude Code y `--versiones` coincide con 3.3.2; enlaces locales de todos los `.md` sin rotos. Límites: ChatGPT Codex y OpenCode siguen sin probarse; los comandos instalados antes de esta etapa figuran «sin versión» hasta reinstalarlos; los registros históricos conservan las rutas anteriores.
+
 ## MK-065 — adopciones registradas como casos · 2026-10-18
 
 Entrada añadida el 2026-10-20: al revisar los registros se vio que MK-065 tenía su línea en el changelog, pero no su entrada aquí.
