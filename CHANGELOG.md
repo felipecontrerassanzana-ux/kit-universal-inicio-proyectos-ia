@@ -1,5 +1,22 @@
 # Cambios del kit
 
+## 2026-10-20 — v3.3.0 — convención de nombres de archivos y carpetas
+
+Por qué MENOR. Según la regla de numeración de CONTRIBUTING, se agrega una regla al bloque del núcleo sin obligar a reorganizar un proyecto.
+
+Qué cambia.
+
+- Componente 03: el nombre de lo que se crea depende de quién lo usa. Los archivos que el kit lee por nombre conservan el suyo; código, web y datos de herramientas van sin espacios, tildes ni ñ; carpetas y documentos de trabajo, en español, sin espacios, con tildes y ñ; entregables para personas, con nombre natural y fecha.
+- El árbol de ejemplo del componente 03 y de los módulos queda en español y cumple la convención: `Documentos/02_Diseño/`, `Entregables/`. Antes mezclaba cinco estilos. La bandeja de aportes pasa a `Documentos/00_Aportes_del_usuario/`.
+- Bloque de reglas y plantilla breve: una línea con la convención.
+- Plantilla 12 y `/kit-informe`: el entregable final lleva nombre natural con fecha.
+
+Qué se conserva. Todo lo de 3.2.0. Los nombres que el kit lee por nombre exacto no cambian.
+
+Qué hace un proyecto que la adopta. Actualizar su bloque de reglas o su plantilla breve. No renombra nada de lo existente: la convención rige para lo que se cree desde la adopción.
+
+Cómo se comprobó y límites. Observación del responsable en el caso C-12: nombres con guion bajo y mayúsculas en todo, incluido un entregable para la gerencia; el árbol del kit enseñaba esa mezcla. Se probaron tildes, ñ y espacios en Git, en el generador de PDF con Chrome y en ZIP con Windows PowerShell 5.1, PowerShell 7 y Python. No se probaron FTP, clientes de correo ni equipos Mac. Autoría: Claude, por indicación humana.
+
 ## 2026-10-18 — MK-066 · pertinencia de cada sección en informes a terceros, sin cambio metodológico
 
 Detalle en el [registro de mejoras, MK-066](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-066--pertinencia-de-cada-sección-en-informes-a-terceros--2026-10-18).

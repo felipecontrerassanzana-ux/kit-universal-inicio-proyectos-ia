@@ -62,22 +62,22 @@ Aplicar primero el [recorrido común de organización](../../01_Inicio_Universal
 Antes de crear carpetas, aplicar la [estructura base e integración de módulos](../../01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md). Este árbol muestra ubicaciones candidatas dentro de un único proyecto, no otro expediente completo. Reutilizar rutas existentes mediante un mapa de equivalencias; crear solo espacios que recibirán resultados del trabajo autorizado.
 
 ```text
-docs/
-├── 00-contexto/fuentes/                 observaciones y antecedentes autorizados
-├── 01-requisitos/procesos/              alcance, actores y condiciones
-├── 03-arquitectura/procesos/            mapas actuales y propuestos
-├── 04-operacion/procesos/               procedimientos y excepciones
-└── 07-evidencias/procesos/              recorridos y validaciones
-deliverables/                           procedimientos o mapas aprobados
+Documentos/
+├── 00_Contexto/Fuentes/                 observaciones y antecedentes autorizados
+├── 01_Requisitos/Procesos/              alcance, actores y condiciones
+├── 03_Arquitectura/Procesos/            mapas actuales y propuestos
+├── 04_Operación/Procesos/               procedimientos y excepciones
+└── 07_Evidencias/Procesos/              recorridos y validaciones
+Entregables/                            procedimientos o mapas aprobados
 ```
 
 | Resultado | Ubicación candidata | Cuándo crear / control |
 |---|---|---|
-| Levantamiento y actores | Fuentes compartidas y `docs/01-requisitos/procesos/` | No guardar información sensible sin controles |
-| Mapas actuales/propuestos | `docs/03-arquitectura/procesos/` | Distinguir observación de hipótesis |
-| Procedimiento operativo | `docs/04-operacion/procesos/` | Crear cuando se formule uso y responsabilidades |
-| Casos recorridos y validación | `docs/07-evidencias/procesos/` | Registrar entradas, excepciones y resultado |
-| Mapas/procedimientos aprobados | `deliverables/` | Enlazar el registro de decisión común |
+| Levantamiento y actores | Fuentes compartidas y `Documentos/01_Requisitos/Procesos/` | No guardar información sensible sin controles |
+| Mapas actuales/propuestos | `Documentos/03_Arquitectura/Procesos/` | Distinguir observación de hipótesis |
+| Procedimiento operativo | `Documentos/04_Operación/Procesos/` | Crear cuando se formule uso y responsabilidades |
+| Casos recorridos y validación | `Documentos/07_Evidencias/Procesos/` | Registrar entradas, excepciones y resultado |
+| Mapas/procedimientos aprobados | `Entregables/` | Enlazar el registro de decisión común |
 
 Un proceso descrito en un informe mantiene un modelo fuente único. Si se automatiza, el código y sus pruebas pertenecen a las ubicaciones técnicas del proyecto; no crear una segunda memoria ni tratar el mapa como implementación.
 

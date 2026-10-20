@@ -4,6 +4,10 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-10-20 · MK-067
+
+- Convención de nombres, DK-021. Versión 3.3.0 preparada para que Felipe la vea antes de integrarla.
+
 ## 2026-10-18 · MK-066
 
 - Tercer seguimiento del caso C-12: pertinencia de cada sección en informes a terceros, aprobado por Felipe en DK-020. Sin cambio de versión.

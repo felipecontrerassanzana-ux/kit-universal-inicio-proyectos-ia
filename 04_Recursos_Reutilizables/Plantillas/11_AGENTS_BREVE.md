@@ -72,5 +72,6 @@ Responsable humano: [RESPONSABLE HUMANO DEL PROYECTO].
 - No guardar contraseñas, tokens ni secretos en archivos ordinarios. No copiar datos personales o sensibles fuera del alcance autorizado.
 - Usar datos sintéticos en pruebas y demostraciones por defecto.
 - Mantener un único esquema de carpetas propio del proyecto y revisarlo cuando crezca; no crear un expediente por módulo.
+- Nombres según quién los usa: los archivos que el kit lee por nombre conservan el suyo; código, web y datos de herramientas, sin espacios, tildes ni ñ; carpetas y documentos de trabajo, en español, sin espacios, con tildes y ñ; entregables, con nombre natural y fecha. Sin renombrar lo existente.
 - Mantener separados código, configuración, datos, registros, temporales y respaldos.
 ```

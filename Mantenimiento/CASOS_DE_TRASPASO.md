@@ -264,6 +264,8 @@ Seguimiento del 2026-10-18: el responsable trajo una segunda tanda de nueve obse
 
 Tercer seguimiento, del 2026-10-18: el informe a la gerencia, ya revisado y dado por cerrado, traía en sus riesgos una lista de medidas técnicas que la gerencia no decide ni ejecuta. El responsable lo detectó después de la entrega; la sección quedó en un párrafo con el riesgo, quién se encarga y la solución de fondo, y las medidas pasaron al plan de intervención. El responsable señaló que debió resolverse en la primera versión. Cambios en el kit: MK-066, sin cambio de versión.
 
+Cuarto seguimiento, del 2026-10-20: el responsable observó que los nombres de archivos y carpetas usaban guion bajo y mayúsculas en todo, incluido un entregable para la gerencia. El árbol de ejemplo del kit mezclaba cinco estilos. Cambios en el kit: versión 3.3.0.
+
 ## C-13 a C-15 · adopciones de la 3.0.0 y la 3.1.0
 
 Anotadas el 2026-10-18 desde el mantenimiento, contrastando en solo lectura la memoria de cada proyecto; las sesiones ocurrieron en sus ventanas y el mantenimiento no las observó. Web Tecno adoptó la 3.0.0 el 2026-10-17, decisión WEB-D-043, junto con su reactivación, WEB-D-044. Web Tu Punto de Inicio adoptó la 3.0.0 el mismo día, decisión D-056, y su memoria la declara en su estado vigente. La limpieza web, recibida con la 3.0.0, declara la 3.1.0. Las tres son las primeras adopciones de la 3.0.0 en proyectos usuarios; su detalle, qué se adoptó y qué no, vive en cada proyecto y no se revisó aquí.
