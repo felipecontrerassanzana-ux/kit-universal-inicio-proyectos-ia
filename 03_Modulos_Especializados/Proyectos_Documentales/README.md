@@ -29,21 +29,21 @@ Aplicar primero el [recorrido común de organización](../../01_Inicio_Universal
 Antes de crear carpetas, aplicar la [estructura base e integración de módulos](../../01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md). Este árbol muestra ubicaciones candidatas dentro de un único proyecto, no otro expediente completo. Reutilizar rutas existentes mediante un mapa de equivalencias; crear solo espacios que recibirán resultados del trabajo autorizado.
 
 ```text
-docs/
-├── 00-contexto/fuentes/                 originales e inventario compartidos
-├── 02-diseno/documentos/                índice, borradores y capítulos
-└── 07-evidencias/documental/            revisiones de contenido y presentación
+Documentos/
+├── 00 Contexto/Fuentes/                 originales e inventario compartidos
+├── 02 Diseño/Documentos/                índice, borradores y capítulos
+└── 07 Evidencias/Documental/            revisiones de contenido y presentación
 temp/renders/                           vistas temporales regenerables
-deliverables/                           documentos aprobados e índice de entrega
+Entregables/                            documentos aprobados e índice de entrega
 ```
 
 | Resultado | Ubicación candidata | Cuándo crear / control |
 |---|---|---|
-| Índice argumental y borradores | `docs/02-diseno/documentos/` | Crear cuando se redacte; separar estados en cabecera |
+| Índice argumental y borradores | `Documentos/02 Diseño/Documentos/` | Crear cuando se redacte; separar estados en cabecera |
 | Fuentes, citas y anexos de soporte | Ubicación compartida de fuentes y referencias desde el borrador | Preservar original y evitar copias por capítulo |
-| Revisiones editorial/visual | `docs/07-evidencias/documental/` | Registrar método, fecha, versión y límites |
+| Revisiones editorial/visual | `Documentos/07 Evidencias/Documental/` | Registrar método, fecha, versión y límites |
 | Renders de trabajo | `temp/renders/` | Solo al generar vistas; no confundir con evidencia a conservar |
-| Entregables aprobados | `deliverables/` | Solo con estado de aprobación identificado |
+| Entregables aprobados | `Entregables/` | Solo con estado de aprobación identificado |
 
 Si el informe contiene evaluación, flujos o arquitectura web, enlazar sus registros del módulo correspondiente; no reproducirlos como fuentes independientes. Conservar como evidencia las capturas necesarias antes de limpiar renders temporales.
 

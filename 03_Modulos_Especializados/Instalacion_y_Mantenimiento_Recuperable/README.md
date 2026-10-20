@@ -149,11 +149,11 @@ Aplicar primero el [recorrido común de organización](../../01_Inicio_Universal
 Antes de crear carpetas, aplicar la [estructura base e integración de módulos](../../01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md). Este árbol muestra ubicaciones candidatas dentro de un único proyecto, no otro expediente completo. Reutilizar rutas existentes mediante un mapa de equivalencias; crear solo espacios que recibirán resultados del trabajo autorizado.
 
 ```text
-docs/
-├── 01-requisitos/sistema/               alcance y requisitos operativos
-├── 03-arquitectura/sistema/             contratos, dependencias y plan
-├── 04-operacion/sistema/                instalación, diagnóstico y reversión
-└── 07-evidencias/sistema/               resultados y evidencia seleccionada
+Documentos/
+├── 01 Requisitos/Sistema/               alcance y requisitos operativos
+├── 03 Arquitectura/Sistema/             contratos, dependencias y plan
+├── 04 Operación/Sistema/                instalación, diagnóstico y reversión
+└── 07 Evidencias/Sistema/               resultados y evidencia seleccionada
 scripts/                                operaciones y verificadores mantenibles
 config/                                 configuración sin secretos
 schemas/                                contratos y esquemas si se necesitan
@@ -162,19 +162,19 @@ data/state/                             estado durable y checkpoints
 data/backups/                           respaldos controlados
 logs/                                   registros operativos
 temp/                                   temporales regenerables
-deliverables/                           documentación/paquete aprobado
+Entregables/                            documentación/paquete aprobado
 ```
 
 | Resultado | Ubicación candidata | Cuándo crear / control |
 |---|---|---|
-| Inventario, contratos y plan | `docs/01-requisitos/sistema/` y `docs/03-arquitectura/sistema/` | Separar observado y esperado |
+| Inventario, contratos y plan | `Documentos/01 Requisitos/Sistema/` y `Documentos/03 Arquitectura/Sistema/` | Separar observado y esperado |
 | Operaciones y verificadores | `scripts/` o estructura técnica existente | Solo si implementación autorizada |
 | Configuración y esquemas | `config/` y `schemas/` | Crear solo cuando existan; sin secretos |
 | Pruebas y fixtures | `tests/` | Datos sintéticos; no guardar resultados como prueba fuente |
 | Estado y checkpoints | `data/state/` o ruta operativa definida | Ubicación durable con permisos; nunca solo `temp/` |
-| Logs y evidencia | `logs/` y `docs/07-evidencias/sistema/` | Enlazar o preservar la evidencia necesaria; sanear secretos |
+| Logs y evidencia | `logs/` y `Documentos/07 Evidencias/Sistema/` | Enlazar o preservar la evidencia necesaria; sanear secretos |
 | Respaldos y temporales | `data/backups/` y `temp/` | Distinguir retención y carácter regenerable |
-| Entrega aprobada | `deliverables/` | Documentar versión, límites y operación |
+| Entrega aprobada | `Entregables/` | Documentar versión, límites y operación |
 
 Estas rutas describen el expediente y desarrollo; la instalación real puede requerir ubicaciones fuera del proyecto, que deben declararse y autorizarse por separado. No intervenir recursos existentes para ajustarlos al ejemplo. Si se adapta código del kit, conservar su versión, atribuciones y pruebas; no modificar la biblioteca maestra.
 

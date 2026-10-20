@@ -960,3 +960,11 @@ Por indicación de Felipe: DK-019. La estructura se extrajo en solo lectura de d
 | Un informe a una gerencia, ya revisado y entregado, traía una lista de medidas técnicas que el lector no decide ni ejecuta | Narrativa: una idea por sección; revisión observable: función de cada sección | Nada decía qué hacer con lo que el lector no decide; la plantilla definía los riesgos como «qué lo reduciría», y el comando no revisaba la estructura antes del primer borrador | Punto de pertinencia en el método y pregunta en el control de redacción, ambos en la primera versión; riesgos en la plantilla como riesgo, responsable y solución de fondo; paso en el comando | Narrativa, plantilla 12, `/kit-informe` |
 
 Origen: caso C-12, tercer seguimiento. Por indicación de Felipe: DK-020. Un solo caso y un solo tipo de informe, el cierre de un incidente para una gerencia no técnica; no se probó en otros. Nada propio del caso se copió al kit. Sin cambio de versión: el método, una plantilla opcional y un comando no son reglas del núcleo. Comprobación: enlaces locales e instalación del comando.
+
+## MK-067 — versión 3.3.0: convención de nombres de archivos y carpetas · 2026-10-20
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Los proyectos nombran todo con guion bajo y mayúsculas, incluso lo que leen personas; un entregable salió así | Componente 03: nombres descriptivos y consistentes | Sin criterio, y un árbol de ejemplo con cinco estilos que la IA copia | Nombres naturales con espacios, tildes y ñ por defecto, técnicos sin ellos donde rompen algo; árbol que la cumple; línea en el bloque; rutas entre comillas en los comandos | 03, 05, plantillas 11 y 12, comandos, módulos, README |
+
+Origen: observación del responsable en el caso C-12. Decisión: DK-021. Comprobación: inventario, revisión de redacción y generador de PDF con rutas y nombres con espacios; enlaces locales; pruebas del instalador y de las herramientas. Límite: un solo proyecto; no se probaron FTP, correo ni Mac; los scripts de PowerShell del núcleo recuperable no se revisaron con espacios; no se observó aún la IA escribiendo enlaces con ángulos.

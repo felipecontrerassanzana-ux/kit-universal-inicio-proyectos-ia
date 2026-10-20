@@ -86,25 +86,25 @@ Aplicar primero el [recorrido común de organización](../../01_Inicio_Universal
 Antes de crear carpetas, aplicar la [estructura base e integración de módulos](../../01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md). Este árbol muestra ubicaciones candidatas dentro de un único proyecto, no otro expediente completo. Reutilizar rutas existentes mediante un mapa de equivalencias; crear solo espacios que recibirán resultados del trabajo autorizado.
 
 ```text
-docs/
-├── 00-contexto/fuentes/                 documentación y ofertas autorizadas
-├── 01-requisitos/evaluacion/            necesidades y criterios vigentes
-├── 02-diseno/evaluacion/                alternativas y comparación
-├── 03-arquitectura/soluciones/          configuraciones y operación
-└── 07-evidencias/evaluacion/            verificaciones y conciliación
+Documentos/
+├── 00 Contexto/Fuentes/                 documentación y ofertas autorizadas
+├── 01 Requisitos/Evaluación/            necesidades y criterios vigentes
+├── 02 Diseño/Evaluación/                alternativas y comparación
+├── 03 Arquitectura/Soluciones/          configuraciones y operación
+└── 07 Evidencias/Evaluación/            verificaciones y conciliación
 data/input/                             cotizaciones/datos locales según controles
 data/output/presupuestos/               planilla fuente de costos
-deliverables/                          informes y presupuestos aprobados
+Entregables/                           informes y presupuestos aprobados
 ```
 
 | Resultado | Ubicación candidata | Cuándo crear / control |
 |---|---|---|
-| Requisitos y fichas de producto | `docs/01-requisitos/evaluacion/` y fuentes compartidas | Referenciar fuente y vigencia |
-| Comparación y recomendación | `docs/02-diseno/evaluacion/` | Usar criterios comunes y estados claros |
-| Configuración y diagramas | `docs/03-arquitectura/soluciones/` | Registro único por alternativa |
+| Requisitos y fichas de producto | `Documentos/01 Requisitos/Evaluación/` y fuentes compartidas | Referenciar fuente y vigencia |
+| Comparación y recomendación | `Documentos/02 Diseño/Evaluación/` | Usar criterios comunes y estados claros |
+| Configuración y diagramas | `Documentos/03 Arquitectura/Soluciones/` | Registro único por alternativa |
 | Presupuesto fuente | `data/output/presupuestos/` o ubicación documental equivalente | Elegir una ubicación única; controlar sensibilidad |
-| Conciliación y comprobaciones | `docs/07-evidencias/evaluacion/` | Relacionar requisito, componente, costo y aceptación |
-| Informe y presupuesto aprobados | `deliverables/` | Mantener corte compatible y referencia a la fuente |
+| Conciliación y comprobaciones | `Documentos/07 Evidencias/Evaluación/` | Relacionar requisito, componente, costo y aceptación |
+| Informe y presupuesto aprobados | `Entregables/` | Mantener corte compatible y referencia a la fuente |
 
 La planilla fuente y una exportación final tienen funciones distintas. No mantener dos presupuestos editables independientes. Investigación y cotizaciones se conservan con fecha y tratamiento apropiado; la evaluación no crea por sí misma carpetas de instalación ni activa compras.
 
