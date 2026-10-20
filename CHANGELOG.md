@@ -1,5 +1,22 @@
 # Cambios del kit
 
+## 2026-10-20 — v3.3.1 — el kit requiere una IA con acceso a archivos; manual común
+
+Por qué PARCHE. Según la regla de numeración de CONTRIBUTING, se corrige texto del núcleo que contradecía la decisión DK-022 sobre el alcance del kit, sin agregar obligaciones.
+
+Qué cambia.
+
+- Iniciador y componente 05: se retira el uso del kit pegado en un chat que no lee archivos. El iniciador declara que el kit requiere una IA que lea y escriba los archivos del proyecto.
+- README: el requisito va al comienzo, con las tres aplicaciones que tendrán guía: Claude Code, ChatGPT Codex y OpenCode.
+- Módulo de migración y README: se quita el caso de llevar un proyecto a una aplicación sin acceso al disco, que no venía de un uso real. Ninguna sección del anexo servía solo a ese caso.
+- Manual de usuario reescrito, independiente de la aplicación: qué es el kit y qué se necesita, qué queda en la carpeta de un proyecto, el ciclo de un proyecto con cómo se hace cada paso en Claude Code y con palabras propias, cómo pedir y cómo revisar, organización y nombres, modelos y un glosario.
+
+Qué se conserva. Todo lo de 3.3.0. Ninguna regla del bloque cambia.
+
+Qué hace un proyecto que la adopta. Nada obligatorio; se toma en la siguiente adopción.
+
+Cómo se comprobó y límites. Enlaces locales y revisión automática de redacción del manual, que pasó de 17 hallazgos a 2, ambos deliberados. Los pedidos con palabras propias y las aplicaciones ChatGPT Codex y OpenCode no se han probado con el kit. Autoría: Claude, por indicación humana.
+
 ## 2026-10-20 — v3.3.0 — convención de nombres de archivos y carpetas
 
 Por qué MENOR. Según la regla de numeración de CONTRIBUTING, se agrega una regla al bloque del núcleo sin obligar a reorganizar un proyecto.

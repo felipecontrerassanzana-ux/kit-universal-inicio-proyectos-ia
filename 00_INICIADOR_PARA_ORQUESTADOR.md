@@ -4,7 +4,7 @@ Elige primero el encargo. Para conversación o revisión acotada, indica objeto,
 
 También puedes indicar «Lee íntegramente este archivo y aplica sus instrucciones para comenzar», aportando las rutas y datos conocidos. No necesitas copiar el bloque si la IA accede al archivo. Pedir solo lectura permite consultarlo, sin inicio implícito.
 
-Las reglas de trabajo no se repiten aquí: están una sola vez, en el bloque de reglas del [componente 05](01_Inicio_Universal/05_AGENTS_PLANTILLA.md). Si la IA puede leer el kit, las toma de ahí. Si trabajas en un chat que no lee archivos, pega ese bloque a continuación de este.
+Las reglas de trabajo no se repiten aquí: están una sola vez, en el bloque de reglas del [componente 05](01_Inicio_Universal/05_AGENTS_PLANTILLA.md). Si la IA puede leer el kit, las toma de ahí. El kit requiere una IA que lea y escriba los archivos del proyecto; un chat que solo funciona en el navegador no sirve.
 
 Aquí «orquestador» es la IA que conduce la recepción y organiza el trabajo. Este iniciador no exige ni autoriza delegación multiagente.
 

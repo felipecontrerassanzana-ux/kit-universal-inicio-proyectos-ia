@@ -1,10 +1,10 @@
 # Migración y continuidad entre proveedores de IA
 
-Módulo opcional · v1.3.0 · 2026-10-13 · referencia kit 3.3.0; publicación en el [README del kit](../../README.md). Preparación no acredita recepción, transferencia o trabajo posterior.
+Módulo opcional · v1.3.0 · 2026-10-13 · referencia kit 3.3.1; publicación en el [README del kit](../../README.md). Preparación no acredita recepción, transferencia o trabajo posterior.
 
 ## Cómo leer este módulo
 
-Este archivo es la ruta corta: lo que sirve a cualquier recepción de un proyecto, también cuando la nueva aplicación trabaja sobre la misma carpeta. Lo que solo hace falta cuando hay copia entre carpetas, una aplicación sin acceso al disco, varios proyectos coordinados o una prueba formal de recepción está en el anexo, sin recortes:
+Este archivo es la ruta corta: lo que sirve a cualquier recepción de un proyecto, también cuando la nueva aplicación trabaja sobre la misma carpeta. Lo que solo hace falta cuando hay copia entre carpetas, varios proyectos coordinados o una prueba formal de recepción está en el anexo, sin recortes:
 
 | Necesidad | Dónde |
 |---|---|
