@@ -30,6 +30,8 @@ python instalar.py
 
 Copia los comandos a la carpeta personal de skills de Claude Code (`~/.claude/skills/`), de modo que estén disponibles en cualquier proyecto del equipo, y escribe en ellos la ubicación real del kit. Opciones: `--simular` muestra lo que haría sin escribir; `--desinstalar` los retira; `--destino` y `--kit` cambian las carpetas.
 
+Los mismos comandos pueden instalarse para ChatGPT Codex y OpenCode con `python instalar.py --aplicacion codex` o `--aplicacion opencode`. Las dos aplicaciones leen la carpeta `~/.agents/skills/`, así que basta con una de las dos opciones. Ahí se instala una versión sin lo propio de Claude Code: sin `$ARGUMENTS`, con el nivel de modelo remitido al manual y con lo necesario para que no se ejecuten solos. Esa versión no se ha probado todavía en ninguna de las dos aplicaciones; su guía está en preparación.
+
 El instalador solo reemplaza o retira comandos que llevan la marca de este adaptador. Si ya existe una skill ajena con el mismo nombre, la deja intacta y lo informa. Si el kit se mueve a otra carpeta, hay que volver a ejecutarlo. Claude Code detecta los comandos nuevos sin reiniciar; si la carpeta de skills no existía al abrir la sesión, usar `/reload-skills`.
 
 ## Bloqueo de escritura durante una pausa

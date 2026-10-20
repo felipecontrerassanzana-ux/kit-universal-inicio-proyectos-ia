@@ -1,8 +1,13 @@
-"""Instala los comandos del kit como skills personales de Claude Code.
+"""Instala los comandos del kit como skills personales de Claude Code, ChatGPT Codex u OpenCode.
 
 Copia cada carpeta de skills/ a la carpeta de skills del usuario y sustituye
 el marcador {{RUTA_DEL_KIT}} por la ubicación real de este kit. Solo reemplaza
 skills que llevan la marca de este adaptador; cualquier otra se deja intacta.
+
+Para Claude Code instala el texto tal cual en ~/.claude/skills/. Para ChatGPT
+Codex y OpenCode, que leen ~/.agents/skills/, instala una versión sin lo propio
+de Claude Code, con agents/openai.yaml para que Codex no ejecute el comando por
+su cuenta y con el metadato de OpenCode que lo ofrece como /comando.
 
 Requiere Python 3.9 o posterior; no usa dependencias externas.
 """
@@ -11,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -21,6 +27,41 @@ ORIGEN = AQUI / "skills"
 # instalar.py vive en <kit>/04_Recursos_Reutilizables/Adaptadores/Claude_Code/
 RAIZ_KIT = AQUI.parents[2]
 
+APLICACIONES = {
+    "claude-code": Path.home() / ".claude" / "skills",
+    "codex": Path.home() / ".agents" / "skills",
+    "opencode": Path.home() / ".agents" / "skills",
+}
+OPENAI_YAML = "policy:\n  allow_implicit_invocation: false\n"
+CAMPOS_SOLO_CLAUDE = ("disable-model-invocation:", "argument-hint:")
+METADATOS_OPENCODE = 'metadata:\n  opencode/slash: "true"\n  opencode/autoinvoke: "false"\n'
+
+# Texto propio de Claude Code y su versión neutral, en el orden en que se aplica.
+LINEAS_NEUTRAS = {
+    "4. Ofrece el bloqueo técnico de escritura:": (
+        "4. Si esta aplicación permite bloquear la escritura en la carpeta del proyecto, ofrécelo como protección "
+        "adicional y hazlo en último lugar. Explica cómo se retira y que no impide escrituras hechas por scripts. "
+        "Si no lo permite, dilo."),
+    "4. Si el proyecto tiene la regla de bloqueo de escritura": (
+        "4. Si el proyecto tiene un bloqueo de escritura de la aplicación, pide al usuario que lo retire a mano "
+        "antes de seguir, y espera."),
+}
+REEMPLAZOS_NEUTROS = [
+    ("el modo Manual de Claude Code", "un modo de permisos que pida aprobación antes de cada acción"),
+    (" La duración no se anota: se calcula aparte con "
+     "`{{RUTA_DEL_KIT}}/04_Recursos_Reutilizables/Adaptadores/Claude_Code/tiempo_por_proyecto.py`.",
+     " La duración no se anota."),
+    ("Claude Code", "esta aplicación"),
+    ("`/kit-", "`kit-"),
+    ("$ARGUMENTS", "el texto que el usuario escribió junto al comando"),
+]
+NIVEL = re.compile(r"^Nivel de modelo: ([^.]+)\..*$", re.MULTILINE)
+NIVEL_NEUTRO = (
+    "Nivel de modelo: NIVEL. Los niveles están en la sección «Modelos y ahorro de sesiones» de "
+    "`" + MARCADOR_RUTA + "/MANUAL_USUARIO.md`. Si el modelo de esta sesión no corresponde a ese nivel, dilo en "
+    "una línea antes de empezar, pregunta si cambias de modelo o sigues, y espera la respuesta. Si corresponde, "
+    "no digas nada sobre el modelo.")
+
 
 def skills_del_kit() -> list[Path]:
     return sorted(p for p in ORIGEN.iterdir() if (p / "SKILL.md").is_file())
@@ -30,7 +71,34 @@ def es_del_kit(archivo: Path) -> bool:
     return archivo.is_file() and MARCA in archivo.read_text(encoding="utf-8", errors="replace")
 
 
-def instalar(destino: Path, kit: Path, simular: bool) -> int:
+def neutralizar(texto: str) -> str:
+    """Quita del texto de un comando lo que solo funciona en Claude Code."""
+    inicio = texto.index("---\n") + 4
+    fin = texto.index("\n---\n", inicio)
+    cabecera = [l for l in texto[inicio:fin].split("\n") if not l.startswith(CAMPOS_SOLO_CLAUDE)]
+    cuerpo = texto[fin + 5:]
+    lineas = []
+    for linea in cuerpo.split("\n"):
+        for prefijo, nueva in LINEAS_NEUTRAS.items():
+            if linea.startswith(prefijo):
+                linea = nueva
+        lineas.append(linea)
+    cuerpo = "\n".join(lineas)
+    cuerpo = NIVEL.sub(lambda m: NIVEL_NEUTRO.replace("NIVEL", m.group(1), 1), cuerpo)
+    for antes, despues in REEMPLAZOS_NEUTROS:
+        cuerpo = cuerpo.replace(antes, despues)
+    cabecera_texto = "\n".join(cabecera).replace("Claude Code", "esta aplicación")
+    return "---\n" + cabecera_texto + "\n" + METADATOS_OPENCODE + "---\n" + cuerpo
+
+
+def contenido_para(carpeta: Path, aplicacion: str, ruta_kit: str) -> str:
+    texto = (carpeta / "SKILL.md").read_text(encoding="utf-8")
+    if aplicacion != "claude-code":
+        texto = neutralizar(texto)
+    return texto.replace(MARCADOR_RUTA, ruta_kit)
+
+
+def instalar(destino: Path, kit: Path, aplicacion: str, simular: bool) -> int:
     ruta_kit = kit.as_posix()
     conflictos = 0
     for carpeta in skills_del_kit():
@@ -39,13 +107,17 @@ def instalar(destino: Path, kit: Path, simular: bool) -> int:
             print(f"OMITIDO  {carpeta.name}: ya existe una skill con ese nombre que no es de este kit.")
             conflictos += 1
             continue
-        contenido = (carpeta / "SKILL.md").read_text(encoding="utf-8").replace(MARCADOR_RUTA, ruta_kit)
+        contenido = contenido_para(carpeta, aplicacion, ruta_kit)
         accion = "actualizado" if objetivo.exists() else "instalado"
         if not simular:
             objetivo.parent.mkdir(parents=True, exist_ok=True)
             objetivo.write_text(contenido, encoding="utf-8", newline="\n")
+            if aplicacion != "claude-code":
+                yaml = objetivo.parent / "agents" / "openai.yaml"
+                yaml.parent.mkdir(exist_ok=True)
+                yaml.write_text(OPENAI_YAML, encoding="utf-8", newline="\n")
         print(f"{'simulado' if simular else accion:<11}/{carpeta.name}  ->  {objetivo}")
-    print(f"Kit referenciado: {ruta_kit}")
+    print(f"Aplicación: {aplicacion}. Kit referenciado: {ruta_kit}")
     if not simular:
         print("Si mueve el kit a otra carpeta, vuelva a ejecutar este instalador.")
     return 1 if conflictos else 0
@@ -61,6 +133,11 @@ def desinstalar(destino: Path, simular: bool) -> int:
             continue
         if not simular:
             objetivo.unlink()
+            yaml = objetivo.parent / "agents" / "openai.yaml"
+            if yaml.is_file() and yaml.read_text(encoding="utf-8") == OPENAI_YAML:
+                yaml.unlink()
+                if not any(yaml.parent.iterdir()):
+                    yaml.parent.rmdir()
             if not any(objetivo.parent.iterdir()):
                 objetivo.parent.rmdir()
         print(f"{'simulado' if simular else 'retirado':<11}/{carpeta.name}")
@@ -68,9 +145,11 @@ def desinstalar(destino: Path, simular: bool) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Instala los comandos /kit-... en Claude Code.")
-    parser.add_argument("--destino", default=str(Path.home() / ".claude" / "skills"),
-                        help="Carpeta de skills. Por defecto, la personal del usuario.")
+    parser = argparse.ArgumentParser(description="Instala los comandos del kit en Claude Code, ChatGPT Codex u OpenCode.")
+    parser.add_argument("--aplicacion", choices=sorted(APLICACIONES), default="claude-code",
+                        help="Aplicación de destino. Codex y OpenCode comparten ~/.agents/skills/. Por defecto, claude-code.")
+    parser.add_argument("--destino", default=None,
+                        help="Carpeta de skills. Por defecto, la personal del usuario para la aplicación elegida.")
     parser.add_argument("--kit", default=str(RAIZ_KIT), help="Raíz del kit que los comandos deben referenciar.")
     parser.add_argument("--simular", action="store_true", help="Muestra lo que haría sin escribir.")
     parser.add_argument("--desinstalar", action="store_true", help="Retira los comandos instalados por este kit.")
@@ -83,14 +162,14 @@ def main(argv: list[str] | None = None) -> int:
                 flujo.reconfigure(encoding="utf-8", errors="backslashreplace")
             else:
                 flujo.reconfigure(errors="backslashreplace")
-    destino = Path(args.destino).expanduser().resolve()
+    destino = Path(args.destino or APLICACIONES[args.aplicacion]).expanduser().resolve()
     if args.desinstalar:
         return desinstalar(destino, args.simular)
     kit = Path(args.kit).expanduser().resolve()
     if not (kit / "00_INICIADOR_PARA_ORQUESTADOR.md").is_file():
         print(f"Error: {kit} no parece la raíz del kit.", file=sys.stderr)
         return 2
-    return instalar(destino, kit, args.simular)
+    return instalar(destino, kit, args.aplicacion, args.simular)
 
 
 if __name__ == "__main__":

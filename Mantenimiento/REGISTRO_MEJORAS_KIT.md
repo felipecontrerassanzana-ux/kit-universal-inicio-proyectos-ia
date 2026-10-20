@@ -977,3 +977,11 @@ Origen: observación del responsable en el caso C-12. Decisión: DK-021. Comprob
 | El kit contemplaba un chat que no lee archivos y una aplicación sin acceso al disco | — | Contradecía DK-022 | Requisito declarado; esos usos retirados | Iniciador, 05, README, módulo de migración |
 
 Por indicación de Felipe: DK-022, que pide mostrarlo antes de integrarlo. Diagnóstico previo en la conversación. Comprobación: enlaces locales; revisión automática del manual, de 17 hallazgos a 2 deliberados. Límite: las guías de ChatGPT Codex y OpenCode siguen pendientes (RK-32).
+
+## MK-069 — comandos del kit para ChatGPT Codex y OpenCode · 2026-10-20
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Los comandos del kit solo se instalaban en Claude Code | DK-022: comandos en las tres aplicaciones con el estándar de skills | Instalador de una sola aplicación y texto con partes propias de Claude Code | `--aplicacion codex` u `opencode` instala en `~/.agents/skills/` una versión neutral, con `agents/openai.yaml` y el metadato de OpenCode para que no se ejecuten solos; borrador de las dos guías con su prueba guiada | Instalador y sus pruebas, README del adaptador, borrador de guías |
+
+Por indicación de Felipe: DK-022. Comprobación: 18 pruebas del adaptador, 5 nuevas para la versión neutral; al revisar a mano una instalación de prueba apareció una ruta mal sustituida que las pruebas no veían, se corrigió y se agregó la prueba. Límite: nada se probó en ChatGPT Codex ni en OpenCode; el texto que el usuario escribe junto al comando, el ajuste de aprobación de Codex y los nombres repetidos en OpenCode están por probar. Sin cambio de versión: comandos y herramientas.
