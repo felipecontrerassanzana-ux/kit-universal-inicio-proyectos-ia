@@ -1,6 +1,6 @@
 # Manual de usuario del Kit Universal de Inicio de Proyectos con IA
 
-Versión del kit 3.3.1 · 2026-10-20. Este manual explica cómo conducir un proyecto con una IA usando el kit, sea cual sea la aplicación que uses. No hace falta programar.
+Versión del kit 3.3.2 · 2026-10-20. Este manual explica cómo conducir un proyecto con una IA usando el kit, sea cual sea la aplicación que uses. No hace falta programar.
 
 ## Qué es el kit y qué necesitas
 
@@ -25,7 +25,7 @@ Otras aplicaciones con acceso a archivos pueden funcionar, pero no tienen guía 
 | Nivel | Qué | Para qué |
 |---|---|---|
 | Obligatorio | Una de las tres aplicaciones, con su cuenta | Todo |
-| Recomendado | Git | Guardar cada versión de los archivos del proyecto y poder volver atrás |
+| Recomendado | Git | Guardar cada versión de los archivos del proyecto y poder volver atrás. Funciona en tu equipo, sin cuenta ni internet |
 | Para los comandos y las herramientas | Python 3.9 o posterior; Chrome o Edge para generar PDF | Instalar los comandos del kit, hacer inventarios, revisar la redacción y generar informes en PDF |
 
 Sin Python, el método funciona igual con pedidos en tus palabras, pero pierdes los comandos y las herramientas.
@@ -216,7 +216,7 @@ La estructura de carpetas es del proyecto, no se copia entera del kit. Pide a la
 
 Los nombres nuevos son naturales, con espacios, tildes y ñ, como `02 Diseño/` o «Informe de avance 2026-10-20.pdf». Van sin espacios, tildes ni ñ solo donde eso rompería algo. Son los archivos que una aplicación busca con un nombre fijo, como `AGENTS.md`; el código y los scripts; lo que se publica en la web o se sube por FTP, y lo que un comando usa por ruta. Lo existente no se renombra salvo que lo pidas. El detalle está en el [componente 03](01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md).
 
-Si usas GitHub, guardar en tu equipo, subir a un repositorio y publicar un producto son tres acciones distintas, y cada una se autoriza por separado.
+Si usas un servicio remoto, como GitHub o GitLab, guardar en tu equipo, subir a un repositorio y publicar un producto son tres acciones distintas, y cada una se autoriza por separado.
 
 ## Modelos y ahorro de sesiones
 

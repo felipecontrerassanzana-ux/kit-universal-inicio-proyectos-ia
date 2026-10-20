@@ -1,5 +1,17 @@
 # Cambios del kit
 
+## 2026-10-20 — v3.3.2 — GitHub como un servicio remoto entre otros
+
+Por qué PARCHE. Según la regla de numeración de CONTRIBUTING, se corrige texto del núcleo que nombraba GitHub como si fuera el único servicio remoto, sin agregar obligaciones.
+
+Qué cambia. El componente 03, el bloque de reglas, el método de narrativa, el índice de módulos y el manual hablan de un repositorio remoto, como GitHub o GitLab. El manual aclara que Git funciona en el equipo, sin cuenta ni internet.
+
+Qué se conserva. Todo lo de 3.3.1.
+
+Qué hace un proyecto que la adopta. Nada obligatorio; se toma en la siguiente adopción.
+
+Cómo se comprobó y límites. Enlaces locales; ninguna sección enlazaba el título que cambió. Decisión DK-024. Autoría: Claude, por indicación humana.
+
 ## 2026-10-20 — MK-070 · requisitos y primeros pasos en el manual, sin cambio metodológico
 
 Detalle en el [registro de mejoras, MK-070](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-070--requisitos-y-primeros-pasos--2026-10-20).

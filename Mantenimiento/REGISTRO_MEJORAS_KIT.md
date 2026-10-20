@@ -993,3 +993,11 @@ Por indicación de Felipe: DK-022. Comprobación: 18 pruebas del adaptador, 5 nu
 | El manual daba por sabido cómo se arranca: dónde poner el kit, cómo crear y abrir la carpeta del proyecto y qué hay que tener instalado | DK-022: requisito de acceso a archivos | Python y Git no figuraban como requisitos, y no había primeros pasos | Sección «Antes de empezar» con requisitos en tres niveles, cinco pasos y la verificación de requisitos pedida a la IA; requisito de Python en el README; primeros pasos de cada aplicación en el borrador de guías | Manual, README, borrador de guías |
 
 Por indicación de Felipe, que preguntó si Python era un requisito y si hacía falta un verificador. La verificación se encarga a la IA, que ya ejecuta comandos, en vez de un script que necesitaría a su vez Python o PowerShell. Comprobación: identificadores `Git.Git` y `Python.Python.3.13` consultados con `winget show`; enlaces locales; revisión de redacción. Límite: la verificación pedida a la IA no se ha probado; el paquete de npm de OpenCode difiere entre su documentación y su README.
+
+## MK-071 — versión 3.3.2: GitHub como un servicio remoto entre otros · 2026-10-20
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Al diseñar el instalador se confundió Git con la cuenta de GitHub, y el kit nombraba GitHub como si fuera el único servicio remoto | Componente 03: visibilidad y publicación | Redacción atada a un servicio | Repositorio remoto, como GitHub o GitLab; el manual aclara que Git no necesita cuenta | 03, 05, narrativa, índice de módulos, manual |
+
+Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
