@@ -1,6 +1,16 @@
 # Borrador de las guías de inicio para ChatGPT Codex y OpenCode
 
-Borrador de trabajo de RK-32, decisión DK-022. Todo lo que sigue sale de la documentación oficial consultada el 2026-10-20. Nada se ha observado en uso. Cada guía pasa a `04_Recursos_Reutilizables/Adaptadores/` cuando su prueba guiada, al final de este archivo, se haya hecho y anotado como caso.
+Borrador de trabajo de RK-32, decisión DK-022. Todo lo que sigue sale de la documentación oficial consultada el 2026-10-20. Nada se ha observado en uso. Cada guía pasa a `04_Recursos_Reutilizables/Adaptadores/` cuando su prueba guiada, al final de este archivo, se haya hecho y anotado como caso. Los pasos comunes a las tres aplicaciones ya están en el manual, sección «Antes de empezar».
+
+## Primeros pasos: Claude Code
+
+Pasa al README del adaptador de Claude Code; esa aplicación ya se usa con el kit.
+
+1. **Instalar.** En PowerShell: `irm https://claude.ai/install.ps1 | iex`, o `winget install Anthropic.ClaudeCode`. Con `winget` no se actualiza sola: `winget upgrade Anthropic.ClaudeCode`. Se recomienda Git para Windows. Hay también extensión para VS Code y aplicación de escritorio.
+2. **Cuenta.** Un plan Pro, Max, Team o Enterprise, o una cuenta de Console. La primera vez pide iniciar sesión en el navegador.
+3. **Abrir el proyecto.** En la terminal, entrar a la carpeta del proyecto y escribir `claude`; o abrirla en VS Code con la extensión.
+4. **Instalar los comandos del kit.** `python instalar.py`, desde la carpeta del adaptador.
+5. **Iniciar.** `/kit-iniciar` seguido del propósito.
 
 ## Guía de inicio: ChatGPT Codex
 
@@ -11,6 +21,14 @@ La documentación de OpenAI lo llama Codex. Funciona en la aplicación de ChatGP
 - Codex instalado en el equipo, con acceso a la carpeta del proyecto.
 - Python 3.9 o posterior, para instalar los comandos del kit.
 - Git, recomendado.
+
+### Primeros pasos
+
+1. **Instalar** la aplicación ChatGPT para escritorio, desde Microsoft Store o con `winget install --id 9PLM9XGG6VKS -s msstore`. En Windows trabaja por defecto con PowerShell; no hace falta WSL.
+2. **Cuenta.** Iniciar sesión con la cuenta de ChatGPT. Según la página de precios de OpenAI, Codex está incluido en los planes Free, Go, Plus, Pro, Business, Edu y Enterprise, sin diferencias declaradas para Windows.
+3. **Abrir el proyecto.** «Add new project» o Ctrl+O, elegir la carpeta del proyecto, luego Codex y «New chat». Una sola carpeta por proyecto: hay reportes de la comunidad, no oficiales, de errores en Windows al agregar una segunda.
+4. **Instalar los comandos del kit.** `python instalar.py --aplicacion codex`, desde la carpeta del adaptador.
+5. **Iniciar.** `$kit-iniciar` seguido del propósito.
 
 ### Las reglas del proyecto
 
@@ -57,6 +75,15 @@ Codex usa su protección nativa de Windows cuando trabaja en PowerShell. En WSL2
 - OpenCode instalado en el equipo. Su documentación recomienda WSL, pero para el kit conviene la instalación nativa. Dentro de WSL la carpeta de usuario es otra, así que OpenCode no vería los comandos instalados ni tus preferencias, y la ruta del kit cambia a `/mnt/c/...`. Si usas WSL, instala los comandos desde WSL y con la ruta del kit tal como la ve WSL.
 - Python 3.9 o posterior, para instalar los comandos.
 - Git, recomendado.
+
+### Primeros pasos
+
+1. **Instalar.** Según su documentación, en Windows: `choco install opencode`, `scoop install opencode` o `npm install -g opencode-ai`. Por confirmar: el README de su repositorio da otro paquete de npm, `@opencode/cli`. Hay además una aplicación de escritorio, marcada como beta en ese README, con el instalador `opencode-desktop-win-x64.exe`; su documentación no la describe.
+2. **Modelo.** OpenCode no trae cuenta propia: dentro de la aplicación, `/connect` y elegir un proveedor de modelos, con su clave y su facturación.
+3. **Abrir el proyecto.** En la terminal, entrar a la carpeta del proyecto y escribir `opencode`.
+4. **No usar `/init`.** Ese comando analiza la carpeta y genera su propio `AGENTS.md`, que competiría con el del kit.
+5. **Instalar los comandos del kit.** `python instalar.py --aplicacion opencode`, desde la carpeta del adaptador.
+6. **Iniciar.** `/kit-iniciar` seguido del propósito.
 
 ### Las reglas del proyecto
 
@@ -115,3 +142,10 @@ En una carpeta de prueba, nunca en un proyecto real:
 - [OpenCode: Commands](https://opencode.ai/docs/commands/)
 - [OpenCode: Permissions](https://opencode.ai/docs/permissions/)
 - [OpenCode: Windows (WSL)](https://opencode.ai/docs/windows-wsl/)
+- [OpenCode: Intro](https://opencode.ai/docs/)
+- [OpenCode: README del repositorio](https://github.com/anomalyco/opencode)
+- [Claude Code: Quickstart](https://code.claude.com/docs/en/quickstart)
+- [ChatGPT desktop app](https://learn.chatgpt.com/docs/app)
+- [ChatGPT desktop app en Windows](https://learn.chatgpt.com/docs/windows/windows-app)
+- [Codex: precios y planes](https://learn.chatgpt.com/en-US/docs/pricing)
+- Identificadores `Git.Git` y `Python.Python.3.13` comprobados con `winget show` en el equipo del responsable.

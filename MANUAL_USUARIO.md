@@ -18,6 +18,30 @@ Para usarlo necesitas una IA que trabaje sobre tu equipo: que abra la carpeta de
 
 Otras aplicaciones con acceso a archivos pueden funcionar, pero no tienen guía todavía. Lo que se sabe de cada una está en los [perfiles de aplicación](04_Recursos_Reutilizables/Adaptadores/PERFILES_DE_APLICACION.md).
 
+## Antes de empezar
+
+### Requisitos
+
+| Nivel | Qué | Para qué |
+|---|---|---|
+| Obligatorio | Una de las tres aplicaciones, con su cuenta | Todo |
+| Recomendado | Git | Guardar cada versión de los archivos del proyecto y poder volver atrás |
+| Para los comandos y las herramientas | Python 3.9 o posterior; Chrome o Edge para generar PDF | Instalar los comandos del kit, hacer inventarios, revisar la redacción y generar informes en PDF |
+
+Sin Python, el método funciona igual con pedidos en tus palabras, pero pierdes los comandos y las herramientas.
+
+### Cinco pasos
+
+1. **Copia el kit a una carpeta fija de tu equipo,** por ejemplo dentro de `Documentos`. Si después la mueves, hay que volver a instalar los comandos.
+2. **Crea tu carpeta de proyectos,** por ejemplo `Proyectos IA`, y dentro una por proyecto, con un nombre natural: `Sitio web de la empresa`.
+3. **Abre la carpeta del proyecto en la aplicación.** Cada sesión trabaja un solo proyecto: no abras dos a la vez. Cómo se abre depende de la aplicación y está en su guía.
+4. **Pide a la IA que verifique los requisitos:**
+
+   > Antes de empezar, verifica los requisitos del kit. Comprueba que puedes escribir en esta carpeta y leer el kit en [ruta del kit], y qué versiones de Git y Python hay instaladas. Si falta algo, dime qué es y cómo instalarlo, sin instalar nada todavía.
+
+   En Windows, Git y Python se instalan con `winget install -e --id Git.Git` y `winget install -e --id Python.Python.3.13`. Después, la guía de tu aplicación dice cómo instalar los comandos del kit.
+5. **Inicia,** como se explica más abajo, en «El ciclo de un proyecto».
+
 ## Quién decide qué
 
 Tú decides: el propósito, las prioridades, los límites y todo lo que cambie el rumbo del proyecto. La IA investiga, analiza, propone y ejecuta lo que autorizaste. Puede recomendar, pero no aprobar sus propias propuestas.
@@ -48,7 +72,7 @@ Un proyecto pasa por estos momentos. En cada uno puedes usar el comando de tu ap
 
 ### Iniciar un proyecto nuevo
 
-Abre la aplicación en la carpeta del proyecto, aunque esté vacía, y pide el inicio. Si no explicas el propósito, la IA te pregunta brevemente qué quieres hacer, para quién y qué resultado buscas primero. Con eso lee el kit y te presenta un diagnóstico y una propuesta de organización. No escribe nada hasta que lo apruebes.
+Con la carpeta abierta en la aplicación, aunque esté vacía, pide el inicio. Si no explicas el propósito, la IA te pregunta brevemente qué quieres hacer, para quién y qué resultado buscas primero. Con eso lee el kit y te presenta un diagnóstico y una propuesta de organización. No escribe nada hasta que lo apruebes.
 
 Si todavía solo quieres explorar una idea, dilo:
 

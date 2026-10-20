@@ -985,3 +985,11 @@ Por indicación de Felipe: DK-022, que pide mostrarlo antes de integrarlo. Diagn
 | Los comandos del kit solo se instalaban en Claude Code | DK-022: comandos en las tres aplicaciones con el estándar de skills | Instalador de una sola aplicación y texto con partes propias de Claude Code | `--aplicacion codex` u `opencode` instala en `~/.agents/skills/` una versión neutral, con `agents/openai.yaml` y el metadato de OpenCode para que no se ejecuten solos; borrador de las dos guías con su prueba guiada | Instalador y sus pruebas, README del adaptador, borrador de guías |
 
 Por indicación de Felipe: DK-022. Comprobación: 18 pruebas del adaptador, 5 nuevas para la versión neutral; al revisar a mano una instalación de prueba apareció una ruta mal sustituida que las pruebas no veían, se corrigió y se agregó la prueba. Límite: nada se probó en ChatGPT Codex ni en OpenCode; el texto que el usuario escribe junto al comando, el ajuste de aprobación de Codex y los nombres repetidos en OpenCode están por probar. Sin cambio de versión: comandos y herramientas.
+
+## MK-070 — requisitos y primeros pasos · 2026-10-20
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El manual daba por sabido cómo se arranca: dónde poner el kit, cómo crear y abrir la carpeta del proyecto y qué hay que tener instalado | DK-022: requisito de acceso a archivos | Python y Git no figuraban como requisitos, y no había primeros pasos | Sección «Antes de empezar» con requisitos en tres niveles, cinco pasos y la verificación de requisitos pedida a la IA; requisito de Python en el README; primeros pasos de cada aplicación en el borrador de guías | Manual, README, borrador de guías |
+
+Por indicación de Felipe, que preguntó si Python era un requisito y si hacía falta un verificador. La verificación se encarga a la IA, que ya ejecuta comandos, en vez de un script que necesitaría a su vez Python o PowerShell. Comprobación: identificadores `Git.Git` y `Python.Python.3.13` consultados con `winget show`; enlaces locales; revisión de redacción. Límite: la verificación pedida a la IA no se ha probado; el paquete de npm de OpenCode difiere entre su documentación y su README.

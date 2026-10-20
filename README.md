@@ -6,7 +6,7 @@ El kit ayuda a convertir una idea o una carpeta de antecedentes en un proyecto d
 
 Se puede utilizar en trabajos documentales, investigaciones, evaluación de soluciones, sitios y portales, análisis de procesos e intervenciones técnicas. Cada proyecto selecciona las herramientas que necesita; la metodología no obliga a usar una tecnología, una plataforma ni todos los módulos.
 
-Requisito: una IA que trabaje sobre la carpeta del proyecto, que lea y escriba archivos y ejecute comandos, como Claude Code, ChatGPT Codex u OpenCode. Un chat que solo funciona en el navegador no sirve, porque no puede llevar los archivos del proyecto.
+Requisito: una IA que trabaje sobre la carpeta del proyecto, que lea y escriba archivos y ejecute comandos, como Claude Code, ChatGPT Codex u OpenCode. Un chat que solo funciona en el navegador no sirve, porque no puede llevar los archivos del proyecto. Para los comandos y las herramientas del kit hace falta además Python; Git se recomienda. El detalle y los primeros pasos están en el [manual](MANUAL_USUARIO.md#antes-de-empezar).
 
 **Versión metodológica: 3.3.1 · Fecha: 2026-10-20 · Repositorio privado.**
 
