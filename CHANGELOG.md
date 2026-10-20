@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-10-20 — MK-070 · requisitos y primeros pasos en el manual, sin cambio metodológico
+
+Detalle en el [registro de mejoras, MK-070](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-070--requisitos-y-primeros-pasos--2026-10-20).
+
 ## 2026-10-20 — MK-069 · comandos del kit para ChatGPT Codex y OpenCode, sin cambio metodológico
 
 Detalle en el [registro de mejoras, MK-069](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-069--comandos-del-kit-para-chatgpt-codex-y-opencode--2026-10-20).
