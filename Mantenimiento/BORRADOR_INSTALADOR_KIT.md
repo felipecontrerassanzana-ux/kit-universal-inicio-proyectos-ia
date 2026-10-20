@@ -55,7 +55,7 @@ Cada paso tiene tres partes: diagnosticar, actuar y verificar. Si lo que hace ya
 |---|---|---|
 | 00 Verificar el equipo | Versión de Windows, `winget`, Git, Python, Chrome o Edge, ruta del kit y permiso de escritura en la carpeta del usuario. Para Python no basta que exista el comando: se comprueba la versión que responde, porque Windows trae un acceso que solo abre la tienda | No |
 | 01 Git | Si falta, lo instala con `winget install -e --id Git.Git`, previa confirmación. Siempre: los controles de versiones del kit dependen de él. Después instala el hook de Git en la copia del mantenimiento, si es esa | Sí, se pide al llegar al paso |
-| 01b Servicio remoto | Pregunta si el usuario respalda sus proyectos en un servicio remoto: GitHub, GitLab o ninguno. Ofrece GitHub CLI (`gh`) o GitLab CLI (`glab`) según la respuesta. El inicio de sesión lo hace la persona en el navegador | Según el paquete |
+| 01b Servicio remoto | Pregunta si el usuario respalda sus proyectos en un servicio remoto: GitHub, GitLab o ninguno. Ofrece GitHub CLI (`gh`, `winget install -e --id GitHub.cli`) o GitLab CLI (`glab`, `winget install -e --id GLab.GLab`) según la respuesta. El inicio de sesión lo hace la persona en el navegador | Según el paquete |
 | 02 Python | Si falta o es anterior a 3.9, lo instala con `winget install -e --id Python.Python.3.13 --scope user`, previa confirmación. Después vuelve a leer el PATH, porque la sesión en curso no ve el cambio | No, por verificar |
 | 03 Detectar aplicaciones | Claude Code, por su comando `claude`. ChatGPT y Codex, por sus paquetes de la tienda, `OpenAI.ChatGPT-Desktop` y `OpenAI.Codex`. OpenCode, por su comando `opencode`. Muestra lo detectado y deja marcar o desmarcar a mano | No |
 | 04 Instalar los comandos | Llama a `instalar.py` con `--aplicacion` por cada aplicación marcada. No duplica su lógica | No |
@@ -129,7 +129,7 @@ Los pasos 01 y 02 nunca instalan sin confirmación. Antes de aceptar los términ
 |---|---|---|
 | Git | Historial y respaldo de cada proyecto | Siempre |
 | Python 3.9 o posterior | Comandos y herramientas del kit | Siempre |
-| GitHub CLI o GitLab CLI | Subir proyectos a un servicio remoto y revisar cambios | Según el servicio que use la persona. El identificador de `glab` en `winget` está por verificar |
+| GitHub CLI o GitLab CLI | Subir proyectos a un servicio remoto y revisar cambios | Según el servicio que use la persona. En `winget`: `GitHub.cli` y `GLab.GLab`, comprobados con `winget show` el 2026-10-20 |
 | Node.js | Instalar OpenCode con `npm` | Solo si se elige OpenCode y no se instala con `choco` o `scoop` |
 | PSScriptAnalyzer | Revisar scripts de PowerShell | En la copia del mantenimiento y en proyectos con scripts de PowerShell; en las dos versiones de PowerShell, que tienen carpetas de módulos distintas |
 | VS Code | Editor donde corren las extensiones de Claude Code y Codex | Opcional |
