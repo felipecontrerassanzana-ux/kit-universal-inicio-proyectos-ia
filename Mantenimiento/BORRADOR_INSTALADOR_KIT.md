@@ -45,7 +45,7 @@ Mover los comandos cambia rutas que citan los propios comandos, el manual, los R
 1. `Instalador del kit.cmd` abre Windows PowerShell 5.1, que trae todo Windows, sin pedir administrador.
 2. Una verificación previa comprueba que el kit está completo y que PowerShell puede cargar la ventana. Si algo falla, lo dice en la consola y se detiene.
 3. Se abre la ventana, sin la consola de fondo.
-4. Se pide administrador solo para el paso que lo necesite, y se pregunta antes.
+4. Se pide administrador solo para el paso que lo necesite, con el aviso normal de Windows. Se asume que la cuenta del usuario puede obtenerlo, como ocurre en los equipos donde se usará.
 
 ## 5. Pasos
 
@@ -54,7 +54,7 @@ Cada paso tiene tres partes: diagnosticar, actuar y verificar. Si lo que hace ya
 | Paso | Qué hace | Administrador |
 |---|---|---|
 | 00 Verificar el equipo | Versión de Windows, `winget`, Git, Python, Chrome o Edge, ruta del kit y permiso de escritura en la carpeta del usuario. Para Python no basta que exista el comando: se comprueba la versión que responde, porque Windows trae un acceso que solo abre la tienda | No |
-| 01 Git | Si falta, lo instala con `winget install -e --id Git.Git`, previa confirmación | Por verificar: si `winget` permite instalarlo solo para el usuario |
+| 01 Git | Pregunta si el usuario tiene cuenta de GitHub. Si la tiene y falta Git, lo instala con `winget install -e --id Git.Git`, previa confirmación. Si no la tiene, no lo ofrece y avisa que Git se puede instalar después desde Mantenimiento | Sí, se pide al llegar al paso |
 | 02 Python | Si falta o es anterior a 3.9, lo instala con `winget install -e --id Python.Python.3.13 --scope user`, previa confirmación. Después vuelve a leer el PATH, porque la sesión en curso no ve el cambio | No, por verificar |
 | 03 Detectar aplicaciones | Claude Code, por su comando `claude`. ChatGPT y Codex, por sus paquetes de la tienda, `OpenAI.ChatGPT-Desktop` y `OpenAI.Codex`. OpenCode, por su comando `opencode`. Muestra lo detectado y deja marcar o desmarcar a mano | No |
 | 04 Instalar los comandos | Llama a `instalar.py` con `--aplicacion` por cada aplicación marcada. No duplica su lógica | No |
@@ -92,7 +92,7 @@ Los pasos 01 y 02 nunca instalan sin confirmación. Antes de aceptar los términ
 ## 9. Calidad
 
 - **Verificador de sintaxis:** parser de PowerShell, BOM UTF-8 y PSScriptAnalyzer, en Windows PowerShell 5.1 y en PowerShell 7.
-- **Hook de Git** que impide hacer commit de un `.ps1` con errores. Se instala en la copia local del mantenimiento.
+- **Hook de Git** que impide hacer commit de un `.ps1` con errores. Se instala en la copia local del mantenimiento, que tiene Git.
 - **Prueba de la ventana:** cargar el XAML y la ventana, y comprobar que existen todos sus controles.
 - **Plan completo en simulación** con el motor, sin instalar nada.
 - **Pruebas de `instalar.py`:** la versión escrita en cada comando y el retiro de obsoletos.
@@ -115,12 +115,12 @@ Los pasos 01 y 02 nunca instalan sin confirmación. Antes de aceptar los términ
 | 5. Documentos y registros | Intermedio |
 | 6. Revisión final y prueba real de Felipe | Más capaz |
 
-## 12. Lo que Felipe decide antes de construir
+## 12. Decisiones de Felipe, 2026-10-20 (DK-023)
 
-1. **El nombre del lanzador:** `Instalador del kit.cmd`.
-2. **Si el paso de Git se ofrece aunque pida administrador,** o si solo se informa la falta y se deja a mano.
-3. **Tema oscuro,** como en su proyecto, o claro.
-4. **Si se instala el hook de Git** en la copia del mantenimiento.
+1. **Lanzador:** `Instalador del kit.cmd`.
+2. **Git:** se ofrece solo si el usuario tiene cuenta de GitHub. Se asume cuenta de administrador en los equipos donde se usará. Consecuencia aceptada: sin cuenta de GitHub, el proyecto queda sin historial de Git hasta instalarlo desde Mantenimiento.
+3. **Tema oscuro.**
+4. **Hook de Git:** solo donde Git está disponible. En la copia del mantenimiento, que ya tiene Git, se instala.
 
 ## Observado en el equipo de Felipe el 2026-10-20, en solo lectura
 
