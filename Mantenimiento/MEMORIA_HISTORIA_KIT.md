@@ -4,6 +4,10 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-10-20 · MK-071
+
+- DK-024 corrige DK-023: Git y su hook siempre; GitHub CLI o GitLab CLI según la cuenta. Versión 3.3.2: GitHub como un servicio remoto entre otros.
+
 ## 2026-10-20 · DK-023
 
 - Felipe decidió el lanzador, Git solo con cuenta de GitHub, tema oscuro y el hook donde haya Git.
