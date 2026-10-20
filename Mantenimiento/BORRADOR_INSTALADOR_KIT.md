@@ -1,0 +1,132 @@
+# Borrador: instalador y mantenimiento del kit para Windows
+
+Diseño para revisar antes de construir. Lo pidió Felipe el 2026-10-20, al ver que el kit necesita Python y comandos distintos según la aplicación de IA, y que conviene una forma de mantenerlo en el equipo. Es una herramienta: no cambia la versión del kit. Forma parte de RK-32.
+
+## 1. Qué resuelve
+
+Hoy, poner el kit a funcionar en un equipo exige varios pasos a mano: comprobar Git y Python, instalarlos si faltan, saber qué aplicaciones de IA hay e instalar los comandos en cada una con `python instalar.py --aplicacion ...`. Además, hay que repetir la instalación cuando se mueve el kit, se agrega una aplicación o sale una versión nueva. El instalador reúne todo eso en una ventana, con una pestaña de mantenimiento.
+
+Solo Windows. En otro sistema sigue sirviendo `python instalar.py`.
+
+## 2. Qué se reutiliza
+
+- **Del kit:** el [núcleo recuperable de Windows](../04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/README.md). El motor de instalación ejecuta un plan de pasos fuera de la ventana, publica eventos y permite detenerse después del paso en curso. Los módulos llevan el estado, clasifican el diagnóstico, protegen los secretos y recuperan la interfaz. Se usan desde su carpeta, sin copiarlos, para no tocar sus huellas registradas.
+- **Del proyecto ia-local-piloto de Felipe,** solo como patrón, leído en solo lectura el 2026-10-20:
+  - el lanzador `.bat` que comprueba requisitos antes de pedir permisos;
+  - la ventana WPF con pestañas y tema oscuro;
+  - el motor en un proceso aparte, para que la ventana no se congele;
+  - la pestaña de guías, que muestra Markdown en modo lectura;
+  - el diagnóstico exportable, en su versión completa;
+  - el verificador de sintaxis con un hook de Git.
+
+  Sus módulos actuales coinciden línea por línea con los del núcleo del kit, salvo el motor, que el kit adaptó, y el exportador de diagnóstico, que en el kit está recortado. Nada propio de ese proyecto pasa al contenido del kit, ni su nombre ni sus pasos.
+- **Lo que no se toma:**
+  - pedir administrador para todo;
+  - guardar el estado en una carpeta del equipo;
+  - un archivo único de dos mil líneas.
+
+## 3. Dónde queda cada cosa
+
+| Qué | Dónde |
+|---|---|
+| Lanzador, con doble clic | `Instalador del kit.cmd`, en la raíz del kit. Nombre natural, porque lo abre una persona |
+| Orquestador y ventana | `04_Recursos_Reutilizables/Codigo/Instalador_del_kit/instalador.ps1` |
+| Pasos | `.../Instalador_del_kit/pasos/`, uno por archivo |
+| Módulos propios | `.../Instalador_del_kit/modulos/` |
+| Pruebas | `.../Instalador_del_kit/pruebas/` |
+| Comandos del kit, ahora comunes a las tres aplicaciones | Se mueven de `Adaptadores/Claude_Code/` a `Adaptadores/Comandos_del_kit/`: `skills/`, `instalar.py` y sus pruebas |
+| Lo que sigue siendo solo de Claude Code | Queda en `Adaptadores/Claude_Code/`: `MODELOS.md`, `pausa.settings.json`, el cálculo de horas y los accesos directos |
+| Estado y registros del instalador | `%LOCALAPPDATA%\KitUniversal\`, fuera del kit: el kit se lee desde los proyectos y no debe llenarse de registros |
+
+Mover los comandos cambia rutas que citan los propios comandos, el manual, los README y los perfiles. Se hace en la misma tanda, con la comprobación de enlaces y la prueba del instalador que verifica que las rutas instaladas existen.
+
+## 4. Arranque
+
+1. `Instalador del kit.cmd` abre Windows PowerShell 5.1, que trae todo Windows, sin pedir administrador.
+2. Una verificación previa comprueba que el kit está completo y que PowerShell puede cargar la ventana. Si algo falla, lo dice en la consola y se detiene.
+3. Se abre la ventana, sin la consola de fondo.
+4. Se pide administrador solo para el paso que lo necesite, y se pregunta antes.
+
+## 5. Pasos
+
+Cada paso tiene tres partes: diagnosticar, actuar y verificar. Si lo que hace ya está hecho, se marca como omitido y no se repite.
+
+| Paso | Qué hace | Administrador |
+|---|---|---|
+| 00 Verificar el equipo | Versión de Windows, `winget`, Git, Python, Chrome o Edge, ruta del kit y permiso de escritura en la carpeta del usuario. Para Python no basta que exista el comando: se comprueba la versión que responde, porque Windows trae un acceso que solo abre la tienda | No |
+| 01 Git | Si falta, lo instala con `winget install -e --id Git.Git`, previa confirmación | Por verificar: si `winget` permite instalarlo solo para el usuario |
+| 02 Python | Si falta o es anterior a 3.9, lo instala con `winget install -e --id Python.Python.3.13 --scope user`, previa confirmación. Después vuelve a leer el PATH, porque la sesión en curso no ve el cambio | No, por verificar |
+| 03 Detectar aplicaciones | Claude Code, por su comando `claude`. ChatGPT y Codex, por sus paquetes de la tienda, `OpenAI.ChatGPT-Desktop` y `OpenAI.Codex`. OpenCode, por su comando `opencode`. Muestra lo detectado y deja marcar o desmarcar a mano | No |
+| 04 Instalar los comandos | Llama a `instalar.py` con `--aplicacion` por cada aplicación marcada. No duplica su lógica | No |
+| 05 Verificación final | Comprueba que cada comando instalado lleva la marca del kit y su versión, y que las rutas que cita existen | No |
+
+Los pasos 01 y 02 nunca instalan sin confirmación. Antes de aceptar los términos de `winget` en nombre del usuario, la ventana los muestra y pide aceptarlos.
+
+## 6. Pestañas
+
+| Pestaña | Qué muestra |
+|---|---|
+| Inicio | Resumen del equipo, aplicaciones detectadas, qué falta y un botón para instalar |
+| Progreso | Cada paso con su estado y el tiempo transcurrido |
+| Consola | La salida de los pasos, con los secretos ocultos |
+| Resumen | Qué se hizo, qué se omitió y qué quedó pendiente, con opción de guardarlo |
+| Guías | El manual, las guías por aplicación y el README de los comandos, en modo lectura |
+| Mantenimiento | Las acciones de la sección siguiente |
+
+## 7. Mantenimiento
+
+- **Ver versiones:** la del kit, que se lee del README, y la de los comandos instalados en cada aplicación. Para eso, `instalar.py` escribirá la versión del kit dentro de cada comando instalado.
+- **Reinstalar los comandos,** por ejemplo después de mover el kit o al salir una versión nueva.
+- **Retirar comandos obsoletos:** los que llevan la marca del kit pero ya no existen en él. Es RK-17; se agrega a `instalar.py` como opción, con sus pruebas.
+- **Desinstalar los comandos** de una aplicación.
+- **Actualizar el kit,** solo si es una copia con Git: muestra qué cambiaría, y solo si la copia está limpia y en la rama principal.
+- **Exportar un diagnóstico** para pedir ayuda, con los secretos ocultos.
+- **Abrir las carpetas:** la del kit, la de los comandos instalados y la de los registros.
+
+## 8. Seguridad y límites
+
+- No escribe en ningún proyecto. Solo en la carpeta del usuario, en las carpetas de comandos de cada aplicación y, con confirmación, mediante `winget`.
+- No lee ni pide credenciales. Las cuentas de cada aplicación se configuran en ella.
+- No configura permisos de las aplicaciones ni variables de entorno. Esas recomendaciones quedan en las guías.
+
+## 9. Calidad
+
+- **Verificador de sintaxis:** parser de PowerShell, BOM UTF-8 y PSScriptAnalyzer, en Windows PowerShell 5.1 y en PowerShell 7.
+- **Hook de Git** que impide hacer commit de un `.ps1` con errores. Se instala en la copia local del mantenimiento.
+- **Prueba de la ventana:** cargar el XAML y la ventana, y comprobar que existen todos sus controles.
+- **Plan completo en simulación** con el motor, sin instalar nada.
+- **Pruebas de `instalar.py`:** la versión escrita en cada comando y el retiro de obsoletos.
+- **Prueba real de Felipe en su equipo,** porque una ventana no se verifica entera desde una sesión de IA.
+
+## 10. Documentos que cambian
+
+- **Manual, «Antes de empezar»:** en Windows, el instalador reemplaza los pasos 4 y la instalación de comandos; la forma a mano queda como alternativa.
+- **README de los comandos y de Claude Code,** borrador de guías, perfiles de aplicación y README del kit: rutas nuevas y el instalador.
+- **Registros:** registro de mejoras, changelog, roadmap, memoria e historia.
+
+## 11. Construcción, por etapas
+
+| Etapa | Nivel |
+|---|---|
+| 1. Mover los comandos a `Comandos_del_kit/`, escribir la versión en cada comando instalado y retirar obsoletos en `instalar.py`, con sus pruebas | Intermedio |
+| 2. Los pasos 00 a 05, cada uno probado por separado | Intermedio, salvo la detección de aplicaciones y Python, en el más capaz |
+| 3. Ventana, motor y pestañas | Más capaz |
+| 4. Mantenimiento y diagnóstico | Intermedio |
+| 5. Documentos y registros | Intermedio |
+| 6. Revisión final y prueba real de Felipe | Más capaz |
+
+## 12. Lo que Felipe decide antes de construir
+
+1. **El nombre del lanzador:** `Instalador del kit.cmd`.
+2. **Si el paso de Git se ofrece aunque pida administrador,** o si solo se informa la falta y se deja a mano.
+3. **Tema oscuro,** como en su proyecto, o claro.
+4. **Si se instala el hook de Git** en la copia del mantenimiento.
+
+## Observado en el equipo de Felipe el 2026-10-20, en solo lectura
+
+- Claude Code en `~/.local/bin/claude.exe`.
+- ChatGPT y Codex como paquetes de la tienda.
+- OpenCode no instalado, aunque existe su carpeta de configuración.
+- Python 3.12 real, que también responde por el acceso de `WindowsApps`.
+- Git en `Program Files`.
+- `winget` disponible y PowerShell 7.6.
