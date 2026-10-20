@@ -1001,3 +1001,11 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 | Al diseñar el instalador se confundió Git con la cuenta de GitHub, y el kit nombraba GitHub como si fuera el único servicio remoto | Componente 03: visibilidad y publicación | Redacción atada a un servicio | Repositorio remoto, como GitHub o GitLab; el manual aclara que Git no necesita cuenta | 03, 05, narrativa, índice de módulos, manual |
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
+
+## MK-065 — adopciones registradas como casos · 2026-10-18
+
+Entrada añadida el 2026-10-20: al revisar los registros se vio que MK-065 tenía su línea en el changelog, pero no su entrada aquí.
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El estado vigente decía que ningún proyecto usuario había adoptado la 3.0.0 | Registro en la misma pasada | Las adopciones se hicieron en las ventanas de cada proyecto y no se anotaron | Casos C-13 a C-15 y memoria corregida, contrastado en solo lectura | Memoria, casos, roadmap |
