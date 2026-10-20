@@ -6,8 +6,8 @@ Por qué MENOR. Según la regla de numeración de CONTRIBUTING, se agrega una re
 
 Qué cambia.
 
-- Componente 03: lo nuevo lleva nombre natural, con espacios, en todo lo que lee una persona, incluidos carpetas y documentos de trabajo. Nombre técnico solo donde los espacios rompen algo: archivos que una aplicación o el kit buscan por nombre exacto, código y scripts, lo que se publica en la web y lo que un comando ejecuta por ruta. Ningún nombre lleva tildes ni ñ. Los enlaces Markdown a rutas con espacios van entre ángulos.
-- El árbol de ejemplo del componente 03 y de los módulos cumple la convención: `Documentos/02 Diseno/`, `Entregables/`. Antes mezclaba cinco estilos. La bandeja de aportes pasa a `Documentos/00 Aportes del usuario/`.
+- Componente 03: lo nuevo lleva nombre natural, con espacios, en todo lo que lee una persona, incluidos carpetas y documentos de trabajo. Llevan tildes y ñ, con la advertencia de que algunos sistemas antiguos de correo o ZIP los alteran. Nombre técnico, sin espacios, tildes ni ñ, solo donde rompen algo: archivos que una aplicación o el kit buscan por nombre exacto, código y scripts, lo que se publica en la web o se sube por FTP, y lo que un comando usa por ruta. Los enlaces Markdown a rutas con espacios van entre ángulos, y en proyectos con Git se recomienda `core.quotepath` en `false`.
+- El árbol de ejemplo del componente 03 y de los módulos cumple la convención: `Documentos/02 Diseño/`, `Entregables/`. Antes mezclaba cinco estilos. La bandeja de aportes pasa a `Documentos/00 Aportes del usuario/`.
 - Bloque de reglas y plantilla breve: una línea con la convención.
 - Plantilla 12 y `/kit-informe`: el entregable final con nombre natural y fecha.
 - Comandos: las rutas que se completan van entre comillas; `/kit-adoptar` propone renombrar lo existente solo si el usuario lo pide.
@@ -16,7 +16,7 @@ Qué se conserva. Todo lo de 3.2.0. Los nombres que el kit o una aplicación bus
 
 Qué hace un proyecto que la adopta. Actualizar su bloque de reglas o su plantilla breve. No renombra nada, salvo que el responsable lo pida al adoptar.
 
-Cómo se comprobó y límites. Observación y criterio del responsable en el caso C-12: nombres con guion bajo y mayúsculas en todo, incluido un entregable para la gerencia, y un árbol del kit que enseñaba esa mezcla. Las tres herramientas de Python, de inventario, revisión de redacción y generación de PDF, se probaron con rutas y nombres con espacios, logo incluido. No se revisaron los scripts de PowerShell del núcleo recuperable. Las tildes y la ñ funcionaron en Git, el generador y los ZIP probados; se excluyen por decisión del responsable, como precaución. Autoría: Claude, por indicación humana.
+Cómo se comprobó y límites. Observación y criterio del responsable en el caso C-12: nombres con guion bajo y mayúsculas en todo, incluido un entregable para la gerencia, y un árbol del kit que enseñaba esa mezcla. Las tres herramientas de Python, de inventario, revisión de redacción y generación de PDF, se probaron con rutas y nombres con espacios, logo incluido. No se revisaron los scripts de PowerShell del núcleo recuperable. Las tildes y la ñ funcionaron en Git, en el generador y en ZIP con Windows PowerShell 5.1, PowerShell 7 y Python; no se probaron FTP, correo ni Mac. Autoría: Claude, por indicación humana.
 
 ## 2026-10-18 — MK-066 · pertinencia de cada sección en informes a terceros, sin cambio metodológico
 

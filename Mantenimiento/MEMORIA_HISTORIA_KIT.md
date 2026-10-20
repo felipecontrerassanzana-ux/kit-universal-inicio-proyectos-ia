@@ -6,7 +6,7 @@ Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio 
 
 ## 2026-10-20 · MK-067
 
-- Convención de nombres con el criterio de Felipe, DK-021. Versión 3.3.0 preparada para que la vea antes de integrarla.
+- Convención de nombres con el criterio de Felipe, DK-021. Felipe aprobó la 3.3.0 con tildes y ñ permitidas fuera de lo técnico, e indicó integrarla.
 
 ## 2026-10-18 · MK-066
 

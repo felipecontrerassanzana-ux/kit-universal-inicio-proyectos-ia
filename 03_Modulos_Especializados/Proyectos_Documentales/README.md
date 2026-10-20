@@ -31,7 +31,7 @@ Antes de crear carpetas, aplicar la [estructura base e integración de módulos]
 ```text
 Documentos/
 ├── 00 Contexto/Fuentes/                 originales e inventario compartidos
-├── 02 Diseno/Documentos/                índice, borradores y capítulos
+├── 02 Diseño/Documentos/                índice, borradores y capítulos
 └── 07 Evidencias/Documental/            revisiones de contenido y presentación
 temp/renders/                           vistas temporales regenerables
 Entregables/                            documentos aprobados e índice de entrega
@@ -39,7 +39,7 @@ Entregables/                            documentos aprobados e índice de entreg
 
 | Resultado | Ubicación candidata | Cuándo crear / control |
 |---|---|---|
-| Índice argumental y borradores | `Documentos/02 Diseno/Documentos/` | Crear cuando se redacte; separar estados en cabecera |
+| Índice argumental y borradores | `Documentos/02 Diseño/Documentos/` | Crear cuando se redacte; separar estados en cabecera |
 | Fuentes, citas y anexos de soporte | Ubicación compartida de fuentes y referencias desde el borrador | Preservar original y evitar copias por capítulo |
 | Revisiones editorial/visual | `Documentos/07 Evidencias/Documental/` | Registrar método, fecha, versión y límites |
 | Renders de trabajo | `temp/renders/` | Solo al generar vistas; no confundir con evidencia a conservar |

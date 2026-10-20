@@ -152,7 +152,7 @@ Antes de crear carpetas, aplicar la [estructura base e integración de módulos]
 Documentos/
 ├── 01 Requisitos/Sistema/               alcance y requisitos operativos
 ├── 03 Arquitectura/Sistema/             contratos, dependencias y plan
-├── 04 Operacion/Sistema/                instalación, diagnóstico y reversión
+├── 04 Operación/Sistema/                instalación, diagnóstico y reversión
 └── 07 Evidencias/Sistema/               resultados y evidencia seleccionada
 scripts/                                operaciones y verificadores mantenibles
 config/                                 configuración sin secretos

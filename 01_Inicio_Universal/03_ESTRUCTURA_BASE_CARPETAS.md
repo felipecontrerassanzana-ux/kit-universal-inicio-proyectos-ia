@@ -26,11 +26,11 @@ Al crear un archivo o una carpeta, el nombre es natural, con espacios, salvo don
 
 | Qué | Nombre | Ejemplo |
 |---|---|---|
-| Lo que lee una persona: carpetas, documentos de trabajo y entregables | Natural, con espacios | `02 Diseno/`, `Investigacion de mercado.md`, «Informe de avance 2026-10-20.pdf» |
+| Lo que lee una persona: carpetas, documentos de trabajo y entregables | Natural, con espacios, tildes y ñ | `02 Diseño/`, `Investigación de mercado.md`, «Informe de avance 2026-10-20.pdf» |
 | Archivos que una aplicación o el kit buscan por nombre exacto | El que fijan, sin cambios | `AGENTS.md`, `CLAUDE.md`, `INICIO_PROYECTO.md`, `MEMORIA_PERSISTENTE.md` |
-| Código y scripts, lo que se publica en la web y los archivos que un comando ejecuta por ruta | Técnico, sin espacios, con la convención del lenguaje o la herramienta | `generar_informe.py`, `src/` |
+| Código y scripts, lo que se publica en la web o se sube por FTP, y lo que un comando usa por ruta | Técnico: sin espacios, tildes ni ñ, con la convención del lenguaje o la herramienta | `generar_informe.py`, `src/` |
 
-Ningún nombre de archivo o carpeta lleva tildes ni ñ. En un enlace Markdown, una ruta con espacios va entre ángulos: `[plan](<02 Diseno/Plan de trabajo.md>)`; en la terminal, entre comillas. La convención rige para lo nuevo: lo existente se renombra solo si el responsable lo pide, por ejemplo al adoptar, revisando antes los enlaces y comandos que lo nombran. Las carpetas del propio kit quedan como están.
+Algunos sistemas antiguos de correo o de ZIP alteran las tildes y la ñ: si un entregable va a viajar así, conviene comprobar que llegue bien. En un proyecto con Git, configurar `core.quotepath` en `false` para que la terminal muestre esos nombres tal cual y no como códigos. En un enlace Markdown, una ruta con espacios va entre ángulos: `[plan](<02 Diseño/Plan de trabajo.md>)`; en la terminal, entre comillas. La convención rige para lo nuevo: lo existente se renombra solo si el responsable lo pide, por ejemplo al adoptar, revisando antes los enlaces y comandos que lo nombran. Las carpetas del propio kit quedan como están.
 
 El índice indica dónde empezar, qué fuente manda por materia, qué está vigente y qué queda pendiente. Enlazar originales y derivados con corte/autoridad, sin copias editables independientes. Si se genera una exportación, identificar fuente, versión compatible, método y límite. Borrador, comprobado, aceptado y entregado son estados del objeto; moverlo a una carpeta no los concede.
 
@@ -69,9 +69,9 @@ proyecto/
 │   ├── 00 Aportes del usuario/  bandeja de recepción informada al usuario
 │   ├── 00 Contexto/
 │   ├── 01 Requisitos/
-│   ├── 02 Diseno/
+│   ├── 02 Diseño/
 │   ├── 03 Arquitectura/
-│   ├── 04 Operacion/
+│   ├── 04 Operación/
 │   ├── 05 Decisiones/
 │   │   ├── MEMORIA_PERSISTENTE.md   estado vigente, al inicio y breve
 │   │   ├── MEMORIA_HISTORIA.md      lo fechado, que no se reescribe
@@ -137,9 +137,9 @@ Los módulos del índice vigente incluyen una sección de organización document
 |---|---|---|
 | Originales e inventario de fuentes | `Documentos/00 Contexto/Fuentes/` | Preservar y enlazar; tratamiento privado si corresponde |
 | Requisitos y criterios | `Documentos/01 Requisitos/` | Una versión vigente por objeto |
-| Borradores y propuestas | `Documentos/02 Diseno/` | Separar por objeto/módulo solo cuando ayude |
+| Borradores y propuestas | `Documentos/02 Diseño/` | Separar por objeto/módulo solo cuando ayude |
 | Diagramas y modelos | `Documentos/03 Arquitectura/` | Modelo fuente único, vistas relacionadas |
-| Procedimientos | `Documentos/04 Operacion/` | Versiones y responsables explícitos |
+| Procedimientos | `Documentos/04 Operación/` | Versiones y responsables explícitos |
 | Memoria y decisiones | `Documentos/05 Decisiones/` | Gobierno común de todo el proyecto |
 | Cortes anteriores | `Documentos/06 Versiones/` | Historial fuera del recorrido vigente |
 | Evidencia de validación | `Documentos/07 Evidencias/` | Documento/versión/método/resultado vinculados |

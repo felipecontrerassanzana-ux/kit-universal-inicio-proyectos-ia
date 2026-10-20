@@ -28,7 +28,7 @@ Antes de crear carpetas, aplicar la [estructura base e integración de módulos]
 ```text
 Documentos/
 ├── 00 Contexto/Fuentes/                 levantamiento y fuentes compartidas
-├── 02 Diseno/Web/
+├── 02 Diseño/Web/
 │   ├── Contenidos/                     inventario y borradores por ubicación
 │   └── Recursos/                       inventario de imágenes y derechos
 ├── 03 Arquitectura/Web/                 jerarquía, navegación y flujos
@@ -41,7 +41,7 @@ Entregables/                            briefs y propuestas aprobados
 |---|---|---|
 | Levantamiento público y cobertura | `Documentos/00 Contexto/Fuentes/` y análisis enlazado | Separar extracción de interpretación |
 | Mapas y flujos | `Documentos/03 Arquitectura/Web/` | Identificadores coherentes con prototipo |
-| Textos y recursos | `Documentos/02 Diseno/Web/` | Inventarios, borradores, créditos y derechos |
+| Textos y recursos | `Documentos/02 Diseño/Web/` | Inventarios, borradores, créditos y derechos |
 | HTML auxiliar | `prototypes/web/` | Solo cuando esté autorizado; incluir README de alcance |
 | Pruebas y observaciones | `Documentos/07 Evidencias/Web/` | Separar controles estáticos, visuales y con usuarios |
 | Briefs y propuesta aprobada | `Entregables/` | Identificar versión y objeto de aprobación |
