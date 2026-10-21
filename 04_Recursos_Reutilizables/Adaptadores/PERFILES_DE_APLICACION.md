@@ -62,7 +62,7 @@ El estado, las decisiones y los pendientes de este proyecto se escriben en la me
 - Comprobar la carga preguntando en una sesión nueva por el contenido de las reglas, con la indicación de no leer archivos. La fuente señala `/memory` como lista de archivos leídos desde la versión 2.1.280, pero en la extensión de VS Code 2.1.296 no mostró un `AGENTS.md` que sí estaba cargado.
 - La versión se comprueba por cada forma de uso: la línea de comandos y la extensión del editor se actualizan por separado y pueden diferir.
 - Si `AGENTS.md` se carga en cada sesión, preferir la plantilla breve de reglas para que el archivo sea corto.
-- Comandos, instalador y bloqueo de escritura para pausas: [adaptador para Claude Code](Claude_Code/README.md). El bloqueo usa una regla `deny` de edición en `.claude/settings.json` del proyecto; cubre las herramientas de edición de la aplicación, no los scripts que escriben por su cuenta.
+- Comandos e instalador, comunes a las tres aplicaciones: [comandos del kit](Comandos_del_kit/README.md). Bloqueo de escritura para pausas: [adaptador para Claude Code](Claude_Code/README.md). El bloqueo usa una regla `deny` de edición en `.claude/settings.json` del proyecto; cubre las herramientas de edición de la aplicación, no los scripts que escriben por su cuenta.
 
 OBSERVADO 2026-10-12, versión 2.1.296 en Windows, carpetas sintéticas y sesiones no interactivas: `AGENTS.md` sin `CLAUDE.md` cargó solo desde la segunda sesión posterior a la actualización, no en la primera; `CLAUDE.md` con `@AGENTS.md` cargó las reglas; la regla de pausa rechazó crear y editar archivos y permitió leer. En un proyecto real, línea de comandos y extensión de VS Code cargaron `AGENTS.md` directamente.
 

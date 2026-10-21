@@ -12,7 +12,7 @@ Para usarlo necesitas una IA que trabaje sobre tu equipo: que abra la carpeta de
 
 | Aplicación | Guía |
 |---|---|
-| Claude Code, de Anthropic | [Adaptador para Claude Code](04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md), con comandos listos |
+| Claude Code, de Anthropic | [Comandos del kit](04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/README.md) y [adaptador para Claude Code](04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md) |
 | ChatGPT Codex, de OpenAI | En preparación. La documentación de OpenAI lo llama Codex |
 | OpenCode | En preparación |
 

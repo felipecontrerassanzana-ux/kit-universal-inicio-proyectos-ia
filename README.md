@@ -52,7 +52,7 @@ No hace falta leer toda la biblioteca ni copiar todas sus carpetas a un proyecto
 
 Pedir «lee y aplica este iniciador para comenzar» activa el procedimiento, sin tener que copiarlo ni recordar a la IA cada referencia. «Lee este archivo», por sí solo, es una consulta. Los campos se completan de a poco: la IA pregunta solo lo que bloquea el paso siguiente, recupera los tramos que se le cortaron al leer y declara lo que siga sin poder leer.
 
-Con Claude Code, el [adaptador](04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md) hace lo mismo con un comando: `/kit-iniciar`.
+Con los [comandos del kit](04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/README.md) se hace lo mismo con uno: `/kit-iniciar`.
 
 Aquí «orquestador» significa la IA que conduce el trabajo. El kit no exige delegación ni varios agentes.
 
@@ -199,7 +199,7 @@ Ejemplos de selección:
 
 Hay [doce plantillas](04_Recursos_Reutilizables/Plantillas/README.md): diez fichas vacías, una versión breve de las reglas del proyecto y un informe ejecutivo. Las fichas cubren fuentes y cobertura, investigación, tramos y candidatos, mapas y flujos, prototipos y pruebas, contenidos y coherencia, producto y evidencia, configuración y operación, presupuesto, e implementación y aceptación. Se copian al expediente del proyecto solo las necesarias. Los recursos maestros permanecen neutrales: no se completan con datos de empresas, sitios o proyectos particulares.
 
-El [adaptador para Claude Code](04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md) añade comandos `/kit-…` para iniciar, adoptar, recibir, revisar, retomar, pausar, reactivar, preparar informes y cerrar sesión, un instalador, un bloqueo técnico de escritura para proyectos pausados, accesos directos por proyecto y el cálculo de horas por proyecto. Cada comando dice qué nivel de modelo le conviene. Es opcional y no contiene reglas propias: cada comando remite al núcleo.
+Los [comandos del kit](04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/README.md), con su instalador, sirven a Claude Code, ChatGPT Codex y OpenCode: `/kit-…` para iniciar, adoptar, recibir, revisar, retomar, pausar, reactivar, preparar informes y cerrar sesión. Cada comando dice qué nivel de modelo le conviene. El [adaptador para Claude Code](04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md) añade un bloqueo técnico de escritura para proyectos pausados, accesos directos por proyecto y el cálculo de horas por proyecto. Son opcionales y no contienen reglas propias: cada comando remite al núcleo.
 
 La [herramienta de inventario y verificación](04_Recursos_Reutilizables/Codigo/Inventario_y_Verificacion/README.md) es un script Python sin dependencias, utilizable en cualquier sistema. Lista los archivos de un proyecto con tamaño y SHA-256, comprueba que cada uno tenga tratamiento explícito y contrasta origen y destino de una copia. Solo lee; no copia ni modifica. También es opcional. Junto a ella hay una [revisión automática de redacción](04_Recursos_Reutilizables/Codigo/Revision_de_Redaccion/README.md) para antes de entregar un documento y un [generador de informes en PDF](04_Recursos_Reutilizables/Codigo/Generador_PDF/README.md), ambos opcionales y sin dependencias.
 

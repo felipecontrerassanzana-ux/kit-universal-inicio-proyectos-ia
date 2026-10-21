@@ -9,7 +9,7 @@ Pasa al README del adaptador de Claude Code; esa aplicación ya se usa con el ki
 1. **Instalar.** En PowerShell: `irm https://claude.ai/install.ps1 | iex`, o `winget install Anthropic.ClaudeCode`. Con `winget` no se actualiza sola: `winget upgrade Anthropic.ClaudeCode`. Se recomienda Git para Windows. Hay también extensión para VS Code y aplicación de escritorio.
 2. **Cuenta.** Un plan Pro, Max, Team o Enterprise, o una cuenta de Console. La primera vez pide iniciar sesión en el navegador.
 3. **Abrir el proyecto.** En la terminal, entrar a la carpeta del proyecto y escribir `claude`; o abrirla en VS Code con la extensión.
-4. **Instalar los comandos del kit.** `python instalar.py`, desde la carpeta del adaptador.
+4. **Instalar los comandos del kit.** `python instalar.py`, desde la carpeta `Adaptadores/Comandos_del_kit`.
 5. **Iniciar.** `/kit-iniciar` seguido del propósito.
 
 ## Guía de inicio: ChatGPT Codex
@@ -27,7 +27,7 @@ La documentación de OpenAI lo llama Codex. Funciona en la aplicación de ChatGP
 1. **Instalar** la aplicación ChatGPT para escritorio, desde Microsoft Store o con `winget install --id 9PLM9XGG6VKS -s msstore`. En Windows trabaja por defecto con PowerShell; no hace falta WSL.
 2. **Cuenta.** Iniciar sesión con la cuenta de ChatGPT. Según la página de precios de OpenAI, Codex está incluido en los planes Free, Go, Plus, Pro, Business, Edu y Enterprise, sin diferencias declaradas para Windows.
 3. **Abrir el proyecto.** «Add new project» o Ctrl+O, elegir la carpeta del proyecto, luego Codex y «New chat». Una sola carpeta por proyecto: hay reportes de la comunidad, no oficiales, de errores en Windows al agregar una segunda.
-4. **Instalar los comandos del kit.** `python instalar.py --aplicacion codex`, desde la carpeta del adaptador.
+4. **Instalar los comandos del kit.** `python instalar.py --aplicacion codex`, desde la carpeta `Adaptadores/Comandos_del_kit`.
 5. **Iniciar.** `$kit-iniciar` seguido del propósito.
 
 ### Las reglas del proyecto
@@ -40,7 +40,7 @@ Codex carga como máximo 32 KiB de reglas en total, sumando las generales y las 
 
 ### Los comandos del kit
 
-Instálalos una vez, desde la carpeta del adaptador:
+Instálalos una vez, desde la carpeta `Adaptadores/Comandos_del_kit`:
 
 ```text
 python instalar.py --aplicacion codex
@@ -82,7 +82,7 @@ Codex usa su protección nativa de Windows cuando trabaja en PowerShell. En WSL2
 2. **Modelo.** OpenCode no trae cuenta propia: dentro de la aplicación, `/connect` y elegir un proveedor de modelos, con su clave y su facturación.
 3. **Abrir el proyecto.** En la terminal, entrar a la carpeta del proyecto y escribir `opencode`.
 4. **No usar `/init`.** Ese comando analiza la carpeta y genera su propio `AGENTS.md`, que competiría con el del kit.
-5. **Instalar los comandos del kit.** `python instalar.py --aplicacion opencode`, desde la carpeta del adaptador.
+5. **Instalar los comandos del kit.** `python instalar.py --aplicacion opencode`, desde la carpeta `Adaptadores/Comandos_del_kit`.
 6. **Iniciar.** `/kit-iniciar` seguido del propósito.
 
 ### Las reglas del proyecto
@@ -93,7 +93,7 @@ Tus preferencias generales van en `~/.config/opencode/AGENTS.md`. Si ese archivo
 
 ### Los comandos del kit
 
-Instálalos una vez, desde la carpeta del adaptador:
+Instálalos una vez, desde la carpeta `Adaptadores/Comandos_del_kit`:
 
 ```text
 python instalar.py --aplicacion opencode

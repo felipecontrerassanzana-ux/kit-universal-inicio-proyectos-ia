@@ -39,7 +39,7 @@ Estado: EN_EJECUCION desde 2026-10-12 · decisión: DK-015, delegación del mant
 - No agregar una regla sin un fallo observado que la justifique. El núcleo y los recursos se mantienen neutrales: sin nombres ni datos de proyectos; lo particular va en `Mantenimiento/`.
 - Antes de escribir algo que dependa del comportamiento de una aplicación, consultar su documentación oficial vigente y, si se puede, observarlo en una prueba.
 - Probar lo ejecutable antes de darlo por hecho: pruebas automáticas para Python; analizador estático y ejecución en Windows PowerShell 5.1 y PowerShell 7 para scripts de PowerShell. Decir qué se observó y qué no.
-- Después de cambiar un comando en `04_Recursos_Reutilizables/Adaptadores/Claude_Code/skills/`, ejecutar `instalar.py` para actualizar la copia instalada.
+- Después de cambiar un comando en `04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills/`, ejecutar `instalar.py` para actualizar la copia instalada.
 
 ## Registro en la misma pasada
 

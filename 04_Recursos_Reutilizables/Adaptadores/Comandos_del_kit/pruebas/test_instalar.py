@@ -138,5 +138,77 @@ class PruebasOtrasAplicaciones(unittest.TestCase):
         self.assertFalse((self.destino / "kit-cierre").exists())
 
 
+class PruebasVersionYObsoletos(unittest.TestCase):
+    """La versión del kit escrita en cada comando y el retiro de los que ya no existen."""
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.destino = Path(self._tmp.name) / "skills"
+
+    def tearDown(self) -> None:
+        self._tmp.cleanup()
+
+    def test_la_version_del_readme_se_lee(self) -> None:
+        version = instalar.version_del_kit(instalar.RAIZ_KIT)
+        self.assertRegex(version, r"^\d+\.\d+\.\d+$")
+
+    def test_sin_readme_la_version_es_desconocida(self) -> None:
+        self.assertEqual(instalar.version_del_kit(Path(self._tmp.name)), "desconocida")
+
+    def test_cada_comando_instalado_lleva_la_version(self) -> None:
+        version = instalar.version_del_kit(instalar.RAIZ_KIT)
+        for aplicacion in ("claude-code", "codex"):
+            destino = self.destino / aplicacion
+            ejecutar("--aplicacion", aplicacion, "--destino", str(destino))
+            for nombre in (p.name for p in instalar.skills_del_kit()):
+                archivo = destino / nombre / "SKILL.md"
+                contenido = archivo.read_text(encoding="utf-8")
+                self.assertEqual(contenido.count(instalar.MARCA_VERSION), 1, f"{aplicacion}/{nombre}")
+                self.assertEqual(instalar.version_instalada(archivo), version)
+                self.assertTrue(contenido.startswith("---\nname: " + nombre + "\n"))
+
+    def test_versiones_avisa_de_los_que_quedaron_atras(self) -> None:
+        ejecutar("--destino", str(self.destino))
+        _, texto = ejecutar("--destino", str(self.destino), "--versiones")
+        self.assertNotIn("no coinciden", texto)
+        viejo = self.destino / "kit-cierre" / "SKILL.md"
+        viejo.write_text(viejo.read_text(encoding="utf-8").replace(instalar.MARCA_VERSION, "<!-- x ", 1), encoding="utf-8")
+        _, texto = ejecutar("--destino", str(self.destino), "--versiones")
+        self.assertIn("sin versión", texto)
+        self.assertIn("1 no coinciden", texto)
+
+    def crear_obsoleto(self, con_marca: bool) -> Path:
+        ejecutar("--aplicacion", "codex", "--destino", str(self.destino))
+        obsoleto = self.destino / "kit-viejo" / "SKILL.md"
+        obsoleto.parent.mkdir(parents=True)
+        obsoleto.write_text("---\nname: kit-viejo\n---\n" + (instalar.MARCA if con_marca else "ajena") + "\n", encoding="utf-8")
+        (obsoleto.parent / "agents").mkdir()
+        (obsoleto.parent / "agents" / "openai.yaml").write_text(instalar.OPENAI_YAML, encoding="utf-8")
+        return obsoleto
+
+    def test_retira_el_obsoleto_con_marca_y_deja_los_vigentes(self) -> None:
+        obsoleto = self.crear_obsoleto(True)
+        codigo, texto = ejecutar("--destino", str(self.destino), "--retirar-obsoletos")
+        self.assertEqual(codigo, 0, texto)
+        self.assertFalse(obsoleto.parent.exists())
+        for nombre in (p.name for p in instalar.skills_del_kit()):
+            self.assertTrue((self.destino / nombre / "SKILL.md").is_file(), nombre)
+
+    def test_no_retira_lo_ajeno(self) -> None:
+        ajeno = self.crear_obsoleto(False)
+        ejecutar("--destino", str(self.destino), "--retirar-obsoletos")
+        self.assertTrue(ajeno.is_file())
+
+    def test_en_simulacion_no_retira(self) -> None:
+        propio = self.crear_obsoleto(True)
+        ejecutar("--destino", str(self.destino), "--retirar-obsoletos", "--simular")
+        self.assertTrue(propio.is_file())
+
+    def test_sin_carpeta_de_destino_no_falla(self) -> None:
+        codigo, texto = ejecutar("--destino", str(self.destino), "--retirar-obsoletos")
+        self.assertEqual(codigo, 0, texto)
+        self.assertIn("No hay comandos obsoletos", texto)
+
+
 if __name__ == "__main__":
     unittest.main()
