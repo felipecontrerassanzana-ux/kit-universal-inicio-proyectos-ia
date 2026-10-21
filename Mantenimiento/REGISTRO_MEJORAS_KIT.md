@@ -1002,6 +1002,14 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-073 — instalador, etapa 2 parcial: pasos 00, 01, 01b, 04 y 05 · 2026-10-21
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El instalador para Windows no tenía todavía ningún paso construido | DK-023 y DK-024; diseño del instalador, etapa 2 | Faltaban los pasos que el motor del núcleo ejecutará y sus pruebas | Carpeta `Codigo/Instalador_del_kit/` con el módulo común, los pasos de verificar el equipo, Git, servicio remoto, instalar comandos y verificación final, su suite y la configuración del analizador | `Codigo/Instalador_del_kit/` |
+
+Por indicación de Felipe: seguir con la etapa 2 si la 1 estaba bien. Comprobación: la suite de 12 casos pasa en Windows PowerShell 5.1 y en PowerShell 7, incluido un plan de tres pasos dentro del motor del núcleo; PSScriptAnalyzer 1.25 sin hallazgos con las tres reglas excluidas a propósito; los pasos 00 y 05 corridos contra este equipo, con los nueve comandos de Claude Code en 3.3.2 aprobados. La suite encontró un error real de sintaxis (`"$x:"`), corregido. Límites: `winget` no se probó instalando nada real, solo la rama de simulación y la de falta de confirmación; faltan el paso 02 (Python) y el 03 (detección de aplicaciones), que el diseño deja al nivel más capaz, y la comprobación de Python del paso 00; la búsqueda de Python del módulo común es provisional; el hook de Git del paso 01 se deja para la etapa 6. El motor del núcleo llama a `powershell.exe` por nombre y necesita que su carpeta esté en el PATH; la suite la agrega, y en el equipo de Felipe lo está.
+
 ## MK-072 — instalador, etapa 1: comandos comunes, versión escrita y retiro de obsoletos · 2026-10-20
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

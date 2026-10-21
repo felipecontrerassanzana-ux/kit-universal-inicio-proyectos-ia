@@ -4,6 +4,10 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-10-21 · MK-073
+
+- Etapa 2 del instalador, parcial: pasos 00, 01, 01b, 04 y 05 en `Codigo/Instalador_del_kit/`, con su suite de 12 casos en 5.1 y 7. Quedaron para el nivel más capaz el paso 02 (Python) y el 03 (aplicaciones). La etapa 1 se integró antes, en la solicitud de revisión 73.
+
 ## 2026-10-20 · MK-072
 
 - Etapa 1 del instalador: los comandos y `instalar.py` pasaron a `Adaptadores/Comandos_del_kit/`; cada comando instalado lleva la versión del kit; `--versiones` y `--retirar-obsoletos` (RK-17 cerrada). Comandos reinstalados en Claude Code.
