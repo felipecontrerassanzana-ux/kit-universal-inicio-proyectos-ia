@@ -56,8 +56,8 @@ Cada paso tiene tres partes: diagnosticar, actuar y verificar. Si lo que hace ya
 | 00 Verificar el equipo | Versión de Windows, `winget`, Git, Python, Chrome o Edge, ruta del kit y permiso de escritura en la carpeta del usuario. Para Python no basta que exista el comando: se comprueba la versión que responde, porque Windows trae un acceso que solo abre la tienda | No |
 | 01 Git | Si falta, lo instala con `winget install -e --id Git.Git`, previa confirmación. Siempre: los controles de versiones del kit dependen de él. Después instala el hook de Git en la copia del mantenimiento, si es esa | Sí, se pide al llegar al paso |
 | 01b Servicio remoto | Pregunta si el usuario respalda sus proyectos en un servicio remoto: GitHub, GitLab o ninguno. Ofrece GitHub CLI (`gh`, `winget install -e --id GitHub.cli`) o GitLab CLI (`glab`, `winget install -e --id GLab.GLab`) según la respuesta. El inicio de sesión lo hace la persona en el navegador | Según el paquete |
-| 02 Python | Si falta o es anterior a 3.9, lo instala con `winget install -e --id Python.Python.3.13 --scope user`, previa confirmación. Después vuelve a leer el PATH, porque la sesión en curso no ve el cambio | No, por verificar |
-| 03 Detectar aplicaciones | Claude Code, por su comando `claude`. ChatGPT y Codex, por sus paquetes de la tienda, `OpenAI.ChatGPT-Desktop` y `OpenAI.Codex`. OpenCode, por su comando `opencode`. Muestra lo detectado y deja marcar o desmarcar a mano | No |
+| 02 Python | Si no hay un Python 3.9 o posterior que responda, lo instala con el gestor oficial, previa confirmación: `winget install -e --id Python.PythonInstallManager`, si falta el gestor, y `pymanager install default --yes`. Corregido el 2026-10-24 por DK-025; antes decía `Python.Python.3.13 --scope user`, el instalador tradicional, obsoleto desde 3.14. Los intérpretes se buscan en el registro (PEP 514), en el PATH y en `pymanager list`, y nunca se ejecutan los accesos de `WindowsApps`: con el gestor instalado y sin ningún Python, ejecutar uno instala Python automáticamente | No |
+| 03 Detectar aplicaciones | Claude Code, por su comando `claude` o su ruta nativa `~/.local/bin/claude.exe`. ChatGPT Codex, por su paquete de la tienda `OpenAI.Codex` o por su CLI `codex`, que leen la misma carpeta de comandos. OpenCode, por su comando `opencode`. ChatGPT y Claude de escritorio se informan aparte, porque no reciben comandos. Deja el resultado en un JSON para que la ventana lo muestre y se marque o desmarque a mano. Precisado el 2026-10-24: `OpenAI.ChatGPT-Desktop` y `OpenAI.Codex` son nombres de paquetes de la tienda, no identificadores de `winget`; en `winget`, `OpenAI.Codex` es el CLI | No |
 | 04 Instalar los comandos | Llama a `instalar.py` con `--aplicacion` por cada aplicación marcada. No duplica su lógica | No |
 | 05 Verificación final | Comprueba que cada comando instalado lleva la marca del kit y su versión, y que las rutas que cita existen | No |
 
@@ -123,12 +123,16 @@ Los pasos 01 y 02 nunca instalan sin confirmación. Antes de aceptar los términ
 3. **Tema oscuro.**
 4. **Hook de Git:** siempre que haya Git, que con DK-024 es siempre. En la copia del mantenimiento se instala.
 
+## 12b. Decisión de Felipe, 2026-10-24 (DK-025)
+
+Python se instala con el gestor oficial, Python Install Manager, y no con el instalador tradicional. Fuente: la [documentación de Python para Windows](https://docs.python.org/3/using/windows.html), consultada el 2026-10-24, que recomienda el gestor y declara el instalador tradicional obsoleto desde 3.14. Que `--yes` acepta las preguntas del gestor y que `install` no abre su asistente inicial se comprobó en su [código fuente](https://github.com/python/pymanager), el mismo día.
+
 ## 13. Otras herramientas, con su condición (DK-024)
 
 | Herramienta | Para qué | Cuándo se ofrece |
 |---|---|---|
 | Git | Historial y respaldo de cada proyecto | Siempre |
-| Python 3.9 o posterior | Comandos y herramientas del kit | Siempre |
+| Python 3.9 o posterior | Comandos y herramientas del kit | Siempre, con el gestor oficial (DK-025) |
 | GitHub CLI o GitLab CLI | Subir proyectos a un servicio remoto y revisar cambios | Según el servicio que use la persona. En `winget`: `GitHub.cli` y `GLab.GLab`, comprobados con `winget show` el 2026-10-20 |
 | Node.js | Instalar OpenCode con `npm` | Solo si se elige OpenCode y no se instala con `choco` o `scoop` |
 | PSScriptAnalyzer | Revisar scripts de PowerShell | En la copia del mantenimiento y en proyectos con scripts de PowerShell; en las dos versiones de PowerShell, que tienen carpetas de módulos distintas |
@@ -143,5 +147,6 @@ No se agregan otras sin una necesidad observada en un proyecto.
 - ChatGPT y Codex como paquetes de la tienda.
 - OpenCode no instalado, aunque existe su carpeta de configuración.
 - Python 3.12 real, que también responde por el acceso de `WindowsApps`.
+- Añadido el 2026-10-24: el gestor oficial de Python instalado (`PythonSoftwareFoundation.PythonManager`), cuyos alias son los `python.exe`, `py.exe` y `pymanager.exe` de `WindowsApps`; el lanzador tradicional `py.exe` en `AppData\Local\Programs\Python\Launcher`; en el registro, el 3.12 con su ejecutable y una entrada 3.13 sin ruta. Claude de escritorio y ChatGPT de escritorio, como paquetes de la tienda.
 - Git en `Program Files`.
 - `winget` disponible y PowerShell 7.6.

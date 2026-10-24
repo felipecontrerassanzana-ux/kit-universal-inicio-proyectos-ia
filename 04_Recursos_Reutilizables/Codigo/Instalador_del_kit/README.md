@@ -7,6 +7,7 @@ Herramienta en construcción, por etapas, según el [diseño](../../../Mantenimi
 | Carpeta | Qué tiene |
 |---|---|
 | `modulos/comun.ps1` | Funciones compartidas: raíz y versión del kit, carpetas de comandos por aplicación, búsqueda de comandos, instalación con `winget` solo con confirmación |
+| `modulos/deteccion.ps1` | Detección de Python y de las aplicaciones, solo de lectura. Nunca ejecuta los accesos de `WindowsApps` |
 | `pasos/` | Un script por paso. Terminan con código 0 si el paso quedó hecho u omitido, y con 1 si falló |
 | `pruebas/probar-pasos.ps1` | Prueba los pasos, el módulo y el paso dentro del motor del núcleo; no instala nada con `winget` y escribe solo en una carpeta temporal |
 | `PSScriptAnalyzerSettings.psd1` | Reglas excluidas a propósito, con su razón |
@@ -15,13 +16,15 @@ Herramienta en construcción, por etapas, según el [diseño](../../../Mantenimi
 
 | Paso | Qué hace |
 |---|---|
-| `00-verificar-equipo` | Diagnostica Windows, kit, permiso de escritura, `winget`, Git y navegador, sin cambiar nada |
+| `00-verificar-equipo` | Diagnostica Windows, kit, permiso de escritura, `winget`, Git, Python y navegador, sin cambiar nada |
 | `01-git` | Instala Git con `winget` si falta, y solo con `-Confirmado` |
 | `01b-servicio-remoto` | Instala GitHub CLI o GitLab CLI según `-Servicio` (`ninguno`, `github` o `gitlab`) |
+| `02-python` | Si no hay un Python 3.9 o posterior que responda, lo instala con el gestor oficial, solo con `-Confirmado` |
+| `03-detectar-aplicaciones` | Detecta Claude Code, ChatGPT Codex y OpenCode; con `-RutaResultado` deja lo detectado en un JSON |
 | `04-instalar-comandos` | Llama a `instalar.py` por cada aplicación de `-Aplicaciones` |
 | `05-verificacion-final` | Comprueba la marca, la versión y las rutas de cada comando instalado |
 
-Faltan el paso 02 (Python) y el 03 (detección de aplicaciones), la ventana, el mantenimiento y los documentos. Mientras tanto, el paso 04 usa una búsqueda de Python provisional en el módulo común.
+Faltan la ventana, el mantenimiento y los documentos.
 
 ## Verificar
 

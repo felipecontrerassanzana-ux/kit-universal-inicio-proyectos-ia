@@ -12,6 +12,10 @@ Qué hace un proyecto que la adopta. Nada obligatorio; se toma en la siguiente a
 
 Cómo se comprobó y límites. Enlaces locales; ninguna sección enlazaba el título que cambió. Decisión DK-024. Autoría: Claude, por indicación humana.
 
+## 2026-10-24 — MK-074 · instalador, etapa 2 completa: Python con el gestor oficial y detección de aplicaciones, sin cambio metodológico
+
+Detalle en el [registro de mejoras, MK-074](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-074--instalador-etapa-2-completa-python-con-el-gestor-oficial-y-detección-de-aplicaciones--2026-10-24).
+
 ## 2026-10-21 — MK-073 · instalador, etapa 2 parcial: pasos 00, 01, 01b, 04 y 05, sin cambio metodológico
 
 Detalle en el [registro de mejoras, MK-073](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-073--instalador-etapa-2-parcial-pasos-00-01-01b-04-y-05--2026-10-21).
