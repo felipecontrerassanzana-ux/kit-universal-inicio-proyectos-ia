@@ -61,7 +61,8 @@ function Instalar-ConWinget {
         [Parameter(Mandatory = $true)][string]$IdPaquete,
         [Parameter(Mandatory = $true)][string]$Comando,
         [switch]$Confirmado,
-        [switch]$Simular
+        [switch]$Simular,
+        [string]$CarpetaDatos = ""
     )
     $ruta = Buscar-Comando $Comando
     if ($ruta) {
@@ -90,5 +91,9 @@ function Instalar-ConWinget {
         return 1
     }
     Write-Host "Correcto: $Nombre instalado ($ruta)."
+    # Lo que se instaló de verdad queda registrado, para mostrarlo y saber qué retirar.
+    if (Get-Command Registrar-Instalacion -ErrorAction SilentlyContinue) {
+        try { Registrar-Instalacion -Que $Nombre -Via "winget $IdPaquete" -Detalle $ruta -CarpetaDatos $CarpetaDatos } catch { Write-Host "AVISO: no se pudo registrar la instalación: $($_.Exception.Message)" }
+    }
     return 0
 }

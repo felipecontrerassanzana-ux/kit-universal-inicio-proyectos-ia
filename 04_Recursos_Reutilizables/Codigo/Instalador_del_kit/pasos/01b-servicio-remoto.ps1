@@ -9,10 +9,12 @@
 param(
     [string]$Servicio = "ninguno",
     [switch]$Confirmado,
-    [switch]$Simular
+    [switch]$Simular,
+    [string]$CarpetaDatos = ""
 )
 $ErrorActionPreference = "Stop"
 . (Join-Path $PSScriptRoot "..\modulos\comun.ps1")
+. (Join-Path $PSScriptRoot "..\modulos\mantenimiento.ps1")
 
 switch ($Servicio.ToLowerInvariant()) {
     "ninguno" { Write-Host "OMITIDO: sin servicio remoto no hace falta ninguna herramienta."; exit 0 }
@@ -21,6 +23,6 @@ switch ($Servicio.ToLowerInvariant()) {
     default { Write-Host "ERROR: servicio '$Servicio' no reconocido. Use ninguno, github o gitlab."; exit 1 }
 }
 
-$codigo = Instalar-ConWinget -Nombre $paquete.Nombre -IdPaquete $paquete.Id -Comando $paquete.Comando -Confirmado:$Confirmado -Simular:$Simular
+$codigo = Instalar-ConWinget -Nombre $paquete.Nombre -IdPaquete $paquete.Id -Comando $paquete.Comando -Confirmado:$Confirmado -Simular:$Simular -CarpetaDatos $CarpetaDatos
 if ($codigo -eq 0) { Write-Host "Para iniciar sesión, ejecute en una terminal: $($paquete.Sesion). Se hace en el navegador; el instalador no pide ni guarda credenciales." }
 exit $codigo

@@ -190,9 +190,9 @@ try {
     Probar-Caso "Paso 04: simula sin escribir, instala en carpeta temporal y rechaza lo inválido" {
         Exigir ((Ejecutar-Paso "04-instalar-comandos.ps1").codigo -eq 0) "Sin aplicaciones debe omitir"
         Exigir ((Ejecutar-Paso "04-instalar-comandos.ps1" @("-Aplicaciones", "emacs")).codigo -eq 1) "Una aplicación desconocida debe fallar"
-        $simulado = Ejecutar-Paso "04-instalar-comandos.ps1" @("-Aplicaciones", "claude-code", "-Destino", $destino, "-Simular")
+        $simulado = Ejecutar-Paso "04-instalar-comandos.ps1" @("-Aplicaciones", "claude-code", "-CarpetaDatos", (Join-Path $temporal "datos"), "-Destino", $destino, "-Simular")
         Exigir ($simulado.codigo -eq 0 -and -not (Test-Path -LiteralPath $destino)) "La simulación escribió o falló: $($simulado.texto)"
-        $real = Ejecutar-Paso "04-instalar-comandos.ps1" @("-Aplicaciones", "claude-code", "-Destino", $destino)
+        $real = Ejecutar-Paso "04-instalar-comandos.ps1" @("-Aplicaciones", "claude-code", "-CarpetaDatos", (Join-Path $temporal "datos"), "-Destino", $destino)
         Exigir ($real.codigo -eq 0) "La instalación falló: $($real.texto)"
         Exigir (@(Get-ChildItem -LiteralPath $destino -Directory).Count -ge 9) "No instaló los nueve comandos"
         Exigir ((Ejecutar-Paso "04-instalar-comandos.ps1" @("-Aplicaciones", "claude-code", "-KitRaiz", $temporal)).codigo -eq 1) "Un kit vacío debe fallar"

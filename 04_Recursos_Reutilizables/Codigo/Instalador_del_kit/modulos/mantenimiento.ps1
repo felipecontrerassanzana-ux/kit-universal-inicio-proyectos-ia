@@ -1,0 +1,221 @@
+﻿# Comprobaciones y acciones de mantenimiento del kit: estado de Git, configuración de Git, modelo
+# predeterminado de Claude Code, comandos instalados, registro de lo instalado y ejecución de instalar.py.
+# Se carga con dot-sourcing, después de comun.ps1. Compatible con Windows PowerShell 5.1 y PowerShell 7.
+
+$script:MarcaKit = "<!-- kit-universal:adaptador-claude-code -->"
+$script:CarpetaComandosKit = "04_Recursos_Reutilizables\Adaptadores\Comandos_del_kit"
+
+function Obtener-CarpetaDatos {
+    param([string]$CarpetaDatos = "")
+    if ($CarpetaDatos) { return $CarpetaDatos }
+    return (Join-Path $env:LOCALAPPDATA "KitUniversal")
+}
+
+# --- Git del kit y configuración de Git ---
+
+function Obtener-EstadoGitKit {
+    # Solo lee. Con -Buscar consulta el remoto (git fetch), que no toca los archivos del kit.
+    param([Parameter(Mandatory = $true)][string]$Raiz, [switch]$Buscar)
+    $estado = [ordered]@{ disponible = $false; motivo = ""; rama = ""; principal = $false; nombrePrincipal = "main"; limpio = $true; cambios = 0; remoto = $false; atras = 0; adelante = 0 }
+    $git = Buscar-Comando "git"
+    if (-not $git) { $estado.motivo = "Git no está instalado"; return [PSCustomObject]$estado }
+    if (-not (Test-Path -LiteralPath (Join-Path $Raiz ".git"))) { $estado.motivo = "esta copia del kit no es un repositorio Git"; return [PSCustomObject]$estado }
+    $rama = @(& $git -C $Raiz branch --show-current 2>&1)
+    if ($LASTEXITCODE -ne 0) { $estado.motivo = "Git no pudo leer la copia del kit: $($rama -join ' ')"; return [PSCustomObject]$estado }
+    $estado.disponible = $true
+    $estado.rama = ([string]($rama | Select-Object -First 1)).Trim()
+    $cambios = @(& $git -C $Raiz status --porcelain 2>$null)
+    $estado.cambios = $cambios.Count
+    $estado.limpio = ($cambios.Count -eq 0)
+    $cabeza = @(& $git -C $Raiz symbolic-ref --short refs/remotes/origin/HEAD 2>$null)
+    if ($LASTEXITCODE -eq 0 -and $cabeza.Count -gt 0) { $estado.nombrePrincipal = ([string]$cabeza[0]).Trim() -replace "^origin/", "" }
+    $estado.principal = ($estado.rama -eq $estado.nombrePrincipal)
+    if ($Buscar) { & $git -C $Raiz fetch --quiet origin 2>$null | Out-Null }
+    & $git -C $Raiz rev-parse --verify --quiet "origin/$($estado.nombrePrincipal)" 2>$null | Out-Null
+    if ($LASTEXITCODE -eq 0) {
+        $estado.remoto = $true
+        $cuenta = @(& $git -C $Raiz rev-list --left-right --count "HEAD...origin/$($estado.nombrePrincipal)" 2>$null)
+        if ($LASTEXITCODE -eq 0 -and $cuenta.Count -gt 0) {
+            $partes = ([string]$cuenta[0]) -split "\s+"
+            $estado.adelante = [int]$partes[0]
+            $estado.atras = [int]$partes[1]
+        }
+    }
+    return [PSCustomObject]$estado
+}
+
+function Obtener-AvisosGitKit {
+    param([Parameter(Mandatory = $true)][object]$Estado)
+    $avisos = @()
+    if (-not $Estado.disponible) { return $avisos }
+    if (-not $Estado.principal) { $avisos += "El kit está en la rama '$($Estado.rama)', no en la principal ('$($Estado.nombrePrincipal)'). Un proyecto que lo adopte o lo revise ve lo que esa rama tenga, no lo integrado." }
+    if (-not $Estado.limpio) { $avisos += "El kit tiene $($Estado.cambios) cambio(s) sin confirmar." }
+    if ($Estado.principal -and $Estado.atras -gt 0) { $avisos += "La copia del kit va $($Estado.atras) commit(s) detrás del remoto: se actualiza desde Mantenimiento." }
+    return $avisos
+}
+
+function Obtener-ConfiguracionGit {
+    # Con -Raiz, la identidad (user.name y user.email) es la que Git ve dentro de esa carpeta: global o propia del
+    # repositorio. Quien trabaja con una identidad distinta por proyecto no tiene una global y no por eso le falta.
+    # Sin -Raiz, solo la global. core.quotepath se lee siempre de la global, que es la que el instalador fija.
+    param([string]$Raiz = "")
+    $git = Buscar-Comando "git"
+    $configuracion = [ordered]@{ disponible = [bool]$git; nombre = $false; correo = $false; quotepath = "" }
+    if (-not $git) { return [PSCustomObject]$configuracion }
+    $lugar = if ($Raiz -and (Test-Path -LiteralPath (Join-Path $Raiz ".git"))) { @("-C", $Raiz, "config") } else { @("config", "--global") }
+    $nombre = @(& $git @lugar --get user.name 2>$null)
+    $correo = @(& $git @lugar --get user.email 2>$null)
+    $quote = @(& $git config --global --get core.quotepath 2>$null)
+    $configuracion.nombre = [bool]($nombre -and ([string]$nombre[0]).Trim())
+    $configuracion.correo = [bool]($correo -and ([string]$correo[0]).Trim())
+    if ($quote.Count -gt 0) { $configuracion.quotepath = ([string]$quote[0]).Trim() }
+    return [PSCustomObject]$configuracion
+}
+
+function Obtener-ModeloPredeterminadoClaude {
+    # Lo que fija el usuario en ~/.claude/settings.json (lo escribe «/model <nombre>») y, por encima de
+    # eso, ANTHROPIC_MODEL. Los ajustes de proyecto y de la organización no se leen aquí.
+    param([string]$RutaConfiguracion = "", [string]$VariableEntorno = $env:ANTHROPIC_MODEL)
+    if (-not $RutaConfiguracion) { $RutaConfiguracion = Join-Path $env:USERPROFILE ".claude\settings.json" }
+    $valor = ""
+    $origen = ""
+    if (Test-Path -LiteralPath $RutaConfiguracion -PathType Leaf) {
+        try {
+            $datos = Get-Content -LiteralPath $RutaConfiguracion -Raw -Encoding UTF8 | ConvertFrom-Json
+            if ($datos.PSObject.Properties["model"] -and $datos.model) { $valor = [string]$datos.model; $origen = "settings.json" }
+        } catch { $valor = "" }
+    }
+    if ($VariableEntorno) { $valor = $VariableEntorno; $origen = "ANTHROPIC_MODEL" }
+    return [PSCustomObject]@{ valor = $valor; origen = $origen }
+}
+
+function Probar-ModeloMasCapaz {
+    # El kit llama «más capaz» a Opus y a Fable; «best» es el alias de documentación para el mejor disponible.
+    param([string]$Valor)
+    return [bool]($Valor -match "(?i)opus|fable|^best")
+}
+
+function Obtener-AvisosEquipo {
+    # Los avisos del diagnóstico, con el mismo texto en el paso 00 y en la ventana.
+    param([string[]]$AvisosKit = @(), [object]$ConfiguracionGit = $null, [object]$Modelo = $null)
+    $avisos = @($AvisosKit | Where-Object { $_ })
+    if ($ConfiguracionGit -and $ConfiguracionGit.disponible) {
+        if (-not $ConfiguracionGit.nombre -or -not $ConfiguracionGit.correo) { $avisos += "Git no tiene identidad (user.name y user.email) ni global ni en el kit: cada proyecto necesitará la suya antes del primer commit. Se fija con git config, global o por proyecto." }
+        if ($ConfiguracionGit.quotepath -ne "false") { $avisos += "core.quotepath no está en false: Git escapa las tildes de los nombres de archivo. El paso 01 lo fija con confirmación." }
+    }
+    if ($Modelo -and $Modelo.valor -and (Probar-ModeloMasCapaz $Modelo.valor)) {
+        $avisos += "El modelo predeterminado de Claude Code es '$($Modelo.valor)' ($($Modelo.origen)): toda sesión nueva empieza con el más capaz. Para volver al intermedio: /model sonnet."
+    }
+    return $avisos
+}
+
+# --- Comandos instalados ---
+
+function Normalizar-RutaKit {
+    param([string]$Ruta)
+    if (-not $Ruta) { return "" }
+    return ($Ruta.Replace("\", "/").TrimEnd("/")).ToLowerInvariant()
+}
+
+function Leer-RaizDeComando {
+    # La raíz del kit que quedó escrita en un comando instalado: aparece antes de MANUAL_USUARIO.md
+    # o de MODELOS.md en la línea del nivel de modelo.
+    param([string]$Texto)
+    $encontrada = [regex]::Match($Texto, '`([^`\r\n]+?)/(?:MANUAL_USUARIO\.md|04_Recursos_Reutilizables/Adaptadores/Claude_Code/MODELOS\.md)`')
+    if ($encontrada.Success) { return $encontrada.Groups[1].Value }
+    return ""
+}
+
+function Obtener-ComandosInstalados {
+    <#
+      Cada comando con la marca del kit en la carpeta de una aplicación: su versión, a qué copia del kit
+      apunta y en qué estado está frente al kit actual.
+    #>
+    param(
+        [Parameter(Mandatory = $true)][string]$Raiz,
+        [Parameter(Mandatory = $true)][string]$Aplicacion,
+        [string]$Destino = ""
+    )
+    $carpeta = if ($Destino) { $Destino } else { Obtener-CarpetaComandos -Aplicacion $Aplicacion }
+    $versionKit = Obtener-VersionKit -Raiz $Raiz
+    $propios = @(Get-ChildItem -LiteralPath (Join-Path $Raiz "$($script:CarpetaComandosKit)\skills") -Directory -ErrorAction SilentlyContinue | ForEach-Object { $_.Name })
+    $lista = @()
+    if (-not (Test-Path -LiteralPath $carpeta -PathType Container)) { return $lista }
+    foreach ($directorio in Get-ChildItem -LiteralPath $carpeta -Directory) {
+        $archivo = Join-Path $directorio.FullName "SKILL.md"
+        if (-not (Test-Path -LiteralPath $archivo -PathType Leaf)) { continue }
+        $texto = Get-Content -LiteralPath $archivo -Raw -Encoding UTF8
+        if (-not $texto.Contains($script:MarcaKit)) { continue }
+        $version = [regex]::Match($texto, "<!-- kit-universal:version ([^ >]+) -->")
+        $raizEscrita = Leer-RaizDeComando -Texto $texto
+        $versionEscrita = if ($version.Success) { $version.Groups[1].Value } else { "" }
+        $estado = "al día"
+        if ($propios -notcontains $directorio.Name) { $estado = "obsoleto" }
+        elseif (-not $versionEscrita) { $estado = "sin versión" }
+        elseif ($versionEscrita -ne $versionKit) { $estado = "atrasado" }
+        elseif ($raizEscrita -and (Normalizar-RutaKit $raizEscrita) -ne (Normalizar-RutaKit $Raiz)) { $estado = "otra copia" }
+        $lista += [PSCustomObject]@{ nombre = $directorio.Name; version = $versionEscrita; raiz = $raizEscrita; estado = $estado; carpeta = $carpeta }
+    }
+    return $lista
+}
+
+# --- Registro de lo que instaló el instalador ---
+
+function Obtener-RutaRegistro {
+    param([string]$CarpetaDatos = "")
+    return (Join-Path (Obtener-CarpetaDatos $CarpetaDatos) "instalado.json")
+}
+
+function Leer-RegistroInstalacion {
+    param([string]$CarpetaDatos = "")
+    $ruta = Obtener-RutaRegistro $CarpetaDatos
+    if (-not (Test-Path -LiteralPath $ruta -PathType Leaf)) { return @() }
+    # Windows PowerShell 5.1 entrega un arreglo JSON como un solo objeto: se enumera para aplanarlo, o al
+    # volver a guardarlo quedaría envuelto en {value, Count} y se perderían entradas.
+    try { return @(Get-Content -LiteralPath $ruta -Raw -Encoding UTF8 | ConvertFrom-Json | ForEach-Object { $_ }) } catch { return @() }
+}
+
+function Registrar-Instalacion {
+    # Solo se llama cuando algo se instaló de verdad, nunca cuando ya estaba.
+    param(
+        [Parameter(Mandatory = $true)][string]$Que,
+        [Parameter(Mandatory = $true)][string]$Via,
+        [string]$Detalle = "",
+        [string]$CarpetaDatos = ""
+    )
+    $ruta = Obtener-RutaRegistro $CarpetaDatos
+    $carpeta = Split-Path -Parent $ruta
+    if (-not (Test-Path -LiteralPath $carpeta)) { New-Item -ItemType Directory -Path $carpeta -Force | Out-Null }
+    $entradas = @(Leer-RegistroInstalacion $CarpetaDatos)
+    $entradas += [PSCustomObject]@{ fecha = (Get-Date).ToString("o"); que = $Que; via = $Via; detalle = $Detalle }
+    $temporal = "$ruta.tmp-$PID"
+    ConvertTo-Json -InputObject @($entradas) -Depth 4 | Set-Content -LiteralPath $temporal -Encoding UTF8
+    Move-Item -LiteralPath $temporal -Destination $ruta -Force
+}
+
+# --- instalar.py ---
+
+function Obtener-RutaPython {
+    param([string]$Indicada = "")
+    if ($Indicada) { return $Indicada }
+    $encontrado = Buscar-Python
+    if ($encontrado) { return $encontrado.Ruta }
+    return $null
+}
+
+function Ejecutar-InstaladorComandos {
+    # Llama a instalar.py sin duplicar su lógica; devuelve su código de salida y deja su texto en la salida del paso.
+    param(
+        [Parameter(Mandatory = $true)][string]$Python,
+        [Parameter(Mandatory = $true)][string]$KitRaiz,
+        [Parameter(Mandatory = $true)][string]$Aplicacion,
+        [string[]]$Opciones = @(),
+        [string]$Destino = ""
+    )
+    $instalador = Join-Path $KitRaiz "$($script:CarpetaComandosKit)\instalar.py"
+    $env:PYTHONUTF8 = "1"
+    $argumentos = @("-I", $instalador, "--aplicacion", $Aplicacion, "--kit", $KitRaiz) + @($Opciones)
+    if ($Destino) { $argumentos += @("--destino", $Destino) }
+    & $Python @argumentos 2>&1 | ForEach-Object { Write-Host ("{0}" -f $_) }
+    return $LASTEXITCODE
+}

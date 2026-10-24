@@ -49,7 +49,7 @@ try {
     Probar-Caso "La ventana carga y tiene todos sus controles" {
         $salida = & $interprete -NoProfile -ExecutionPolicy Bypass -File (Join-Path $instalador "instalador.ps1") -SoloCargar -CarpetaDatos (Join-Path $temporal "datos") 2>&1
         Exigir ($LASTEXITCODE -eq 0) "instalador.ps1 -SoloCargar falló: $($salida -join ' ')"
-        Exigir (($salida -join " ") -match "Ventana cargada: 26 controles y [1-9] gu") "No informó los 26 controles y alguna guía: $($salida -join ' ')"
+        Exigir (($salida -join " ") -match "Ventana cargada: 39 controles y [1-9] gu") "No informó los 39 controles y alguna guía: $($salida -join ' ')"
     }
 
     Probar-Caso "Plan: no escribe parámetros vacíos ni falsos" {
@@ -138,7 +138,7 @@ try {
     Probar-Caso "Instalación real con el motor, sin confirmación y en carpeta temporal" {
         $carpeta = Join-Path $temporal "instalacion"
         $destino = Join-Path $temporal "comandos instalados"
-        $plan = Nuevo-PlanInstalacion -CarpetaPasos $pasos -Aplicaciones @("claude-code") -KitRaiz $kit -Destino $destino
+        $plan = Nuevo-PlanInstalacion -CarpetaPasos $pasos -Aplicaciones @("claude-code") -KitRaiz $kit -Destino $destino -CarpetaDatos (Join-Path $temporal "datos")
         $r = Ejecutar-PlanComoLaVentana -Plan $plan -Carpeta $carpeta
         $estados = ($r.resumen.pasos.Values | ForEach-Object { "$($_.id)=$($_.estado)" }) -join " "
         Exigir ($r.codigo -eq 0 -and $r.resumen.resultado -eq "completo") "La instalación no terminó completa: $estados"
