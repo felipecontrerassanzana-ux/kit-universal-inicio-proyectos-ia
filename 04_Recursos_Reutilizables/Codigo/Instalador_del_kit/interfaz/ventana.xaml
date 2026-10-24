@@ -120,7 +120,7 @@
 
             <TextBlock FontWeight="SemiBold" Text="Qué se instalará"/>
             <TextBox x:Name="TextoPendientes" Height="80" Margin="0,4,0,6"/>
-            <CheckBox x:Name="ChkAcepto" Content="Acepto que se instale lo anterior con winget y los términos de sus paquetes y orígenes."/>
+            <CheckBox x:Name="ChkAcepto" Content="Acepto que se haga lo anterior, incluidos los términos de los paquetes y orígenes de winget."/>
             <TextBlock x:Name="TextoAcuerdos" Foreground="{StaticResource TextoSuave}" Margin="20,0,0,12" Text="winget pide aceptar los acuerdos de cada paquete y de su origen; al marcar la casilla los aceptas tú, y el instalador los acepta en tu nombre al instalar."/>
 
             <StackPanel Orientation="Horizontal">

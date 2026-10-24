@@ -12,6 +12,10 @@ Qué hace un proyecto que la adopta. Nada obligatorio; se toma en la siguiente a
 
 Cómo se comprobó y límites. Enlaces locales; ninguna sección enlazaba el título que cambió. Decisión DK-024. Autoría: Claude, por indicación humana.
 
+## 2026-10-24 — MK-080 · guía del instalador para personas y casilla de Git, sin cambio metodológico
+
+Detalle en el [registro de mejoras, MK-080](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-080--guía-del-instalador-para-personas-y-casilla-de-git--2026-10-24).
+
 ## 2026-10-24 — MK-079 · instalador, OpenCode de escritorio y decisión sobre Qwen Code, sin cambio metodológico
 
 Detalle en el [registro de mejoras, MK-079](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-079--instalador-opencode-de-escritorio-y-decisión-sobre-qwen-code--2026-10-24).

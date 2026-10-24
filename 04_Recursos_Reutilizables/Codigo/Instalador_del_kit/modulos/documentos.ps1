@@ -8,6 +8,7 @@ function Obtener-ListaGuias {
     param([Parameter(Mandatory = $true)][string]$KitRaiz, [Parameter(Mandatory = $true)][string]$CarpetaInstalador)
     $adaptadores = Join-Path $KitRaiz "04_Recursos_Reutilizables\Adaptadores"
     $candidatas = @(
+        @{ titulo = "Guía del instalador"; ruta = (Join-Path $CarpetaInstalador "Guía del instalador.md") },
         @{ titulo = "Manual de uso"; ruta = (Join-Path $KitRaiz "MANUAL_USUARIO.md") },
         @{ titulo = "Qué es el kit"; ruta = (Join-Path $KitRaiz "README.md") },
         @{ titulo = "Comandos del kit"; ruta = (Join-Path $adaptadores "Comandos_del_kit\README.md") },
@@ -15,7 +16,7 @@ function Obtener-ListaGuias {
         @{ titulo = "Claude Code"; ruta = (Join-Path $adaptadores "Claude_Code\README.md") },
         @{ titulo = "Perfiles de aplicación"; ruta = (Join-Path $adaptadores "PERFILES_DE_APLICACION.md") },
         @{ titulo = "Cambios del kit"; ruta = (Join-Path $KitRaiz "CHANGELOG.md") },
-        @{ titulo = "Este instalador"; ruta = (Join-Path $CarpetaInstalador "README.md") }
+        @{ titulo = "Instalador, detalle técnico"; ruta = (Join-Path $CarpetaInstalador "README.md") }
     )
     return @($candidatas | Where-Object { Test-Path -LiteralPath $_.ruta -PathType Leaf } | ForEach-Object { [PSCustomObject]$_ })
 }

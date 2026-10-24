@@ -1002,6 +1002,14 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-080 — guía del instalador para personas y casilla de Git · 2026-10-24
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Lo que una persona lee sobre el instalador era un README para quien lo mantiene y una línea del manual; el aviso de `core.quotepath` prometía fijarlo con la aceptación, pero con todo instalado la ventana no mostraba esa casilla | Diseño del instalador, sección 10; DK-026, punto 5 | No había una guía de uso; la configuración de Git quedaba sin forma de aceptarse | «Guía del instalador», primera en la pestaña Guías y enlazada desde el manual y el README de los comandos; el README del instalador pasa a ser el detalle técnico; `core.quotepath` cuenta como pendiente para que aparezca la casilla; perfil de OpenCode con lo observado en la aplicación de escritorio | `Guía del instalador.md`, `modulos/plan.ps1`, `modulos/documentos.ps1`, ventana, manual, README, perfiles |
+
+Por indicación de Felipe, que preguntó si la ayuda y la documentación estaban bien. La revisión de redacción del kit pasó por la guía nueva y quedó sin hallazgos tras corregir seis; sobre los demás documentos dio 4 en el manual, 2 en el README del instalador, 9 en el de los comandos, 21 en el de Claude Code y 23 en el README del kit, que quedan como candidatos de RK-28 y RK-33. Cada afirmación de la guía se contrastó con el código y los textos de la ventana. Comprobación: las cinco suites en Windows PowerShell 5.1 y en PowerShell 7 y PSScriptAnalyzer sin hallazgos. Límite: la guía describe la ventana tal como está, antes de la prueba real de la etapa 6.
+
 ## MK-079 — instalador, OpenCode de escritorio y decisión sobre Qwen Code · 2026-10-24
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

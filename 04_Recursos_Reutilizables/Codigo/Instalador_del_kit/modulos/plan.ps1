@@ -128,6 +128,12 @@ function Obtener-Pendientes {
             $pendientes += "$($entrada.nombre), $origen. $($entrada.nota)"
         }
     }
+    # core.quotepath se fija en el paso 01, pero solo con la aceptación de la ventana, que aparece cuando hay algo pendiente:
+    # por eso se cuenta aquí. Sin esto, con todo instalado nunca habría una casilla que lo permita.
+    $configuracionGit = if ($Equipo.PSObject.Properties["configuracionGit"]) { $Equipo.configuracionGit } else { $null }
+    if ($configuracionGit -and $configuracionGit.disponible -and $configuracionGit.quotepath -ne "false") {
+        $pendientes += "Git: fijar core.quotepath en false (git config --global), para que los nombres con tildes se vean bien en Git."
+    }
     if ($RaicesAccesos) { $pendientes += "Accesos de VS Code para cada proyecto de $RaicesAccesos, en la carpeta «Proyectos IA» del escritorio, con «Actualizar accesos.cmd» y «Horas por proyecto.cmd» si faltan." }
     return $pendientes
 }
