@@ -1,0 +1,301 @@
+﻿<#
+.SINOPSIS
+  Ventana del instalador del kit. Diagnostica el equipo al abrir, muestra qué falta, y al aceptar
+  ejecuta los pasos con el motor del núcleo recuperable en un proceso aparte, para no congelar la ventana.
+
+.NOTAS
+  -CarpetaDatos: dónde guardar planes, eventos, registros y resúmenes. Por omisión, %LOCALAPPDATA%\KitUniversal,
+   fuera del kit, para que el kit no se llene de registros.
+  -SoloCargar: carga la ventana y conecta sus eventos sin mostrarla; lo usan las pruebas.
+  Nada se instala sin la casilla de aceptación: la confirmación la da la persona en la ventana,
+  nunca un parámetro de este script.
+#>
+[CmdletBinding()]
+param(
+    [string]$CarpetaDatos = "",
+    [switch]$SoloCargar
+)
+$ErrorActionPreference = "Stop"
+$aqui = $PSScriptRoot
+. (Join-Path $aqui "modulos\comun.ps1")
+. (Join-Path $aqui "modulos\plan.ps1")
+. (Join-Path $aqui "modulos\eventos.ps1")
+$kit = Obtener-RaizKit
+$nucleo = Join-Path $kit "04_Recursos_Reutilizables\Codigo\Nucleo_Recuperable_Windows"
+. (Join-Path $nucleo "modulos\recuperacion-interfaz.ps1")
+# El módulo del núcleo activa el modo estricto al cargarse; esta ventana no está escrita para él.
+Set-StrictMode -Off
+
+if ([Threading.Thread]::CurrentThread.GetApartmentState() -ne [Threading.ApartmentState]::STA) {
+    Write-Host "ERROR: la ventana necesita PowerShell en modo STA. Ábrala con: powershell.exe -STA -File instalador.ps1"
+    exit 1
+}
+if (-not $CarpetaDatos) { $CarpetaDatos = Join-Path $env:LOCALAPPDATA "KitUniversal" }
+$carpetaLogs = Join-Path $CarpetaDatos "logs"
+$powershell51 = Join-Path $env:SystemRoot "System32\WindowsPowerShell\v1.0\powershell.exe"
+# El motor lanza cada paso con powershell.exe por nombre: su carpeta tiene que estar en el PATH.
+$carpeta51 = Split-Path -Parent $powershell51
+if (@($env:Path -split ";") -notcontains $carpeta51) { $env:Path = "$carpeta51;$env:Path" }
+
+Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase
+[xml]$xaml = Get-Content -LiteralPath (Join-Path $aqui "interfaz\ventana.xaml") -Raw -Encoding UTF8
+$ventana = [Windows.Markup.XamlReader]::Load((New-Object System.Xml.XmlNodeReader $xaml))
+
+$controlesEsperados = @(
+    "Pestanas", "TabInicio", "TabProgreso", "TabConsola", "TabResumen", "TabGuias", "TabMantenimiento", "TextoEstado",
+    "TextoEquipo", "ChkClaude", "ChkCodex", "ChkOpencode", "TextoDeteccion", "CmbServicio", "TextoPendientes", "ChkAcepto",
+    "BtnInstalar", "BtnDiagnosticar", "ListaPasos", "BtnDetener", "TextoConsola", "TextoResumen", "BtnGuardarResumen",
+    "ListaGuias", "TextoGuia", "TextoMantenimiento"
+)
+$c = @{}
+foreach ($nombre in $controlesEsperados) {
+    $control = $ventana.FindName($nombre)
+    if ($null -eq $control) { throw "Falta el control '$nombre' en interfaz\ventana.xaml" }
+    $c[$nombre] = $control
+}
+$casillas = [ordered]@{ "claude-code" = $c.ChkClaude; "codex" = $c.ChkCodex; "opencode" = $c.ChkOpencode }
+$textosEstado = @{ pendiente = "Pendiente"; en_curso = "En curso…"; correcto = "Hecho"; omitido = "Ya estaba (omitido)"; fallido = "Falló"; bloqueado = "No se ejecutó: depende de otro paso" }
+
+$script:ejecucion = $null
+$script:equipo = $null
+$script:pendientes = @()
+$script:ultimoResumen = @()
+
+function Escribir-Estado { param([string]$Texto) $c.TextoEstado.Text = $Texto }
+
+function Agregar-Consola {
+    param([string]$Linea)
+    $c.TextoConsola.AppendText($Linea + "`r`n")
+    $c.TextoConsola.ScrollToEnd()
+}
+
+function Probar-EnCurso { return ($null -ne $script:ejecucion -and -not $script:ejecucion.Terminada) }
+
+function Actualizar-Controles {
+    $enCurso = Probar-EnCurso
+    $hayApps = @($casillas.Values | Where-Object { $_.IsChecked -eq $true }).Count -gt 0
+    $aceptado = ($script:pendientes.Count -eq 0) -or ($c.ChkAcepto.IsChecked -eq $true)
+    $equipoListo = ($null -ne $script:equipo) -and ([int]$script:equipo.fallos -eq 0)
+    $c.BtnInstalar.IsEnabled = (-not $enCurso) -and $equipoListo -and $aceptado -and ($hayApps -or $script:pendientes.Count -gt 0)
+    $c.BtnDiagnosticar.IsEnabled = -not $enCurso
+    $c.BtnDetener.IsEnabled = $enCurso -and ($script:ejecucion.Tipo -eq "instalacion") -and -not $script:ejecucion.DetencionPedida
+    foreach ($casilla in $casillas.Values) { $casilla.IsEnabled = -not $enCurso }
+    $c.CmbServicio.IsEnabled = -not $enCurso
+    $c.ChkAcepto.IsEnabled = -not $enCurso
+}
+
+function Obtener-Servicio {
+    $elegido = $c.CmbServicio.SelectedItem
+    if ($null -eq $elegido) { return "ninguno" }
+    return [string]$elegido.Tag
+}
+
+function Actualizar-Pendientes {
+    if ($null -eq $script:equipo) { $script:pendientes = @(); Actualizar-Controles; return }
+    $script:pendientes = @(Obtener-Pendientes -Equipo $script:equipo -Servicio (Obtener-Servicio))
+    if ($script:pendientes.Count -eq 0) {
+        $c.TextoPendientes.Text = "Nada que instalar con winget: lo necesario ya está en el equipo. Solo se pondrán los comandos del kit."
+        $c.ChkAcepto.Visibility = "Collapsed"
+    } else {
+        $c.TextoPendientes.Text = ($script:pendientes | ForEach-Object { "- $_" }) -join "`r`n"
+        $c.ChkAcepto.Visibility = "Visible"
+    }
+    Actualizar-Controles
+}
+
+function Refrescar-Pasos {
+    $filas = @(foreach ($paso in $script:ejecucion.Resumen.pasos.Values) {
+        [PSCustomObject]@{ id = $paso.id; nombre = $paso.nombre; estadoTexto = $textosEstado[$paso.estado]; duracion = $paso.duracion }
+    })
+    $c.ListaPasos.ItemsSource = $filas
+}
+
+function Iniciar-Motor {
+    param([string]$Tipo, [object[]]$Plan, [string]$Carpeta)
+    New-Item -ItemType Directory -Path $Carpeta -Force | Out-Null
+    $rutaPlan = Join-Path $Carpeta "plan.json"
+    $rutaEventos = Join-Path $Carpeta "eventos.jsonl"
+    $rutaDetencion = Join-Path $Carpeta "detener.solicitud"
+    Guardar-Plan -Plan $Plan -Ruta $rutaPlan
+    $argumentos = Obtener-ArgumentosMotor -Motor (Join-Path $nucleo "motor-instalacion.ps1") -RutaPlan $rutaPlan -RutaEventos $rutaEventos -CarpetaLogs (Join-Path $Carpeta "logs") -RutaDetencion $rutaDetencion
+    $proceso = Start-Process -FilePath $powershell51 -ArgumentList $argumentos -WindowStyle Hidden -PassThru
+    $script:ejecucion = @{
+        Tipo = $Tipo; Proceso = $proceso; Carpeta = $Carpeta; RutaEventos = $rutaEventos; RutaDetencion = $rutaDetencion
+        Posicion = 0L; Resumen = (Nuevo-Resumen -Plan $Plan); Terminada = $false; DetencionPedida = $false
+    }
+    if ($Tipo -eq "instalacion") { Refrescar-Pasos }
+    Actualizar-Controles
+    $temporizador.Start()
+}
+
+function Iniciar-Diagnostico {
+    $carpeta = Join-Path $CarpetaDatos ("ejecuciones\{0}-diagnostico" -f (Get-Date -Format "yyyyMMdd-HHmmss"))
+    $plan = Nuevo-PlanDiagnostico -CarpetaPasos (Join-Path $aqui "pasos") -CarpetaResultados (Join-Path $carpeta "resultados") -KitRaiz $kit
+    $script:equipo = $null
+    Escribir-Estado "Revisando el equipo…"
+    $c.TextoEquipo.Text = "Revisando…"
+    Agregar-Consola "=== Diagnóstico del equipo ==="
+    Iniciar-Motor -Tipo "diagnostico" -Plan $plan -Carpeta $carpeta
+}
+
+function Leer-Json {
+    param([string]$Ruta)
+    if (-not (Test-Path -LiteralPath $Ruta -PathType Leaf)) { return $null }
+    try { return (Get-Content -LiteralPath $Ruta -Raw -Encoding UTF8 | ConvertFrom-Json) } catch { return $null }
+}
+
+function Mostrar-Diagnostico {
+    $resultados = Join-Path $script:ejecucion.Carpeta "resultados"
+    $equipo = Leer-Json (Join-Path $resultados "equipo.json")
+    $apps = Leer-Json (Join-Path $resultados "aplicaciones.json")
+    if ($null -eq $equipo) {
+        $c.TextoEquipo.Text = "No se pudo revisar el equipo. El detalle está en la pestaña Consola."
+        Escribir-Estado "El diagnóstico no terminó. Revise la consola y vuelva a intentarlo."
+        Actualizar-Pendientes
+        return
+    }
+    $siNo = { param($v) if ($v) { $v } else { "falta" } }
+    $lineas = @(
+        "Windows      $($equipo.windows)",
+        "Kit          $(if ($equipo.kit.valido) { "versión $($equipo.kit.version) en $($equipo.kit.ruta)" } else { "incompleto en $($equipo.kit.ruta)" })",
+        "Escritura    $(if ($equipo.escritura) { 'sí' } else { 'no' }) en la carpeta del usuario",
+        "winget       $(& $siNo $equipo.winget)",
+        "Git          $(& $siNo $equipo.git)",
+        "Python       $(if ($equipo.python) { "$($equipo.python.version) en $($equipo.python.ruta)" } else { 'falta' })",
+        "GitHub CLI   $(if ($equipo.gh) { $equipo.gh } else { 'no instalado' })",
+        "GitLab CLI   $(if ($equipo.glab) { $equipo.glab } else { 'no instalado' })",
+        "Navegador    $(if ($equipo.navegador) { $equipo.navegador } else { 'no encontrado' })"
+    )
+    $c.TextoEquipo.Text = $lineas -join "`r`n"
+    $script:equipo = $equipo
+
+    $detalles = @()
+    if ($apps) {
+        foreach ($app in @($apps.aplicaciones)) {
+            $casilla = $casillas[[string]$app.id]
+            if ($casilla) { $casilla.IsChecked = [bool]$app.detectada }
+            $detalles += "$($app.nombre): $(if ($app.detectada) { $app.evidencia } elseif ($app.evidencia) { "no detectada ($($app.evidencia))" } else { 'no detectada' })"
+        }
+    }
+    $c.TextoDeteccion.Text = $detalles -join "`r`n"
+    if ([int]$equipo.fallos -gt 0) { Escribir-Estado "Hay $($equipo.fallos) problema(s) que impiden instalar. El detalle está en la pestaña Consola." }
+    else { Escribir-Estado "Equipo revisado. Elija las aplicaciones y pulse Instalar." }
+    Actualizar-Pendientes
+}
+
+function Terminar-Ejecucion {
+    $temporizador.Stop()
+    $script:ejecucion.Terminada = $true
+    $resumen = $script:ejecucion.Resumen
+    if (-not $resumen.terminado) { $resumen.resultado = "interrumpido"; $resumen.mensajeFinal = "El motor terminó sin informar el final." }
+    if ($script:ejecucion.Tipo -eq "diagnostico") {
+        Mostrar-Diagnostico
+    } else {
+        Refrescar-Pasos
+        $script:ultimoResumen = @(Formatear-Resumen $resumen)
+        $c.TextoResumen.Text = $script:ultimoResumen -join "`r`n"
+        try { $script:ultimoResumen | Set-Content -LiteralPath (Join-Path $script:ejecucion.Carpeta "resumen.txt") -Encoding UTF8 } catch { Agregar-Consola "AVISO: no se pudo guardar el resumen: $($_.Exception.Message)" }
+        $c.BtnGuardarResumen.IsEnabled = $true
+        $c.Pestanas.SelectedItem = $c.TabResumen
+        Escribir-Estado "Instalación terminada: $($resumen.resultado). Pulse «Volver a revisar el equipo» en Inicio para ver cómo quedó."
+    }
+    Actualizar-Controles
+}
+
+function Procesar-Eventos {
+    if (-not (Probar-EnCurso)) { return }
+    $terminoProceso = $script:ejecucion.Proceso.HasExited
+    $lectura = Leer-EventosNuevos -Ruta $script:ejecucion.RutaEventos -Posicion $script:ejecucion.Posicion
+    $script:ejecucion.Posicion = $lectura.Posicion
+    foreach ($evento in $lectura.Eventos) {
+        Aplicar-Evento -Resumen $script:ejecucion.Resumen -Evento $evento
+        switch ([string]$evento.tipo) {
+            "salida" { Agregar-Consola ("[{0}] {1}" -f $evento.id, $evento.mensaje) }
+            "paso_iniciado" { Agregar-Consola ("--- Paso {0}: {1}" -f $evento.id, $evento.mensaje) }
+            "paso_fallido" { Agregar-Consola ("!!! Paso {0}: {1}" -f $evento.id, $evento.mensaje) }
+            "paso_bloqueado" { Agregar-Consola ("!!! Paso {0}: {1}" -f $evento.id, $evento.mensaje) }
+            "motor_finalizado" { Agregar-Consola ("=== {0}" -f $evento.mensaje) }
+        }
+    }
+    if ($script:ejecucion.Tipo -eq "instalacion" -and $lectura.Eventos.Count -gt 0) { Refrescar-Pasos }
+    # Se termina cuando el motor informa su final o cuando su proceso ya salió y se leyó todo lo que escribió.
+    if ($script:ejecucion.Resumen.terminado -or $terminoProceso) { Terminar-Ejecucion }
+}
+
+$temporizador = New-Object System.Windows.Threading.DispatcherTimer
+$temporizador.Interval = [TimeSpan]::FromMilliseconds(300)
+$temporizador.Add_Tick({ Procesar-Eventos })
+
+$c.BtnInstalar.Add_Click({
+    $aplicaciones = @(foreach ($id in $casillas.Keys) { if ($casillas[$id].IsChecked -eq $true) { $id } })
+    $confirmado = ($script:pendientes.Count -gt 0) -and ($c.ChkAcepto.IsChecked -eq $true)
+    $plan = Nuevo-PlanInstalacion -CarpetaPasos (Join-Path $aqui "pasos") -Aplicaciones $aplicaciones -Servicio (Obtener-Servicio) -Confirmado $confirmado -KitRaiz $kit
+    $carpeta = Join-Path $CarpetaDatos ("ejecuciones\{0}-instalacion" -f (Get-Date -Format "yyyyMMdd-HHmmss"))
+    $c.BtnGuardarResumen.IsEnabled = $false
+    $c.TextoResumen.Text = "La instalación está en curso."
+    Agregar-Consola "=== Instalación ==="
+    Escribir-Estado "Instalando. Puede seguir el avance en Progreso y el detalle en Consola."
+    Iniciar-Motor -Tipo "instalacion" -Plan $plan -Carpeta $carpeta
+    $c.Pestanas.SelectedItem = $c.TabProgreso
+})
+$c.BtnDiagnosticar.Add_Click({ Iniciar-Diagnostico })
+$c.BtnDetener.Add_Click({
+    "detener" | Set-Content -LiteralPath $script:ejecucion.RutaDetencion -Encoding ASCII
+    $script:ejecucion.DetencionPedida = $true
+    Escribir-Estado "Se detendrá al terminar el paso en curso."
+    Actualizar-Controles
+})
+$c.BtnGuardarResumen.Add_Click({
+    $dialogo = New-Object Microsoft.Win32.SaveFileDialog
+    $dialogo.FileName = "Resumen de la instalacion del kit.txt"
+    $dialogo.Filter = "Texto (*.txt)|*.txt"
+    if ($dialogo.ShowDialog($ventana) -eq $true) {
+        $script:ultimoResumen | Set-Content -LiteralPath $dialogo.FileName -Encoding UTF8
+        Escribir-Estado "Resumen guardado en $($dialogo.FileName)"
+    }
+})
+foreach ($casilla in $casillas.Values) { $casilla.Add_Click({ Actualizar-Controles }) }
+$c.ChkAcepto.Add_Click({ Actualizar-Controles })
+$c.CmbServicio.Add_SelectionChanged({ Actualizar-Pendientes })
+
+$guias = @(
+    @{ titulo = "Manual de uso"; ruta = (Join-Path $kit "MANUAL_USUARIO.md") },
+    @{ titulo = "Comandos del kit"; ruta = (Join-Path $kit "04_Recursos_Reutilizables\Adaptadores\Comandos_del_kit\README.md") },
+    @{ titulo = "Claude Code"; ruta = (Join-Path $kit "04_Recursos_Reutilizables\Adaptadores\Claude_Code\README.md") },
+    @{ titulo = "Este instalador"; ruta = (Join-Path $aqui "README.md") }
+) | Where-Object { Test-Path -LiteralPath $_.ruta -PathType Leaf } | ForEach-Object { [PSCustomObject]$_ }
+$c.ListaGuias.ItemsSource = @($guias)
+$c.ListaGuias.Add_SelectionChanged({
+    $guia = $c.ListaGuias.SelectedItem
+    if ($guia) { $c.TextoGuia.Text = Get-Content -LiteralPath $guia.ruta -Raw -Encoding UTF8 }
+})
+
+$ventana.Add_Loaded({ Iniciar-Diagnostico })
+$ventana.Add_Closing({
+    $evento = $args[1]
+    # El diagnóstico solo lee: cerrar mientras corre no deja nada a medias.
+    if (-not (Probar-EnCurso) -or $script:ejecucion.Tipo -eq "diagnostico") { return }
+    $politica = Obtener-PoliticaRecuperacionInterfaz -InstalacionEnCurso ($script:ejecucion.Tipo -eq "instalacion") -Procesos @([PSCustomObject]@{ Nombre = "motor"; Proceso = $script:ejecucion.Proceso })
+    if (-not $politica.permitirCerrar) {
+        $evento.Cancel = $true
+        [Windows.MessageBox]::Show($ventana, "Hay un proceso en curso. Pulse «Detener después del paso en curso» en Progreso y espere a que termine.", "Instalador del kit") | Out-Null
+    }
+})
+$ventana.Dispatcher.Add_UnhandledException({
+    $evento = $args[1]
+    $evento.Handled = $true
+    $instalando = (Probar-EnCurso) -and ($script:ejecucion.Tipo -eq "instalacion")
+    $procesos = if (Probar-EnCurso) { @([PSCustomObject]@{ Nombre = "motor"; Proceso = $script:ejecucion.Proceso }) } else { @() }
+    $politica = Obtener-PoliticaRecuperacionInterfaz -InstalacionEnCurso $instalando -Procesos $procesos
+    try {
+        $incidencia = Guardar-IncidenciaInterfaz -CarpetaLogs $carpetaLogs -Excepcion $evento.Exception -Politica $politica
+        Escribir-Estado "$($politica.mensaje) Registro: $($incidencia.Log)"
+    } catch { Escribir-Estado $politica.mensaje }
+    if ($politica.puedeRestaurarControles) { Actualizar-Controles }
+})
+
+if ($SoloCargar) {
+    Write-Host "Ventana cargada: $($c.Count) controles y $(@($guias).Count) guías."
+    exit 0
+}
+$null = $ventana.ShowDialog()

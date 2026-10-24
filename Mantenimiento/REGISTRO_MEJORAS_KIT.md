@@ -1002,6 +1002,14 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-075 — instalador, etapa 3: ventana, motor y pestañas · 2026-10-24
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Los pasos solo se podían correr uno por uno desde la consola | Diseño del instalador, secciones 4, 6 y 8; DK-023 (tema oscuro) | Faltaba la ventana que los ordena, muestra el avance y pide la aceptación | Ventana WPF con seis pestañas; diagnóstico al abrir con el mismo motor; aplicaciones marcadas según la detección; lista de lo que se instalaría y casilla de aceptación, sin la cual ningún paso instala; avance, consola, resumen guardable y guías; detención después del paso en curso; cierre bloqueado durante una instalación y errores de la interfaz registrados con la política del núcleo. Lógica de planes y eventos en módulos aparte, con pruebas. El paso 00 deja su resultado en JSON | `Codigo/Instalador_del_kit/` |
+
+Por indicación de Felipe: seguir con la etapa 3 en el nivel más capaz, después de responder en el chat que tener un instalador no afecta a las sesiones que usan el kit. Comprobación: nueva suite de la ventana, 8/8, y la de los pasos, 18/18, en Windows PowerShell 5.1 y en PowerShell 7; la suite de la ventana ejecuta con el motor un diagnóstico y una instalación sin confirmación, lanzados como los lanza la ventana y desde una carpeta con espacios; PSScriptAnalyzer sin hallazgos en las dos; la ventana se abrió en 5.1, terminó el diagnóstico, se capturó su pantalla y se cerró con código 0, sin incidencias registradas. Límites: no se probaron los clics (instalar, detener, guardar el resumen, guías); el selector del servicio queda con el estilo claro de Windows; las acciones de mantenimiento y el lanzador son de las etapas 4 y 5.
+
 ## MK-074 — instalador, etapa 2 completa: Python con el gestor oficial y detección de aplicaciones · 2026-10-24
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
