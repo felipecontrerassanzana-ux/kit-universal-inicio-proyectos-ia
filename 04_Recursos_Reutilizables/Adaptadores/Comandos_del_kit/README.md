@@ -24,6 +24,10 @@ Ninguno se activa solo: se ejecutan únicamente cuando el usuario los escribe. C
 
 ## Instalación
 
+En Windows, lo más corto es abrir `Instalador del kit.cmd`, en la carpeta del kit. Revisa el equipo, instala Git y Python si faltan y tú lo aceptas, detecta Claude Code, ChatGPT Codex y OpenCode, y deja estos comandos en las que elijas. Su pestaña de Mantenimiento ve las versiones, reinstala, retira los obsoletos y desinstala. Lo abre la persona; una sesión de IA no debe ejecutarlo. Más en [el instalador](../../Codigo/Instalador_del_kit/README.md).
+
+Lo que sigue es lo que el instalador hace por debajo, y sirve en cualquier sistema:
+
 ```text
 python instalar.py
 ```

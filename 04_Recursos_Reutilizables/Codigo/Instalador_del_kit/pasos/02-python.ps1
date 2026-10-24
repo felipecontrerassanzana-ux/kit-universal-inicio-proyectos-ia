@@ -13,11 +13,13 @@
 param(
     [switch]$Confirmado,
     [switch]$Simular,
-    [string]$PythonMinimo = "3.9"
+    [string]$PythonMinimo = "3.9",
+    [string]$CarpetaDatos = ""
 )
 $ErrorActionPreference = "Stop"
 . (Join-Path $PSScriptRoot "..\modulos\comun.ps1")
 . (Join-Path $PSScriptRoot "..\modulos\deteccion.ps1")
+. (Join-Path $PSScriptRoot "..\modulos\mantenimiento.ps1")
 $minima = [version]$PythonMinimo
 
 $python = Buscar-Python -Minima $minima
@@ -36,7 +38,7 @@ if (-not $Confirmado) {
 }
 
 if (-not $gestor) {
-    $codigo = Instalar-ConWinget -Nombre "Python Install Manager" -IdPaquete "Python.PythonInstallManager" -Comando "pymanager" -Confirmado
+    $codigo = Instalar-ConWinget -Nombre "Python Install Manager" -IdPaquete "Python.PythonInstallManager" -Comando "pymanager" -Confirmado -CarpetaDatos $CarpetaDatos
     if ($codigo -ne 0) { exit $codigo }
     $gestor = Buscar-Comando "pymanager"
 }
@@ -51,4 +53,5 @@ if (-not $python) {
     exit 1
 }
 Write-Host "Correcto: Python $($python.Version) en $($python.Ruta)."
+try { Registrar-Instalacion -Que "Python $($python.Version)" -Via "pymanager install default" -Detalle $python.Ruta -CarpetaDatos $CarpetaDatos } catch { Write-Host "AVISO: no se pudo registrar la instalación: $($_.Exception.Message)" }
 exit 0

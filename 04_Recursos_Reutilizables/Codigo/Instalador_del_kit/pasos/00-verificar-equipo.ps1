@@ -13,6 +13,7 @@ param([string]$KitRaiz = "", [string]$RutaResultado = "")
 $ErrorActionPreference = "Stop"
 . (Join-Path $PSScriptRoot "..\modulos\comun.ps1")
 . (Join-Path $PSScriptRoot "..\modulos\deteccion.ps1")
+. (Join-Path $PSScriptRoot "..\modulos\mantenimiento.ps1")
 if (-not $KitRaiz) { $KitRaiz = Obtener-RaizKit }
 
 $fallos = 0
@@ -57,6 +58,15 @@ if ($git) {
     $fallos++
 }
 
+$gitKit = Obtener-EstadoGitKit -Raiz $KitRaiz
+$avisosKit = @(if ($gitKit.disponible) { Obtener-AvisosGitKit -Estado $gitKit })
+if ($gitKit.disponible -and $avisosKit.Count -eq 0) { Informar "OK" "Kit en la rama principal ('$($gitKit.rama)'), sin cambios sin confirmar" }
+if (-not $gitKit.disponible) { Informar "INFO" "Kit sin comprobación de Git: $($gitKit.motivo)." }
+$configuracionGit = Obtener-ConfiguracionGit -Raiz $KitRaiz
+$modeloClaude = Obtener-ModeloPredeterminadoClaude
+$avisosEquipo = @(Obtener-AvisosEquipo -AvisosKit $avisosKit -ConfiguracionGit $configuracionGit -Modelo $modeloClaude)
+foreach ($aviso in $avisosEquipo) { Informar "AVISO" $aviso }
+
 $pymanager = Buscar-Comando "pymanager"
 $python = Buscar-Python
 if ($python) {
@@ -87,7 +97,8 @@ if ($RutaResultado) {
     if ($carpeta -and -not (Test-Path -LiteralPath $carpeta)) { New-Item -ItemType Directory -Path $carpeta -Force | Out-Null }
     [ordered]@{
         fecha = (Get-Date).ToString("o"); fallos = $fallos; windows = [string]$windows
-        kit = [ordered]@{ ruta = $KitRaiz; valido = $kitValido; version = $versionKit }
+        kit = [ordered]@{ ruta = $KitRaiz; valido = $kitValido; version = $versionKit; git = $gitKit; avisos = @($avisosKit) }
+        configuracionGit = $configuracionGit; modeloClaude = $modeloClaude
         escritura = $escritura; winget = [string]$winget; git = [string]$git; pymanager = [string]$pymanager
         python = $(if ($python) { [ordered]@{ ruta = $python.Ruta; version = [string]$python.Version } } else { $null })
         gh = [string]$gh; glab = [string]$glab; navegador = $navegador

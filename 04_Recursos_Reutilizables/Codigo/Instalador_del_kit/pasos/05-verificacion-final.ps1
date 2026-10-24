@@ -13,6 +13,7 @@ param(
 )
 $ErrorActionPreference = "Stop"
 . (Join-Path $PSScriptRoot "..\modulos\comun.ps1")
+. (Join-Path $PSScriptRoot "..\modulos\mantenimiento.ps1")
 if (-not $KitRaiz) { $KitRaiz = Obtener-RaizKit }
 
 $lista = Separar-Lista $Aplicaciones
@@ -37,6 +38,9 @@ foreach ($aplicacion in $lista) {
         $version = [regex]::Match($texto, "<!-- kit-universal:version ([^ >]+) -->")
         if (-not $version.Success) { $problemas += "$nombre`: no lleva versión escrita"; continue }
         if ($version.Groups[1].Value -ne $versionKit) { $problemas += "$nombre`: versión $($version.Groups[1].Value), el kit está en $versionKit"; continue }
+        # Mismo número de versión no basta: si el kit se movió o se copió, el comando sigue apuntando a la otra carpeta.
+        $raizEscrita = Leer-RaizDeComando -Texto $texto
+        if ($raizEscrita -and (Normalizar-RutaKit $raizEscrita) -ne (Normalizar-RutaKit $KitRaiz)) { $problemas += "$nombre`: apunta a otra copia del kit ($raizEscrita); reinstale los comandos desde este kit"; continue }
         $rutasRotas = @([regex]::Matches($texto, '`([^`\r\n]+)`') | ForEach-Object { $_.Groups[1].Value } |
             Where-Object { $_.StartsWith($kitPosix) -and $_ -notmatch '[*<>{}]' } |
             Where-Object { -not (Test-Path -LiteralPath $_) } | Select-Object -Unique)

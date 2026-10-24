@@ -49,7 +49,23 @@ try {
     Probar-Caso "La ventana carga y tiene todos sus controles" {
         $salida = & $interprete -NoProfile -ExecutionPolicy Bypass -File (Join-Path $instalador "instalador.ps1") -SoloCargar -CarpetaDatos (Join-Path $temporal "datos") 2>&1
         Exigir ($LASTEXITCODE -eq 0) "instalador.ps1 -SoloCargar falló: $($salida -join ' ')"
-        Exigir (($salida -join " ") -match "Ventana cargada: 26 controles y [1-9] gu") "No informó los 26 controles y alguna guía: $($salida -join ' ')"
+        Exigir (($salida -join " ") -match "Ventana cargada: 39 controles y [1-9] gu") "No informó los 39 controles y alguna guía: $($salida -join ' ')"
+    }
+
+    Probar-Caso "Lanzador: formato, verificación con el kit completo y mensaje claro con el kit incompleto" {
+        $lanzador = Join-Path $kit "Instalador del kit.cmd"
+        Exigir (Test-Path -LiteralPath $lanzador -PathType Leaf) "Falta Instalador del kit.cmd en la raíz del kit"
+        $bytes = [IO.File]::ReadAllBytes($lanzador)
+        Exigir (@($bytes | Where-Object { $_ -gt 127 }).Count -eq 0) "El lanzador debe ser ASCII: cmd lee las tildes según la página de códigos"
+        $texto = [Text.Encoding]::ASCII.GetString($bytes)
+        Exigir (($texto -replace "`r`n", "") -notmatch "`n") "El lanzador debe terminar sus líneas en CRLF"
+        $ok = @(& $lanzador /verificar 2>&1)
+        Exigir ($LASTEXITCODE -eq 0 -and ($ok -join " ") -match "Todo en su lugar") "Con el kit completo debía verificar bien: $($ok -join ' ')"
+        $copia = Join-Path $temporal "lanzador solo"
+        New-Item -ItemType Directory -Path $copia -Force | Out-Null
+        Copy-Item -LiteralPath $lanzador -Destination $copia
+        $roto = @(& (Join-Path $copia "Instalador del kit.cmd") /verificar 2>&1)
+        Exigir ($LASTEXITCODE -eq 1 -and ($roto -join " ") -match "no esta completo") "Con el kit incompleto debía fallar y decirlo: $($roto -join ' ')"
     }
 
     Probar-Caso "Plan: no escribe parámetros vacíos ni falsos" {
@@ -138,7 +154,7 @@ try {
     Probar-Caso "Instalación real con el motor, sin confirmación y en carpeta temporal" {
         $carpeta = Join-Path $temporal "instalacion"
         $destino = Join-Path $temporal "comandos instalados"
-        $plan = Nuevo-PlanInstalacion -CarpetaPasos $pasos -Aplicaciones @("claude-code") -KitRaiz $kit -Destino $destino
+        $plan = Nuevo-PlanInstalacion -CarpetaPasos $pasos -Aplicaciones @("claude-code") -KitRaiz $kit -Destino $destino -CarpetaDatos (Join-Path $temporal "datos")
         $r = Ejecutar-PlanComoLaVentana -Plan $plan -Carpeta $carpeta
         $estados = ($r.resumen.pasos.Values | ForEach-Object { "$($_.id)=$($_.estado)" }) -join " "
         Exigir ($r.codigo -eq 0 -and $r.resumen.resultado -eq "completo") "La instalación no terminó completa: $estados"

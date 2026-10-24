@@ -35,11 +35,11 @@ Sin Python, el método funciona igual con pedidos en tus palabras, pero pierdes 
 1. **Copia el kit a una carpeta fija de tu equipo,** por ejemplo dentro de `Documentos`. Si después la mueves, hay que volver a instalar los comandos.
 2. **Crea tu carpeta de proyectos,** por ejemplo `Proyectos IA`, y dentro una por proyecto, con un nombre natural: `Sitio web de la empresa`.
 3. **Abre la carpeta del proyecto en la aplicación.** Cada sesión trabaja un solo proyecto: no abras dos a la vez. Cómo se abre depende de la aplicación y está en su guía.
-4. **Pide a la IA que verifique los requisitos:**
+4. **Verifica los requisitos.** En Windows, lo más corto es abrir `Instalador del kit.cmd`, en la carpeta del kit: revisa el equipo, muestra qué falta, instala Git y Python solo si lo aceptas, y deja los comandos del kit en las aplicaciones que elijas. Lo abres tú, desde la carpeta; la sesión de IA no lo ejecuta. Si prefieres hacerlo a mano, o no usas Windows, pide a la IA que lo verifique:
 
    > Antes de empezar, verifica los requisitos del kit. Comprueba que puedes escribir en esta carpeta y leer el kit en [ruta del kit], y qué versiones de Git y Python hay instaladas. Si falta algo, dime qué es y cómo instalarlo, sin instalar nada todavía.
 
-   En Windows, Git y Python se instalan con `winget install -e --id Git.Git` y `winget install -e --id Python.Python.3.13`. Después, la guía de tu aplicación dice cómo instalar los comandos del kit.
+   En Windows, a mano, Git se instala con `winget install -e --id Git.Git` y Python con su gestor oficial: `winget install -e --id Python.PythonInstallManager` y después `pymanager install default`. Después, la guía de tu aplicación dice cómo instalar los comandos del kit.
 5. **Inicia,** como se explica más abajo, en «El ciclo de un proyecto».
 
 ## Quién decide qué

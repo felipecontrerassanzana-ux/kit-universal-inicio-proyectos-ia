@@ -48,20 +48,53 @@ function Nuevo-PlanInstalacion {
         [ValidateSet("ninguno", "github", "gitlab")][string]$Servicio = "ninguno",
         [bool]$Confirmado = $false,
         [string]$KitRaiz = "",
-        [string]$Destino = ""
+        [string]$Destino = "",
+        [string]$CarpetaDatos = ""
     )
     $lista = (@($Aplicaciones | Where-Object { $_ }) -join ",")
     $plan = @(
         (Nuevo-PasoPlan -Id "00" -Nombre "Verificar el equipo" -Script (Join-Path $CarpetaPasos "00-verificar-equipo.ps1") -Parametros @{ KitRaiz = $KitRaiz }),
-        (Nuevo-PasoPlan -Id "01" -Nombre "Git" -Script (Join-Path $CarpetaPasos "01-git.ps1") -Parametros @{ Confirmado = $Confirmado } -Dependencias @("00")),
-        (Nuevo-PasoPlan -Id "01b" -Nombre "Servicio remoto" -Script (Join-Path $CarpetaPasos "01b-servicio-remoto.ps1") -Parametros @{ Servicio = $Servicio; Confirmado = $Confirmado } -Dependencias @("00")),
-        (Nuevo-PasoPlan -Id "02" -Nombre "Python" -Script (Join-Path $CarpetaPasos "02-python.ps1") -Parametros @{ Confirmado = $Confirmado } -Dependencias @("00"))
+        (Nuevo-PasoPlan -Id "01" -Nombre "Git" -Script (Join-Path $CarpetaPasos "01-git.ps1") -Parametros @{ Confirmado = $Confirmado; CarpetaDatos = $CarpetaDatos } -Dependencias @("00")),
+        (Nuevo-PasoPlan -Id "01b" -Nombre "Servicio remoto" -Script (Join-Path $CarpetaPasos "01b-servicio-remoto.ps1") -Parametros @{ Servicio = $Servicio; Confirmado = $Confirmado; CarpetaDatos = $CarpetaDatos } -Dependencias @("00")),
+        (Nuevo-PasoPlan -Id "02" -Nombre "Python" -Script (Join-Path $CarpetaPasos "02-python.ps1") -Parametros @{ Confirmado = $Confirmado; CarpetaDatos = $CarpetaDatos } -Dependencias @("00"))
     )
     if ($lista) {
-        $plan += Nuevo-PasoPlan -Id "04" -Nombre "Instalar los comandos" -Script (Join-Path $CarpetaPasos "04-instalar-comandos.ps1") -Parametros @{ Aplicaciones = $lista; KitRaiz = $KitRaiz; Destino = $Destino } -Dependencias @("02")
+        $plan += Nuevo-PasoPlan -Id "04" -Nombre "Instalar los comandos" -Script (Join-Path $CarpetaPasos "04-instalar-comandos.ps1") -Parametros @{ Aplicaciones = $lista; KitRaiz = $KitRaiz; Destino = $Destino; CarpetaDatos = $CarpetaDatos } -Dependencias @("02")
         $plan += Nuevo-PasoPlan -Id "05" -Nombre "Verificación final" -Script (Join-Path $CarpetaPasos "05-verificacion-final.ps1") -Parametros @{ Aplicaciones = $lista; KitRaiz = $KitRaiz; Destino = $Destino } -Dependencias @("04")
     }
     return $plan
+}
+
+function Nuevo-PlanMantenimiento {
+    <#
+      Un plan de mantenimiento es un plan como los demás: lo ejecuta el mismo motor. Las acciones que
+      borran o cambian archivos (retirar, desinstalar, actualizar) solo llevan -Confirmado si la persona
+      lo aceptó en la ventana. -Destino y -CarpetaDatos se usan en pruebas.
+    #>
+    param(
+        [Parameter(Mandatory = $true)][ValidateSet("versiones", "reinstalar", "retirar-obsoletos", "desinstalar", "ver-cambios", "actualizar-kit", "exportar-diagnostico")][string]$Accion,
+        [Parameter(Mandatory = $true)][string]$CarpetaPasos,
+        [string[]]$Aplicaciones = @(),
+        [bool]$Confirmado = $false,
+        [string]$KitRaiz = "",
+        [string]$Destino = "",
+        [string]$CarpetaDatos = ""
+    )
+    $lista = (@($Aplicaciones | Where-Object { $_ }) -join ",")
+    $comunes = @{ Aplicaciones = $lista; KitRaiz = $KitRaiz; Destino = $Destino }
+    switch ($Accion) {
+        "versiones" { return @(Nuevo-PasoPlan -Id "10" -Nombre "Ver las versiones instaladas" -Script (Join-Path $CarpetaPasos "10-versiones.ps1") -Parametros ($comunes + @{ CarpetaDatos = $CarpetaDatos })) }
+        "reinstalar" {
+            return @(
+                (Nuevo-PasoPlan -Id "04" -Nombre "Reinstalar los comandos" -Script (Join-Path $CarpetaPasos "04-instalar-comandos.ps1") -Parametros ($comunes + @{ CarpetaDatos = $CarpetaDatos })),
+                (Nuevo-PasoPlan -Id "05" -Nombre "Verificación final" -Script (Join-Path $CarpetaPasos "05-verificacion-final.ps1") -Parametros $comunes -Dependencias @("04")))
+        }
+        "retirar-obsoletos" { return @(Nuevo-PasoPlan -Id "11" -Nombre "Retirar los comandos obsoletos" -Script (Join-Path $CarpetaPasos "11-retirar-obsoletos.ps1") -Parametros ($comunes + @{ Confirmado = $Confirmado })) }
+        "desinstalar" { return @(Nuevo-PasoPlan -Id "12" -Nombre "Desinstalar los comandos" -Script (Join-Path $CarpetaPasos "12-desinstalar-comandos.ps1") -Parametros ($comunes + @{ Confirmado = $Confirmado })) }
+        "ver-cambios" { return @(Nuevo-PasoPlan -Id "13" -Nombre "Ver qué cambiaría el kit" -Script (Join-Path $CarpetaPasos "13-actualizar-kit.ps1") -Parametros @{ KitRaiz = $KitRaiz }) }
+        "actualizar-kit" { return @(Nuevo-PasoPlan -Id "13" -Nombre "Actualizar el kit" -Script (Join-Path $CarpetaPasos "13-actualizar-kit.ps1") -Parametros @{ KitRaiz = $KitRaiz; Confirmado = $Confirmado }) }
+        "exportar-diagnostico" { return @(Nuevo-PasoPlan -Id "14" -Nombre "Exportar el diagnóstico" -Script (Join-Path $CarpetaPasos "14-exportar-diagnostico.ps1") -Parametros @{ KitRaiz = $KitRaiz; CarpetaDatos = $CarpetaDatos }) }
+    }
 }
 
 function Obtener-Pendientes {

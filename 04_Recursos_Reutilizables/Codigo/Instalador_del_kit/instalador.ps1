@@ -20,6 +20,8 @@ $aqui = $PSScriptRoot
 . (Join-Path $aqui "modulos\comun.ps1")
 . (Join-Path $aqui "modulos\plan.ps1")
 . (Join-Path $aqui "modulos\eventos.ps1")
+. (Join-Path $aqui "modulos\deteccion.ps1")
+. (Join-Path $aqui "modulos\mantenimiento.ps1")
 $kit = Obtener-RaizKit
 $nucleo = Join-Path $kit "04_Recursos_Reutilizables\Codigo\Nucleo_Recuperable_Windows"
 . (Join-Path $nucleo "modulos\recuperacion-interfaz.ps1")
@@ -45,7 +47,8 @@ $controlesEsperados = @(
     "Pestanas", "TabInicio", "TabProgreso", "TabConsola", "TabResumen", "TabGuias", "TabMantenimiento", "TextoEstado",
     "TextoEquipo", "ChkClaude", "ChkCodex", "ChkOpencode", "TextoDeteccion", "CmbServicio", "TextoPendientes", "ChkAcepto",
     "BtnInstalar", "BtnDiagnosticar", "ListaPasos", "BtnDetener", "TextoConsola", "TextoResumen", "BtnGuardarResumen",
-    "ListaGuias", "TextoGuia", "TextoMantenimiento"
+    "ListaGuias", "TextoGuia", "TextoAvisos", "TextoAvisoMant", "BtnVersiones", "BtnReinstalar", "BtnRetirar", "BtnDesinstalar",
+    "BtnVerCambios", "BtnActualizarKit", "BtnExportar", "BtnCarpetaKit", "BtnCarpetaComandos", "BtnCarpetaRegistros", "TextoRegistro", "TextoSalidaMant"
 )
 $c = @{}
 foreach ($nombre in $controlesEsperados) {
@@ -79,6 +82,8 @@ function Actualizar-Controles {
     $c.BtnInstalar.IsEnabled = (-not $enCurso) -and $equipoListo -and $aceptado -and ($hayApps -or $script:pendientes.Count -gt 0)
     $c.BtnDiagnosticar.IsEnabled = -not $enCurso
     $c.BtnDetener.IsEnabled = $enCurso -and ($script:ejecucion.Tipo -eq "instalacion") -and -not $script:ejecucion.DetencionPedida
+    foreach ($boton in @($c.BtnVersiones, $c.BtnReinstalar, $c.BtnRetirar, $c.BtnDesinstalar)) { $boton.IsEnabled = (-not $enCurso) -and $hayApps }
+    foreach ($boton in @($c.BtnVerCambios, $c.BtnActualizarKit, $c.BtnExportar)) { $boton.IsEnabled = -not $enCurso }
     foreach ($casilla in $casillas.Values) { $casilla.IsEnabled = -not $enCurso }
     $c.CmbServicio.IsEnabled = -not $enCurso
     $c.ChkAcepto.IsEnabled = -not $enCurso
@@ -178,6 +183,8 @@ function Mostrar-Diagnostico {
         }
     }
     $c.TextoDeteccion.Text = $detalles -join "`r`n"
+    $avisos = @(Obtener-AvisosEquipo -AvisosKit @($equipo.kit.avisos) -ConfiguracionGit $equipo.configuracionGit -Modelo $equipo.modeloClaude)
+    $c.TextoAvisos.Text = ($avisos | ForEach-Object { "Aviso: $_" }) -join "`r`n"
     if ([int]$equipo.fallos -gt 0) { Escribir-Estado "Hay $($equipo.fallos) problema(s) que impiden instalar. El detalle está en la pestaña Consola." }
     else { Escribir-Estado "Equipo revisado. Elija las aplicaciones y pulse Instalar." }
     Actualizar-Pendientes
@@ -190,6 +197,10 @@ function Terminar-Ejecucion {
     if (-not $resumen.terminado) { $resumen.resultado = "interrumpido"; $resumen.mensajeFinal = "El motor terminó sin informar el final." }
     if ($script:ejecucion.Tipo -eq "diagnostico") {
         Mostrar-Diagnostico
+    } elseif ($script:ejecucion.Tipo -like "mantenimiento-*") {
+        Mostrar-Registro
+        $c.TextoSalidaMant.AppendText("`r`n")
+        Escribir-Estado "Mantenimiento terminado: $($resumen.resultado)."
     } else {
         Refrescar-Pasos
         $script:ultimoResumen = @(Formatear-Resumen $resumen)
@@ -197,6 +208,7 @@ function Terminar-Ejecucion {
         try { $script:ultimoResumen | Set-Content -LiteralPath (Join-Path $script:ejecucion.Carpeta "resumen.txt") -Encoding UTF8 } catch { Agregar-Consola "AVISO: no se pudo guardar el resumen: $($_.Exception.Message)" }
         $c.BtnGuardarResumen.IsEnabled = $true
         $c.Pestanas.SelectedItem = $c.TabResumen
+        Mostrar-Registro
         Escribir-Estado "Instalación terminada: $($resumen.resultado). Pulse «Volver a revisar el equipo» en Inicio para ver cómo quedó."
     }
     Actualizar-Controles
@@ -210,8 +222,14 @@ function Procesar-Eventos {
     foreach ($evento in $lectura.Eventos) {
         Aplicar-Evento -Resumen $script:ejecucion.Resumen -Evento $evento
         switch ([string]$evento.tipo) {
-            "salida" { Agregar-Consola ("[{0}] {1}" -f $evento.id, $evento.mensaje) }
-            "paso_iniciado" { Agregar-Consola ("--- Paso {0}: {1}" -f $evento.id, $evento.mensaje) }
+            "salida" {
+                Agregar-Consola ("[{0}] {1}" -f $evento.id, $evento.mensaje)
+                if ($script:ejecucion.Tipo -like "mantenimiento-*") { $c.TextoSalidaMant.AppendText([string]$evento.mensaje + "`r`n"); $c.TextoSalidaMant.ScrollToEnd() }
+            }
+            "paso_iniciado" {
+                Agregar-Consola ("--- Paso {0}: {1}" -f $evento.id, $evento.mensaje)
+                if ($script:ejecucion.Tipo -like "mantenimiento-*") { $c.TextoSalidaMant.AppendText("--- " + [string]$evento.mensaje + "`r`n") }
+            }
             "paso_fallido" { Agregar-Consola ("!!! Paso {0}: {1}" -f $evento.id, $evento.mensaje) }
             "paso_bloqueado" { Agregar-Consola ("!!! Paso {0}: {1}" -f $evento.id, $evento.mensaje) }
             "motor_finalizado" { Agregar-Consola ("=== {0}" -f $evento.mensaje) }
@@ -220,6 +238,33 @@ function Procesar-Eventos {
     if ($script:ejecucion.Tipo -eq "instalacion" -and $lectura.Eventos.Count -gt 0) { Refrescar-Pasos }
     # Se termina cuando el motor informa su final o cuando su proceso ya salió y se leyó todo lo que escribió.
     if ($script:ejecucion.Resumen.terminado -or $terminoProceso) { Terminar-Ejecucion }
+}
+
+function Mostrar-Registro {
+    $entradas = @(Leer-RegistroInstalacion $CarpetaDatos)
+    if ($entradas.Count -eq 0) { $c.TextoRegistro.Text = "Todavía no se instaló nada con este instalador."; return }
+    $c.TextoRegistro.Text = ($entradas | ForEach-Object { "{0}  {1}  (vía {2})" -f ([string]$_.fecha).Substring(0, 16).Replace("T", " "), $_.que, $_.via }) -join "`r`n"
+}
+
+function Iniciar-Mantenimiento {
+    param([string]$Accion, [bool]$Confirmado = $false)
+    $aplicaciones = @(foreach ($id in $casillas.Keys) { if ($casillas[$id].IsChecked -eq $true) { $id } })
+    $plan = Nuevo-PlanMantenimiento -Accion $Accion -CarpetaPasos (Join-Path $aqui "pasos") -Aplicaciones $aplicaciones -Confirmado $Confirmado -KitRaiz $kit -CarpetaDatos $CarpetaDatos
+    $carpeta = Join-Path $CarpetaDatos ("ejecuciones\{0}-{1}" -f (Get-Date -Format "yyyyMMdd-HHmmss"), $Accion)
+    $tipo = if ($Accion -in @("versiones", "ver-cambios", "exportar-diagnostico")) { "mantenimiento-lectura" } else { "mantenimiento-escritura" }
+    $c.TextoSalidaMant.Text = ""
+    Agregar-Consola "=== Mantenimiento: $Accion ==="
+    Escribir-Estado "Mantenimiento en curso: $Accion."
+    Iniciar-Motor -Tipo $tipo -Plan $plan -Carpeta $carpeta
+}
+
+function Confirmar-Accion {
+    param([string]$Texto)
+    return ([Windows.MessageBox]::Show($ventana, $Texto, "Instalador del kit", [Windows.MessageBoxButton]::YesNo, [Windows.MessageBoxImage]::Question) -eq [Windows.MessageBoxResult]::Yes)
+}
+
+function Obtener-NombresMarcados {
+    return (@(foreach ($id in $casillas.Keys) { if ($casillas[$id].IsChecked -eq $true) { $id } }) -join ", ")
 }
 
 $temporizador = New-Object System.Windows.Threading.DispatcherTimer
@@ -239,6 +284,30 @@ $c.BtnInstalar.Add_Click({
     $c.Pestanas.SelectedItem = $c.TabProgreso
 })
 $c.BtnDiagnosticar.Add_Click({ Iniciar-Diagnostico })
+$c.BtnVersiones.Add_Click({ Iniciar-Mantenimiento -Accion "versiones" })
+$c.BtnReinstalar.Add_Click({ Iniciar-Mantenimiento -Accion "reinstalar" })
+$c.BtnRetirar.Add_Click({
+    if (Confirmar-Accion "Se retirarán de ($(Obtener-NombresMarcados)) los comandos del kit que el kit ya no tiene. No se toca nada que no lleve la marca del kit. ¿Continuar?") { Iniciar-Mantenimiento -Accion "retirar-obsoletos" -Confirmado $true }
+})
+$c.BtnDesinstalar.Add_Click({
+    if (Confirmar-Accion "Se borrarán de ($(Obtener-NombresMarcados)) todos los comandos que instaló este kit. No se toca nada que no lleve la marca del kit. ¿Continuar?") { Iniciar-Mantenimiento -Accion "desinstalar" -Confirmado $true }
+})
+$c.BtnVerCambios.Add_Click({ Iniciar-Mantenimiento -Accion "ver-cambios" })
+$c.BtnActualizarKit.Add_Click({
+    if (Confirmar-Accion "Se traerán al kit los cambios del remoto con git pull --ff-only. Solo se hace si el kit está en su rama principal y sin cambios sin confirmar. ¿Continuar?") { Iniciar-Mantenimiento -Accion "actualizar-kit" -Confirmado $true }
+})
+$c.BtnExportar.Add_Click({ Iniciar-Mantenimiento -Accion "exportar-diagnostico" })
+$c.BtnCarpetaKit.Add_Click({ Start-Process -FilePath "explorer.exe" -ArgumentList ('"{0}"' -f $kit) })
+$c.BtnCarpetaRegistros.Add_Click({
+    New-Item -ItemType Directory -Path $CarpetaDatos -Force | Out-Null
+    Start-Process -FilePath "explorer.exe" -ArgumentList ('"{0}"' -f $CarpetaDatos)
+})
+$c.BtnCarpetaComandos.Add_Click({
+    $primera = @($casillas.Keys | Where-Object { $casillas[$_].IsChecked -eq $true } | Select-Object -First 1)
+    $carpeta = Obtener-CarpetaComandos -Aplicacion $(if ($primera.Count -gt 0) { [string]$primera[0] } else { "claude-code" })
+    if (Test-Path -LiteralPath $carpeta -PathType Container) { Start-Process -FilePath "explorer.exe" -ArgumentList ('"{0}"' -f $carpeta) }
+    else { Escribir-Estado "La carpeta de comandos todavía no existe: $carpeta" }
+})
 $c.BtnDetener.Add_Click({
     "detener" | Set-Content -LiteralPath $script:ejecucion.RutaDetencion -Encoding ASCII
     $script:ejecucion.DetencionPedida = $true
@@ -270,15 +339,15 @@ $c.ListaGuias.Add_SelectionChanged({
     if ($guia) { $c.TextoGuia.Text = Get-Content -LiteralPath $guia.ruta -Raw -Encoding UTF8 }
 })
 
-$ventana.Add_Loaded({ Iniciar-Diagnostico })
+$ventana.Add_Loaded({ Mostrar-Registro; Iniciar-Diagnostico })
 $ventana.Add_Closing({
     $evento = $args[1]
-    # El diagnóstico solo lee: cerrar mientras corre no deja nada a medias.
-    if (-not (Probar-EnCurso) -or $script:ejecucion.Tipo -eq "diagnostico") { return }
+    # El diagnóstico y las consultas de mantenimiento solo leen: cerrar mientras corren no deja nada a medias.
+    if (-not (Probar-EnCurso) -or $script:ejecucion.Tipo -in @("diagnostico", "mantenimiento-lectura")) { return }
     $politica = Obtener-PoliticaRecuperacionInterfaz -InstalacionEnCurso ($script:ejecucion.Tipo -eq "instalacion") -Procesos @([PSCustomObject]@{ Nombre = "motor"; Proceso = $script:ejecucion.Proceso })
     if (-not $politica.permitirCerrar) {
         $evento.Cancel = $true
-        [Windows.MessageBox]::Show($ventana, "Hay un proceso en curso. Pulse «Detener después del paso en curso» en Progreso y espere a que termine.", "Instalador del kit") | Out-Null
+        [Windows.MessageBox]::Show($ventana, $(if ($script:ejecucion.Tipo -eq "instalacion") { "Hay una instalación en curso. Pulse «Detener después del paso en curso» en Progreso y espere a que termine." } else { "Hay una acción de mantenimiento que cambia archivos. Espere a que termine." }), "Instalador del kit") | Out-Null
     }
 })
 $ventana.Dispatcher.Add_UnhandledException({

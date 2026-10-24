@@ -4,6 +4,10 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-10-24 · MK-076
+
+- Etapas 4 y 5 del instalador: mantenimiento con sus comprobaciones, lanzador `Instalador del kit.cmd` y documentos al día. En el equipo de Felipe, la identidad de Git es por proyecto y no global: el aviso se rehízo para leer la que Git ve dentro del kit. Un `git checkout .` escrito por error, que habría descartado el trabajo sin confirmar, fue bloqueado por el control de permisos; después se confirmó el trabajo en la rama como punto seguro.
+
 ## 2026-10-24 · DK-026
 
 - Felipe aprobó ampliar el instalador: instalar las aplicaciones de IA que falten y elegir con cuáles trabajar, más seis comprobaciones salidas de lo vivido (rama del kit, comandos de otra copia, accesos del escritorio, Git, modelo predeterminado y registro de lo instalado). Al roadmap: cambiar de aplicación (RK-35) y mover proyectos de equipo (RK-36). Lo que vio en ia-local-piloto fue, por las fechas, la copia del kit en la rama `instalador-etapa-2` durante su revisión del 2026-10-23; no está escrito en ese proyecto.
