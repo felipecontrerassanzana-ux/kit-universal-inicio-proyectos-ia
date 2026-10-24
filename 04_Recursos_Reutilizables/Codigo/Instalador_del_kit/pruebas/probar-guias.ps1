@@ -68,10 +68,10 @@ Un [enlace web](https://example.com) y una ![imagen](x.png).
 '@
 
 try {
-    Probar-Caso "Lista de guías: ocho documentos del kit, todos existentes" {
+    Probar-Caso "Lista de guías: nueve documentos del kit, la del instalador primera, todos existentes" {
         $guias = @(Obtener-ListaGuias -KitRaiz $kit -CarpetaInstalador $instalador)
-        Exigir ($guias.Count -eq 8) "Debían ser ocho guías y son $($guias.Count)"
-        Exigir ($guias[0].titulo -eq "Manual de uso") "La primera debe ser el manual"
+        Exigir ($guias.Count -eq 9) "Debían ser nueve guías y son $($guias.Count)"
+        Exigir ($guias[0].titulo -eq "Guía del instalador" -and $guias[1].titulo -eq "Manual de uso") "La primera debe ser la guía del instalador, y la segunda el manual"
         Exigir (@($guias | Where-Object { -not (Test-Path -LiteralPath $_.ruta) }).Count -eq 0) "Hay guías que no existen"
     }
 

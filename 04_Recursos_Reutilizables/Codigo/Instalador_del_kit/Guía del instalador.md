@@ -1,0 +1,77 @@
+# Guía del instalador
+
+Para quien abre el instalador por primera vez, o vuelve a él después. Funciona en Windows 10 y 11. En otro sistema, se instalan con `python instalar.py`, como explica la [guía de los comandos](<../../Adaptadores/Comandos_del_kit/README.md>).
+
+## Para qué sirve
+
+Deja el equipo listo para trabajar con el kit. Revisa qué hay, instala lo que falte, siempre preguntando antes, y pone los comandos del kit (`/kit-iniciar`, `/kit-retomar` y los demás) en las aplicaciones de IA que uses. Después sirve para mantenerlo: ver qué versión hay, reinstalar si moviste el kit y actualizarlo.
+
+Lo abres tú, con doble clic en `Instalador del kit.cmd`, que está en la carpeta del kit. Una sesión de IA no debe ejecutarlo: por eso nada se instala sin una casilla que solo tú marcas. No requiere permisos de administrador. Si un programa que instala sí los pide, Windows te los solicita en ese momento.
+
+## La primera vez en un equipo
+
+1. Abre `Instalador del kit.cmd`. Si algo falta o falla, lo dice en una consola negra antes de abrir el instalador.
+2. Espera unos segundos mientras revisa el equipo. El resultado aparece en el cuadro «Equipo», en la pestaña Inicio.
+3. Lee los avisos en amarillo, debajo del cuadro. Más abajo se explica cada uno.
+4. Marca las aplicaciones donde quieres los comandos. Vienen marcadas las que encontró.
+5. Si falta una aplicación que el instalador sabe instalar, aparece «Aplicaciones que faltan» y puedes marcarla. Para las que no sabe instalar, como OpenCode y VS Code, te dice cómo hacerlo a mano.
+6. Si quieres accesos directos a tus proyectos en el escritorio, marca esa casilla. Indica la carpeta que los contiene y, si hace falta, las subcarpetas que no son proyectos.
+7. Elige si respaldas tus proyectos en GitHub, en GitLab o en ninguno. Según eso se ofrece la herramienta del servicio.
+8. Mira el cuadro «Qué se instalará»: es la lista exacta. Si hay algo en ella, aparece una casilla de aceptación; sin marcarla, el botón Instalar no se activa.
+9. Pulsa Instalar y sigue el avance en Progreso. Al terminar se abre Resumen, que cuenta qué se hizo y qué ya estaba. Puedes guardarlo.
+10. Falta tu parte: iniciar sesión en cada aplicación, dentro de ella, y en el servicio remoto si lo elegiste. El instalador no pide ni guarda cuentas ni claves.
+
+## Las pestañas
+
+| Pestaña | Para qué |
+|---|---|
+| Inicio | Revisar el equipo, elegir qué instalar y aceptar |
+| Progreso | Ver cada paso con su estado y su tiempo, y detener la instalación después del paso en curso |
+| Consola | Leer el detalle de lo que hizo cada paso; sirve cuando algo falla |
+| Resumen | Ver qué quedó hecho, qué se omitió por estar ya hecho y qué falló, y guardarlo |
+| Guías | Consultar los documentos del kit con formato, buscar en todos y abrirlos en VS Code |
+| Mantenimiento | Cuidar lo instalado; se explica abajo |
+
+## Qué pide tu confirmación
+
+| Acción | Cómo se confirma |
+|---|---|
+| Instalar programas o fijar la configuración de Git | La casilla de aceptación de Inicio |
+| Retirar comandos obsoletos | Una pregunta antes de empezar |
+| Desinstalar los comandos | Una pregunta antes de empezar |
+| Actualizar el kit | Una pregunta antes de empezar |
+
+Revisar el equipo, ver versiones, ver los cambios del kit, exportar el diagnóstico y abrir carpetas no cambian nada y no preguntan. Reinstalar tampoco pregunta, porque solo reemplaza lo del kit por la versión vigente.
+
+## Qué significan los avisos
+
+| Aviso | Qué hacer |
+|---|---|
+| «El kit está en la rama…, no en la principal» | El kit tiene trabajo sin integrar. Un proyecto que lo adopte o lo revise leería eso y no lo vigente. Vuelve el kit a su rama principal antes de usarlo en un proyecto |
+| «El kit tiene… cambios sin confirmar» | Hay archivos del kit modificados. Si no sabes por qué, no lo uses en un proyecto hasta aclararlo |
+| «La copia del kit va… detrás del remoto» | Hay una versión más nueva. En Mantenimiento: Ver cambios del kit y después Actualizar el kit |
+| «Git no tiene identidad» | Sin nombre y correo no se pueden hacer commits. Fíjalos con `git config`, para todos tus proyectos o para uno solo |
+| «core.quotepath no está en false» | Git escribe mal las tildes de los nombres de archivo. Aparece en «Qué se instalará» y se corrige al aceptar |
+| «El modelo predeterminado de Claude Code es… opus» | Toda sesión nueva empieza con el modelo más capaz, también para tareas simples, y gasta más. Se cambia dentro de Claude Code, con `/model sonnet` |
+
+## Cuando algo cambia
+
+- **Moviste el kit a otra carpeta.** Los comandos guardan la ruta del kit. Abre el instalador desde la nueva ubicación y, en Mantenimiento, pulsa Reinstalar los comandos. Ver versiones te muestra «otra copia» si alguno quedó apuntando a la carpeta anterior.
+- **Salió una versión nueva del kit.** En Mantenimiento: Ver cambios del kit, Actualizar el kit y Reinstalar los comandos. Solo funciona si el kit se copió con Git.
+- **Cambias de equipo.** Copia o clona el kit, ábrelo desde ahí y haz la primera vez otra vez. Tus proyectos no se mueven solos: eso está propuesto, pero todavía no existe.
+- **Quieres quitar los comandos.** Mantenimiento, Desinstalar los comandos. Solo retira los que instaló este kit y deja intactos los de otras personas.
+- **Algo falló y quieres pedir ayuda.** Abre Consola para ver qué pasó y usa Exportar diagnóstico. El archivo queda en la carpeta de registros, con las claves ocultas y sin tu nombre ni tu correo. Léelo antes de compartirlo.
+
+Las acciones de comandos de Mantenimiento se aplican a las aplicaciones que dejaste marcadas en Inicio.
+
+## Qué no hace
+
+- No toca tus proyectos.
+- No configura cuentas, claves ni los permisos de cada aplicación.
+- No instala OpenCode ni VS Code. Dice cómo, porque sus fabricantes no ofrecen una instalación que el instalador pueda comprobar.
+- No desinstala Git, Python ni las herramientas del servicio remoto. En Mantenimiento, «Instalado por este instalador» muestra qué puso, para que sepas qué retirar a mano.
+- No mueve proyectos a otro equipo.
+
+## Dónde deja sus archivos
+
+En `%LOCALAPPDATA%\KitUniversal\`, fuera del kit. Ahí quedan el registro de cada ejecución, la lista de lo instalado y los diagnósticos. Para llegar: Mantenimiento, Abrir la carpeta de registros.

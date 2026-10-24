@@ -4,6 +4,10 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-10-24 · MK-080
+
+- Guía del instalador para personas, primera en la pestaña Guías. Al escribirla se vio que el aviso de `core.quotepath` no tenía casilla de aceptación cuando no había nada más que instalar; ahora cuenta como pendiente.
+
 ## 2026-10-24 · MK-079 y DK-027
 
 - La aplicación de escritorio de OpenCode no deja el comando `opencode`; ahora se detecta por su entrada de desinstalación. Felipe propuso integrar Qwen Code con el modelo local de su piloto: queda como DK-027 y RK-37, condicionado a que el modelo pase la prueba de herramientas y a una prueba guiada.

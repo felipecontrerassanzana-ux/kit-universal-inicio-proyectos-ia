@@ -1,6 +1,6 @@
-# Instalador del kit para Windows — en construcción
+# Instalador del kit para Windows — detalle técnico
 
-Herramienta en construcción, por etapas, según el [diseño](../../../Mantenimiento/BORRADOR_INSTALADOR_KIT.md). Tiene la ventana y los pasos, que el motor del [núcleo recuperable](../Nucleo_Recuperable_Windows/README.md) ejecuta en un proceso aparte. Se abre con doble clic en `Instalador del kit.cmd`, en la raíz del kit. Cada paso se puede correr solo desde Windows PowerShell 5.1 o PowerShell 7. Lo abre la persona: el instalador está hecho para que una sesión de IA no lo ejecute, porque nada se instala sin la casilla de aceptación de la ventana.
+Para usarlo, la [guía del instalador](<Guía del instalador.md>). Este documento es para quien lo mantiene. Se construyó por etapas según el [diseño](../../../Mantenimiento/BORRADOR_INSTALADOR_KIT.md) y falta la prueba real en un equipo, la etapa 6. Tiene la ventana y los pasos, que el motor del [núcleo recuperable](../Nucleo_Recuperable_Windows/README.md) ejecuta en un proceso aparte. Se abre con doble clic en `Instalador del kit.cmd`, en la raíz del kit. Cada paso se puede correr solo desde Windows PowerShell 5.1 o PowerShell 7. Lo abre la persona: el instalador está hecho para que una sesión de IA no lo ejecute, porque nada se instala sin la casilla de aceptación de la ventana.
 
 La pestaña Guías reúne el manual, qué es el kit, los comandos, los niveles de modelo, la guía de Claude Code, los perfiles de aplicación, los cambios del kit y este README. Los muestra con formato, busca en todos a la vez (sin importar las tildes), sigue los enlaces entre ellos y abre el documento en VS Code.
 
@@ -18,6 +18,7 @@ Al abrir revisa el equipo y detecta las aplicaciones; muestra qué se instalarí
 
 | Carpeta | Qué tiene |
 |---|---|
+| `Guía del instalador.md` | La guía de uso, para quien abre el instalador |
 | `instalador.ps1` | La ventana: diagnóstico al abrir, elección de aplicaciones y servicio, aceptación, progreso, consola, resumen, guías y mantenimiento |
 | `interfaz/visor.ps1` | Dibuja con formato los documentos de la pestaña Guías: títulos, listas, citas, código, tablas y enlaces |
 | `interfaz/ventana.xaml` | Diseño de la ventana, con tema oscuro |

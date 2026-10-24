@@ -49,7 +49,7 @@ try {
     Probar-Caso "La ventana carga y tiene todos sus controles" {
         $salida = & $interprete -NoProfile -ExecutionPolicy Bypass -File (Join-Path $instalador "instalador.ps1") -SoloCargar -CarpetaDatos (Join-Path $temporal "datos") 2>&1
         Exigir ($LASTEXITCODE -eq 0) "instalador.ps1 -SoloCargar falló: $($salida -join ' ')"
-        Exigir (($salida -join " ") -match "Ventana cargada: 53 controles y 8 gu") "No informó los 53 controles y las ocho guías: $($salida -join ' ')"
+        Exigir (($salida -join " ") -match "Ventana cargada: 53 controles y 9 gu") "No informó los 53 controles y las nueve guías: $($salida -join ' ')"
     }
 
     Probar-Caso "Lanzador: formato, verificación con el kit completo y mensaje claro con el kit incompleto" {
@@ -96,6 +96,10 @@ try {
         $vacio = [PSCustomObject]@{ git = ""; python = $null; pymanager = ""; gh = ""; glab = "" }
         $texto = @(Obtener-Pendientes -Equipo $vacio -Servicio "gitlab") -join " "
         Exigir ($texto -match "Git.Git" -and $texto -match "PythonInstallManager" -and $texto -match "GLab.GLab") "No listó Git, el gestor y GitLab CLI: $texto"
+        $sinQuote = [PSCustomObject]@{ git = "C:\git.exe"; python = [PSCustomObject]@{ ruta = "C:\p.exe"; version = "3.12.1" }; pymanager = ""; gh = ""; glab = ""; configuracionGit = [PSCustomObject]@{ disponible = $true; nombre = $true; correo = $true; quotepath = "" } }
+        $conQuote = [PSCustomObject]@{ git = "C:\git.exe"; python = [PSCustomObject]@{ ruta = "C:\p.exe"; version = "3.12.1" }; pymanager = ""; gh = ""; glab = ""; configuracionGit = [PSCustomObject]@{ disponible = $true; nombre = $true; correo = $true; quotepath = "false" } }
+        Exigir ((@(Obtener-Pendientes -Equipo $sinQuote) -join " ") -match "core.quotepath") "Sin core.quotepath en false debe haber algo pendiente, para que aparezca la casilla de aceptación"
+        Exigir (@(Obtener-Pendientes -Equipo $conQuote).Count -eq 0) "Con core.quotepath en false no debe haber nada pendiente"
         $conGestor = [PSCustomObject]@{ git = "C:\git.exe"; python = $null; pymanager = "C:\pymanager.exe"; gh = ""; glab = "" }
         Exigir ((@(Obtener-Pendientes -Equipo $conGestor) -join " ") -notmatch "winget") "Con el gestor presente, Python no necesita winget"
     }
@@ -148,7 +152,7 @@ try {
         $apps = Get-Content -LiteralPath (Join-Path $carpeta "resultados\aplicaciones.json") -Raw -Encoding UTF8 | ConvertFrom-Json
         Exigir ($equipo.fallos -eq 0 -and $equipo.kit.valido -and $equipo.git -and $equipo.python.version) "equipo.json no describe un equipo sano"
         Exigir (@($apps.aplicaciones).Count -eq 3) "aplicaciones.json no trae las tres aplicaciones"
-        Exigir (@(Obtener-Pendientes -Equipo $equipo).Count -eq 0) "En este equipo no debía faltar nada"
+        Exigir (@(Obtener-Pendientes -Equipo $equipo | Where-Object { $_ -notmatch "core.quotepath" }).Count -eq 0) "En este equipo no debía faltar nada, salvo fijar core.quotepath en Git"
     }
 
     Probar-Caso "Instalación real con el motor, sin confirmación y en carpeta temporal" {

@@ -100,6 +100,8 @@ DOCUMENTADO F13: aplicación/agente con interfaces terminal/escritorio/IDE y opc
 
 IMPLICACION: separar OpenCode como aplicación del proveedor/modelo conectado; mapear shell/rutas, lectura de AGENTS y configuración de versión. Una herramienta llamada bash no prueba qué shell Windows utiliza esa instalación.
 
+OBSERVADO el 2026-10-24 en un equipo Windows, no en la documentación: la aplicación de escritorio, versión 2.1.3, se instala por usuario con su entrada de desinstalación de Windows, trae el motor de terminal dentro y no deja el comando `opencode` en el PATH. Que lea los comandos del kit instalados para otras aplicaciones no está probado.
+
 PENDIENTE: versión exacta, interfaz Windows/WSL, esquema de configuración válido, orden real de instrucciones, permisos edición/comandos y continuidad de sesión. No instalar, conectar proveedores o introducir claves como parte del diagnóstico documental.
 
 ## P-07 — Microsoft Copilot Windows: inclusión condicionada
