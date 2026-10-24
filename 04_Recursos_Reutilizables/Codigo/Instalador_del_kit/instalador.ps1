@@ -23,6 +23,7 @@ $aqui = $PSScriptRoot
 . (Join-Path $aqui "modulos\deteccion.ps1")
 . (Join-Path $aqui "modulos\mantenimiento.ps1")
 . (Join-Path $aqui "modulos\aplicaciones.ps1")
+. (Join-Path $aqui "modulos\documentos.ps1")
 $kit = Obtener-RaizKit
 $nucleo = Join-Path $kit "04_Recursos_Reutilizables\Codigo\Nucleo_Recuperable_Windows"
 . (Join-Path $nucleo "modulos\recuperacion-interfaz.ps1")
@@ -41,6 +42,7 @@ $carpeta51 = Split-Path -Parent $powershell51
 if (@($env:Path -split ";") -notcontains $carpeta51) { $env:Path = "$carpeta51;$env:Path" }
 
 Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase
+. (Join-Path $aqui "interfaz\visor.ps1")
 [xml]$xaml = Get-Content -LiteralPath (Join-Path $aqui "interfaz\ventana.xaml") -Raw -Encoding UTF8
 $ventana = [Windows.Markup.XamlReader]::Load((New-Object System.Xml.XmlNodeReader $xaml))
 
@@ -48,7 +50,7 @@ $controlesEsperados = @(
     "Pestanas", "TabInicio", "TabProgreso", "TabConsola", "TabResumen", "TabGuias", "TabMantenimiento", "TextoEstado",
     "TextoEquipo", "ChkClaude", "ChkCodex", "ChkOpencode", "TextoDeteccion", "CmbServicio", "TextoPendientes", "ChkAcepto",
     "BtnInstalar", "BtnDiagnosticar", "ListaPasos", "BtnDetener", "TextoConsola", "TextoResumen", "BtnGuardarResumen",
-    "ListaGuias", "TextoGuia", "TextoAvisos", "TextoAvisoMant", "BtnVersiones", "BtnReinstalar", "BtnRetirar", "BtnDesinstalar",
+    "ListaGuias", "VisorGuia", "TextoGuiaActual", "BtnAbrirGuia", "TxtBuscarGuia", "BtnBuscarGuia", "TextoResultados", "ListaResultados", "TextoAcuerdos", "TextoAvisos", "TextoAvisoMant", "BtnVersiones", "BtnReinstalar", "BtnRetirar", "BtnDesinstalar",
     "BtnVerCambios", "BtnActualizarKit", "BtnExportar", "BtnCarpetaKit", "BtnCarpetaComandos", "BtnCarpetaRegistros", "TextoRegistro", "TextoSalidaMant",
     "PanelFaltan", "ChkInstClaude", "ChkInstCodex", "TextoManual", "ChkAccesos", "TxtRaices", "TxtExcluir"
 )
@@ -117,9 +119,11 @@ function Actualizar-Pendientes {
     if ($script:pendientes.Count -eq 0) {
         $c.TextoPendientes.Text = "Nada que instalar con winget: lo necesario ya está en el equipo. Solo se pondrán los comandos del kit."
         $c.ChkAcepto.Visibility = "Collapsed"
+        $c.TextoAcuerdos.Visibility = "Collapsed"
     } else {
         $c.TextoPendientes.Text = ($script:pendientes | ForEach-Object { "- $_" }) -join "`r`n"
         $c.ChkAcepto.Visibility = "Visible"
+        $c.TextoAcuerdos.Visibility = "Visible"
     }
     Actualizar-Controles
 }
@@ -367,17 +371,100 @@ $c.ChkAccesos.Add_Click({ Actualizar-Pendientes })
 $c.TxtRaices.Add_TextChanged({ if ($c.ChkAccesos.IsChecked -eq $true) { Actualizar-Pendientes } })
 $c.CmbServicio.Add_SelectionChanged({ Actualizar-Pendientes })
 
-$guias = @(
-    @{ titulo = "Manual de uso"; ruta = (Join-Path $kit "MANUAL_USUARIO.md") },
-    @{ titulo = "Comandos del kit"; ruta = (Join-Path $kit "04_Recursos_Reutilizables\Adaptadores\Comandos_del_kit\README.md") },
-    @{ titulo = "Claude Code"; ruta = (Join-Path $kit "04_Recursos_Reutilizables\Adaptadores\Claude_Code\README.md") },
-    @{ titulo = "Este instalador"; ruta = (Join-Path $aqui "README.md") }
-) | Where-Object { Test-Path -LiteralPath $_.ruta -PathType Leaf } | ForEach-Object { [PSCustomObject]$_ }
-$c.ListaGuias.ItemsSource = @($guias)
+# --- Guías: documentos de consulta, con formato, búsqueda y enlaces ---
+$guias = @(Obtener-ListaGuias -KitRaiz $kit -CarpetaInstalador $aqui)
+$c.ListaGuias.ItemsSource = $guias
+$script:bloquesGuias = @{}
+$script:guiaActual = $null
+$script:resaltado = $null
+$script:pendienteDeMostrar = $null
+$editorGuias = Buscar-Editor
+$c.BtnAbrirGuia.Content = if ($editorGuias) { "Abrir en VS Code" } else { "Abrir fuera de la ventana" }
+
+function Obtener-BloquesGuia {
+    param([string]$Ruta)
+    if (-not $script:bloquesGuias.ContainsKey($Ruta)) { $script:bloquesGuias[$Ruta] = Convertir-MarkdownABloques (Get-Content -LiteralPath $Ruta -Raw -Encoding UTF8) }
+    return $script:bloquesGuias[$Ruta]
+}
+
+function Llevar-ABloque {
+    # Resalta un bloque y lo trae a la vista cuando el documento ya está dibujado.
+    param([int]$Indice)
+    if ($script:resaltado) { $script:resaltado.Background = $null; $script:resaltado = $null }
+    if ($Indice -lt 0 -or -not $script:guiaActual -or -not $script:guiaActual.Mapa.ContainsKey($Indice)) { return }
+    $elemento = $script:guiaActual.Mapa[$Indice]
+    $elemento.Background = Obtener-Pincel $script:ColoresGuia.resaltado
+    $script:resaltado = $elemento
+    $script:pendienteDeMostrar = $elemento
+    $null = $c.VisorGuia.Dispatcher.BeginInvoke([Action]{ if ($script:pendienteDeMostrar) { $script:pendienteDeMostrar.BringIntoView(); $script:pendienteDeMostrar = $null } }, [System.Windows.Threading.DispatcherPriority]::Loaded)
+}
+
+function Mostrar-Guia {
+    param([string]$Ruta, [string]$Titulo = "", [int]$Indice = -1)
+    if (-not $Titulo) { $Titulo = [IO.Path]::GetFileNameWithoutExtension($Ruta) }
+    try {
+        $resultado = Nuevo-DocumentoGuia -Bloques @(Obtener-BloquesGuia $Ruta)
+    } catch {
+        # Si el formato falla, se muestra el texto tal cual: la consulta no debe quedar en blanco.
+        $documento = New-Object System.Windows.Documents.FlowDocument
+        $documento.Blocks.Add((New-Object System.Windows.Documents.Paragraph ([System.Windows.Documents.Run]::new((Get-Content -LiteralPath $Ruta -Raw -Encoding UTF8)))))
+        $resultado = [PSCustomObject]@{ Documento = $documento; Mapa = @{} }
+        Escribir-Estado "No se pudo dar formato a $Titulo; se muestra como texto. $($_.Exception.Message)"
+    }
+    $c.VisorGuia.Document = $resultado.Documento
+    $script:guiaActual = [PSCustomObject]@{ Ruta = $Ruta; Titulo = $Titulo; Mapa = $resultado.Mapa }
+    $script:resaltado = $null
+    $c.TextoGuiaActual.Text = $Titulo
+    if ($Indice -ge 0) { Llevar-ABloque -Indice $Indice; return }
+    # Sin un bloque pedido, se empieza desde arriba: el visor conserva la posición del documento anterior.
+    $script:pendienteDeMostrar = $resultado.Documento.Blocks.FirstBlock
+    $null = $c.VisorGuia.Dispatcher.BeginInvoke([Action]{ if ($script:pendienteDeMostrar) { $script:pendienteDeMostrar.BringIntoView(); $script:pendienteDeMostrar = $null } }, [System.Windows.Threading.DispatcherPriority]::Loaded)
+}
+
+function Abrir-EnlaceGuia {
+    # Lo llama el visor al pulsar un enlace de una guía.
+    param([string]$Destino)
+    if (-not $script:guiaActual) { return }
+    $enlace = Resolver-EnlaceGuia -Destino $Destino -DocumentoActual $script:guiaActual.Ruta
+    switch ($enlace.tipo) {
+        "web" { Start-Process -FilePath $enlace.ruta }
+        "ancla" { Llevar-ABloque -Indice (Buscar-IndiceAncla -Bloques @(Obtener-BloquesGuia $enlace.ruta) -Ancla $enlace.ancla) }
+        "documento" {
+            $conocida = @($guias | Where-Object { $_.ruta -eq $enlace.ruta } | Select-Object -First 1)
+            $titulo = if ($conocida.Count -gt 0) { $conocida[0].titulo } else { "" }
+            Mostrar-Guia -Ruta $enlace.ruta -Titulo $titulo -Indice (Buscar-IndiceAncla -Bloques @(Obtener-BloquesGuia $enlace.ruta) -Ancla $enlace.ancla)
+        }
+        "archivo" { Start-Process -FilePath "explorer.exe" -ArgumentList ('/select,"{0}"' -f $enlace.ruta) }
+        default { Escribir-Estado "El enlace apunta a algo que no existe: $Destino" }
+    }
+}
+
+function Buscar-Guias {
+    $termino = $c.TxtBuscarGuia.Text
+    if (-not $termino -or $termino.Trim().Length -lt 2) { $c.TextoResultados.Text = "Escriba al menos dos letras."; $c.ListaResultados.ItemsSource = $null; return }
+    $resultados = @(Buscar-EnGuias -Guias $guias -Termino $termino -Cache $script:bloquesGuias)
+    $c.ListaResultados.ItemsSource = $resultados
+    $c.TextoResultados.Text = if ($resultados.Count -eq 0) { "Sin resultados." } elseif ($resultados.Count -ge 200) { "Más de 200 resultados: se muestran los primeros." } else { "$($resultados.Count) resultado(s)." }
+}
+
 $c.ListaGuias.Add_SelectionChanged({
     $guia = $c.ListaGuias.SelectedItem
-    if ($guia) { $c.TextoGuia.Text = Get-Content -LiteralPath $guia.ruta -Raw -Encoding UTF8 }
+    if ($guia) { Mostrar-Guia -Ruta $guia.ruta -Titulo $guia.titulo }
 })
+$c.ListaResultados.Add_SelectionChanged({
+    $resultado = $c.ListaResultados.SelectedItem
+    if (-not $resultado) { return }
+    if ($script:guiaActual -and $script:guiaActual.Ruta -eq $resultado.ruta) { Llevar-ABloque -Indice $resultado.indice }
+    else { Mostrar-Guia -Ruta $resultado.ruta -Titulo $resultado.titulo -Indice $resultado.indice }
+})
+$c.BtnBuscarGuia.Add_Click({ Buscar-Guias })
+$c.TxtBuscarGuia.Add_KeyDown({ if ($args[1].Key -eq [System.Windows.Input.Key]::Return) { Buscar-Guias } })
+$c.BtnAbrirGuia.Add_Click({
+    if (-not $script:guiaActual) { return }
+    if ($editorGuias) { Start-Process -FilePath $editorGuias -ArgumentList ('"{0}"' -f $script:guiaActual.Ruta) }
+    else { Start-Process -FilePath $script:guiaActual.Ruta }
+})
+if ($guias.Count -gt 0) { $c.ListaGuias.SelectedIndex = 0 }
 
 $ventana.Add_Loaded({ Mostrar-Registro; Iniciar-Diagnostico })
 $ventana.Add_Closing({
