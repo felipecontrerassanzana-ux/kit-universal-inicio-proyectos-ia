@@ -2,6 +2,8 @@
 
 Borrador de trabajo de RK-32, decisión DK-022. Todo lo que sigue sale de la documentación oficial consultada el 2026-10-20. Nada se ha observado en uso. Cada guía pasa a `04_Recursos_Reutilizables/Adaptadores/` cuando su prueba guiada, al final de este archivo, se haya hecho y anotado como caso. Los pasos comunes a las tres aplicaciones ya están en el manual, sección «Antes de empezar».
 
+En Windows, el paso «Instalar los comandos del kit» de cada guía se puede hacer con `Instalador del kit.cmd`, en la carpeta del kit (añadido el 2026-10-24). Para Codex y OpenCode sigue sin probarse en uso.
+
 ## Primeros pasos: Claude Code
 
 Pasa al README del adaptador de Claude Code; esa aplicación ya se usa con el kit.

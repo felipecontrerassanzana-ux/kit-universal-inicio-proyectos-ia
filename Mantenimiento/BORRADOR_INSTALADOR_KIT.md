@@ -118,6 +118,8 @@ Los pasos 01 y 02 nunca instalan sin confirmación. Antes de aceptar los términ
 | 5. Documentos y registros | Intermedio |
 | 6. Revisión final y prueba real de Felipe | Más capaz |
 
+Estado al 2026-10-24: hechas la 1 (MK-072), la 2 (MK-073 y MK-074), la 3 (MK-075) y la 4 y la 5 (MK-076). Faltan la 4b y la 6.
+
 ## 12. Decisiones de Felipe, 2026-10-20 (DK-023)
 
 1. **Lanzador:** `Instalador del kit.cmd`.

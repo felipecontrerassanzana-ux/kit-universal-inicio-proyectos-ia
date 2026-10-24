@@ -12,6 +12,10 @@ Qué hace un proyecto que la adopta. Nada obligatorio; se toma en la siguiente a
 
 Cómo se comprobó y límites. Enlaces locales; ninguna sección enlazaba el título que cambió. Decisión DK-024. Autoría: Claude, por indicación humana.
 
+## 2026-10-24 — MK-076 · instalador, etapas 4 y 5: mantenimiento, comprobaciones y lanzador, sin cambio metodológico
+
+Detalle en el [registro de mejoras, MK-076](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-076--instalador-etapas-4-y-5-mantenimiento-comprobaciones-y-lanzador--2026-10-24).
+
 ## 2026-10-24 — MK-075 · instalador, etapa 3: ventana, motor y pestañas, sin cambio metodológico
 
 Detalle en el [registro de mejoras, MK-075](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-075--instalador-etapa-3-ventana-motor-y-pestañas--2026-10-24).

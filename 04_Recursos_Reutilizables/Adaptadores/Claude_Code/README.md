@@ -8,7 +8,7 @@ Cada proyecto lleva, como respaldo, un `CLAUDE.md` de una línea que importa `AG
 
 Los comandos `/kit-…` y su instalador son comunes a las tres aplicaciones y viven en [Comandos del kit](../Comandos_del_kit/README.md): iniciar, adoptar, recibir, revisar, retomar, pausar, reactivar, preparar informes y cerrar sesión. Cada uno dice al empezar qué nivel de modelo le conviene, solo si el de la sesión es de otro nivel. Los niveles, los modelos que les corresponden y cómo cambiar de uno a otro están en [MODELOS.md](MODELOS.md), el único archivo del kit con nombres de modelos.
 
-Para instalarlos: `python ../Comandos_del_kit/instalar.py`.
+Para instalarlos, en Windows: `Instalador del kit.cmd`, en la carpeta del kit. En cualquier sistema: `python ../Comandos_del_kit/instalar.py`.
 
 ## Bloqueo de escritura durante una pausa
 
