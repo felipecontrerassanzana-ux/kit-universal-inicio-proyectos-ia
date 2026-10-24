@@ -1,13 +1,15 @@
 ﻿<#
 .SINOPSIS
-  Paso 00. Diagnostica el equipo sin cambiar nada: Windows, winget, Git, navegador, kit y permiso de escritura.
+  Paso 00. Diagnostica el equipo sin cambiar nada: Windows, kit, permiso de escritura, winget, Git, Python,
+  herramientas del servicio remoto y navegador.
 
 .NOTAS
   Falla solo si lo que falta impide seguir: Windows anterior a 10, kit incompleto, sin permiso de
   escritura en la carpeta del usuario, o falta Git o Python y no hay cómo instalarlos.
+  -RutaResultado: archivo JSON donde dejar lo encontrado, para que la ventana sepa qué falta.
 #>
 [CmdletBinding()]
-param([string]$KitRaiz = "")
+param([string]$KitRaiz = "", [string]$RutaResultado = "")
 $ErrorActionPreference = "Stop"
 . (Join-Path $PSScriptRoot "..\modulos\comun.ps1")
 . (Join-Path $PSScriptRoot "..\modulos\deteccion.ps1")
@@ -19,19 +21,23 @@ function Informar { param([string]$Estado, [string]$Texto) Write-Host ("{0,-6} {
 $windows = [Environment]::OSVersion.Version
 if ($windows.Major -ge 10) { Informar "OK" "Windows $windows" } else { Informar "FALLO" "Windows ${windows}: se necesita Windows 10 o posterior."; $fallos++ }
 
-if (Probar-KitValido -Raiz $KitRaiz) {
-    Informar "OK" "Kit completo en $KitRaiz (versión $(Obtener-VersionKit -Raiz $KitRaiz))"
+$kitValido = Probar-KitValido -Raiz $KitRaiz
+$versionKit = if ($kitValido) { Obtener-VersionKit -Raiz $KitRaiz } else { "" }
+if ($kitValido) {
+    Informar "OK" "Kit completo en $KitRaiz (versión $versionKit)"
 } else {
     Informar "FALLO" "El kit no está completo en ${KitRaiz}: faltan README.md o el instalador de comandos."
     $fallos++
 }
 
 $carpetaEstado = Join-Path $env:LOCALAPPDATA "KitUniversal"
+$escritura = $false
 try {
     New-Item -ItemType Directory -Path $carpetaEstado -Force | Out-Null
     $prueba = Join-Path $carpetaEstado ("escritura-" + [guid]::NewGuid().ToString("N") + ".tmp")
     Set-Content -LiteralPath $prueba -Value "prueba" -Encoding ASCII
     Remove-Item -LiteralPath $prueba -Force
+    $escritura = $true
     Informar "OK" "Permiso de escritura en $carpetaEstado"
 } catch {
     Informar "FALLO" "No se puede escribir en $carpetaEstado`: $($_.Exception.Message)"
@@ -51,15 +57,21 @@ if ($git) {
     $fallos++
 }
 
+$pymanager = Buscar-Comando "pymanager"
 $python = Buscar-Python
 if ($python) {
     Informar "OK" "Python $($python.Version) en $($python.Ruta)"
-} elseif ($winget -or (Buscar-Comando "pymanager")) {
+} elseif ($winget -or $pymanager) {
     Informar "AVISO" "No hay un Python 3.9 o posterior que responda; el paso 02 lo instala con su confirmación."
 } else {
     Informar "FALLO" "Falta Python y no hay winget ni el gestor de Python para instalarlo. Instale el Python Install Manager desde python.org."
     $fallos++
 }
+
+$gh = Buscar-Comando "gh"
+$glab = Buscar-Comando "glab"
+if ($gh) { Informar "OK" "GitHub CLI en $gh" }
+if ($glab) { Informar "OK" "GitLab CLI en $glab" }
 
 $navegadores = @(
     @{ Nombre = "Edge"; Ruta = (Join-Path ${env:ProgramFiles(x86)} "Microsoft\Edge\Application\msedge.exe") },
@@ -67,7 +79,20 @@ $navegadores = @(
     @{ Nombre = "Chrome"; Ruta = (Join-Path ${env:ProgramFiles(x86)} "Google\Chrome\Application\chrome.exe") }
 )
 $encontrado = @($navegadores | Where-Object { Test-Path -LiteralPath $_.Ruta })
-if ($encontrado.Count -gt 0) { Informar "OK" "Navegador: $($encontrado[0].Nombre)" } else { Informar "AVISO" "No se encontró Edge ni Chrome; se necesita uno para generar PDF." }
+$navegador = if ($encontrado.Count -gt 0) { $encontrado[0].Nombre } else { "" }
+if ($navegador) { Informar "OK" "Navegador: $navegador" } else { Informar "AVISO" "No se encontró Edge ni Chrome; se necesita uno para generar PDF." }
+
+if ($RutaResultado) {
+    $carpeta = Split-Path -Parent $RutaResultado
+    if ($carpeta -and -not (Test-Path -LiteralPath $carpeta)) { New-Item -ItemType Directory -Path $carpeta -Force | Out-Null }
+    [ordered]@{
+        fecha = (Get-Date).ToString("o"); fallos = $fallos; windows = [string]$windows
+        kit = [ordered]@{ ruta = $KitRaiz; valido = $kitValido; version = $versionKit }
+        escritura = $escritura; winget = [string]$winget; git = [string]$git; pymanager = [string]$pymanager
+        python = $(if ($python) { [ordered]@{ ruta = $python.Ruta; version = [string]$python.Version } } else { $null })
+        gh = [string]$gh; glab = [string]$glab; navegador = $navegador
+    } | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath $RutaResultado -Encoding UTF8
+}
 
 if ($fallos -gt 0) { Write-Host "Resultado: $fallos problema(s) que impiden seguir."; exit 1 }
 Write-Host "Resultado: el equipo puede seguir con la instalación."

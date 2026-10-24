@@ -4,6 +4,10 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-10-24 · MK-075
+
+- Etapa 3 del instalador: ventana WPF con tema oscuro y seis pestañas, que diagnostica al abrir y ejecuta los pasos con el motor del núcleo. Antes, Felipe preguntó si un instalador afecta a las sesiones que usan el kit; la respuesta, en el chat, fue que no: ningún comando lo lee, no cambia reglas y escribe fuera del kit.
+
 ## 2026-10-24 · MK-074
 
 - Etapa 2 del instalador completa: pasos 02 (Python con el gestor oficial, DK-025) y 03 (detección de aplicaciones), y módulo de detección que no ejecuta los accesos de `WindowsApps`. La solicitud de revisión 74 se integró antes. Felipe pasó la sesión al modelo más capaz con `/model opus`, que cambia también el predeterminado.
