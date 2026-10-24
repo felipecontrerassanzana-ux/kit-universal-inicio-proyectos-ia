@@ -4,6 +4,10 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-10-24 · DK-026
+
+- Felipe aprobó ampliar el instalador: instalar las aplicaciones de IA que falten y elegir con cuáles trabajar, más seis comprobaciones salidas de lo vivido (rama del kit, comandos de otra copia, accesos del escritorio, Git, modelo predeterminado y registro de lo instalado). Al roadmap: cambiar de aplicación (RK-35) y mover proyectos de equipo (RK-36). Lo que vio en ia-local-piloto fue, por las fechas, la copia del kit en la rama `instalador-etapa-2` durante su revisión del 2026-10-23; no está escrito en ese proyecto.
+
 ## 2026-10-24 · MK-075
 
 - Etapa 3 del instalador: ventana WPF con tema oscuro y seis pestañas, que diagnostica al abrir y ejecuta los pasos con el motor del núcleo. Antes, Felipe preguntó si un instalador afecta a las sesiones que usan el kit; la respuesta, en el chat, fue que no: ningún comando lo lee, no cambia reglas y escribe fuera del kit.

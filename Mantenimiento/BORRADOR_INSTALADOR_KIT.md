@@ -83,6 +83,7 @@ Los pasos 01 y 02 nunca instalan sin confirmación. Antes de aceptar los términ
 - **Actualizar el kit,** solo si es una copia con Git: muestra qué cambiaría, y solo si la copia está limpia y en la rama principal.
 - **Exportar un diagnóstico** para pedir ayuda, con los secretos ocultos.
 - **Abrir las carpetas:** la del kit, la de los comandos instalados y la de los registros.
+- **Comprobaciones de la sección 14:** rama del kit, comandos que apuntan a otra copia, Git, modelo predeterminado y registro de lo instalado. Añadido el 2026-10-24 por DK-026.
 
 ## 8. Seguridad y límites
 
@@ -112,7 +113,8 @@ Los pasos 01 y 02 nunca instalan sin confirmación. Antes de aceptar los términ
 | 1. Mover los comandos a `Comandos_del_kit/`, escribir la versión en cada comando instalado y retirar obsoletos en `instalar.py`, con sus pruebas | Intermedio |
 | 2. Los pasos 00 a 05, cada uno probado por separado | Intermedio, salvo la detección de aplicaciones y Python, en el más capaz |
 | 3. Ventana, motor y pestañas | Más capaz |
-| 4. Mantenimiento y diagnóstico | Intermedio |
+| 4. Mantenimiento y diagnóstico, con las comprobaciones 2, 3, 5, 6 y 7 de la sección 14 | Intermedio |
+| 4b. Aplicaciones de IA y accesos del escritorio, puntos 1 y 4 de la sección 14 | Más capaz |
 | 5. Documentos y registros | Intermedio |
 | 6. Revisión final y prueba real de Felipe | Más capaz |
 
@@ -134,12 +136,30 @@ Python se instala con el gestor oficial, Python Install Manager, y no con el ins
 | Git | Historial y respaldo de cada proyecto | Siempre |
 | Python 3.9 o posterior | Comandos y herramientas del kit | Siempre, con el gestor oficial (DK-025) |
 | GitHub CLI o GitLab CLI | Subir proyectos a un servicio remoto y revisar cambios | Según el servicio que use la persona. En `winget`: `GitHub.cli` y `GLab.GLab`, comprobados con `winget show` el 2026-10-20 |
-| Node.js | Instalar OpenCode con `npm` | Solo si se elige OpenCode y no se instala con `choco` o `scoop` |
+| Node.js | ~~Instalar OpenCode con `npm`~~ | Ya no hace falta: OpenCode tiene paquete oficial en `winget`, `SST.opencode`. Corregido el 2026-10-24 por DK-026 |
 | PSScriptAnalyzer | Revisar scripts de PowerShell | En la copia del mantenimiento y en proyectos con scripts de PowerShell; en las dos versiones de PowerShell, que tienen carpetas de módulos distintas |
 | VS Code | Editor donde corren las extensiones de Claude Code y Codex | Opcional |
 | Edge | Generar PDF | Viene con Windows; solo se verifica |
 
 No se agregan otras sin una necesidad observada en un proyecto.
+
+## 14. Ampliación, 2026-10-24 (DK-026)
+
+Lo propuso Felipe al ver que el instalador puede dejar el kit operativo en cualquier equipo, y se sumaron mejoras que salen de lo ya vivido.
+
+| # | Qué | Dónde | Por qué |
+|---|---|---|---|
+| 1 | Una fila por aplicación con su estado, una casilla «usar con el kit» y, si no está, la opción de instalarla dentro de la misma aceptación | Inicio; paso nuevo 03b, entre la detección y los comandos | Propuesta de Felipe |
+| 2 | Aviso si el kit no está en la rama principal o tiene cambios sin confirmar | Paso 00 y mantenimiento | Una revisión en ia-local-piloto encontró el kit en una rama de trabajo |
+| 3 | Comandos que apuntan a otra copia del kit: avisar y ofrecer reinstalarlos | Paso 05 y mantenimiento | Mover el kit o cambiar de equipo deja rutas viejas en los comandos |
+| 4 | Recrear la carpeta `Proyectos IA` del escritorio con sus accesos, con `Adaptadores/Claude_Code/accesos_directos.ps1` | Paso nuevo, opcional | DK-002; en un equipo nuevo hoy se hace a mano |
+| 5 | Git: comprobar `user.name` y `user.email` y poner `core.quotepath` en `false`, con aceptación | Paso 01 | Sin nombre ni correo no hay commit; DK-021 pide `core.quotepath` |
+| 6 | Aviso si el modelo predeterminado de Claude Code quedó en el más capaz | Diagnóstico | Pasó el 2026-10-24 con `/model opus` |
+| 7 | Registro de lo que instaló el instalador, para mostrarlo y desinstalar solo eso | `%LOCALAPPDATA%\KitUniversal\` y mantenimiento | El inventario seguro que necesitó ia-local-piloto para desinstalar |
+
+Identificadores oficiales comprobados con `winget show` el 2026-10-24: `Anthropic.ClaudeCode` (Claude Code, Anthropic PBC), `Anthropic.Claude` (Claude de escritorio), `OpenAI.Codex` (Codex CLI, OpenAI, Inc.) y `SST.opencode` (OpenCode, SST). La aplicación de escritorio de Codex y ChatGPT vienen de la tienda: al buscar «Codex» por nombre apareció primero una aplicación de un tercero, así que se instalan solo por un identificador de producto comprobado. Antes de construir la etapa 4b se revisa la documentación oficial de cada aplicación, que puede recomendar otro método que `winget`.
+
+En el roadmap, sin construir: cambiar de aplicación desde el mantenimiento (RK-35), que espera la prueba en ChatGPT Codex y OpenCode (RK-32), y mover los proyectos a otro equipo (RK-36), con diseño propio.
 
 ## Observado en el equipo de Felipe el 2026-10-20, en solo lectura
 
