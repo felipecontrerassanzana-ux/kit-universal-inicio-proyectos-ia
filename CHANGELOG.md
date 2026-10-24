@@ -12,6 +12,10 @@ Qué hace un proyecto que la adopta. Nada obligatorio; se toma en la siguiente a
 
 Cómo se comprobó y límites. Enlaces locales; ninguna sección enlazaba el título que cambió. Decisión DK-024. Autoría: Claude, por indicación humana.
 
+## 2026-10-21 — MK-073 · instalador, etapa 2 parcial: pasos 00, 01, 01b, 04 y 05, sin cambio metodológico
+
+Detalle en el [registro de mejoras, MK-073](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-073--instalador-etapa-2-parcial-pasos-00-01-01b-04-y-05--2026-10-21).
+
 ## 2026-10-20 — MK-072 · instalador, etapa 1: comandos comunes, versión escrita y retiro de obsoletos, sin cambio metodológico
 
 Detalle en el [registro de mejoras, MK-072](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-072--instalador-etapa-1-comandos-comunes-versión-escrita-y-retiro-de-obsoletos--2026-10-20).
