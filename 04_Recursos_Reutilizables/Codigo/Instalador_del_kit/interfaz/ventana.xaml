@@ -96,6 +96,21 @@
             <CheckBox x:Name="ChkOpencode" Content="OpenCode"/>
             <TextBlock x:Name="TextoDeteccion" Foreground="{StaticResource TextoSuave}" Margin="0,2,0,12"/>
 
+            <StackPanel x:Name="PanelFaltan" Margin="0,0,0,12">
+              <TextBlock FontWeight="SemiBold" Text="Aplicaciones que faltan"/>
+              <TextBlock Foreground="{StaticResource TextoSuave}" Text="Solo se ofrecen las que tienen un instalador documentado por su fabricante. La cuenta de cada una la pones tú, dentro de la aplicación."/>
+              <CheckBox x:Name="ChkInstClaude" Content="Instalar Claude Code (winget, paquete Anthropic.ClaudeCode)"/>
+              <CheckBox x:Name="ChkInstCodex" Content="Instalar ChatGPT para escritorio, con Codex (Microsoft Store)"/>
+              <TextBlock x:Name="TextoManual" Foreground="{StaticResource TextoSuave}" Margin="0,4,0,0"/>
+            </StackPanel>
+
+            <TextBlock FontWeight="SemiBold" Text="Accesos de los proyectos en el escritorio"/>
+            <CheckBox x:Name="ChkAccesos" Content="Crear la carpeta «Proyectos IA» en el escritorio, con un acceso de VS Code por proyecto"/>
+            <TextBlock Foreground="{StaticResource TextoSuave}" Text="Carpetas que contienen los proyectos, separadas por punto y coma:"/>
+            <TextBox x:Name="TxtRaices" IsReadOnly="False" TextWrapping="NoWrap" Margin="0,2,0,4"/>
+            <TextBlock Foreground="{StaticResource TextoSuave}" Text="Carpetas que no son proyectos, separadas por coma (admite *):"/>
+            <TextBox x:Name="TxtExcluir" IsReadOnly="False" TextWrapping="NoWrap" Margin="0,2,0,12"/>
+
             <TextBlock FontWeight="SemiBold" Text="¿Respaldas tus proyectos en un servicio remoto?"/>
             <ComboBox x:Name="CmbServicio" Width="260" HorizontalAlignment="Left" Margin="0,4,0,12" SelectedIndex="0">
               <ComboBoxItem Content="Ninguno" Tag="ninguno"/>

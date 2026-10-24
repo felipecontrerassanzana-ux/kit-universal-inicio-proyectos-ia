@@ -109,33 +109,53 @@ function Buscar-PaqueteAppx {
     return $null
 }
 
+function Buscar-Editor {
+    # Code.exe de VS Code, como lo busca accesos_directos.ps1: por el comando code y por sus dos ubicaciones de instalación.
+    $candidatos = @()
+    $comando = Buscar-Comando "code"
+    if ($comando) { $candidatos += Join-Path (Split-Path (Split-Path $comando)) "Code.exe" }
+    if ($env:LOCALAPPDATA) { $candidatos += Join-Path $env:LOCALAPPDATA "Programs\Microsoft VS Code\Code.exe" }
+    if ($env:ProgramFiles) { $candidatos += Join-Path $env:ProgramFiles "Microsoft VS Code\Code.exe" }
+    foreach ($ruta in $candidatos) { if (Test-Path -LiteralPath $ruta -PathType Leaf) { return $ruta } }
+    return $null
+}
+
 function Detectar-Aplicaciones {
     <#
-      Las tres aplicaciones donde instalar.py pone los comandos, cada una con lo que la delató.
-      Codex cuenta como detectado por su aplicación de la tienda o por su CLI: los dos leen
-      la misma carpeta de comandos. Lo que no es destino de comandos va aparte, como información.
+      Las tres aplicaciones donde instalar.py pone los comandos, cada una con lo que la delató, y aparte el editor.
+      Según la documentación oficial consultada el 2026-10-24:
+      - La aplicación de escritorio de Claude permite usar Claude Code y escribe en ~/.claude/: cuenta como Claude Code.
+      - La aplicación ChatGPT para escritorio usa el agente Codex de Windows: cuenta como Codex, igual que la
+        aplicación Codex de la tienda y el CLI codex, que leen la misma carpeta de comandos.
+      VS Code no recibe comandos, pero lo usan los accesos de los proyectos en el escritorio.
     #>
     $claudeNativo = Join-Path $env:USERPROFILE ".local\bin\claude.exe"
     $claude = Buscar-Comando "claude"
     if (-not $claude -and (Test-Path -LiteralPath $claudeNativo -PathType Leaf)) { $claude = $claudeNativo }
+    $claudeEscritorio = Buscar-PaqueteAppx "Claude"
     $codexApp = Buscar-PaqueteAppx "OpenAI.Codex"
+    $chatgpt = Buscar-PaqueteAppx "OpenAI.ChatGPT-Desktop"
     $codexCli = Buscar-Comando "codex"
     $opencode = Buscar-Comando "opencode"
     $configOpencode = Join-Path $env:USERPROFILE ".config\opencode"
+    $editor = Buscar-Editor
 
+    $evidenciaClaude = @()
+    if ($claude) { $evidenciaClaude += "comando en $claude" }
+    if ($claudeEscritorio) { $evidenciaClaude += "aplicación de escritorio de Claude" }
     $evidenciaCodex = @()
+    if ($chatgpt) { $evidenciaCodex += "ChatGPT para escritorio" }
     if ($codexApp) { $evidenciaCodex += "aplicación de la tienda" }
     if ($codexCli) { $evidenciaCodex += "CLI en $codexCli" }
     $evidenciaOpencode = if ($opencode) { "comando en $opencode" } elseif (Test-Path -LiteralPath $configOpencode) { "solo su carpeta de configuración, sin el comando" } else { "" }
 
     $aplicaciones = @(
-        [PSCustomObject]@{ id = "claude-code"; nombre = "Claude Code"; detectada = [bool]$claude; evidencia = $(if ($claude) { "comando en $claude" } else { "" }) },
+        [PSCustomObject]@{ id = "claude-code"; nombre = "Claude Code"; detectada = ($evidenciaClaude.Count -gt 0); evidencia = ($evidenciaClaude -join "; ") },
         [PSCustomObject]@{ id = "codex"; nombre = "ChatGPT Codex"; detectada = ($evidenciaCodex.Count -gt 0); evidencia = ($evidenciaCodex -join "; ") },
         [PSCustomObject]@{ id = "opencode"; nombre = "OpenCode"; detectada = [bool]$opencode; evidencia = $evidenciaOpencode }
     )
     $informativas = @(
-        [PSCustomObject]@{ nombre = "ChatGPT de escritorio"; detectada = [bool](Buscar-PaqueteAppx "OpenAI.ChatGPT-Desktop") },
-        [PSCustomObject]@{ nombre = "Claude de escritorio"; detectada = [bool](Buscar-PaqueteAppx "Claude") }
+        [PSCustomObject]@{ id = "vscode"; nombre = "VS Code"; detectada = [bool]$editor; evidencia = $(if ($editor) { $editor } else { "" }) }
     )
     return [PSCustomObject]@{ aplicaciones = $aplicaciones; informativas = $informativas }
 }

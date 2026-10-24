@@ -4,6 +4,10 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-10-24 · MK-077
+
+- Etapa 4b del instalador: aplicaciones de IA con el método que documenta su fabricante y accesos de los proyectos en el escritorio. La documentación oficial corrigió dos supuestos de DK-026: OpenCode no documenta `winget` y la aplicación de escritorio de ChatGPT es la que trae Codex. Al intentar desplazar la ventana con teclas simuladas, las teclas llegaron a otra ventana de Felipe; la captura se borró y el método se dejó de usar.
+
 ## 2026-10-24 · MK-076
 
 - Etapas 4 y 5 del instalador: mantenimiento con sus comprobaciones, lanzador `Instalador del kit.cmd` y documentos al día. En el equipo de Felipe, la identidad de Git es por proyecto y no global: el aviso se rehízo para leer la que Git ve dentro del kit. Un `git checkout .` escrito por error, que habría descartado el trabajo sin confirmar, fue bloqueado por el control de permisos; después se confirmó el trabajo en la rama como punto seguro.
