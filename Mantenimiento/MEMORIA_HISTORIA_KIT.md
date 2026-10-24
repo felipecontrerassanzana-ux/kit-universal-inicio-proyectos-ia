@@ -4,6 +4,10 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-10-24 · MK-074
+
+- Etapa 2 del instalador completa: pasos 02 (Python con el gestor oficial, DK-025) y 03 (detección de aplicaciones), y módulo de detección que no ejecuta los accesos de `WindowsApps`. La solicitud de revisión 74 se integró antes. Felipe pasó la sesión al modelo más capaz con `/model opus`, que cambia también el predeterminado.
+
 ## 2026-10-21 · MK-073
 
 - Etapa 2 del instalador, parcial: pasos 00, 01, 01b, 04 y 05 en `Codigo/Instalador_del_kit/`, con su suite de 12 casos en 5.1 y 7. Quedaron para el nivel más capaz el paso 02 (Python) y el 03 (aplicaciones). La etapa 1 se integró antes, en la solicitud de revisión 73.

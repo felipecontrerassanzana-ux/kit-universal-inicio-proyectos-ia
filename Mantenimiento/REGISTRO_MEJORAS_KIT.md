@@ -1002,6 +1002,14 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-074 — instalador, etapa 2 completa: Python con el gestor oficial y detección de aplicaciones · 2026-10-24
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Faltaban los pasos 02 y 03. La búsqueda de Python provisional ejecutaba los accesos de `WindowsApps`, y con el gestor de Python instalado y sin ningún intérprete eso instala uno sin confirmación. El diseño instalaba Python con un instalador obsoleto y tomaba nombres de paquetes de la tienda por identificadores de `winget` | Consultar la documentación oficial antes de depender de una herramienta externa; nunca instalar sin confirmación (diseño, sección 5) | El diseño se escribió antes de que el gestor de Python fuera lo recomendado y sin comprobar los identificadores en `winget` | Módulo `deteccion.ps1`: Python por PEP 514, PATH y `pymanager list`, sin ejecutar accesos; aplicaciones por comando y por paquete de la tienda. Paso 02 con el gestor oficial (DK-025) y paso 03 con resultado en JSON. El paso 00 comprueba Python. Diseño corregido con fecha | `Codigo/Instalador_del_kit/`, diseño del instalador, decisiones |
+
+Por indicación de Felipe: seguir con los pasos 02 y 03 en el nivel más capaz; eligió el gestor oficial. Fuentes: la documentación de Python para Windows y el código del gestor, consultados el 2026-10-24. Comprobación: la suite pasa de 12 a 18 casos y da 18/18 en Windows PowerShell 5.1 y en PowerShell 7; un cambio introducido a propósito en la exclusión de accesos se detecta; PSScriptAnalyzer sin hallazgos en las dos; la clave de registro de la prueba no queda; los pasos 00, 02 y 03 corridos en este equipo detectan el Python 3.12 real, Claude Code, ChatGPT Codex por la tienda y OpenCode solo con su configuración. Límites: no se instaló nada real, ni el gestor con `winget` ni un Python con `pymanager`; la rama de instalación del paso 02 solo se recorrió hasta la falta de confirmación y en simulación; no se probó un equipo sin Python, ni uno con el registro PEP 514 desactivado por un administrador.
+
 ## MK-073 — instalador, etapa 2 parcial: pasos 00, 01, 01b, 04 y 05 · 2026-10-21
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

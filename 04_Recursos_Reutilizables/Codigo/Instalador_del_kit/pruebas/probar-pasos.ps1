@@ -1,8 +1,9 @@
 ﻿<#
 .SINOPSIS
-  Pruebas de los pasos 00, 01, 01b, 04 y 05 y del módulo común. No instala nada con winget y
-  escribe los comandos solo en una carpeta temporal. Correr en Windows PowerShell 5.1 y en PowerShell 7:
-  los pasos se lanzan con el mismo intérprete que corre la prueba.
+  Pruebas de los pasos 00 a 05 y de los módulos común y de detección. No instala nada con winget
+  ni con el gestor de Python, escribe los comandos solo en una carpeta temporal y crea en el
+  registro una clave de prueba propia, que borra al terminar. Correr en Windows PowerShell 5.1 y
+  en PowerShell 7: los pasos se lanzan con el mismo intérprete que corre la prueba.
 #>
 [CmdletBinding()]
 param([string]$CarpetaLogs = "")
@@ -11,6 +12,7 @@ $instalador = Split-Path -Parent $PSScriptRoot
 if (-not $CarpetaLogs) { $CarpetaLogs = Join-Path $instalador "logs" }
 New-Item -ItemType Directory -Path $CarpetaLogs -Force | Out-Null
 . (Join-Path $instalador "modulos\comun.ps1")
+. (Join-Path $instalador "modulos\deteccion.ps1")
 
 $interprete = Join-Path $PSHOME $(if ($PSVersionTable.PSEdition -eq "Core") { "pwsh.exe" } else { "powershell.exe" })
 $kit = Obtener-RaizKit
@@ -59,10 +61,76 @@ try {
         Exigir ($null -eq (Buscar-Comando "comando-que-no-existe-xyz")) "Inventó un comando inexistente"
     }
 
-    Probar-Caso "Módulo: Buscar-Python devuelve un intérprete que responde" {
+    Probar-Caso "Detección: Buscar-Python devuelve un intérprete real que responde" {
         $python = Buscar-Python
         Exigir ($null -ne $python) "No encontró Python 3.9 o posterior"
-        Exigir ((& $python --version) -match "^Python 3\.(\d+)" -and [int]$Matches[1] -ge 9) "El Python devuelto no responde como 3.9 o posterior"
+        Exigir (-not (Probar-EsAcceso $python.Ruta)) "Devolvió un acceso de WindowsApps: $($python.Ruta)"
+        Exigir ((& $python.Ruta --version) -match "^Python 3\.(\d+)" -and [int]$Matches[1] -ge 9) "El Python devuelto no responde como 3.9 o posterior"
+        Exigir ($null -eq (Buscar-Python -Minima "99.0")) "Con una versión mínima inalcanzable no debe devolver nada"
+    }
+
+    Probar-Caso "Detección: nunca ejecuta un acceso de WindowsApps" {
+        $acceso = Join-Path $env:LOCALAPPDATA "Microsoft\WindowsApps\python.exe"
+        Exigir (Probar-EsAcceso $acceso) "No reconoció la carpeta de accesos"
+        Exigir ($null -eq (Probar-Python $acceso)) "Probar-Python no debe ejecutar un acceso de WindowsApps"
+        Exigir (-not (Probar-EsAcceso "C:\Python312\python.exe")) "Tomó por acceso una ruta normal"
+    }
+
+    # Intérpretes simulados: un .cmd que responde como lo haría Python a la consulta de versión.
+    $falsos = Join-Path $temporal "pythons"
+    New-Item -ItemType Directory -Path $falsos -Force | Out-Null
+    foreach ($version in @("3.8.1", "3.11.4")) {
+        Set-Content -LiteralPath (Join-Path $falsos "python-$version.cmd") -Value @("@echo off", "echo $version", "echo %~f0") -Encoding ASCII
+    }
+    $raizPrueba = "HKCU:\Software\KitUniversalPruebas-" + [guid]::NewGuid().ToString("N")
+    Probar-Caso "Detección: lee PEP 514 del registro y descarta lo roto, lo viejo y lo que no existe" {
+        try {
+            foreach ($entrada in @(
+                    @{ Etiqueta = "3.8"; Ruta = (Join-Path $falsos "python-3.8.1.cmd") },
+                    @{ Etiqueta = "3.11"; Ruta = (Join-Path $falsos "python-3.11.4.cmd") },
+                    @{ Etiqueta = "3.13"; Ruta = (Join-Path $falsos "no-existe.exe") })) {
+                $clave = "$raizPrueba\PythonCore\$($entrada.Etiqueta)\InstallPath"
+                New-Item -Path $clave -Force | Out-Null
+                New-ItemProperty -Path $clave -Name "ExecutablePath" -Value $entrada.Ruta -Force | Out-Null
+            }
+            New-Item -Path "$raizPrueba\PythonCore\3.14" -Force | Out-Null
+            $candidatos = @(Obtener-CandidatosPython -RaicesRegistro @($raizPrueba) -SinRuta -SinPymanager)
+            Exigir ($candidatos.Count -eq 3) "Debía leer tres rutas del registro y leyó $($candidatos.Count)"
+            $elegido = Buscar-Python -RaicesRegistro @($raizPrueba) -SinRuta -SinPymanager
+            Exigir ($null -ne $elegido -and $elegido.Version -eq [version]"3.11.4") "Debía elegir el 3.11.4"
+            Exigir ($null -eq (Buscar-Python -Minima "3.12" -RaicesRegistro @($raizPrueba) -SinRuta -SinPymanager)) "Ninguno cumple 3.12 y devolvió uno"
+        } finally { if (Test-Path -LiteralPath $raizPrueba) { Remove-Item -LiteralPath $raizPrueba -Recurse -Force } }
+    }
+
+    Probar-Caso "Detección: lee la lista del gestor aunque traiga avisos antes del JSON" {
+        $lineas = @(
+            "Python install manager was successfully updated to 26.4.",
+            "",
+            '{"versions": [{"id": "a", "executable": "C:\\P\\python.exe"}, {"id": "b", "executable": "C:\\Q\\python.exe"}, {"id": "c"}]}'
+        )
+        $rutas = @(Leer-ListaPymanager $lineas)
+        Exigir ($rutas.Count -eq 2 -and $rutas[0] -eq "C:\P\python.exe") "No extrajo los dos ejecutables: $($rutas -join ', ')"
+        Exigir (@(Leer-ListaPymanager @("texto sin json", "{roto")).Count -eq 0) "Con salida inválida debe dar cero rutas"
+    }
+
+    Probar-Caso "Detección: aplicaciones por comando, por la tienda y lo informativo aparte" {
+        $comandoOriginal = ${function:Buscar-Comando}
+        $paqueteOriginal = ${function:Buscar-PaqueteAppx}
+        try {
+            ${function:script:Buscar-Comando} = { param($Nombre) if ($Nombre -eq "opencode") { "C:\falso\opencode.exe" } else { $null } }
+            ${function:script:Buscar-PaqueteAppx} = { param($Nombre) if ($Nombre -eq "OpenAI.Codex") { "C:\Program Files\WindowsApps\OpenAI.Codex_x" } else { $null } }
+            $deteccion = Detectar-Aplicaciones
+            $porId = @{}; foreach ($a in $deteccion.aplicaciones) { $porId[$a.id] = $a }
+            Exigir ($porId.Count -eq 3) "Debían ser tres aplicaciones destino"
+            Exigir ($porId["codex"].detectada -and $porId["codex"].evidencia -match "tienda") "Codex debía detectarse por la tienda"
+            Exigir ($porId["opencode"].detectada) "OpenCode debía detectarse por su comando"
+            $claudeNativo = Test-Path -LiteralPath (Join-Path $env:USERPROFILE ".local\bin\claude.exe")
+            Exigir ($porId["claude-code"].detectada -eq $claudeNativo) "Claude Code debía seguir a su ruta nativa cuando el comando no responde"
+            Exigir (@($deteccion.informativas | Where-Object { $_.detectada }).Count -eq 0) "Lo informativo no debía detectarse con la tienda simulada vacía"
+        } finally {
+            ${function:script:Buscar-Comando} = $comandoOriginal
+            ${function:script:Buscar-PaqueteAppx} = $paqueteOriginal
+        }
     }
 
     Probar-Caso "Instalar-ConWinget: omite, simula y nunca instala sin confirmación" {
@@ -95,6 +163,27 @@ try {
         Exigir ($github.codigo -eq 0 -and $github.texto -match "auth login") "GitHub en simulación debe terminar bien y explicar el inicio de sesión: $($github.texto)"
         $gitlab = Ejecutar-Paso "01b-servicio-remoto.ps1" @("-Servicio", "gitlab", "-Simular")
         Exigir ($gitlab.codigo -eq 0) "GitLab en simulación debe terminar bien"
+    }
+
+    Probar-Caso "Paso 02: con Python presente se omite; si falta, simula y nunca instala sin confirmación" {
+        $presente = Ejecutar-Paso "02-python.ps1"
+        Exigir ($presente.codigo -eq 0 -and $presente.texto -match "OMITIDO") "Debía omitir: $($presente.texto)"
+        $simulado = Ejecutar-Paso "02-python.ps1" @("-PythonMinimo", "99.0", "-Simular")
+        Exigir ($simulado.codigo -eq 0 -and $simulado.texto -match "pymanager install default --yes") "La simulación no mostró la instalación con el gestor: $($simulado.texto)"
+        $sinConfirmar = Ejecutar-Paso "02-python.ps1" @("-PythonMinimo", "99.0")
+        Exigir ($sinConfirmar.codigo -eq 1 -and $sinConfirmar.texto -match "CONFIRMACI") "Sin confirmación debía fallar sin instalar: $($sinConfirmar.texto)"
+        Exigir ($sinConfirmar.texto -notmatch "Instalando") "Sin confirmación empezó a instalar"
+    }
+
+    Probar-Caso "Paso 03: detecta sin cambiar nada y deja el resultado en JSON" {
+        $rutaResultado = Join-Path $temporal "deteccion\aplicaciones.json"
+        $r = Ejecutar-Paso "03-detectar-aplicaciones.ps1" @("-RutaResultado", $rutaResultado)
+        Exigir ($r.codigo -eq 0) "El paso 03 falló: $($r.texto)"
+        $json = Get-Content -LiteralPath $rutaResultado -Raw -Encoding UTF8 | ConvertFrom-Json
+        $ids = @($json.aplicaciones | ForEach-Object { $_.id })
+        Exigir (($ids -join ",") -eq "claude-code,codex,opencode") "Las aplicaciones del JSON no son las tres esperadas: $($ids -join ',')"
+        Exigir (@($json.aplicaciones | Where-Object { $_.detectada -isnot [bool] }).Count -eq 0) "«detectada» debe ser verdadero o falso"
+        Exigir ((Ejecutar-Paso "03-detectar-aplicaciones.ps1").codigo -eq 0) "Sin archivo de resultado también debe terminar bien"
     }
 
     $destino = Join-Path $temporal "comandos"

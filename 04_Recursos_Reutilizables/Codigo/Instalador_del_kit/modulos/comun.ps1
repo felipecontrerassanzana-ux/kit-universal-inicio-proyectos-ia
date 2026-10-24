@@ -51,28 +51,6 @@ function Buscar-Comando {
     return $null
 }
 
-function Buscar-Python {
-    # Provisional: el paso 02 lo reemplaza con la deteccion completa. Aqui basta con el
-    # minimo que necesita el paso 04. Que exista el comando no prueba nada: el acceso de
-    # WindowsApps existe sin Python y solo abre la tienda, asi que se ejecuta y se lee la version.
-    $candidatos = @(
-        @{ Exe = "py"; Args = @("-3") },
-        @{ Exe = "python"; Args = @() },
-        @{ Exe = "python3"; Args = @() }
-    )
-    foreach ($candidato in $candidatos) {
-        $ruta = Buscar-Comando $candidato.Exe
-        if (-not $ruta) { continue }
-        try {
-            $salida = & $ruta @($candidato.Args) "-c" "import sys; print('%d.%d' % sys.version_info[:2]); print(sys.executable)" 2>$null
-        } catch { continue }
-        if ($LASTEXITCODE -ne 0 -or @($salida).Count -lt 2) { continue }
-        $version = [version]([string]@($salida)[0])
-        if ($version -ge [version]"3.9") { return [string]@($salida)[1] }
-    }
-    return $null
-}
-
 function Instalar-ConWinget {
     <#
       Instala un paquete con winget solo si falta. Nunca instala sin -Confirmado: la ventana

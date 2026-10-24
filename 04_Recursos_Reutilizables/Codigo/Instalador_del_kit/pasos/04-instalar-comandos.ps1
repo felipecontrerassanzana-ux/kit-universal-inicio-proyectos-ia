@@ -17,6 +17,7 @@ param(
 )
 $ErrorActionPreference = "Stop"
 . (Join-Path $PSScriptRoot "..\modulos\comun.ps1")
+. (Join-Path $PSScriptRoot "..\modulos\deteccion.ps1")
 if (-not $KitRaiz) { $KitRaiz = Obtener-RaizKit }
 
 $lista = Separar-Lista $Aplicaciones
@@ -25,7 +26,7 @@ foreach ($aplicacion in $lista) {
     if ($aplicacion -notin @("claude-code", "codex", "opencode")) { Write-Host "ERROR: aplicación '$aplicacion' no reconocida."; exit 1 }
 }
 if (-not (Probar-KitValido -Raiz $KitRaiz)) { Write-Host "ERROR: el kit no está completo en $KitRaiz."; exit 1 }
-if (-not $Python) { $Python = Buscar-Python }
+if (-not $Python) { $encontrado = Buscar-Python; if ($encontrado) { $Python = $encontrado.Ruta } }
 if (-not $Python) { Write-Host "ERROR: no hay un Python 3.9 o posterior que responda. Instálelo con el paso 02."; exit 1 }
 
 $instalador = Join-Path $KitRaiz "04_Recursos_Reutilizables\Adaptadores\Comandos_del_kit\instalar.py"

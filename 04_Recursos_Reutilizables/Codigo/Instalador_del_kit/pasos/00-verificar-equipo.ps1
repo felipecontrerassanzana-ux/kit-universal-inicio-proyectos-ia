@@ -4,13 +4,13 @@
 
 .NOTAS
   Falla solo si lo que falta impide seguir: Windows anterior a 10, kit incompleto, sin permiso de
-  escritura en la carpeta del usuario, o falta winget y tampoco hay Git que instalar.
-  Python no se comprueba aquí: lo hace el paso 02.
+  escritura en la carpeta del usuario, o falta Git o Python y no hay cómo instalarlos.
 #>
 [CmdletBinding()]
 param([string]$KitRaiz = "")
 $ErrorActionPreference = "Stop"
 . (Join-Path $PSScriptRoot "..\modulos\comun.ps1")
+. (Join-Path $PSScriptRoot "..\modulos\deteccion.ps1")
 if (-not $KitRaiz) { $KitRaiz = Obtener-RaizKit }
 
 $fallos = 0
@@ -48,6 +48,16 @@ if ($git) {
     Informar "AVISO" "Git no está instalado; el paso 01 lo instala con su confirmación."
 } else {
     Informar "FALLO" "Falta Git y no hay winget para instalarlo. Instale Git a mano desde git-scm.com."
+    $fallos++
+}
+
+$python = Buscar-Python
+if ($python) {
+    Informar "OK" "Python $($python.Version) en $($python.Ruta)"
+} elseif ($winget -or (Buscar-Comando "pymanager")) {
+    Informar "AVISO" "No hay un Python 3.9 o posterior que responda; el paso 02 lo instala con su confirmación."
+} else {
+    Informar "FALLO" "Falta Python y no hay winget ni el gestor de Python para instalarlo. Instale el Python Install Manager desde python.org."
     $fallos++
 }
 
