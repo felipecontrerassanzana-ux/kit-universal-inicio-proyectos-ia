@@ -17,6 +17,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-07 | 2026-10-13 | Kit Universal, este repositorio | `/kit-revisar` | Revisión escrita; siete preguntas respondidas el mismo día |
 | C-08 | 2026-10-13 | Kit Universal, este repositorio | `/kit-adoptar` | Adoptado 2.6.0 en su propio mantenimiento |
 | C-09 | 2026-10-13 | Web Tecno | `/kit-revisar` | Revisión concluida durante la pausa, como excepción autorizada |
+| C-16 | 2026-10-23 | ia-local-piloto | `/kit-revisar` con la 3.3.2 | Revisión concluida sin tocar entregables; la copia del kit estaba en una rama de trabajo |
 | C-15 | 2026-10-18 | limpieza-web-tecnoingenieria | Adopción de la 3.1.0 | Declarada en su memoria |
 | C-14 | 2026-10-17 | Web Tu Punto de Inicio | `/kit-adoptar` a la 3.0.0 | Adoptada, D-056 |
 | C-13 | 2026-10-17 | Web Tecno | `/kit-adoptar` a la 3.0.0 | Adoptada, WEB-D-043 |
@@ -269,6 +270,23 @@ Cuarto seguimiento, del 2026-10-20: el responsable observó que los nombres de a
 ## C-13 a C-15 · adopciones de la 3.0.0 y la 3.1.0
 
 Anotadas el 2026-10-18 desde el mantenimiento, contrastando en solo lectura la memoria de cada proyecto; las sesiones ocurrieron en sus ventanas y el mantenimiento no las observó. Web Tecno adoptó la 3.0.0 el 2026-10-17, decisión WEB-D-043, junto con su reactivación, WEB-D-044. Web Tu Punto de Inicio adoptó la 3.0.0 el mismo día, decisión D-056, y su memoria la declara en su estado vigente. La limpieza web, recibida con la 3.0.0, declara la 3.1.0. Las tres son las primeras adopciones de la 3.0.0 en proyectos usuarios; su detalle, qué se adoptó y qué no, vive en cada proyecto y no se revisó aquí.
+
+## C-16 · ia-local-piloto · `/kit-revisar`
+
+Contexto: proyecto con Git, rama `master` igual al remoto y árbol limpio, revisado el 2026-10-23 con el kit 3.3.2 en Claude Code con Opus 5.5, a pedido del responsable. Anotado el 2026-10-24 desde el mantenimiento, leyendo solo la cabecera y la cobertura de la revisión y la entrada de la memoria del proyecto que la registra; sus hallazgos no se leyeron aquí.
+
+Funcionó, según lo que el documento declara:
+
+- Hizo el inventario con `--segun-git`: 215 archivos que Git no ignora, y nombró los ignorados que no leyó.
+- Clasificó el inventario en vigentes, históricos, sustituidos y binarios, y leyó por partes, escribiendo el documento a medida que avanzaba para no depender de la conversación.
+- No modificó ningún entregable y dejó en la memoria una entrada fechada con el enlace a la revisión, pendiente de la decisión del responsable.
+- Declaró que tres documentos que revisó los había escrito Claude en la misma sesión.
+
+Observación del responsable: la sesión dijo que algo aparecía en una rama, que no lo relacionaba con el proyecto y que no lo tomaba como parte de la revisión. No quedó escrito en el proyecto. Según el reflog de Git del kit, su copia local estuvo en la rama `instalador-etapa-2` desde el 2026-10-21 a las 18:09 hasta el 2026-10-24 a las 10:04, con la solicitud de revisión 74 abierta: la revisión leyó el kit desde esa rama, no desde la principal. La sesión hizo lo que piden los comandos, avisar y no mezclarlo; el riesgo es que un proyecto lea reglas que todavía no están integradas.
+
+Observación: la revisión pesa 47 KB y la memoria del proyecto, 171 KB, el mismo patrón que C-09.
+
+Cambios en el kit: el instalador avisa si el kit no está en la rama principal o tiene cambios sin confirmar (DK-026, punto 2; MK-076). En el mantenimiento, fusionar cada solicitud de revisión antes de trabajar en un proyecto, o dejar el kit en la rama principal al terminar cada sesión.
 
 ## Aprendizajes que cruzan varios casos
 

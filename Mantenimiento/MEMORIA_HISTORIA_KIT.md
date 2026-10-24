@@ -4,6 +4,10 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-10-24 · Caso C-16
+
+- Anotada como caso la revisión de ia-local-piloto con `/kit-revisar` del 2026-10-23; el reflog del kit muestra que su copia estaba en la rama `instalador-etapa-2`. Fecha del estado vigente puesta al día.
+
 ## 2026-10-24 · MK-077
 
 - Etapa 4b del instalador: aplicaciones de IA con el método que documenta su fabricante y accesos de los proyectos en el escritorio. La documentación oficial corrigió dos supuestos de DK-026: OpenCode no documenta `winget` y la aplicación de escritorio de ChatGPT es la que trae Codex. Al intentar desplazar la ventana con teclas simuladas, las teclas llegaron a otra ventana de Felipe; la captura se borró y el método se dejó de usar.
