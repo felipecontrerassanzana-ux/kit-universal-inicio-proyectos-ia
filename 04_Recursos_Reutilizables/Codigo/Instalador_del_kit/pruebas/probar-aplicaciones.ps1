@@ -96,6 +96,38 @@ try {
         }
     }
 
+    Probar-Caso "OpenCode de escritorio: por su entrada de desinstalación de Windows, solo si el ejecutable existe" {
+        $raiz = "HKCU:\Software\KitUniversalPruebas-" + [guid]::NewGuid().ToString("N")
+        $carpeta = Join-Path $temporal "OpenCode Escritorio"
+        New-Item -ItemType Directory -Path $carpeta -Force | Out-Null
+        Set-Content -LiteralPath (Join-Path $carpeta "OpenCode.exe") -Value "falso" -Encoding ASCII
+        try {
+            New-Item -Path "$raiz\Otra" -Force | Out-Null
+            New-ItemProperty -Path "$raiz\Otra" -Name "DisplayName" -Value "Opencoder Pro" -Force | Out-Null
+            New-ItemProperty -Path "$raiz\Otra" -Name "DisplayIcon" -Value ((Join-Path $carpeta "OpenCode.exe") + ",0") -Force | Out-Null
+            Exigir ($null -eq (Buscar-ProgramaInstalado -Nombre "OpenCode" -Ejecutable "OpenCode.exe" -RaicesRegistro @($raiz))) "Un programa de nombre parecido no debe contar"
+            New-Item -Path "$raiz\Buena" -Force | Out-Null
+            New-ItemProperty -Path "$raiz\Buena" -Name "DisplayName" -Value "OpenCode 2.1.3" -Force | Out-Null
+            New-ItemProperty -Path "$raiz\Buena" -Name "DisplayVersion" -Value "2.1.3" -Force | Out-Null
+            New-ItemProperty -Path "$raiz\Buena" -Name "DisplayIcon" -Value ('"' + (Join-Path $carpeta "OpenCode.exe") + '",0') -Force | Out-Null
+            $hallado = Buscar-ProgramaInstalado -Nombre "OpenCode" -Ejecutable "OpenCode.exe" -RaicesRegistro @($raiz)
+            Exigir ($null -ne $hallado -and $hallado.version -eq "2.1.3" -and $hallado.ruta -eq (Join-Path $carpeta "OpenCode.exe")) "Debía hallarlo por el ícono de su entrada"
+            Remove-ItemProperty -Path "$raiz\Buena" -Name "DisplayIcon"
+            New-ItemProperty -Path "$raiz\Buena" -Name "InstallLocation" -Value $carpeta -Force | Out-Null
+            Exigir ($null -ne (Buscar-ProgramaInstalado -Nombre "OpenCode" -Ejecutable "OpenCode.exe" -RaicesRegistro @($raiz))) "Debía hallarlo por su carpeta de instalación"
+            Remove-Item -LiteralPath (Join-Path $carpeta "OpenCode.exe")
+            Exigir ($null -eq (Buscar-ProgramaInstalado -Nombre "OpenCode" -Ejecutable "OpenCode.exe" -RaicesRegistro @($raiz))) "Una entrada cuyo ejecutable ya no existe no debe contar"
+        } finally { if (Test-Path -LiteralPath $raiz) { Remove-Item -LiteralPath $raiz -Recurse -Force } }
+
+        $comando = ${function:Buscar-Comando}; $programa = ${function:Buscar-ProgramaInstalado}
+        try {
+            ${function:script:Buscar-Comando} = { param($Nombre) [void]$Nombre; $null }
+            ${function:script:Buscar-ProgramaInstalado} = { param($Nombre, $Ejecutable) [void]$Ejecutable; if ($Nombre -eq "OpenCode") { [PSCustomObject]@{ ruta = "C:\falso\OpenCode.exe"; version = "2.1.3" } } }
+            $o = (Detectar-Aplicaciones).aplicaciones | Where-Object id -eq "opencode"
+            Exigir ($o.detectada -and $o.evidencia -match "aplicación de escritorio 2.1.3") "Sin el comando, la aplicación de escritorio debía bastar: $($o.evidencia)"
+        } finally { ${function:script:Buscar-Comando} = $comando; ${function:script:Buscar-ProgramaInstalado} = $programa }
+    }
+
     Probar-Caso "Paso 03b: con las aplicaciones de este equipo omite, OpenCode va a mano y sin lista no hace nada" {
         $vacio = Ejecutar-Paso "03b-instalar-aplicaciones.ps1"
         Exigir ($vacio.codigo -eq 0 -and $vacio.texto -match "OMITIDO") "Sin aplicaciones debía omitir"
