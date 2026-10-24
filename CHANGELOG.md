@@ -12,6 +12,10 @@ Qué hace un proyecto que la adopta. Nada obligatorio; se toma en la siguiente a
 
 Cómo se comprobó y límites. Enlaces locales; ninguna sección enlazaba el título que cambió. Decisión DK-024. Autoría: Claude, por indicación humana.
 
+## 2026-10-24 — MK-078 · instalador, pestaña Guías para consulta, sin cambio metodológico
+
+Detalle en el [registro de mejoras, MK-078](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-078--instalador-pestaña-guías-para-consulta--2026-10-24).
+
 ## 2026-10-24 — MK-077 · instalador, etapa 4b: aplicaciones de IA y accesos del escritorio, sin cambio metodológico
 
 Detalle en el [registro de mejoras, MK-077](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-077--instalador-etapa-4b-aplicaciones-de-ia-y-accesos-del-escritorio--2026-10-24).

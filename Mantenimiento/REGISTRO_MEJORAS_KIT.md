@@ -1002,6 +1002,14 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-078 — instalador, pestaña Guías para consulta · 2026-10-24
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La pestaña Guías mostraba cuatro documentos como Markdown crudo, sin búsqueda ni forma de abrirlos fuera | Diseño del instalador, sección 6 | Servía para mirar, no para consultar | Ocho documentos (manual, qué es el kit, comandos, niveles de modelo, Claude Code, perfiles, cambios, el instalador); Markdown dibujado con formato y con lo sangrado bajo cada paso de una lista; búsqueda en todos, sin importar tildes, que lleva a la sección y la resalta; enlaces entre documentos y a secciones; botón para abrir en VS Code | `modulos/documentos.ps1`, `interfaz/visor.ps1`, ventana y su suite |
+
+Por indicación de Felipe, que preguntó si había una pestaña de manuales para consultar; se hizo en el nivel más capaz. Comprobación: suite de guías 7/7 en Windows PowerShell 5.1 y en PowerShell 7, que convierte los 94 `.md` del kit sin errores y dibuja las ocho guías; las demás suites siguen en verde; PSScriptAnalyzer sin hallazgos. La ventana se manejó con UI Automation sobre su propio proceso y se capturó con PrintWindow, que copia solo esa ventana: así se vieron la sección de aplicaciones de Inicio, el manual con formato, una búsqueda que salta y resalta, y una tabla. La suite encontró dos errores, corregidos: en las listas numeradas el texto quedaba vacío porque un segundo `-match` reemplazaba `$Matches`, y lo sangrado bajo un paso de lista salía sin sangría. Límites: no se probaron con clic el botón de abrir en VS Code ni los enlaces a páginas web; el Markdown cubierto es el que usa el kit, no todo el estándar.
+
 ## MK-077 — instalador, etapa 4b: aplicaciones de IA y accesos del escritorio · 2026-10-24
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

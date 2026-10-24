@@ -2,6 +2,8 @@
 
 Herramienta en construcción, por etapas, según el [diseño](../../../Mantenimiento/BORRADOR_INSTALADOR_KIT.md). Tiene la ventana y los pasos, que el motor del [núcleo recuperable](../Nucleo_Recuperable_Windows/README.md) ejecuta en un proceso aparte. Se abre con doble clic en `Instalador del kit.cmd`, en la raíz del kit. Cada paso se puede correr solo desde Windows PowerShell 5.1 o PowerShell 7. Lo abre la persona: el instalador está hecho para que una sesión de IA no lo ejecute, porque nada se instala sin la casilla de aceptación de la ventana.
 
+La pestaña Guías reúne el manual, qué es el kit, los comandos, los niveles de modelo, la guía de Claude Code, los perfiles de aplicación, los cambios del kit y este README. Los muestra con formato, busca en todos a la vez (sin importar las tildes), sigue los enlaces entre ellos y abre el documento en VS Code.
+
 Para abrir la ventana sin el lanzador, desde esta carpeta:
 
 ```
@@ -17,15 +19,18 @@ Al abrir revisa el equipo y detecta las aplicaciones; muestra qué se instalarí
 | Carpeta | Qué tiene |
 |---|---|
 | `instalador.ps1` | La ventana: diagnóstico al abrir, elección de aplicaciones y servicio, aceptación, progreso, consola, resumen, guías y mantenimiento |
+| `interfaz/visor.ps1` | Dibuja con formato los documentos de la pestaña Guías: títulos, listas, citas, código, tablas y enlaces |
 | `interfaz/ventana.xaml` | Diseño de la ventana, con tema oscuro |
 | `modulos/plan.ps1` | Planes de diagnóstico y de instalación para el motor, lo que falta instalar y los argumentos del motor |
 | `modulos/eventos.ps1` | Lectura de los eventos del motor mientras escribe y resumen del estado de cada paso |
 | `modulos/mantenimiento.ps1` | Comprobaciones y acciones de mantenimiento: Git del kit, identidad y `core.quotepath`, modelo predeterminado de Claude Code, comandos instalados, registro de lo instalado y llamada a `instalar.py` |
+| `modulos/documentos.ps1` | Documentos de consulta: cuáles se ofrecen, su Markdown convertido en bloques, la búsqueda en todos, sin tildes, y a dónde lleva cada enlace |
 | `modulos/aplicaciones.ps1` | Catálogo de las aplicaciones de IA y del editor, con el método de instalación que documenta cada fabricante, e instalación de las que lo tienen por winget |
 | `modulos/comun.ps1` | Funciones compartidas: raíz y versión del kit, carpetas de comandos por aplicación, búsqueda de comandos, instalación con `winget` solo con confirmación |
 | `modulos/deteccion.ps1` | Detección de Python y de las aplicaciones, solo de lectura. Nunca ejecuta los accesos de `WindowsApps` |
 | `pasos/` | Un script por paso. Terminan con código 0 si el paso quedó hecho u omitido, y con 1 si falló |
 | `pruebas/probar-pasos.ps1` | Prueba los pasos, los módulos común y de detección, y un plan dentro del motor del núcleo; no instala nada y escribe solo en una carpeta temporal |
+| `pruebas/probar-guias.ps1` | Prueba la conversión de Markdown con una muestra y con todos los `.md` del kit, el dibujo de cada guía, la búsqueda y los enlaces |
 | `pruebas/probar-aplicaciones.ps1` | Prueba el catálogo, la instalación de aplicaciones sin instalar nada, los accesos en una carpeta temporal (incluido que el «Actualizar accesos.cmd» generado funcione) y los planes que los incluyen |
 | `pruebas/probar-mantenimiento.ps1` | Prueba el mantenimiento con repositorios Git y carpetas temporales, una configuración global de Git propia y una carpeta de datos propia: no toca nada del usuario |
 | `pruebas/probar-ventana.ps1` | Carga la ventana, prueba el lanzador, planes, eventos y resumen, y ejecuta con el motor un diagnóstico y una instalación sin confirmación, con los comandos en una carpeta temporal |
@@ -63,7 +68,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File probar-ventana.ps1
 pwsh -NoProfile -File probar-ventana.ps1
 ```
 
-Las suites de mantenimiento y de aplicaciones se corren igual, con `probar-mantenimiento.ps1` y `probar-aplicaciones.ps1`.
+Las suites de mantenimiento, de aplicaciones y de guías se corren igual, con `probar-mantenimiento.ps1`, `probar-aplicaciones.ps1` y `probar-guias.ps1`.
 
 El analizador estático, con la configuración de esta carpeta:
 

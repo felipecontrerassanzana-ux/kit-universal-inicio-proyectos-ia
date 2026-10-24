@@ -71,7 +71,7 @@ Los pasos 01 y 02 nunca instalan sin confirmación. Antes de aceptar los términ
 | Progreso | Cada paso con su estado y el tiempo transcurrido |
 | Consola | La salida de los pasos, con los secretos ocultos |
 | Resumen | Qué se hizo, qué se omitió y qué quedó pendiente, con opción de guardarlo |
-| Guías | El manual, las guías por aplicación y el README de los comandos, en modo lectura |
+| Guías | El manual, las guías por aplicación y el README de los comandos, en modo lectura. Ampliada el 2026-10-24 a pedido de Felipe: ocho documentos con formato, búsqueda en todos, enlaces entre ellos y botón para abrirlos en VS Code |
 | Mantenimiento | Las acciones de la sección siguiente |
 
 ## 7. Mantenimiento

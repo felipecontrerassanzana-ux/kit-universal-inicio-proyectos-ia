@@ -121,7 +121,7 @@
             <TextBlock FontWeight="SemiBold" Text="Qué se instalará"/>
             <TextBox x:Name="TextoPendientes" Height="80" Margin="0,4,0,6"/>
             <CheckBox x:Name="ChkAcepto" Content="Acepto que se instale lo anterior con winget y los términos de sus paquetes y orígenes."/>
-            <TextBlock Foreground="{StaticResource TextoSuave}" Margin="20,0,0,12" Text="winget pide aceptar los acuerdos de cada paquete y de su origen; al marcar la casilla los aceptas tú, y el instalador los acepta en tu nombre al instalar."/>
+            <TextBlock x:Name="TextoAcuerdos" Foreground="{StaticResource TextoSuave}" Margin="20,0,0,12" Text="winget pide aceptar los acuerdos de cada paquete y de su origen; al marcar la casilla los aceptas tú, y el instalador los acepta en tu nombre al instalar."/>
 
             <StackPanel Orientation="Horizontal">
               <Button x:Name="BtnInstalar" Style="{StaticResource BotonPrincipal}" Content="Instalar" IsEnabled="False"/>
@@ -164,8 +164,32 @@
 
       <TabItem x:Name="TabGuias" Header="Guías">
         <DockPanel Margin="12">
-          <ListBox x:Name="ListaGuias" DockPanel.Dock="Left" Width="230" Margin="0,0,8,0" Background="{StaticResource Superficie}" Foreground="{StaticResource Texto}" BorderBrush="{StaticResource Borde}" DisplayMemberPath="titulo"/>
-          <TextBox x:Name="TextoGuia" FontFamily="Consolas" FontSize="12"/>
+          <DockPanel DockPanel.Dock="Left" Width="270" Margin="0,0,10,0">
+            <TextBlock DockPanel.Dock="Top" FontWeight="SemiBold" Text="Documentos"/>
+            <ListBox x:Name="ListaGuias" DockPanel.Dock="Top" Height="200" Margin="0,4,0,0" Background="{StaticResource Superficie}" Foreground="{StaticResource Texto}" BorderBrush="{StaticResource Borde}" DisplayMemberPath="titulo"/>
+            <TextBlock DockPanel.Dock="Top" FontWeight="SemiBold" Margin="0,12,0,4" Text="Buscar en todos los documentos"/>
+            <DockPanel DockPanel.Dock="Top">
+              <Button x:Name="BtnBuscarGuia" DockPanel.Dock="Right" Content="Buscar" Margin="6,0,0,0" Padding="10,4"/>
+              <TextBox x:Name="TxtBuscarGuia" IsReadOnly="False" TextWrapping="NoWrap" Padding="4"/>
+            </DockPanel>
+            <TextBlock x:Name="TextoResultados" DockPanel.Dock="Top" Foreground="{StaticResource TextoSuave}" Margin="0,4,0,4" Text="Sin tildes también encuentra: «sesion» encuentra «sesión»."/>
+            <ListBox x:Name="ListaResultados" Background="{StaticResource Superficie}" Foreground="{StaticResource Texto}" BorderBrush="{StaticResource Borde}" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+              <ListBox.ItemTemplate>
+                <DataTemplate>
+                  <TextBlock Text="{Binding etiqueta}" TextWrapping="Wrap" Margin="0,2,0,4"/>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </DockPanel>
+          <DockPanel>
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+              <Button x:Name="BtnAbrirGuia" DockPanel.Dock="Right" Content="Abrir en VS Code" Margin="0"/>
+              <TextBlock x:Name="TextoGuiaActual" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center"/>
+            </DockPanel>
+            <Border BorderBrush="{StaticResource Borde}" BorderThickness="1" Background="{StaticResource Superficie}">
+              <FlowDocumentScrollViewer x:Name="VisorGuia" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"/>
+            </Border>
+          </DockPanel>
         </DockPanel>
       </TabItem>
 
