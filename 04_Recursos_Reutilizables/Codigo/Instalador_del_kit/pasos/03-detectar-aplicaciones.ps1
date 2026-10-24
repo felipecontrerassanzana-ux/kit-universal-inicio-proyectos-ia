@@ -19,7 +19,7 @@ foreach ($aplicacion in $deteccion.aplicaciones) {
     else { Write-Host ("NO     {0}" -f $aplicacion.nombre) }
 }
 foreach ($otra in $deteccion.informativas) {
-    Write-Host ("INFO   {0}: {1}" -f $otra.nombre, $(if ($otra.detectada) { "instalada; no recibe comandos del kit" } else { "no instalada" }))
+    Write-Host ("INFO   {0}: {1}" -f $otra.nombre, $(if ($otra.detectada) { "instalado en $($otra.evidencia); lo usan los accesos de los proyectos" } else { "no instalado; hace falta para los accesos de los proyectos en el escritorio" }))
 }
 $detectadas = @($deteccion.aplicaciones | Where-Object { $_.detectada })
 if ($detectadas.Count -eq 0) { Write-Host "AVISO: no se detectó ninguna aplicación. Se pueden marcar a mano." }

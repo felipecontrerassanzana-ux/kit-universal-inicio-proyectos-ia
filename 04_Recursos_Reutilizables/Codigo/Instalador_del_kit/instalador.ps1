@@ -22,6 +22,7 @@ $aqui = $PSScriptRoot
 . (Join-Path $aqui "modulos\eventos.ps1")
 . (Join-Path $aqui "modulos\deteccion.ps1")
 . (Join-Path $aqui "modulos\mantenimiento.ps1")
+. (Join-Path $aqui "modulos\aplicaciones.ps1")
 $kit = Obtener-RaizKit
 $nucleo = Join-Path $kit "04_Recursos_Reutilizables\Codigo\Nucleo_Recuperable_Windows"
 . (Join-Path $nucleo "modulos\recuperacion-interfaz.ps1")
@@ -48,7 +49,8 @@ $controlesEsperados = @(
     "TextoEquipo", "ChkClaude", "ChkCodex", "ChkOpencode", "TextoDeteccion", "CmbServicio", "TextoPendientes", "ChkAcepto",
     "BtnInstalar", "BtnDiagnosticar", "ListaPasos", "BtnDetener", "TextoConsola", "TextoResumen", "BtnGuardarResumen",
     "ListaGuias", "TextoGuia", "TextoAvisos", "TextoAvisoMant", "BtnVersiones", "BtnReinstalar", "BtnRetirar", "BtnDesinstalar",
-    "BtnVerCambios", "BtnActualizarKit", "BtnExportar", "BtnCarpetaKit", "BtnCarpetaComandos", "BtnCarpetaRegistros", "TextoRegistro", "TextoSalidaMant"
+    "BtnVerCambios", "BtnActualizarKit", "BtnExportar", "BtnCarpetaKit", "BtnCarpetaComandos", "BtnCarpetaRegistros", "TextoRegistro", "TextoSalidaMant",
+    "PanelFaltan", "ChkInstClaude", "ChkInstCodex", "TextoManual", "ChkAccesos", "TxtRaices", "TxtExcluir"
 )
 $c = @{}
 foreach ($nombre in $controlesEsperados) {
@@ -57,6 +59,10 @@ foreach ($nombre in $controlesEsperados) {
     $c[$nombre] = $control
 }
 $casillas = [ordered]@{ "claude-code" = $c.ChkClaude; "codex" = $c.ChkCodex; "opencode" = $c.ChkOpencode }
+# Solo las que tienen un instalador documentado por su fabricante (aplicaciones.ps1).
+$instalables = [ordered]@{ "claude-code" = $c.ChkInstClaude; "codex" = $c.ChkInstCodex }
+$proyectosPorOmision = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "Proyectos IA"
+$c.TxtRaices.Text = if (Test-Path -LiteralPath $proyectosPorOmision -PathType Container) { $proyectosPorOmision } else { Split-Path -Parent $kit }
 $textosEstado = @{ pendiente = "Pendiente"; en_curso = "En curso…"; correcto = "Hecho"; omitido = "Ya estaba (omitido)"; fallido = "Falló"; bloqueado = "No se ejecutó: depende de otro paso" }
 
 $script:ejecucion = $null
@@ -87,6 +93,7 @@ function Actualizar-Controles {
     foreach ($casilla in $casillas.Values) { $casilla.IsEnabled = -not $enCurso }
     $c.CmbServicio.IsEnabled = -not $enCurso
     $c.ChkAcepto.IsEnabled = -not $enCurso
+    foreach ($control in @($c.ChkInstClaude, $c.ChkInstCodex, $c.ChkAccesos, $c.TxtRaices, $c.TxtExcluir)) { $control.IsEnabled = -not $enCurso }
 }
 
 function Obtener-Servicio {
@@ -95,9 +102,18 @@ function Obtener-Servicio {
     return [string]$elegido.Tag
 }
 
+function Obtener-PorInstalar {
+    return @(foreach ($id in $instalables.Keys) { if ($instalables[$id].IsChecked -eq $true -and $instalables[$id].Visibility -eq "Visible") { $id } })
+}
+
+function Obtener-RaicesAccesos {
+    if ($c.ChkAccesos.IsChecked -ne $true) { return "" }
+    return $c.TxtRaices.Text.Trim()
+}
+
 function Actualizar-Pendientes {
     if ($null -eq $script:equipo) { $script:pendientes = @(); Actualizar-Controles; return }
-    $script:pendientes = @(Obtener-Pendientes -Equipo $script:equipo -Servicio (Obtener-Servicio))
+    $script:pendientes = @(Obtener-Pendientes -Equipo $script:equipo -Servicio (Obtener-Servicio) -InstalarAplicaciones (Obtener-PorInstalar) -RaicesAccesos (Obtener-RaicesAccesos))
     if ($script:pendientes.Count -eq 0) {
         $c.TextoPendientes.Text = "Nada que instalar con winget: lo necesario ya está en el equipo. Solo se pondrán los comandos del kit."
         $c.ChkAcepto.Visibility = "Collapsed"
@@ -183,6 +199,23 @@ function Mostrar-Diagnostico {
         }
     }
     $c.TextoDeteccion.Text = $detalles -join "`r`n"
+    $manual = @()
+    $detectadas = @{}
+    if ($apps) { foreach ($app in @($apps.aplicaciones) + @($apps.informativas)) { $detectadas[[string]$app.id] = [bool]$app.detectada } }
+    foreach ($id in $instalables.Keys) {
+        $falta = $detectadas.ContainsKey($id) -and -not $detectadas[$id]
+        $instalables[$id].Visibility = $(if ($falta) { "Visible" } else { "Collapsed" })
+        if (-not $falta) { $instalables[$id].IsChecked = $false }
+    }
+    foreach ($id in @("opencode", "vscode")) {
+        if ($detectadas.ContainsKey($id) -and -not $detectadas[$id]) {
+            $entrada = Obtener-EntradaCatalogo -Id $id
+            $manual += "$($entrada.nombre), a mano: $($entrada.manual)"
+        }
+    }
+    $c.TextoManual.Text = $manual -join "`r`n"
+    $hayFaltantes = ($manual.Count -gt 0) -or @($instalables.Values | Where-Object { $_.Visibility -eq "Visible" }).Count -gt 0
+    $c.PanelFaltan.Visibility = $(if ($hayFaltantes) { "Visible" } else { "Collapsed" })
     $avisos = @(Obtener-AvisosEquipo -AvisosKit @($equipo.kit.avisos) -ConfiguracionGit $equipo.configuracionGit -Modelo $equipo.modeloClaude)
     $c.TextoAvisos.Text = ($avisos | ForEach-Object { "Aviso: $_" }) -join "`r`n"
     if ([int]$equipo.fallos -gt 0) { Escribir-Estado "Hay $($equipo.fallos) problema(s) que impiden instalar. El detalle está en la pestaña Consola." }
@@ -274,7 +307,7 @@ $temporizador.Add_Tick({ Procesar-Eventos })
 $c.BtnInstalar.Add_Click({
     $aplicaciones = @(foreach ($id in $casillas.Keys) { if ($casillas[$id].IsChecked -eq $true) { $id } })
     $confirmado = ($script:pendientes.Count -gt 0) -and ($c.ChkAcepto.IsChecked -eq $true)
-    $plan = Nuevo-PlanInstalacion -CarpetaPasos (Join-Path $aqui "pasos") -Aplicaciones $aplicaciones -Servicio (Obtener-Servicio) -Confirmado $confirmado -KitRaiz $kit
+    $plan = Nuevo-PlanInstalacion -CarpetaPasos (Join-Path $aqui "pasos") -Aplicaciones $aplicaciones -Servicio (Obtener-Servicio) -Confirmado $confirmado -KitRaiz $kit -CarpetaDatos $CarpetaDatos -InstalarAplicaciones (Obtener-PorInstalar) -RaicesAccesos (Obtener-RaicesAccesos) -ExcluirAccesos $c.TxtExcluir.Text.Trim()
     $carpeta = Join-Path $CarpetaDatos ("ejecuciones\{0}-instalacion" -f (Get-Date -Format "yyyyMMdd-HHmmss"))
     $c.BtnGuardarResumen.IsEnabled = $false
     $c.TextoResumen.Text = "La instalación está en curso."
@@ -325,6 +358,13 @@ $c.BtnGuardarResumen.Add_Click({
 })
 foreach ($casilla in $casillas.Values) { $casilla.Add_Click({ Actualizar-Controles }) }
 $c.ChkAcepto.Add_Click({ Actualizar-Controles })
+foreach ($id in $instalables.Keys) {
+    # Instalar una aplicación implica usarla con el kit: se marca también su casilla de comandos.
+    $instalables[$id].Tag = $id
+    $instalables[$id].Add_Click({ param($emisorClic) if ($emisorClic.IsChecked -eq $true) { $casillas[[string]$emisorClic.Tag].IsChecked = $true }; Actualizar-Pendientes })
+}
+$c.ChkAccesos.Add_Click({ Actualizar-Pendientes })
+$c.TxtRaices.Add_TextChanged({ if ($c.ChkAccesos.IsChecked -eq $true) { Actualizar-Pendientes } })
 $c.CmbServicio.Add_SelectionChanged({ Actualizar-Pendientes })
 
 $guias = @(

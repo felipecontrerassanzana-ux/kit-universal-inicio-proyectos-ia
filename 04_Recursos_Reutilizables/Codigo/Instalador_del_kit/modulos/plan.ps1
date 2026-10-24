@@ -49,18 +49,29 @@ function Nuevo-PlanInstalacion {
         [bool]$Confirmado = $false,
         [string]$KitRaiz = "",
         [string]$Destino = "",
-        [string]$CarpetaDatos = ""
+        [string]$CarpetaDatos = "",
+        [string[]]$InstalarAplicaciones = @(),
+        [string]$RaicesAccesos = "",
+        [string]$ExcluirAccesos = "",
+        [string]$DestinoAccesos = ""
     )
     $lista = (@($Aplicaciones | Where-Object { $_ }) -join ",")
+    $porInstalar = (@($InstalarAplicaciones | Where-Object { $_ }) -join ",")
     $plan = @(
         (Nuevo-PasoPlan -Id "00" -Nombre "Verificar el equipo" -Script (Join-Path $CarpetaPasos "00-verificar-equipo.ps1") -Parametros @{ KitRaiz = $KitRaiz }),
         (Nuevo-PasoPlan -Id "01" -Nombre "Git" -Script (Join-Path $CarpetaPasos "01-git.ps1") -Parametros @{ Confirmado = $Confirmado; CarpetaDatos = $CarpetaDatos } -Dependencias @("00")),
         (Nuevo-PasoPlan -Id "01b" -Nombre "Servicio remoto" -Script (Join-Path $CarpetaPasos "01b-servicio-remoto.ps1") -Parametros @{ Servicio = $Servicio; Confirmado = $Confirmado; CarpetaDatos = $CarpetaDatos } -Dependencias @("00")),
         (Nuevo-PasoPlan -Id "02" -Nombre "Python" -Script (Join-Path $CarpetaPasos "02-python.ps1") -Parametros @{ Confirmado = $Confirmado; CarpetaDatos = $CarpetaDatos } -Dependencias @("00"))
     )
+    if ($porInstalar) {
+        $plan += Nuevo-PasoPlan -Id "03b" -Nombre "Instalar las aplicaciones" -Script (Join-Path $CarpetaPasos "03b-instalar-aplicaciones.ps1") -Parametros @{ Aplicaciones = $porInstalar; Confirmado = $Confirmado; CarpetaDatos = $CarpetaDatos } -Dependencias @("00")
+    }
     if ($lista) {
         $plan += Nuevo-PasoPlan -Id "04" -Nombre "Instalar los comandos" -Script (Join-Path $CarpetaPasos "04-instalar-comandos.ps1") -Parametros @{ Aplicaciones = $lista; KitRaiz = $KitRaiz; Destino = $Destino; CarpetaDatos = $CarpetaDatos } -Dependencias @("02")
         $plan += Nuevo-PasoPlan -Id "05" -Nombre "Verificación final" -Script (Join-Path $CarpetaPasos "05-verificacion-final.ps1") -Parametros @{ Aplicaciones = $lista; KitRaiz = $KitRaiz; Destino = $Destino } -Dependencias @("04")
+    }
+    if ($RaicesAccesos) {
+        $plan += Nuevo-PasoPlan -Id "06" -Nombre "Accesos de los proyectos" -Script (Join-Path $CarpetaPasos "06-accesos-escritorio.ps1") -Parametros @{ Raices = $RaicesAccesos; Excluir = $ExcluirAccesos; Destino = $DestinoAccesos; KitRaiz = $KitRaiz; CarpetaDatos = $CarpetaDatos; Confirmado = $Confirmado } -Dependencias @("00")
     }
     return $plan
 }
@@ -100,7 +111,8 @@ function Nuevo-PlanMantenimiento {
 function Obtener-Pendientes {
     # Lo que la instalación tendría que instalar, según el diagnóstico: es lo que la ventana muestra
     # antes de pedir la confirmación.
-    param([Parameter(Mandatory = $true)][object]$Equipo, [string]$Servicio = "ninguno")
+    # Las aplicaciones por instalar se describen con el catálogo de aplicaciones.ps1, que debe estar cargado.
+    param([Parameter(Mandatory = $true)][object]$Equipo, [string]$Servicio = "ninguno", [string[]]$InstalarAplicaciones = @(), [string]$RaicesAccesos = "")
     $pendientes = @()
     if (-not $Equipo.git) { $pendientes += "Git, con winget (paquete Git.Git). Windows puede pedir permiso de administrador." }
     if (-not $Equipo.python) {
@@ -109,6 +121,14 @@ function Obtener-Pendientes {
     }
     if ($Servicio -eq "github" -and -not $Equipo.gh) { $pendientes += "GitHub CLI, con winget (paquete GitHub.cli)." }
     if ($Servicio -eq "gitlab" -and -not $Equipo.glab) { $pendientes += "GitLab CLI, con winget (paquete GLab.GLab)." }
+    foreach ($id in @($InstalarAplicaciones | Where-Object { $_ })) {
+        $entrada = Obtener-EntradaCatalogo -Id $id
+        if ($entrada -and $entrada.winget) {
+            $origen = if ($entrada.fuente -eq "msstore") { "de Microsoft Store con winget (producto $($entrada.winget))" } else { "con winget (paquete $($entrada.winget))" }
+            $pendientes += "$($entrada.nombre), $origen. $($entrada.nota)"
+        }
+    }
+    if ($RaicesAccesos) { $pendientes += "Accesos de VS Code para cada proyecto de $RaicesAccesos, en la carpeta «Proyectos IA» del escritorio, con «Actualizar accesos.cmd» y «Horas por proyecto.cmd» si faltan." }
     return $pendientes
 }
 

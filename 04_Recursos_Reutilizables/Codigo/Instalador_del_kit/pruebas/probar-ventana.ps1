@@ -49,7 +49,7 @@ try {
     Probar-Caso "La ventana carga y tiene todos sus controles" {
         $salida = & $interprete -NoProfile -ExecutionPolicy Bypass -File (Join-Path $instalador "instalador.ps1") -SoloCargar -CarpetaDatos (Join-Path $temporal "datos") 2>&1
         Exigir ($LASTEXITCODE -eq 0) "instalador.ps1 -SoloCargar falló: $($salida -join ' ')"
-        Exigir (($salida -join " ") -match "Ventana cargada: 39 controles y [1-9] gu") "No informó los 39 controles y alguna guía: $($salida -join ' ')"
+        Exigir (($salida -join " ") -match "Ventana cargada: 46 controles y [1-9] gu") "No informó los 46 controles y alguna guía: $($salida -join ' ')"
     }
 
     Probar-Caso "Lanzador: formato, verificación con el kit completo y mensaje claro con el kit incompleto" {

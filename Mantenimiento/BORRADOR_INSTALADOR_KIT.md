@@ -118,7 +118,7 @@ Los pasos 01 y 02 nunca instalan sin confirmación. Antes de aceptar los términ
 | 5. Documentos y registros | Intermedio |
 | 6. Revisión final y prueba real de Felipe | Más capaz |
 
-Estado al 2026-10-24: hechas la 1 (MK-072), la 2 (MK-073 y MK-074), la 3 (MK-075) y la 4 y la 5 (MK-076). Faltan la 4b y la 6.
+Estado al 2026-10-24: hechas la 1 (MK-072), la 2 (MK-073 y MK-074), la 3 (MK-075), la 4 y la 5 (MK-076) y la 4b (MK-077). Falta la 6.
 
 ## 12. Decisiones de Felipe, 2026-10-20 (DK-023)
 
@@ -138,7 +138,7 @@ Python se instala con el gestor oficial, Python Install Manager, y no con el ins
 | Git | Historial y respaldo de cada proyecto | Siempre |
 | Python 3.9 o posterior | Comandos y herramientas del kit | Siempre, con el gestor oficial (DK-025) |
 | GitHub CLI o GitLab CLI | Subir proyectos a un servicio remoto y revisar cambios | Según el servicio que use la persona. En `winget`: `GitHub.cli` y `GLab.GLab`, comprobados con `winget show` el 2026-10-20 |
-| Node.js | ~~Instalar OpenCode con `npm`~~ | Ya no hace falta: OpenCode tiene paquete oficial en `winget`, `SST.opencode`. Corregido el 2026-10-24 por DK-026 |
+| Node.js | Instalar OpenCode con `npm` | Solo si se elige OpenCode por npm. El 2026-10-24 se tachó por el paquete `SST.opencode` de `winget`, y se repuso el mismo día: OpenCode no documenta `winget`, así que ese paquete no cuenta como oficial. El instalador no instala OpenCode ni Node.js |
 | PSScriptAnalyzer | Revisar scripts de PowerShell | En la copia del mantenimiento y en proyectos con scripts de PowerShell; en las dos versiones de PowerShell, que tienen carpetas de módulos distintas |
 | VS Code | Editor donde corren las extensiones de Claude Code y Codex | Opcional |
 | Edge | Generar PDF | Viene con Windows; solo se verifica |
@@ -159,7 +159,7 @@ Lo propuso Felipe al ver que el instalador puede dejar el kit operativo en cualq
 | 6 | Aviso si el modelo predeterminado de Claude Code quedó en el más capaz | Diagnóstico | Pasó el 2026-10-24 con `/model opus` |
 | 7 | Registro de lo que instaló el instalador, para mostrarlo y desinstalar solo eso | `%LOCALAPPDATA%\KitUniversal\` y mantenimiento | El inventario seguro que necesitó ia-local-piloto para desinstalar |
 
-Identificadores oficiales comprobados con `winget show` el 2026-10-24: `Anthropic.ClaudeCode` (Claude Code, Anthropic PBC), `Anthropic.Claude` (Claude de escritorio), `OpenAI.Codex` (Codex CLI, OpenAI, Inc.) y `SST.opencode` (OpenCode, SST). La aplicación de escritorio de Codex y ChatGPT vienen de la tienda: al buscar «Codex» por nombre apareció primero una aplicación de un tercero, así que se instalan solo por un identificador de producto comprobado. Antes de construir la etapa 4b se revisa la documentación oficial de cada aplicación, que puede recomendar otro método que `winget`.
+Identificadores encontrados con `winget show` el 2026-10-24: `Anthropic.ClaudeCode`, `Anthropic.Claude`, `OpenAI.Codex` (Codex CLI) y `SST.opencode`. Corregido el mismo día, contra la documentación de cada fabricante: solo cuentan como oficiales `Anthropic.ClaudeCode`, que documenta Anthropic, y el producto `9PLM9XGG6VKS` de Microsoft Store, la aplicación ChatGPT para escritorio, que documenta OpenAI y que trae Codex. OpenCode documenta choco, scoop, npm, mise y el binario; VS Code, su instalador de usuario: los dos se instalan a mano, con lo que el instalador indica. La aplicación de escritorio de Codex y ChatGPT vienen de la tienda: al buscar «Codex» por nombre apareció primero una aplicación de un tercero, así que se instalan solo por un identificador de producto comprobado. Antes de construir la etapa 4b se revisa la documentación oficial de cada aplicación, que puede recomendar otro método que `winget`.
 
 En el roadmap, sin construir: cambiar de aplicación desde el mantenimiento (RK-35), que espera la prueba en ChatGPT Codex y OpenCode (RK-32), y mover los proyectos a otro equipo (RK-36), con diseño propio.
 

@@ -1002,6 +1002,14 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-077 — instalador, etapa 4b: aplicaciones de IA y accesos del escritorio · 2026-10-24
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El instalador detectaba las aplicaciones pero no ofrecía instalar las que faltan ni recreaba los accesos de los proyectos; la detección no contaba ChatGPT para escritorio como Codex ni la aplicación de escritorio de Claude como Claude Code; DK-026 daba por oficial un paquete de OpenCode que su fabricante no documenta | DK-026, puntos 1 y 4; consultar la documentación oficial antes de depender de una herramienta | La lista de identificadores se armó con `winget show`, que no dice si el fabricante respalda el paquete | Catálogo con el método de cada fabricante; paso 03b para Claude Code (`Anthropic.ClaudeCode`) y ChatGPT con Codex (`9PLM9XGG6VKS`, Microsoft Store); OpenCode y VS Code, a mano, con su método oficial; paso 06 de accesos con `accesos_directos.ps1` y los dos archivos de ayuda; detección por todas las vías documentadas; sección nueva en Inicio; corrección añadida a DK-026 | `Codigo/Instalador_del_kit/`, diseño, decisiones, manual, README |
+
+Por indicación de Felipe: fusionar la #78 y seguir con lo pendiente, en el nivel más capaz. Fuentes del 2026-10-24: la página de instalación de Claude Code, la de ChatGPT para Windows, la introducción de OpenCode y la instalación de VS Code en Windows. Comprobación: cuatro suites en Windows PowerShell 5.1 y en PowerShell 7 (aplicaciones 6/6, pasos 18/18, ventana 9/9, mantenimiento 16/16); PSScriptAnalyzer sin hallazgos; el paso 06 creó los accesos en una carpeta temporal y el «Actualizar accesos.cmd» que generó, ejecutado solo, agregó el acceso de un proyecto nuevo; la detección real de este equipo da Claude Code por su comando y su aplicación de escritorio, Codex por ChatGPT para escritorio y la aplicación de la tienda, y VS Code. Límites: no se instaló ninguna aplicación de verdad, solo se simuló y se comprobó que sin confirmación no se instala; la sección nueva de Inicio no se vio en pantalla: al intentar desplazar la ventana con teclas simuladas, el foco estaba en otra ventana de Felipe, las teclas llegaron a ella y la captura mostró su contenido, que se borró sin conservarlo, y se dejó de usar ese método; los clics quedan para la prueba real.
+
 ## MK-076 — instalador, etapas 4 y 5: mantenimiento, comprobaciones y lanzador · 2026-10-24
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

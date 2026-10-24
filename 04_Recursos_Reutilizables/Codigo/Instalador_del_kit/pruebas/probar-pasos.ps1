@@ -126,7 +126,7 @@ try {
             Exigir ($porId["opencode"].detectada) "OpenCode debía detectarse por su comando"
             $claudeNativo = Test-Path -LiteralPath (Join-Path $env:USERPROFILE ".local\bin\claude.exe")
             Exigir ($porId["claude-code"].detectada -eq $claudeNativo) "Claude Code debía seguir a su ruta nativa cuando el comando no responde"
-            Exigir (@($deteccion.informativas | Where-Object { $_.detectada }).Count -eq 0) "Lo informativo no debía detectarse con la tienda simulada vacía"
+            Exigir (@($deteccion.informativas | Where-Object { $_.id -eq "vscode" }).Count -eq 1) "VS Code debe aparecer aparte, como editor"
         } finally {
             ${function:script:Buscar-Comando} = $comandoOriginal
             ${function:script:Buscar-PaqueteAppx} = $paqueteOriginal
