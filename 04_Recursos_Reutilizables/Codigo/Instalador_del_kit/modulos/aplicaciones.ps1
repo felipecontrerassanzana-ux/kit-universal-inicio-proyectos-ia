@@ -28,7 +28,7 @@ function Obtener-CatalogoAplicaciones {
         [PSCustomObject]@{
             id = "opencode"; nombre = "OpenCode"; tipo = "aplicacion"
             winget = ""; fuente = ""
-            manual = "choco install opencode, scoop install opencode, o npm install -g opencode-ai (necesita Node.js)."
+            manual = "La aplicación de escritorio (beta) desde https://opencode.ai/download, o en la terminal: choco install opencode, scoop install opencode, o npm install -g opencode-ai (necesita Node.js)."
             documentacion = "https://opencode.ai/docs/"
             nota = "Su documentación no ofrece winget, así que el instalador no lo instala. Necesita conectar un proveedor de modelos con /connect."
         },

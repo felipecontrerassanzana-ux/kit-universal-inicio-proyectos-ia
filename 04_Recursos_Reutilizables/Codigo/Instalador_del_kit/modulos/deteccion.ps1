@@ -120,6 +120,39 @@ function Buscar-Editor {
     return $null
 }
 
+function Buscar-ProgramaInstalado {
+    <#
+      Un programa de escritorio por su entrada de desinstalación de Windows, la que escribe todo instalador, y solo
+      si su ejecutable existe. Sirve para lo que no deja un comando en el PATH ni es de la tienda: la aplicación de
+      escritorio de OpenCode, cuya documentación no dice dónde se instala.
+    #>
+    param(
+        [Parameter(Mandatory = $true)][string]$Nombre,
+        [Parameter(Mandatory = $true)][string]$Ejecutable,
+        [string[]]$RaicesRegistro = @(
+            "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall",
+            "HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall",
+            "HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall")
+    )
+    foreach ($raiz in $RaicesRegistro) {
+        if (-not (Test-Path -LiteralPath $raiz)) { continue }
+        foreach ($clave in Get-ChildItem -LiteralPath $raiz -ErrorAction SilentlyContinue) {
+            $datos = Get-ItemProperty -LiteralPath $clave.PSPath -ErrorAction SilentlyContinue
+            if (-not $datos -or -not $datos.PSObject.Properties["DisplayName"] -or [string]$datos.DisplayName -notmatch ("^" + [regex]::Escape($Nombre) + "(\s|$)")) { continue }
+            $candidatos = @()
+            if ($datos.PSObject.Properties["DisplayIcon"] -and $datos.DisplayIcon) { $candidatos += (([string]$datos.DisplayIcon) -replace ',\s*-?\d+$', '').Trim('"') }
+            if ($datos.PSObject.Properties["InstallLocation"] -and $datos.InstallLocation) { $candidatos += Join-Path ([string]$datos.InstallLocation).Trim('"') $Ejecutable }
+            foreach ($ruta in $candidatos) {
+                if ($ruta -and (Split-Path -Leaf $ruta) -eq $Ejecutable -and (Test-Path -LiteralPath $ruta -PathType Leaf)) {
+                    $version = if ($datos.PSObject.Properties["DisplayVersion"]) { [string]$datos.DisplayVersion } else { "" }
+                    return [PSCustomObject]@{ ruta = $ruta; version = $version }
+                }
+            }
+        }
+    }
+    return $null
+}
+
 function Detectar-Aplicaciones {
     <#
       Las tres aplicaciones donde instalar.py pone los comandos, cada una con lo que la delató, y aparte el editor.
@@ -127,6 +160,8 @@ function Detectar-Aplicaciones {
       - La aplicación de escritorio de Claude permite usar Claude Code y escribe en ~/.claude/: cuenta como Claude Code.
       - La aplicación ChatGPT para escritorio usa el agente Codex de Windows: cuenta como Codex, igual que la
         aplicación Codex de la tienda y el CLI codex, que leen la misma carpeta de comandos.
+      - La aplicación de escritorio de OpenCode trae dentro el mismo motor de terminal (resources\opencode-cli.exe,
+        observado el 2026-10-24): cuenta como OpenCode. Que lea ~/.agents/skills no está documentado; está por probar.
       VS Code no recibe comandos, pero lo usan los accesos de los proyectos en el escritorio.
     #>
     $claudeNativo = Join-Path $env:USERPROFILE ".local\bin\claude.exe"
@@ -137,6 +172,7 @@ function Detectar-Aplicaciones {
     $chatgpt = Buscar-PaqueteAppx "OpenAI.ChatGPT-Desktop"
     $codexCli = Buscar-Comando "codex"
     $opencode = Buscar-Comando "opencode"
+    $opencodeEscritorio = Buscar-ProgramaInstalado -Nombre "OpenCode" -Ejecutable "OpenCode.exe"
     $configOpencode = Join-Path $env:USERPROFILE ".config\opencode"
     $editor = Buscar-Editor
 
@@ -147,12 +183,15 @@ function Detectar-Aplicaciones {
     if ($chatgpt) { $evidenciaCodex += "ChatGPT para escritorio" }
     if ($codexApp) { $evidenciaCodex += "aplicación de la tienda" }
     if ($codexCli) { $evidenciaCodex += "CLI en $codexCli" }
-    $evidenciaOpencode = if ($opencode) { "comando en $opencode" } elseif (Test-Path -LiteralPath $configOpencode) { "solo su carpeta de configuración, sin el comando" } else { "" }
+    $evidenciaOpencode = @()
+    if ($opencode) { $evidenciaOpencode += "comando en $opencode" }
+    if ($opencodeEscritorio) { $evidenciaOpencode += "aplicación de escritorio $($opencodeEscritorio.version) en $($opencodeEscritorio.ruta)".Replace("  ", " ") }
+    $evidenciaOpencode = if ($evidenciaOpencode.Count -gt 0) { $evidenciaOpencode -join "; " } elseif (Test-Path -LiteralPath $configOpencode) { "solo su carpeta de configuración, sin el comando ni la aplicación" } else { "" }
 
     $aplicaciones = @(
         [PSCustomObject]@{ id = "claude-code"; nombre = "Claude Code"; detectada = ($evidenciaClaude.Count -gt 0); evidencia = ($evidenciaClaude -join "; ") },
         [PSCustomObject]@{ id = "codex"; nombre = "ChatGPT Codex"; detectada = ($evidenciaCodex.Count -gt 0); evidencia = ($evidenciaCodex -join "; ") },
-        [PSCustomObject]@{ id = "opencode"; nombre = "OpenCode"; detectada = [bool]$opencode; evidencia = $evidenciaOpencode }
+        [PSCustomObject]@{ id = "opencode"; nombre = "OpenCode"; detectada = ([bool]$opencode -or [bool]$opencodeEscritorio); evidencia = $evidenciaOpencode }
     )
     $informativas = @(
         [PSCustomObject]@{ id = "vscode"; nombre = "VS Code"; detectada = [bool]$editor; evidencia = $(if ($editor) { $editor } else { "" }) }

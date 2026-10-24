@@ -1002,6 +1002,14 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-079 — instalador, OpenCode de escritorio y decisión sobre Qwen Code · 2026-10-24
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| OpenCode instalado con su aplicación de escritorio no se detectaba: la aplicación no deja el comando `opencode` | Diseño del instalador, paso 03 | La detección buscaba solo el comando, y la documentación de OpenCode no dice dónde se instala la aplicación | Detección también por la entrada de desinstalación de Windows con el ejecutable presente; instalación a mano con la aplicación de opencode.ai/download; observación en el borrador de guías. DK-027 y RK-37 sobre Qwen Code con un modelo local | `modulos/deteccion.ps1`, `modulos/aplicaciones.ps1`, suite de aplicaciones, diseño, borrador de guías, decisiones, roadmap |
+
+Por indicación de Felipe. Observado en su equipo: OpenCode 2.1.3 en `%LOCALAPPDATA%\Programs\@opencodedesktop`, con `resources\opencode-cli.exe` dentro. Consultado: el README de OpenCode (aplicación en beta, sin ubicación en Windows), su página de skills y la documentación de Qwen Code sobre skills y archivos de contexto. ia-local-piloto se leyó en solo lectura. Comprobación: suite de aplicaciones 7/7, pasos 18/18 y ventana 9/9 en Windows PowerShell 5.1 y en PowerShell 7, con una entrada de desinstalación simulada en una clave de prueba propia, borrada al terminar; PSScriptAnalyzer sin hallazgos; el paso 03 real detecta la aplicación de este equipo. Límites: no está probado que la aplicación de escritorio de OpenCode lea los comandos del kit.
+
 ## MK-078 — instalador, pestaña Guías para consulta · 2026-10-24
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
