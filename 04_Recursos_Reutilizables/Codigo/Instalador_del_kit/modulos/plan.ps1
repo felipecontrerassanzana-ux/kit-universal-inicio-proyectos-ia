@@ -178,7 +178,7 @@ function Obtener-Pendientes {
     if ($Seleccion.instalarGit -and -not $Equipo.git) {
         $pendientes += "Git, con winget (paquete Git.Git)$(if ($Seleccion.fijarQuotepath) { ', con core.quotepath en false' }). Windows puede pedir permiso de administrador."
     } elseif ($Seleccion.fijarQuotepath -and $Equipo.git -and $configuracion -and $configuracion.quotepath -ne "false") {
-        $pendientes += "Git: fijar core.quotepath en false (git config --global), para que los nombres con tildes se vean bien en Git."
+        $pendientes += "Git: que muestre bien los nombres con tildes y ñ (ajuste core.quotepath, con git config --global). No cambia ningún archivo."
     }
     if ($Seleccion.servicio -eq "github" -and -not $Equipo.gh) { $pendientes += "GitHub CLI, con winget (paquete GitHub.cli)." }
     if ($Seleccion.servicio -eq "gitlab" -and -not $Equipo.glab) { $pendientes += "GitLab CLI, con winget (paquete GLab.GLab)." }

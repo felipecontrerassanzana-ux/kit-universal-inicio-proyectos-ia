@@ -101,7 +101,7 @@ function Obtener-AvisosEquipo {
     $avisos = @($AvisosKit | Where-Object { $_ })
     if ($ConfiguracionGit -and $ConfiguracionGit.disponible) {
         if (-not $ConfiguracionGit.nombre -or -not $ConfiguracionGit.correo) { $avisos += "Git no tiene identidad (user.name y user.email) ni global ni en el kit: cada proyecto necesitará la suya antes del primer commit. Se fija con git config, global o por proyecto." }
-        if ($ConfiguracionGit.quotepath -ne "false") { $avisos += "core.quotepath no está en false: Git escapa las tildes de los nombres de archivo. Se corrige marcándolo en «Qué necesitas» y aceptando." }
+        if ($ConfiguracionGit.quotepath -ne "false") { $avisos += "Git muestra los nombres con tildes y ñ como códigos, por ejemplo Gu\303\255a (core.quotepath no está en false). Se corrige marcándolo en «Qué necesitas» y aceptando." }
     }
     if ($Modelo -and $Modelo.valor -and (Probar-ModeloMasCapaz $Modelo.valor)) {
         $avisos += "El modelo predeterminado de Claude Code es '$($Modelo.valor)' ($($Modelo.origen)): toda sesión nueva empieza con el más capaz. Para volver al intermedio: /model sonnet."

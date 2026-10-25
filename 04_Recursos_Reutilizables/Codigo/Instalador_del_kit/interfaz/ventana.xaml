@@ -115,7 +115,9 @@
             <TextBlock Foreground="{StaticResource TextoSuave}" Text="Guarda cada versión de los archivos de tus proyectos y permite volver atrás. Funciona en tu equipo, sin cuenta ni internet."/>
             <TextBlock x:Name="TextoGit" Margin="10,4,0,0"/>
             <CheckBox x:Name="ChkGit" Margin="26,2,0,2" Content="Instalar Git (winget, paquete Git.Git; Windows puede pedir permiso de administrador)"/>
-            <CheckBox x:Name="ChkQuotepath" Margin="26,2,0,8" Content="Fijar core.quotepath en false, para que Git muestre bien los nombres con tildes"/>
+            <CheckBox x:Name="ChkQuotepath" Margin="26,2,0,8">
+              <TextBlock TextWrapping="Wrap" Text="Que Git muestre bien los nombres con tildes y ñ, en vez de códigos como Gu\303\255a (ajuste core.quotepath). La IA lee esa salida al cerrar una sesión o preparar un commit. No cambia ningún archivo y se puede deshacer."/>
+            </CheckBox>
 
             <TextBlock FontWeight="SemiBold" Margin="0,6,0,0" Text="4. Opcional"/>
             <TextBlock Margin="10,4,0,0" Text="Servicio remoto: solo si respaldas tus proyectos en GitHub o GitLab. Se instala su herramienta; la sesión la inicias tú."/>

@@ -115,7 +115,7 @@ try {
         $mal = Nuevo-Equipo -Quotepath ""
         $p = Nueva-Propuesta -Equipo $mal -Apps $appsVacias
         Exigir ($p.fijarQuotepath -and -not $p.instalarGit) "Con Git y core.quotepath sin fijar debía proponerlo"
-        Exigir ((@(Obtener-Pendientes -Equipo $mal -Seleccion $p -Apps $appsVacias) -join " ") -match "fijar core.quotepath") "Lo que se hará debía nombrarlo"
+        Exigir ((@(Obtener-Pendientes -Equipo $mal -Seleccion $p -Apps $appsVacias) -join " ") -match "ajuste core.quotepath") "Lo que se hará debía nombrarlo"
         Exigir (-not (Nueva-Propuesta -Equipo (Nuevo-Equipo) -Apps $appsVacias).fijarQuotepath) "Con core.quotepath en false no debía proponerlo"
     }
 

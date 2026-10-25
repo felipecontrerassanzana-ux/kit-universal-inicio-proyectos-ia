@@ -18,7 +18,7 @@ Lo abres tú, con doble clic en `Instalador del kit.cmd`, que está en la carpet
    |---|---|
    | Una aplicación de IA, necesaria | Es con quien trabajas cada proyecto. Basta una. Cada aplicación muestra si está instalada, qué cuenta pide y en qué estado están sus comandos: al día, faltan, atrasados o apuntando a otra copia del kit |
    | Python, necesario para los comandos | Con él se instalan los comandos del kit, y lo usan sus herramientas. Sin Python el kit funciona con pedidos en tus palabras, pero sin comandos |
-   | Git, recomendado | Guarda cada versión de tus proyectos y permite volver atrás, sin cuenta ni internet. También ofrece ajustar `core.quotepath`, para que Git muestre bien las tildes |
+   | Git, recomendado | Guarda cada versión de tus proyectos y permite volver atrás, sin cuenta ni internet. También ofrece que muestre bien los nombres con tildes y ñ (ajuste `core.quotepath`). Sin él, Git escribe `Gu\303\255a` en vez de `Guía`, y la IA, que lee esa salida al cerrar una sesión o preparar un commit, puede no reconocer el archivo. No cambia ningún archivo |
    | Opcional | La herramienta de GitHub o GitLab, si respaldas ahí tus proyectos, y los accesos de tus proyectos en el escritorio |
 
    La aplicación de IA no viene elegida: la eliges tú. Si falta una que el instalador sabe instalar (Claude Code o ChatGPT con Codex), aparece «Instalarla». OpenCode y VS Code se instalan a mano, y el instalador dice cómo.
@@ -58,7 +58,7 @@ Revisar el equipo, ver versiones, ver los cambios del kit, exportar el diagnóst
 | «El kit tiene… cambios sin confirmar» | Hay archivos del kit modificados. Si no sabes por qué, no lo uses en un proyecto hasta aclararlo |
 | «La copia del kit va… detrás del remoto» | Hay una versión más nueva. En Mantenimiento: Ver cambios del kit y después Actualizar el kit |
 | «Git no tiene identidad» | Sin nombre y correo no se pueden hacer commits. Fíjalos con `git config`, para todos tus proyectos o para uno solo |
-| «core.quotepath no está en false» | Git escribe mal las tildes de los nombres de archivo. Viene marcado en «Qué necesitas» y se corrige al aceptar |
+| «Git muestra los nombres con tildes y ñ como códigos» | Sin el ajuste `core.quotepath`, Git escribe `Gu\303\255a` en vez de `Guía`, y la IA puede no reconocer el archivo. Sirve si usas Git y tus nombres llevan tildes o ñ; si no, no cambia nada. No toca archivos. Viene marcado en «Qué necesitas»; para deshacerlo: `git config --global --unset core.quotepath` |
 | «El modelo predeterminado de Claude Code es… opus» | Toda sesión nueva empieza con el modelo más capaz, también para tareas simples, y gasta más. Se cambia dentro de Claude Code, con `/model sonnet` |
 
 ## Cuando algo cambia
