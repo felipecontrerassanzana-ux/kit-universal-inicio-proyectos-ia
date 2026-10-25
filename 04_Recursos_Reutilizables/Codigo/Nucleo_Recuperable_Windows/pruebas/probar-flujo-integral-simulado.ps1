@@ -10,6 +10,9 @@ $baseTemporal = Join-Path ([IO.Path]::GetTempPath()) "IALocalPlantillaTests"
 $carpeta = Join-Path $baseTemporal ("flujo-integral-{0}" -f [guid]::NewGuid().ToString("N"))
 $logsMotor = Join-Path $carpeta "logs-motor"
 New-Item -ItemType Directory -Path $logsMotor -Force | Out-Null
+# El motor simulado no ejecuta el script del paso, pero exige que exista.
+$scriptSimulado = Join-Path $carpeta "paso-simulado.ps1"
+"# Los planes simulados apuntan aquí; el motor no lo ejecuta." | Out-File -LiteralPath $scriptSimulado -Encoding utf8
 $rutaEstado = Join-Path $carpeta "install-state.json"
 
 function Exigir([bool]$Condicion, [string]$Mensaje) { if (-not $Condicion) { throw $Mensaje } }
@@ -61,14 +64,24 @@ try {
     }
 
     $pasosIniciales = @(
-        [PSCustomObject]@{ id = "A"; nombre = "Base"; script = "NO_EJECUTAR.ps1"; parametros = @{}; dependencias = @(); codigoSalidaSimulado = 0 },
-        [PSCustomObject]@{ id = "B"; nombre = "Servicio"; script = "NO_EJECUTAR.ps1"; parametros = @{}; dependencias = @("A"); codigoSalidaSimulado = 0 },
-        [PSCustomObject]@{ id = "D"; nombre = "Rama independiente"; script = "NO_EJECUTAR.ps1"; parametros = @{}; dependencias = @(); codigoSalidaSimulado = 0 }
+        [PSCustomObject]@{ id = "A"; nombre = "Base"; script = $scriptSimulado; parametros = @{}; dependencias = @(); codigoSalidaSimulado = 0 },
+        [PSCustomObject]@{ id = "B"; nombre = "Servicio"; script = $scriptSimulado; parametros = @{}; dependencias = @("A"); codigoSalidaSimulado = 0 },
+        [PSCustomObject]@{ id = "D"; nombre = "Rama independiente"; script = $scriptSimulado; parametros = @{}; dependencias = @(); codigoSalidaSimulado = 0 }
     )
     $detencion = Join-Path $carpeta "detener.solicitud"
     "detener" | Out-File -LiteralPath $detencion -Encoding utf8
     $fase1 = Ejecutar-PlanSimulado "fase1" $pasosIniciales $detencion
     Aplicar-EventosEstado $estado $fase1.eventos
+
+    Probar-Caso "La simulación rechaza un script que no existe, como la ejecución real" {
+        $malEscrito = @([PSCustomObject]@{ id = "X"; nombre = "Script mal escrito"; script = (Join-Path $carpeta "no-existe.ps1"); parametros = @{}; dependencias = @(); codigoSalidaSimulado = 0 })
+        $resultado = Ejecutar-PlanSimulado "script-ausente" $malEscrito
+        Exigir ($resultado.codigo -eq 1) "Un plan simulado con un script inexistente debía terminar parcial (código 1), terminó $($resultado.codigo)"
+        $fallo = @($resultado.eventos | Where-Object { $_.tipo -eq "paso_fallido" -and $_.id -eq "X" })
+        Exigir ($fallo.Count -eq 1) "El paso con el script inexistente debía quedar fallido"
+        $textos = @($resultado.eventos | Where-Object { $_.tipo -eq "salida" } | ForEach-Object { [string]$_.mensaje }) -join " "
+        Exigir ($textos -match "No existe el script del paso") "El motivo del fallo debía nombrar el script inexistente: $textos"
+    }
 
     Probar-Caso "Detención segura ocurre después del primer paso" {
         Exigir ($fase1.codigo -eq 2) "El motor no devolvió el código 2 de detención"
@@ -84,9 +97,9 @@ try {
     }
 
     $fase2 = Ejecutar-PlanSimulado "fase2" @(
-        [PSCustomObject]@{ id = "B"; nombre = "Servicio"; script = "NO_EJECUTAR.ps1"; parametros = @{}; dependencias = @(); codigoSalidaSimulado = 7 },
-        [PSCustomObject]@{ id = "C"; nombre = "Dependiente"; script = "NO_EJECUTAR.ps1"; parametros = @{}; dependencias = @("B"); codigoSalidaSimulado = 0 },
-        [PSCustomObject]@{ id = "D"; nombre = "Rama independiente"; script = "NO_EJECUTAR.ps1"; parametros = @{}; dependencias = @(); codigoSalidaSimulado = 0 }
+        [PSCustomObject]@{ id = "B"; nombre = "Servicio"; script = $scriptSimulado; parametros = @{}; dependencias = @(); codigoSalidaSimulado = 7 },
+        [PSCustomObject]@{ id = "C"; nombre = "Dependiente"; script = $scriptSimulado; parametros = @{}; dependencias = @("B"); codigoSalidaSimulado = 0 },
+        [PSCustomObject]@{ id = "D"; nombre = "Rama independiente"; script = $scriptSimulado; parametros = @{}; dependencias = @(); codigoSalidaSimulado = 0 }
     )
     Aplicar-EventosEstado $estado $fase2.eventos
     Probar-Caso "Fallo bloquea dependiente y deja avanzar rama independiente" {
@@ -103,8 +116,8 @@ try {
 
     $fechaA = $estado.pasos.A.fecha; $fechaD = $estado.pasos.D.fecha
     $fase3 = Ejecutar-PlanSimulado "fase3" @(
-        [PSCustomObject]@{ id = "B"; nombre = "Servicio"; script = "NO_EJECUTAR.ps1"; parametros = @{}; dependencias = @(); codigoSalidaSimulado = 0 },
-        [PSCustomObject]@{ id = "C"; nombre = "Dependiente"; script = "NO_EJECUTAR.ps1"; parametros = @{}; dependencias = @("B"); codigoSalidaSimulado = 0 }
+        [PSCustomObject]@{ id = "B"; nombre = "Servicio"; script = $scriptSimulado; parametros = @{}; dependencias = @(); codigoSalidaSimulado = 0 },
+        [PSCustomObject]@{ id = "C"; nombre = "Dependiente"; script = $scriptSimulado; parametros = @{}; dependencias = @("B"); codigoSalidaSimulado = 0 }
     )
     Aplicar-EventosEstado $estado $fase3.eventos
     Probar-Caso "Reanudación ejecuta solo los pasos pendientes" {

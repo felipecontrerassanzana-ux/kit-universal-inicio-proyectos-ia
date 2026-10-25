@@ -1002,6 +1002,14 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-085 — motor del núcleo, la simulación valida el script y los parámetros vacíos no se pasan · 2026-10-25
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La evaluación del piloto con la guía de instaladores (MK-084) encontró dos defectos que el motor del kit comparte: la simulación daba por correcto un plan con un script inexistente, y un parámetro con texto vacío se pasaba al paso, donde en Windows PowerShell 5.1 el argumento vacío desaparece y corre el siguiente | Guía de instaladores, criterios T6 y P10; RK-40 | El instalador del kit los esquivaba porque sus planes descartan los valores vacíos, pero el defecto estaba en el motor | La simulación exige que el script del paso exista, como la ejecución real. El motor no pasa los parámetros con valor vacío y lo anota en el log del paso. Los planes simulados de la prueba del núcleo apuntan a un script que existe | `Nucleo_Recuperable_Windows/motor-instalacion.ps1` (huella y procedencia actualizadas), su prueba del flujo simulado, `pruebas/probar-pasos.ps1`, README del núcleo |
+
+Pruebas nuevas: la simulación rechaza un script inexistente (núcleo) y el motor no pasa un parámetro vacío (instalador, lanzando el motor como lo hace el instalador). Las dos fallan con el motor anterior (7/8 y 19/20) y pasan con el nuevo. Comprobación: seis suites del instalador en Windows PowerShell 5.1 y en PowerShell 7, cinco suites del núcleo y su verificación de sintaxis en 5.1, y PSScriptAnalyzer sin hallazgos nuevos: queda uno que ya existía en la prueba del flujo simulado (una variable asignada y no usada). Límite: el piloto tiene su propio motor y los mismos defectos; se los corrige su sesión.
+
 ## MK-084 — guía para construir y evaluar instaladores, en borrador · 2026-10-25
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

@@ -26,7 +26,7 @@ Adaptaciones locales registradas: verificador sin descargas, agregador de cinco 
 
 No incluye asesor de modelos, hardware, visor, GUI completa, inventario de propiedad, motor inverso, protección de datos ni reparadores concretos. Se seleccionó el mínimo necesario del módulo, no el stack.
 
-El registrador de propiedad es opcional y puede estar ausente; eso no demuestra propiedad de recursos. La simulación no comprueba existencia del script de cada paso como la rama real. El catch del estado exige revisar la causa, no concluir corrupción automáticamente.
+El registrador de propiedad es opcional y puede estar ausente; eso no demuestra propiedad de recursos. Desde MK-085 la simulación sí exige que el script de cada paso exista, como la rama real. El catch del estado exige revisar la causa, no concluir corrupción automáticamente.
 
 La evidencia disponible cubre el núcleo aislado. No acredita restauración/desinstalación real, integración completa ni operación en el entorno de un proyecto nuevo; esas verificaciones deben definirse y ejecutarse en su propio alcance.
 

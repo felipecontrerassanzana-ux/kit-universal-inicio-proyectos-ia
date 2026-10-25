@@ -274,6 +274,23 @@ try {
         Exigir ($log -notmatch [char]0xFFFD -and $log -notmatch "├") "El log trae caracteres rotos"
         Exigir ((Get-Content -LiteralPath $eventos -Raw -Encoding UTF8) -match "Aplicación: codex") "Los eventos perdieron las tildes de instalar.py"
     }
+
+    Probar-Caso "El motor no pasa parámetros con valor vacío y lo deja en el log" {
+        $nucleo = Join-Path $kit "04_Recursos_Reutilizables\Codigo\Nucleo_Recuperable_Windows"
+        $pasoVacios = Join-Path $temporal "paso-vacios.ps1"
+        'param([string]$A = "", [string]$B = "")' + "`r`n" + 'Write-Host "A=[$A] B=[$B]"' | Set-Content -LiteralPath $pasoVacios -Encoding UTF8
+        $plan = Join-Path $temporal "plan-vacios.json"
+        $eventos = Join-Path $temporal "eventos-vacios.jsonl"
+        ConvertTo-Json -InputObject @(
+            @{ id = "V"; nombre = "Con parametro vacio"; script = $pasoVacios; parametros = @{ A = ""; B = "valor" }; dependencias = @() }
+        ) -Depth 6 | Set-Content -LiteralPath $plan -Encoding UTF8
+        $argumentosMotor = '-NoProfile -ExecutionPolicy Bypass -File "{0}" -PlanJson "{1}" -RutaEventos "{2}" -CarpetaLogs "{3}"' -f (Join-Path $nucleo "motor-instalacion.ps1"), $plan, $eventos, (Join-Path $temporal "logs-vacios")
+        $motor = Start-Process -FilePath (Join-Path $env:SystemRoot "System32\WindowsPowerShell\v1.0\powershell.exe") -ArgumentList $argumentosMotor -WindowStyle Hidden -Wait -PassThru
+        $log = Get-Content -LiteralPath (Get-ChildItem -LiteralPath (Join-Path $temporal "logs-vacios") -Filter "paso-V-*.log" | Select-Object -First 1).FullName -Raw -Encoding UTF8
+        Exigir ($motor.ExitCode -eq 0) "El paso con un parámetro vacío debía completarse, el plan terminó $($motor.ExitCode): $log"
+        Exigir ($log -match "A=\[\] B=\[valor\]") "El valor de B se perdió o se corrió: $log"
+        Exigir ($log -match "parámetros con valor vacío que no se pasaron al paso: A") "El log debía avisar que A no se pasó: $log"
+    }
 } finally {
     $marca = Get-Date -Format "yyyyMMdd-HHmmss-fff"
     $correctas = @($resultados | Where-Object correcto).Count
