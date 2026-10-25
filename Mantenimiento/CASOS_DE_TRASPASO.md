@@ -185,6 +185,8 @@ Límite: es el mismo repositorio que define la regla, con el mismo mantenedor; n
 
 Cambios en el kit: ninguno en el núcleo ni en el comando.
 
+Seguimiento del 2026-10-25: `/kit-adoptar` con la 3.3.2 sobre este repositorio, a pedido del responsable. Caso (c) sin distancia real: declaraba la 3.0.0 y la 3.3.2 rige por remisión al bloque de reglas, así que no había cambios que aplicar. Se comprobaron la rama principal y su sincronía con el remoto, la línea de estado, la memoria con estado vigente breve e historia aparte, el `CLAUDE.md` de respaldo y la ausencia deliberada de `INICIO_PROYECTO.md`. La memoria quedó como estaba, por indicación del responsable. No se ejecutaron scripts ni pruebas del proyecto. Límite: mismo repositorio y mismo mantenedor que el caso original; no observa el camino de un proyecto usuario.
+
 ## C-09 · Web Tecno · `/kit-revisar`
 
 Contexto: proyecto pausado de 352 archivos, sin Git, recién recibido y adoptado. Segundo uso real del comando y primero sobre un proyecto usuario. Anotado desde el mantenimiento leyendo solo la cabecera, la tabla de cobertura y los títulos de la revisión, y su enlace en la memoria del proyecto; el contenido de sus hallazgos no se leyó aquí.
