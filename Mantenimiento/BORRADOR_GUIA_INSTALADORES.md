@@ -226,7 +226,7 @@ Esto es lo que haría el chat evaluador y, más adelante, el comando de RK-39.
 1. Aplicarla al instalador del piloto, en la sesión de ese proyecto y sin cambiarlo: un chat evalúa y entrega el informe. Lo que le resulte confuso o imposible de comprobar se corrige en la guía. **Hecho el 2026-10-25;** resultado y correcciones en la sección 10.
 2. La prueba real del instalador del kit en un equipo limpio, que alimenta U7 y T8.
 3. Hacer lo mismo con Phoenix Chapter Manager como caso de nivel 1.
-4. Con esas tres pasadas, mover la guía a `04_Recursos_Reutilizables/` **sin nombres de proyectos** (el kit es neutral: los ejemplos de esta versión se reemplazan por casos genéricos) y recién ahí crear el comando de RK-39.
+4. Con esas pasadas, mover la guía a `04_Recursos_Reutilizables/` **sin nombres de proyectos** (el kit es neutral: los ejemplos de esta versión se reemplazan por casos genéricos), con una página de entrada de media página para quien construye, una entrada en el índice de módulos y la indicación en el bloque de reglas de leerla cuando la tarea sea crear o modificar un instalador o lanzador. Recién entonces crear el comando de RK-39, que es la forma más confiable de aplicarla: lleva el procedimiento dentro y no depende de que alguien recuerde pedir la lectura.
 
 ## 10. Primera validación: el instalador del piloto, 2026-10-25
 
