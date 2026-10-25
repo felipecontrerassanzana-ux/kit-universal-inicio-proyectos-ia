@@ -4,6 +4,10 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-10-25 · MK-081
+
+- Felipe vio que el instalador ofrecía comandos que Claude Code ya tenía y preguntó qué pasa en un equipo sin nada. Inicio pasó a «Qué necesitas»: cuatro niveles con su porqué, casillas por cosa, estado de los comandos por aplicación y bloqueos con su razón. La prueba en un equipo limpio queda descrita con Windows Sandbox.
+
 ## 2026-10-24 · MK-080
 
 - Guía del instalador para personas, primera en la pestaña Guías. Al escribirla se vio que el aviso de `core.quotepath` no tenía casilla de aceptación cuando no había nada más que instalar; ahora cuenta como pendiente.

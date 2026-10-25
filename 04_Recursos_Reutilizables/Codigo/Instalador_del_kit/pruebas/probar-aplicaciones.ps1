@@ -189,11 +189,12 @@ try {
         $sinConfirmar = @(Nuevo-PlanInstalacion -CarpetaPasos $pasos -InstalarAplicaciones @("codex") -RaicesAccesos "C:\Proyectos")
         Exigir (@($sinConfirmar | Where-Object { $_.parametros.PSObject.Properties["Confirmado"] }).Count -eq 0) "Sin aceptación ningún paso lleva -Confirmado"
 
-        $equipo = [PSCustomObject]@{ git = "C:\git.exe"; python = [PSCustomObject]@{ ruta = "C:\p.exe"; version = "3.12.1" }; pymanager = ""; gh = ""; glab = "" }
-        $texto = (@(Obtener-Pendientes -Equipo $equipo -InstalarAplicaciones @("claude-code", "codex", "opencode") -RaicesAccesos "C:\Proyectos") -join " | ")
+        $equipo = [PSCustomObject]@{ git = "C:\git.exe"; python = [PSCustomObject]@{ ruta = "C:\p.exe"; version = "3.12.1" }; pymanager = ""; gh = ""; glab = ""; fallos = 0 }
+        $seleccion = Nueva-Seleccion -InstalarApps @("claude-code", "codex", "opencode") -AccesosPedidos $true -RaicesAccesos "C:\Proyectos"
+        $texto = (@(Obtener-Pendientes -Equipo $equipo -Seleccion $seleccion) -join " | ")
         Exigir ($texto -match "Anthropic.ClaudeCode" -and $texto -match "Microsoft Store" -and $texto -match "9PLM9XGG6VKS") "Las aplicaciones por instalar no se describen con su origen: $texto"
-        Exigir ($texto -notmatch "OpenCode") "OpenCode no se instala desde aquí: no debe aparecer en lo que se instalará"
-        Exigir ($texto -match "Accesos de VS Code") "Faltan los accesos en lo que se instalará"
+        Exigir ($texto -notmatch "OpenCode") "OpenCode no se instala desde aquí: no debe aparecer en lo que se hará"
+        Exigir ($texto -match "Accesos de VS Code") "Faltan los accesos en lo que se hará"
     }
 } finally {
     $marca = Get-Date -Format "yyyyMMdd-HHmmss-fff"

@@ -49,7 +49,7 @@ try {
     Probar-Caso "La ventana carga y tiene todos sus controles" {
         $salida = & $interprete -NoProfile -ExecutionPolicy Bypass -File (Join-Path $instalador "instalador.ps1") -SoloCargar -CarpetaDatos (Join-Path $temporal "datos") 2>&1
         Exigir ($LASTEXITCODE -eq 0) "instalador.ps1 -SoloCargar falló: $($salida -join ' ')"
-        Exigir (($salida -join " ") -match "Ventana cargada: 53 controles y 9 gu") "No informó los 53 controles y las nueve guías: $($salida -join ' ')"
+        Exigir (($salida -join " ") -match "Ventana cargada: 61 controles y 9 gu") "No informó los 61 controles y las nueve guías: $($salida -join ' ')"
     }
 
     Probar-Caso "Lanzador: formato, verificación con el kit completo y mensaje claro con el kit incompleto" {
@@ -74,34 +74,22 @@ try {
         Exigir (($nombres -join ",") -eq "Cierto,Texto") "Quedaron estos parámetros: $($nombres -join ',')"
     }
 
-    Probar-Caso "Plan: dependencias, confirmación y aplicaciones" {
-        $sinApps = @(Nuevo-PlanInstalacion -CarpetaPasos $pasos)
-        Exigir ((($sinApps | ForEach-Object { $_.id }) -join ",") -eq "00,01,01b,02") "Sin aplicaciones no deben ir los pasos 04 y 05"
-        Exigir (@($sinApps | Where-Object { $_.parametros.PSObject.Properties["Confirmado"] }).Count -eq 0) "Sin confirmación ningún paso debe llevar -Confirmado"
-        $con = @(Nuevo-PlanInstalacion -CarpetaPasos $pasos -Aplicaciones @("claude-code", "codex") -Servicio "github" -Confirmado $true)
-        $porId = @{}; foreach ($p in $con) { $porId[$p.id] = $p }
+    Probar-Caso "Plan: solo los pasos que hacen algo, con sus dependencias y la confirmación" {
+        $solo = @(Nuevo-PlanInstalacion -CarpetaPasos $pasos)
+        Exigir ((($solo | ForEach-Object { $_.id }) -join ",") -eq "00") "Sin nada marcado solo debe ir el paso 00"
+        $todo = @(Nuevo-PlanInstalacion -CarpetaPasos $pasos -Aplicaciones @("claude-code", "codex") -Servicio "github" -Confirmado $true -InstalarGit $true -FijarQuotepath $true -InstalarPython $true)
+        $porId = @{}; foreach ($p in $todo) { $porId[$p.id] = $p }
+        Exigir ((($todo | ForEach-Object { $_.id }) -join ",") -eq "00,01,01b,02,04,05") "Faltan pasos: $(($todo | ForEach-Object { $_.id }) -join ',')"
         Exigir ($porId["04"].parametros.Aplicaciones -eq "claude-code,codex") "Las aplicaciones no llegaron al paso 04"
-        Exigir (($porId["04"].dependencias -join ",") -eq "02" -and ($porId["05"].dependencias -join ",") -eq "04") "Dependencias de 04 y 05 incorrectas"
-        Exigir ($porId["01"].parametros.Confirmado -and $porId["01b"].parametros.Confirmado -and $porId["02"].parametros.Confirmado) "La confirmación no llegó a los pasos que instalan"
-        Exigir ($porId["01b"].parametros.Servicio -eq "github") "El servicio no llegó al paso 01b"
+        Exigir (($porId["04"].dependencias -join ",") -eq "02" -and ($porId["05"].dependencias -join ",") -eq "04") "Con Python en el plan, los comandos deben esperarlo"
+        Exigir ($porId["01"].parametros.Confirmado -and $porId["01"].parametros.FijarQuotepath -and $porId["01b"].parametros.Confirmado -and $porId["02"].parametros.Confirmado) "La confirmación o core.quotepath no llegaron"
         Exigir ($null -eq $porId["00"].parametros.PSObject.Properties["Confirmado"]) "El diagnóstico no debe recibir confirmación"
+        $sinPython = @(Nuevo-PlanInstalacion -CarpetaPasos $pasos -Aplicaciones @("claude-code"))
+        Exigir ((($sinPython | ForEach-Object { $_.id }) -join ",") -eq "00,04,05" -and ((@($sinPython | Where-Object id -eq "04"))[0].dependencias -join ",") -eq "00") "Sin Python en el plan, los comandos no deben esperar un paso que no existe"
+        $soloQuote = @(Nuevo-PlanInstalacion -CarpetaPasos $pasos -FijarQuotepath $true)
+        Exigir ((($soloQuote | ForEach-Object { $_.id }) -join ",") -eq "00,01") "Fijar core.quotepath solo debe sumar el paso 01"
         $fallo = $false; try { Nuevo-PlanInstalacion -CarpetaPasos $pasos -Servicio "bitbucket" | Out-Null } catch { $fallo = $true }
         Exigir $fallo "Un servicio desconocido debía rechazarse"
-    }
-
-    Probar-Caso "Pendientes: lo que falta según el diagnóstico y el servicio" {
-        $completo = [PSCustomObject]@{ git = "C:\git.exe"; python = [PSCustomObject]@{ ruta = "C:\p.exe"; version = "3.12.1" }; pymanager = ""; gh = ""; glab = "" }
-        Exigir (@(Obtener-Pendientes -Equipo $completo).Count -eq 0) "Con todo instalado no debe haber pendientes"
-        Exigir (@(Obtener-Pendientes -Equipo $completo -Servicio "github").Count -eq 1) "Falta GitHub CLI"
-        $vacio = [PSCustomObject]@{ git = ""; python = $null; pymanager = ""; gh = ""; glab = "" }
-        $texto = @(Obtener-Pendientes -Equipo $vacio -Servicio "gitlab") -join " "
-        Exigir ($texto -match "Git.Git" -and $texto -match "PythonInstallManager" -and $texto -match "GLab.GLab") "No listó Git, el gestor y GitLab CLI: $texto"
-        $sinQuote = [PSCustomObject]@{ git = "C:\git.exe"; python = [PSCustomObject]@{ ruta = "C:\p.exe"; version = "3.12.1" }; pymanager = ""; gh = ""; glab = ""; configuracionGit = [PSCustomObject]@{ disponible = $true; nombre = $true; correo = $true; quotepath = "" } }
-        $conQuote = [PSCustomObject]@{ git = "C:\git.exe"; python = [PSCustomObject]@{ ruta = "C:\p.exe"; version = "3.12.1" }; pymanager = ""; gh = ""; glab = ""; configuracionGit = [PSCustomObject]@{ disponible = $true; nombre = $true; correo = $true; quotepath = "false" } }
-        Exigir ((@(Obtener-Pendientes -Equipo $sinQuote) -join " ") -match "core.quotepath") "Sin core.quotepath en false debe haber algo pendiente, para que aparezca la casilla de aceptación"
-        Exigir (@(Obtener-Pendientes -Equipo $conQuote).Count -eq 0) "Con core.quotepath en false no debe haber nada pendiente"
-        $conGestor = [PSCustomObject]@{ git = "C:\git.exe"; python = $null; pymanager = "C:\pymanager.exe"; gh = ""; glab = "" }
-        Exigir ((@(Obtener-Pendientes -Equipo $conGestor) -join " ") -notmatch "winget") "Con el gestor presente, Python no necesita winget"
     }
 
     Probar-Caso "Eventos: lectura por partes, con BOM y línea sin terminar" {
@@ -152,7 +140,9 @@ try {
         $apps = Get-Content -LiteralPath (Join-Path $carpeta "resultados\aplicaciones.json") -Raw -Encoding UTF8 | ConvertFrom-Json
         Exigir ($equipo.fallos -eq 0 -and $equipo.kit.valido -and $equipo.git -and $equipo.python.version) "equipo.json no describe un equipo sano"
         Exigir (@($apps.aplicaciones).Count -eq 3) "aplicaciones.json no trae las tres aplicaciones"
-        Exigir (@(Obtener-Pendientes -Equipo $equipo | Where-Object { $_ -notmatch "core.quotepath" }).Count -eq 0) "En este equipo no debía faltar nada, salvo fijar core.quotepath en Git"
+        Exigir (@($apps.aplicaciones | Where-Object { -not $_.PSObject.Properties["comandos"] }).Count -eq 0) "Cada aplicación debe traer el estado de sus comandos"
+        $propuesta = Nueva-Propuesta -Equipo $equipo -Apps $apps
+        Exigir (-not $propuesta.instalarGit -and -not $propuesta.instalarPython) "En este equipo no debía proponer Git ni Python, que ya están"
     }
 
     Probar-Caso "Instalación real con el motor, sin confirmación y en carpeta temporal" {
@@ -162,7 +152,7 @@ try {
         $r = Ejecutar-PlanComoLaVentana -Plan $plan -Carpeta $carpeta
         $estados = ($r.resumen.pasos.Values | ForEach-Object { "$($_.id)=$($_.estado)" }) -join " "
         Exigir ($r.codigo -eq 0 -and $r.resumen.resultado -eq "completo") "La instalación no terminó completa: $estados"
-        Exigir ($estados -eq "00=correcto 01=omitido 01b=omitido 02=omitido 04=correcto 05=correcto") "Estados inesperados: $estados"
+        Exigir ($estados -eq "00=correcto 04=correcto 05=correcto") "Estados inesperados: $estados"
         Exigir (@(Get-ChildItem -LiteralPath $destino -Directory).Count -ge 9) "Los comandos no quedaron en la carpeta temporal"
     }
 } finally {

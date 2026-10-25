@@ -101,7 +101,7 @@ function Obtener-AvisosEquipo {
     $avisos = @($AvisosKit | Where-Object { $_ })
     if ($ConfiguracionGit -and $ConfiguracionGit.disponible) {
         if (-not $ConfiguracionGit.nombre -or -not $ConfiguracionGit.correo) { $avisos += "Git no tiene identidad (user.name y user.email) ni global ni en el kit: cada proyecto necesitará la suya antes del primer commit. Se fija con git config, global o por proyecto." }
-        if ($ConfiguracionGit.quotepath -ne "false") { $avisos += "core.quotepath no está en false: Git escapa las tildes de los nombres de archivo. El paso 01 lo fija con confirmación." }
+        if ($ConfiguracionGit.quotepath -ne "false") { $avisos += "Git muestra los nombres con tildes y ñ como códigos, por ejemplo Gu\303\255a (core.quotepath no está en false). Se corrige marcándolo en «Qué necesitas» y aceptando." }
     }
     if ($Modelo -and $Modelo.valor -and (Probar-ModeloMasCapaz $Modelo.valor)) {
         $avisos += "El modelo predeterminado de Claude Code es '$($Modelo.valor)' ($($Modelo.origen)): toda sesión nueva empieza con el más capaz. Para volver al intermedio: /model sonnet."
@@ -157,6 +157,31 @@ function Obtener-ComandosInstalados {
         $lista += [PSCustomObject]@{ nombre = $directorio.Name; version = $versionEscrita; raiz = $raizEscrita; estado = $estado; carpeta = $carpeta }
     }
     return $lista
+}
+
+function Resumir-EstadoComandos {
+    <#
+      El estado de los comandos del kit en una aplicación, en una palabra y una frase: «al día», «no instalados»,
+      «incompletos», «atrasados» u «otra copia». Es lo que la ventana usa para proponer o no instalarlos.
+    #>
+    param([Parameter(Mandatory = $true)][string]$Raiz, [Parameter(Mandatory = $true)][string]$Aplicacion, [string]$Destino = "")
+    $esperados = @(Get-ChildItem -LiteralPath (Join-Path $Raiz "$($script:CarpetaComandosKit)\skills") -Directory -ErrorAction SilentlyContinue).Count
+    $comandos = @(Obtener-ComandosInstalados -Raiz $Raiz -Aplicacion $Aplicacion -Destino $Destino)
+    $vigentes = @($comandos | Where-Object { $_.estado -ne "obsoleto" })
+    $versionKit = Obtener-VersionKit -Raiz $Raiz
+    $otra = @($vigentes | Where-Object { $_.estado -eq "otra copia" })
+    $viejos = @($vigentes | Where-Object { $_.estado -in @("atrasado", "sin versión") })
+    if ($vigentes.Count -eq 0) { $estado = "no instalados"; $detalle = "faltan los $esperados" }
+    elseif ($otra.Count -gt 0) { $estado = "otra copia"; $detalle = "$($otra.Count) apuntan a otra copia del kit ($($otra[0].raiz))" }
+    elseif ($viejos.Count -gt 0) {
+        $versiones = @($viejos | ForEach-Object { if ($_.version) { $_.version } else { "sin versión" } } | Select-Object -Unique) -join ", "
+        $estado = "atrasados"; $detalle = "$($viejos.Count) en $versiones; el kit está en $versionKit"
+    }
+    elseif ($vigentes.Count -lt $esperados) { $estado = "incompletos"; $detalle = "faltan $($esperados - $vigentes.Count) de $esperados" }
+    else { $estado = "al día"; $detalle = "los $esperados en la versión $versionKit" }
+    $obsoletos = @($comandos | Where-Object { $_.estado -eq "obsoleto" }).Count
+    if ($obsoletos -gt 0) { $detalle += "; además, $obsoletos obsoleto(s) para retirar" }
+    return [PSCustomObject]@{ estado = $estado; detalle = $detalle; instalados = $vigentes.Count; esperados = $esperados }
 }
 
 # --- Registro de lo que instaló el instalador ---

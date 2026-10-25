@@ -32,15 +32,16 @@ function Nuevo-PlanDiagnostico {
     )
     return @(
         (Nuevo-PasoPlan -Id "00" -Nombre "Verificar el equipo" -Script (Join-Path $CarpetaPasos "00-verificar-equipo.ps1") -Parametros @{ KitRaiz = $KitRaiz; RutaResultado = (Join-Path $CarpetaResultados "equipo.json") }),
-        (Nuevo-PasoPlan -Id "03" -Nombre "Detectar las aplicaciones" -Script (Join-Path $CarpetaPasos "03-detectar-aplicaciones.ps1") -Parametros @{ RutaResultado = (Join-Path $CarpetaResultados "aplicaciones.json") })
+        (Nuevo-PasoPlan -Id "03" -Nombre "Detectar las aplicaciones" -Script (Join-Path $CarpetaPasos "03-detectar-aplicaciones.ps1") -Parametros @{ RutaResultado = (Join-Path $CarpetaResultados "aplicaciones.json"); KitRaiz = $KitRaiz })
     )
 }
 
 function Nuevo-PlanInstalacion {
     <#
-      -Confirmado es la casilla que la persona marca en la ventana después de ver qué se instalará.
-      Sin ella, los pasos que instalan terminan con «falta confirmación» en vez de instalar.
-      -Destino se usa solo en pruebas: lleva los comandos a una carpeta temporal.
+      Arma el plan con lo que la persona dejó marcado. -Confirmado es la casilla de aceptación: sin ella, los
+      pasos que instalan terminan con «falta confirmación» en vez de instalar. Solo entran los pasos que hacen
+      algo: Git y core.quotepath si se marcaron, el servicio remoto si se eligió uno, Python si se marcó, las
+      aplicaciones, los comandos y los accesos. -Destino y -DestinoAccesos se usan solo en pruebas.
     #>
     param(
         [Parameter(Mandatory = $true)][string]$CarpetaPasos,
@@ -53,21 +54,30 @@ function Nuevo-PlanInstalacion {
         [string[]]$InstalarAplicaciones = @(),
         [string]$RaicesAccesos = "",
         [string]$ExcluirAccesos = "",
-        [string]$DestinoAccesos = ""
+        [string]$DestinoAccesos = "",
+        [bool]$InstalarGit = $false,
+        [bool]$FijarQuotepath = $false,
+        [bool]$InstalarPython = $false
     )
     $lista = (@($Aplicaciones | Where-Object { $_ }) -join ",")
     $porInstalar = (@($InstalarAplicaciones | Where-Object { $_ }) -join ",")
-    $plan = @(
-        (Nuevo-PasoPlan -Id "00" -Nombre "Verificar el equipo" -Script (Join-Path $CarpetaPasos "00-verificar-equipo.ps1") -Parametros @{ KitRaiz = $KitRaiz }),
-        (Nuevo-PasoPlan -Id "01" -Nombre "Git" -Script (Join-Path $CarpetaPasos "01-git.ps1") -Parametros @{ Confirmado = $Confirmado; CarpetaDatos = $CarpetaDatos } -Dependencias @("00")),
-        (Nuevo-PasoPlan -Id "01b" -Nombre "Servicio remoto" -Script (Join-Path $CarpetaPasos "01b-servicio-remoto.ps1") -Parametros @{ Servicio = $Servicio; Confirmado = $Confirmado; CarpetaDatos = $CarpetaDatos } -Dependencias @("00")),
-        (Nuevo-PasoPlan -Id "02" -Nombre "Python" -Script (Join-Path $CarpetaPasos "02-python.ps1") -Parametros @{ Confirmado = $Confirmado; CarpetaDatos = $CarpetaDatos } -Dependencias @("00"))
-    )
+    $plan = @(Nuevo-PasoPlan -Id "00" -Nombre "Verificar el equipo" -Script (Join-Path $CarpetaPasos "00-verificar-equipo.ps1") -Parametros @{ KitRaiz = $KitRaiz })
+    if ($InstalarGit -or $FijarQuotepath) {
+        $plan += Nuevo-PasoPlan -Id "01" -Nombre "Git" -Script (Join-Path $CarpetaPasos "01-git.ps1") -Parametros @{ Confirmado = $Confirmado; FijarQuotepath = $FijarQuotepath; KitRaiz = $KitRaiz; CarpetaDatos = $CarpetaDatos } -Dependencias @("00")
+    }
+    if ($Servicio -ne "ninguno") {
+        $plan += Nuevo-PasoPlan -Id "01b" -Nombre "Servicio remoto" -Script (Join-Path $CarpetaPasos "01b-servicio-remoto.ps1") -Parametros @{ Servicio = $Servicio; Confirmado = $Confirmado; CarpetaDatos = $CarpetaDatos } -Dependencias @("00")
+    }
+    if ($InstalarPython) {
+        $plan += Nuevo-PasoPlan -Id "02" -Nombre "Python" -Script (Join-Path $CarpetaPasos "02-python.ps1") -Parametros @{ Confirmado = $Confirmado; CarpetaDatos = $CarpetaDatos } -Dependencias @("00")
+    }
     if ($porInstalar) {
         $plan += Nuevo-PasoPlan -Id "03b" -Nombre "Instalar las aplicaciones" -Script (Join-Path $CarpetaPasos "03b-instalar-aplicaciones.ps1") -Parametros @{ Aplicaciones = $porInstalar; Confirmado = $Confirmado; CarpetaDatos = $CarpetaDatos } -Dependencias @("00")
     }
     if ($lista) {
-        $plan += Nuevo-PasoPlan -Id "04" -Nombre "Instalar los comandos" -Script (Join-Path $CarpetaPasos "04-instalar-comandos.ps1") -Parametros @{ Aplicaciones = $lista; KitRaiz = $KitRaiz; Destino = $Destino; CarpetaDatos = $CarpetaDatos } -Dependencias @("02")
+        # Los comandos necesitan Python: si este plan lo instala, esperan a que termine bien.
+        $antes = if ($InstalarPython) { @("02") } else { @("00") }
+        $plan += Nuevo-PasoPlan -Id "04" -Nombre "Instalar los comandos" -Script (Join-Path $CarpetaPasos "04-instalar-comandos.ps1") -Parametros @{ Aplicaciones = $lista; KitRaiz = $KitRaiz; Destino = $Destino; CarpetaDatos = $CarpetaDatos } -Dependencias $antes
         $plan += Nuevo-PasoPlan -Id "05" -Nombre "Verificación final" -Script (Join-Path $CarpetaPasos "05-verificacion-final.ps1") -Parametros @{ Aplicaciones = $lista; KitRaiz = $KitRaiz; Destino = $Destino } -Dependencias @("04")
     }
     if ($RaicesAccesos) {
@@ -108,34 +118,115 @@ function Nuevo-PlanMantenimiento {
     }
 }
 
+# --- Lo que la persona elige en Inicio ---
+# Una selección dice qué quiere la persona; el equipo (equipo.json) y las aplicaciones (aplicaciones.json) dicen qué
+# hay. De los tres salen la propuesta inicial, la lista de lo que se hará y lo que impide instalar.
+
+function Nueva-Seleccion {
+    param(
+        [bool]$InstalarGit = $false, [bool]$FijarQuotepath = $false, [bool]$InstalarPython = $false,
+        [string]$Servicio = "ninguno", [string[]]$InstalarApps = @(), [string[]]$ComandosApps = @(),
+        [bool]$AccesosPedidos = $false, [string]$RaicesAccesos = "", [string]$ExcluirAccesos = ""
+    )
+    return [PSCustomObject]@{
+        instalarGit = $InstalarGit; fijarQuotepath = $FijarQuotepath; instalarPython = $InstalarPython; servicio = $Servicio
+        instalarApps = @($InstalarApps | Where-Object { $_ }); comandosApps = @($ComandosApps | Where-Object { $_ })
+        accesosPedidos = $AccesosPedidos; raicesAccesos = $RaicesAccesos; excluirAccesos = $ExcluirAccesos
+    }
+}
+
+function Obtener-ConfiguracionGitDe {
+    param([object]$Equipo)
+    if ($Equipo -and $Equipo.PSObject.Properties["configuracionGit"]) { return $Equipo.configuracionGit }
+    return $null
+}
+
+function Obtener-AplicacionDe {
+    param([object]$Apps, [string]$Id)
+    if (-not $Apps) { return $null }
+    return (@($Apps.aplicaciones) | Where-Object { $_.id -eq $Id } | Select-Object -First 1)
+}
+
+function Nueva-Propuesta {
+    <#
+      Lo que la ventana deja marcado al terminar el diagnóstico: lo que falta y conviene, nunca lo que ya está.
+      Git (recomendado) y Python (necesario para los comandos) se proponen si faltan; core.quotepath, si Git está
+      o va a estar y no lo tiene; los comandos, en cada aplicación instalada cuyos comandos no están al día. Las
+      aplicaciones de IA no se proponen: cuál usar lo decide la persona.
+    #>
+    param([Parameter(Mandatory = $true)][object]$Equipo, [object]$Apps = $null)
+    $configuracion = Obtener-ConfiguracionGitDe $Equipo
+    $quotepathMal = (-not $Equipo.git) -or ($configuracion -and $configuracion.quotepath -ne "false")
+    $comandos = @()
+    if ($Apps) {
+        foreach ($app in @($Apps.aplicaciones)) {
+            if ($app.detectada -and $app.PSObject.Properties["comandos"] -and $app.comandos.estado -ne "al día") { $comandos += [string]$app.id }
+        }
+    }
+    return (Nueva-Seleccion -InstalarGit (-not $Equipo.git) -FijarQuotepath $quotepathMal -InstalarPython (-not $Equipo.python) -ComandosApps $comandos)
+}
+
 function Obtener-Pendientes {
-    # Lo que la instalación tendría que instalar, según el diagnóstico: es lo que la ventana muestra
-    # antes de pedir la confirmación.
-    # Las aplicaciones por instalar se describen con el catálogo de aplicaciones.ps1, que debe estar cargado.
-    param([Parameter(Mandatory = $true)][object]$Equipo, [string]$Servicio = "ninguno", [string[]]$InstalarAplicaciones = @(), [string]$RaicesAccesos = "")
+    <#
+      Lo que la instalación hará con lo marcado, en el orden en que pasará. Es la lista que la ventana muestra
+      antes de pedir la aceptación. Lo que ya está no se cuenta, aunque esté marcado.
+      Las aplicaciones se describen con el catálogo de aplicaciones.ps1, que debe estar cargado.
+    #>
+    param([Parameter(Mandatory = $true)][object]$Equipo, [Parameter(Mandatory = $true)][object]$Seleccion, [object]$Apps = $null)
     $pendientes = @()
-    if (-not $Equipo.git) { $pendientes += "Git, con winget (paquete Git.Git). Windows puede pedir permiso de administrador." }
-    if (-not $Equipo.python) {
+    $configuracion = Obtener-ConfiguracionGitDe $Equipo
+    if ($Seleccion.instalarGit -and -not $Equipo.git) {
+        $pendientes += "Git, con winget (paquete Git.Git)$(if ($Seleccion.fijarQuotepath) { ', con core.quotepath en false' }). Windows puede pedir permiso de administrador."
+    } elseif ($Seleccion.fijarQuotepath -and $Equipo.git -and $configuracion -and $configuracion.quotepath -ne "false") {
+        $pendientes += "Git: que muestre bien los nombres con tildes y ñ (ajuste core.quotepath, con git config --global). No cambia ningún archivo."
+    }
+    if ($Seleccion.servicio -eq "github" -and -not $Equipo.gh) { $pendientes += "GitHub CLI, con winget (paquete GitHub.cli)." }
+    if ($Seleccion.servicio -eq "gitlab" -and -not $Equipo.glab) { $pendientes += "GitLab CLI, con winget (paquete GLab.GLab)." }
+    if ($Seleccion.instalarPython -and -not $Equipo.python) {
         if ($Equipo.pymanager) { $pendientes += "Python, con el gestor oficial ya instalado: pymanager install default." }
         else { $pendientes += "Python Install Manager, con winget (paquete Python.PythonInstallManager), y Python con él." }
     }
-    if ($Servicio -eq "github" -and -not $Equipo.gh) { $pendientes += "GitHub CLI, con winget (paquete GitHub.cli)." }
-    if ($Servicio -eq "gitlab" -and -not $Equipo.glab) { $pendientes += "GitLab CLI, con winget (paquete GLab.GLab)." }
-    foreach ($id in @($InstalarAplicaciones | Where-Object { $_ })) {
+    foreach ($id in @($Seleccion.instalarApps)) {
+        $app = Obtener-AplicacionDe $Apps $id
+        if ($app -and $app.detectada) { continue }
         $entrada = Obtener-EntradaCatalogo -Id $id
         if ($entrada -and $entrada.winget) {
             $origen = if ($entrada.fuente -eq "msstore") { "de Microsoft Store con winget (producto $($entrada.winget))" } else { "con winget (paquete $($entrada.winget))" }
             $pendientes += "$($entrada.nombre), $origen. $($entrada.nota)"
         }
     }
-    # core.quotepath se fija en el paso 01, pero solo con la aceptación de la ventana, que aparece cuando hay algo pendiente:
-    # por eso se cuenta aquí. Sin esto, con todo instalado nunca habría una casilla que lo permita.
-    $configuracionGit = if ($Equipo.PSObject.Properties["configuracionGit"]) { $Equipo.configuracionGit } else { $null }
-    if ($configuracionGit -and $configuracionGit.disponible -and $configuracionGit.quotepath -ne "false") {
-        $pendientes += "Git: fijar core.quotepath en false (git config --global), para que los nombres con tildes se vean bien en Git."
+    $comandos = @($Seleccion.comandosApps)
+    # Codex y OpenCode comparten la carpeta ~/.agents/skills: una sola instalación cubre a los dos.
+    $compartida = @($comandos | Where-Object { $_ -in @("codex", "opencode") })
+    foreach ($id in $comandos) {
+        if ($id -eq "opencode" -and $compartida.Count -eq 2) { continue }
+        $app = Obtener-AplicacionDe $Apps $id
+        $nombre = if ($id -eq "codex" -and $compartida.Count -eq 2) { "ChatGPT Codex y OpenCode, que comparten carpeta" } elseif ($app) { $app.nombre } else { $id }
+        $estado = if ($app -and $app.PSObject.Properties["comandos"]) { $app.comandos } else { $null }
+        $como = if (-not $estado) { "se instalan" }
+            elseif ($estado.estado -eq "al día") { "se reinstalan; ya estaban al día" }
+            elseif ($estado.estado -eq "no instalados") { "se instalan, $($estado.detalle)" }
+            else { "se actualizan: $($estado.detalle)" }
+        $pendientes += "Comandos del kit para ${nombre}: $como."
     }
-    if ($RaicesAccesos) { $pendientes += "Accesos de VS Code para cada proyecto de $RaicesAccesos, en la carpeta «Proyectos IA» del escritorio, con «Actualizar accesos.cmd» y «Horas por proyecto.cmd» si faltan." }
+    if ($Seleccion.raicesAccesos) { $pendientes += "Accesos de VS Code para cada proyecto de $($Seleccion.raicesAccesos), en la carpeta «Proyectos IA» del escritorio, con «Actualizar accesos.cmd» y «Horas por proyecto.cmd» si faltan." }
     return $pendientes
+}
+
+function Obtener-Bloqueos {
+    <#
+      Lo que impide instalar, cada cosa con su razón. La ventana deja el botón inactivo mientras haya algo aquí
+      y muestra estas frases. No bloquea lo recomendado: sin Git se puede seguir.
+    #>
+    param([Parameter(Mandatory = $true)][object]$Equipo, [Parameter(Mandatory = $true)][object]$Seleccion, [object]$Apps = $null)
+    $bloqueos = @()
+    if ([int]$Equipo.fallos -gt 0) { $bloqueos += "Hay $($Equipo.fallos) problema(s) en el equipo que impiden instalar; el detalle está en el cuadro Equipo y en la pestaña Consola." }
+    $conIA = @(@($Apps.aplicaciones) | Where-Object { $_.detectada }).Count -gt 0 -or @($Seleccion.instalarApps).Count -gt 0
+    if (-not $conIA) { $bloqueos += "Elige al menos una aplicación de IA: sin ella el kit no tiene con quién trabajar. OpenCode se instala a mano; después pulsa «Volver a revisar el equipo»." }
+    if (@($Seleccion.comandosApps).Count -gt 0 -and -not $Equipo.python -and -not $Seleccion.instalarPython) { $bloqueos += "Los comandos del kit necesitan Python: marca Python o desmarca los comandos." }
+    if ($Seleccion.accesosPedidos -and -not $Seleccion.raicesAccesos) { $bloqueos += "Indica la carpeta que contiene tus proyectos, para los accesos del escritorio." }
+    if ($bloqueos.Count -eq 0 -and @(Obtener-Pendientes -Equipo $Equipo -Seleccion $Seleccion -Apps $Apps).Count -eq 0) { $bloqueos += "No hay nada que hacer con lo marcado." }
+    return $bloqueos
 }
 
 function Obtener-ArgumentosMotor {
