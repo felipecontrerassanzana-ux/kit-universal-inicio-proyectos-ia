@@ -43,7 +43,7 @@ Revalidado el 2026-10-12 sobre MIG-F02. Los números de versión corresponden a 
 
 DOCUMENTADO F02: carga `CLAUDE.md`, `.claude/CLAUDE.md` y `CLAUDE.local.md` del directorio de trabajo y de todos los directorios superiores, concatenados; los de subcarpetas cargan al trabajar en ellas. Desde la versión 2.1.277 también lee `AGENTS.md` directamente, pero por defecto solo cuando ninguno de esos tres archivos existe en el directorio de trabajo ni en los superiores; el de usuario, `~/.claude/CLAUDE.md`, no cuenta para esa condición. Un `CLAUDE.md` puede importar otro archivo con `@ruta`, relativa al archivo que importa y hasta cuatro niveles; lo importado carga al inicio y consume contexto. La fuente recomienda menos de 200 líneas por archivo de instrucciones. Instrucciones persistentes y memoria automática son mecanismos distintos: la memoria automática la escribe la aplicación y se guarda en el perfil del usuario, fuera del proyecto. F03 describe permisos. No usar comportamiento de Cowork como equivalente.
 
-IMPLICACION: no duplicar reglas ni MP en `CLAUDE.md`. Recomendado en todos los proyectos: crear junto a `AGENTS.md` un `CLAUDE.md` de respaldo con el contenido siguiente. No contiene reglas; solo importa las del proyecto. Funciona en todas las versiones y no provoca doble carga.
+IMPLICACION: no duplicar reglas ni MP en `CLAUDE.md`. Recomendado en los proyectos que se usan o se usarán con Claude Code: crear junto a `AGENTS.md` un `CLAUDE.md` de respaldo con el contenido siguiente. En los que solo se usan aplicaciones que leen `AGENTS.md` directamente, como OpenCode o Codex, no hace falta. No contiene reglas; solo importa las del proyecto. Funciona en todas las versiones y no provoca doble carga.
 
 - Es imprescindible con una versión anterior a 2.1.277, con una versión no comprobada o cuando existe algún `CLAUDE.md` en una carpeta superior.
 - Con la versión 2.1.277 o posterior `AGENTS.md` carga solo, y el respaldo cubre lo que esa carga directa deja fuera: el proyecto abierto desde otra instalación o equipo, la primera sesión posterior a una actualización y la comprobación visual, porque `CLAUDE.md` sí aparece en la lista de `/memory`.
@@ -102,7 +102,11 @@ IMPLICACION: separar OpenCode como aplicación del proveedor/modelo conectado; m
 
 OBSERVADO el 2026-10-24 en un equipo Windows, no en la documentación: la aplicación de escritorio, versión 2.1.3, se instala por usuario con su entrada de desinstalación de Windows, trae el motor de terminal dentro y no deja el comando `opencode` en el PATH. Que lea los comandos del kit instalados para otras aplicaciones no está probado.
 
-PENDIENTE: versión exacta, interfaz Windows/WSL, esquema de configuración válido, orden real de instrucciones, permisos edición/comandos y continuidad de sesión. No instalar, conectar proveedores o introducir claves como parte del diagnóstico documental.
+DOCUMENTADO en la documentación de la versión 2 de skills (consultada el 2026-10-25): lee skills de `~/.agents/skills`, `~/.claude/skills` y `~/.config/opencode/skills`, y del proyecto en `.opencode/skills`, `.claude/skills` y `.agents/skills`; con nombres repetidos gana el registrado después, en este orden de menor a mayor: integrados, `.claude/skills`, `.agents/skills`, `~/.config/opencode/skills`, `.opencode/skills` y la configuración explícita; el único metadato que interpreta es `opencode/autoinvoke` (con `false` el skill no se ofrece al modelo, igual que `disable-model-invocation: true`); el usuario carga un skill escribiendo `@` y su nombre. No documenta un metadato `opencode/slash`.
+
+OBSERVADO el 2026-10-25 por el responsable en OpenCode 2.1.3: los comandos del kit instalados en `~/.agents/skills` se cargan con `@kit-adoptar` aunque estén ocultos al modelo, y no aparecen en la lista de `/`.
+
+PENDIENTE: interfaz Windows/WSL, esquema de configuración válido, orden real de instrucciones, permisos edición/comandos, continuidad de sesión, si el texto escrito junto a la mención llega como encargo, y los niveles de modelo y la ventana de contexto de cada modelo (RK-42). No instalar, conectar proveedores o introducir claves como parte del diagnóstico documental.
 
 ## P-07 — Microsoft Copilot Windows: inclusión condicionada
 
