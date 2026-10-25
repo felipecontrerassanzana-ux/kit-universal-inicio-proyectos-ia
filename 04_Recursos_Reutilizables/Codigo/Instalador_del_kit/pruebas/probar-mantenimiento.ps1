@@ -141,6 +141,8 @@ try {
         Exigir ((Get-Content -LiteralPath $env:GIT_CONFIG_GLOBAL -Raw) -notmatch "name") "No debe escribir el nombre ni el correo de la persona"
         $otraVez = Ejecutar-Paso "01-git.ps1" @("-Confirmado", "-FijarQuotepath", "-CarpetaDatos", $datosPrueba, "-KitRaiz", $temporal)
         Exigir ($otraVez.texto -match "ya está en false") "La segunda vez debía reconocer que ya estaba"
+        Exigir ($con.texto -notmatch "OMITIDO" -and $con.texto -match "antes") "Si el paso cambió core.quotepath no debe contarse como omitido y debe decir cómo estaba antes: $($con.texto)"
+        Exigir ($otraVez.texto -match "OMITIDO: no hubo nada que cambiar") "Sin cambios el paso sí debe quedar omitido: $($otraVez.texto)"
         Exigir (@(Leer-RegistroInstalacion $datosPrueba).Count -eq 0) "Con Git ya instalado no se instaló nada: el registro debe seguir vacío"
     }
 
@@ -240,6 +242,14 @@ try {
         Exigir ($real.codigo -eq 0) "La instalación falló: $($real.texto)"
         $lista = @(Leer-RegistroInstalacion $datos)
         Exigir ($lista.Count -eq 1 -and $lista[0].que -match "claude-code" -and $lista[0].detalle -match [regex]::Escape((Obtener-VersionKit -Raiz $kit))) "No registró los comandos con su versión: $($lista | ConvertTo-Json -Compress)"
+        Exigir ($real.texto -match "Aplicación: claude-code" -and $real.texto -notmatch "├|Ã") "Las tildes de la salida de instalar.py se leyeron mal: $($real.texto)"
+        Exigir ($real.texto -match "Python: " -and $real.texto -match "antes: 0" -and $real.texto -match "después: 9") "El log debía decir el Python usado y cuántos comandos había antes y después: $($real.texto)"
+    }
+
+    Probar-Caso "Paso 04: Codex y OpenCode comparten carpeta y el log lo explica" {
+        $destino = Join-Path $temporal "comandos-compartidos"
+        $r = Ejecutar-Paso "04-instalar-comandos.ps1" @("-Aplicaciones", "codex,opencode", "-Destino", $destino, "-CarpetaDatos", (Join-Path $temporal "datos-compartidos"))
+        Exigir ($r.codigo -eq 0 -and $r.texto -match "AVISO: opencode comparte la carpeta con codex") "Debía avisar que la carpeta se comparte: $($r.texto)"
     }
 
     Probar-Caso "Paso 10: informa las versiones y falla si algo no está al día" {

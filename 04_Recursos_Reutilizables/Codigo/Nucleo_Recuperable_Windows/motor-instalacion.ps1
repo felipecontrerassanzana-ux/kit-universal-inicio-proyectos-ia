@@ -41,6 +41,25 @@ function Emitir-Evento {
     ($evento | ConvertTo-Json -Compress -Depth 8) | Out-File -LiteralPath $RutaEventos -Encoding utf8 -Append
 }
 
+function Obtener-EntornoMotor {
+    # Datos del equipo y del proceso que explican un fallo ajeno al paso: versión de PowerShell, usuario, permisos, cultura.
+    $elevado = $false
+    try { $elevado = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator) } catch { $elevado = $false }
+    $sistema = ""
+    try { $sistema = [string][System.Environment]::OSVersion.VersionString } catch { $sistema = "" }
+    return [ordered]@{
+        powershell = [string]$PSVersionTable.PSVersion
+        sistema    = $sistema
+        arquitectura = [string]$env:PROCESSOR_ARCHITECTURE
+        usuario    = [string]$env:USERNAME
+        equipo     = [string]$env:COMPUTERNAME
+        elevado    = $elevado
+        cultura    = [string](Get-Culture).Name
+        pagina     = [string][Console]::OutputEncoding.CodePage
+        directorio = [string](Get-Location).Path
+    }
+}
+
 function Convertir-Hashtable {
     param([object]$Objeto)
     $tabla = @{}
@@ -63,7 +82,9 @@ foreach ($elementoPlan in $planConvertido) { $plan += $elementoPlan }
 $idEjecucion = "instalacion-$(Get-Date -Format 'yyyyMMdd-HHmmss')-$PID"
 $registradorPropiedad = if ($RutaRegistradorPropiedad) { $RutaRegistradorPropiedad } else { Join-Path $PSScriptRoot "registrar-propiedad.ps1" }
 $registradorPropiedadDisponible = Test-Path -LiteralPath $registradorPropiedad -PathType Leaf
-Emitir-Evento -Tipo "motor_iniciado" -Mensaje "Motor iniciado" -Datos @{ total = $plan.Count; simulado = [bool]$Simular; ejecucion = $idEjecucion }
+$entornoMotor = Obtener-EntornoMotor
+$cronometroMotor = [System.Diagnostics.Stopwatch]::StartNew()
+Emitir-Evento -Tipo "motor_iniciado" -Mensaje "Motor iniciado" -Datos @{ total = $plan.Count; simulado = [bool]$Simular; ejecucion = $idEjecucion; entorno = $entornoMotor; plan = @($plan | ForEach-Object { [string]$_.id }) }
 
 $completados = 0
 $procesados = 0
@@ -86,6 +107,23 @@ foreach ($paso in $plan) {
     $rutaLog = Join-Path $CarpetaLogs ("paso-{0}-{1}.log" -f $id, (Get-Date -Format "yyyyMMdd-HHmmss"))
     Emitir-Evento -Tipo "paso_iniciado" -Id $id -Mensaje $nombre -Datos @{ log = $rutaLog }
 
+    # El log se escribe línea a línea: si el paso se cuelga o el proceso muere, queda lo que alcanzó a decir.
+    $cronometroPaso = [System.Diagnostics.Stopwatch]::StartNew()
+    $inicioPaso = Get-Date
+    $parametrosTexto = ""
+    if (-not $Simular -and $paso.parametros) {
+        $parametrosTexto = (($paso.parametros.PSObject.Properties | ForEach-Object { "-{0} {1}" -f $_.Name, $_.Value }) -join " ")
+    }
+    $cabeceraLog = @(
+        ">>> Paso ${id}: $nombre",
+        "Inicio: $($inicioPaso.ToString('o'))",
+        "Ejecución: $idEjecucion | PowerShell $($entornoMotor.powershell) | $($entornoMotor.sistema) | usuario $($entornoMotor.usuario) | administrador: $(if ($entornoMotor.elevado) { 'sí' } else { 'no' }) | cultura $($entornoMotor.cultura)",
+        "Script: $([string]$paso.script)",
+        "Parámetros: $parametrosTexto",
+        ""
+    ) | ForEach-Object { Proteger-TextoSensible ([string]$_) }
+    $cabeceraLog | Out-File -LiteralPath $rutaLog -Encoding utf8
+
     $salida = [System.Collections.Generic.List[string]]::new()
     $codigoSalida = 0
     try {
@@ -94,6 +132,7 @@ foreach ($paso in $plan) {
                 $linea = "Simulación $id — avance $indice/3"
                 $salida.Add($linea)
                 Emitir-Evento -Tipo "salida" -Id $id -Mensaje $linea
+                ("[{0}] {1}" -f (Get-Date).ToString("HH:mm:ss.fff"), $linea) | Out-File -LiteralPath $rutaLog -Encoding utf8 -Append
                 Start-Sleep -Milliseconds 150
             }
             $propiedadCodigoSimulado = $paso.PSObject.Properties["codigoSalidaSimulado"]
@@ -126,8 +165,10 @@ foreach ($paso in $plan) {
             }
             & powershell.exe @argumentosProceso *>&1 | ForEach-Object {
                 $linea = Proteger-TextoSensible ("{0}" -f $_)
+                $esError = $_ -is [System.Management.Automation.ErrorRecord]
                 $salida.Add($linea)
-                Emitir-Evento -Tipo "salida" -Id $id -Mensaje $linea
+                Emitir-Evento -Tipo "salida" -Id $id -Mensaje $linea -Datos $(if ($esError) { @{ flujo = "error" } } else { @{} })
+                ("[{0}] {1}{2}" -f (Get-Date).ToString("HH:mm:ss.fff"), $(if ($esError) { "[error] " } else { "" }), $linea) | Out-File -LiteralPath $rutaLog -Encoding utf8 -Append
             }
             $codigoSalida = $LASTEXITCODE
             if ($null -eq $codigoSalida) { $codigoSalida = 0 }
@@ -143,17 +184,18 @@ foreach ($paso in $plan) {
         $linea = Proteger-TextoSensible "EXCEPCIÓN: $($_.Exception.Message)"
         $salida.Add($linea)
         Emitir-Evento -Tipo "salida" -Id $id -Mensaje $linea
+        ("[{0}] [error] {1}" -f (Get-Date).ToString("HH:mm:ss.fff"), $linea) | Out-File -LiteralPath $rutaLog -Encoding utf8 -Append
     }
 
-    $encabezado = ">>> Paso ${id}: $nombre"
-    $pie = "<<< Código de salida: $codigoSalida"
-    @($encabezado, "") + @($salida) + @("", $pie) | Out-File -LiteralPath $rutaLog -Encoding utf8
+    $cronometroPaso.Stop()
+    $duracionPaso = [int]$cronometroPaso.ElapsedMilliseconds
+    @("", "<<< Código de salida: $codigoSalida", "Fin: $((Get-Date).ToString('o'))", "Duración: $([math]::Round($duracionPaso / 1000, 2).ToString([System.Globalization.CultureInfo]::InvariantCulture)) s | líneas de salida: $($salida.Count)") | Out-File -LiteralPath $rutaLog -Encoding utf8 -Append
 
     if ($codigoSalida -ne 0) {
         $procesados++
         $fallos++
         $estadosPasos[$id] = "fallido"
-        Emitir-Evento -Tipo "paso_fallido" -Id $id -Mensaje "El paso terminó con código $codigoSalida" -Datos @{ log = $rutaLog; codigoSalida = $codigoSalida; procesados = $procesados; completados = $completados; total = $plan.Count }
+        Emitir-Evento -Tipo "paso_fallido" -Id $id -Mensaje "El paso terminó con código $codigoSalida" -Datos @{ log = $rutaLog; codigoSalida = $codigoSalida; duracionMs = $duracionPaso; lineas = $salida.Count; procesados = $procesados; completados = $completados; total = $plan.Count }
         if ($RutaSolicitudDetencion -and (Test-Path -LiteralPath $RutaSolicitudDetencion -PathType Leaf)) {
             Emitir-Evento -Tipo "motor_finalizado" -Mensaje "Detención segura solicitada después del paso $id" -Datos @{ resultado = "detenido"; procesados = $procesados; completados = $completados; fallos = $fallos; bloqueados = $bloqueados; total = $plan.Count }
             exit 2
@@ -199,7 +241,7 @@ foreach ($paso in $plan) {
     $completados++
     $procesados++
     $estadosPasos[$id] = "correcto"
-    Emitir-Evento -Tipo "paso_completado" -Id $id -Mensaje "$nombre completado" -Datos @{ log = $rutaLog; procesados = $procesados; completados = $completados; total = $plan.Count }
+    Emitir-Evento -Tipo "paso_completado" -Id $id -Mensaje "$nombre completado" -Datos @{ log = $rutaLog; duracionMs = $duracionPaso; lineas = $salida.Count; procesados = $procesados; completados = $completados; total = $plan.Count }
 
     if ($RutaSolicitudDetencion -and (Test-Path -LiteralPath $RutaSolicitudDetencion -PathType Leaf)) {
         Emitir-Evento -Tipo "motor_finalizado" -Mensaje "Detención segura solicitada después del paso $id" -Datos @{ resultado = "detenido"; procesados = $procesados; completados = $completados; fallos = $fallos; bloqueados = $bloqueados; total = $plan.Count }
@@ -209,6 +251,6 @@ foreach ($paso in $plan) {
 
 $resultadoFinal = if ($fallos -gt 0 -or $bloqueados -gt 0) { "parcial" } else { "completo" }
 $mensajeFinal = if ($resultadoFinal -eq "completo") { "Plan completado" } else { "Plan terminado con $fallos fallo(s) y $bloqueados bloqueo(s)" }
-Emitir-Evento -Tipo "motor_finalizado" -Mensaje $mensajeFinal -Datos @{ resultado = $resultadoFinal; procesados = $procesados; completados = $completados; fallos = $fallos; bloqueados = $bloqueados; total = $plan.Count }
+Emitir-Evento -Tipo "motor_finalizado" -Mensaje $mensajeFinal -Datos @{ duracionMs = [int]$cronometroMotor.ElapsedMilliseconds; resultado = $resultadoFinal; procesados = $procesados; completados = $completados; fallos = $fallos; bloqueados = $bloqueados; total = $plan.Count }
 if ($resultadoFinal -eq "completo") { exit 0 }
 exit 1

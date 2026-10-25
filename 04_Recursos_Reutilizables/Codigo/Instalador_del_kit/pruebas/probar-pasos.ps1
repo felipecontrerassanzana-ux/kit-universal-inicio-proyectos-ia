@@ -245,6 +245,34 @@ try {
         Exigir (@($lista | Where-Object { $_.tipo -eq "paso_completado" -and $_.id -eq "01" }).Count -eq 1) "El paso 01 no quedó completado"
         Exigir (@($lista | Where-Object { $_.tipo -eq "paso_fallido" -and $_.id -eq "01b" }).Count -eq 1) "El paso 01b no quedó fallido"
         Exigir (@($lista | Where-Object { $_.tipo -eq "paso_bloqueado" -and $_.id -eq "99" }).Count -eq 1) "El dependiente no quedó bloqueado"
+        # Los logs deben bastar para evaluar una ejecución: entorno, parámetros, hora de cada línea, duración y código.
+        $inicio = $lista | Where-Object { $_.tipo -eq "motor_iniciado" }
+        Exigir ($inicio.datos.entorno.powershell -and $null -ne $inicio.datos.entorno.elevado -and $inicio.datos.entorno.usuario) "motor_iniciado debía traer el entorno"
+        Exigir (@($inicio.datos.plan).Count -eq 3) "motor_iniciado debía listar los pasos del plan"
+        $fin = $lista | Where-Object { $_.tipo -eq "paso_completado" -and $_.id -eq "01" }
+        Exigir ($null -ne $fin.datos.duracionMs -and $null -ne $fin.datos.lineas) "paso_completado debía traer duración y número de líneas"
+        Exigir ($null -ne ($lista | Where-Object { $_.tipo -eq "motor_finalizado" }).datos.duracionMs) "motor_finalizado debía traer la duración total"
+        $logFallido = Get-Content -LiteralPath (($lista | Where-Object { $_.tipo -eq "paso_fallido" -and $_.id -eq "01b" }).datos.log) -Raw -Encoding UTF8
+        Exigir ($logFallido -match "(?m)^Inicio: " -and $logFallido -match "(?m)^Parámetros: .*-Servicio bitbucket" -and $logFallido -match "(?m)^Ejecución: .*PowerShell" -and $logFallido -match "(?m)^Script: ") "La cabecera del log estaba incompleta: $logFallido"
+        Exigir ($logFallido -match "(?m)^\[\d\d:\d\d:\d\d\.\d{3}\] " -and $logFallido -match "<<< Código de salida: 1" -and $logFallido -match "(?m)^Duración: .* s \| líneas de salida: \d+") "Faltaban la hora de cada línea, el código o la duración: $logFallido"
+    }
+
+    Probar-Caso "El log del paso 04, leído por el motor, conserva las tildes de instalar.py" {
+        $nucleo = Join-Path $kit "04_Recursos_Reutilizables\Codigo\Nucleo_Recuperable_Windows"
+        $plan = Join-Path $temporal "plan-tildes.json"
+        $eventos = Join-Path $temporal "eventos-tildes.jsonl"
+        $env:Path = (Join-Path $env:SystemRoot "System32\WindowsPowerShell\v1.0") + ";" + $env:Path
+        ConvertTo-Json -InputObject @(
+            @{ id = "04"; nombre = "Instalar los comandos"; script = (Join-Path $instalador "pasos\04-instalar-comandos.ps1"); parametros = @{ Aplicaciones = "codex"; Destino = (Join-Path $temporal "comandos-tildes"); CarpetaDatos = (Join-Path $temporal "datos-tildes") }; dependencias = @() }
+        ) -Depth 6 | Set-Content -LiteralPath $plan -Encoding UTF8
+        # Igual que el instalador: motor en una consola nueva y oculta, con la página de códigos del sistema y no la de quien corre la prueba.
+        $argumentosMotor = '-NoProfile -ExecutionPolicy Bypass -File "{0}" -PlanJson "{1}" -RutaEventos "{2}" -CarpetaLogs "{3}"' -f (Join-Path $nucleo "motor-instalacion.ps1"), $plan, $eventos, (Join-Path $temporal "logs-tildes")
+        $motor = Start-Process -FilePath (Join-Path $env:SystemRoot "System32\WindowsPowerShell\v1.0\powershell.exe") -ArgumentList $argumentosMotor -WindowStyle Hidden -Wait -PassThru
+        Exigir ($motor.ExitCode -eq 0) "El plan debía completarse, terminó $($motor.ExitCode)"
+        $log = Get-Content -LiteralPath (Get-ChildItem -LiteralPath (Join-Path $temporal "logs-tildes") -Filter "paso-04-*.log" | Select-Object -First 1).FullName -Raw -Encoding UTF8
+        Exigir ($log -match "Aplicación: codex" -and $log -match "versión") "El log perdió las tildes de instalar.py"
+        Exigir ($log -notmatch [char]0xFFFD -and $log -notmatch "├") "El log trae caracteres rotos"
+        Exigir ((Get-Content -LiteralPath $eventos -Raw -Encoding UTF8) -match "Aplicación: codex") "Los eventos perdieron las tildes de instalar.py"
     }
 } finally {
     $marca = Get-Date -Format "yyyyMMdd-HHmmss-fff"

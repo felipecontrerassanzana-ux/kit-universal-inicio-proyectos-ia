@@ -238,9 +238,21 @@ function Ejecutar-InstaladorComandos {
         [string]$Destino = ""
     )
     $instalador = Join-Path $KitRaiz "$($script:CarpetaComandosKit)\instalar.py"
-    $env:PYTHONUTF8 = "1"
     $argumentos = @("-I", $instalador, "--aplicacion", $Aplicacion, "--kit", $KitRaiz) + @($Opciones)
     if ($Destino) { $argumentos += @("--destino", $Destino) }
-    & $Python @argumentos 2>&1 | ForEach-Object { Write-Host ("{0}" -f $_) }
-    return $LASTEXITCODE
+    # instalar.py escribe en UTF-8; PowerShell 5.1 lee la salida con la página de códigos de la consola (850 en una consola nueva)
+    # y las tildes salían como «├│». Se lee como UTF-8 y se restaura la codificación antes de escribir, para que el paso hable
+    # como todos los demás y el motor lea lo mismo que se emitió.
+    $codificacionAnterior = $null
+    try { $codificacionAnterior = [Console]::OutputEncoding; [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch { $codificacionAnterior = $null }
+    $lineas = @()
+    try {
+        $lineas = @(& $Python @argumentos 2>&1 | ForEach-Object { "{0}" -f $_ })
+        $codigo = $LASTEXITCODE
+    } finally {
+        if ($codificacionAnterior) { try { [Console]::OutputEncoding = $codificacionAnterior } catch { $null = $_ } }
+    }
+    # Se escribe con la codificación original: quien lee la salida del paso (el motor) espera esa, no UTF-8.
+    foreach ($linea in $lineas) { Write-Host $linea }
+    return $codigo
 }

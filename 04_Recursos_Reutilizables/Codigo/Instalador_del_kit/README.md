@@ -38,6 +38,15 @@ Al abrir revisa el equipo y detecta las aplicaciones; muestra qué se instalarí
 | `pruebas/probar-ventana.ps1` | Carga la ventana, prueba el lanzador, planes, eventos y resumen, y ejecuta con el motor un diagnóstico y una instalación sin confirmación, con los comandos en una carpeta temporal |
 | `PSScriptAnalyzerSettings.psd1` | Reglas excluidas a propósito, con su razón |
 
+## Qué dejan los logs
+
+Cada ejecución crea una carpeta en `%LOCALAPPDATA%\KitUniversal\ejecuciones\<fecha>-<tipo>\` con `plan.json`, `eventos.jsonl`, `resumen.txt` y `logs\paso-<id>-<hora>.log`. Los logs son la evidencia para evaluar el desempeño y entender un fallo:
+
+- `eventos.jsonl`, una línea por evento. `motor_iniciado` trae el entorno (versión de PowerShell, Windows, usuario, si es administrador, cultura, página de códigos) y los pasos del plan; `paso_completado` y `paso_fallido` traen `duracionMs` y `lineas`; `motor_finalizado` trae la duración total. Las líneas que un paso escribió por el flujo de error llevan `flujo: error`.
+- El log de cada paso empieza con la hora de inicio, el entorno, el script y los parámetros; cada línea lleva su hora (`[HH:mm:ss.fff]`) y las de error, `[error]`; termina con el código de salida, la hora de fin, la duración y cuántas líneas dijo. Se escribe línea a línea: si un paso se cuelga o el proceso muere, queda lo que alcanzó a decir.
+- Cada paso deja además su propio contexto: Git, la versión y la identidad que ve el kit y cómo estaba `core.quotepath` antes y después; los comandos, el Python usado, cuántos había antes y después en cada carpeta y si dos aplicaciones comparten carpeta; `winget`, su salida completa.
+- Se aplica la protección de secretos del motor antes de escribir.
+
 ## Pasos hechos
 
 | Paso | Qué hace |
