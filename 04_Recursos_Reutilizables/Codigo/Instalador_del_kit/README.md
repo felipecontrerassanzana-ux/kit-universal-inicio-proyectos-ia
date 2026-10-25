@@ -22,7 +22,7 @@ Al abrir revisa el equipo y detecta las aplicaciones; muestra qué se instalarí
 | `instalador.ps1` | La ventana: diagnóstico al abrir, elección de aplicaciones y servicio, aceptación, progreso, consola, resumen, guías y mantenimiento |
 | `interfaz/visor.ps1` | Dibuja con formato los documentos de la pestaña Guías: títulos, listas, citas, código, tablas y enlaces |
 | `interfaz/ventana.xaml` | Diseño de la ventana, con tema oscuro |
-| `modulos/plan.ps1` | Planes de diagnóstico y de instalación para el motor, lo que falta instalar y los argumentos del motor |
+| `modulos/plan.ps1` | Planes para el motor y la lógica de «Qué necesitas»: la propuesta según lo que hay, lo que se hará con lo marcado, lo que impide instalar y los argumentos del motor |
 | `modulos/eventos.ps1` | Lectura de los eventos del motor mientras escribe y resumen del estado de cada paso |
 | `modulos/mantenimiento.ps1` | Comprobaciones y acciones de mantenimiento: Git del kit, identidad y `core.quotepath`, modelo predeterminado de Claude Code, comandos instalados, registro de lo instalado y llamada a `instalar.py` |
 | `modulos/documentos.ps1` | Documentos de consulta: cuáles se ofrecen, su Markdown convertido en bloques, la búsqueda en todos, sin tildes, y a dónde lleva cada enlace |
@@ -31,6 +31,7 @@ Al abrir revisa el equipo y detecta las aplicaciones; muestra qué se instalarí
 | `modulos/deteccion.ps1` | Detección de Python y de las aplicaciones, solo de lectura. Nunca ejecuta los accesos de `WindowsApps` |
 | `pasos/` | Un script por paso. Terminan con código 0 si el paso quedó hecho u omitido, y con 1 si falló |
 | `pruebas/probar-pasos.ps1` | Prueba los pasos, los módulos común y de detección, y un plan dentro del motor del núcleo; no instala nada y escribe solo en una carpeta temporal |
+| `pruebas/probar-seleccion.ps1` | Prueba «Qué necesitas» con equipos simulados, uno vacío entre ellos: propuesta, lo que se hará, bloqueos y plan; y el estado de los comandos de cada aplicación y el PATH de cada paso |
 | `pruebas/probar-guias.ps1` | Prueba la conversión de Markdown con una muestra y con todos los `.md` del kit, el dibujo de cada guía, la búsqueda y los enlaces |
 | `pruebas/probar-aplicaciones.ps1` | Prueba el catálogo, la instalación de aplicaciones sin instalar nada, los accesos en una carpeta temporal (incluido que el «Actualizar accesos.cmd» generado funcione) y los planes que los incluyen |
 | `pruebas/probar-mantenimiento.ps1` | Prueba el mantenimiento con repositorios Git y carpetas temporales, una configuración global de Git propia y una carpeta de datos propia: no toca nada del usuario |
@@ -45,7 +46,7 @@ Al abrir revisa el equipo y detecta las aplicaciones; muestra qué se instalarí
 | `01-git` | Instala Git con `winget` si falta, y solo con `-Confirmado` |
 | `01b-servicio-remoto` | Instala GitHub CLI o GitLab CLI según `-Servicio` (`ninguno`, `github` o `gitlab`) |
 | `02-python` | Si no hay un Python 3.9 o posterior que responda, lo instala con el gestor oficial, solo con `-Confirmado` |
-| `03-detectar-aplicaciones` | Detecta Claude Code, ChatGPT Codex y OpenCode; con `-RutaResultado` deja lo detectado en un JSON |
+| `03-detectar-aplicaciones` | Detecta Claude Code, ChatGPT Codex y OpenCode y el estado de los comandos del kit en cada una; con `-RutaResultado` deja lo detectado en un JSON |
 | `03b-instalar-aplicaciones` | Instala, solo con `-Confirmado`, las aplicaciones marcadas que falten y tengan un método oficial: Claude Code (`Anthropic.ClaudeCode`) y ChatGPT para escritorio, con Codex (Microsoft Store, `9PLM9XGG6VKS`). OpenCode y VS Code se instalan a mano: el paso dice cómo |
 | `04-instalar-comandos` | Llama a `instalar.py` por cada aplicación de `-Aplicaciones` |
 | `05-verificacion-final` | Comprueba la marca, la versión, la copia del kit a la que apunta y las rutas de cada comando instalado |
@@ -69,7 +70,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File probar-ventana.ps1
 pwsh -NoProfile -File probar-ventana.ps1
 ```
 
-Las suites de mantenimiento, de aplicaciones y de guías se corren igual, con `probar-mantenimiento.ps1`, `probar-aplicaciones.ps1` y `probar-guias.ps1`.
+Las suites de mantenimiento, de aplicaciones, de guías y de «Qué necesitas» se corren igual, con `probar-mantenimiento.ps1`, `probar-aplicaciones.ps1`, `probar-guias.ps1` y `probar-seleccion.ps1`. Para un equipo realmente limpio, la guía explica cómo usar Windows Sandbox.
 
 El analizador estático, con la configuración de esta carpeta:
 

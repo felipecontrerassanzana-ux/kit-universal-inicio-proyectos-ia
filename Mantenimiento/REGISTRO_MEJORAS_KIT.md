@@ -1002,6 +1002,14 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-081 — instalador, «Qué necesitas» con el porqué y el estado de los comandos · 2026-10-25
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La ventana marcaba las aplicaciones detectadas y no las que necesitan comandos: ofrecía instalar en Claude Code, que los tenía al día, sin distinguir a Codex, que no tenía ninguno. En un equipo vacío listaba qué instalar, pero no por qué ni qué es indispensable; con una sola casilla para todo; y dejaba terminar sin ninguna aplicación de IA | Diseño del instalador, secciones 5 y 6; manual, «Requisitos» | La detección decía qué hay, pero no se comparaba con lo que falta ni con lo que pide el kit | «Qué necesitas» en cuatro niveles (aplicación de IA, necesaria; Python, necesario para los comandos; Git, recomendado; opcional), cada uno con su porqué y casillas propias; el paso 03 trae el estado de los comandos de cada aplicación; se propone solo lo que falta; Codex y OpenCode van en una línea porque comparten carpeta; Instalar queda inactivo con la razón a la vista si no hay aplicación de IA, si hay comandos sin Python o si no hay nada que hacer; el plan lleva solo los pasos que hacen algo; `core.quotepath` es una opción aparte del paso 01; cada paso relee el PATH, para ver lo que instaló el anterior; Mantenimiento actúa sobre las aplicaciones del equipo; la guía explica todo y cómo probar en Windows Sandbox | `modulos/plan.ps1`, `modulos/mantenimiento.ps1`, `modulos/comun.ps1`, pasos 01 y 03, ventana, suites, guía, README, diseño |
+
+Por indicación de Felipe, que vio el instalador ofrecer comandos que ya tenía y preguntó cómo se comporta en un equipo sin nada. Fuentes: la documentación de Microsoft sobre Windows Sandbox, consultada el 2026-10-25. Comprobación: seis suites en Windows PowerShell 5.1 y en PowerShell 7 (selección 9/9 con un equipo vacío simulado, ventana 8/8, aplicaciones 7/7, pasos 18/18, mantenimiento 16/16, guías 7/7); PSScriptAnalyzer sin hallazgos; la ventana abierta en este equipo muestra Claude Code desmarcado con sus comandos al día, Codex y OpenCode marcados con los nueve faltantes en una sola línea, y el botón inactivo hasta aceptar. Después de las pruebas no cambiaron la configuración de Git ni las carpetas de comandos del usuario. Límites: la instalación de verdad en un equipo vacío no se hizo; que el paso 04 encuentre el Python recién instalado en la misma ejecución está razonado (registro PEP 514 y `pymanager list`), no observado; los clics de la ventana siguen para la prueba real.
+
 ## MK-080 — guía del instalador para personas y casilla de Git · 2026-10-24
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

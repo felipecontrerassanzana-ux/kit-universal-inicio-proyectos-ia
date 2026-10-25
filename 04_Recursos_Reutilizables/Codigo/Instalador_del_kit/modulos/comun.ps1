@@ -38,11 +38,21 @@ function Separar-Lista {
 }
 
 function Actualizar-RutaDeSesion {
-    # Una sesion abierta no ve el PATH que cambia un instalador: se vuelve a leer del registro.
+    # Un proceso no ve el PATH que cambia un instalador después de que arrancó: se vuelve a leer del registro.
+    # Se suma a lo que el proceso ya tenía, sin quitarle nada, para no perder rutas que agregó quien lo lanzó.
     $maquina = [Environment]::GetEnvironmentVariable("Path", "Machine")
     $usuario = [Environment]::GetEnvironmentVariable("Path", "User")
-    $env:Path = (@($maquina, $usuario) | Where-Object { $_ }) -join ";"
+    $todas = [System.Collections.Generic.List[string]]::new()
+    foreach ($parte in (@($env:Path, $maquina, $usuario) -join ";") -split ";") {
+        $limpia = $parte.Trim()
+        if ($limpia -and -not ($todas | Where-Object { $_ -ieq $limpia })) { $todas.Add($limpia) }
+    }
+    $env:Path = $todas -join ";"
 }
+
+# Cada paso corre en un proceso nuevo, pero hereda el PATH del motor, que arrancó antes de instalar Git o Python.
+# Leerlo de nuevo al cargar este módulo deja visible lo que instaló un paso anterior de la misma ejecución.
+Actualizar-RutaDeSesion
 
 function Buscar-Comando {
     param([Parameter(Mandatory = $true)][string]$Nombre)

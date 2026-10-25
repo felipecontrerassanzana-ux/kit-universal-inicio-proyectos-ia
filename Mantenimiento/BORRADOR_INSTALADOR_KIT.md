@@ -67,7 +67,7 @@ Los pasos 01 y 02 nunca instalan sin confirmación. Antes de aceptar los términ
 
 | Pestaña | Qué muestra |
 |---|---|
-| Inicio | Resumen del equipo, aplicaciones detectadas, qué falta y un botón para instalar |
+| Inicio | Resumen del equipo, aplicaciones detectadas, qué falta y un botón para instalar. Desde el 2026-10-25 (MK-081), «Qué necesitas» en cuatro niveles con el porqué de cada uno, casillas por cosa, el estado de los comandos de cada aplicación y lo que impide instalar, con su razón |
 | Progreso | Cada paso con su estado y el tiempo transcurrido |
 | Consola | La salida de los pasos, con los secretos ocultos |
 | Resumen | Qué se hizo, qué se omitió y qué quedó pendiente, con opción de guardarlo |

@@ -89,37 +89,51 @@
             <TextBox x:Name="TextoEquipo" Height="178" Margin="0,4,0,6" FontFamily="Consolas"/>
             <TextBlock x:Name="TextoAvisos" Foreground="#E5C07B" Margin="0,0,0,12"/>
 
-            <TextBlock FontWeight="SemiBold" Text="Aplicaciones donde instalar los comandos"/>
-            <TextBlock Foreground="{StaticResource TextoSuave}" Text="Vienen marcadas las que se detectaron. Puedes cambiarlas."/>
-            <CheckBox x:Name="ChkClaude" Content="Claude Code"/>
-            <CheckBox x:Name="ChkCodex" Content="ChatGPT Codex"/>
-            <CheckBox x:Name="ChkOpencode" Content="OpenCode"/>
-            <TextBlock x:Name="TextoDeteccion" Foreground="{StaticResource TextoSuave}" Margin="0,2,0,12"/>
+            <TextBlock FontSize="15" FontWeight="SemiBold" Margin="0,4,0,2" Text="Qué necesitas"/>
+            <TextBlock Foreground="{StaticResource TextoSuave}" Margin="0,0,0,10" Text="Viene marcado lo que falta y conviene; lo que ya está no se vuelve a instalar. Puedes cambiarlo: abajo se resume lo que se hará."/>
 
-            <StackPanel x:Name="PanelFaltan" Margin="0,0,0,12">
-              <TextBlock FontWeight="SemiBold" Text="Aplicaciones que faltan"/>
-              <TextBlock Foreground="{StaticResource TextoSuave}" Text="Solo se ofrecen las que tienen un instalador documentado por su fabricante. La cuenta de cada una la pones tú, dentro de la aplicación."/>
-              <CheckBox x:Name="ChkInstClaude" Content="Instalar Claude Code (winget, paquete Anthropic.ClaudeCode)"/>
-              <CheckBox x:Name="ChkInstCodex" Content="Instalar ChatGPT para escritorio, con Codex (Microsoft Store)"/>
-              <TextBlock x:Name="TextoManual" Foreground="{StaticResource TextoSuave}" Margin="0,4,0,0"/>
+            <TextBlock FontWeight="SemiBold" Text="1. Una aplicación de IA · necesaria"/>
+            <TextBlock Foreground="{StaticResource TextoSuave}" Text="Es con quien trabajas cada proyecto. Basta una, y cada una pide su propia cuenta. Los comandos del kit (/kit-iniciar, /kit-retomar y los demás) se ponen en cada aplicación por separado."/>
+            <StackPanel Margin="10,6,0,4">
+              <TextBlock x:Name="TextoAppClaude"/>
+              <CheckBox x:Name="ChkInstClaude" Margin="16,2,0,2" Content="Instalarla (winget, paquete Anthropic.ClaudeCode)"/>
+              <CheckBox x:Name="ChkClaude" Margin="16,2,0,8" Content="Poner los comandos del kit"/>
+              <TextBlock x:Name="TextoAppCodex"/>
+              <CheckBox x:Name="ChkInstCodex" Margin="16,2,0,2" Content="Instalarla (ChatGPT para escritorio, con Codex, de Microsoft Store)"/>
+              <CheckBox x:Name="ChkCodex" Margin="16,2,0,8" Content="Poner los comandos del kit"/>
+              <TextBlock x:Name="TextoAppOpencode"/>
+              <TextBlock x:Name="TextoManual" Foreground="{StaticResource TextoSuave}" Margin="16,2,0,2"/>
+              <CheckBox x:Name="ChkOpencode" Margin="16,2,0,8" Content="Poner los comandos del kit"/>
             </StackPanel>
 
-            <TextBlock FontWeight="SemiBold" Text="Accesos de los proyectos en el escritorio"/>
-            <CheckBox x:Name="ChkAccesos" Content="Crear la carpeta «Proyectos IA» en el escritorio, con un acceso de VS Code por proyecto"/>
-            <TextBlock Foreground="{StaticResource TextoSuave}" Text="Carpetas que contienen los proyectos, separadas por punto y coma:"/>
-            <TextBox x:Name="TxtRaices" IsReadOnly="False" TextWrapping="NoWrap" Margin="0,2,0,4"/>
-            <TextBlock Foreground="{StaticResource TextoSuave}" Text="Carpetas que no son proyectos, separadas por coma (admite *):"/>
-            <TextBox x:Name="TxtExcluir" IsReadOnly="False" TextWrapping="NoWrap" Margin="0,2,0,12"/>
+            <TextBlock FontWeight="SemiBold" Margin="0,6,0,0" Text="2. Python · necesario para los comandos del kit"/>
+            <TextBlock Foreground="{StaticResource TextoSuave}" Text="Los comandos se instalan con él, y las herramientas de inventario, redacción y PDF lo usan. Sin Python el kit funciona con pedidos en tus palabras, pero sin comandos."/>
+            <TextBlock x:Name="TextoPython" Margin="10,4,0,0"/>
+            <CheckBox x:Name="ChkPython" Margin="26,2,0,8" Content="Instalar Python con su gestor oficial (winget, paquete Python.PythonInstallManager)"/>
 
-            <TextBlock FontWeight="SemiBold" Text="¿Respaldas tus proyectos en un servicio remoto?"/>
-            <ComboBox x:Name="CmbServicio" Width="260" HorizontalAlignment="Left" Margin="0,4,0,12" SelectedIndex="0">
+            <TextBlock FontWeight="SemiBold" Margin="0,6,0,0" Text="3. Git · recomendado"/>
+            <TextBlock Foreground="{StaticResource TextoSuave}" Text="Guarda cada versión de los archivos de tus proyectos y permite volver atrás. Funciona en tu equipo, sin cuenta ni internet."/>
+            <TextBlock x:Name="TextoGit" Margin="10,4,0,0"/>
+            <CheckBox x:Name="ChkGit" Margin="26,2,0,2" Content="Instalar Git (winget, paquete Git.Git; Windows puede pedir permiso de administrador)"/>
+            <CheckBox x:Name="ChkQuotepath" Margin="26,2,0,8" Content="Fijar core.quotepath en false, para que Git muestre bien los nombres con tildes"/>
+
+            <TextBlock FontWeight="SemiBold" Margin="0,6,0,0" Text="4. Opcional"/>
+            <TextBlock Margin="10,4,0,0" Text="Servicio remoto: solo si respaldas tus proyectos en GitHub o GitLab. Se instala su herramienta; la sesión la inicias tú."/>
+            <ComboBox x:Name="CmbServicio" Width="260" HorizontalAlignment="Left" Margin="26,4,0,10" SelectedIndex="0">
               <ComboBoxItem Content="Ninguno" Tag="ninguno"/>
               <ComboBoxItem Content="GitHub" Tag="github"/>
               <ComboBoxItem Content="GitLab" Tag="gitlab"/>
             </ComboBox>
+            <CheckBox x:Name="ChkAccesos" Margin="10,2,0,0" Content="Crear la carpeta «Proyectos IA» en el escritorio, con un acceso de VS Code por proyecto"/>
+            <TextBlock x:Name="TextoVscode" Foreground="#E5C07B" Margin="26,0,0,2"/>
+            <TextBlock Foreground="{StaticResource TextoSuave}" Margin="26,0,0,0" Text="Carpetas que contienen los proyectos, separadas por punto y coma:"/>
+            <TextBox x:Name="TxtRaices" IsReadOnly="False" TextWrapping="NoWrap" Margin="26,2,0,4"/>
+            <TextBlock Foreground="{StaticResource TextoSuave}" Margin="26,0,0,0" Text="Carpetas que no son proyectos, separadas por coma (admite *):"/>
+            <TextBox x:Name="TxtExcluir" IsReadOnly="False" TextWrapping="NoWrap" Margin="26,2,0,12"/>
 
-            <TextBlock FontWeight="SemiBold" Text="Qué se instalará"/>
-            <TextBox x:Name="TextoPendientes" Height="80" Margin="0,4,0,6"/>
+            <TextBlock FontWeight="SemiBold" Text="Qué se hará"/>
+            <TextBox x:Name="TextoPendientes" Height="100" Margin="0,4,0,4"/>
+            <TextBlock x:Name="TextoBloqueo" Foreground="#E5C07B" Margin="0,0,0,6"/>
             <CheckBox x:Name="ChkAcepto" Content="Acepto que se haga lo anterior, incluidos los términos de los paquetes y orígenes de winget."/>
             <TextBlock x:Name="TextoAcuerdos" Foreground="{StaticResource TextoSuave}" Margin="20,0,0,12" Text="winget pide aceptar los acuerdos de cada paquete y de su origen; al marcar la casilla los aceptas tú, y el instalador los acepta en tu nombre al instalar."/>
 
@@ -196,7 +210,7 @@
       <TabItem x:Name="TabMantenimiento" Header="Mantenimiento">
         <DockPanel Margin="12">
           <StackPanel DockPanel.Dock="Top">
-            <TextBlock x:Name="TextoAvisoMant" Foreground="{StaticResource TextoSuave}" Margin="0,0,0,8" Text="Las acciones sobre comandos se aplican a las aplicaciones marcadas en Inicio."/>
+            <TextBlock x:Name="TextoAvisoMant" Foreground="{StaticResource TextoSuave}" Margin="0,0,0,8" Text="Las acciones sobre comandos se aplican a las aplicaciones instaladas en el equipo y a las que ya tienen comandos del kit."/>
             <WrapPanel Margin="0,0,0,6">
               <Button x:Name="BtnVersiones" Content="Ver versiones"/>
               <Button x:Name="BtnReinstalar" Content="Reinstalar los comandos"/>

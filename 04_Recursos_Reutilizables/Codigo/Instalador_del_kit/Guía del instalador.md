@@ -11,15 +11,22 @@ Lo abres tú, con doble clic en `Instalador del kit.cmd`, que está en la carpet
 ## La primera vez en un equipo
 
 1. Abre `Instalador del kit.cmd`. Si algo falta o falla, lo dice en una consola negra antes de abrir el instalador.
-2. Espera unos segundos mientras revisa el equipo. El resultado aparece en el cuadro «Equipo», en la pestaña Inicio.
-3. Lee los avisos en amarillo, debajo del cuadro. Más abajo se explica cada uno.
-4. Marca las aplicaciones donde quieres los comandos. Vienen marcadas las que encontró.
-5. Si falta una aplicación que el instalador sabe instalar, aparece «Aplicaciones que faltan» y puedes marcarla. Para las que no sabe instalar, como OpenCode y VS Code, te dice cómo hacerlo a mano.
-6. Si quieres accesos directos a tus proyectos en el escritorio, marca esa casilla. Indica la carpeta que los contiene y, si hace falta, las subcarpetas que no son proyectos.
-7. Elige si respaldas tus proyectos en GitHub, en GitLab o en ninguno. Según eso se ofrece la herramienta del servicio.
-8. Mira el cuadro «Qué se instalará»: es la lista exacta. Si hay algo en ella, aparece una casilla de aceptación; sin marcarla, el botón Instalar no se activa.
-9. Pulsa Instalar y sigue el avance en Progreso. Al terminar se abre Resumen, que cuenta qué se hizo y qué ya estaba. Puedes guardarlo.
-10. Falta tu parte: iniciar sesión en cada aplicación, dentro de ella, y en el servicio remoto si lo elegiste. El instalador no pide ni guarda cuentas ni claves.
+2. Espera unos segundos mientras revisa el equipo. El resultado aparece en el cuadro «Equipo», en la pestaña Inicio, y debajo los avisos en amarillo, que se explican más abajo.
+3. Revisa «Qué necesitas». Viene marcado lo que falta y conviene; lo que ya está no se vuelve a instalar. Tiene cuatro partes, de lo indispensable a lo opcional:
+
+   | Parte | Por qué |
+   |---|---|
+   | Una aplicación de IA, necesaria | Es con quien trabajas cada proyecto. Basta una. Cada aplicación muestra si está instalada, qué cuenta pide y en qué estado están sus comandos: al día, faltan, atrasados o apuntando a otra copia del kit |
+   | Python, necesario para los comandos | Con él se instalan los comandos del kit, y lo usan sus herramientas. Sin Python el kit funciona con pedidos en tus palabras, pero sin comandos |
+   | Git, recomendado | Guarda cada versión de tus proyectos y permite volver atrás, sin cuenta ni internet. También ofrece ajustar `core.quotepath`, para que Git muestre bien las tildes |
+   | Opcional | La herramienta de GitHub o GitLab, si respaldas ahí tus proyectos, y los accesos de tus proyectos en el escritorio |
+
+   La aplicación de IA no viene elegida: la eliges tú. Si falta una que el instalador sabe instalar (Claude Code o ChatGPT con Codex), aparece «Instalarla». OpenCode y VS Code se instalan a mano, y el instalador dice cómo.
+4. Mira «Qué se hará»: es la lista exacta de lo que pasará con lo marcado. Si algo impide instalar, aparece debajo en amarillo con su razón; por ejemplo, que falta elegir una aplicación de IA, o que marcaste comandos sin Python.
+5. Marca la casilla de aceptación. Sin ella, el botón Instalar no se activa.
+6. Pulsa Instalar y sigue el avance en Progreso. Al terminar se abre Resumen, que cuenta qué se hizo y qué ya estaba. Puedes guardarlo.
+7. Falta tu parte: iniciar sesión en cada aplicación, dentro de ella, y en el servicio remoto si lo elegiste. El instalador no pide ni guarda cuentas ni claves.
+8. Pulsa «Volver a revisar el equipo» para ver cómo quedó.
 
 ## Las pestañas
 
@@ -36,7 +43,7 @@ Lo abres tú, con doble clic en `Instalador del kit.cmd`, que está en la carpet
 
 | Acción | Cómo se confirma |
 |---|---|
-| Instalar programas o fijar la configuración de Git | La casilla de aceptación de Inicio |
+| Todo lo de «Qué se hará» en Inicio | La casilla de aceptación |
 | Retirar comandos obsoletos | Una pregunta antes de empezar |
 | Desinstalar los comandos | Una pregunta antes de empezar |
 | Actualizar el kit | Una pregunta antes de empezar |
@@ -51,7 +58,7 @@ Revisar el equipo, ver versiones, ver los cambios del kit, exportar el diagnóst
 | «El kit tiene… cambios sin confirmar» | Hay archivos del kit modificados. Si no sabes por qué, no lo uses en un proyecto hasta aclararlo |
 | «La copia del kit va… detrás del remoto» | Hay una versión más nueva. En Mantenimiento: Ver cambios del kit y después Actualizar el kit |
 | «Git no tiene identidad» | Sin nombre y correo no se pueden hacer commits. Fíjalos con `git config`, para todos tus proyectos o para uno solo |
-| «core.quotepath no está en false» | Git escribe mal las tildes de los nombres de archivo. Aparece en «Qué se instalará» y se corrige al aceptar |
+| «core.quotepath no está en false» | Git escribe mal las tildes de los nombres de archivo. Viene marcado en «Qué necesitas» y se corrige al aceptar |
 | «El modelo predeterminado de Claude Code es… opus» | Toda sesión nueva empieza con el modelo más capaz, también para tareas simples, y gasta más. Se cambia dentro de Claude Code, con `/model sonnet` |
 
 ## Cuando algo cambia
@@ -62,7 +69,7 @@ Revisar el equipo, ver versiones, ver los cambios del kit, exportar el diagnóst
 - **Quieres quitar los comandos.** Mantenimiento, Desinstalar los comandos. Solo retira los que instaló este kit y deja intactos los de otras personas.
 - **Algo falló y quieres pedir ayuda.** Abre Consola para ver qué pasó y usa Exportar diagnóstico. El archivo queda en la carpeta de registros, con las claves ocultas y sin tu nombre ni tu correo. Léelo antes de compartirlo.
 
-Las acciones de comandos de Mantenimiento se aplican a las aplicaciones que dejaste marcadas en Inicio.
+En Mantenimiento, lo que toca comandos se aplica a las aplicaciones instaladas y a las que ya los tienen.
 
 ## Qué no hace
 
@@ -71,6 +78,16 @@ Las acciones de comandos de Mantenimiento se aplican a las aplicaciones que deja
 - No instala OpenCode ni VS Code. Dice cómo, porque sus fabricantes no ofrecen una instalación que el instalador pueda comprobar.
 - No desinstala Git, Python ni las herramientas del servicio remoto. En Mantenimiento, «Instalado por este instalador» muestra qué puso, para que sepas qué retirar a mano.
 - No mueve proyectos a otro equipo.
+
+## Probarlo en un equipo limpio
+
+Para verlo en un equipo sin nada, sin tocar el tuyo, sirve Windows Sandbox. Es un sistema limpio y desechable que corre en una ventana y se borra entero al cerrarla. Viene con Windows 10 y 11 en las ediciones Pro, Enterprise y Education, no en Home.
+
+1. En el buscador de Windows, abre «Activar o desactivar las características de Windows», marca **Windows Sandbox**, acepta y reinicia si lo pide. Necesita la virtualización activada en el equipo.
+2. Abre Windows Sandbox desde el menú Inicio.
+3. Copia la carpeta del kit dentro de su ventana y abre `Instalador del kit.cmd` desde ahí.
+
+Según Microsoft, desde Windows 11 24H2 el Sandbox no trae las aplicaciones de la tienda, así que probablemente tampoco traiga `winget`. Si dice que falta, la prueba sirve igual. Muestra un equipo donde primero hay que conseguir `winget`, que viene con «Instalador de aplicación» de Microsoft Store, o poner Git y Python a mano.
 
 ## Dónde deja sus archivos
 

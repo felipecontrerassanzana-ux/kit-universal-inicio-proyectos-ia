@@ -12,6 +12,10 @@ Qué hace un proyecto que la adopta. Nada obligatorio; se toma en la siguiente a
 
 Cómo se comprobó y límites. Enlaces locales; ninguna sección enlazaba el título que cambió. Decisión DK-024. Autoría: Claude, por indicación humana.
 
+## 2026-10-25 — MK-081 · instalador, «Qué necesitas» con el porqué y el estado de los comandos, sin cambio metodológico
+
+Detalle en el [registro de mejoras, MK-081](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-081--instalador-qué-necesitas-con-el-porqué-y-el-estado-de-los-comandos--2026-10-25).
+
 ## 2026-10-24 — MK-080 · guía del instalador para personas y casilla de Git, sin cambio metodológico
 
 Detalle en el [registro de mejoras, MK-080](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-080--guía-del-instalador-para-personas-y-casilla-de-git--2026-10-24).

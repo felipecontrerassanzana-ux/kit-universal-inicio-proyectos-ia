@@ -3,7 +3,7 @@
   Paso 01. Instala Git con winget si falta. Nunca instala sin -Confirmado.
 #>
 [CmdletBinding()]
-param([switch]$Confirmado, [switch]$Simular, [string]$CarpetaDatos = "", [string]$KitRaiz = "")
+param([switch]$Confirmado, [switch]$Simular, [string]$CarpetaDatos = "", [string]$KitRaiz = "", [switch]$FijarQuotepath)
 $ErrorActionPreference = "Stop"
 . (Join-Path $PSScriptRoot "..\modulos\comun.ps1")
 . (Join-Path $PSScriptRoot "..\modulos\mantenimiento.ps1")
@@ -20,10 +20,10 @@ if (-not $configuracion.nombre -or -not $configuracion.correo) {
 }
 if ($configuracion.quotepath -eq "false") {
     Write-Host "OK: core.quotepath ya está en false."
-} elseif ($Confirmado) {
+} elseif ($Confirmado -and $FijarQuotepath) {
     & (Buscar-Comando "git") config --global core.quotepath false
     Write-Host "Correcto: core.quotepath quedó en false, para que los nombres con tildes se vean bien en Git."
 } else {
-    Write-Host "AVISO: core.quotepath no está en false; se fija al instalar con la confirmación."
+    Write-Host "AVISO: core.quotepath no está en false; se fija marcándolo en la ventana y aceptando."
 }
 exit 0

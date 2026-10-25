@@ -133,11 +133,13 @@ try {
         $sin = Ejecutar-Paso "01-git.ps1" @("-CarpetaDatos", $datosPrueba, "-KitRaiz", $temporal)
         Exigir ($sin.codigo -eq 0 -and $sin.texto -match "identidad" -and $sin.texto -match "core.quotepath") "Sin confirmar y sin identidad debía avisar de ambas cosas: $($sin.texto)"
         Exigir ((Get-Content -LiteralPath $env:GIT_CONFIG_GLOBAL -Raw) -notmatch "quotepath") "Sin confirmación no debía escribir la configuración"
-        $con = Ejecutar-Paso "01-git.ps1" @("-Confirmado", "-CarpetaDatos", $datosPrueba, "-KitRaiz", $temporal)
+        $soloConfirmado = Ejecutar-Paso "01-git.ps1" @("-Confirmado", "-CarpetaDatos", $datosPrueba, "-KitRaiz", $temporal)
+        Exigir ($soloConfirmado.codigo -eq 0 -and (Obtener-ConfiguracionGit).quotepath -ne "false") "Sin -FijarQuotepath no debía tocar core.quotepath: $($soloConfirmado.texto)"
+        $con = Ejecutar-Paso "01-git.ps1" @("-Confirmado", "-FijarQuotepath", "-CarpetaDatos", $datosPrueba, "-KitRaiz", $temporal)
         Exigir ($con.codigo -eq 0) "El paso 01 confirmado falló: $($con.texto)"
         Exigir ((Obtener-ConfiguracionGit).quotepath -eq "false") "No fijó core.quotepath en false"
         Exigir ((Get-Content -LiteralPath $env:GIT_CONFIG_GLOBAL -Raw) -notmatch "name") "No debe escribir el nombre ni el correo de la persona"
-        $otraVez = Ejecutar-Paso "01-git.ps1" @("-Confirmado", "-CarpetaDatos", $datosPrueba, "-KitRaiz", $temporal)
+        $otraVez = Ejecutar-Paso "01-git.ps1" @("-Confirmado", "-FijarQuotepath", "-CarpetaDatos", $datosPrueba, "-KitRaiz", $temporal)
         Exigir ($otraVez.texto -match "ya está en false") "La segunda vez debía reconocer que ya estaba"
         Exigir (@(Leer-RegistroInstalacion $datosPrueba).Count -eq 0) "Con Git ya instalado no se instaló nada: el registro debe seguir vacío"
     }
