@@ -33,13 +33,25 @@ if (-not (Probar-KitValido -Raiz $KitRaiz)) { Write-Host "ERROR: el kit no está
 $Python = Obtener-RutaPython -Indicada $Python
 if (-not $Python) { Write-Host "ERROR: no hay un Python 3.9 o posterior que responda. Instálelo con el paso 02."; exit 1 }
 
+$versionPython = (& $Python --version 2>&1 | Select-Object -First 1)
+Write-Host ("Python: {0} ({1}). Kit: {2} (versión {3}). Aplicaciones: {4}." -f $versionPython, $Python, $KitRaiz, (Obtener-VersionKit -Raiz $KitRaiz), ($lista -join ", "))
+$carpetasUsadas = @{}
 $fallos = 0
 foreach ($aplicacion in $lista) {
     Write-Host "== $aplicacion =="
+    $carpetaPrevista = if ($Destino) { $Destino } else { Obtener-CarpetaComandos -Aplicacion $aplicacion }
+    $antes = if (Test-Path -LiteralPath $carpetaPrevista) { @(Get-ChildItem -LiteralPath $carpetaPrevista -Directory -Filter "kit-*" -ErrorAction SilentlyContinue).Count } else { 0 }
+    Write-Host "Carpeta de comandos: $carpetaPrevista (comandos del kit antes: $antes)."
+    if ($carpetasUsadas.ContainsKey($carpetaPrevista)) {
+        Write-Host "AVISO: $aplicacion comparte la carpeta con $($carpetasUsadas[$carpetaPrevista]). Se vuelve a escribir con los metadatos propios de $aplicacion; el resultado final es el de la última aplicación de la lista."
+    }
+    $carpetasUsadas[$carpetaPrevista] = $aplicacion
     $opciones = if ($Simular) { @("--simular") } else { @() }
     $codigo = Ejecutar-InstaladorComandos -Python $Python -KitRaiz $KitRaiz -Aplicacion $aplicacion -Opciones $opciones -Destino $Destino
     if ($codigo -ne 0) { Write-Host "ERROR: instalar.py terminó con código $codigo para $aplicacion."; $fallos++; continue }
     if (-not $Simular) {
+        $despues = if (Test-Path -LiteralPath $carpetaPrevista) { @(Get-ChildItem -LiteralPath $carpetaPrevista -Directory -Filter "kit-*" -ErrorAction SilentlyContinue).Count } else { 0 }
+        Write-Host "Comandos del kit en la carpeta después: $despues."
         $version = Obtener-VersionKit -Raiz $KitRaiz
         $carpeta = if ($Destino) { $Destino } else { Obtener-CarpetaComandos -Aplicacion $aplicacion }
         try { Registrar-Instalacion -Que "Comandos del kit para $aplicacion" -Via "instalar.py" -Detalle "versión $version en $carpeta" -CarpetaDatos $CarpetaDatos } catch { Write-Host "AVISO: no se pudo registrar la instalación: $($_.Exception.Message)" }

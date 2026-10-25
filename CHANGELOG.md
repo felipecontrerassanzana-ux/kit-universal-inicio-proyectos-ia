@@ -12,6 +12,10 @@ Qué hace un proyecto que la adopta. Nada obligatorio; se toma en la siguiente a
 
 Cómo se comprobó y límites. Enlaces locales; ninguna sección enlazaba el título que cambió. Decisión DK-024. Autoría: Claude, por indicación humana.
 
+## 2026-10-25 — MK-083 · instalador, logs completos y tres correcciones de la primera prueba real, sin cambio metodológico
+
+Detalle en el [registro de mejoras, MK-083](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-083--instalador-logs-completos-y-tres-correcciones-de-la-primera-prueba-real--2026-10-25).
+
 ## 2026-10-25 — MK-082 · instalador, Inicio compacto y ventana a la medida de la pantalla, sin cambio metodológico
 
 Detalle en el [registro de mejoras, MK-082](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-082--instalador-inicio-compacto-y-ventana-a-la-medida-de-la-pantalla--2026-10-25).

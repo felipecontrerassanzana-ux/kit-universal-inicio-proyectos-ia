@@ -1002,6 +1002,14 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-083 — instalador, logs completos y tres correcciones de la primera prueba real · 2026-10-25
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| En la primera prueba real de Felipe todo salió bien, pero los logs mostraron: tildes rotas en la salida del paso 04 (`Aplicaci├│n`); un paso 01 que cambió `core.quotepath` y el Resumen decía «ya estaba, omitido»; y logs pobres para evaluar el desempeño: sin entorno, sin parámetros, sin hora por línea, sin duración, escritos solo al terminar el paso | Diseño del instalador, sección 9 (registro) | El log se pensó como transcripción, no como evidencia | Motor: el log de cada paso lleva cabecera (inicio, entorno, script, parámetros), hora por línea, marca `[error]`, cierre con código, fin y duración, y se escribe línea a línea; los eventos traen entorno, plan, `duracionMs`, `lineas` y `flujo`. Paso 04: la salida de `instalar.py`, que ya es UTF-8, se lee como UTF-8 y se escribe con la codificación original de la consola (la causa era PowerShell leyéndola con la página 850), y el log dice el Python usado, la carpeta, cuántos comandos había antes y después y que Codex y OpenCode comparten carpeta. Paso 01: dice la versión de Git, la identidad vista, `core.quotepath` antes y después y cómo deshacerlo, y solo queda «omitido» si no cambió nada | `Nucleo_Recuperable_Windows/motor-instalacion.ps1` (huella y procedencia actualizadas), `modulos/mantenimiento.ps1`, `modulos/comun.ps1`, `pasos/01-git.ps1`, `pasos/04-instalar-comandos.ps1`, pruebas, README del instalador |
+
+Por indicación de Felipe, que pidió logs lo más completos posible porque son lo que permite evaluar el desempeño y lo que puede salir mal. Corrección de una apreciación mía del mismo día: Codex y OpenCode escriben en la misma carpeta, pero la segunda instalación no es trabajo repetido, porque `instalar.py` añade a los comandos los metadatos propios de OpenCode; por eso no se deduplica y el log lo explica. Comprobación: las seis suites del instalador y las cinco del núcleo, en Windows PowerShell 5.1 y en PowerShell 7 (las del núcleo, en 5.1), y PSScriptAnalyzer sin hallazgos; la prueba de las tildes falla sin la corrección y corre el motor en una consola nueva y oculta, como el instalador, porque en la consola de quien prueba no reproducía el defecto. Mi primer arreglo, con `PYTHONUTF8` o `-X utf8`, no era la causa: `instalar.py` ya fuerza UTF-8. Límite: no se vio un fallo real con el nuevo formato ni una instalación con `winget`, que sigue pendiente de equipo limpio.
+
 ## MK-082 — instalador, Inicio compacto y ventana a la medida de la pantalla · 2026-10-25
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

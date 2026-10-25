@@ -4,6 +4,10 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-10-25 · MK-083
+
+- Felipe hizo la primera prueba real del instalador: cuatro pasos, cero fallos. Los logs mostraron tildes rotas en el paso 04 y un paso 01 contado como omitido aunque cambió `core.quotepath`. Pidió logs lo más completos posible, porque permiten evaluar el desempeño y lo que puede salir mal. Se enriquecieron el motor y los pasos 01 y 04. Codex y OpenCode comparten carpeta pero no se deduplican: OpenCode agrega metadatos propios.
+
 ## 2026-10-25 · MK-082
 
 - Felipe encontró Inicio cargado de texto y pidió que la ventana se ajuste a la pantalla. Inicio pasó a filas con insignias y ayuda al pasar el mouse, lo opcional desplegable y una barra fija abajo; la ventana toma su tamaño del área útil de la pantalla.

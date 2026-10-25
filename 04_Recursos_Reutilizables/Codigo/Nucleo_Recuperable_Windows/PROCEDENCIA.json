@@ -6,7 +6,7 @@
     {
       "ruta": "motor-instalacion.ps1",
       "sha256Origen": "D5CF2C0616AB1A6E36234D9BA175E7BC1A0C18AB3ADCF45C6B52B347F57BBEA7",
-      "adaptacion": "Sin cambios funcionales; BOM y finales de linea normalizados"
+      "adaptacion": "BOM y finales de linea normalizados. 2026-10-25 (MK-083): log de cada paso completo (cabecera con entorno y parametros, hora por linea, duracion y codigo) escrito linea a linea, y entorno, duraciones y flujo de error en los eventos; el protocolo de eventos se conserva"
     },
     {
       "ruta": "exportar-diagnostico.ps1",

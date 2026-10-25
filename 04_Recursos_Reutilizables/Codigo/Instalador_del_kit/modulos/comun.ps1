@@ -72,11 +72,14 @@ function Instalar-ConWinget {
         [Parameter(Mandatory = $true)][string]$Comando,
         [switch]$Confirmado,
         [switch]$Simular,
-        [string]$CarpetaDatos = ""
+        [string]$CarpetaDatos = "",
+        [switch]$SinMarcaOmitido
     )
     $ruta = Buscar-Comando $Comando
     if ($ruta) {
-        Write-Host "OMITIDO: $Nombre ya está instalado ($ruta)."
+        # Con -SinMarcaOmitido el paso decide al final si hizo algo más; sin él, que ya esté instalado basta para omitirlo.
+        $marca = if ($SinMarcaOmitido) { "YA ESTABA" } else { "OMITIDO" }
+        Write-Host "${marca}: $Nombre ya está instalado ($ruta)."
         return 0
     }
     if ($Simular) {
