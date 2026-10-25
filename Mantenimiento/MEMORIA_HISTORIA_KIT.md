@@ -6,7 +6,7 @@ Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio 
 
 ## 2026-10-25 · MK-084
 
-- Felipe pidió definir cómo construir bien un instalador y poder pedir a otro chat que evalúe con esa definición el de su proyecto. Se revisaron en solo lectura el instalador del piloto de IA local y el lanzador de Phoenix Chapter Manager y se escribió el borrador de la guía (DK-028): tres niveles, criterios comprobables y catálogo de fallas. Se aplicará primero al instalador del piloto, en su sesión; el comando que la ejecuta espera esa validación.
+- Felipe pidió definir cómo construir bien un instalador y poder pedir a otro chat que evalúe con esa definición el de su proyecto. Se revisaron en solo lectura el instalador del piloto de IA local y el lanzador de Phoenix Chapter Manager y se escribió el borrador de la guía (DK-028): tres niveles, criterios comprobables y catálogo de fallas. Se aplicó el mismo día al instalador del piloto, en su sesión: lo clasificó en el nivel 3 con 11 hallazgos, y dejó seis correcciones a la guía y un hallazgo para el motor del kit (RK-40). El comando que la ejecuta espera la prueba real del instalador del kit y revisar Phoenix.
 
 ## 2026-10-25 · MK-083
 

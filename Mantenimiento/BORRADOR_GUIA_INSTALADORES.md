@@ -40,7 +40,7 @@ Cada criterio se puede comprobar. Columnas: nivel mínimo donde aplica (1, 2 o 3
 | E1 | Interfaz, motor, pasos y módulos están separados; la ventana no contiene lógica de instalación | 2 | Cada paso se puede ejecutar por consola, sin ventana, con sus parámetros |
 | E2 | Cada paso es un script que corre en su propio proceso | 2 | El motor lanza un proceso por paso; un `exit` dentro de un paso no cierra el motor |
 | E3 | Un paso es repetible: la segunda ejecución seguida no cambia nada y lo dice | 1 | Ejecutarlo dos veces y comparar el estado y la salida |
-| E4 | El resultado de un paso es su código de salida; «ya estaba» se declara con una marca en el texto, no con un código distinto | 2 | Leer un paso que no hace nada y ver código 0 con la marca |
+| E4 | El resultado de un paso es su código de salida. «Ya estaba» se declara de una de dos formas, y el resumen la entiende: una marca en el texto del paso, o un verificador independiente que lo comprueba después. Nunca con un código de salida distinto | 2 | Un paso que no hace nada termina con código 0 y el resumen lo cuenta como «ya estaba» |
 | E5 | El diagnóstico previo es de solo lectura: nada cambia hasta que la persona acepta | 1 | Revisar que los scripts del diagnóstico solo escriban en su carpeta de resultados |
 | E6 | Un solo punto de entrada público; cada acceso alternativo tiene una razón escrita | 2 | Contar los lanzadores de la raíz |
 | E7 | Cada dependencia entre pasos apunta a un paso que está en el plan | 2 | Armar planes de equipo vacío, parcial y completo; ninguno deja un paso esperando algo que nunca corre |
@@ -59,7 +59,7 @@ Cada criterio se puede comprobar. Columnas: nivel mínimo donde aplica (1, 2 o 3
 | P7 | Ningún paso espera una respuesta interactiva: lo que pide confirmación recibe el parámetro que la da, o el paso se declara manual | 2 | Ejecutar el paso con la entrada cerrada; no se cuelga |
 | P8 | Toda llamada a un programa externo comprueba su código de salida; los errores no terminantes de operaciones importantes se vuelven terminantes | 1 | Hacer fallar el programa externo y ver que el paso falla |
 | P9 | La salida de programas externos se lee y se vuelve a escribir con la misma codificación | 2 | Prueba con tildes, en el motor, lanzado en una consola nueva y oculta |
-| P10 | Los parámetros opcionales vacíos no se pasan a procesos hijos | 2 | Probar un paso con un parámetro vacío en 5.1 |
+| P10 | Los parámetros con valor vacío no se pasan a procesos hijos, y esto lo garantiza el motor y no solo quien arma el plan | 2 | Probar, a través del motor y en 5.1, un paso con un parámetro vacío seguido de otro con valor |
 | P11 | Para cada software de terceros se consultó la documentación oficial vigente y quedó anotado el método y el identificador oficial | 1 | Un enlace a la fuente por cada instalación; sin identificadores inventados |
 | P12 | Nada se instala sin aceptación expresa, y lo instalado queda en un registro | 1 | Ejecutar un paso de instalación sin confirmación: se niega |
 
@@ -85,8 +85,8 @@ Cada criterio se puede comprobar. Columnas: nivel mínimo donde aplica (1, 2 o 3
 | U1 | La ventana se abre a un tamaño proporcional al área útil de la pantalla, y se maximiza si la pantalla es más chica que el mínimo | 2 | Leer el tamaño de la ventana en dos resoluciones |
 | U2 | La primera pantalla se entiende sin leer párrafos: estado en etiquetas, una fila por cosa, y la explicación al pasar el mouse | 2 | Captura de la primera pantalla; ningún bloque de texto largo a la vista |
 | U3 | Antes de pedir aceptación, cada cosa a instalar dice qué es y para qué sirve | 2 | Leer la ayuda de cada fila |
-| U4 | Una barra siempre visible dice la lista exacta de lo que se hará y, si algo impide seguir, la razón | 2 | Marcar y desmarcar opciones y ver que la lista cambia |
-| U5 | Hay una aceptación explícita antes de cualquier cambio; el botón se activa solo si hay algo que hacer y nada bloquea | 2 | Estado del botón en cada combinación |
+| U4 | Antes de cualquier cambio, la persona ve la lista exacta de lo que se hará, calculada con lo que está marcado, y, si algo impide seguir, la razón. En una ventana, una barra siempre visible | 2 | Marcar y desmarcar opciones y ver que la lista cambia, sin pulsar nada |
+| U5 | El cambio solo empieza con una acción explícita sobre esa lista: una casilla de aceptación y un botón, o un botón cuyo texto nombra lo que hará y que se pulsa con la lista a la vista. El botón se activa solo si hay algo que hacer y nada bloquea | 2 | Estado del botón en cada combinación; ningún camino inicia cambios sin pasar por esa acción |
 | U6 | Lo que ya está bien no se ofrece; lo que falta viene marcado; lo opcional está plegado | 2 | Simular equipo completo y equipo vacío |
 | U7 | En un equipo limpio, el flujo dice qué falta, por qué y qué es obligatorio, recomendado u opcional | 2 | Simulación de equipo vacío y prueba en Windows Sandbox |
 | U8 | Lo que no se puede instalar solo explica cómo hacerlo a mano y permite volver a revisar | 2 | Elegir una aplicación que se instala a mano |
@@ -102,7 +102,7 @@ Cada criterio se puede comprobar. Columnas: nivel mínimo donde aplica (1, 2 o 3
 | ID | Criterio | Niv. | Cómo se comprueba |
 |---|---|---|---|
 | T1 | Hay pruebas automáticas por capa (módulos, pasos, planes, motor, ventana) y un solo comando las corre | 1 | Ejecutarlo |
-| T2 | Las pruebas aíslan el sistema (carpetas temporales, configuración de Git propia, claves de registro de prueba) y no instalan nada de verdad | 1 | Revisar que el equipo no cambió tras la regresión |
+| T2 | Las pruebas aíslan el sistema y no tocan el estado real del equipo: carpetas temporales, configuración de Git propia, claves de registro de prueba, y ningún manifiesto, estado o registro de propiedad en `%ProgramData%`, `%LOCALAPPDATA%` o el registro, ni tareas, servicios o reglas de cortafuegos reales | 1 | Leer las rutas que escriben las pruebas; o comparar `%ProgramData%`, `%LOCALAPPDATA%` y las tareas antes y después de la regresión |
 | T3 | Las pruebas del motor lo lanzan como lo hace el instalador: consola nueva y oculta, con la página de códigos del sistema | 2 | Leer cómo lanza el motor la prueba |
 | T4 | Cada defecto corregido tiene una prueba que falla con el código anterior | 1 | Reponer el código viejo y ver que la prueba falla |
 | T5 | La ventana se prueba abriéndola y leyendo sus controles con UI Automation; las capturas usan PrintWindow; nunca `SendKeys` ni teclas globales | 2 | Leer la prueba de la ventana |
@@ -203,24 +203,43 @@ Consolida el catálogo del piloto (P) y lo aprendido en el instalador del kit (K
 
 Esto es lo que haría el chat evaluador y, más adelante, el comando de RK-39.
 
-1. **Solo lectura.** No instala nada ni modifica el instalador. Puede ejecutar las pruebas que el proyecto ya tiene, en un entorno aislado.
+1. **Solo lectura.** No instala nada ni modifica el instalador. Antes de ejecutar las pruebas del proyecto comprueba el criterio T2 leyendo qué rutas escriben. Si no están aisladas, no las ejecuta sin que la persona lo autorice, y si las ejecuta dice qué cambiaron en el equipo. Una evaluación no debe ensuciar el estado real que el instalador usa para decidir qué es suyo.
 2. **Clasificar.** Decir qué nivel es hoy y qué nivel debería ser según las preguntas de la sección 2, con las respuestas a la vista.
 3. **Recorrer los criterios** de ese nivel y de los inferiores. Para cada uno, un veredicto: **cumple**, **no cumple**, **no aplica** o **no pude comprobarlo**, con evidencia (archivo y línea, o la salida de lo que se ejecutó). «No pude comprobarlo» no es lo mismo que «no cumple»: se dice por qué.
 4. **Priorizar.** Primero lo que puede dañar el equipo o esconder un fallo (P8, L6, L5, P7, T6), después lo que hace perder trabajo o tiempo, al final la experiencia de uso.
-5. **Informe en el proyecto evaluado**, no en el kit. Una tabla de veredictos, una lista de mejoras ordenada con su criterio, el esfuerzo estimado de cada una (chico, medio, grande) y lo que no se comprobó. Las mejoras se aplican en la sesión del proyecto, con sus reglas.
+5. **Informe.** Una tabla de veredictos con la evidencia de cada uno (archivo y línea, o la salida), una lista de mejoras ordenada con su criterio, el esfuerzo estimado de cada una (chico, medio, grande) y lo que no se comprobó. Se entrega en el chat; se guarda como archivo en el proyecto evaluado, nunca en el kit, solo si la persona lo autoriza. Las mejoras se aplican en la sesión del proyecto, con sus reglas.
 6. **No inventar.** Si un criterio no se puede comprobar con lo que hay, se dice cómo comprobarlo.
+
+**Qué se puede comprobar leyendo y qué exige ejecutar.** Se comprueban leyendo el código y los documentos: E1, E2, E4, E6 a E8, P1 a P3, P8, P10 a P12, L1, L2, L4, L5, L8, L10, U3, U8, U11, U13, U14, T1 a T3, T5, T6, T9, S2 a S4 y la mayoría de R. Exigen ejecutar algo o abrir la ventana: E3, P4 a P7, P9, L3, L6, L7, U1, U2, U6, U7, U9, T4, T8 y la prueba real de R1, R2, R3, R5, R6 y R9. Cuando el evaluador no pueda ejecutar, esos criterios quedan como «no pude comprobarlo», con lo que habría que hacer.
 
 ## 8. Lo que no sabemos
 
 - El instalador del kit todavía no se probó en un equipo limpio ni con una instalación real por `winget` o por el gestor de Python. Los criterios U7 y T8 se apoyan en simulación y en una prueba real en un equipo que ya tenía todo.
 - Los criterios salen de tres ejemplos: el del kit, el del piloto y el lanzador de Phoenix. Pueden faltar los de otros tipos de instalador.
 - Los criterios de experiencia de uso se redactaron para que se puedan comprobar, pero algunos (U12) dependen de la lectura de una persona.
-- No se leyeron aún la matriz de verificación de módulos del piloto ni su documento de desinstalación; los criterios R4 y R6 se basan en el diseño y en el código de los verificadores.
+- La matriz de verificación de módulos y el documento de desinstalación del piloto no los leí al escribir R4 y R6; esos criterios se basaron en el diseño y en el código de los verificadores. Quien evaluó el piloto indica que ambos documentos existen y respaldan esos criterios, sin que eso se haya contrastado aquí.
+- Los criterios de nivel 3 se probaron con un solo instalador, el del piloto. Los de nivel 1 (lanzador) todavía no se aplicaron a ninguno.
 - El piloto y el kit tienen cada uno su `motor-instalacion.ps1`, y ya no son iguales: el del kit recibió el contrato de logs de MK-083. Falta decidir cuál es la fuente y cómo viaja un cambio de una a otra.
 
 ## 9. Cuándo pasa a ser guía vigente
 
-1. Aplicarla al instalador del piloto, en la sesión de ese proyecto y sin cambiarlo: un chat evalúa y entrega el informe. Lo que le resulte confuso o imposible de comprobar se corrige en la guía.
+1. Aplicarla al instalador del piloto, en la sesión de ese proyecto y sin cambiarlo: un chat evalúa y entrega el informe. Lo que le resulte confuso o imposible de comprobar se corrige en la guía. **Hecho el 2026-10-25;** resultado y correcciones en la sección 10.
 2. La prueba real del instalador del kit en un equipo limpio, que alimenta U7 y T8.
 3. Hacer lo mismo con Phoenix Chapter Manager como caso de nivel 1.
 4. Con esas tres pasadas, mover la guía a `04_Recursos_Reutilizables/` **sin nombres de proyectos** (el kit es neutral: los ejemplos de esta versión se reemplazan por casos genéricos) y recién ahí crear el comando de RK-39.
+
+## 10. Primera validación: el instalador del piloto, 2026-10-25
+
+Un chat dentro del proyecto del piloto aplicó la guía a su instalador, sin cambiar nada. Lo clasificó en el nivel 3, que es el que debe tener, y entregó el informe en el chat, con 11 hallazgos priorizados, el veredicto y la evidencia de cada criterio, y una lista de lo que no pudo comprobar. El informe vive en ese proyecto; aquí queda solo lo que enseñó sobre la guía.
+
+**Lo que funcionó.** Clasificar el nivel con las cinco preguntas, recorrer los criterios con evidencia de archivo y línea, separar «no cumple» de «no pude comprobarlo», priorizar por riesgo y estimar el esfuerzo. Encontró defectos que el catálogo de fallas del piloto ya tenía anotados sin cerrar (el modo simulado que no valida y el monitor que escucha en todas las interfaces), y otros nuevos.
+
+**Lo que enseñó sobre la guía, y ya está corregido arriba.**
+- E4: el piloto decide «ya estaba» con un verificador y no con una marca en el texto; la guía acepta las dos formas.
+- T2: la evaluación misma ensució el estado real del equipo. La regresión del piloto escribe en el manifiesto de propiedad de `%ProgramData%`, el que el mantenimiento usa para decidir qué es suyo. T2 nombra ahora esas rutas, y el procedimiento de la sección 7 exige comprobar T2 leyendo antes de ejecutar pruebas.
+- U4 y U5: pedían una casilla, y lo que importa es que la persona vea la lista exacta antes de cambiar algo y confirme con una acción explícita. Se redactaron así.
+- P10: lo garantiza el motor, no solo quien arma el plan.
+- Informe: se entrega en el chat y se guarda como archivo solo si la persona lo autoriza.
+- Se agregó la lista de criterios que se comprueban leyendo y los que exigen ejecutar.
+
+**Lo que también aplica al instalador del kit.** La misma vara, vista desde aquí, deja en el motor del kit los dos defectos del motor del piloto: `-Simular` no comprueba que el script del paso exista (T6) y los parámetros con texto vacío pasan a los pasos (P10). El instalador del kit los esquiva porque sus planes descartan los valores vacíos, pero el defecto está en el motor, que es la fuente común. Queda anotado en el roadmap.
