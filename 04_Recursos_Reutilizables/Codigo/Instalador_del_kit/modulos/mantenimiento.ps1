@@ -246,8 +246,9 @@ function Ejecutar-InstaladorComandos {
     $codificacionAnterior = $null
     try { $codificacionAnterior = [Console]::OutputEncoding; [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch { $codificacionAnterior = $null }
     $lineas = @()
+    $interprete = $Python
     try {
-        $lineas = @(& $Python @argumentos 2>&1 | ForEach-Object { "{0}" -f $_ })
+        $lineas = @(Usar-StderrTolerante { & $interprete @argumentos 2>&1 | ForEach-Object { "{0}" -f $_ } })
         $codigo = $LASTEXITCODE
     } finally {
         if ($codificacionAnterior) { try { [Console]::OutputEncoding = $codificacionAnterior } catch { $null = $_ } }

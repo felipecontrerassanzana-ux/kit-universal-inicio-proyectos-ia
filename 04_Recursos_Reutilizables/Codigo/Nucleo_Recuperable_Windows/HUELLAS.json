@@ -12,7 +12,7 @@
     },
     {
       "ruta": "motor-instalacion.ps1",
-      "sha256": "C7E0B57504E62BE1B3362DF204BC1925890C660B3AA20A997D047AB291719A7B"
+      "sha256": "DF5EBE9AA107EB45266819F8C9A85E874568820514A3E81CFC4CA68DF8D2F6B2"
     },
     {
       "ruta": "modulos/clasificacion-diagnostico.ps1",

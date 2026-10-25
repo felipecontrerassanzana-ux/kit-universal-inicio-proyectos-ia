@@ -44,7 +44,7 @@ if (-not $gestor) {
 }
 
 Write-Host "Instalando el Python predeterminado con el gestor. Puede tardar unos minutos."
-& $gestor install default --yes 2>&1 | ForEach-Object { Write-Host ("{0}" -f $_) }
+Usar-StderrTolerante { & $gestor install default --yes 2>&1 | ForEach-Object { Write-Host ("{0}" -f $_) } }
 $codigoGestor = $LASTEXITCODE
 
 $python = Buscar-Python -Minima $minima

@@ -62,6 +62,7 @@ Cada criterio se puede comprobar. Columnas: nivel mínimo donde aplica (1, 2 o 3
 | P10 | Los parámetros con valor vacío no se pasan a procesos hijos, y esto lo garantiza el motor y no solo quien arma el plan | 2 | Probar, a través del motor y en 5.1, un paso con un parámetro vacío seguido de otro con valor |
 | P11 | Para cada software de terceros se consultó la documentación oficial vigente y quedó anotado el método y el identificador oficial | 1 | Un enlace a la fuente por cada instalación; sin identificadores inventados |
 | P12 | Nada se instala sin aceptación expresa, y lo instalado queda en un registro | 1 | Ejecutar un paso de instalación sin confirmación: se niega |
+| P13 | Lo que un programa o paso escribe por stderr es texto y no un fallo: si termina con código 0 cuenta como correcto, no se pierde el resto de su salida y las líneas quedan marcadas como error en el log. Aplica al motor y a cada llamada a un programa externo con `2>&1` | 1 | Un paso de prueba con `Write-Error` y otro con un programa externo que escribe por stderr, entre dos líneas normales, ejecutados por el motor en Windows PowerShell 5.1: terminan correctos y el log trae las tres partes |
 
 ### L. Registro y logs
 
@@ -93,7 +94,7 @@ Cada criterio se puede comprobar. Columnas: nivel mínimo donde aplica (1, 2 o 3
 | U9 | La ventana nunca queda en «No responde»; cerrar durante una operación crítica está controlado; una excepción libera los controles | 2 | Provocar una excepción y un cierre durante un paso |
 | U10 | El avance muestra el estado de cada paso y la salida en vivo; el resumen final cuenta lo que se hizo y lo que falta de la persona | 2 | Ejecutar un plan con un fallo |
 | U11 | Tema legible, tipografía del sistema, sin fuentes externas | 2 | Revisar la captura y el XAML |
-| U12 | El texto está en el idioma de la persona y sin jerga; los códigos y rutas van aparte | 2 | Lectura de la pantalla por alguien que no escribió el instalador |
+| U12 | El texto está en el idioma de la persona, en la variedad que ella usa (por ejemplo, sin voseo si trata de tú) y sin jerga; los códigos y rutas van aparte | 2 | Lectura de la pantalla por alguien que no escribió el instalador; búsqueda de formas de otra variedad (por ejemplo «Presioná») |
 | U13 | Todo mensaje que nombra un archivo, un botón o un comando nombra uno que existe | 1 | Buscar en el código cada nombre mencionado en un mensaje |
 | U14 | La ayuda y las guías están dentro de la herramienta, con búsqueda | 2 | Abrir la pestaña de guías y buscar una palabra |
 
@@ -163,6 +164,7 @@ Consolida el catálogo del piloto (P) y lo aprendido en el instalador del kit (K
 | Algo probado en PowerShell 7 falla vía `.bat` (P §2.9) | El lanzador usa 5.1 | P2 |
 | Tildes corruptas (P §2.10) | `.ps1` sin BOM en 5.1 | P1 |
 | Un paso espera una entrada que nadie dará (P §2.12) | `winget` o un asistente piden confirmar | P7 |
+| Un paso que termina con código 0 queda fallido y se pierde el resto de su salida (K y P, MK-086) | Con `ErrorActionPreference` en Stop, Windows PowerShell 5.1 convierte en excepción la primera línea que se escribe por stderr (`Write-Error`, avisos de `pip` o `winget`) | P13 |
 | Un token viaja en la línea de comandos y queda en el registro de eventos (P §2.13) | Se pasa como parámetro al instalar un servicio | L5 |
 | Un monitor publica sin autenticación en todas las interfaces (P §2.14) | Enlace a todas las direcciones | S4 |
 | `New-NetFirewallRule` falla con «Clase no válida» (P §2.16) | Proveedor CIM dañado | R4 (respaldo `netsh` y verificador honesto) |
@@ -241,5 +243,7 @@ Un chat dentro del proyecto del piloto aplicó la guía a su instalador, sin cam
 - P10: lo garantiza el motor, no solo quien arma el plan.
 - Informe: se entrega en el chat y se guarda como archivo solo si la persona lo autoriza.
 - Se agregó la lista de criterios que se comprueban leyendo y los que exigen ejecutar.
+- Tanda 2 del piloto (2026-10-25): al trabajar el log, halló que un paso que escribe por stderr cortaba la lectura del motor y quedaba fallido aunque terminara bien. Probado en el motor del kit, ocurría igual. Se agregó P13 y la entrada del catálogo (MK-086).
+- U12 pasó a nombrar la variedad del idioma: el piloto tiene textos con voseo en su ventana.
 
 **Lo que también aplica al instalador del kit.** La misma vara, vista desde aquí, deja en el motor del kit los dos defectos del motor del piloto: `-Simular` no comprueba que el script del paso exista (T6) y los parámetros con texto vacío pasan a los pasos (P10). El instalador del kit los esquiva porque sus planes descartan los valores vacíos, pero el defecto estaba en el motor, que es la fuente común. Se corrigió en el motor del kit (MK-085, RK-40), con una prueba para cada defecto que falla con el código anterior; el piloto lo corrige en su sesión.

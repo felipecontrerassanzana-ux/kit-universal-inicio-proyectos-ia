@@ -177,14 +177,23 @@ foreach ($paso in $plan) {
                 Emitir-Evento -Tipo "salida" -Id $id -Mensaje $avisoVacios
                 ("[{0}] {1}" -f (Get-Date).ToString("HH:mm:ss.fff"), $avisoVacios) | Out-File -LiteralPath $rutaLog -Encoding utf8 -Append
             }
-            & powershell.exe @argumentosProceso *>&1 | ForEach-Object {
-                $linea = Proteger-TextoSensible ("{0}" -f $_)
-                $esError = $_ -is [System.Management.Automation.ErrorRecord]
-                $salida.Add($linea)
-                Emitir-Evento -Tipo "salida" -Id $id -Mensaje $linea -Datos $(if ($esError) { @{ flujo = "error" } } else { @{} })
-                ("[{0}] {1}{2}" -f (Get-Date).ToString("HH:mm:ss.fff"), $(if ($esError) { "[error] " } else { "" }), $linea) | Out-File -LiteralPath $rutaLog -Encoding utf8 -Append
+            # Con ErrorActionPreference en Stop, Windows PowerShell 5.1 convierte la primera línea que el paso escribe por stderr
+            # en una excepción: se perdía el resto de la salida y un paso que terminaba bien quedaba fallido. El resultado del paso
+            # es su código de salida; stderr es solo texto, que se anota con la marca [error].
+            $preferenciaErrores = $ErrorActionPreference
+            $ErrorActionPreference = "Continue"
+            try {
+                & powershell.exe @argumentosProceso *>&1 | ForEach-Object {
+                    $linea = Proteger-TextoSensible ("{0}" -f $_)
+                    $esError = $_ -is [System.Management.Automation.ErrorRecord]
+                    $salida.Add($linea)
+                    Emitir-Evento -Tipo "salida" -Id $id -Mensaje $linea -Datos $(if ($esError) { @{ flujo = "error" } } else { @{} })
+                    ("[{0}] {1}{2}" -f (Get-Date).ToString("HH:mm:ss.fff"), $(if ($esError) { "[error] " } else { "" }), $linea) | Out-File -LiteralPath $rutaLog -Encoding utf8 -Append
+                }
+                $codigoSalida = $LASTEXITCODE
+            } finally {
+                $ErrorActionPreference = $preferenciaErrores
             }
-            $codigoSalida = $LASTEXITCODE
             if ($null -eq $codigoSalida) { $codigoSalida = 0 }
             try {
                 if ($registradorPropiedadDisponible) {

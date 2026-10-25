@@ -6,7 +6,7 @@
     {
       "ruta": "motor-instalacion.ps1",
       "sha256Origen": "D5CF2C0616AB1A6E36234D9BA175E7BC1A0C18AB3ADCF45C6B52B347F57BBEA7",
-      "adaptacion": "BOM y finales de linea normalizados. 2026-10-25 (MK-083): log de cada paso completo (cabecera con entorno y parametros, hora por linea, duracion y codigo) escrito linea a linea, y entorno, duraciones y flujo de error en los eventos; el protocolo de eventos se conserva. 2026-10-25 (MK-085): la simulacion exige que el script del paso exista y un parametro con valor vacio no se pasa al paso, con aviso en el log"
+      "adaptacion": "BOM y finales de linea normalizados. 2026-10-25 (MK-083): log de cada paso completo (cabecera con entorno y parametros, hora por linea, duracion y codigo) escrito linea a linea, y entorno, duraciones y flujo de error en los eventos; el protocolo de eventos se conserva. 2026-10-25 (MK-085): la simulacion exige que el script del paso exista y un parametro con valor vacio no se pasa al paso, con aviso en el log. 2026-10-25 (MK-086): la salida de un paso se lee con los errores no terminantes, de modo que stderr no corta la lectura ni cambia el resultado"
     },
     {
       "ruta": "exportar-diagnostico.ps1",

@@ -43,7 +43,7 @@ if (-not (Test-Path -LiteralPath $script -PathType Leaf)) { Write-Host "ERROR: f
 $parametros = @{ Raices = $listaRaices; Destino = $Destino; Editor = $editor }
 if ($listaExcluir.Count -gt 0) { $parametros.Excluir = $listaExcluir }
 if ($Simular) { $parametros.Simular = $true }
-& $script @parametros *>&1 | ForEach-Object { Write-Host ("{0}" -f $_) }
+Usar-StderrTolerante { & $script @parametros *>&1 | ForEach-Object { Write-Host ("{0}" -f $_) } }
 
 # Archivos de ayuda: los mismos comandos con las carpetas elegidas, para volver a usarlos sin el instalador.
 # chcp 65001 permite rutas con tildes; el archivo va en UTF-8 sin BOM, que cmd lee bien con esa página.

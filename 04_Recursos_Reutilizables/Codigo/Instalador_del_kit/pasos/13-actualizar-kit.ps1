@@ -25,10 +25,10 @@ if ($estado.atras -eq 0) { Write-Host "El kit ya está al día con el remoto."; 
 
 $git = Buscar-Comando "git"
 Write-Host "El remoto tiene $($estado.atras) commit(s) nuevos:"
-& $git -C $KitRaiz log --oneline --max-count=20 "HEAD..origin/$($estado.nombrePrincipal)" 2>&1 | ForEach-Object { Write-Host ("  {0}" -f $_) }
+Usar-StderrTolerante { & $git -C $KitRaiz log --oneline --max-count=20 "HEAD..origin/$($estado.nombrePrincipal)" 2>&1 | ForEach-Object { Write-Host ("  {0}" -f $_) } }
 if (-not $Confirmado) { Write-Host "VISTA PREVIA: no se cambió nada. Pulse «Actualizar el kit» para traerlos."; exit 0 }
 
-& $git -C $KitRaiz pull --ff-only --quiet origin $estado.nombrePrincipal 2>&1 | ForEach-Object { Write-Host ("{0}" -f $_) }
+Usar-StderrTolerante { & $git -C $KitRaiz pull --ff-only --quiet origin $estado.nombrePrincipal 2>&1 | ForEach-Object { Write-Host ("{0}" -f $_) } }
 if ($LASTEXITCODE -ne 0) { Write-Host "ERROR: git pull terminó con código $LASTEXITCODE. El kit no cambió."; exit 1 }
 Write-Host "Correcto: el kit está en la versión $(Obtener-VersionKit -Raiz $KitRaiz). Reinstale los comandos para que lleven la versión nueva."
 exit 0
