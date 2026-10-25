@@ -4,6 +4,10 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-10-25 · MK-082
+
+- Felipe encontró Inicio cargado de texto y pidió que la ventana se ajuste a la pantalla. Inicio pasó a filas con insignias y ayuda al pasar el mouse, lo opcional desplegable y una barra fija abajo; la ventana toma su tamaño del área útil de la pantalla.
+
 ## 2026-10-25 · MK-081
 
 - Felipe vio que el instalador ofrecía comandos que Claude Code ya tenía y preguntó qué pasa en un equipo sin nada. Inicio pasó a «Qué necesitas»: cuatro niveles con su porqué, casillas por cosa, estado de los comandos por aplicación y bloqueos con su razón. La prueba en un equipo limpio queda descrita con Windows Sandbox.

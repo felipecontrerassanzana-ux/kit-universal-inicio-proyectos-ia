@@ -48,12 +48,14 @@ $ventana = [Windows.Markup.XamlReader]::Load((New-Object System.Xml.XmlNodeReade
 
 $controlesEsperados = @(
     "Pestanas", "TabInicio", "TabProgreso", "TabConsola", "TabResumen", "TabGuias", "TabMantenimiento", "TextoEstado",
-    "TextoEquipo", "ChkClaude", "ChkCodex", "ChkOpencode", "CmbServicio", "TextoPendientes", "ChkAcepto",
+    "ChkClaude", "ChkCodex", "ChkOpencode", "CmbServicio", "TextoPendientes", "ChkAcepto",
     "BtnInstalar", "BtnDiagnosticar", "ListaPasos", "BtnDetener", "TextoConsola", "TextoResumen", "BtnGuardarResumen",
     "ListaGuias", "VisorGuia", "TextoGuiaActual", "BtnAbrirGuia", "TxtBuscarGuia", "BtnBuscarGuia", "TextoResultados", "ListaResultados", "TextoAcuerdos", "TextoAvisos", "TextoAvisoMant", "BtnVersiones", "BtnReinstalar", "BtnRetirar", "BtnDesinstalar",
     "BtnVerCambios", "BtnActualizarKit", "BtnExportar", "BtnCarpetaKit", "BtnCarpetaComandos", "BtnCarpetaRegistros", "TextoRegistro", "TextoSalidaMant",
     "ChkInstClaude", "ChkInstCodex", "TextoManual", "ChkAccesos", "TxtRaices", "TxtExcluir",
-    "TextoAppClaude", "TextoAppCodex", "TextoAppOpencode", "TextoPython", "ChkPython", "TextoGit", "ChkGit", "ChkQuotepath", "TextoVscode", "TextoBloqueo"
+    "TextoAppClaude", "TextoAppCodex", "TextoAppOpencode", "TextoPython", "ChkPython", "TextoGit", "ChkGit", "ChkQuotepath", "TextoVscode", "TextoBloqueo",
+    "PanelEquipo", "ExpAvisos", "EstadoClaude", "EstadoCodex", "EstadoOpencode", "ComandosEstadoClaude", "ComandosEstadoCodex", "ComandosEstadoOpencode",
+    "FilaPython", "FilaGit", "FilaQuotepath", "ExpOpcional", "PanelAccesos"
 )
 $c = @{}
 foreach ($nombre in $controlesEsperados) {
@@ -61,8 +63,16 @@ foreach ($nombre in $controlesEsperados) {
     if ($null -eq $control) { throw "Falta el control '$nombre' en interfaz\ventana.xaml" }
     $c[$nombre] = $control
 }
+$areaUtil = [System.Windows.SystemParameters]::WorkArea
+$ventana.Width = [Math]::Max($ventana.MinWidth, [Math]::Min(1180, [Math]::Floor($areaUtil.Width * 0.72)))
+$ventana.Height = [Math]::Max($ventana.MinHeight, [Math]::Min(940, [Math]::Floor($areaUtil.Height * 0.88)))
+# En una pantalla más chica que el mínimo, la ventana se abre maximizada en vez de salirse.
+if ($areaUtil.Width -lt $ventana.MinWidth -or $areaUtil.Height -lt $ventana.MinHeight) { $ventana.WindowState = [System.Windows.WindowState]::Maximized }
+
 $casillas = [ordered]@{ "claude-code" = $c.ChkClaude; "codex" = $c.ChkCodex; "opencode" = $c.ChkOpencode }
 $textosApp = [ordered]@{ "claude-code" = $c.TextoAppClaude; "codex" = $c.TextoAppCodex; "opencode" = $c.TextoAppOpencode }
+$estadosApp = [ordered]@{ "claude-code" = $c.EstadoClaude; "codex" = $c.EstadoCodex; "opencode" = $c.EstadoOpencode }
+$comandosApp = [ordered]@{ "claude-code" = $c.ComandosEstadoClaude; "codex" = $c.ComandosEstadoCodex; "opencode" = $c.ComandosEstadoOpencode }
 # Solo las que tienen un instalador documentado por su fabricante (aplicaciones.ps1).
 $instalables = [ordered]@{ "claude-code" = $c.ChkInstClaude; "codex" = $c.ChkInstCodex }
 $proyectosPorOmision = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "Proyectos IA"
@@ -77,6 +87,32 @@ $script:bloqueos = @()
 # Las acciones de Mantenimiento sobre comandos van a las aplicaciones instaladas y a las que ya tienen comandos.
 $script:appsMantenimiento = @()
 $script:ultimoResumen = @()
+
+$coloresInsignia = @{
+    ok = @("#1F3A2B", "#7EE2A8"); falta = @("#3A2A1F", "#F0B37E"); aviso = @("#3A341F", "#E5C07B"); neutro = @("#2F3238", "#A9ADB4")
+}
+
+function Poner-Insignia {
+    # Una etiqueta de estado con su color y, al pasar el mouse, el detalle.
+    param([object]$Control, [string]$Texto, [string]$Tipo = "neutro", [string]$Ayuda = "")
+    $par = $coloresInsignia[$Tipo]
+    $Control.Text = $Texto
+    $Control.Background = Obtener-Pincel $par[0]
+    $Control.Foreground = Obtener-Pincel $par[1]
+    $Control.ToolTip = $(if ($Ayuda) { $Ayuda } else { $null })
+    $Control.Visibility = $(if ($Texto) { "Visible" } else { "Collapsed" })
+}
+
+function Agregar-Ficha {
+    # Una ficha del equipo: lo esencial a la vista y el detalle al pasar el mouse.
+    param([string]$Texto, [string]$Tipo = "ok", [string]$Ayuda = "")
+    $marca = switch ($Tipo) { "ok" { "✓ " } "falta" { "✕ " } "aviso" { "! " } default { "" } }
+    $ficha = New-Object System.Windows.Controls.TextBlock
+    $ficha.Style = $ventana.FindResource("Insignia")
+    $ficha.Margin = New-Object System.Windows.Thickness 0, 0, 6, 4
+    Poner-Insignia -Control $ficha -Texto ($marca + $Texto) -Tipo $Tipo -Ayuda $Ayuda
+    [void]$c.PanelEquipo.Children.Add($ficha)
+}
 
 function Escribir-Estado { param([string]$Texto) $c.TextoEstado.Text = $Texto }
 
@@ -133,7 +169,7 @@ function Actualizar-Pendientes {
     $script:bloqueos = @(Obtener-Bloqueos -Equipo $script:equipo -Seleccion $seleccion -Apps $script:apps)
     $c.TextoBloqueo.Text = ($script:bloqueos | ForEach-Object { "• $_" }) -join "`r`n"
     if ($script:pendientes.Count -eq 0) {
-        $c.TextoPendientes.Text = "Nada marcado que hacer: lo necesario ya está en el equipo."
+        $c.TextoPendientes.Text = "Nada marcado: lo necesario ya está en el equipo."
         $c.ChkAcepto.Visibility = "Collapsed"
         $c.TextoAcuerdos.Visibility = "Collapsed"
     } else {
@@ -174,7 +210,8 @@ function Iniciar-Diagnostico {
     $plan = Nuevo-PlanDiagnostico -CarpetaPasos (Join-Path $aqui "pasos") -CarpetaResultados (Join-Path $carpeta "resultados") -KitRaiz $kit
     $script:equipo = $null
     Escribir-Estado "Revisando el equipo…"
-    $c.TextoEquipo.Text = "Revisando…"
+    $c.PanelEquipo.Children.Clear()
+    Agregar-Ficha -Texto "Revisando…" -Tipo "neutro"
     Agregar-Consola "=== Diagnóstico del equipo ==="
     Iniciar-Motor -Tipo "diagnostico" -Plan $plan -Carpeta $carpeta
 }
@@ -190,24 +227,24 @@ function Mostrar-Diagnostico {
     $equipo = Leer-Json (Join-Path $resultados "equipo.json")
     $apps = Leer-Json (Join-Path $resultados "aplicaciones.json")
     if ($null -eq $equipo) {
-        $c.TextoEquipo.Text = "No se pudo revisar el equipo. El detalle está en la pestaña Consola."
+        $c.PanelEquipo.Children.Clear()
+        Agregar-Ficha -Texto "No se pudo revisar el equipo" -Tipo "falta" -Ayuda "El detalle está en la pestaña Consola. Pulse «Volver a revisar» para intentarlo de nuevo."
         Escribir-Estado "El diagnóstico no terminó. Revise la consola y vuelva a intentarlo."
         Actualizar-Pendientes
         return
     }
-    $siNo = { param($v) if ($v) { $v } else { "falta" } }
-    $lineas = @(
-        "Windows      $($equipo.windows)",
-        "Kit          $(if ($equipo.kit.valido) { "versión $($equipo.kit.version) en $($equipo.kit.ruta)" } else { "incompleto en $($equipo.kit.ruta)" })",
-        "Escritura    $(if ($equipo.escritura) { 'sí' } else { 'no' }) en la carpeta del usuario",
-        "winget       $(& $siNo $equipo.winget)",
-        "Git          $(& $siNo $equipo.git)",
-        "Python       $(if ($equipo.python) { "$($equipo.python.version) en $($equipo.python.ruta)" } else { 'falta' })",
-        "GitHub CLI   $(if ($equipo.gh) { $equipo.gh } else { 'no instalado' })",
-        "GitLab CLI   $(if ($equipo.glab) { $equipo.glab } else { 'no instalado' })",
-        "Navegador    $(if ($equipo.navegador) { $equipo.navegador } else { 'no encontrado' })"
-    )
-    $c.TextoEquipo.Text = $lineas -join "`r`n"
+    $c.PanelEquipo.Children.Clear()
+    Agregar-Ficha -Texto "Windows" -Tipo "ok" -Ayuda "Windows $($equipo.windows)"
+    if ($equipo.kit.valido) { Agregar-Ficha -Texto "Kit $($equipo.kit.version)" -Tipo "ok" -Ayuda "El kit está en $($equipo.kit.ruta)" }
+    else { Agregar-Ficha -Texto "Kit incompleto" -Tipo "falta" -Ayuda "Faltan archivos del kit en $($equipo.kit.ruta). Copie de nuevo la carpeta completa." }
+    if ($equipo.escritura) { Agregar-Ficha -Texto "Escritura" -Tipo "ok" -Ayuda "Puede escribir en su carpeta de usuario, donde quedan los registros del instalador." }
+    else { Agregar-Ficha -Texto "Sin escritura" -Tipo "falta" -Ayuda "No se puede escribir en la carpeta de usuario: el instalador no puede guardar sus registros." }
+    if ($equipo.winget) { Agregar-Ficha -Texto "winget" -Tipo "ok" -Ayuda "Instala programas por línea de órdenes. Está en $($equipo.winget)" }
+    else { Agregar-Ficha -Texto "Sin winget" -Tipo "falta" -Ayuda "Sin winget no se pueden instalar Git, Python ni las aplicaciones desde aquí. Viene con «Instalador de aplicación», de Microsoft Store." }
+    if ($equipo.navegador) { Agregar-Ficha -Texto $equipo.navegador -Tipo "ok" -Ayuda "Navegador para generar los informes en PDF." }
+    else { Agregar-Ficha -Texto "Sin navegador" -Tipo "aviso" -Ayuda "Hace falta Edge o Chrome para generar los informes en PDF." }
+    if ($equipo.gh) { Agregar-Ficha -Texto "GitHub CLI" -Tipo "ok" -Ayuda $equipo.gh }
+    if ($equipo.glab) { Agregar-Ficha -Texto "GitLab CLI" -Tipo "ok" -Ayuda $equipo.glab }
     $script:equipo = $equipo
 
     $script:apps = $apps
@@ -217,45 +254,62 @@ function Mostrar-Diagnostico {
         $app = Obtener-AplicacionDe $apps $id
         $entrada = Obtener-EntradaCatalogo -Id $id
         $estadoComandos = if ($app -and $app.PSObject.Properties["comandos"]) { $app.comandos } else { $null }
-        $comparte = if ($id -eq "codex") { " Comparte la carpeta de comandos con OpenCode." } elseif ($id -eq "opencode") { " Comparte la carpeta de comandos con ChatGPT Codex." } else { "" }
-        if ($app -and $app.detectada) {
-            $linea = "$($app.nombre): instalada ($($app.evidencia))."
-        } else {
-            $linea = "$(if ($app) { $app.nombre } else { $id }): no está instalada. $($entrada.nota)"
-        }
-        if ($estadoComandos) { $linea += " Comandos del kit: $($estadoComandos.estado), $($estadoComandos.detalle).$comparte" }
-        $textosApp[$id].Text = $linea
+        $instalada = [bool]($app -and $app.detectada)
+        if ($instalada) { Poner-Insignia -Control $estadosApp[$id] -Texto "Instalada" -Tipo "ok" -Ayuda $app.evidencia }
+        else { Poner-Insignia -Control $estadosApp[$id] -Texto "No instalada" -Tipo "neutro" -Ayuda $entrada.nota }
+        if ($estadoComandos) {
+            $etiqueta, $tipo = switch ($estadoComandos.estado) {
+                "al día" { "Comandos al día", "ok" }
+                "no instalados" { "Sin comandos", $(if ($instalada) { "falta" } else { "neutro" }) }
+                "incompletos" { "Comandos incompletos", "aviso" }
+                "atrasados" { "Comandos atrasados", "aviso" }
+                "otra copia" { "Comandos de otra copia", "aviso" }
+                default { $estadoComandos.estado, "neutro" }
+            }
+            Poner-Insignia -Control $comandosApp[$id] -Texto $etiqueta -Tipo $tipo -Ayuda "Comandos del kit: $($estadoComandos.detalle)."
+        } else { Poner-Insignia -Control $comandosApp[$id] -Texto "" }
+        $comparte = if ($id -eq "codex") { "`n`nComparte la carpeta de comandos con OpenCode: instalarlos para una sirve para las dos." } elseif ($id -eq "opencode") { "`n`nComparte la carpeta de comandos con ChatGPT Codex: instalarlos para una sirve para las dos." } else { "" }
+        $detalle = if ($instalada) { "Instalada: $($app.evidencia)." } else { "No está instalada." }
+        $textosApp[$id].ToolTip = "$detalle`n`n$($entrada.nota)$(if ($estadoComandos) { "`n`nComandos del kit: $($estadoComandos.estado), $($estadoComandos.detalle)." })$comparte"
         $casillas[$id].IsChecked = ($propuesta.comandosApps -contains $id)
-        if (($app -and $app.detectada) -or ($estadoComandos -and $estadoComandos.estado -ne "no instalados")) { $script:appsMantenimiento += $id }
+        if ($instalada -or ($estadoComandos -and $estadoComandos.estado -ne "no instalados")) { $script:appsMantenimiento += $id }
     }
     foreach ($id in $instalables.Keys) {
         $app = Obtener-AplicacionDe $apps $id
         $falta = $app -and -not $app.detectada
         $instalables[$id].Visibility = $(if ($falta) { "Visible" } else { "Collapsed" })
         $instalables[$id].IsChecked = $false
+        $entrada = Obtener-EntradaCatalogo -Id $id
+        $instalables[$id].ToolTip = "Con $(if ($entrada.fuente -eq 'msstore') { "Microsoft Store (producto $($entrada.winget))" } else { "winget (paquete $($entrada.winget))" }). $($entrada.nota)"
     }
     $opencode = Obtener-AplicacionDe $apps "opencode"
-    $c.TextoManual.Text = if ($opencode -and -not $opencode.detectada) { "Se instala a mano: $((Obtener-EntradaCatalogo -Id 'opencode').manual) Después, «Volver a revisar el equipo»." } else { "" }
-    $c.TextoManual.Visibility = $(if ($c.TextoManual.Text) { "Visible" } else { "Collapsed" })
+    $c.TextoManual.Visibility = $(if ($opencode -and -not $opencode.detectada) { "Visible" } else { "Collapsed" })
+    $c.TextoManual.ToolTip = "Su fabricante no ofrece una instalación que el instalador pueda comprobar. $((Obtener-EntradaCatalogo -Id 'opencode').manual)`n`nDespués, pulse «Volver a revisar»."
 
-    $c.TextoPython.Text = if ($equipo.python) { "Instalado: Python $($equipo.python.version) en $($equipo.python.ruta)." } else { "Falta." }
+    if ($equipo.python) { Poner-Insignia -Control $c.TextoPython -Texto "Python $($equipo.python.version)" -Tipo "ok" -Ayuda $equipo.python.ruta }
+    else { Poner-Insignia -Control $c.TextoPython -Texto "Falta" -Tipo "falta" }
     $c.ChkPython.Visibility = $(if ($equipo.python) { "Collapsed" } else { "Visible" })
-    $c.ChkPython.Content = if ($equipo.pymanager) { "Instalar Python con el gestor oficial, que ya está en el equipo" } else { "Instalar Python con su gestor oficial (winget, paquete Python.PythonInstallManager)" }
+    $c.ChkPython.ToolTip = if ($equipo.pymanager) { "Con el gestor oficial de Python, que ya está en el equipo." } else { "Con el gestor oficial de Python (winget, paquete Python.PythonInstallManager)." }
     $c.ChkPython.IsChecked = $propuesta.instalarPython
     $configuracionGit = Obtener-ConfiguracionGitDe $equipo
-    $c.TextoGit.Text = if ($equipo.git) { "Instalado: $($equipo.git)." } else { "Falta." }
+    if ($equipo.git) { Poner-Insignia -Control $c.TextoGit -Texto "Instalado" -Tipo "ok" -Ayuda $equipo.git }
+    else { Poner-Insignia -Control $c.TextoGit -Texto "Falta" -Tipo "falta" }
     $c.ChkGit.Visibility = $(if ($equipo.git) { "Collapsed" } else { "Visible" })
     $c.ChkGit.IsChecked = $propuesta.instalarGit
     $quotepathMal = (-not $equipo.git) -or ($configuracionGit -and $configuracionGit.quotepath -ne "false")
     $c.ChkQuotepath.Visibility = $(if ($quotepathMal) { "Visible" } else { "Collapsed" })
+    $c.FilaQuotepath.Visibility = $c.ChkQuotepath.Visibility
     $c.ChkQuotepath.IsChecked = $propuesta.fijarQuotepath
     $vscode = if ($apps) { @($apps.informativas) | Where-Object { $_.id -eq "vscode" } | Select-Object -First 1 } else { $null }
-    $c.TextoVscode.Text = if ($vscode -and -not $vscode.detectada) { "VS Code no está instalado y los accesos lo necesitan. $((Obtener-EntradaCatalogo -Id 'vscode').manual)" } else { "" }
-    $c.TextoVscode.Visibility = $(if ($c.TextoVscode.Text) { "Visible" } else { "Collapsed" })
+    $c.TextoVscode.Visibility = $(if ($vscode -and -not $vscode.detectada) { "Visible" } else { "Collapsed" })
+    $c.TextoVscode.ToolTip = "Los accesos abren cada proyecto en VS Code. $((Obtener-EntradaCatalogo -Id 'vscode').manual)"
     $avisos = @(Obtener-AvisosEquipo -AvisosKit @($equipo.kit.avisos) -ConfiguracionGit $equipo.configuracionGit -Modelo $equipo.modeloClaude)
-    $c.TextoAvisos.Text = ($avisos | ForEach-Object { "Aviso: $_" }) -join "`r`n"
+    $c.TextoAvisos.Text = ($avisos | ForEach-Object { "• $_" }) -join "`r`n"
+    $c.ExpAvisos.Header = "⚠  $($avisos.Count) aviso$(if ($avisos.Count -ne 1) { 's' }) sobre el equipo: pulse para verlos"
+    $c.ExpAvisos.Foreground = Obtener-Pincel "#E5C07B"
+    $c.ExpAvisos.Visibility = $(if ($avisos.Count -gt 0) { "Visible" } else { "Collapsed" })
     if ([int]$equipo.fallos -gt 0) { Escribir-Estado "Hay $($equipo.fallos) problema(s) que impiden instalar. El detalle está en la pestaña Consola." }
-    else { Escribir-Estado "Equipo revisado. Revise «Qué necesitas», acepte y pulse Instalar." }
+    else { Escribir-Estado "Equipo revisado. Revise lo marcado, acepte y pulse Instalar. Pase el mouse sobre ⓘ para ver para qué sirve cada cosa." }
     Actualizar-Pendientes
 }
 
@@ -278,7 +332,7 @@ function Terminar-Ejecucion {
         $c.BtnGuardarResumen.IsEnabled = $true
         $c.Pestanas.SelectedItem = $c.TabResumen
         Mostrar-Registro
-        Escribir-Estado "Instalación terminada: $($resumen.resultado). Pulse «Volver a revisar el equipo» en Inicio para ver cómo quedó."
+        Escribir-Estado "Instalación terminada: $($resumen.resultado). Pulse «Volver a revisar» en Inicio para ver cómo quedó."
     }
     Actualizar-Controles
 }
@@ -402,7 +456,10 @@ foreach ($id in $instalables.Keys) {
     $instalables[$id].Tag = $id
     $instalables[$id].Add_Click({ param($emisorClic) if ($emisorClic.IsChecked -eq $true) { $casillas[[string]$emisorClic.Tag].IsChecked = $true }; Actualizar-Pendientes })
 }
-$c.ChkAccesos.Add_Click({ Actualizar-Pendientes })
+$c.ChkAccesos.Add_Click({
+    $c.PanelAccesos.Visibility = $(if ($c.ChkAccesos.IsChecked -eq $true) { "Visible" } else { "Collapsed" })
+    Actualizar-Pendientes
+})
 $c.TxtRaices.Add_TextChanged({ if ($c.ChkAccesos.IsChecked -eq $true) { Actualizar-Pendientes } })
 $c.TxtExcluir.Add_TextChanged({ if ($c.ChkAccesos.IsChecked -eq $true) { Actualizar-Pendientes } })
 $c.CmbServicio.Add_SelectionChanged({ Actualizar-Pendientes })
