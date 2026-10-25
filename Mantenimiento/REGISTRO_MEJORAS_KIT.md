@@ -1002,6 +1002,14 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-082 — instalador, Inicio compacto y ventana a la medida de la pantalla · 2026-10-25
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Inicio quedó cargado de texto: cada nivel con su explicación a la vista, el equipo en un cuadro de nueve líneas y la lista de lo que se hará al final de un desplazamiento largo. La ventana se abría siempre a 900 × 640 | Diseño del instalador, sección 6 | Las explicaciones necesarias se pusieron todas a la vista | Equipo como etiquetas con el detalle al pasar el mouse; avisos plegados en una línea con su número; una fila por aplicación y por herramienta con insignias de estado, sus casillas y un ⓘ que explica al pasar el mouse; lo opcional, desplegable; «Qué se hará», la razón de lo que bloquea, la aceptación y los botones en una barra fija abajo; la ventana toma el 72 % del ancho y el 88 % del alto del área útil, con tope, y se maximiza si la pantalla es más chica que el mínimo | `interfaz/ventana.xaml`, `instalador.ps1`, textos de avisos y bloqueos, guía, README |
+
+Por indicación de Felipe, que pidió que la ventana se ajuste a la pantalla y que Inicio deje de verse cargado, con ayuda al pasar el mouse. Comprobación: las seis suites en Windows PowerShell 5.1 y en PowerShell 7 y PSScriptAnalyzer sin hallazgos. En la ventana real, sobre una pantalla de 1920 × 1080, se abrió a 1381 × 898 y mostró todo Inicio sin desplazar; el texto de ayuda de cada ⓘ se leyó con UI Automation, sin mover el mouse. Límite: no se vio en pantallas de otro tamaño ni con escala de Windows distinta del 100 %.
+
 ## MK-081 — instalador, «Qué necesitas» con el porqué y el estado de los comandos · 2026-10-25
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

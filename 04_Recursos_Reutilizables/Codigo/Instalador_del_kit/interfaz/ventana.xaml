@@ -1,6 +1,6 @@
 ﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        x:Name="VentanaPrincipal" Title="Instalador del kit" Width="900" Height="640" MinWidth="720" MinHeight="520"
+        x:Name="VentanaPrincipal" Title="Instalador del kit" Width="1000" Height="720" MinWidth="760" MinHeight="540"
         WindowStartupLocation="CenterScreen" Background="#1E1F22" Foreground="#E6E6E6" FontFamily="Segoe UI" FontSize="13">
   <Window.Resources>
     <SolidColorBrush x:Key="Fondo" Color="#1E1F22"/>
@@ -71,6 +71,62 @@
         </Setter.Value>
       </Setter>
     </Style>
+    <Style TargetType="ToolTip">
+      <Setter Property="Background" Value="#33363C"/>
+      <Setter Property="Foreground" Value="{StaticResource Texto}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource Borde}"/>
+      <Setter Property="Padding" Value="10,8"/>
+      <Setter Property="MaxWidth" Value="440"/>
+      <Setter Property="ContentTemplate">
+        <Setter.Value>
+          <DataTemplate><TextBlock Text="{Binding}" TextWrapping="Wrap" LineHeight="19"/></DataTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Ayuda" TargetType="TextBlock">
+      <Setter Property="Text" Value="ⓘ"/>
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="Foreground" Value="{StaticResource Acento}"/>
+      <Setter Property="Cursor" Value="Help"/>
+      <Setter Property="Margin" Value="8,0,0,0"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="ToolTipService.InitialShowDelay" Value="150"/>
+      <Setter Property="ToolTipService.ShowDuration" Value="60000"/>
+    </Style>
+    <Style x:Key="Insignia" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="Padding" Value="8,2"/>
+      <Setter Property="Margin" Value="0,0,8,0"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="TextWrapping" Value="NoWrap"/>
+      <Setter Property="Background" Value="#2F3238"/>
+      <Setter Property="Foreground" Value="{StaticResource TextoSuave}"/>
+      <Setter Property="ToolTipService.InitialShowDelay" Value="150"/>
+      <Setter Property="ToolTipService.ShowDuration" Value="60000"/>
+    </Style>
+    <Style x:Key="Seccion" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="{StaticResource TextoSuave}"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="TextWrapping" Value="NoWrap"/>
+    </Style>
+    <Style x:Key="Nombre" TargetType="TextBlock">
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="TextWrapping" Value="NoWrap"/>
+    </Style>
+    <Style x:Key="Fila" TargetType="Border">
+      <Setter Property="Background" Value="{StaticResource Superficie}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource Borde}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="4"/>
+      <Setter Property="Padding" Value="12,8"/>
+      <Setter Property="Margin" Value="0,0,0,6"/>
+    </Style>
+    <Style TargetType="Expander">
+      <Setter Property="Foreground" Value="{StaticResource Texto}"/>
+    </Style>
   </Window.Resources>
 
   <DockPanel Margin="12">
@@ -80,71 +136,142 @@
 
     <TabControl x:Name="Pestanas" Background="{StaticResource Fondo}" BorderBrush="{StaticResource Borde}">
       <TabItem x:Name="TabInicio" Header="Inicio">
-        <ScrollViewer VerticalScrollBarVisibility="Auto">
-          <StackPanel Margin="12">
-            <TextBlock FontSize="18" FontWeight="SemiBold" Text="Instalador del kit"/>
-            <TextBlock Foreground="{StaticResource TextoSuave}" Margin="0,4,0,12" Text="Revisa el equipo, instala lo que falte y pone los comandos del kit en las aplicaciones que elijas. Nada se instala sin que lo aceptes abajo."/>
+        <DockPanel>
+          <!-- Barra fija abajo: qué se hará, por qué no se puede todavía, aceptación y botones. -->
+          <Border DockPanel.Dock="Bottom" Background="{StaticResource Superficie}" BorderBrush="{StaticResource Borde}" BorderThickness="0,1,0,0" Padding="14,10">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+              </Grid.ColumnDefinitions>
+              <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                <TextBlock Style="{StaticResource Seccion}" Text="QUÉ SE HARÁ"/>
+                <TextBox x:Name="TextoPendientes" Height="66" FontSize="12" Margin="0,4,0,4" Background="{StaticResource Fondo}"/>
+                <TextBlock x:Name="TextoBloqueo" Foreground="#E5C07B" FontSize="12"/>
+              </StackPanel>
+              <StackPanel Grid.Column="1" VerticalAlignment="Bottom">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,10">
+                  <CheckBox x:Name="ChkAcepto" Content="Acepto lo que se hará" VerticalAlignment="Center" Margin="0"/>
+                  <TextBlock x:Name="TextoAcuerdos" Style="{StaticResource Ayuda}" ToolTip="Incluye los términos de los paquetes de winget y de su origen: al marcar la casilla los aceptas tú, y el instalador los acepta en tu nombre al instalar. Sin esta casilla no se instala nada."/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                  <Button x:Name="BtnDiagnosticar" Content="Volver a revisar" IsEnabled="False"/>
+                  <Button x:Name="BtnInstalar" Style="{StaticResource BotonPrincipal}" Content="Instalar" IsEnabled="False" Margin="0"/>
+                </StackPanel>
+              </StackPanel>
+            </Grid>
+          </Border>
 
-            <TextBlock FontWeight="SemiBold" Text="Equipo"/>
-            <TextBox x:Name="TextoEquipo" Height="178" Margin="0,4,0,6" FontFamily="Consolas"/>
-            <TextBlock x:Name="TextoAvisos" Foreground="#E5C07B" Margin="0,0,0,12"/>
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="16,12,16,12">
+              <DockPanel>
+                <TextBlock DockPanel.Dock="Left" Style="{StaticResource Seccion}" Text="EQUIPO" Margin="0,0,12,4"/>
+                <WrapPanel x:Name="PanelEquipo"/>
+              </DockPanel>
+              <Expander x:Name="ExpAvisos" Margin="0,6,0,0" Visibility="Collapsed">
+                <TextBlock x:Name="TextoAvisos" Foreground="#E5C07B" Margin="22,4,0,0" LineHeight="19"/>
+              </Expander>
 
-            <TextBlock FontSize="15" FontWeight="SemiBold" Margin="0,4,0,2" Text="Qué necesitas"/>
-            <TextBlock Foreground="{StaticResource TextoSuave}" Margin="0,0,0,10" Text="Viene marcado lo que falta y conviene; lo que ya está no se vuelve a instalar. Puedes cambiarlo: abajo se resume lo que se hará."/>
+              <StackPanel Orientation="Horizontal" Margin="0,18,0,8">
+                <TextBlock Style="{StaticResource Seccion}" Text="APLICACIÓN DE IA · ELIGE AL MENOS UNA"/>
+                <TextBlock Style="{StaticResource Ayuda}" ToolTip="Es con quien trabajas cada proyecto. Basta una, y cada una pide su propia cuenta, que configuras tú dentro de la aplicación.&#10;&#10;«Comandos» pone en esa aplicación los comandos del kit: /kit-iniciar, /kit-retomar y los demás. Viene marcado donde faltan o están atrasados, y desmarcado donde ya están al día."/>
+              </StackPanel>
+              <Border Style="{StaticResource Fila}">
+                <DockPanel LastChildFill="False">
+                  <TextBlock x:Name="TextoAppClaude" DockPanel.Dock="Right" Style="{StaticResource Ayuda}"/>
+                  <CheckBox x:Name="ChkClaude" DockPanel.Dock="Right" Content="Comandos" Margin="16,0,0,0" VerticalAlignment="Center"/>
+                  <CheckBox x:Name="ChkInstClaude" DockPanel.Dock="Right" Content="Instalar" Margin="16,0,0,0" VerticalAlignment="Center"/>
+                  <TextBlock Style="{StaticResource Nombre}" Text="Claude Code" Width="150"/>
+                  <TextBlock x:Name="EstadoClaude" Style="{StaticResource Insignia}"/>
+                  <TextBlock x:Name="ComandosEstadoClaude" Style="{StaticResource Insignia}"/>
+                </DockPanel>
+              </Border>
+              <Border Style="{StaticResource Fila}">
+                <DockPanel LastChildFill="False">
+                  <TextBlock x:Name="TextoAppCodex" DockPanel.Dock="Right" Style="{StaticResource Ayuda}"/>
+                  <CheckBox x:Name="ChkCodex" DockPanel.Dock="Right" Content="Comandos" Margin="16,0,0,0" VerticalAlignment="Center"/>
+                  <CheckBox x:Name="ChkInstCodex" DockPanel.Dock="Right" Content="Instalar" Margin="16,0,0,0" VerticalAlignment="Center"/>
+                  <TextBlock Style="{StaticResource Nombre}" Text="ChatGPT Codex" Width="150"/>
+                  <TextBlock x:Name="EstadoCodex" Style="{StaticResource Insignia}"/>
+                  <TextBlock x:Name="ComandosEstadoCodex" Style="{StaticResource Insignia}"/>
+                </DockPanel>
+              </Border>
+              <Border Style="{StaticResource Fila}">
+                <DockPanel LastChildFill="False">
+                  <TextBlock x:Name="TextoAppOpencode" DockPanel.Dock="Right" Style="{StaticResource Ayuda}"/>
+                  <CheckBox x:Name="ChkOpencode" DockPanel.Dock="Right" Content="Comandos" Margin="16,0,0,0" VerticalAlignment="Center"/>
+                  <TextBlock x:Name="TextoManual" DockPanel.Dock="Right" Text="Se instala a mano" Foreground="{StaticResource Acento}" Cursor="Help" Margin="16,0,0,0" VerticalAlignment="Center" TextWrapping="NoWrap" ToolTipService.InitialShowDelay="150" ToolTipService.ShowDuration="60000"/>
+                  <TextBlock Style="{StaticResource Nombre}" Text="OpenCode" Width="150"/>
+                  <TextBlock x:Name="EstadoOpencode" Style="{StaticResource Insignia}"/>
+                  <TextBlock x:Name="ComandosEstadoOpencode" Style="{StaticResource Insignia}"/>
+                </DockPanel>
+              </Border>
 
-            <TextBlock FontWeight="SemiBold" Text="1. Una aplicación de IA · necesaria"/>
-            <TextBlock Foreground="{StaticResource TextoSuave}" Text="Es con quien trabajas cada proyecto. Basta una, y cada una pide su propia cuenta. Los comandos del kit (/kit-iniciar, /kit-retomar y los demás) se ponen en cada aplicación por separado."/>
-            <StackPanel Margin="10,6,0,4">
-              <TextBlock x:Name="TextoAppClaude"/>
-              <CheckBox x:Name="ChkInstClaude" Margin="16,2,0,2" Content="Instalarla (winget, paquete Anthropic.ClaudeCode)"/>
-              <CheckBox x:Name="ChkClaude" Margin="16,2,0,8" Content="Poner los comandos del kit"/>
-              <TextBlock x:Name="TextoAppCodex"/>
-              <CheckBox x:Name="ChkInstCodex" Margin="16,2,0,2" Content="Instalarla (ChatGPT para escritorio, con Codex, de Microsoft Store)"/>
-              <CheckBox x:Name="ChkCodex" Margin="16,2,0,8" Content="Poner los comandos del kit"/>
-              <TextBlock x:Name="TextoAppOpencode"/>
-              <TextBlock x:Name="TextoManual" Foreground="{StaticResource TextoSuave}" Margin="16,2,0,2"/>
-              <CheckBox x:Name="ChkOpencode" Margin="16,2,0,8" Content="Poner los comandos del kit"/>
+              <TextBlock Style="{StaticResource Seccion}" Text="HERRAMIENTAS" Margin="0,14,0,8"/>
+              <Border x:Name="FilaPython" Style="{StaticResource Fila}">
+                <DockPanel LastChildFill="False">
+                  <TextBlock DockPanel.Dock="Right" Style="{StaticResource Ayuda}" ToolTip="Necesario para los comandos del kit: se instalan con él, y las herramientas de inventario, redacción y PDF lo usan. Sin Python el kit funciona con pedidos en tus palabras, pero sin comandos.&#10;&#10;Se instala con el gestor oficial de python.org (winget, paquete Python.PythonInstallManager). No pide permiso de administrador."/>
+                  <CheckBox x:Name="ChkPython" DockPanel.Dock="Right" Content="Instalar" Margin="16,0,0,0" VerticalAlignment="Center"/>
+                  <TextBlock Style="{StaticResource Nombre}" Text="Python" Width="150"/>
+                  <TextBlock x:Name="TextoPython" Style="{StaticResource Insignia}"/>
+                  <TextBlock Foreground="{StaticResource TextoSuave}" FontSize="12" VerticalAlignment="Center" TextWrapping="NoWrap" Text="necesario para los comandos"/>
+                </DockPanel>
+              </Border>
+              <Border x:Name="FilaGit" Style="{StaticResource Fila}">
+                <DockPanel LastChildFill="False">
+                  <TextBlock DockPanel.Dock="Right" Style="{StaticResource Ayuda}" ToolTip="Recomendado. Guarda cada versión de los archivos de tus proyectos y permite volver atrás. Funciona en tu equipo, sin cuenta ni internet.&#10;&#10;Se instala con winget (paquete Git.Git). Windows puede pedir permiso de administrador."/>
+                  <CheckBox x:Name="ChkGit" DockPanel.Dock="Right" Content="Instalar" Margin="16,0,0,0" VerticalAlignment="Center"/>
+                  <TextBlock Style="{StaticResource Nombre}" Text="Git" Width="150"/>
+                  <TextBlock x:Name="TextoGit" Style="{StaticResource Insignia}"/>
+                  <TextBlock Foreground="{StaticResource TextoSuave}" FontSize="12" VerticalAlignment="Center" TextWrapping="NoWrap" Text="recomendado"/>
+                </DockPanel>
+              </Border>
+              <Border x:Name="FilaQuotepath" Style="{StaticResource Fila}">
+                <DockPanel LastChildFill="False">
+                  <TextBlock DockPanel.Dock="Right" Style="{StaticResource Ayuda}" ToolTip="Sin este ajuste, Git muestra los nombres con tildes y ñ como códigos: Gu\303\255a en vez de Guía. La IA lee esa salida al cerrar una sesión o preparar un commit, y puede no reconocer el archivo.&#10;&#10;Sirve si usas Git y tus nombres llevan tildes o ñ. No cambia ningún archivo. Es el ajuste core.quotepath; se deshace con: git config --global --unset core.quotepath"/>
+                  <CheckBox x:Name="ChkQuotepath" DockPanel.Dock="Right" Content="Ajustar" Margin="16,0,0,0" VerticalAlignment="Center"/>
+                  <TextBlock Style="{StaticResource Nombre}" Text="Tildes en Git" Width="150" Margin="16,0,0,0"/>
+                  <TextBlock Foreground="{StaticResource TextoSuave}" FontSize="12" VerticalAlignment="Center" TextWrapping="NoWrap" Text="que muestre bien los nombres con tildes y ñ"/>
+                </DockPanel>
+              </Border>
+
+              <Expander x:Name="ExpOpcional" Margin="0,12,0,0">
+                <Expander.Header>
+                  <TextBlock Style="{StaticResource Seccion}" Text="OPCIONAL · servicio remoto y accesos del escritorio"/>
+                </Expander.Header>
+                <StackPanel Margin="0,8,0,0">
+                  <Border Style="{StaticResource Fila}">
+                    <DockPanel>
+                      <TextBlock DockPanel.Dock="Right" Style="{StaticResource Ayuda}" ToolTip="Solo si respaldas tus proyectos en GitHub o GitLab. Se instala su herramienta (gh o glab) con winget; la sesión la inicias tú, en el navegador."/>
+                      <ComboBox x:Name="CmbServicio" DockPanel.Dock="Right" Width="160" SelectedIndex="0">
+                        <ComboBoxItem Content="Ninguno" Tag="ninguno"/>
+                        <ComboBoxItem Content="GitHub" Tag="github"/>
+                        <ComboBoxItem Content="GitLab" Tag="gitlab"/>
+                      </ComboBox>
+                      <TextBlock Style="{StaticResource Nombre}" Text="Servicio remoto"/>
+                    </DockPanel>
+                  </Border>
+                  <Border Style="{StaticResource Fila}">
+                    <StackPanel>
+                      <DockPanel>
+                        <TextBlock DockPanel.Dock="Right" Style="{StaticResource Ayuda}" ToolTip="Crea en el escritorio la carpeta «Proyectos IA», con un acceso de VS Code por proyecto, y los archivos «Actualizar accesos.cmd» y «Horas por proyecto.cmd» si todavía no están. No toca tus proyectos."/>
+                        <CheckBox x:Name="ChkAccesos" DockPanel.Dock="Right" Content="Crear" Margin="16,0,0,0" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="TextoVscode" DockPanel.Dock="Right" Foreground="#E5C07B" FontSize="12" Text="Falta VS Code" Cursor="Help" Margin="16,0,0,0" VerticalAlignment="Center" TextWrapping="NoWrap" ToolTipService.InitialShowDelay="150" ToolTipService.ShowDuration="60000"/>
+                        <TextBlock Style="{StaticResource Nombre}" Text="Accesos de los proyectos en el escritorio"/>
+                      </DockPanel>
+                      <StackPanel x:Name="PanelAccesos" Margin="0,8,0,0" Visibility="Collapsed">
+                        <TextBlock Foreground="{StaticResource TextoSuave}" FontSize="12" Text="Carpetas que contienen los proyectos, separadas por punto y coma"/>
+                        <TextBox x:Name="TxtRaices" IsReadOnly="False" TextWrapping="NoWrap" Margin="0,2,0,6"/>
+                        <TextBlock Foreground="{StaticResource TextoSuave}" FontSize="12" Text="Carpetas que no son proyectos, separadas por coma (admite *)"/>
+                        <TextBox x:Name="TxtExcluir" IsReadOnly="False" TextWrapping="NoWrap" Margin="0,2,0,0"/>
+                      </StackPanel>
+                    </StackPanel>
+                  </Border>
+                </StackPanel>
+              </Expander>
             </StackPanel>
-
-            <TextBlock FontWeight="SemiBold" Margin="0,6,0,0" Text="2. Python · necesario para los comandos del kit"/>
-            <TextBlock Foreground="{StaticResource TextoSuave}" Text="Los comandos se instalan con él, y las herramientas de inventario, redacción y PDF lo usan. Sin Python el kit funciona con pedidos en tus palabras, pero sin comandos."/>
-            <TextBlock x:Name="TextoPython" Margin="10,4,0,0"/>
-            <CheckBox x:Name="ChkPython" Margin="26,2,0,8" Content="Instalar Python con su gestor oficial (winget, paquete Python.PythonInstallManager)"/>
-
-            <TextBlock FontWeight="SemiBold" Margin="0,6,0,0" Text="3. Git · recomendado"/>
-            <TextBlock Foreground="{StaticResource TextoSuave}" Text="Guarda cada versión de los archivos de tus proyectos y permite volver atrás. Funciona en tu equipo, sin cuenta ni internet."/>
-            <TextBlock x:Name="TextoGit" Margin="10,4,0,0"/>
-            <CheckBox x:Name="ChkGit" Margin="26,2,0,2" Content="Instalar Git (winget, paquete Git.Git; Windows puede pedir permiso de administrador)"/>
-            <CheckBox x:Name="ChkQuotepath" Margin="26,2,0,8">
-              <TextBlock TextWrapping="Wrap" Text="Que Git muestre bien los nombres con tildes y ñ, en vez de códigos como Gu\303\255a (ajuste core.quotepath). La IA lee esa salida al cerrar una sesión o preparar un commit. No cambia ningún archivo y se puede deshacer."/>
-            </CheckBox>
-
-            <TextBlock FontWeight="SemiBold" Margin="0,6,0,0" Text="4. Opcional"/>
-            <TextBlock Margin="10,4,0,0" Text="Servicio remoto: solo si respaldas tus proyectos en GitHub o GitLab. Se instala su herramienta; la sesión la inicias tú."/>
-            <ComboBox x:Name="CmbServicio" Width="260" HorizontalAlignment="Left" Margin="26,4,0,10" SelectedIndex="0">
-              <ComboBoxItem Content="Ninguno" Tag="ninguno"/>
-              <ComboBoxItem Content="GitHub" Tag="github"/>
-              <ComboBoxItem Content="GitLab" Tag="gitlab"/>
-            </ComboBox>
-            <CheckBox x:Name="ChkAccesos" Margin="10,2,0,0" Content="Crear la carpeta «Proyectos IA» en el escritorio, con un acceso de VS Code por proyecto"/>
-            <TextBlock x:Name="TextoVscode" Foreground="#E5C07B" Margin="26,0,0,2"/>
-            <TextBlock Foreground="{StaticResource TextoSuave}" Margin="26,0,0,0" Text="Carpetas que contienen los proyectos, separadas por punto y coma:"/>
-            <TextBox x:Name="TxtRaices" IsReadOnly="False" TextWrapping="NoWrap" Margin="26,2,0,4"/>
-            <TextBlock Foreground="{StaticResource TextoSuave}" Margin="26,0,0,0" Text="Carpetas que no son proyectos, separadas por coma (admite *):"/>
-            <TextBox x:Name="TxtExcluir" IsReadOnly="False" TextWrapping="NoWrap" Margin="26,2,0,12"/>
-
-            <TextBlock FontWeight="SemiBold" Text="Qué se hará"/>
-            <TextBox x:Name="TextoPendientes" Height="100" Margin="0,4,0,4"/>
-            <TextBlock x:Name="TextoBloqueo" Foreground="#E5C07B" Margin="0,0,0,6"/>
-            <CheckBox x:Name="ChkAcepto" Content="Acepto que se haga lo anterior, incluidos los términos de los paquetes y orígenes de winget."/>
-            <TextBlock x:Name="TextoAcuerdos" Foreground="{StaticResource TextoSuave}" Margin="20,0,0,12" Text="winget pide aceptar los acuerdos de cada paquete y de su origen; al marcar la casilla los aceptas tú, y el instalador los acepta en tu nombre al instalar."/>
-
-            <StackPanel Orientation="Horizontal">
-              <Button x:Name="BtnInstalar" Style="{StaticResource BotonPrincipal}" Content="Instalar" IsEnabled="False"/>
-              <Button x:Name="BtnDiagnosticar" Content="Volver a revisar el equipo" IsEnabled="False"/>
-            </StackPanel>
-          </StackPanel>
-        </ScrollViewer>
+          </ScrollViewer>
+        </DockPanel>
       </TabItem>
 
       <TabItem x:Name="TabProgreso" Header="Progreso">

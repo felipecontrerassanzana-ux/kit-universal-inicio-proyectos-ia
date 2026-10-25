@@ -220,9 +220,9 @@ function Obtener-Bloqueos {
     #>
     param([Parameter(Mandatory = $true)][object]$Equipo, [Parameter(Mandatory = $true)][object]$Seleccion, [object]$Apps = $null)
     $bloqueos = @()
-    if ([int]$Equipo.fallos -gt 0) { $bloqueos += "Hay $($Equipo.fallos) problema(s) en el equipo que impiden instalar; el detalle está en el cuadro Equipo y en la pestaña Consola." }
+    if ([int]$Equipo.fallos -gt 0) { $bloqueos += "Hay $($Equipo.fallos) problema(s) en el equipo que impiden instalar; el detalle está en las etiquetas de Equipo y en la pestaña Consola." }
     $conIA = @(@($Apps.aplicaciones) | Where-Object { $_.detectada }).Count -gt 0 -or @($Seleccion.instalarApps).Count -gt 0
-    if (-not $conIA) { $bloqueos += "Elige al menos una aplicación de IA: sin ella el kit no tiene con quién trabajar. OpenCode se instala a mano; después pulsa «Volver a revisar el equipo»." }
+    if (-not $conIA) { $bloqueos += "Elige al menos una aplicación de IA: sin ella el kit no tiene con quién trabajar. OpenCode se instala a mano; después pulsa «Volver a revisar»." }
     if (@($Seleccion.comandosApps).Count -gt 0 -and -not $Equipo.python -and -not $Seleccion.instalarPython) { $bloqueos += "Los comandos del kit necesitan Python: marca Python o desmarca los comandos." }
     if ($Seleccion.accesosPedidos -and -not $Seleccion.raicesAccesos) { $bloqueos += "Indica la carpeta que contiene tus proyectos, para los accesos del escritorio." }
     if ($bloqueos.Count -eq 0 -and @(Obtener-Pendientes -Equipo $Equipo -Seleccion $Seleccion -Apps $Apps).Count -eq 0) { $bloqueos += "No hay nada que hacer con lo marcado." }
