@@ -12,7 +12,7 @@
     },
     {
       "ruta": "motor-instalacion.ps1",
-      "sha256": "D5AF22A476A01FF28B3E7CD4732F60136C53F01EFA75DE51CDA6DD7E78FC5437"
+      "sha256": "C7E0B57504E62BE1B3362DF204BC1925890C660B3AA20A997D047AB291719A7B"
     },
     {
       "ruta": "modulos/clasificacion-diagnostico.ps1",
@@ -40,7 +40,7 @@
     },
     {
       "ruta": "pruebas/probar-flujo-integral-simulado.ps1",
-      "sha256": "A596284E9A43CBAF7AF7CE0B6699C5D97509D20876E37F6FE171A2EF6DEECAAA"
+      "sha256": "687E8A29D1C05DC3D0B2DC5A947E9D4BA58CD632B9E3A4F27171C6D73F6A63EB"
     },
     {
       "ruta": "pruebas/probar-migracion-estado.ps1",

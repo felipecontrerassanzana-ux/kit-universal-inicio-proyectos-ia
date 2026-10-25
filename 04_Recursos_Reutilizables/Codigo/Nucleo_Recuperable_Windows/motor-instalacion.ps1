@@ -5,7 +5,8 @@
 
 .NOTAS
   -PlanJson contiene una lista de pasos con id, nombre, script y parametros.
-  -Simular no ejecuta scripts ni cambia el sistema; se usa para probar el protocolo del motor.
+  -Simular no ejecuta scripts ni cambia el sistema; se usa para probar el protocolo del motor. Exige que el script de cada paso exista.
+  Un parámetro con valor vacío no se pasa al paso.
 #>
 
 param(
@@ -128,6 +129,9 @@ foreach ($paso in $plan) {
     $codigoSalida = 0
     try {
         if ($Simular) {
+            # La simulación no ejecuta el script, pero sí exige que exista: un plan con el nombre mal escrito no debe pasar como correcto.
+            $rutaScriptSimulado = [string]$paso.script
+            if (-not (Test-Path -LiteralPath $rutaScriptSimulado -PathType Leaf)) { throw "No existe el script del paso: $rutaScriptSimulado" }
             foreach ($indice in 1..3) {
                 $linea = "Simulación $id — avance $indice/3"
                 $salida.Add($linea)
@@ -154,14 +158,24 @@ foreach ($paso in $plan) {
             # Cada paso corre en su propio powershell.exe: un `exit` dentro del paso no puede
             # cerrar el motor y el código de salida pertenece realmente a ese paso.
             $argumentosProceso = @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", $rutaScript)
+            $parametrosVacios = @()
             foreach ($nombreParametro in $parametros.Keys) {
                 $valorParametro = $parametros[$nombreParametro]
                 if ($valorParametro -is [bool]) {
                     if ($valorParametro) { $argumentosProceso += "-$nombreParametro" }
-                } elseif ($null -ne $valorParametro) {
+                } elseif ([string]::IsNullOrEmpty([string]$valorParametro)) {
+                    # Un valor vacío no se pasa: en Windows PowerShell 5.1 el argumento vacío desaparece y el parámetro siguiente se corre.
+                    $parametrosVacios += $nombreParametro
+                } else {
                     $argumentosProceso += "-$nombreParametro"
                     $argumentosProceso += [string]$valorParametro
                 }
+            }
+            if ($parametrosVacios.Count -gt 0) {
+                $avisoVacios = "AVISO: parámetros con valor vacío que no se pasaron al paso: $($parametrosVacios -join ', ')"
+                $salida.Add($avisoVacios)
+                Emitir-Evento -Tipo "salida" -Id $id -Mensaje $avisoVacios
+                ("[{0}] {1}" -f (Get-Date).ToString("HH:mm:ss.fff"), $avisoVacios) | Out-File -LiteralPath $rutaLog -Encoding utf8 -Append
             }
             & powershell.exe @argumentosProceso *>&1 | ForEach-Object {
                 $linea = Proteger-TextoSensible ("{0}" -f $_)

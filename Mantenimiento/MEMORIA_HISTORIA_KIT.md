@@ -4,6 +4,10 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-10-25 · MK-085
+
+- La evaluación del piloto con la guía halló dos defectos que el motor del kit compartía: la simulación no validaba que el script existiera y los parámetros con valor vacío se pasaban a los pasos. Se corrigieron en el motor, con una prueba para cada uno que falla con el código anterior.
+
 ## 2026-10-25 · MK-084
 
 - Felipe pidió definir cómo construir bien un instalador y poder pedir a otro chat que evalúe con esa definición el de su proyecto. Se revisaron en solo lectura el instalador del piloto de IA local y el lanzador de Phoenix Chapter Manager y se escribió el borrador de la guía (DK-028): tres niveles, criterios comprobables y catálogo de fallas. Se aplicó el mismo día al instalador del piloto, en su sesión: lo clasificó en el nivel 3 con 11 hallazgos, y dejó seis correcciones a la guía y un hallazgo para el motor del kit (RK-40). El comando que la ejecuta espera la prueba real del instalador del kit y revisar Phoenix.
