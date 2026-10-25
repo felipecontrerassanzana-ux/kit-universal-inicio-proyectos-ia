@@ -1002,6 +1002,14 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-084 — guía para construir y evaluar instaladores, en borrador · 2026-10-25
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El kit, el piloto de IA local y Phoenix Chapter Manager tienen cada uno un instalador o lanzador, con experiencia en logs, experiencia de uso y pruebas que no está en un solo lugar; el próximo instalador volvería a descubrir los mismos fallos | Componente 04 (registros); sin documento sobre instaladores | Lo aprendido vive en el código y en los documentos de cada proyecto | Borrador con tres niveles según la necesidad, 72 criterios comprobables (estructura, programación, logs, experiencia de uso, pruebas, seguridad, recuperación y una variante para lanzadores de Python), un catálogo de 31 fallas que une el del piloto con lo del kit, el procedimiento con que un chat evalúa un instalador existente y el camino para que pase a vigente. Se anotan RK-38 y RK-39 y la decisión DK-028 | `Mantenimiento/BORRADOR_GUIA_INSTALADORES.md`, `ROADMAP_KIT.md`, `DECISIONES_KIT.md` |
+
+Por indicación de Felipe, que pidió definir cómo hacer bien un instalador cuando haga falta uno y poder pedirle a otro chat que evalúe con esa definición el instalador de su proyecto. Fuentes: lectura, solo lectura, del instalador del piloto (diseño del instalador recuperable y catálogo de fallas completos; ESTADO, ROADMAP, módulos y verificadores de forma parcial) y del lanzador de Phoenix Chapter Manager; y el instalador del kit. Hallazgos en Phoenix, para que los aplique su sesión: el lanzador pide administrador siempre y un mensaje nombra un archivo que no existe. Primera validación, el mismo día: un chat dentro del proyecto del piloto aplicó el borrador a su instalador y lo clasificó en el nivel 3 con 11 hallazgos priorizados, evidencia por criterio y lo que no pudo comprobar. Eso corrigió seis puntos de la guía (E4, T2, U4 y U5, P10, el destino del informe y la lista de criterios que exigen ejecutar), recogidos en su sección 10, y dejó un hallazgo para el kit: el motor del núcleo comparte dos defectos con el del piloto (RK-40). La evaluación misma ensució el manifiesto de propiedad real de ese equipo al correr la regresión del piloto, por lo que el procedimiento exige ahora comprobar T2 antes de ejecutar pruebas. Límite: una sola evaluación, de nivel 3; el nivel 1 no se aplicó a ningún lanzador, y el instalador del kit aún no se probó en un equipo limpio.
+
 ## MK-083 — instalador, logs completos y tres correcciones de la primera prueba real · 2026-10-25
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
