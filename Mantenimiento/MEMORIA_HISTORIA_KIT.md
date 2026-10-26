@@ -4,6 +4,10 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-10-25 · MK-087
+
+- Felipe probó `@kit-adoptar` en OpenCode 2.1.3 en otro equipo, primero en una carpeta que agrupa proyectos y luego en el piloto de IA local. Mostró que en OpenCode los comandos se usan con `@` y no con `/`, y varios fallos de los comandos de entrada (C-17 y C-18). Se corrigieron los comandos y la documentación (MK-087). Quedan RK-42, perfil por aplicación y modelo, y RK-43, la ruta del kit portable en los proyectos.
+
 ## 2026-10-25 · MK-086
 
 - La tanda 2 del piloto halló que un paso que escribía por stderr cortaba la lectura del motor y quedaba fallido aunque terminara bien. Se reprodujo en el motor del kit y se corrigió en el motor y en las llamadas a programas externos de los pasos, con una prueba para cada lugar que falla con el código anterior. La guía de instaladores ganó el criterio P13.

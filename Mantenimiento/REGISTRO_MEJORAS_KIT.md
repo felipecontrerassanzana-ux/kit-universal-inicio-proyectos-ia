@@ -1002,6 +1002,14 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-087 — comandos de entrada: carpeta de un solo proyecto, sin supuestos y CLAUDE.md condicional · 2026-10-25
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Dos usos reales de `@kit-adoptar` en OpenCode 2.1.3 (C-17 y C-18) mostraron: una carpeta que agrupa proyectos y contiene el kit tratada como un proyecto; nombres de archivo copiados del mantenimiento del propio kit; marcadores y una fecha supuesta; un turno cortado al anunciar una lectura; y un `CLAUDE.md` propuesto en una aplicación que lee `AGENTS.md` directamente. Además la documentación decía que en OpenCode los comandos se ofrecen con `/` | Componentes 03 y 05; perfil P-02; pasos de los comandos | Los comandos suponían un proyecto en la carpeta y una sola aplicación | `kit-adoptar`, `kit-recibir` y `kit-iniciar` comprueban primero que la carpeta sea la de un solo proyecto y se detienen si contiene el kit o varios proyectos; lo que no consta en un archivo queda como pendiente; los archivos nuevos llevan el nombre exacto de la estructura base; una lectura anunciada se hace en el mismo turno; el `CLAUDE.md` de respaldo se propone solo si el proyecto se usa con Claude Code. `instalar.py` conserva esa condición en las copias para otras aplicaciones y deja de escribir el metadato `opencode/slash`, que la documentación de OpenCode no describe. Perfiles, guías y README corrigen que en OpenCode se usan con `@`, y que con nombres repetidos gana `~/.agents/skills` sobre `~/.claude/skills` | `skills/kit-adoptar`, `kit-recibir`, `kit-iniciar`, `instalar.py`, `pruebas/test_instalar.py`, README del adaptador y de la raíz, `PERFILES_DE_APLICACION.md`, `BORRADOR_GUIAS_CODEX_OPENCODE.md` |
+
+Por indicación de Felipe, tras sus dos pruebas en OpenCode. Corrección de una apreciación mía del mismo día: la línea del proyecto con la ruta del kit que OpenCode propuso escribir sale de la plantilla breve, no fue un desliz suyo; la pregunta de fondo, que esa ruta es de cada equipo, queda como RK-43. Comprobación: 21 pruebas del instalador, y la de la frase de Claude Code falla sin la protección en `instalar.py`; la documentación de OpenCode 1 y 2 se leyó el 2026-10-25 y el comportamiento con `@` y sin `/` lo observó Felipe en la versión 2.1.3. Límite: no se probó el comando corregido en OpenCode; lo siguiente es reinstalarlo y repetir la prueba en la carpeta de un proyecto. La adaptación por modelo y por ventana de contexto no está hecha: RK-42.
+
 ## MK-086 — un paso que escribe por stderr ya no queda fallido ni pierde su salida · 2026-10-25
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

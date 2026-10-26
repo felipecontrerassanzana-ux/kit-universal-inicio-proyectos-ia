@@ -18,6 +18,8 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-08 | 2026-10-13 | Kit Universal, este repositorio | `/kit-adoptar` | Adoptado 2.6.0 en su propio mantenimiento |
 | C-09 | 2026-10-13 | Web Tecno | `/kit-revisar` | Revisión concluida durante la pausa, como excepción autorizada |
 | C-16 | 2026-10-23 | ia-local-piloto | `/kit-revisar` con la 3.3.2 | Revisión concluida sin tocar entregables; la copia del kit estaba en una rama de trabajo |
+| C-17 | 2026-10-25 | Carpeta que agrupa proyectos y contiene una copia del kit | `@kit-adoptar` en OpenCode | Cargó el comando; trató la carpeta contenedora como un proyecto sin nada y propuso nombres tomados del mantenimiento del kit; el responsable cancelaría |
+| C-18 | 2026-10-25 | ia-local-piloto | `@kit-adoptar` en OpenCode | Caso (b) bien clasificado y propuesta mínima; cortó el turno al anunciar una lectura, dejó marcadores y supuso una fecha |
 | C-15 | 2026-10-18 | limpieza-web-tecnoingenieria | Adopción de la 3.1.0 | Declarada en su memoria |
 | C-14 | 2026-10-17 | Web Tu Punto de Inicio | `/kit-adoptar` a la 3.0.0 | Adoptada, D-056 |
 | C-13 | 2026-10-17 | Web Tecno | `/kit-adoptar` a la 3.0.0 | Adoptada, WEB-D-043 |
@@ -290,6 +292,46 @@ Observación: la revisión pesa 47 KB y la memoria del proyecto, 171 KB, el mism
 
 Cambios en el kit: el instalador avisa si el kit no está en la rama principal o tiene cambios sin confirmar (DK-026, punto 2; MK-076). En el mantenimiento, fusionar cada solicitud de revisión antes de trabajar en un proyecto, o dejar el kit en la rama principal al terminar cada sesión.
 
+## C-17 · carpeta que agrupa proyectos · `@kit-adoptar` en OpenCode
+
+Contexto: segundo equipo Windows, OpenCode 2.1.3, kit en su rama principal y comandos instalados con el instalador del kit. El responsable creó una carpeta, hizo que OpenCode se conectara a GitHub y sincronizara el kit dentro de ella, instaló los comandos y ejecutó `@kit-adoptar` en esa misma carpeta. Anotado el 2026-10-25 desde el texto de la respuesta que el responsable pegó; el proyecto no se leyó desde el mantenimiento.
+
+Funcionó:
+
+- OpenCode 2 cargó el comando con `@kit-adoptar` aunque el skill esté oculto al modelo. No aparece en la lista de `/`.
+- Siguió el procedimiento: comprobó el kit, dijo la situación, leyó sin escribir, propuso y esperó la aceptación.
+
+Falló:
+
+- La carpeta de trabajo era una carpeta que agrupa proyectos y contiene el kit, no un proyecto. El comando la trató como un proyecto sin entrada, reglas ni memoria (caso a) y propuso crear reglas, memoria y un repositorio Git en ella, que habría incluido el kit y todos los proyectos.
+- Propuso `Mantenimiento/MEMORIA_PERSISTENTE_PROYECTO.md` y `Mantenimiento/DECISIONES_PROYECTO.md`: copió el patrón de los archivos de mantenimiento del propio kit en vez de los nombres fijos de la estructura base (`MEMORIA_PERSISTENTE.md`).
+- No dijo nada sobre el nivel de modelo; el kit solo tiene la tabla de niveles para Claude Code. No se sabe qué modelo ni qué ventana de contexto usó.
+
+Cambios en el kit (MK-087): los comandos de entrada comprueban que la carpeta sea la de un solo proyecto y se detienen si contiene el kit o varios proyectos; los nombres de los archivos nuevos se toman de la estructura base. Pendiente: perfiles por aplicación y por modelo (RK-42).
+
+## C-18 · ia-local-piloto · `@kit-adoptar` en OpenCode
+
+Contexto: el mismo equipo y la misma aplicación, con el proyecto clonado desde GitHub en su propia carpeta, `master` en el commit anterior a las mejoras del instalador. Anotado el 2026-10-25 desde el texto pegado por el responsable; no se leyó el proyecto en ese equipo.
+
+Funcionó:
+
+- Clasificó el caso (b) y conservó el `AGENTS.md` extenso del proyecto, sin proponer sustituirlo ni crear `INICIO_PROYECTO.md`.
+- Propuso lo mínimo: el `CLAUDE.md` del perfil P-02, una línea de estado y el registro de la adopción en la memoria con versión, fecha y lo que no se adoptó.
+- Presentó una tabla de lo que el proyecto cumple y lo que falta.
+
+Falló:
+
+- Anunció una lectura («dame un momento para leerlos») y terminó el turno sin hacerla. El responsable tuvo que pedirle que hiciera la tarea.
+- Mostró los últimos commits del kit como `3e716f4 ... / xxxxxxx ...`: un marcador de posición en vez de la salida.
+- Propuso la línea de estado «EN_EJECUCION desde 2026-10-24», con una fecha que en los archivos del proyecto es la de un corte y no la de inicio del estado.
+- Dijo que el proyecto no tenía ninguna referencia al kit. Es cierto en `AGENTS.md`; `ESTADO.md`, `MEMORIA.md` y `docs/decisiones.md` sí lo mencionan.
+- Propuso el `CLAUDE.md` aunque OpenCode lee `AGENTS.md` directamente.
+- No dijo el nivel de modelo.
+
+No fue un fallo: la línea «Metodología: Kit Universal… en [ruta]» sale de la plantilla breve del propio kit. Pero la ruta es de cada equipo y el proyecto viaja por GitHub: RK-43.
+
+Cambios en el kit (MK-087): lo que no consta en un archivo queda como pendiente, y si se anuncia una lectura se hace en el mismo turno; el `CLAUDE.md` se propone solo si el proyecto se usa con Claude Code.
+
 ## Aprendizajes que cruzan varios casos
 
 - **Los comandos cortos bastan.** Las recepciones funcionaron con un comando de unas veinte líneas más los archivos del proyecto, sin leer el módulo de migración.
@@ -298,3 +340,5 @@ Cambios en el kit: el instalador avisa si el kit no está en la rama principal o
 - **El texto pegado no vale como decisión.** Cuando el mensaje llega solo como texto pegado y contiene una decisión reservada al responsable, la sesión pide confirmación escrita por él. Una frase propia al inicio lo evita.
 - **Recibir, adoptar, revisar y retomar son pasos distintos.** Mezclarlos en una sola instrucción no funciona con un proyecto pausado.
 - **Lo que se carga solo es lo que cuenta.** Estado, pausa y reglas vigentes tienen que estar en el archivo que la aplicación carga en cada sesión.
+- **Un modelo que no es del nivel pedido se nota en los detalles.** En OpenCode, con un modelo del que no se sabe el nivel, la adopción acertó en lo esencial y falló en marcadores, supuestos y un turno cortado (C-18). Los niveles del kit solo tienen traducción para Claude Code (RK-42).
+- **La carpeta de trabajo importa tanto como el comando.** Un comando de entrada ejecutado en una carpeta que agrupa proyectos trata el conjunto como un proyecto (C-17).

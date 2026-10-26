@@ -97,10 +97,21 @@ class PruebasOtrasAplicaciones(unittest.TestCase):
         self.instalar()
         for nombre in (p.name for p in instalar.skills_del_kit()):
             contenido = (self.destino / nombre / "SKILL.md").read_text(encoding="utf-8")
+            sin_frases = contenido
+            for frase in instalar.FRASES_CON_CLAUDE_CODE:
+                sin_frases = sin_frases.replace(frase, "")
             for propio in ("Claude Code", "$ARGUMENTS", "`/kit-", "/model", "MODELOS.md", ".claude/settings.json",
                            "disable-model-invocation", "argument-hint", "RUTA_DEL_KIT"):
-                self.assertNotIn(propio, contenido, f"{nombre}: queda {propio}")
+                self.assertNotIn(propio, sin_frases, f"{nombre}: queda {propio}")
             self.assertIn(instalar.MARCA, contenido)
+
+    def test_la_condicion_de_claude_code_se_conserva_en_las_otras_aplicaciones(self) -> None:
+        """El CLAUDE.md de respaldo se propone solo si el proyecto se usa con Claude Code; la frase no debe volverse «esta aplicación»."""
+        self.instalar("opencode")
+        for nombre in ("kit-adoptar", "kit-recibir", "kit-iniciar"):
+            contenido = (self.destino / nombre / "SKILL.md").read_text(encoding="utf-8")
+            self.assertIn("se usa o se usará con Claude Code", contenido, nombre)
+            self.assertNotIn("se usa o se usará con esta aplicación", contenido, nombre)
 
     def test_cabecera_valida_con_metadatos_de_opencode(self) -> None:
         import re
@@ -111,9 +122,19 @@ class PruebasOtrasAplicaciones(unittest.TestCase):
             contenido = (self.destino / nombre / "SKILL.md").read_text(encoding="utf-8")
             cabecera = contenido.split("\n---\n", 1)[0]
             self.assertTrue(cabecera.startswith("---\nname: " + nombre + "\ndescription: "), nombre)
-            self.assertIn('opencode/slash: "true"', cabecera)
+            self.assertNotIn("opencode/slash", cabecera)
             self.assertIn('opencode/autoinvoke: "false"', cabecera)
             self.assertEqual(len(re.findall(r"^Nivel de modelo: ", contenido, re.MULTILINE)), 1, nombre)
+
+    def test_los_comandos_de_entrada_comprueban_la_carpeta_y_no_inventan(self) -> None:
+        """Casos C-17 y C-18: una carpeta que agrupa, nombres derivados del mantenimiento, datos supuestos y turnos cortados."""
+        self.instalar("opencode")
+        for nombre in ("kit-adoptar", "kit-recibir", "kit-iniciar"):
+            contenido = (self.destino / nombre / "SKILL.md").read_text(encoding="utf-8")
+            self.assertIn("la carpeta de trabajo es la de un solo proyecto", contenido, nombre)
+            self.assertIn("queda como pendiente y no se supone", contenido, nombre)
+            self.assertIn("03_ESTRUCTURA_BASE_CARPETAS.md", contenido, nombre)
+            self.assertIn("en ese mismo turno", contenido, nombre)
 
     def test_codex_no_los_ejecuta_por_su_cuenta(self) -> None:
         self.instalar()

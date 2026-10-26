@@ -103,9 +103,9 @@ Instálalos una vez, desde la carpeta `Adaptadores/Comandos_del_kit`:
 python instalar.py --aplicacion opencode
 ```
 
-Quedan en `~/.agents/skills/`, la misma carpeta de Codex. Cada uno lleva el metadato que lo ofrece como `/kit-retomar` y el que impide que OpenCode lo cargue por su cuenta.
+Quedan en `~/.agents/skills/`, la misma carpeta de Codex. Cada uno lleva el metadato que impide que OpenCode lo cargue por su cuenta. Se usan escribiendo `@` y el nombre, por ejemplo `@kit-retomar`: no aparecen en la lista de `/` (observado el 2026-10-25 en OpenCode 2.1.3, de acuerdo con su documentación, que no describe un metadato para ofrecerlos como comandos con barra).
 
-Si también usas Claude Code en el mismo equipo, OpenCode verá los comandos dos veces, porque además lee `~/.claude/skills/`. Su documentación pide que los nombres no se repitan, y no dice cuál gana. Para evitarlo, define la variable de entorno `OPENCODE_DISABLE_CLAUDE_CODE_SKILLS=1`, que hace que OpenCode no lea las skills de Claude Code. Por probar.
+Si también usas Claude Code en el mismo equipo, OpenCode ve los comandos dos veces, porque además lee `~/.claude/skills/`. En OpenCode 2, según su documentación, gana el registrado después, y `~/.agents/skills` queda por encima de `~/.claude/skills`: se usa la copia de OpenCode. En la versión 1 la documentación no dice cuál gana, y pide nombres únicos. Si aun así quieres que no lea las skills de Claude Code, la variable de entorno `OPENCODE_DISABLE_CLAUDE_CODE_SKILLS=1` lo hace; por probar.
 
 Por probar: si el texto que escribes después del comando le llega como encargo. Los comandos propios de OpenCode reciben ese texto con `$ARGUMENTS`; la documentación de skills no lo dice.
 
@@ -127,7 +127,7 @@ OpenCode se conecta a modelos de varios proveedores. Por definir: cómo aplicar 
 
 En una carpeta de prueba, nunca en un proyecto real:
 
-1. Instalar los comandos con la opción de la aplicación y comprobar que aparecen: `$` o `/skills` en Codex, `/` en OpenCode.
+1. Instalar los comandos con la opción de la aplicación y comprobar que aparecen: `$` o `/skills` en Codex; en OpenCode, al escribir `@`.
 2. Escribir una pregunta cualquiera y comprobar que la IA no ejecuta un comando del kit por su cuenta.
 3. Ejecutar el comando de iniciar con un propósito escrito a continuación y comprobar que lo toma, sin volver a preguntarlo.
 4. Aprobar la propuesta y comprobar que crea `AGENTS.md`, la memoria y las decisiones.

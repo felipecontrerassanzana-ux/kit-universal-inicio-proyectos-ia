@@ -40,7 +40,11 @@ APLICACIONES = {
 }
 OPENAI_YAML = "policy:\n  allow_implicit_invocation: false\n"
 CAMPOS_SOLO_CLAUDE = ("disable-model-invocation:", "argument-hint:")
-METADATOS_OPENCODE = 'metadata:\n  opencode/slash: "true"\n  opencode/autoinvoke: "false"\n'
+# Según la documentación de OpenCode 2, el único metadato que interpreta es opencode/autoinvoke. Los skills se cargan con @nombre; no hay
+# un metadato que los ofrezca como comandos con barra.
+METADATOS_OPENCODE = 'metadata:\n  opencode/autoinvoke: "false"\n'
+# Frases donde Claude Code es el producto del que se habla y no la aplicación que ejecuta el comando: se conservan al neutralizar.
+FRASES_CON_CLAUDE_CODE = ("se usa o se usará con Claude Code",)
 
 # Texto propio de Claude Code y su versión neutral, en el orden en que se aplica.
 LINEAS_NEUTRAS = {
@@ -107,8 +111,12 @@ def neutralizar(texto: str) -> str:
         lineas.append(linea)
     cuerpo = "\n".join(lineas)
     cuerpo = NIVEL.sub(lambda m: NIVEL_NEUTRO.replace("NIVEL", m.group(1), 1), cuerpo)
+    for i, frase in enumerate(FRASES_CON_CLAUDE_CODE):
+        cuerpo = cuerpo.replace(frase, f"\x00{i}\x00")
     for antes, despues in REEMPLAZOS_NEUTROS:
         cuerpo = cuerpo.replace(antes, despues)
+    for i, frase in enumerate(FRASES_CON_CLAUDE_CODE):
+        cuerpo = cuerpo.replace(f"\x00{i}\x00", frase)
     cabecera_texto = "\n".join(cabecera).replace("Claude Code", "esta aplicación")
     return "---\n" + cabecera_texto + "\n" + METADATOS_OPENCODE + "---\n" + cuerpo
 
