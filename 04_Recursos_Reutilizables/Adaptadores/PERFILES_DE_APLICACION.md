@@ -106,7 +106,7 @@ DOCUMENTADO en la documentación de la versión 2 de skills (consultada el 2026-
 
 OBSERVADO el 2026-10-25 por el responsable en OpenCode 2.1.3: los comandos del kit instalados en `~/.agents/skills` se cargan con `@kit-adoptar` aunque estén ocultos al modelo, y no aparecen en la lista de `/`.
 
-PENDIENTE: interfaz Windows/WSL, esquema de configuración válido, orden real de instrucciones, permisos edición/comandos, continuidad de sesión, si el texto escrito junto a la mención llega como encargo, y los niveles de modelo y la ventana de contexto de cada modelo (RK-42). No instalar, conectar proveedores o introducir claves como parte del diagnóstico documental.
+PENDIENTE: interfaz Windows/WSL, esquema de configuración válido, orden real de instrucciones, permisos edición/comandos, continuidad de sesión, si el texto escrito junto a la mención llega como encargo, y la ventana de contexto de cada modelo, que la documentación consultada no publica; los niveles y cómo cambiar de modelo están en `NIVELES_DE_MODELO.md` (RK-42, MK-088). No instalar, conectar proveedores o introducir claves como parte del diagnóstico documental.
 
 ## P-07 — Microsoft Copilot Windows: inclusión condicionada
 

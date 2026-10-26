@@ -1002,6 +1002,22 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-089 — reglas de ahorro de contexto y del límite de uso · 2026-10-26
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Con el 77 % del límite semanal usado y tres días por delante, Felipe propuso un proxy de compresión (Headroom). El informe `/usage` de la semana mostró que el gasto venía de sesiones largas (82 %), de no empezar de nuevo al cambiar de tarea (95 %) y del modelo más capaz (65 %); los comandos del kit sumaban 6 % o menos y el caché acertaba el 97 % | Manual, sección «Modelos y ahorro de sesiones», con tres hábitos | Los hábitos no decían cuándo cerrar una sesión, cómo decidir cuánto leer ni qué herramientas de terceros se descartan y por qué | Documento nuevo con siete reglas (una sesión por tarea, señales para cerrar, nivel de modelo, lectura según tamaño con umbrales iniciales, salidas voluminosas filtradas, no releer, medir primero), lo que no se adopta (proxies, `.claudeignore`, empaquetadores de código) y una tabla por aplicación. El manual lo enlaza | `Adaptadores/AHORRO_DE_CONTEXTO.md`, `MANUAL_USUARIO.md` |
+
+Por indicación de Felipe, tras revisar dos propuestas de otro asistente. Documentación consultada el 2026-10-26: costos y pasarelas de Claude Code (la suscripción sigue siendo la credencial si solo se cambia la dirección base; los gateways de terceros no los respalda Anthropic), README de Headroom (benchmarks propios, telemetría anónima activa por defecto, `headroom unwrap` para deshacer) y configuración de OpenCode. Una afirmación de la propuesta, el archivo `.claudeignore`, no aparece en la documentación consultada y no se recoge. Límite: los umbrales de lectura son iniciales y no se han calibrado. Ampliación del mismo día, por indicación de Felipe, que pidió hacer ya lo necesario: `kit-cierre` ahora recomienda seguir en una conversación nueva, con la razón, y `kit-retomar` lee los documentos según su tamaño; el manual gana la sección «Cómo se encadenan las sesiones», con el ciclo retomar, trabajar, cerrar y empezar de nuevo, y lo que `/clear` borra y no borra según la documentación de Claude Code. Falta, en RK-44, la regla en el bloque del componente 05 (cambia la versión) y el nombre del comando equivalente en OpenCode y Codex. Archivos añadidos: `skills/kit-cierre`, `skills/kit-retomar`.
+
+## MK-088 — niveles de modelo por capacidad y modo reducido para otras aplicaciones · 2026-10-25
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Los comandos de OpenCode y Codex remitían a la sección del manual para los niveles, sin decir qué modelo ni cómo cambiarlo, y un modelo chico o de contexto corto (C-18, DK-027) seguía el comando completo sin ajustar el ritmo | Componente 05, nivel de modelo según la tarea; `Claude_Code/MODELOS.md` | La traducción a modelos solo existía para Claude Code | Archivo nuevo `NIVELES_DE_MODELO.md`: los tres niveles definidos por capacidad y contexto, cómo cambiar de modelo y de razonamiento en OpenCode y Codex según su documentación, y un modo reducido (leer de a uno, un paso por turno, no escribir sin haber leído, citar archivo y línea, resultado parcial en los comandos del nivel más capaz). `instalar.py` hace que las copias para otras aplicaciones remitan a ese archivo y apliquen el modo reducido si se sigue con un modelo rápido o de contexto chico | `Adaptadores/NIVELES_DE_MODELO.md`, `Comandos_del_kit/instalar.py`, `pruebas/test_instalar.py`, `MANUAL_USUARIO.md`, `PERFILES_DE_APLICACION.md` |
+
+Por indicación de Felipe ("hazlo así", tanda 2). Documentación consultada el 2026-10-25: modelos y configuración de OpenCode, modelos de Codex. Ninguna publica el tamaño de contexto por modelo: queda dicho en el archivo. Comprobación: 21 pruebas del instalador, con la remisión al archivo y a su existencia. Límite: el modo reducido no se probó con un modelo chico real; lo siguiente es una prueba de `@kit-adoptar` en OpenCode con uno. La ruta del kit en los proyectos sigue pendiente (RK-43).
+
 ## MK-087 — comandos de entrada: carpeta de un solo proyecto, sin supuestos y CLAUDE.md condicional · 2026-10-25
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

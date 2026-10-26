@@ -67,9 +67,10 @@ REEMPLAZOS_NEUTROS = [
 ]
 NIVEL = re.compile(r"^Nivel de modelo: ([^.]+)\..*$", re.MULTILINE)
 NIVEL_NEUTRO = (
-    "Nivel de modelo: NIVEL. Los niveles están en la sección «Modelos y ahorro de sesiones» de "
-    "`" + MARCADOR_RUTA + "/MANUAL_USUARIO.md`. Si el modelo de esta sesión no corresponde a ese nivel, dilo en "
-    "una línea antes de empezar, pregunta si cambias de modelo o sigues, y espera la respuesta. Si corresponde, "
+    "Nivel de modelo: NIVEL. Los niveles, por capacidad, y el modo reducido están en "
+    "`" + MARCADOR_RUTA + "/04_Recursos_Reutilizables/Adaptadores/NIVELES_DE_MODELO.md`. Si el modelo de esta sesión no "
+    "corresponde a ese nivel, dilo en una línea antes de empezar, pregunta si cambias de modelo o sigues, y espera la "
+    "respuesta; si sigues con un modelo rápido o de contexto chico, aplica el modo reducido de ese archivo. Si corresponde, "
     "no digas nada sobre el modelo.")
 
 

@@ -11,6 +11,7 @@ Estado: EN_EJECUCION desde 2026-10-12 · decisión: DK-015, delegación del mant
 - Para el porqué de una decisión o el detalle de un hallazgo, consultar `Mantenimiento/MEMORIA_HISTORIA_KIT.md`, `Mantenimiento/CONTINUIDAD_2026-10-13.md` y `Mantenimiento/REVISION_INTEGRAL_2026-10-13.md`; no hace falta leerlos en cada sesión.
 - Comprobar Git antes de creer cualquier estado escrito: `git fetch`, `git status` y que la rama principal esté al día con el remoto.
 - El chat no es la fuente de contexto. Tras una compresión o una sesión nueva, releer estos archivos.
+- Al terminar una tarea, cerrar con `/kit-cierre` y abrir la siguiente en una ventana nueva, no con `/clear`, y empezarla con `/kit-retomar`. Una conversación larga recarga todo lo anterior en cada mensaje y gasta el límite de uso (`Adaptadores/AHORRO_DE_CONTEXTO.md`).
 
 ## Fuentes de verdad
 

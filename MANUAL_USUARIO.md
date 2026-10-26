@@ -228,13 +228,26 @@ Muchas aplicaciones dejan elegir entre modelos de distinta capacidad. El más ca
 | Retomar, cerrar la sesión, pausar, aplicar cambios ya decididos, redactar con un alcance claro | Intermedio |
 | Consultar el estado o hacer una pregunta puntual | Rápido |
 
-Recibir un proyecto va en el nivel más capaz por una prueba real. Con el intermedio, una recepción siguió el procedimiento, pero dejó archivos sin leer y afirmó una contradicción que no existía. La IA te avisa al empezar si la tarea pide otro nivel, y seguir con el que tienes es una decisión válida. Qué modelo corresponde a cada nivel depende de la aplicación: para Claude Code está en [MODELOS.md](04_Recursos_Reutilizables/Adaptadores/Claude_Code/MODELOS.md), y las otras guías lo dirán.
+Recibir un proyecto va en el nivel más capaz por una prueba real. Con el intermedio, una recepción siguió el procedimiento, pero dejó archivos sin leer y afirmó una contradicción que no existía. La IA te avisa al empezar si la tarea pide otro nivel, y seguir con el que tienes es una decisión válida. Qué modelo corresponde a cada nivel depende de la aplicación: para Claude Code está en [MODELOS.md](04_Recursos_Reutilizables/Adaptadores/Claude_Code/MODELOS.md); para las demás aplicaciones, los niveles por capacidad, cómo cambiar de modelo y el modo reducido para modelos o contextos chicos están en [NIVELES_DE_MODELO.md](04_Recursos_Reutilizables/Adaptadores/NIVELES_DE_MODELO.md).
 
-Tres hábitos ahorran más que elegir bien el modelo:
+Tres hábitos ahorran más que elegir bien el modelo (las reglas completas, con lo observado y lo que no se adopta, están en [AHORRO_DE_CONTEXTO.md](04_Recursos_Reutilizables/Adaptadores/AHORRO_DE_CONTEXTO.md)):
 
 - **Cierra y abre sesiones en vez de alargarlas.** Cada mensaje de una conversación larga vuelve a cargar todo lo anterior. Al terminar una tarea, cierra la sesión y empieza la siguiente en una nueva: el proyecto se retoma desde sus archivos.
 - **Revisa un proyecto entero solo cuando vas a trabajarlo.** Es de lo más caro que hace el kit.
 - **Escribe tú las decisiones en vez de pegarlas,** para evitar la confirmación.
+
+### Cómo se encadenan las sesiones
+
+Abrir una conversación nueva en el mismo proyecto no pierde nada, porque el estado vive en los archivos del proyecto y no en el chat. El ciclo es:
+
+1. **Empezar:** `/kit-retomar`. Lee las reglas y la memoria persistente del proyecto y te dice en qué quedó y qué sigue.
+2. **Trabajar** una sola tarea.
+3. **Cerrar:** `/kit-cierre`. Deja la memoria al día para la próxima sesión.
+4. **Empezar de nuevo,** en la misma ventana o en otra: en Claude Code, `/clear` abre una conversación vacía; la anterior queda guardada y vuelve con `/resume`. Luego, otra vez `/kit-retomar`.
+
+`/clear` vacía el contexto de la conversación, no el proyecto: las reglas (`CLAUDE.md` o `AGENTS.md`) se cargan de nuevo al empezar y los archivos siguen donde estaban. Lo que no estaba escrito en un archivo, como una idea conversada o una decisión sin registrar, no pasa a la conversación nueva; por eso se cierra antes con `/kit-cierre`. `/compact` es distinto: resume la conversación y sigue en ella, útil cuando el mismo tema continúa.
+
+En las otras aplicaciones el ciclo es el mismo; cambia el comando que abre una conversación nueva. Cómo se llama en cada una está pendiente de investigar.
 
 ## Glosario
 
