@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-10-26 — MK-092 · `/clear` equivale a una ventana nueva, sin cambio metodológico
+
+Detalle en el [registro de mejoras, MK-092](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-092--clear-equivale-a-una-ventana-nueva--2026-10-26).
+
 ## 2026-10-26 — v3.5.0 — el proyecto remite a la ubicación del kit en vez de escribirla
 
 Por qué MENOR. Según la regla de numeración de CONTRIBUTING, cambia lo que un proyecto debe tener: la línea «Metodología» de su archivo de reglas ya no lleva la ruta del kit.

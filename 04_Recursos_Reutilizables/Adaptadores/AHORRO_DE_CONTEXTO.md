@@ -16,7 +16,7 @@ La causa es la longitud de la conversación: cada mensaje reenvía todo lo anter
 
 ## Reglas
 
-1. **Una sesión, una tarea.** Al terminarla, se cierra con `kit-cierre` y la siguiente va en una sesión nueva; el proyecto se retoma desde sus archivos. Es el ahorro mayor.
+1. **Una sesión, una tarea.** Al terminarla, se cierra con `kit-cierre` y la siguiente va en una sesión nueva; el proyecto se retoma desde sus archivos. Es el ahorro mayor. En Claude Code, `/clear` en la misma ventana y una ventana nueva dan el mismo punto de partida: medido el 2026-10-26 tras `/kit-retomar`, 65,2k y 66,3k tokens de 1M, con la misma base fija. La conversación anterior queda guardada en el equipo y no se envía mientras no se abra con `/resume`; para retomar no hace falta, porque la continuidad sale de los archivos.
 2. **Señales para cerrar la sesión.** La IA lo dice, en una línea, cuando ocurre alguna: se cerró la tarea pedida; el usuario pasa a un tema sin relación; la aplicación compactó la conversación; la sesión lleva muchos turnos o el uso de contexto pasa de la mitad de la ventana, si la aplicación lo muestra. No cierra por su cuenta.
 3. **Nivel de modelo según la tarea,** con el intermedio como predeterminado. Subir al más capaz solo para lo que lo pide.
 4. **Leer según el tamaño, no por costumbre.** Antes de leer un documento, mirar su tamaño. Hasta unos 20 KB se lee entero si hace falta. Entre 20 y 60 KB, por secciones o buscando lo que se necesita. Sobre 60 KB, solo buscando; un documento histórico no se lee entero salvo que la tarea lo pida. Estos umbrales son iniciales y se calibran con el uso.
