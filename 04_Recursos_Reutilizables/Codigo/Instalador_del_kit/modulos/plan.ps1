@@ -81,7 +81,9 @@ function Nuevo-PlanInstalacion {
         $plan += Nuevo-PasoPlan -Id "05" -Nombre "Verificación final" -Script (Join-Path $CarpetaPasos "05-verificacion-final.ps1") -Parametros @{ Aplicaciones = $lista; KitRaiz = $KitRaiz; Destino = $Destino } -Dependencias @("04")
     }
     if ($RaicesAccesos) {
-        $plan += Nuevo-PasoPlan -Id "06" -Nombre "Accesos de los proyectos" -Script (Join-Path $CarpetaPasos "06-accesos-escritorio.ps1") -Parametros @{ Raices = $RaicesAccesos; Excluir = $ExcluirAccesos; Destino = $DestinoAccesos; KitRaiz = $KitRaiz; CarpetaDatos = $CarpetaDatos; Confirmado = $Confirmado } -Dependencias @("00")
+        # Los accesos abren VS Code: si este plan lo instala, esperan a que termine bien.
+        $antesAccesos = if (@($InstalarAplicaciones) -contains "vscode") { @("03b") } else { @("00") }
+        $plan += Nuevo-PasoPlan -Id "06" -Nombre "Accesos de los proyectos" -Script (Join-Path $CarpetaPasos "06-accesos-escritorio.ps1") -Parametros @{ Raices = $RaicesAccesos; Excluir = $ExcluirAccesos; Destino = $DestinoAccesos; KitRaiz = $KitRaiz; CarpetaDatos = $CarpetaDatos; Confirmado = $Confirmado } -Dependencias $antesAccesos
     }
     return $plan
 }
@@ -144,7 +146,8 @@ function Obtener-ConfiguracionGitDe {
 function Obtener-AplicacionDe {
     param([object]$Apps, [string]$Id)
     if (-not $Apps) { return $null }
-    return (@($Apps.aplicaciones) | Where-Object { $_.id -eq $Id } | Select-Object -First 1)
+    # El editor viene aparte, en informativas.
+    return (@($Apps.aplicaciones) + @($Apps.informativas) | Where-Object { $_.id -eq $Id } | Select-Object -First 1)
 }
 
 function Nueva-Propuesta {
@@ -221,7 +224,8 @@ function Obtener-Bloqueos {
     param([Parameter(Mandatory = $true)][object]$Equipo, [Parameter(Mandatory = $true)][object]$Seleccion, [object]$Apps = $null)
     $bloqueos = @()
     if ([int]$Equipo.fallos -gt 0) { $bloqueos += "Hay $($Equipo.fallos) problema(s) en el equipo que impiden instalar; el detalle está en las etiquetas de Equipo y en la pestaña Consola." }
-    $conIA = @(@($Apps.aplicaciones) | Where-Object { $_.detectada }).Count -gt 0 -or @($Seleccion.instalarApps).Count -gt 0
+    # El editor no cuenta como aplicación de IA.
+    $conIA = @(@($Apps.aplicaciones) | Where-Object { $_.detectada }).Count -gt 0 -or @($Seleccion.instalarApps | Where-Object { $_ -ne "vscode" }).Count -gt 0
     if (-not $conIA) { $bloqueos += "Elige al menos una aplicación de IA: sin ella el kit no tiene con quién trabajar. OpenCode se instala a mano; después pulsa «Volver a revisar»." }
     if (@($Seleccion.comandosApps).Count -gt 0 -and -not $Equipo.python -and -not $Seleccion.instalarPython) { $bloqueos += "Los comandos del kit necesitan Python: marca Python o desmarca los comandos." }
     if ($Seleccion.accesosPedidos -and -not $Seleccion.raicesAccesos) { $bloqueos += "Indica la carpeta que contiene tus proyectos, para los accesos del escritorio." }

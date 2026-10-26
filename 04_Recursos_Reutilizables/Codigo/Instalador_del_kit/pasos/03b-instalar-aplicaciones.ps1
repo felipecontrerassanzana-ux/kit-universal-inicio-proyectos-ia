@@ -1,11 +1,11 @@
 ﻿<#
 .SINOPSIS
   Paso 03b. Instala las aplicaciones de IA marcadas que falten, con el identificador que documenta su
-  fabricante: Claude Code y ChatGPT para escritorio, con Codex. Nunca instala sin -Confirmado.
+  fabricante: Claude Code, ChatGPT para escritorio, con Codex, y el editor VS Code. Nunca instala sin -Confirmado.
 
 .NOTAS
-  -Aplicaciones: lista separada por comas de claude-code y codex. OpenCode y VS Code no tienen un método
-  por winget documentado por su fabricante: si se piden, el paso dice cómo instalarlos a mano y termina con 1.
+  -Aplicaciones: lista separada por comas de claude-code, codex y vscode. OpenCode no tiene un método por winget
+  documentado por su fabricante: si se pide, el paso dice cómo instalarlo a mano y termina con 1.
   La cuenta de cada aplicación la pone la persona, dentro de la aplicación.
 #>
 [CmdletBinding()]

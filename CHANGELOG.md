@@ -1,5 +1,21 @@
 # Cambios del kit
 
+## 2026-10-26 — v3.5.0 — el proyecto remite a la ubicación del kit en vez de escribirla
+
+Por qué MENOR. Según la regla de numeración de CONTRIBUTING, cambia lo que un proyecto debe tener: la línea «Metodología» de su archivo de reglas ya no lleva la ruta del kit.
+
+Qué cambia. La plantilla breve y el componente 05 piden referenciar el kit por su nombre y sin ruta, y remiten a `.kit-universal/ruta.txt`, dentro de la carpeta personal del usuario. El instalador de los comandos escribe ese archivo con la ubicación del kit en cada equipo. Motivo y evidencia en el [registro de mejoras, MK-091](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-091--ubicación-del-kit-portable-y-vs-code-en-el-instalador--2026-10-26).
+
+Qué se conserva. Todo lo de 3.4.0. Los comandos ya resolvían la ruta al instalarse y siguen igual.
+
+Qué hace un proyecto que la adopta. `/kit-adoptar` sustituye la ruta escrita por la referencia sin ruta; en cada equipo basta haber ejecutado el instalador de los comandos una vez. Un proyecto que conserva su ruta sigue funcionando en el equipo donde se escribió.
+
+Cómo se comprobó y límites. 25 pruebas del instalador de comandos; contraste de versión con `git grep`. No se vio funcionar en un proyecto ni en un segundo equipo; OpenCode y Codex leen la misma carpeta de comandos, pero no se probó que lean `ruta.txt`. Autoría: Claude, por indicación de Felipe.
+
+## 2026-10-26 — MK-091 · VS Code en el instalador, sin cambio metodológico
+
+Detalle en el [registro de mejoras, MK-091](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-091--ubicación-del-kit-portable-y-vs-code-en-el-instalador--2026-10-26).
+
 ## 2026-10-26 — v3.4.0 — ahorro de contexto en el bloque de reglas
 
 Por qué MENOR. Según la regla de numeración de CONTRIBUTING, se agrega una regla al núcleo: el bloque de reglas ahora pide cuidar el contexto de la conversación.

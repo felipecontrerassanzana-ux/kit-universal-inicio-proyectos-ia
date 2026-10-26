@@ -39,16 +39,16 @@ function Llamar-Instalar {
 }
 
 try {
-    Probar-Caso "Catálogo: solo Claude Code y ChatGPT con Codex tienen instalación automática, con su identificador oficial" {
+    Probar-Caso "Catálogo: Claude Code, ChatGPT con Codex y VS Code tienen instalación automática, con su identificador documentado" {
         $catalogo = @(Obtener-CatalogoAplicaciones)
         Exigir ((($catalogo | ForEach-Object { $_.id }) -join ",") -eq "claude-code,codex,opencode,vscode") "El catálogo no tiene las cuatro entradas esperadas"
         $claude = Obtener-EntradaCatalogo -Id "claude-code"; $codex = Obtener-EntradaCatalogo -Id "codex"
         Exigir ($claude.winget -eq "Anthropic.ClaudeCode" -and $claude.fuente -eq "winget") "Claude Code debe ir por winget con Anthropic.ClaudeCode"
         Exigir ($codex.winget -eq "9PLM9XGG6VKS" -and $codex.fuente -eq "msstore") "ChatGPT con Codex debe ir por la tienda con 9PLM9XGG6VKS"
-        foreach ($id in @("opencode", "vscode")) {
-            $e = Obtener-EntradaCatalogo -Id $id
-            Exigir (-not $e.winget -and $e.manual -and $e.documentacion -match "^https://") "$id no debe instalarse solo y debe decir cómo hacerlo a mano"
-        }
+        $vscode = Obtener-EntradaCatalogo -Id "vscode"
+        Exigir ($vscode.winget -eq "Microsoft.VisualStudioCode" -and $vscode.fuente -eq "winget" -and $vscode.tipo -eq "editor") "VS Code debe ir por winget con Microsoft.VisualStudioCode"
+        $opencode = Obtener-EntradaCatalogo -Id "opencode"
+        Exigir (-not $opencode.winget -and $opencode.manual -and $opencode.documentacion -match "^https://") "opencode no debe instalarse solo y debe decir cómo hacerlo a mano"
         Exigir ($null -eq (Obtener-EntradaCatalogo -Id "inventada")) "Un id desconocido no debe estar en el catálogo"
     }
 
@@ -64,6 +64,8 @@ try {
             $simCodex = Llamar-Instalar -Id "codex" -Simular
             Exigir ($simCodex.codigo -eq 0 -and $simCodex.texto -match "9PLM9XGG6VKS -s msstore") "La simulación de Codex debía mostrar la tienda: $($simCodex.texto)"
             ${function:script:Probar-AplicacionPresente} = { param($Id) [void]$Id; $false }
+            $simVscode = Llamar-Instalar -Id "vscode" -Simular
+            Exigir ($simVscode.codigo -eq 0 -and $simVscode.texto -match "winget install -e --id Microsoft.VisualStudioCode" -and $simVscode.texto -notmatch "msstore") "La simulación de VS Code debía mostrar winget: $($simVscode.texto)"
             $simClaude = Llamar-Instalar -Id "claude-code" -Simular
             Exigir ($simClaude.codigo -eq 0 -and $simClaude.texto -match "Anthropic.ClaudeCode" -and $simClaude.texto -notmatch "msstore") "La simulación de Claude Code debía mostrar winget sin la tienda"
             $sin = Llamar-Instalar -Id "codex" -CarpetaDatos $datos
@@ -186,6 +188,10 @@ try {
         $porId = @{}; foreach ($p in $con) { $porId[$p.id] = $p }
         Exigir ($porId["03b"].parametros.Aplicaciones -eq "codex" -and $porId["03b"].parametros.Confirmado -and ($porId["03b"].dependencias -join ",") -eq "00") "El paso 03b no quedó bien armado"
         Exigir ($porId["06"].parametros.Raices -eq "C:\Proyectos" -and $porId["06"].parametros.Excluir -eq "Archivados" -and $porId["06"].parametros.Confirmado) "El paso 06 no quedó bien armado"
+        $conEditor = @(Nuevo-PlanInstalacion -CarpetaPasos $pasos -InstalarAplicaciones @("vscode") -Confirmado $true -RaicesAccesos "C:\Proyectos")
+        $editorPorId = @{}; foreach ($p in $conEditor) { $editorPorId[$p.id] = $p }
+        Exigir ($editorPorId["03b"].parametros.Aplicaciones -eq "vscode" -and ($editorPorId["06"].dependencias -join ",") -eq "03b") "Con VS Code por instalar, los accesos deben esperar al paso 03b"
+        Exigir (($porId["06"].dependencias -join ",") -eq "00") "Sin instalar VS Code, los accesos solo dependen del paso 00"
         $sinConfirmar = @(Nuevo-PlanInstalacion -CarpetaPasos $pasos -InstalarAplicaciones @("codex") -RaicesAccesos "C:\Proyectos")
         Exigir (@($sinConfirmar | Where-Object { $_.parametros.PSObject.Properties["Confirmado"] }).Count -eq 0) "Sin aceptación ningún paso lleva -Confirmado"
 
@@ -195,6 +201,12 @@ try {
         Exigir ($texto -match "Anthropic.ClaudeCode" -and $texto -match "Microsoft Store" -and $texto -match "9PLM9XGG6VKS") "Las aplicaciones por instalar no se describen con su origen: $texto"
         Exigir ($texto -notmatch "OpenCode") "OpenCode no se instala desde aquí: no debe aparecer en lo que se hará"
         Exigir ($texto -match "Accesos de VS Code") "Faltan los accesos en lo que se hará"
+        $soloEditor = Nueva-Seleccion -InstalarApps @("vscode")
+        $apps = [PSCustomObject]@{ aplicaciones = @([PSCustomObject]@{ id = "claude-code"; nombre = "Claude Code"; detectada = $false }); informativas = @([PSCustomObject]@{ id = "vscode"; nombre = "VS Code"; detectada = $false }) }
+        Exigir ((@(Obtener-Pendientes -Equipo $equipo -Seleccion $soloEditor -Apps $apps) -join " | ") -match "Microsoft.VisualStudioCode") "VS Code por instalar debe aparecer en lo que se hará"
+        Exigir ((@(Obtener-Bloqueos -Equipo $equipo -Seleccion $soloEditor -Apps $apps) -join " | ") -match "al menos una aplicación de IA") "Instalar solo el editor no debe contar como una aplicación de IA"
+        $editorPresente = [PSCustomObject]@{ aplicaciones = $apps.aplicaciones; informativas = @([PSCustomObject]@{ id = "vscode"; nombre = "VS Code"; detectada = $true }) }
+        Exigir ((@(Obtener-Pendientes -Equipo $equipo -Seleccion $soloEditor -Apps $editorPresente) -join " | ") -notmatch "Microsoft.VisualStudioCode") "Con VS Code ya instalado no debe aparecer por instalar"
     }
 } finally {
     $marca = Get-Date -Format "yyyyMMdd-HHmmss-fff"

@@ -6,7 +6,7 @@ Antes de guardarla como AGENTS.md del proyecto, resolver todos los campos entre 
 
 Si la aplicación carga `AGENTS.md` completo en cada sesión, conviene que sea corto: usar la [plantilla breve](../04_Recursos_Reutilizables/Plantillas/11_AGENTS_BREVE.md), que resume estas mismas reglas en una línea cada una y remite aquí para el detalle. Esta plantilla completa, con su bloque de reglas, sigue siendo la referencia y la opción adecuada cuando la IA no tendrá acceso al kit.
 
-- Ruta del kit o referencia metodológica vigente: `[RUTA_DEL_KIT]`.
+- Referencia del kit: por su nombre, «Kit Universal de Inicio de Proyectos con IA», y sin ruta. La ubicación es de cada equipo y el proyecto puede viajar por GitHub u otro medio; en cada equipo la deja el instalador de los comandos en `.kit-universal/ruta.txt`, dentro de la carpeta personal del usuario, y la plantilla breve remite a ese archivo. Escribir una ruta solo en una copia que no saldrá de este equipo.
 - Versión utilizada: `[VERSION_DEL_KIT]`. Se registra en la memoria persistente, no en el archivo de reglas.
 - Protocolo de pausa y continuidad: `[RUTA_PROTOCOLO_PAUSA]` (componente 08 del núcleo o ubicación adaptada).
 

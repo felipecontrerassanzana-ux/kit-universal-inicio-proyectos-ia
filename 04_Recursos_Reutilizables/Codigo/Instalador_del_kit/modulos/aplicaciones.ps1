@@ -8,7 +8,9 @@
 #   https://learn.chatgpt.com/docs/windows/windows-app. En la tienda, buscar «Codex» por nombre da primero
 #   una aplicación de un tercero: nunca se instala por nombre.
 # - OpenCode documenta choco, scoop, npm, mise y el binario, no winget: se instala a mano.
-# - VS Code documenta su instalador de usuario, no winget: se instala a mano.
+# - VS Code: su página de instalación en Windows no menciona winget, pero la documentación de winget de Microsoft lo
+#   instala con «winget install Microsoft.VisualStudioCode» (learn.microsoft.com/windows/package-manager/winget/install)
+#   y el paquete del repositorio de winget instala el «User setup», que no pide administrador (observado con winget show).
 function Obtener-CatalogoAplicaciones {
     return @(
         [PSCustomObject]@{
@@ -34,10 +36,10 @@ function Obtener-CatalogoAplicaciones {
         },
         [PSCustomObject]@{
             id = "vscode"; nombre = "VS Code"; tipo = "editor"
-            winget = ""; fuente = ""
-            manual = "Descargue el instalador de usuario («User setup») desde https://code.visualstudio.com/download; no pide administrador."
+            winget = "Microsoft.VisualStudioCode"; fuente = "winget"
+            manual = "Descargue el instalador de usuario («User setup») desde https://code.visualstudio.com/download, o winget install Microsoft.VisualStudioCode; no pide administrador."
             documentacion = "https://code.visualstudio.com/docs/setup/windows"
-            nota = "Lo usan los accesos de los proyectos en el escritorio."
+            nota = "Lo usan los accesos de los proyectos en el escritorio. Instalado con winget no se actualiza solo: winget upgrade Microsoft.VisualStudioCode."
         }
     )
 }
@@ -57,7 +59,7 @@ function Probar-AplicacionPresente {
 
 function Instalar-Aplicacion {
     <#
-      Instala una aplicación del catálogo con winget, solo si falta y solo con -Confirmado. Comprueba después,
+      Instala una aplicación o el editor del catálogo con winget, solo si falta y solo con -Confirmado. Comprueba después,
       con la misma detección del paso 03, que quedó instalada, y lo registra. Devuelve el código del paso.
     #>
     param(
