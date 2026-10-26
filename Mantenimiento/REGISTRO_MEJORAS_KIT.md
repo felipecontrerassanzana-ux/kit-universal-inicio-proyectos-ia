@@ -1002,6 +1002,14 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-089 — reglas de ahorro de contexto y del límite de uso · 2026-10-26
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Con el 77 % del límite semanal usado y tres días por delante, Felipe propuso un proxy de compresión (Headroom). El informe `/usage` de la semana mostró que el gasto venía de sesiones largas (82 %), de no empezar de nuevo al cambiar de tarea (95 %) y del modelo más capaz (65 %); los comandos del kit sumaban 6 % o menos y el caché acertaba el 97 % | Manual, sección «Modelos y ahorro de sesiones», con tres hábitos | Los hábitos no decían cuándo cerrar una sesión, cómo decidir cuánto leer ni qué herramientas de terceros se descartan y por qué | Documento nuevo con siete reglas (una sesión por tarea, señales para cerrar, nivel de modelo, lectura según tamaño con umbrales iniciales, salidas voluminosas filtradas, no releer, medir primero), lo que no se adopta (proxies, `.claudeignore`, empaquetadores de código) y una tabla por aplicación. El manual lo enlaza | `Adaptadores/AHORRO_DE_CONTEXTO.md`, `MANUAL_USUARIO.md` |
+
+Por indicación de Felipe, tras revisar dos propuestas de otro asistente. Documentación consultada el 2026-10-26: costos y pasarelas de Claude Code (la suscripción sigue siendo la credencial si solo se cambia la dirección base; los gateways de terceros no los respalda Anthropic), README de Headroom (benchmarks propios, telemetría anónima activa por defecto, `headroom unwrap` para deshacer) y configuración de OpenCode. Una afirmación de la propuesta, el archivo `.claudeignore`, no aparece en la documentación consultada y no se recoge. Límite: los umbrales de lectura son iniciales y no se han calibrado. Ampliación del mismo día, por indicación de Felipe, que pidió hacer ya lo necesario: `kit-cierre` ahora recomienda seguir en una conversación nueva, con la razón, y `kit-retomar` lee los documentos según su tamaño; el manual gana la sección «Cómo se encadenan las sesiones», con el ciclo retomar, trabajar, cerrar y empezar de nuevo, y lo que `/clear` borra y no borra según la documentación de Claude Code. Falta, en RK-44, la regla en el bloque del componente 05 (cambia la versión) y el nombre del comando equivalente en OpenCode y Codex. Archivos añadidos: `skills/kit-cierre`, `skills/kit-retomar`.
+
 ## MK-088 — niveles de modelo por capacidad y modo reducido para otras aplicaciones · 2026-10-25
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
