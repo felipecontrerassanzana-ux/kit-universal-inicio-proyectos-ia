@@ -61,6 +61,18 @@ function Buscar-Comando {
     return $null
 }
 
+function Usar-StderrTolerante {
+    <#
+      Ejecuta un bloque que llama a un programa externo con 2>&1. Con ErrorActionPreference en Stop, Windows PowerShell 5.1
+      convierte en excepción la primera línea que el programa escribe por stderr (avisos de winget, pip, git...) aunque termine
+      bien. Dentro del bloque los errores no son terminantes; el resultado del programa es su código de salida ($LASTEXITCODE).
+    #>
+    param([Parameter(Mandatory = $true)][scriptblock]$Bloque)
+    $preferenciaAnterior = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try { & $Bloque } finally { $ErrorActionPreference = $preferenciaAnterior }
+}
+
 function Instalar-ConWinget {
     <#
       Instala un paquete con winget solo si falta. Nunca instala sin -Confirmado: la ventana
@@ -95,7 +107,7 @@ function Instalar-ConWinget {
         return 1
     }
     Write-Host "Instalando $Nombre con winget ($IdPaquete). Windows puede pedir permiso de administrador."
-    & winget install -e --id $IdPaquete --accept-package-agreements --accept-source-agreements 2>&1 | ForEach-Object { Write-Host ("{0}" -f $_) }
+    Usar-StderrTolerante { & winget install -e --id $IdPaquete --accept-package-agreements --accept-source-agreements 2>&1 | ForEach-Object { Write-Host ("{0}" -f $_) } }
     $codigoWinget = $LASTEXITCODE
     Actualizar-RutaDeSesion
     $ruta = Buscar-Comando $Comando

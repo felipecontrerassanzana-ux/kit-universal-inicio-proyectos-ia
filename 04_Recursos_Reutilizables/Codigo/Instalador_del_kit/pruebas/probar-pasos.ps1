@@ -291,6 +291,38 @@ try {
         Exigir ($log -match "A=\[\] B=\[valor\]") "El valor de B se perdió o se corrió: $log"
         Exigir ($log -match "parámetros con valor vacío que no se pasaron al paso: A") "El log debía avisar que A no se pasó: $log"
     }
+
+    Probar-Caso "El motor no pierde la salida de un paso que escribe por stderr y termina bien" {
+        $nucleo = Join-Path $kit "04_Recursos_Reutilizables\Codigo\Nucleo_Recuperable_Windows"
+        $pasoErr = Join-Path $temporal "paso-stderr.ps1"
+        @('Write-Host "antes del aviso"', 'Write-Error "aviso por stderr"', 'cmd /c "echo linea nativa por stderr 1>&2"', 'Write-Host "despues del aviso"', 'exit 0') | Set-Content -LiteralPath $pasoErr -Encoding UTF8
+        $plan = Join-Path $temporal "plan-stderr.json"
+        $eventos = Join-Path $temporal "eventos-stderr.jsonl"
+        ConvertTo-Json -InputObject @(@{ id = "E"; nombre = "Paso con stderr"; script = $pasoErr; parametros = @{}; dependencias = @() }) -Depth 6 | Set-Content -LiteralPath $plan -Encoding UTF8
+        $argumentosMotor = '-NoProfile -ExecutionPolicy Bypass -File "{0}" -PlanJson "{1}" -RutaEventos "{2}" -CarpetaLogs "{3}"' -f (Join-Path $nucleo "motor-instalacion.ps1"), $plan, $eventos, (Join-Path $temporal "logs-stderr")
+        $motor = Start-Process -FilePath (Join-Path $env:SystemRoot "System32\WindowsPowerShell\v1.0\powershell.exe") -ArgumentList $argumentosMotor -WindowStyle Hidden -Wait -PassThru
+        $log = Get-Content -LiteralPath (Get-ChildItem -LiteralPath (Join-Path $temporal "logs-stderr") -Filter "paso-E-*.log" | Select-Object -First 1).FullName -Raw -Encoding UTF8
+        Exigir ($motor.ExitCode -eq 0) "Un paso que termina con código 0 debía quedar correcto aunque escriba por stderr; el plan terminó $($motor.ExitCode): $log"
+        Exigir ($log -match "despues del aviso") "Se perdió la salida posterior al primer aviso por stderr: $log"
+        Exigir ($log -match "\[error\] .*aviso por" -and $log -match "\[error\] linea nativa por stderr") "Las líneas de stderr debían quedar anotadas con [error]: $log"
+        Exigir ($log -match "<<< Código de salida: 0") "El log debía cerrar con código 0: $log"
+    }
+
+    Probar-Caso "Usar-StderrTolerante deja pasar stderr con ErrorActionPreference en Stop y conserva el código de salida" {
+        $anterior = $ErrorActionPreference
+        $ErrorActionPreference = "Stop"
+        try {
+            if ($PSVersionTable.PSEdition -ne "Core") {
+                $lanzo = $false
+                try { & cmd /c "echo x 1>&2" 2>&1 | ForEach-Object { "{0}" -f $_ } | Out-Null } catch { $lanzo = $true }
+                Exigir $lanzo "La prueba no es válida: en Windows PowerShell 5.1 el stderr sin la función debía lanzar una excepción"
+            }
+            $lineas = @(Usar-StderrTolerante { & cmd /c "echo antes& echo aviso 1>&2& echo despues& exit 3" 2>&1 | ForEach-Object { "{0}" -f $_ } })
+            $codigo = $LASTEXITCODE
+        } finally { $ErrorActionPreference = $anterior }
+        Exigir ($codigo -eq 3) "El código de salida del programa debía conservarse (3), fue $codigo"
+        Exigir (($lineas -join "|") -match "antes" -and ($lineas -join "|") -match "aviso" -and ($lineas -join "|") -match "despues") "Faltaron líneas de la salida: $($lineas -join '|')"
+    }
 } finally {
     $marca = Get-Date -Format "yyyyMMdd-HHmmss-fff"
     $correctas = @($resultados | Where-Object correcto).Count

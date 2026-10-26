@@ -81,7 +81,7 @@ function Instalar-Aplicacion {
     Write-Host "Instalando $($entrada.nombre) con: $orden"
     $argumentos = @("install", "-e", "--id", $entrada.winget, "--accept-package-agreements", "--accept-source-agreements")
     if ($entrada.fuente -eq "msstore") { $argumentos += @("-s", "msstore") }
-    & winget @argumentos 2>&1 | ForEach-Object { Write-Host ("{0}" -f $_) }
+    Usar-StderrTolerante { & winget @argumentos 2>&1 | ForEach-Object { Write-Host ("{0}" -f $_) } }
     $codigoWinget = $LASTEXITCODE
     Actualizar-RutaDeSesion
     if (-not (Probar-AplicacionPresente -Id $Id)) {

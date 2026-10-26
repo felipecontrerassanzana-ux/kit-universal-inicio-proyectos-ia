@@ -1002,6 +1002,14 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-086 — un paso que escribe por stderr ya no queda fallido ni pierde su salida · 2026-10-25
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La tanda 2 del piloto halló que un paso que escribía por stderr (`Write-Error`, avisos de `pip` o `winget`) hacía que el motor dejara de leerlo en esa línea y lo diera por fallido aunque terminara con código 0. Reproducido en el motor del kit con tres pasos de prueba: con `Write-Error` entre dos líneas y con un programa externo que escribe por stderr, el plan terminaba con código 1 y «después del error» no llegaba al log | Guía de instaladores, criterio P8 | Con `ErrorActionPreference` en Stop, Windows PowerShell 5.1 convierte en excepción la primera línea por stderr; el motor y los pasos tenían ese ajuste | El motor lee la salida del paso con los errores no terminantes y lo anota con `[error]`, sin cambiar el resultado, que es el código de salida. Una función común, `Usar-StderrTolerante`, hace lo mismo en las llamadas a `winget` (dos), al gestor de Python, a `instalar.py`, a `git pull` y `git log` y a los accesos. Criterio P13 y entrada del catálogo en la guía; U12 nombra la variedad del idioma | `Nucleo_Recuperable_Windows/motor-instalacion.ps1` (huella y procedencia), `modulos/comun.ps1`, `modulos/aplicaciones.ps1`, `modulos/mantenimiento.ps1`, `pasos/02-python.ps1`, `06-accesos-escritorio.ps1`, `13-actualizar-kit.ps1`, `pruebas/probar-pasos.ps1`, `BORRADOR_GUIA_INSTALADORES.md` |
+
+Pruebas nuevas: el motor deja correcto, con todo su log, un paso con stderr que termina bien (falla con el motor anterior), y `Usar-StderrTolerante` deja pasar stderr bajo Stop y conserva el código de salida (falla sin la función, y la propia prueba comprueba que en 5.1 sin ella se lanza la excepción). Comprobación: seis suites del instalador en Windows PowerShell 5.1 y en PowerShell 7, cinco del núcleo y su verificación de sintaxis en 5.1, y PSScriptAnalyzer sin hallazgos. Límite: no se probó una instalación real con `winget` o el gestor de Python que escriba por stderr; los usos de `git --version` y `git config` en `01-git` y la lectura de la rama en `mantenimiento.ps1` no se cambiaron.
+
 ## MK-085 — motor del núcleo, la simulación valida el script y los parámetros vacíos no se pasan · 2026-10-25
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

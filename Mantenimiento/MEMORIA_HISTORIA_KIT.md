@@ -4,6 +4,10 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-10-25 · MK-086
+
+- La tanda 2 del piloto halló que un paso que escribía por stderr cortaba la lectura del motor y quedaba fallido aunque terminara bien. Se reprodujo en el motor del kit y se corrigió en el motor y en las llamadas a programas externos de los pasos, con una prueba para cada lugar que falla con el código anterior. La guía de instaladores ganó el criterio P13.
+
 ## 2026-10-25 · MK-085
 
 - La evaluación del piloto con la guía halló dos defectos que el motor del kit compartía: la simulación no validaba que el script existiera y los parámetros con valor vacío se pasaban a los pasos. Se corrigieron en el motor, con una prueba para cada uno que falla con el código anterior.
