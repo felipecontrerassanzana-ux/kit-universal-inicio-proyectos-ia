@@ -1002,6 +1002,14 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-092 — `/clear` equivale a una ventana nueva · 2026-10-26
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El `AGENTS.md` del mantenimiento mandaba abrir la tarea siguiente en una ventana nueva «no con `/clear`», mientras el manual y `AHORRO_DE_CONTEXTO.md` recomendaban `/clear`; no constaba el motivo | Línea de ciclo de sesiones de `AGENTS.md` (MK-089 y MK-090) | Contradicción sin medir; afectaba al cálculo de horas y a RK-47 | `AGENTS.md` acepta `/clear` o ventana nueva como equivalentes y aclara que la continuidad sale de los archivos y no de `/resume`; la misma aclaración, con la medición, en el manual y en `AHORRO_DE_CONTEXTO.md`. RK-48 anotada en el roadmap | `AGENTS.md`, `MANUAL_USUARIO.md`, `AHORRO_DE_CONTEXTO.md`, roadmap, memoria y su historia, bitácora, CHANGELOG |
+
+Por indicación de Felipe, que prefirió `/clear` y pidió comparar. Medido con `/context` el 2026-10-26, ambas tras `/kit-retomar` con Sonnet 5.5: tras `/clear`, 65,2k de 1M (base fija ~34,8k y mensajes 30,4k); en ventana nueva, 66,3k (base ~34,9k y mensajes 31,4k). Un solo par de mediciones. Se buscó el motivo de «no con `/clear`» en `AGENTS.md`, la memoria, su historia, el registro, el roadmap, la bitácora y el manual, y no consta. Por la documentación de Claude Code citada en el manual, la conversación anterior queda guardada en el equipo tras `/clear` igual que al abrir una ventana nueva; no se contó en disco. El caché de prompts abarata lo ya enviado, pero el contexto se reenvía en cada mensaje (no se volvió a consultar la documentación de Anthropic). No comprobado: que `/clear` no arrastre algo que `/context` no cuente, como permisos de la sesión. Verificado: `instalar.py --versiones` muestra los nueve comandos instalados en 3.5.0.
+
 ## MK-091 — ubicación del kit portable y VS Code en el instalador · 2026-10-26
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
