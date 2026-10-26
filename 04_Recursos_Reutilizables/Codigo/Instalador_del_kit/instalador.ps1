@@ -52,7 +52,7 @@ $controlesEsperados = @(
     "BtnInstalar", "BtnDiagnosticar", "ListaPasos", "BtnDetener", "TextoConsola", "TextoResumen", "BtnGuardarResumen",
     "ListaGuias", "VisorGuia", "TextoGuiaActual", "BtnAbrirGuia", "TxtBuscarGuia", "BtnBuscarGuia", "TextoResultados", "ListaResultados", "TextoAcuerdos", "TextoAvisos", "TextoAvisoMant", "BtnVersiones", "BtnReinstalar", "BtnRetirar", "BtnDesinstalar",
     "BtnVerCambios", "BtnActualizarKit", "BtnExportar", "BtnCarpetaKit", "BtnCarpetaComandos", "BtnCarpetaRegistros", "TextoRegistro", "TextoSalidaMant",
-    "ChkInstClaude", "ChkInstCodex", "TextoManual", "ChkAccesos", "TxtRaices", "TxtExcluir",
+    "ChkInstClaude", "ChkInstCodex", "ChkInstVscode", "TextoManual", "ChkAccesos", "TxtRaices", "TxtExcluir",
     "TextoAppClaude", "TextoAppCodex", "TextoAppOpencode", "TextoPython", "ChkPython", "TextoGit", "ChkGit", "ChkQuotepath", "TextoVscode", "TextoBloqueo",
     "PanelEquipo", "ExpAvisos", "EstadoClaude", "EstadoCodex", "EstadoOpencode", "ComandosEstadoClaude", "ComandosEstadoCodex", "ComandosEstadoOpencode",
     "FilaPython", "FilaGit", "FilaQuotepath", "ExpOpcional", "PanelAccesos"
@@ -136,7 +136,7 @@ function Actualizar-Controles {
     foreach ($casilla in $casillas.Values) { $casilla.IsEnabled = -not $enCurso }
     $c.CmbServicio.IsEnabled = -not $enCurso
     $c.ChkAcepto.IsEnabled = -not $enCurso
-    foreach ($control in @($c.ChkInstClaude, $c.ChkInstCodex, $c.ChkAccesos, $c.TxtRaices, $c.TxtExcluir, $c.ChkPython, $c.ChkGit, $c.ChkQuotepath)) { $control.IsEnabled = -not $enCurso }
+    foreach ($control in @($c.ChkInstClaude, $c.ChkInstCodex, $c.ChkInstVscode, $c.ChkAccesos, $c.TxtRaices, $c.TxtExcluir, $c.ChkPython, $c.ChkGit, $c.ChkQuotepath)) { $control.IsEnabled = -not $enCurso }
 }
 
 function Obtener-Servicio {
@@ -146,7 +146,10 @@ function Obtener-Servicio {
 }
 
 function Obtener-PorInstalar {
-    return @(foreach ($id in $instalables.Keys) { if ($instalables[$id].IsChecked -eq $true -and $instalables[$id].Visibility -eq "Visible") { $id } })
+    $ids = @(foreach ($id in $instalables.Keys) { if ($instalables[$id].IsChecked -eq $true -and $instalables[$id].Visibility -eq "Visible") { $id } })
+    # El editor no tiene casilla de comandos: va aparte de las aplicaciones de IA.
+    if ($c.ChkInstVscode.IsChecked -eq $true -and $c.ChkInstVscode.Visibility -eq "Visible") { $ids += "vscode" }
+    return $ids
 }
 
 function Probar-Marcada {
@@ -303,6 +306,9 @@ function Mostrar-Diagnostico {
     $vscode = if ($apps) { @($apps.informativas) | Where-Object { $_.id -eq "vscode" } | Select-Object -First 1 } else { $null }
     $c.TextoVscode.Visibility = $(if ($vscode -and -not $vscode.detectada) { "Visible" } else { "Collapsed" })
     $c.TextoVscode.ToolTip = "Los accesos abren cada proyecto en VS Code. $((Obtener-EntradaCatalogo -Id 'vscode').manual)"
+    $c.ChkInstVscode.Visibility = $c.TextoVscode.Visibility
+    $c.ChkInstVscode.IsChecked = $false
+    $c.ChkInstVscode.ToolTip = "Con winget (paquete $((Obtener-EntradaCatalogo -Id 'vscode').winget)), instalador de usuario: no pide administrador. $((Obtener-EntradaCatalogo -Id 'vscode').nota)"
     $avisos = @(Obtener-AvisosEquipo -AvisosKit @($equipo.kit.avisos) -ConfiguracionGit $equipo.configuracionGit -Modelo $equipo.modeloClaude)
     $c.TextoAvisos.Text = ($avisos | ForEach-Object { "• $_" }) -join "`r`n"
     $c.ExpAvisos.Header = "⚠  $($avisos.Count) aviso$(if ($avisos.Count -ne 1) { 's' }) sobre el equipo: pulse para verlos"
@@ -450,6 +456,7 @@ $c.BtnGuardarResumen.Add_Click({
 })
 foreach ($casilla in $casillas.Values) { $casilla.Add_Click({ Actualizar-Pendientes }) }
 foreach ($casilla in @($c.ChkPython, $c.ChkGit, $c.ChkQuotepath)) { $casilla.Add_Click({ Actualizar-Pendientes }) }
+$c.ChkInstVscode.Add_Click({ Actualizar-Pendientes })
 $c.ChkAcepto.Add_Click({ Actualizar-Controles })
 foreach ($id in $instalables.Keys) {
     # Instalar una aplicación implica usarla con el kit: se marca también su casilla de comandos.

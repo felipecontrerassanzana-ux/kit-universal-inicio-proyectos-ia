@@ -56,7 +56,7 @@ Cada ejecución crea una carpeta en `%LOCALAPPDATA%\KitUniversal\ejecuciones\<fe
 | `01b-servicio-remoto` | Instala GitHub CLI o GitLab CLI según `-Servicio` (`ninguno`, `github` o `gitlab`) |
 | `02-python` | Si no hay un Python 3.9 o posterior que responda, lo instala con el gestor oficial, solo con `-Confirmado` |
 | `03-detectar-aplicaciones` | Detecta Claude Code, ChatGPT Codex y OpenCode y el estado de los comandos del kit en cada una; con `-RutaResultado` deja lo detectado en un JSON |
-| `03b-instalar-aplicaciones` | Instala, solo con `-Confirmado`, las aplicaciones marcadas que falten y tengan un método oficial: Claude Code (`Anthropic.ClaudeCode`) y ChatGPT para escritorio, con Codex (Microsoft Store, `9PLM9XGG6VKS`). OpenCode y VS Code se instalan a mano: el paso dice cómo |
+| `03b-instalar-aplicaciones` | Instala, solo con `-Confirmado`, las aplicaciones marcadas que falten y tengan un método oficial: Claude Code (`Anthropic.ClaudeCode`) ChatGPT para escritorio, con Codex (Microsoft Store, `9PLM9XGG6VKS`) y el editor VS Code (`Microsoft.VisualStudioCode`, instalador de usuario). OpenCode se instala a mano: el paso dice cómo |
 | `04-instalar-comandos` | Llama a `instalar.py` por cada aplicación de `-Aplicaciones` |
 | `05-verificacion-final` | Comprueba la marca, la versión, la copia del kit a la que apunta y las rutas de cada comando instalado |
 | `06-accesos-escritorio` | Recrea en el escritorio la carpeta «Proyectos IA» con un acceso de VS Code por proyecto, con `accesos_directos.ps1`, y deja «Actualizar accesos.cmd» y «Horas por proyecto.cmd» si faltan; no pisa los que ya existen |
@@ -66,7 +66,7 @@ Cada ejecución crea una carpeta en `%LOCALAPPDATA%\KitUniversal\ejecuciones\<fe
 | `13-actualizar-kit` | Muestra qué traería actualizar el kit y, con `-Confirmado`, lo actualiza con `git pull --ff-only`, solo en la rama principal y sin cambios sin confirmar |
 | `14-exportar-diagnostico` | Reúne el estado del equipo y del kit en un archivo de texto, con los secretos ocultos y sin nombre ni correo |
 
-Falta la revisión final con la prueba real (etapa 6). No se instalan desde aquí OpenCode, VS Code ni PSScriptAnalyzer.
+Falta la revisión final con la prueba real (etapa 6). No se instalan desde aquí OpenCode ni PSScriptAnalyzer.
 
 ## Verificar
 

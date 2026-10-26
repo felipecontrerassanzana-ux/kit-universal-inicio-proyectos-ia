@@ -13,6 +13,10 @@ Codex y OpenCode, que leen ~/.agents/skills/, instala una versión sin lo propio
 de Claude Code, con agents/openai.yaml para que Codex no ejecute el comando por
 su cuenta y con el metadato de OpenCode que lo ofrece como /comando.
 
+Deja además la ubicación de este kit en ~/.kit-universal/ruta.txt. Los proyectos no
+llevan esa ruta en sus archivos de reglas, porque es de cada equipo y viajan por
+GitHub: remiten a ese archivo. Con --destino no se escribe, salvo --archivo-ruta.
+
 Requiere Python 3.9 o posterior; no usa dependencias externas.
 """
 
@@ -28,6 +32,7 @@ MARCA = "<!-- kit-universal:adaptador-claude-code -->"
 MARCA_VERSION = "<!-- kit-universal:version "
 VERSION_EN_README = re.compile(r"Versión metodológica: (\d+\.\d+\.\d+)")
 MARCADOR_RUTA = "{{RUTA_DEL_KIT}}"
+ARCHIVO_RUTA = Path.home() / ".kit-universal" / "ruta.txt"
 AQUI = Path(__file__).resolve().parent
 ORIGEN = AQUI / "skills"
 # instalar.py vive en <kit>/04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/
@@ -130,7 +135,20 @@ def contenido_para(carpeta: Path, aplicacion: str, ruta_kit: str, version: str) 
     return texto.replace(MARCADOR_RUTA, ruta_kit)
 
 
-def instalar(destino: Path, kit: Path, aplicacion: str, simular: bool) -> int:
+def guardar_ruta(archivo: Path, kit: Path) -> None:
+    """Deja en el equipo la ubicación del kit, que los proyectos consultan en vez de llevarla escrita."""
+    archivo.parent.mkdir(parents=True, exist_ok=True)
+    archivo.write_text(kit.as_posix() + "\n", encoding="utf-8", newline="\n")
+
+
+def ruta_guardada(archivo: Path) -> str | None:
+    try:
+        return archivo.read_text(encoding="utf-8").strip() or None
+    except OSError:
+        return None
+
+
+def instalar(destino: Path, kit: Path, aplicacion: str, simular: bool, archivo_ruta: Path | None = None) -> int:
     ruta_kit = kit.as_posix()
     version = version_del_kit(kit)
     conflictos = 0
@@ -152,6 +170,9 @@ def instalar(destino: Path, kit: Path, aplicacion: str, simular: bool) -> int:
         print(f"{'simulado' if simular else accion:<11}/{carpeta.name}  ->  {objetivo}")
     print(f"Aplicación: {aplicacion}. Kit referenciado: {ruta_kit} (versión {version})")
     if not simular:
+        if archivo_ruta is not None:
+            guardar_ruta(archivo_ruta, kit)
+            print(f"Ubicación del kit para los proyectos: {archivo_ruta}")
         print("Si mueve el kit a otra carpeta, vuelva a ejecutar este instalador.")
     return 1 if conflictos else 0
 
@@ -200,7 +221,7 @@ def retirar_obsoletos(destino: Path, simular: bool) -> int:
     return 0
 
 
-def versiones(destino: Path, kit: Path) -> int:
+def versiones(destino: Path, kit: Path, archivo_ruta: Path | None = None) -> int:
     """Lista la versión de cada comando instalado y avisa de los que quedaron atrás."""
     actual = version_del_kit(kit)
     atrasados = 0
@@ -216,6 +237,12 @@ def versiones(destino: Path, kit: Path) -> int:
     print(f"Versión del kit: {actual}. Comandos instalados: {encontrados}.")
     if atrasados:
         print(f"{atrasados} no coinciden con el kit: vuelva a ejecutar el instalador.")
+    if archivo_ruta is not None:
+        guardada = ruta_guardada(archivo_ruta)
+        if guardada is None:
+            print(f"Falta la ubicación del kit para los proyectos ({archivo_ruta}): vuelva a ejecutar el instalador.")
+        elif guardada != kit.as_posix():
+            print(f"La ubicación guardada para los proyectos apunta a otra copia del kit ({guardada}): vuelva a ejecutar el instalador.")
     return 0
 
 
@@ -226,6 +253,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--destino", default=None,
                         help="Carpeta de skills. Por defecto, la personal del usuario para la aplicación elegida.")
     parser.add_argument("--kit", default=str(RAIZ_KIT), help="Raíz del kit que los comandos deben referenciar.")
+    parser.add_argument("--archivo-ruta", default=None,
+                        help="Archivo donde se guarda la ubicación del kit para los proyectos. Por defecto, "
+                             "~/.kit-universal/ruta.txt; con --destino no se escribe a menos que se indique.")
     parser.add_argument("--simular", action="store_true", help="Muestra lo que haría sin escribir.")
     parser.add_argument("--desinstalar", action="store_true", help="Retira los comandos instalados por este kit.")
     parser.add_argument("--retirar-obsoletos", action="store_true",
@@ -242,6 +272,7 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 flujo.reconfigure(errors="backslashreplace")
     destino = Path(args.destino or APLICACIONES[args.aplicacion]).expanduser().resolve()
+    archivo_ruta = Path(args.archivo_ruta).expanduser().resolve() if args.archivo_ruta else (ARCHIVO_RUTA if args.destino is None else None)
     if args.desinstalar:
         return desinstalar(destino, args.simular)
     if args.retirar_obsoletos:
@@ -251,8 +282,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Error: {kit} no parece la raíz del kit.", file=sys.stderr)
         return 2
     if args.versiones:
-        return versiones(destino, kit)
-    return instalar(destino, kit, args.aplicacion, args.simular)
+        return versiones(destino, kit, archivo_ruta)
+    return instalar(destino, kit, args.aplicacion, args.simular, archivo_ruta)
 
 
 if __name__ == "__main__":

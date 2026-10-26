@@ -50,6 +50,45 @@ class PruebasInstalador(unittest.TestCase):
             for ruta in re.findall(re.escape(raiz) + r"[^`\"\s]*", contenido):
                 self.assertTrue(Path(ruta).exists(), f"{nombre}: no existe {ruta}")
 
+    def test_deja_la_ubicacion_del_kit_para_los_proyectos(self) -> None:
+        archivo = Path(self._tmp.name) / "datos" / "ruta.txt"
+        codigo, texto = ejecutar("--destino", str(self.destino), "--archivo-ruta", str(archivo))
+        self.assertEqual(codigo, 0, texto)
+        self.assertEqual(archivo.read_bytes(), (instalar.RAIZ_KIT.as_posix() + "\n").encode("utf-8"))
+
+    def test_con_destino_y_sin_archivo_de_ruta_no_toca_la_carpeta_personal(self) -> None:
+        archivo = Path(self._tmp.name) / "personal" / "ruta.txt"
+        original = instalar.ARCHIVO_RUTA
+        instalar.ARCHIVO_RUTA = archivo
+        try:
+            ejecutar("--destino", str(self.destino))
+        finally:
+            instalar.ARCHIVO_RUTA = original
+        self.assertFalse(archivo.exists())
+
+    def test_sin_destino_usa_la_carpeta_personal_y_simular_no_escribe(self) -> None:
+        archivo = Path(self._tmp.name) / "personal" / "ruta.txt"
+        original = instalar.ARCHIVO_RUTA
+        instalar.ARCHIVO_RUTA = archivo
+        try:
+            self.assertEqual(ejecutar("--simular")[0], 0)
+            self.assertFalse(archivo.exists())
+        finally:
+            instalar.ARCHIVO_RUTA = original
+
+    def test_versiones_avisa_si_la_ubicacion_falta_o_es_de_otra_copia(self) -> None:
+        archivo = Path(self._tmp.name) / "ruta.txt"
+        ejecutar("--destino", str(self.destino))
+        _, texto = ejecutar("--destino", str(self.destino), "--archivo-ruta", str(archivo), "--versiones")
+        self.assertIn("Falta la ubicación del kit", texto)
+        archivo.write_text("C:/otra/copia" + "\n", encoding="utf-8")
+        _, texto = ejecutar("--destino", str(self.destino), "--archivo-ruta", str(archivo), "--versiones")
+        self.assertIn("otra copia del kit", texto)
+        ejecutar("--destino", str(self.destino), "--archivo-ruta", str(archivo))
+        _, texto = ejecutar("--destino", str(self.destino), "--archivo-ruta", str(archivo), "--versiones")
+        self.assertNotIn("Falta la ubicación", texto)
+        self.assertNotIn("otra copia del kit", texto)
+
     def test_simular_no_escribe(self) -> None:
         codigo, _ = ejecutar("--destino", str(self.destino), "--simular")
         self.assertEqual(codigo, 0)

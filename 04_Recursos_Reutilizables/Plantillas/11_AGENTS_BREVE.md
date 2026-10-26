@@ -10,8 +10,8 @@ Copiar el bloque como `AGENTS.md` del proyecto y resolver los campos entre corch
 # Reglas del proyecto para agentes de IA
 
 Estado: [EN_EJECUCION / PAUSADO / TERMINADO / POR_CONFIRMAR] desde [FECHA] · decisión [REFERENCIA]. Detalle en [MEMORIA PERSISTENTE].
-Metodología: Kit Universal de Inicio de Proyectos con IA, en [RUTA_DEL_KIT] (solo lectura).
-Detalle de cada regla: [RUTA_DEL_KIT]/01_Inicio_Universal/05_AGENTS_PLANTILLA.md, sección «Bloque de reglas». Consultarlo ante una duda de interpretación, no en cada sesión.
+Metodología: Kit Universal de Inicio de Proyectos con IA (solo lectura). Su ubicación es de cada equipo y no se escribe aquí: está en `.kit-universal/ruta.txt`, dentro de la carpeta personal del usuario, y la deja el instalador de los comandos del kit. Si ese archivo no existe, preguntar dónde está el kit; no suponer una ruta.
+Detalle de cada regla: `01_Inicio_Universal/05_AGENTS_PLANTILLA.md` del kit, sección «Bloque de reglas». Consultarlo ante una duda de interpretación, no en cada sesión.
 Responsable humano: [RESPONSABLE HUMANO DEL PROYECTO].
 
 ## Inicio de cada sesión

@@ -22,7 +22,7 @@ Lo abres tú, con doble clic en `Instalador del kit.cmd`, que está en la carpet
    | Tildes en Git | Que Git muestre bien los nombres con tildes y ñ. Aparece solo si hace falta |
    | Opcional, desplegable | La herramienta de GitHub o GitLab, si respaldas ahí tus proyectos, y los accesos de tus proyectos en el escritorio |
 
-   La aplicación de IA no viene elegida: la eliges tú. Si falta una que el instalador sabe instalar (Claude Code o ChatGPT con Codex), su fila ofrece «Instalar». OpenCode y VS Code se instalan a mano: pasa el mouse sobre «Se instala a mano» o «Falta VS Code» para ver cómo.
+   La aplicación de IA no viene elegida: la eliges tú. Si falta una que el instalador sabe instalar (Claude Code o ChatGPT con Codex), su fila ofrece «Instalar». OpenCode se instala a mano: pasa el mouse sobre «Se instala a mano» para ver cómo. Si falta VS Code, que usan los accesos de los proyectos, la fila de los accesos ofrece «Instalar VS Code»; usa el instalador de usuario y no pide administrador.
 4. Mira la barra de abajo, que siempre está a la vista. «Qué se hará» es la lista exacta de lo que pasará con lo marcado. Si algo impide instalar, aparece debajo en amarillo con su razón; por ejemplo, que falta elegir una aplicación de IA, o que marcaste comandos sin Python.
 5. Marca «Acepto lo que se hará». Sin esa casilla, el botón Instalar no se activa.
 6. Pulsa Instalar y sigue el avance en Progreso. Al terminar se abre Resumen, que cuenta qué se hizo y qué ya estaba. Puedes guardarlo.
@@ -64,7 +64,7 @@ Revisar el equipo, ver versiones, ver los cambios del kit, exportar el diagnóst
 
 ## Cuando algo cambia
 
-- **Moviste el kit a otra carpeta.** Los comandos guardan la ruta del kit. Abre el instalador desde la nueva ubicación y, en Mantenimiento, pulsa Reinstalar los comandos. Ver versiones te muestra «otra copia» si alguno quedó apuntando a la carpeta anterior.
+- **Moviste el kit a otra carpeta.** Los comandos guardan la ruta del kit, y los proyectos la leen de `.kit-universal/ruta.txt`, en tu carpeta personal. Abre el instalador desde la nueva ubicación y, en Mantenimiento, pulsa Reinstalar los comandos: actualiza las dos cosas. Ver versiones te muestra «otra copia» si alguno quedó apuntando a la carpeta anterior.
 - **Salió una versión nueva del kit.** En Mantenimiento: Ver cambios del kit, Actualizar el kit y Reinstalar los comandos. Solo funciona si el kit se copió con Git.
 - **Cambias de equipo.** Copia o clona el kit, ábrelo desde ahí y haz la primera vez otra vez. Tus proyectos no se mueven solos: eso está propuesto, pero todavía no existe.
 - **Quieres quitar los comandos.** Mantenimiento, Desinstalar los comandos. Solo retira los que instaló este kit y deja intactos los de otras personas.
@@ -76,7 +76,7 @@ En Mantenimiento, lo que toca comandos se aplica a las aplicaciones instaladas y
 
 - No toca tus proyectos.
 - No configura cuentas, claves ni los permisos de cada aplicación.
-- No instala OpenCode ni VS Code. Dice cómo, porque sus fabricantes no ofrecen una instalación que el instalador pueda comprobar.
+- No instala OpenCode. Dice cómo, porque su fabricante no ofrece una instalación que el instalador pueda comprobar.
 - No desinstala Git, Python ni las herramientas del servicio remoto. En Mantenimiento, «Instalado por este instalador» muestra qué puso, para que sepas qué retirar a mano.
 - No mueve proyectos a otro equipo.
 

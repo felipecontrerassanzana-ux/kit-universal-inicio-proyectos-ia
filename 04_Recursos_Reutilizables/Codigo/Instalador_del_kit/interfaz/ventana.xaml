@@ -257,6 +257,7 @@
                         <TextBlock DockPanel.Dock="Right" Style="{StaticResource Ayuda}" ToolTip="Crea en el escritorio la carpeta «Proyectos IA», con un acceso de VS Code por proyecto, y los archivos «Actualizar accesos.cmd» y «Horas por proyecto.cmd» si todavía no están. No toca tus proyectos."/>
                         <CheckBox x:Name="ChkAccesos" DockPanel.Dock="Right" Content="Crear" Margin="16,0,0,0" VerticalAlignment="Center"/>
                         <TextBlock x:Name="TextoVscode" DockPanel.Dock="Right" Foreground="#E5C07B" FontSize="12" Text="Falta VS Code" Cursor="Help" Margin="16,0,0,0" VerticalAlignment="Center" TextWrapping="NoWrap" ToolTipService.InitialShowDelay="150" ToolTipService.ShowDuration="60000"/>
+                        <CheckBox x:Name="ChkInstVscode" DockPanel.Dock="Right" Content="Instalar VS Code" Margin="16,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/>
                         <TextBlock Style="{StaticResource Nombre}" Text="Accesos de los proyectos en el escritorio"/>
                       </DockPanel>
                       <StackPanel x:Name="PanelAccesos" Margin="0,8,0,0" Visibility="Collapsed">
