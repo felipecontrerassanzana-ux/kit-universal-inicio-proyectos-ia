@@ -1,5 +1,17 @@
 # Cambios del kit
 
+## 2026-10-26 — v3.4.0 — ahorro de contexto en el bloque de reglas
+
+Por qué MENOR. Según la regla de numeración de CONTRIBUTING, se agrega una regla al núcleo: el bloque de reglas ahora pide cuidar el contexto de la conversación.
+
+Qué cambia. El bloque de reglas del componente 05 y la plantilla breve suman una regla: una sesión, una tarea; mirar el tamaño de un documento antes de leerlo (hasta unos 20 KB entero si hace falta, más grande por secciones); y avisar en una línea, sin cerrar por cuenta propia, cuándo conviene guardar el estado y seguir en una conversación nueva. El detalle sigue en `AHORRO_DE_CONTEXTO.md` de los adaptadores. Motivo y evidencia en el [registro de mejoras, MK-090](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-090--ahorro-de-contexto-en-el-bloque-de-reglas--2026-10-26).
+
+Qué se conserva. Todo lo de 3.3.2. No se recortó ninguna regla.
+
+Qué hace un proyecto que la adopta. `/kit-adoptar` suma la regla a su archivo de reglas; no reorganiza nada.
+
+Cómo se comprobó y límites. Contraste de versión en los documentos vigentes con `git grep`. La regla no se ha visto funcionar en un proyecto; no se midió su costo con `/context`, solo el tamaño en bytes (unos 500 bytes en cada plantilla). Autoría: Claude, por indicación de Felipe.
+
 ## 2026-10-20 — v3.3.2 — GitHub como un servicio remoto entre otros
 
 Por qué PARCHE. Según la regla de numeración de CONTRIBUTING, se corrige texto del núcleo que nombraba GitHub como si fuera el único servicio remoto, sin agregar obligaciones.

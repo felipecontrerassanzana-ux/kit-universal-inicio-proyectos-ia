@@ -1002,6 +1002,14 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-090 — ahorro de contexto en el bloque de reglas · 2026-10-26
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Las reglas de ahorro de MK-089 vivían en un documento de los adaptadores y en dos comandos. Quien adopta el kit en otro proyecto, o conduce una conversación sin ejecutar esos comandos, no recibía la regla de cuidar el contexto: la IA no sabía cuándo avisar que conviene cerrar y seguir en una conversación nueva | Componente 05, bloque de reglas; plantilla breve 11; `AHORRO_DE_CONTEXTO.md` | El archivo de reglas, que toda IA lee siempre, no decía nada del contexto | Una regla en el bloque y una línea en la plantilla breve: una sesión, una tarea; tamaño antes de leer (20 KB como umbral inicial); aviso en una línea sin cerrar por cuenta propia; remisión a `AHORRO_DE_CONTEXTO.md`. Versión MENOR 3.4.0 | `01_Inicio_Universal/05_AGENTS_PLANTILLA.md`, `04_Recursos_Reutilizables/Plantillas/11_AGENTS_BREVE.md`, `README.md`, `MANUAL_USUARIO.md`, cabeceras de los módulos con referencia al kit, `CHANGELOG.md` |
+
+Por indicación de Felipe, que preguntó si el ahorro debía ser parte de la operativa del núcleo y no solo de los comandos, y que aprobó la regla después de medir el costo. Medición del 2026-10-26, en bytes: el bloque completo pesa 15 KB (unos 4 000 tokens, estimación mía por bytes y no por tokenizador) y la plantilla breve 7 KB; la regla agrega unos 500 bytes a cada una. Según la documentación de conteo de tokens de Anthropic, consultada ese día, el conteo es gratuito pero exige clave de API y es una estimación; los modelos más nuevos usan un tokenizador que da cerca de un 30 % más de tokens que los anteriores, así que la estimación puede estar baja. No se recortó ninguna línea del bloque: no hay en los casos ni en las decisiones evidencia de que alguna falle o sobre. Límite: la regla no se ha visto funcionar en un proyecto ni se midió su costo con `/context`. Los comandos de entrada de OpenCode y Codex siguen sin abrir una conversación nueva (RK-44) y el contador de consumo por proyecto se anotó como RK-47.
+
 ## MK-089 — reglas de ahorro de contexto y del límite de uso · 2026-10-26
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

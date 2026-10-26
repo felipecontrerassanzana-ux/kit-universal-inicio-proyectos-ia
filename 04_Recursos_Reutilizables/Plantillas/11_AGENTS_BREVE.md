@@ -50,6 +50,7 @@ Responsable humano: [RESPONSABLE HUMANO DEL PROYECTO].
 - Distinguir elaborado, comprobado, aceptado y entregado; ninguno implica el siguiente.
 - Declarar qué se leyó completo, qué en parte y qué no se pudo leer.
 - Si el modelo en uso no es del nivel que la tarea necesita, decirlo al empezar y preguntar si se cambia: el más capaz para leer el proyecto entero y decidir, el intermedio para procedimientos acotados y para cerrar la sesión, el rápido para consultar. No cambiar de modelo por cuenta propia.
+- Una sesión, una tarea. Mirar el tamaño de un documento antes de leerlo: hasta unos 20 KB, entero si hace falta; más grande, por secciones. Decir en una línea, sin cerrar por cuenta propia, que conviene guardar el estado y seguir en una conversación nueva cuando se cierra la tarea, cambia el tema, la aplicación compacta o la sesión es larga. Detalle: [RUTA_DEL_KIT]/04_Recursos_Reutilizables/Adaptadores/AHORRO_DE_CONTEXTO.md.
 - Preservar cambios previos de origen no confirmado. No sobrescribir originales.
 - Proponer mejoras con su fundamento y esfuerzo, sin ejecutarlas hasta que se autoricen.
 

@@ -1,6 +1,6 @@
 # Iniciador opcional de traspaso entre aplicaciones de IA
 
-Usar cuando el propósito ya sea un traspaso. Este archivo es una entrada operativa del kit, no un paquete de un proyecto ni una autorización de transferencia. Procedimiento alineado con módulo v1.3.0 / kit 3.3.2; comprobar siempre la versión disponible. Referencias: [componente 06](../../01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md) y [módulo](README.md).
+Usar cuando el propósito ya sea un traspaso. Este archivo es una entrada operativa del kit, no un paquete de un proyecto ni una autorización de transferencia. Procedimiento alineado con módulo v1.3.0 / kit 3.4.0; comprobar siempre la versión disponible. Referencias: [componente 06](../../01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md) y [módulo](README.md).
 
 ## Cómo activar este iniciador
 
