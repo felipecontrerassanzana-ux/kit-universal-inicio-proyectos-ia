@@ -4,6 +4,10 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-10-26 · MK-090
+
+Ahorro de contexto en el bloque de reglas, versión 3.4.0 (MENOR), por indicación de Felipe, que preguntó si el ahorro debía ser parte de la operativa del núcleo y no solo de los comandos. Medido en bytes: el bloque completo 15 KB y la plantilla breve 7 KB; la regla suma unos 500 bytes a cada una. Sin recortes: no hay evidencia en los casos de que alguna línea falle o sobre. Fusionadas las solicitudes de revisión 98 y 99 en `main`. En el roadmap: RK-46 con el formato decidido (texto, no Mermaid ni imagen, por el renderizador del instalador), RK-47 nuevo (contabilizador de consumo por proyecto, con la evidencia de que los registros de Claude Code traen los tokens) y RK-44 al día. Documentación consultada: conteo de tokens de Anthropic (gratuito, exige clave de API, estimación, tokenizador nuevo con cerca de un 30 % más de tokens). Comprobado: 21 pruebas del instalador de comandos y búsqueda de la versión anterior en lo vigente. No comprobado: la regla en un proyecto real ni su costo con `/context`. Quedó abierta la contradicción sobre `/clear` frente a una ventana nueva.
+
 ## 2026-10-25 · MK-087
 
 - Felipe probó `@kit-adoptar` en OpenCode 2.1.3 en otro equipo, primero en una carpeta que agrupa proyectos y luego en el piloto de IA local. Mostró que en OpenCode los comandos se usan con `@` y no con `/`, y varios fallos de los comandos de entrada (C-17 y C-18). Se corrigieron los comandos y la documentación (MK-087). Quedan RK-42, perfil por aplicación y modelo, y RK-43, la ruta del kit portable en los proyectos.
