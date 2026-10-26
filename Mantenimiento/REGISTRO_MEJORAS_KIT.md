@@ -1002,6 +1002,14 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-088 — niveles de modelo por capacidad y modo reducido para otras aplicaciones · 2026-10-25
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Los comandos de OpenCode y Codex remitían a la sección del manual para los niveles, sin decir qué modelo ni cómo cambiarlo, y un modelo chico o de contexto corto (C-18, DK-027) seguía el comando completo sin ajustar el ritmo | Componente 05, nivel de modelo según la tarea; `Claude_Code/MODELOS.md` | La traducción a modelos solo existía para Claude Code | Archivo nuevo `NIVELES_DE_MODELO.md`: los tres niveles definidos por capacidad y contexto, cómo cambiar de modelo y de razonamiento en OpenCode y Codex según su documentación, y un modo reducido (leer de a uno, un paso por turno, no escribir sin haber leído, citar archivo y línea, resultado parcial en los comandos del nivel más capaz). `instalar.py` hace que las copias para otras aplicaciones remitan a ese archivo y apliquen el modo reducido si se sigue con un modelo rápido o de contexto chico | `Adaptadores/NIVELES_DE_MODELO.md`, `Comandos_del_kit/instalar.py`, `pruebas/test_instalar.py`, `MANUAL_USUARIO.md`, `PERFILES_DE_APLICACION.md` |
+
+Por indicación de Felipe ("hazlo así", tanda 2). Documentación consultada el 2026-10-25: modelos y configuración de OpenCode, modelos de Codex. Ninguna publica el tamaño de contexto por modelo: queda dicho en el archivo. Comprobación: 21 pruebas del instalador, con la remisión al archivo y a su existencia. Límite: el modo reducido no se probó con un modelo chico real; lo siguiente es una prueba de `@kit-adoptar` en OpenCode con uno. La ruta del kit en los proyectos sigue pendiente (RK-43).
+
 ## MK-087 — comandos de entrada: carpeta de un solo proyecto, sin supuestos y CLAUDE.md condicional · 2026-10-25
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

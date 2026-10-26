@@ -228,7 +228,7 @@ Muchas aplicaciones dejan elegir entre modelos de distinta capacidad. El más ca
 | Retomar, cerrar la sesión, pausar, aplicar cambios ya decididos, redactar con un alcance claro | Intermedio |
 | Consultar el estado o hacer una pregunta puntual | Rápido |
 
-Recibir un proyecto va en el nivel más capaz por una prueba real. Con el intermedio, una recepción siguió el procedimiento, pero dejó archivos sin leer y afirmó una contradicción que no existía. La IA te avisa al empezar si la tarea pide otro nivel, y seguir con el que tienes es una decisión válida. Qué modelo corresponde a cada nivel depende de la aplicación: para Claude Code está en [MODELOS.md](04_Recursos_Reutilizables/Adaptadores/Claude_Code/MODELOS.md), y las otras guías lo dirán.
+Recibir un proyecto va en el nivel más capaz por una prueba real. Con el intermedio, una recepción siguió el procedimiento, pero dejó archivos sin leer y afirmó una contradicción que no existía. La IA te avisa al empezar si la tarea pide otro nivel, y seguir con el que tienes es una decisión válida. Qué modelo corresponde a cada nivel depende de la aplicación: para Claude Code está en [MODELOS.md](04_Recursos_Reutilizables/Adaptadores/Claude_Code/MODELOS.md); para las demás aplicaciones, los niveles por capacidad, cómo cambiar de modelo y el modo reducido para modelos o contextos chicos están en [NIVELES_DE_MODELO.md](04_Recursos_Reutilizables/Adaptadores/NIVELES_DE_MODELO.md).
 
 Tres hábitos ahorran más que elegir bien el modelo:
 

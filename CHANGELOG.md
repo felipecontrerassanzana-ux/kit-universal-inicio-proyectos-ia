@@ -12,6 +12,10 @@ Qué hace un proyecto que la adopta. Nada obligatorio; se toma en la siguiente a
 
 Cómo se comprobó y límites. Enlaces locales; ninguna sección enlazaba el título que cambió. Decisión DK-024. Autoría: Claude, por indicación humana.
 
+## 2026-10-25 — MK-088 · niveles de modelo por capacidad y modo reducido para otras aplicaciones, sin cambio metodológico
+
+Detalle en el [registro de mejoras, MK-088](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-088--niveles-de-modelo-por-capacidad-y-modo-reducido-para-otras-aplicaciones--2026-10-25).
+
 ## 2026-10-25 — MK-087 · comandos de entrada: carpeta de un solo proyecto, sin supuestos y CLAUDE.md condicional, sin cambio metodológico
 
 Detalle en el [registro de mejoras, MK-087](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-087--comandos-de-entrada-carpeta-de-un-solo-proyecto-sin-supuestos-y-claudemd-condicional--2026-10-25).
