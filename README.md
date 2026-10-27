@@ -222,7 +222,7 @@ La [memoria del kit](Mantenimiento/MEMORIA_PERSISTENTE_KIT.md) registra comproba
 
 El repositorio es privado y usa la rama `main`. Incluye plantillas de incidencias y solicitudes de revisión; no configura CI ni ejecuta automáticamente el código técnico. Consultar [CONTRIBUTING](CONTRIBUTING.md) antes de proponer cambios y [SECURITY](SECURITY.md) para el tratamiento de información.
 
-**Licencia: uso no comercial.** Se puede usar, copiar, adaptar y compartir con atribución, sin venderlo ni cobrar por él. La documentación va con Creative Commons Atribución-NoComercial 4.0 y el código con PolyForm Noncommercial 1.0.0; el resumen está en [LICENSE](LICENSE) y los textos en [Licencias](Licencias/). La carpeta del núcleo de Windows queda fuera hasta confirmar la conformidad de la otra persona que figura en sus atribuciones. No se otorgan permisos nuevos sobre aportes ajenos.
+**Licencia: uso no comercial.** Se puede usar, copiar, adaptar y compartir con atribución, sin venderlo ni cobrar por él. La documentación va con Creative Commons Atribución-NoComercial 4.0 y el código con PolyForm Noncommercial 1.0.0; el resumen está en [LICENSE](LICENSE) y los textos en [Licencias](Licencias/). El núcleo de Windows conserva sus [atribuciones](04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/Metadatos_Procedencia/ATRIBUCIONES.md). No se otorgan permisos nuevos sobre aportes ajenos.
 
 ## Mantenimiento del kit
 
