@@ -1,6 +1,6 @@
 # Manual de usuario del Kit Universal de Inicio de Proyectos con IA
 
-Versión del kit 3.5.0 · 2026-10-26. Este manual explica cómo conducir un proyecto con una IA usando el kit, sea cual sea la aplicación que uses. No hace falta programar.
+Versión del kit 3.6.0 · 2026-10-27. Este manual explica cómo conducir un proyecto con una IA usando el kit, sea cual sea la aplicación que uses. No hace falta programar.
 
 ## Qué es el kit y qué necesitas
 
@@ -25,7 +25,7 @@ Otras aplicaciones con acceso a archivos pueden funcionar, pero no tienen guía 
 | Nivel | Qué | Para qué |
 |---|---|---|
 | Obligatorio | Una de las tres aplicaciones, con su cuenta | Todo |
-| Recomendado | Git | Guardar cada versión de los archivos del proyecto y poder volver atrás. Funciona en tu equipo, sin cuenta ni internet |
+| Obligatorio | Git | Llevar el historial de cada proyecto: cada cierre de sesión queda como una versión, y se puede ver qué cambió o volver atrás. Funciona en tu equipo, sin cuenta ni internet |
 | Para los comandos y las herramientas | Python 3.9 o posterior; Chrome o Edge para generar PDF | Instalar los comandos del kit, hacer inventarios, revisar la redacción y generar informes en PDF |
 
 Sin Python, el método funciona igual con pedidos en tus palabras, pero pierdes los comandos y las herramientas.
@@ -62,7 +62,7 @@ Al iniciar un proyecto con el kit, la IA te propone una organización y, cuando 
 | Bitácora de sesiones | Una línea por sesión: cuándo y qué se hizo |
 | Bandeja de aportes | La carpeta donde dejas tus documentos, por ejemplo `Documentos/00 Aportes del usuario/` |
 
-Se recomienda además Git, aunque el proyecto no sea de programación: guarda cada versión de los archivos y permite volver atrás. La IA te pide permiso antes de iniciarlo.
+Además, el proyecto lleva su historial en Git, aunque no sea de programación: cada cierre queda como una versión de los archivos y se puede volver atrás. Si la carpeta todavía no lo tiene, la IA propone iniciarlo y te pide permiso antes.
 
 El resto de la estructura se adapta a cada proyecto. No hay un número obligatorio de carpetas, y la organización crece cuando la información lo necesita.
 
@@ -108,9 +108,13 @@ Pausar es una decisión tuya y se pide expresamente. La IA deja escrito por qué
 
 Para reactivarlo, indica con qué alcance: todo el proyecto o solo una parte. La IA lo registra como decisión.
 
+### Escribir un documento para personas
+
+Un README, un manual, una guía o una propuesta los lee alguien que no estuvo en el trabajo. Antes de redactar, la IA acuerda contigo quién lo lee y qué necesita entender o decidir. Si el documento es nuevo, te muestra primero el esquema. Después comprueba cada afirmación en su fuente, lo relee entero y te muestra cada versión antes de darla por integrada. Al final falta tu parte: que lo lea de corrido alguien ajeno al trabajo. Los criterios están en el [método de narrativa](02_Metodos_Transversales/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md#revisión-editorial).
+
 ### Preparar un informe
 
-Cuando hay que informar a alguien de fuera del trabajo, como una gerencia, un dueño o un cliente, la IA acuerda contigo quién firma, quién lee y qué decisión se busca. También el tipo: de cierre, de avance o una propuesta para decidir. Revisa la redacción en cada versión y genera el PDF con la identidad que aporte el proyecto. La estructura está en la [plantilla de informe ejecutivo](04_Recursos_Reutilizables/Plantillas/12_INFORME_EJECUTIVO.md).
+Cuando hay que informar a alguien de fuera del trabajo, como una gerencia, un dueño o un cliente, se sigue el mismo proceso. Además, la IA acuerda contigo quién firma, quién lee y qué decisión se busca, y el tipo de informe: de cierre, de avance o una propuesta para decidir. Revisa la redacción en cada versión y genera el PDF con la identidad que aporte el proyecto. La estructura está en la [plantilla de informe ejecutivo](04_Recursos_Reutilizables/Plantillas/12_INFORME_EJECUTIVO.md).
 
 ### Cómo se hace en cada aplicación
 
@@ -124,6 +128,7 @@ Cuando hay que informar a alguien de fuera del trabajo, como una gerencia, un du
 | Cerrar la sesión | `/kit-cierre` | «Cierra la sesión: deja al día el estado vigente de la memoria, las decisiones y la bitácora» |
 | Pausar | `/kit-pausar` | «Pausa el proyecto según el componente 08 del kit» |
 | Reactivar | `/kit-reactivar` | «Levanta la pausa con este alcance: [alcance]» |
+| Documento para personas | `/kit-redactar` | «Escribe [documento] para [lector] con la revisión editorial del método de narrativa del kit» |
 | Informe | `/kit-informe` | «Prepara un informe para [destinatario] según la plantilla 12 del kit» |
 
 Los comandos de Claude Code siguen cada paso sin que tengas que recordarlo. Los pedidos con tus palabras funcionan porque las reglas del proyecto están en `AGENTS.md`, pero dependen más de cómo los pidas. Las guías de ChatGPT Codex y OpenCode dirán cómo instalar allí los mismos comandos; esas dos aplicaciones aún no se han probado con el kit.

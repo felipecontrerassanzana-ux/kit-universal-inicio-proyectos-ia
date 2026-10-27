@@ -8,7 +8,7 @@ El kit propone una salida sencilla: que el proyecto viva en una carpeta de tu co
 
 Para que eso funcione, el kit reúne los métodos y las plantillas que indican qué escribir y cómo, unos comandos que guían a tu aplicación de IA paso a paso y, en Windows, un instalador que deja el equipo listo.
 
-**Versión metodológica: 3.5.0 · 2026-10-26 · Repositorio privado, de uso no comercial ([licencia](LICENSE)).**
+**Versión metodológica: 3.6.0 · 2026-10-27 · Repositorio privado, de uso no comercial ([licencia](LICENSE)).**
 
 [Cómo funciona](#cómo-funciona) · [Para quién es](#para-quién-es-y-qué-necesitas) · [Cómo empezar](#cómo-empezar) · [Los comandos](#los-comandos) · [Qué incluye](#qué-incluye) · [Estado y límites](#estado-y-límites) · [Manual de usuario](MANUAL_USUARIO.md)
 
@@ -74,6 +74,7 @@ Los comandos son la forma práctica de seguir ese ciclo sin tener que recordar c
 | `/kit-retomar` | Al empezar cada sesión |
 | `/kit-cierre` | Al terminar cada sesión |
 | `/kit-pausar` y `/kit-reactivar` | Cuando decides detener un proyecto y cuando decides retomarlo |
+| `/kit-redactar` | Cuando tienes que escribir o revisar un documento que leerá una persona: un README, un manual, una guía |
 | `/kit-informe` | Cuando tienes que entregar un informe a alguien de fuera del trabajo |
 
 La [guía de los comandos](04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/README.md) explica qué hace cada uno. Claude Code tiene además un [adaptador](04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md) que bloquea la escritura en los proyectos pausados, crea accesos directos y calcula las horas dedicadas a cada proyecto.
@@ -150,7 +151,7 @@ Ejemplos de selección:
 
 ## Estado y límites
 
-- **Versión 3.5.0, del 2026-10-26.** El [CHANGELOG](CHANGELOG.md) cuenta qué cambió en cada versión.
+- **Versión 3.6.0, del 2026-10-27.** El [CHANGELOG](CHANGELOG.md) cuenta qué cambió en cada versión.
 - **Qué está probado.** Recibir y adoptar proyectos con los comandos se observó en casos reales, y el instalador se probó en un equipo. Falta probar el traspaso de un proyecto copiado entre carpetas o hacia otra aplicación, y el uso de los comandos en ChatGPT Codex. Las revisiones de documentos, enlaces y sintaxis no equivalen a probar la metodología con otras personas, aplicaciones o entornos.
 - **Licencia de uso no comercial.** Puedes usar, copiar, adaptar y compartir el kit con atribución, sin venderlo ni cobrar por él. El detalle está en [LICENSE](LICENSE).
 

@@ -48,6 +48,36 @@ Vincular afirmación → fuente o evidencia → interpretación → implicación
 
 Una tabla o gráfico necesita una pregunta y una explicación de su significado. Ubicarlo donde apoya la lectura y definir unidades o leyenda. Los anexos conservan detalle necesario y fundamentos completos; no esconden condiciones esenciales de la recomendación. Síntesis de entrada y lectura por capas no eliminan el historial sustantivo ni los registros fuente.
 
+## Documentos para personas y documentos para la IA
+
+Un documento para personas lo lee alguien que no estuvo en el trabajo y quiere entender o decidir: un README, un manual, una guía, un informe, una propuesta. Un documento para la IA lo lee una sesión que tiene que actuar: el archivo de reglas, la memoria, los comandos, un plan operativo. Los segundos se escriben densos y exactos, una instrucción por línea, sin preparar al lector. Los primeros pasan por la revisión editorial de la sección siguiente antes de entregarse o de integrarse. Un archivo que cumple las dos funciones se separa por secciones, o se trata entero como documento para personas.
+
+## Revisión editorial
+
+Es el proceso único para todo documento que lee una persona; el informe a terceros le suma lo propio en la sección siguiente. Se aplica en proporción al cambio: un párrafo se revisa en su sección y en las que lo rodean; un documento nuevo o reescrito, entero. Viene de un solo caso: una presentación que necesitó cinco pasadas por fallos de hilo, de orden, de conceptos sin presentar y de un diagrama no contrastado.
+
+Criterios:
+
+1. **El lector y su pregunta.** Antes de escribir, quién lee, qué sabe y qué quiere resolver al abrir el documento. El comienzo responde esa pregunta.
+2. **El orden antes que la prosa.** Primero el esquema, con qué responde cada sección; después la redacción. Pulir frases no arregla un orden equivocado.
+3. **El concepto antes de usarlo.** Nada se nombra antes de presentarlo, y un término que el lector no conoce se explica la primera vez que aparece.
+4. **Cada sección prepara la siguiente.** Al terminar una, el lector sabe por qué viene la próxima.
+5. **Causa y consecuencia juntas.** El largo de una oración es una señal, no una regla: no se parte si al partirla se pierde la relación entre sus partes.
+6. **Ejemplos solo donde cuestan.** Donde el concepto es abstracto o se presta a error, no como relleno.
+7. **Entrada simple, casos especiales al detalle.** Lo que vale para casi todos va primero; las excepciones, después o en un documento enlazado.
+8. **Un tema en un lugar.** Si dos documentos explican lo mismo, uno lo explica y el otro enlaza.
+9. **Contraste con la fuente.** Lo que se afirma sobre el comportamiento de una herramienta, del kit o del proyecto se comprueba en su fuente antes de escribirlo.
+10. **Imágenes verificadas.** Un diagrama o una captura muestra lo que dice el texto, con los mismos nombres, y se ve bien con el tema claro y con el oscuro del lugar donde se publica.
+
+Proceso:
+
+1. Fijar lector, pregunta y propósito, preguntando solo lo que falte.
+2. Si el documento es nuevo o cambia de orden, mostrar el esquema antes de redactar.
+3. Redactar contrastando cada afirmación con su fuente.
+4. Releer el documento completo con los criterios y con la [revisión observable](#revisión-observable). Pasar la revisión automática de redacción y tratar sus hallazgos como candidatos.
+5. Mostrar cada versión al responsable antes de integrarla, con los cambios respecto de la anterior.
+6. Antes de darlo por terminado, pedir que lo lea de corrido alguien ajeno al trabajo, o declarar que esa lectura falta. La lectura de la IA es revisión editorial, no prueba de comprensión.
+
 ## Informes según quién firma y quién lee
 
 Un informe para alguien que no es técnico, como una gerencia o un cliente, se escribe pensando en quien lo firma y en quien lo lee. Viene de un solo caso real, el mismo de la versión 3.1.0; el mantenimiento del kit no lo reprodujo.
@@ -87,12 +117,12 @@ La revisión se conserva en el registro vigente solo cuando la escritura esté a
 
 ## Control de redacción antes de entregar a terceros
 
-Antes de entregar un documento a alguien de fuera del trabajo, releer solo lo que cambió no basta: después de varias versiones quedan redundancias que ninguna relectura parcial ve. Se revisa el documento completo, de principio a fin, buscando:
+Es el paso 4 de la revisión editorial cuando el documento sale a alguien de fuera del trabajo. Antes de entregarlo, releer solo lo que cambió no basta: después de varias versiones quedan redundancias que ninguna relectura parcial ve. Se revisa el documento completo, de principio a fin, buscando:
 
 - palabras repetidas en una misma oración, salvo que sean un énfasis deliberado;
 - un resumen que copia frases del cuerpo en vez de decirlas con palabras propias;
 - el mismo dato dicho varias veces;
-- oraciones de más de unas 30 palabras;
+- oraciones de más de unas 30 palabras, como señal: se acortan si se pierden, no si al partirlas se rompe la relación entre sus partes;
 - fechas que se contradicen entre secciones;
 - tablas que no siguen el orden del relato: cronológico en un texto que narra; lo más reciente primero solo en registros.
 

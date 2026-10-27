@@ -30,7 +30,7 @@ Los apartados siguientes se aplican cuando la definición permite orientar el tr
 - [ ] Cada aplicación de IA en uso carga `AGENTS.md` por sí sola o tiene un adaptador que lo importa; comprobado en una sesión real o declarado pendiente.
 - [ ] Línea de estado presente en el archivo de reglas, con estado y decisión; el archivo de reglas no lleva versiones de entregables, cortes ni historia.
 - [ ] Memoria con un único estado vigente al inicio, dentro del tamaño máximo; lo fechado, en su archivo de historia.
-- [ ] Historial de archivos conservado con Git local, o, sin Git, con respaldos solo por hito o entrega.
+- [ ] Historial de archivos en Git local; si todavía no lo tiene, el pendiente anotado en la memoria y respaldos solo por hito o entrega.
 - [ ] Memoria, decisiones y preguntas abiertas tienen ubicación única.
 
 ## Estado y evidencia

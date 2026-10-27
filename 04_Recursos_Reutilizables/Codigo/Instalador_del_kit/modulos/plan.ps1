@@ -153,7 +153,7 @@ function Obtener-AplicacionDe {
 function Nueva-Propuesta {
     <#
       Lo que la ventana deja marcado al terminar el diagnóstico: lo que falta y conviene, nunca lo que ya está.
-      Git (recomendado) y Python (necesario para los comandos) se proponen si faltan; core.quotepath, si Git está
+      Git (requisito del kit) y Python (necesario para los comandos) se proponen si faltan; core.quotepath, si Git está
       o va a estar y no lo tiene; los comandos, en cada aplicación instalada cuyos comandos no están al día. Las
       aplicaciones de IA no se proponen: cuál usar lo decide la persona.
     #>
@@ -219,7 +219,7 @@ function Obtener-Pendientes {
 function Obtener-Bloqueos {
     <#
       Lo que impide instalar, cada cosa con su razón. La ventana deja el botón inactivo mientras haya algo aquí
-      y muestra estas frases. No bloquea lo recomendado: sin Git se puede seguir.
+      y muestra estas frases. Git es requisito del kit, pero no bloquea: sin él se pueden instalar los comandos.
     #>
     param([Parameter(Mandatory = $true)][object]$Equipo, [Parameter(Mandatory = $true)][object]$Seleccion, [object]$Apps = $null)
     $bloqueos = @()

@@ -15,7 +15,7 @@ Si la aplicación en uso permite denegar técnicamente la escritura en la carpet
 1. Leer iniciador, reglas, memoria, decisiones, roadmap, preguntas y documentos activos. Comprobar ubicación y mínimo del protocolo 04; si falta, registrar límite y establecer/recuperar corte solo dentro del permiso. Un acta aislada no demuestra continuidad preparada.
 2. Comparar versiones, estados y referencias con el inventario real. Distinguir verificación de archivos, funcional y visual.
 3. Corregir desfases documentales dentro del alcance autorizado; registrar los que no pueden resolverse.
-4. Conservar el historial completo. Si el proyecto usa Git, el commit del corte es el respaldo. Sin Git, respaldar solo antes de una reorganización o sustitución amplia, o en un hito o entrega; no por cada cambio ni con manifiestos de huellas salvo que el riesgo lo justifique.
+4. Conservar el historial completo. El commit del corte en Git es el respaldo. Si el proyecto todavía no tiene Git, respaldar solo antes de una reorganización o sustitución amplia, o en un hito o entrega; no por cada cambio ni con manifiestos de huellas salvo que el riesgo lo justifique.
 5. Registrar la pausa como decisión, con su acta, y actualizar el estado vigente de la memoria y la línea de estado del archivo de reglas. No reescribir decisiones anteriores. No recorrer los demás documentos: el README, el índice y el roadmap enlazan la memoria. Si el proyecto todavía repite el estado en otros documentos, proponer una vez sustituirlo por un enlace.
 6. Informar estado PAUSADO, evidencia comprobada, limitaciones, ubicación de retoma y primera acción propuesta suspendida. No avanzar ni pedir retoma por rutina: esperar indicación humana. La continuidad queda preparada, no activada.
 
