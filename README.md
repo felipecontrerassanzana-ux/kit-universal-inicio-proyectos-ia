@@ -37,21 +37,16 @@ En Windows, el camino más corto tiene tres pasos.
 2. **Empieza.** Abre tu aplicación en la carpeta del proyecto y escribe `/kit-iniciar` si es nuevo, o `/kit-adoptar` si ya existe. En OpenCode, los comandos se escriben con `@` en lugar de `/`.
 3. **Trabaja y cierra.** Cada sesión empieza con `/kit-retomar` y termina con `/kit-cierre`. El estado queda en los archivos, no en la conversación.
 
-El ciclo completo se ve así. Un proyecto nuevo o uno existente entran por un comando distinto y, desde entonces, todas las sesiones siguen el mismo recorrido.
+Un proyecto entra al kit una sola vez, por el comando que corresponde a su origen. Desde entonces, cada sesión sigue el mismo ciclo.
 
 ```mermaid
-flowchart TD
-    N["Proyecto nuevo<br/>/kit-iniciar"] --> T
-    E["Proyecto existente<br/>/kit-adoptar"] --> T
-    subgraph ciclo ["Cada sesión siguiente"]
-        R["/kit-retomar<br/>lee el estado de los archivos"] --> T["Trabajar<br/>la IA propone, tú apruebas"]
-        T --> C["/kit-cierre<br/>deja el estado escrito"]
-        C --> L["/clear<br/>conversación vacía"]
-        L --> R
-    end
+flowchart LR
+    A["Entrar al kit<br/>nuevo: /kit-iniciar<br/>existente: /kit-adoptar<br/>de otra IA: /kit-recibir"] --> T
+    R["/kit-retomar"] --> T["Trabajar"] --> C["/kit-cierre"]
+    C -.->|sesión siguiente| R
 ```
 
-El estado vive en los archivos del proyecto y la conversación se descarta. Por eso es seguro empezar de nuevo con `/clear` después de cerrar.
+Al entrar, la IA presenta un diagnóstico o una propuesta y no escribe hasta que la apruebas. Un proyecto que viene de otra IA pasa por `/kit-recibir`, `/kit-adoptar` y `/kit-revisar`, en ese orden. El estado vive en los archivos y la conversación se descarta, así que después de cerrar puedes empezar con `/clear` sin perder nada.
 
 Fuera de Windows, la instalación se hace con `python instalar.py`, que explica la [guía de los comandos](04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/README.md). Si prefieres no instalar nada, copia el bloque del [archivo de inicio](00_INICIADOR_PARA_ORQUESTADOR.md) en el chat y pide «lee y aplica este iniciador para comenzar». Los requisitos y los primeros pasos, con más detalle, están en el [manual](MANUAL_USUARIO.md#antes-de-empezar).
 
