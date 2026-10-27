@@ -1002,6 +1002,14 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-103 — revisión editorial del manual de usuario · 2026-10-27
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El manual decía que ChatGPT Codex y OpenCode no se habían probado y que sus guías dirían cómo instalar los comandos; ponía «redactar» en el nivel intermedio; pedía abrir el proyecto en la aplicación antes de verificar los requisitos, que es donde se instala; pedía una carpeta fija para el kit; y no recogía lo que `/kit-retomar` (3.6.0) y `/kit-cierre` (MK-100) hacen ahora | Método de narrativa, revisión editorial | El manual no había pasado por la revisión con el lector del README | Segundo uso de `/kit-redactar`, con el lector del README (persona invitada que usa la IA en el chat). Comandos instalables en Codex y OpenCode, `@` en OpenCode y lo observado (C-17 y C-18); cinco pasos en orden de dependencia; carpeta del kit libre, como el README; niveles de modelo alineados con `MODELOS.md`; retomar que propone y cierre que verifica; «rama principal» fuera; «Comando» en el glosario | `MANUAL_USUARIO.md` |
+
+Contraste: `instalar.py` (aplicaciones `claude-code`, `codex` y `opencode`), la guía del instalador (OpenCode se instala a mano), `MODELOS.md` y los casos. Revisión automática: 10 candidatos, dejados por ser enumeraciones o causa con consecuencia. Pruebas de guías del instalador 8/8 en PowerShell 7; no se corrieron en 5.1. Aprobado por Felipe el 2026-10-27; falta que lo lea de corrido una persona ajena al kit, igual que el README.
+
 ## MK-102 — revisión editorial del README para una persona invitada · 2026-10-27
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

@@ -13,8 +13,8 @@ Para usarlo necesitas una IA que trabaje sobre tu equipo: que abra la carpeta de
 | Aplicación | Guía |
 |---|---|
 | Claude Code, de Anthropic | [Comandos del kit](04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/README.md) y [adaptador para Claude Code](04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md) |
-| ChatGPT Codex, de OpenAI | En preparación. La documentación de OpenAI lo llama Codex |
-| OpenCode | En preparación |
+| ChatGPT Codex, de OpenAI | En preparación. Los comandos del kit ya se instalan en ella. La documentación de OpenAI la llama Codex |
+| OpenCode | En preparación. Los comandos del kit ya se instalan en ella y se escriben con `@` en lugar de `/` |
 
 Otras aplicaciones con acceso a archivos pueden funcionar, pero no tienen guía todavía. Lo que se sabe de cada una está en los [perfiles de aplicación](04_Recursos_Reutilizables/Adaptadores/PERFILES_DE_APLICACION.md).
 
@@ -32,14 +32,14 @@ Sin Python, el método funciona igual con pedidos en tus palabras, pero pierdes 
 
 ### Cinco pasos
 
-1. **Copia el kit a una carpeta fija de tu equipo,** por ejemplo dentro de `Documentos`. Si después la mueves, hay que volver a instalar los comandos.
-2. **Crea tu carpeta de proyectos,** por ejemplo `Proyectos IA`, y dentro una por proyecto, con un nombre natural: `Sitio web de la empresa`.
-3. **Abre la carpeta del proyecto en la aplicación.** Cada sesión trabaja un solo proyecto: no abras dos a la vez. Cómo se abre depende de la aplicación y está en su guía.
-4. **Verifica los requisitos.** En Windows, lo más corto es abrir `Instalador del kit.cmd`, en la carpeta del kit: revisa el equipo, muestra qué falta, instala Git y Python solo si lo aceptas, también Claude Code o ChatGPT con Codex si faltan, deja los comandos del kit en las aplicaciones que elijas y, si quieres, los accesos de tus proyectos en el escritorio. Lo abres tú, desde la carpeta; la sesión de IA no lo ejecuta. Cómo se usa está en la [guía del instalador](<04_Recursos_Reutilizables/Codigo/Instalador_del_kit/Guía del instalador.md>). Si prefieres hacerlo a mano, o no usas Windows, pide a la IA que lo verifique:
+1. **Copia el kit a una carpeta de tu equipo,** la que prefieras, por ejemplo dentro de `Documentos`. Si después la mueves, el instalador lo resuelve: en su pestaña Mantenimiento, «Reinstalar los comandos».
+2. **Verifica los requisitos.** En Windows, lo más corto es abrir `Instalador del kit.cmd`, en la carpeta del kit: revisa el equipo, muestra qué falta, instala Git y Python solo si lo aceptas, también Claude Code o ChatGPT con Codex si faltan, deja los comandos del kit en las aplicaciones que elijas y, si quieres, los accesos de tus proyectos en el escritorio. Lo abres tú, desde la carpeta; la sesión de IA no lo ejecuta. Cómo se usa está en la [guía del instalador](<04_Recursos_Reutilizables/Codigo/Instalador_del_kit/Guía del instalador.md>). Si prefieres hacerlo a mano, o no usas Windows, abre la aplicación de IA en cualquier carpeta y pídele que lo verifique:
 
    > Antes de empezar, verifica los requisitos del kit. Comprueba que puedes escribir en esta carpeta y leer el kit en [ruta del kit], y qué versiones de Git y Python hay instaladas. Si falta algo, dime qué es y cómo instalarlo, sin instalar nada todavía.
 
    En Windows, a mano, Git se instala con `winget install -e --id Git.Git` y Python con su gestor oficial: `winget install -e --id Python.PythonInstallManager` y después `pymanager install default`. Después, la guía de tu aplicación dice cómo instalar los comandos del kit.
+3. **Crea tu carpeta de proyectos,** por ejemplo `Proyectos IA`, y dentro una por proyecto, con un nombre natural: `Sitio web de la empresa`.
+4. **Abre la carpeta del proyecto en la aplicación.** Cada sesión trabaja un solo proyecto: no abras dos a la vez. Cómo se abre depende de la aplicación y está en su guía.
 5. **Inicia,** como se explica más abajo, en «El ciclo de un proyecto».
 
 ## Quién decide qué
@@ -88,11 +88,11 @@ Cuando un proyecto ya existe y lo conducía otra IA, se recibe en su lugar, sin 
 
 ### Actualizar un proyecto a una versión nueva del kit
 
-Actualizar el kit no cambia los proyectos ya iniciados: cada uno adopta la versión nueva cuando está integrada en la rama principal del kit. Es el mismo paso de adoptar. La IA lee qué cambió en el kit desde la versión que declara el proyecto y te propone solo lo necesario, sin renombrar ni reorganizar lo existente.
+Actualizar el kit no cambia los proyectos ya iniciados: cada uno adopta la versión nueva cuando tú lo decides, con el mismo paso de adoptar. La IA lee qué cambió en el kit desde la versión que declara el proyecto y te propone solo lo necesario, sin renombrar ni reorganizar lo existente.
 
 ### Retomar una sesión
 
-Al empezar cada sesión, la IA lee el estado vigente y lo compara con los archivos reales y con lo último guardado en Git. Después te informa en pocas líneas: estado, qué trabajo está habilitado, cuál es la siguiente acción y si encontró diferencias. Si el proyecto está pausado, no lo retoma por su cuenta.
+Al empezar cada sesión, la IA lee el estado vigente y lo compara con los archivos reales y con lo último guardado en Git. Después te informa en pocas líneas: estado, qué trabajo está habilitado y si encontró diferencias, y te propone cómo seguir. Si el proyecto está pausado, no lo retoma por su cuenta.
 
 ### Trabajar
 
@@ -100,7 +100,7 @@ Durante la sesión pides, apruebas y revisas. Las secciones «Cómo pedir las co
 
 ### Cerrar la sesión
 
-Antes de terminar, pide el cierre. La IA deja al día el estado vigente de la memoria, registra las decisiones de la sesión y añade la línea a la bitácora. Si hay Git, guarda los cambios o te propone hacerlo. La próxima sesión depende de este paso: un cierre bien hecho permite retomar sin el chat anterior.
+Antes de terminar, pide el cierre. La IA deja al día el estado vigente de la memoria, registra las decisiones de la sesión y añade la línea a la bitácora. Si hay Git, guarda los cambios o te propone hacerlo. Al final comprueba que todo quedó escrito y guardado, y te dice si ya puedes abrir una conversación nueva. La próxima sesión depende de este paso: un cierre bien hecho permite retomar sin el chat anterior.
 
 ### Pausar y reactivar
 
@@ -131,7 +131,7 @@ Cuando hay que informar a alguien de fuera del trabajo, como una gerencia, un du
 | Documento para personas | `/kit-redactar` | «Escribe [documento] para [lector] con la revisión editorial del método de narrativa del kit» |
 | Informe | `/kit-informe` | «Prepara un informe para [destinatario] según la plantilla 12 del kit» |
 
-Los comandos de Claude Code siguen cada paso sin que tengas que recordarlo. Los pedidos con tus palabras funcionan porque las reglas del proyecto están en `AGENTS.md`, pero dependen más de cómo los pidas. Las guías de ChatGPT Codex y OpenCode dirán cómo instalar allí los mismos comandos; esas dos aplicaciones aún no se han probado con el kit.
+Los comandos siguen cada paso sin que tengas que recordarlo. Los pedidos con tus palabras funcionan porque las reglas del proyecto están en `AGENTS.md`, pero dependen más de cómo los pidas. Los mismos comandos se instalan en ChatGPT Codex y en OpenCode, con el instalador del kit; en OpenCode se escriben con `@` (`@kit-retomar`). En OpenCode solo se ha observado la adopción, en dos proyectos, y sus fallos llevaron a ajustar los comandos; en ChatGPT Codex aún no se han probado.
 
 ## Cómo pedir las cosas
 
@@ -230,7 +230,8 @@ Muchas aplicaciones dejan elegir entre modelos de distinta capacidad. El más ca
 | Tarea | Nivel |
 |---|---|
 | Iniciar, recibir, adoptar o revisar entero un proyecto; decidir su estructura; resolver una contradicción entre documentos | Más capaz |
-| Retomar, cerrar la sesión, pausar, aplicar cambios ya decididos, redactar con un alcance claro | Intermedio |
+| Escribir un documento para personas: el esquema, el primer borrador y la revisión final | Más capaz |
+| Retomar, cerrar la sesión, pausar, aplicar cambios ya decididos, corregir un documento entre versiones | Intermedio |
 | Consultar el estado o hacer una pregunta puntual | Rápido |
 
 Recibir un proyecto va en el nivel más capaz por una prueba real. Con el intermedio, una recepción siguió el procedimiento, pero dejó archivos sin leer y afirmó una contradicción que no existía. La IA te avisa al empezar si la tarea pide otro nivel, y seguir con el que tienes es una decisión válida. Qué modelo corresponde a cada nivel depende de la aplicación: para Claude Code está en [MODELOS.md](04_Recursos_Reutilizables/Adaptadores/Claude_Code/MODELOS.md); para las demás aplicaciones, los niveles por capacidad, cómo cambiar de modelo y el modo reducido para modelos o contextos chicos están en [NIVELES_DE_MODELO.md](04_Recursos_Reutilizables/Adaptadores/NIVELES_DE_MODELO.md).
@@ -278,6 +279,7 @@ En las otras aplicaciones el ciclo es el mismo; cambia el comando que abre una c
 |---|---|
 | Núcleo | Los componentes de [01_Inicio_Universal](01_Inicio_Universal/), que valen para todo proyecto |
 | Bloque de reglas | Las reglas de trabajo de la IA, en el [componente 05](01_Inicio_Universal/05_AGENTS_PLANTILLA.md). El `AGENTS.md` de cada proyecto las lleva |
+| Comando | Una instrucción del kit que se escribe en el chat de la aplicación, como `/kit-retomar`; en OpenCode, `@kit-retomar`. Guía a la IA paso a paso con las reglas del kit |
 | Iniciador | El texto con que se arranca un proyecto nuevo cuando la aplicación no tiene comandos: [00_INICIADOR_PARA_ORQUESTADOR.md](00_INICIADOR_PARA_ORQUESTADOR.md) |
 | Orquestador | La IA que conduce el proyecto |
 | Memoria persistente | El archivo con el estado vigente del proyecto. Lo antiguo pasa a su historia |
