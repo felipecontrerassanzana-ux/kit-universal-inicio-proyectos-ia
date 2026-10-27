@@ -1002,6 +1002,14 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-101 — RK-50 cerrado y RK-49 fuera de la cola · 2026-10-27
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| RK-50 y lo que quedaba de RK-49 figuraban entre los pasos de Felipe en «Qué sigue» | DK-015 reserva a Felipe lo que toca distribución y licencia | Se presentaban como pendientes del mantenimiento, y Felipe dijo que no lo son | RK-50 pasa a Cerradas como descartada; RK-49 queda parcial y reservada a Felipe; se registra DK-033 y se saca de la cola de la memoria | `DECISIONES_KIT.md`, `ROADMAP_KIT.md`, `MEMORIA_PERSISTENTE_KIT.md` |
+
+Solo documentos del mantenimiento; no cambia ninguna regla ni comando. Pruebas: no aplican.
+
 ## MK-100 — salida de `instalar.py` en UTF-8 con `-I` y verificación al cerrar la sesión · 2026-10-27
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

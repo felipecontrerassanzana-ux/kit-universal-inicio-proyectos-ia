@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-10-27 — MK-101 · RK-50 cerrado y RK-49 fuera de la cola, sin cambio metodológico
+
+Detalle en el [registro de mejoras, MK-101](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-101--rk-50-cerrado-y-rk-49-fuera-de-la-cola--2026-10-27).
+
 ## 2026-10-27 — MK-100 · salida de `instalar.py` en UTF-8 con `-I` y verificación al cerrar la sesión, sin cambio metodológico
 
 Detalle en el [registro de mejoras, MK-100](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-100--salida-de-instalarpy-en-utf-8-con--i-y-verificación-al-cerrar-la-sesión--2026-10-27).
