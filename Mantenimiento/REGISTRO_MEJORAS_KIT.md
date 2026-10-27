@@ -1002,6 +1002,17 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-100 — salida de `instalar.py` en UTF-8 con `-I` y verificación al cerrar la sesión · 2026-10-27
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| (RK-57) Dos pruebas del instalador fallaban en Windows PowerShell 5.1: la línea «Aplicación: …» de `instalar.py` llegaba al log con «?» | `instalar.py` reconfigura su salida a UTF-8 cuando está redirigida | La reconfiguración se omitía si existía `PYTHONIOENCODING`, pero el instalador lanza Python con `-I`, que ignora esa variable: la salida caía en la página de códigos local y PowerShell, que la lee como UTF-8, la dañaba. En este equipo la sesión de Claude Code define `PYTHONIOENCODING`, de ahí el fallo constante; sin la variable no ocurría | `instalar.py` decide por la codificación real del flujo (`flujo.encoding`) y no por la variable. `tiempo_por_proyecto.py` tiene la misma condición, pero se lanza sin `-I`, así que no se tocó | `instalar.py`, `pruebas/test_instalar.py` |
+| (RK-48) Un `/clear` hecho sin cierre completo pierde lo no escrito | `kit-cierre` informa y recomienda una conversación nueva (MK-089) | Nada comprobaba que el cierre estuviera hecho antes de limpiar | Paso 6 nuevo de `kit-cierre`: verificación de solo lectura (memoria con la fecha de hoy, línea de bitácora, `git status` limpio y nada sin subir) y cierre con «Cierre completo: puedes hacer `/clear`» o con lo que falta | `skills/kit-cierre/SKILL.md` |
+
+RK-57: se reprodujo el fallo antes de tocar nada; se vio en los bytes que Python emitía la `ó` como cp1252. Se añadió una prueba de Python que lanza `instalar.py -I` con `PYTHONIOENCODING` definido y falla con el código anterior (`UnicodeDecodeError`); pasa con el nuevo. Las 26 pruebas de Python pasan; `probar-pasos.ps1` (22) y `probar-mantenimiento.ps1` (17) pasan sin fallos en Windows PowerShell 5.1 y en PowerShell 7. El fallo ocasional en PowerShell 7 que anotó MK-099 no se reprodujo en una pasada.
+
+RK-48: documentación oficial de hooks consultada el 2026-10-27 (`code.claude.com/docs/en/hooks`, leídos los primeros 100 000 de 282 608 caracteres). Ningún hook bloquea `/clear`: `SessionEnd` con `clear` «no tiene control de decisión» y solo muestra stderr; `PreCompact` bloquea compactación, no `/clear`. Si `UserPromptSubmit` alcanza a `/clear` no quedó confirmado, y no se probó. Por eso la red es la verificación al final de `kit-cierre`. No se observó en una sesión real. Comandos reinstalados con `instalar.py`.
+
 ## MK-099 — versión 3.6.0: Git como requisito, revisión editorial y `/kit-retomar` que propone · 2026-10-27
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

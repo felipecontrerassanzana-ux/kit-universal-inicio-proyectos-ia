@@ -4,6 +4,12 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-10-27 · RK-57 y RK-48 (MK-100)
+
+Con Sonnet 5.5, tras `/kit-retomar`, Felipe pidió «hace las rk»; se entendieron como las dos de la cola del nivel intermedio, RK-57 y RK-48, y se dejó fuera RK-58, que la memoria condiciona a su decisión. RK-57: la causa no era el instalador de PowerShell sino `instalar.py`, que omitía el UTF-8 si existía `PYTHONIOENCODING` aunque se lance con `-I`; en este equipo la sesión de Claude Code define esa variable. Se corrigió y se añadió una prueba de Python. RK-48: la documentación oficial de hooks no ofrece ninguno que bloquee `/clear`; `kit-cierre` recibió la verificación de solo lectura. Comandos reinstalados. Detalle y pruebas en MK-100.
+
+Estado que dejó de ser vigente: «Qué sigue (3)» incluía RK-57 y RK-48, y «(1)» decía que no quedaba unidad a medias.
+
 ## 2026-10-27 · Versión 3.6.0
 
 Con Opus 5.5, tras `/clear` y `/kit-retomar`, Felipe pidió hacer la unidad RK-53 + RK-54 + RK-55 en la rama `version-3.6.0` (MK-099): Git como requisito, revisión editorial con `/kit-redactar`, `/kit-informe` reducido y `/kit-retomar` que propone cómo seguir. Antes de reducir `/kit-informe` se leyó entero: la mitad era general y lo propio (firma, variantes, exclusiones, PDF) justificaba mantenerlo aparte; cita el proceso del método en vez de invocar a `/kit-redactar`. El criterio propio de que un proyecto sin Git siguiera con un pendiente anotado lo corrigió Felipe (DK-032): la falta de Git se resuelve en el momento, con el instalador del kit o instalándolo la IA. Windows PowerShell 5.1 se pudo ejecutar por primera vez en el equipo y mostró dos fallos de tildes que ya existían (RK-57); el instalador solo cambió el rótulo de Git (RK-58).

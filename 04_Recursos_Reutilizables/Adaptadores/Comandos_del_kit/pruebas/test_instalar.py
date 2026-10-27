@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import contextlib
 import io
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -271,6 +273,24 @@ class PruebasVersionYObsoletos(unittest.TestCase):
         codigo, texto = ejecutar("--destino", str(self.destino), "--retirar-obsoletos")
         self.assertEqual(codigo, 0, texto)
         self.assertIn("No hay comandos obsoletos", texto)
+
+
+class PruebasCodificacionDeSalida(unittest.TestCase):
+    """La salida redirigida sale en UTF-8 aunque el entorno defina PYTHONIOENCODING y se use -I (RK-57)."""
+
+    def test_la_salida_redirigida_es_utf8_con_el_entorno_definido_y_modo_aislado(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            entorno = dict(os.environ, PYTHONIOENCODING="utf-8:surrogateescape")
+            entorno.pop("PYTHONUTF8", None)
+            # Con -I Python ignora PYTHONIOENCODING: en Windows la salida cae en la página de códigos local.
+            resultado = subprocess.run(
+                [sys.executable, "-I", str(Path(instalar.__file__)), "--aplicacion", "codex",
+                 "--destino", str(Path(tmp) / "skills"), "--simular"],
+                capture_output=True, env=entorno, check=False,
+            )
+        self.assertEqual(resultado.returncode, 0, resultado.stderr.decode("utf-8", "replace"))
+        texto = resultado.stdout.decode("utf-8")
+        self.assertIn("Aplicación: codex", texto)
 
 
 if __name__ == "__main__":
