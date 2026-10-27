@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-10-27 — MK-102 · revisión editorial del README para una persona invitada, sin cambio metodológico
+
+Detalle en el [registro de mejoras, MK-102](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-102--revisión-editorial-del-readme-para-una-persona-invitada--2026-10-27).
+
 ## 2026-10-27 — MK-101 · RK-50 cerrado y RK-49 fuera de la cola, sin cambio metodológico
 
 Detalle en el [registro de mejoras, MK-101](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-101--rk-50-cerrado-y-rk-49-fuera-de-la-cola--2026-10-27).

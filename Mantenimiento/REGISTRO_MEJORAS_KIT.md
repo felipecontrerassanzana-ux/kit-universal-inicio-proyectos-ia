@@ -1002,6 +1002,14 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-102 — revisión editorial del README para una persona invitada · 2026-10-27
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Para quien usa la IA solo en el chat, el README nombraba Git, el «componente 05», «checkpoints» y el «núcleo aislado» sin presentarlos; llamaba «opcionales» a los comandos que «Cómo empezar» presenta como el camino; y «Estado y límites» no decía que `/kit-iniciar`, el primer paso de ese lector, no tiene caso real | Método de narrativa, revisión editorial (3.6.0) | El README de MK-094 no había pasado por la revisión editorial con un lector fijado | Primer uso de `/kit-redactar`. Lector fijado con Felipe: persona invitada que usa la IA en el chat, revisión completa sin cambiar el orden. Términos presentados en su primer uso, comandos como camino recomendado con el iniciador y los pedidos del manual como alternativa, paso 1 sin carpeta fija (MK-091: la ubicación se resuelve con `ruta.txt` y «Reinstalar los comandos»), carpeta propia por proyecto, enlace al glosario, índice con «Qué cambia» y límites con lo no observado | `README.md` |
+
+Contraste: casos C-01 a C-18 para lo probado; `instalar.py`, el paso 04 y la ventana del instalador para mover el kit (26 pruebas de `instalar.py` pasan; no se observó mover el kit y reinstalar en la ventana). Revisión automática: 14 candidatos, dejados por ser enumeraciones, causa con consecuencia o el bloque del diagrama. Los dos SVG tienen los mismos textos entre sí y con el README; no se vieron dibujados en GitHub. Fuera del alcance del comando, para otra unidad: el manual dice que OpenCode no se ha probado (C-17 y C-18 lo contradicen) y el README del adaptador de Claude Code no nombra `/kit-redactar`. Falta que lo lea de corrido una persona ajena al kit.
+
 ## MK-101 — RK-50 cerrado y RK-49 fuera de la cola · 2026-10-27
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
