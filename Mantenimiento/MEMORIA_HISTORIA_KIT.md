@@ -4,6 +4,12 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-10-27 · Versión 3.6.0
+
+Con Opus 5.5, tras `/clear` y `/kit-retomar`, Felipe pidió hacer la unidad RK-53 + RK-54 + RK-55 en la rama `version-3.6.0` (MK-099): Git como requisito, revisión editorial con `/kit-redactar`, `/kit-informe` reducido y `/kit-retomar` que propone cómo seguir. Antes de reducir `/kit-informe` se leyó entero: la mitad era general y lo propio (firma, variantes, exclusiones, PDF) justificaba mantenerlo aparte; cita el proceso del método en vez de invocar a `/kit-redactar`. El criterio propio de que un proyecto sin Git siguiera con un pendiente anotado lo corrigió Felipe (DK-032): la falta de Git se resuelve en el momento, con el instalador del kit o instalándolo la IA. Windows PowerShell 5.1 se pudo ejecutar por primera vez en el equipo y mostró dos fallos de tildes que ya existían (RK-57); el instalador solo cambió el rótulo de Git (RK-58).
+
+Estado que dejó de ser vigente: «Qué sigue (1)» era esta unidad.
+
 ## 2026-10-27 · Cola del modelo intermedio y un recorte revertido
 
 Tras `/clear` y `/kit-retomar`, sin encargo del día, Felipe pidió seguir con el modelo intermedio. Se hizo RK-49 en parte (#106, MK-095: nombres neutralizados; las cinco pruebas del núcleo de Windows pasan en PowerShell 7, no en 5.1 por la política de ejecución del equipo), RK-52 (#108, MK-097, con una prueba nueva) y RK-46 (#109, MK-098, flujo en texto y tabla de qué vive dónde).

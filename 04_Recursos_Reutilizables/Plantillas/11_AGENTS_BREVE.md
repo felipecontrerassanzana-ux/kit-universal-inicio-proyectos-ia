@@ -46,6 +46,7 @@ Responsable humano: [RESPONSABLE HUMANO DEL PROYECTO].
 
 - Declarar al inicio las capacidades que el trabajo necesita, separando herramienta disponible, acceso comprobado y autorización.
 - Separar hechos, declaraciones del responsable, inferencias, propuestas y decisiones aprobadas. Las etiquetas de clasificación, solo en evidencia y cobertura; en documentos para personas, lenguaje claro con los límites declarados.
+- Todo documento que lee una persona (README, manual, guía, informe) pasa por la revisión editorial del método de narrativa del kit antes de entregarse o integrarse; lo que lee la IA se escribe denso y exacto.
 - No afirmar que algo funciona sin evidencia reproducible. Leer un texto no acredita revisión visual ni ejecución.
 - Distinguir elaborado, comprobado, aceptado y entregado; ninguno implica el siguiente.
 - Declarar qué se leyó completo, qué en parte y qué no se pudo leer.
@@ -60,7 +61,7 @@ Responsable humano: [RESPONSABLE HUMANO DEL PROYECTO].
 - El estado se escribe en dos lugares: la línea de estado de este archivo y la memoria. La versión del kit, las versiones de entregables y los cortes van solo en la memoria.
 - La memoria empieza con un único estado vigente, breve, que se reemplaza en cada cambio; lo fechado pasa a su archivo de historia. En una intervención, los pendientes operativos van al plan, y el tamaño se revisa al cerrar cada unidad.
 - Cada cambio se registra solo donde corresponde a su tipo: una decisión, en decisiones, en la memoria y en el documento afectado; la cobertura, solo al cerrar una fase o adoptar una versión.
-- Para el historial, Git local si el responsable lo autoriza; sin Git, respaldos solo por hito o entrega.
+- El historial va en Git local, requisito del kit. Si falta, resolverlo en el momento, con autorización: sin Git instalado, ofrecer el instalador del kit o instalarlo la IA (en Windows, `winget install -e --id Git.Git`); sin repositorio, inicializarlo. Solo si el responsable lo posterga, anotarlo como pendiente y respaldar por hito o entrega.
 - Actualizar memoria, decisiones y documentos afectados después de un cambio material y antes de cambiar de hito o cerrar la sesión.
 - Conservar el historial y sus fundamentos; mantener un corte vigente claro, sin prioridades antiguas mezcladas.
 - Al terminar cada unidad, comunicar resultado, límites y siguiente acción, indicando si está autorizada o propuesta. No esperar a que pregunten qué sigue.

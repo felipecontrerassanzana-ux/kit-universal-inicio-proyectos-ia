@@ -15,7 +15,9 @@ Inactividad no acredita pausa; ausencia de pendientes no acredita terminación.
 Adoptar el kit o aceptar recepción no pausa ni reactiva el proyecto.
 Comprueba si existe pausa: sin indicación humana de retoma, ejecuta solo la revisión
 o ajuste excepcional expresamente autorizado y mantén el resto suspendido. Explica discrepancias y limita el trabajo dependiente. Después informa
-qué trabajo está realmente habilitado y cuál es su criterio de cierre.
+qué trabajo está realmente habilitado y cuál es su criterio de cierre, y propón
+cómo seguir: el encargo de hoy o, si no lo hay, la primera acción registrada que
+esté habilitada, con el nivel de modelo que le corresponde si es distinto del actual.
 
 Identifica la cobertura real de lectura: fuente/corte/localizador, fragmentos leídos, inaccesibles y efecto. Inventario o resumen no acredita lectura integral. Si falta autoridad, estado o evidencia esencial para una decisión, limita ese paso y declara pendiente; continúa solo unidades independientes autorizadas. Reconstruye desde fuentes responsables tras pérdida de contexto, sin inventar desde el chat. Alternativas de copia/exportación requieren alcance autorizado y conservan origen/corte; no amplían transferencia ni retoman proyectos pausados.
 

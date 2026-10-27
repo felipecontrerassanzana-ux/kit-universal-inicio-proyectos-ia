@@ -47,7 +47,7 @@ Distinguir exportación de entrega y espacio operativo sucesor. Si se encarga tr
 | Temporales, logs, dependencias regenerables y respaldos locales | Excluir cuando no sean parte de la entrega; conservar fuera del repositorio lo necesario para recuperación |
 | Secretos o credenciales | Mantener fuera de documentación y repositorio; usar ejemplos sintéticos o configuración sin secretos |
 
-Repositorio privado y público tienen audiencias distintas; ninguno otorga derechos sobre contenido ajeno. Versionado local no equivale a publicación remota, y publicar un repositorio no despliega el producto. Git es opcional y no se inicializa ni se publica por seleccionar un módulo. Delimitar acción humana y permisos por ruta/objeto.
+Repositorio privado y público tienen audiencias distintas; ninguno otorga derechos sobre contenido ajeno. Versionado local no equivale a publicación remota, y publicar un repositorio no despliega el producto. Git local es requisito del kit, sin remoto obligatorio; seleccionar un módulo no lo inicializa ni lo publica. Delimitar acción humana y permisos por ruta/objeto.
 
 Cuando se autorice preparar el repositorio, comprobar el conjunto efectivamente registrado y lo que se subirá, no solo el árbol ni `.gitignore`. Las exclusiones no retiran contenido ya registrado ni corrigen su historia; si aparece material indebido, detener esa publicación y proponer tratamiento específico sin eliminar o reescribir historia automáticamente. No generar CI, licencia, ramas, pruebas técnicas o archivos estándar por rutina: seleccionar lo necesario para la audiencia y objeto.
 
@@ -103,7 +103,7 @@ proyecto/
 - Los datos reales no se usan como fixtures ni demostraciones.
 - Un entregable aprobado se separa de borradores y renders temporales.
 - Respaldar no equivale a versionar; versionar no equivale a publicar.
-- Para conservar el historial se recomienda Git local, también en proyectos que no son de código y sin remoto. Inicializarlo requiere autorización. Sin Git, los respaldos se hacen solo por hito o entrega, no como carpetas de copias por cada cambio.
+- El historial se lleva en Git local, requisito del kit, también en proyectos que no son de código y sin remoto. Si falta, se resuelve en el momento y con autorización: Git se instala con el instalador del kit o lo instala la IA, y el repositorio lo inicializa la IA. Solo si el responsable lo posterga, el pendiente se anota en la memoria y los respaldos se hacen solo por hito o entrega, no como carpetas de copias por cada cambio.
 - Antes de mover archivos existentes se revisan referencias, automatizaciones y
   rutas configuradas.
 
