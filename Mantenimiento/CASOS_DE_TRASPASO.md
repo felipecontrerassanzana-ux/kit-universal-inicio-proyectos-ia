@@ -19,6 +19,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-09 | 2026-10-13 | Web Tecno | `/kit-revisar` | Revisión concluida durante la pausa, como excepción autorizada |
 | C-16 | 2026-10-23 | ia-local-piloto | `/kit-revisar` con la 3.3.2 | Revisión concluida sin tocar entregables; la copia del kit estaba en una rama de trabajo |
 | C-17 | 2026-10-25 | Carpeta que agrupa proyectos y contiene una copia del kit | `@kit-adoptar` en OpenCode | Cargó el comando; trató la carpeta contenedora como un proyecto sin nada y propuso nombres tomados del mantenimiento del kit; el responsable cancelaría |
+| C-19 | 2026-10-27 | Kit Universal, este repositorio | `/kit-redactar` | README y manual revisados con el lector fijado; primer uso del comando y de `/kit-retomar` con propuesta |
 | C-18 | 2026-10-25 | ia-local-piloto | `@kit-adoptar` en OpenCode | Caso (b) bien clasificado y propuesta mínima; cortó el turno al anunciar una lectura, dejó marcadores y supuso una fecha |
 | C-15 | 2026-10-18 | limpieza-web-tecnoingenieria | Adopción de la 3.1.0 | Declarada en su memoria |
 | C-14 | 2026-10-17 | Web Tu Punto de Inicio | `/kit-adoptar` a la 3.0.0 | Adoptada, D-056 |
@@ -331,6 +332,24 @@ Falló:
 No fue un fallo: la línea «Metodología: Kit Universal… en [ruta]» sale de la plantilla breve del propio kit. Pero la ruta es de cada equipo y el proyecto viaja por GitHub: RK-43.
 
 Cambios en el kit (MK-087): lo que no consta en un archivo queda como pendiente, y si se anuncia una lectura se hace en el mismo turno; el `CLAUDE.md` se propone solo si el proyecto se usa con Claude Code.
+
+## C-19 · Kit Universal · `/kit-redactar` sobre el README y el manual
+
+Anotado el 2026-10-27 desde la sesión misma. El comando pidió el nivel más capaz y avisó antes de empezar; Felipe cambió de modelo y siguió. Preguntó lector, qué sabe y alcance, mostró los cambios antes de integrar y respetó que Felipe viera el README en GitHub antes de la fusión.
+
+Funcionó:
+
+- Contrastó con las fuentes: al decir que el instalador resuelve mover el kit, lo comprobó en `instalar.py`, el paso 04 y la guía en vez de confiar en la guía.
+- Vio el diagrama dibujado y no solo sus textos: capturas con Edge sin interfaz en tema claro y oscuro.
+- Al revisar el manual encontró contradicciones con el README y con los casos (OpenCode sin probar frente a C-17 y C-18; «redactar» en el nivel intermedio frente a `MODELOS.md`).
+
+Falló o quedó sin hacer:
+
+- Dio por corregido lo del README sin haber contrastado la afirmación de Felipe sobre el instalador; Felipe lo señaló y se contrastó después.
+- Propuso apuntar la idea de una carpeta fija para el kit en el roadmap sin que se lo pidieran; Felipe prefirió dejarla para cuando evalúe el instalador.
+- No se pasó la prueba de guías en Windows PowerShell 5.1 y no hubo lectura de una persona ajena al kit.
+
+Cambios en el kit: ninguno por este caso; la revisión salió en MK-102 y MK-103.
 
 ## Aprendizajes que cruzan varios casos
 
