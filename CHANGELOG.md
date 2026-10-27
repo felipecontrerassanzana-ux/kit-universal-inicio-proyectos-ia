@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-10-27 — MK-096 · `/kit-adoptar` lee menos, sin cambio metodológico
+
+Detalle en el [registro de mejoras, MK-096](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-096--kit-adoptar-lee-menos--2026-10-27).
+
 ## 2026-10-27 — MK-095 · nombres de proyectos neutralizados fuera de `Mantenimiento/`, sin cambio metodológico
 
 Detalle en el [registro de mejoras, MK-095](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-095--neutralizar-nombres-de-proyectos-fuera-de-mantenimiento--2026-10-27).
