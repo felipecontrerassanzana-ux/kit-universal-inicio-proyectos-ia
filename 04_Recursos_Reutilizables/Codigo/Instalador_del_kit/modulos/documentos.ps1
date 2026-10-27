@@ -120,6 +120,18 @@ function Convertir-MarkdownABloques {
             $i++
             continue
         }
+        if ($recortada -match '^<picture\b') {
+            # Un bloque <picture> (imagen según el tema) se muestra como la imagen de Markdown, con el texto alternativo de su <img>.
+            & $cerrarParrafo
+            $html = [System.Collections.Generic.List[string]]::new()
+            while ($i -lt $lineas.Count) {
+                $html.Add($lineas[$i]); $i++
+                if ($html[$html.Count - 1] -match '</picture>') { break }
+            }
+            $alt = if (($html -join " ") -match '<img\b[^>]*\balt="(?<alt>[^"]*)"') { ([string]$Matches["alt"]).Replace("]", ")").Replace("[", "(") } else { "" }
+            $bloques.Add((Nuevo-Bloque -Tipo "parrafo" -Nivel (& $nivelDe $linea) -Texto ("![" + $alt + "](imagen)")))
+            continue
+        }
         if ($linea -match '^(?<marcas>#{1,6})\s+(?<texto>.*?)\s*#*\s*$') {
             & $cerrarParrafo
             $contexto.nivel = 0

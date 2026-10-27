@@ -1002,6 +1002,14 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-097 — el visor de guías entiende `<picture>` · 2026-10-27
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El README usa un bloque `<picture>` para mostrar el diagrama claro u oscuro; el visor de la pestaña Guías lo habría mostrado como líneas de HTML en crudo | El visor reconoce imágenes en sintaxis Markdown y las muestra como «[imagen: …]» | Solo cubría `![](…)` (RK-52, visto por lectura de `documentos.ps1`) | `Convertir-MarkdownABloques` toma un bloque `<picture>` completo y lo convierte en un párrafo con la imagen y el texto alternativo de su `<img>`; sin texto alternativo queda «[imagen: ]» | `modulos/documentos.ps1`, `pruebas/probar-guias.ps1` |
+
+Se añadió una prueba (ahora 8 casos de guías) con el bloque entre dos párrafos y otro sin texto alternativo. Pasa en PowerShell 7 (8 de 8), incluida la conversión de todos los `.md` del kit. No se probó en Windows PowerShell 5.1: la política de ejecución del equipo bloquea los scripts. Tampoco se observó en la ventana del instalador.
+
 ## MK-096 — `/kit-adoptar` lee menos · 2026-10-27
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
