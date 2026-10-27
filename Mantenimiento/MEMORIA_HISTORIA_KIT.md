@@ -4,6 +4,14 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-10-27 · Cola del modelo intermedio y un recorte revertido
+
+Tras `/clear` y `/kit-retomar`, sin encargo del día, Felipe pidió seguir con el modelo intermedio. Se hizo RK-49 en parte (#106, MK-095: nombres neutralizados; las cinco pruebas del núcleo de Windows pasan en PowerShell 7, no en 5.1 por la política de ejecución del equipo), RK-52 (#108, MK-097, con una prueba nueva) y RK-46 (#109, MK-098, flujo en texto y tabla de qué vive dónde).
+
+Un mensaje en inglés, enviado por un clic accidental en la sección de uso, pidió abaratar `/kit-adoptar` por un 25% de consumo que no se vio en ningún informe. Se mostraron tres cambios y, tras un «sigue y aplica» ambiguo, se aplicaron dos (leer menos) en la #107 (MK-096). Felipe dudó de que leer menos conservara la comprensión de la continuidad y pidió revertir; la reversión se integró y la copia instalada volvió al texto de la 3.5.0. Aprendizaje: ante una instrucción ambigua que toca un comando de entrada, preguntar el alcance antes de aplicar. RK-56 queda en medir antes de recortar.
+
+Felipe aprobó el enfoque de RK-54: un proceso editorial único, `/kit-redactar` general y `/kit-informe` reducido a lo propio del informe. Se ejecuta con Opus 5.5.
+
 ## 2026-10-27 · Integración de la #103 y plan de sesiones
 
 Tras `/clear` y `/kit-retomar`, Felipe aprobó integrar la #103 (hecho: README como presentación en `main`), confirmó el nombre `/kit-redactar` para RK-54 y pidió incluir RK-55 (que `/kit-retomar` proponga cómo seguir) en la misma unidad de la 3.6.0. Plan: esa unidad con el modelo más capaz; RK-49 y RK-50, y luego RK-52, RK-46 y RK-48, con el intermedio. El estado vigente trae el orden.
