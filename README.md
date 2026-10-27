@@ -150,20 +150,8 @@ Ejemplos de selección:
 
 ## Estado y límites
 
-- **Versión 3.5.0 (2026-10-26).** Los archivos de reglas de los proyectos ya no llevan la ubicación del kit, porque cambia en cada equipo. En su lugar remiten a `.kit-universal/ruta.txt`, que escribe el instalador de los comandos. Todas las versiones están en el [CHANGELOG](CHANGELOG.md).
-- **Qué se probó.** Recibir y adoptar proyectos con los comandos se observó en casos reales, y el instalador se probó en un equipo. Falta probar un traspaso con copia entre carpetas o hacia otra aplicación, y el uso de los comandos en ChatGPT Codex. Las revisiones de documentos, enlaces y sintaxis no equivalen a probar la metodología con otros usuarios, aplicaciones o entornos.
-- **Los proyectos no se actualizan solos.** Actualizar el kit no cambia los proyectos ya iniciados: cada uno adopta la versión nueva con `/kit-adoptar`, cuando está integrada en la rama principal. Qué versión está publicada se comprueba en Git.
-- **Cómo usar una copia.** Hay tres formas. Como referencia local, el kit queda separado y en solo lectura, y el proyecto anota la versión y los módulos que usa. Como biblioteca completa, se conserva el árbol de componentes con sus rutas relativas. Como paquete seleccionado, se incluyen el núcleo, los módulos que elijas y sus dependencias. Se adapta el índice para no apuntar a partes ausentes y después se comprueban los enlaces.
-- **Licencia de uso no comercial.** Puedes usar, copiar, adaptar y compartir el kit con atribución, sin venderlo ni cobrar por él. La documentación va con Creative Commons Atribución-NoComercial 4.0 y el código con PolyForm Noncommercial 1.0.0. El resumen está en [LICENSE](LICENSE) y los textos en [Licencias](Licencias/). El núcleo de Windows conserva sus [atribuciones](04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/Metadatos_Procedencia/ATRIBUCIONES.md). No se otorgan permisos nuevos sobre aportes ajenos.
-- **Colaborar.** El repositorio es privado y usa la rama `main`. Incluye plantillas de incidencias y de solicitudes de revisión, y no ejecuta automáticamente el código técnico. Antes de proponer cambios, lee [CONTRIBUTING](CONTRIBUTING.md); para el tratamiento de la información, [SECURITY](SECURITY.md).
+- **Versión 3.5.0, del 2026-10-26.** El [CHANGELOG](CHANGELOG.md) cuenta qué cambió en cada versión.
+- **Qué está probado.** Recibir y adoptar proyectos con los comandos se observó en casos reales, y el instalador se probó en un equipo. Falta probar el traspaso de un proyecto copiado entre carpetas o hacia otra aplicación, y el uso de los comandos en ChatGPT Codex. Las revisiones de documentos, enlaces y sintaxis no equivalen a probar la metodología con otras personas, aplicaciones o entornos.
+- **Licencia de uso no comercial.** Puedes usar, copiar, adaptar y compartir el kit con atribución, sin venderlo ni cobrar por él. El detalle está en [LICENSE](LICENSE).
 
-## Para quienes mantienen el kit
-
-Estos registros son de quienes mantienen la biblioteca; un proyecto que usa el kit no necesita leerlos.
-
-- [Memoria persistente del kit](Mantenimiento/MEMORIA_PERSISTENTE_KIT.md): estado vigente del mantenimiento, alcance autorizado y pendientes; lo fechado, en su [historia](Mantenimiento/MEMORIA_HISTORIA_KIT.md).
-- [Decisiones](Mantenimiento/DECISIONES_KIT.md) del responsable, con la delegación del mantenimiento y lo que sigue reservado.
-- [Roadmap](Mantenimiento/ROADMAP_KIT.md): mejoras propuestas y todavía no aplicadas, con su evidencia y prioridad.
-- [Casos reales](Mantenimiento/CASOS_DE_TRASPASO.md): qué funcionó y qué falló cada vez que un comando se usó sobre un proyecto. Registro interno, no distribuible.
-- [Registro de mejoras](Mantenimiento/REGISTRO_MEJORAS_KIT.md): criterios generalizables y comprobaciones.
-- [Continuidad del mantenimiento](Mantenimiento/CONTINUIDAD_2026-10-13.md) y [revisión integral](Mantenimiento/REVISION_INTEGRAL_2026-10-13.md): qué se quería, qué se hizo y por qué. El [relevo MK-042](Mantenimiento/RELEVO_MANTENIMIENTO_KIT.md) queda como antecedente de la etapa anterior.
+Si quieres proponer una mejora, [CONTRIBUTING](CONTRIBUTING.md) explica cómo.

@@ -31,6 +31,21 @@ Para cambios de continuidad entre espacios, contrastar recepción documental, co
 
 El kit tiene licencia de uso no comercial (`LICENSE`, DK-030). No declarar permisos sobre contribuciones ajenas sin confirmar autoridad. Antes de una redistribución abierta o comercial, resolver los permisos del código y la documentación y revisar que lo que se publique no lleve nombres de proyectos reales.
 
+## Usar o distribuir una copia
+
+Hay tres formas. Como referencia local, el kit queda separado y en solo lectura, y el proyecto anota la versión y los módulos que usa. Como biblioteca completa, se conserva el árbol de componentes con sus rutas relativas. Como paquete seleccionado, se incluyen el núcleo, los módulos elegidos y sus dependencias; se adapta el índice para no apuntar a partes ausentes y después se comprueban los enlaces. Lo que se comparte no lleva `Mantenimiento/` (DK-030).
+
+## Registros del mantenimiento
+
+Son de quienes mantienen el kit y se leen desde `AGENTS.md`; un proyecto que usa el kit no los necesita. El repositorio es privado, usa la rama `main`, trae plantillas de incidencias y de solicitudes de revisión, y no ejecuta automáticamente el código técnico.
+
+- [Memoria persistente](Mantenimiento/MEMORIA_PERSISTENTE_KIT.md), con su [historia](Mantenimiento/MEMORIA_HISTORIA_KIT.md): estado vigente, alcance autorizado y pendientes.
+- [Decisiones](Mantenimiento/DECISIONES_KIT.md) del responsable, con la delegación del mantenimiento y lo reservado.
+- [Roadmap](Mantenimiento/ROADMAP_KIT.md): mejoras propuestas, con su evidencia y prioridad.
+- [Casos reales](Mantenimiento/CASOS_DE_TRASPASO.md): qué funcionó y qué falló en cada uso; registro interno, no distribuible.
+- [Registro de mejoras](Mantenimiento/REGISTRO_MEJORAS_KIT.md): criterios generalizables y comprobaciones.
+- [Continuidad](Mantenimiento/CONTINUIDAD_2026-10-13.md), [revisión integral](Mantenimiento/REVISION_INTEGRAL_2026-10-13.md) y [relevo MK-042](Mantenimiento/RELEVO_MANTENIMIENTO_KIT.md): antecedentes.
+
 ## Numeración de versiones
 
 La versión del kit tiene tres números, `MAYOR.MENOR.PARCHE`. Cuál sube depende de qué le cambia a un proyecto que ya sigue el kit, no del tamaño del cambio:
@@ -53,7 +68,7 @@ Esta regla rige desde la versión 2.6.0. Hasta la 2.5.27 cada cambio de regla su
 
 ## Referencias de versiones en el README
 
-Cuando cambie un módulo, contrastar su versión declarada y su ruta con su fila en el README principal. Los módulos sin numeración propia figuran como «Del kit» y no se tocan al subir la versión del kit; en cambio, la versión y la fecha del encabezado y del apartado «Estado y límites» sí se actualizan. Mantener el README como fotografía vigente, CHANGELOG como evolución e historial Git como revisiones exactas; no propagar adopciones a proyectos usuarios. Cambios meramente editoriales del índice no incrementan por sí solos la versión metodológica.
+Cuando cambie un módulo, contrastar su versión declarada y su ruta con su fila en el README principal. Los módulos sin numeración propia figuran como «Del kit» y no se tocan al subir la versión del kit; en cambio, la versión y la fecha del encabezado y del apartado «Estado y límites» sí se actualizan. El README es para quien evalúa o empieza a usar el kit: lo que sirve a quien lo mantiene o lo redistribuye va en este archivo. Mantener el README como fotografía vigente, CHANGELOG como evolución e historial Git como revisiones exactas; no propagar adopciones a proyectos usuarios. Cambios meramente editoriales del índice no incrementan por sí solos la versión metodológica.
 
 ## Datos que viven en Git, no en la prosa
 
