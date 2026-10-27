@@ -112,6 +112,16 @@ try {
         Exigir ((Quitar-MarcasEnLinea "2 * 3 * 4") -eq "2 * 3 * 4") "Los asteriscos sueltos no son cursiva"
     }
 
+    Probar-Caso "Un bloque <picture> se muestra como [imagen: texto alternativo]" {
+        $html = "Antes.`n`n<picture>`n  <source media=`"(prefers-color-scheme: dark)`" srcset=`"o.svg`">`n  <img alt=`"Ciclo de trabajo`" src=`"c.svg`">`n</picture>`n`nDespués."
+        $b = @(Convertir-MarkdownABloques $html)
+        Exigir ($b.Count -eq 3) "Se esperaban 3 bloques y hay $($b.Count)"
+        Exigir ((Quitar-MarcasEnLinea $b[1].texto) -eq "[imagen: Ciclo de trabajo]") "El bloque no quedó como imagen: $($b[1].texto)"
+        Exigir ($b[2].texto -eq "Después.") "El texto posterior se perdió"
+        $sinAlt = @(Convertir-MarkdownABloques "<picture>`n<img src=`"c.svg`">`n</picture>")
+        Exigir ($sinAlt.Count -eq 1 -and (Quitar-MarcasEnLinea $sinAlt[0].texto) -eq "[imagen: ]") "Sin texto alternativo debía quedar una imagen vacía"
+    }
+
     Probar-Caso "Todos los .md del kit se convierten sin errores" {
         $archivos = @(Get-ChildItem -LiteralPath $kit -Recurse -Filter "*.md" -File | Where-Object { $_.FullName -notlike "*\.git\*" })
         $fallos = @()
