@@ -1002,6 +1002,14 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-094 — README como presentación del kit · 2026-10-26
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El README, que es la página de GitHub, no decía para quién es el kit ni cómo se empieza; el instalador aparecía en una sola frase y el estado de versiones era un párrafo de ~3 KB que repetía el CHANGELOG | AGENTS.md: el README se revisa cuando cambia lo que ve una persona (regla nueva de DK-030) | Quien evalúa el kit no podía decidir desde el README si le sirve (RK-51, RK-33, RK-28) | README reescrito: qué es, para quién es y para quién no, qué se obtiene, inicio rápido con el instalador y los comandos, cómo trabaja la IA, qué incluye (núcleo, métodos, módulos con la versión «Del kit», recursos), estado y límites con la licencia, y mantenimiento. De 31 KB a ~17 KB. El detalle repetido pasa a sus fuentes: el manual y los componentes 03, 04 y 06 | `README.md`, `CONTRIBUTING.md`, CHANGELOG |
+
+Por indicación de Felipe: el README es la ventana en GitHub y debe formularse bien desde el principio y ajustarse cuando el proyecto evolucione. Se retiró el apartado de historia de versiones (cada versión sigue en el CHANGELOG) y los apartados que explicaban reglas ya escritas en los componentes y los métodos, con enlaces a sus fuentes; las tres formas de usar una copia del kit se conservaron. Comprobado: todos los enlaces locales del README existen y los dos anclajes al manual resuelven. No comprobado: cómo se ve en GitHub; la lectura por una persona ajena al kit; que las reglas que el README explicaba sigan completas en sus fuentes más allá de las que se contrastaron (aportes, memoria, copia entre carpetas).
+
 ## MK-093 — licencia de uso no comercial · 2026-10-26
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

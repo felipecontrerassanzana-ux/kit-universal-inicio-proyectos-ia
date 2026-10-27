@@ -53,7 +53,7 @@ Esta regla rige desde la versión 2.6.0. Hasta la 2.5.27 cada cambio de regla su
 
 ## Referencias de versiones en el README
 
-Cuando cambie un módulo, contrastar su versión declarada y su ruta con su fila en el README principal. Si cambia la versión del kit, actualizar también las referencias de los módulos sin numeración propia, aunque sus carpetas no hayan cambiado. Mantener el README como fotografía vigente, CHANGELOG como evolución e historial Git como revisiones exactas; no propagar adopciones a proyectos usuarios. Cambios meramente editoriales del índice no incrementan por sí solos la versión metodológica.
+Cuando cambie un módulo, contrastar su versión declarada y su ruta con su fila en el README principal. Los módulos sin numeración propia figuran como «Del kit» y no se tocan al subir la versión del kit; en cambio, la versión y la fecha del encabezado y del apartado «Estado y límites» sí se actualizan. Mantener el README como fotografía vigente, CHANGELOG como evolución e historial Git como revisiones exactas; no propagar adopciones a proyectos usuarios. Cambios meramente editoriales del índice no incrementan por sí solos la versión metodológica.
 
 ## Datos que viven en Git, no en la prosa
 
