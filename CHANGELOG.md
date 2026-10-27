@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-10-27 — MK-104 · VS Code visible en la ventana del instalador, sin cambio metodológico
+
+Detalle en el [registro de mejoras, MK-104](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-104--vs-code-visible-en-la-ventana-del-instalador--2026-10-27).
+
 ## 2026-10-27 — MK-103 · revisión editorial del manual de usuario, sin cambio metodológico
 
 Detalle en el [registro de mejoras, MK-103](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-103--revisión-editorial-del-manual-de-usuario--2026-10-27).

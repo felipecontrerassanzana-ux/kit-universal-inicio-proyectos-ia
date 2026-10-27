@@ -304,9 +304,9 @@ function Mostrar-Diagnostico {
     $c.FilaQuotepath.Visibility = $c.ChkQuotepath.Visibility
     $c.ChkQuotepath.IsChecked = $propuesta.fijarQuotepath
     $vscode = if ($apps) { @($apps.informativas) | Where-Object { $_.id -eq "vscode" } | Select-Object -First 1 } else { $null }
-    $c.TextoVscode.Visibility = $(if ($vscode -and -not $vscode.detectada) { "Visible" } else { "Collapsed" })
-    $c.TextoVscode.ToolTip = "Los accesos abren cada proyecto en VS Code. $((Obtener-EntradaCatalogo -Id 'vscode').manual)"
-    $c.ChkInstVscode.Visibility = $c.TextoVscode.Visibility
+    if ($vscode -and $vscode.detectada) { Poner-Insignia -Control $c.TextoVscode -Texto "Instalado" -Tipo "ok" -Ayuda $vscode.evidencia }
+    else { Poner-Insignia -Control $c.TextoVscode -Texto "Falta" -Tipo "falta" -Ayuda "Los accesos abren cada proyecto en VS Code. $((Obtener-EntradaCatalogo -Id 'vscode').manual)" }
+    $c.ChkInstVscode.Visibility = $(if ($vscode -and -not $vscode.detectada) { "Visible" } else { "Collapsed" })
     $c.ChkInstVscode.IsChecked = $false
     $c.ChkInstVscode.ToolTip = "Con winget (paquete $((Obtener-EntradaCatalogo -Id 'vscode').winget)), instalador de usuario: no pide administrador. $((Obtener-EntradaCatalogo -Id 'vscode').nota)"
     $avisos = @(Obtener-AvisosEquipo -AvisosKit @($equipo.kit.avisos) -ConfiguracionGit $equipo.configuracionGit -Modelo $equipo.modeloClaude)
