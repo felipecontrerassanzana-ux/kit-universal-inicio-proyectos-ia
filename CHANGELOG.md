@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-10-27 — MK-095 · nombres de proyectos neutralizados fuera de `Mantenimiento/`, sin cambio metodológico
+
+Detalle en el [registro de mejoras, MK-095](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-095--neutralizar-nombres-de-proyectos-fuera-de-mantenimiento--2026-10-27).
+
 ## 2026-10-26 — MK-094 · README como presentación del kit, sin cambio metodológico
 
 Detalle en el [registro de mejoras, MK-094](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-094--readme-como-presentación-del-kit--2026-10-26).
@@ -173,7 +177,7 @@ Detalle en el [registro de mejoras, MK-066](Mantenimiento/REGISTRO_MEJORAS_KIT.m
 
 ## 2026-10-18 — MK-065 · adopciones registradas, sin cambio metodológico
 
-La memoria del mantenimiento y los casos registran que Web Tecno y Web Tu Punto de Inicio adoptaron la 3.0.0 y que la limpieza web declara la 3.1.0, contrastado en solo lectura. Casos C-13 a C-15.
+La memoria del mantenimiento y los casos registran que dos proyectos web adoptaron la 3.0.0 y que la limpieza web declara la 3.1.0, contrastado en solo lectura. Casos C-13 a C-15.
 
 ## 2026-10-18 — MK-064 · comando `/kit-informe` y variantes de informe, sin cambio metodológico
 
@@ -585,7 +589,7 @@ Validación v2.4.11: 54 Markdown activos y 139 enlaces locales sin rutas faltant
 
 ## 2026-10-06 — v2.4.10 — bandeja inicial de aportes y autoridad explícita
 
-Integración autorizada de una ubicación única para aportes del usuario, prevista en recepción y habilitada con la primera organización documental autorizada, incluso sin aportes. Se reutiliza una equivalente existente y se comunica su ruta. README y registro permiten preservar originales, clasificar intención/autoridad y enlazar análisis. Los aportes no son reglas ni decisiones por defecto; solo el responsable humano delimita autoridad explícita, sin atribuir ese poder a la IA orquestadora. Se correlacionan README de orientación, manual, estructura, iniciadores, agentes, matriz, memoria, checklist y análisis de fuentes. Sin creación de bandejas en otros proyectos ni modificación de Web Tecno.
+Integración autorizada de una ubicación única para aportes del usuario, prevista en recepción y habilitada con la primera organización documental autorizada, incluso sin aportes. Se reutiliza una equivalente existente y se comunica su ruta. README y registro permiten preservar originales, clasificar intención/autoridad y enlazar análisis. Los aportes no son reglas ni decisiones por defecto; solo el responsable humano delimita autoridad explícita, sin atribuir ese poder a la IA orquestadora. Se correlacionan README de orientación, manual, estructura, iniciadores, agentes, matriz, memoria, checklist y análisis de fuentes. Sin creación de bandejas en otros proyectos ni modificación de un proyecto web.
 
 Respaldo SHA-256 en `Historico/ANTES_APORTES_USUARIO_2026-10-06/`. Publicación del kit mediante rama y PR conforme a la instrucción de mantener GitHub actualizado; integración en main sujeta a autorización correspondiente.
 
@@ -593,13 +597,13 @@ Validación v2.4.10: 131 enlaces locales sin rutas faltantes, 12 respaldos ínte
 
 ## 2026-10-06 — sincronización GitHub de v2.4.9
 
-Felipe autoriza mantener GitHub actualizado. Se prepara publicación e integración de los ajustes locales v2.4.8 y v2.4.9 mediante rama y solicitud de revisión. Esta autorización posterior amplía el alcance de publicación descrito en las entradas anteriores; sus límites históricos se conservan. Sin cambios al código técnico ni a Web Tecno.
+Felipe autoriza mantener GitHub actualizado. Se prepara publicación e integración de los ajustes locales v2.4.8 y v2.4.9 mediante rama y solicitud de revisión. Esta autorización posterior amplía el alcance de publicación descrito en las entradas anteriores; sus límites históricos se conservan. Sin cambios al código técnico ni a un proyecto web.
 
 ## 2026-10-06 — v2.4.9 — selección y continuidad proporcional de módulos
 
 Revisión autorizada de activación, aceptación, integración, proporcionalidad y continuidad. La organización compartida existente se conserva. Se añade acuerdo común en el índice de módulos y enlaces desde los cinco módulos; se distinguen pasos sugeridos de entregables acordados, se condicionan costos y planificación operativa al encargo y se aclara permiso de escritura en checkpoints. Matriz, memoria, checklist, índice de métodos, plantillas y manual se correlacionan. El cambio de módulo revisa impactos y evidencia sin reiniciar recepción ni duplicar expedientes. No se incorporan casos, compañías ni decisiones de otros proyectos a las guías.
 
-Respaldo previo con manifiesto SHA-256 en `Historico/ANTES_REVISION_MODULOS_2026-10-06/`. Cambios anteriores conservados. Alcance documental local; sin publicación, instalación ni modificación de Web Tecno.
+Respaldo previo con manifiesto SHA-256 en `Historico/ANTES_REVISION_MODULOS_2026-10-06/`. Cambios anteriores conservados. Alcance documental local; sin publicación, instalación ni modificación de un proyecto web.
 
 Validación de v2.4.9: 53 Markdown activos, 129 enlaces locales sin rutas faltantes, 15 respaldos íntegros comprobados por SHA-256 y comparación Git sin errores de formato. Los cinco módulos enlazan el acuerdo común; revisión semántica de selección, aceptación, proporcionalidad, registros compartidos y cambios de módulo. Sin pruebas de comportamiento con otras IAs ni ejecución del código técnico.
 
@@ -607,7 +611,7 @@ Validación de v2.4.9: 53 Markdown activos, 129 enlaces locales sin rutas faltan
 
 Por instrucción explícita de Felipe, se sustituye la obligación universal de diagramas por evaluación y propuesta del orquestador al definir entregables o detectar mayor complejidad. Los módulos orientan formatos; ampliaciones esperan aprobación y autorizaciones vigentes no se consultan de nuevo. Se correlacionan iniciadores, plantilla de agentes, checklist, capacidades, métodos, módulos web/procesos/soluciones, revisión documental, fichas y manual. La etapa 0 y solicitudes de opinión no activan producción automática. La aceptación visual corresponde únicamente a criterios acordados y no acredita pruebas operativas.
 
-Se preserva el registro anterior de la regla obligatoria como antecedente sustituido, junto con los cambios previos ajenos a esta corrección. Respaldo previo con manifiesto SHA-256 en `Historico/ANTES_REPRESENTACIONES_ACORDADAS_2026-10-06/`. Alcance: documentación local del kit; no modifica Web Tecno ni autoriza publicación o integración en GitHub.
+Se preserva el registro anterior de la regla obligatoria como antecedente sustituido, junto con los cambios previos ajenos a esta corrección. Respaldo previo con manifiesto SHA-256 en `Historico/ANTES_REPRESENTACIONES_ACORDADAS_2026-10-06/`. Alcance: documentación local del kit; no modifica un proyecto web ni autoriza publicación o integración en GitHub.
 
 Validación de v2.4.8: 53 Markdown activos revisados por enlaces, 120 enlaces locales sin rutas faltantes, 19 respaldos verificados contra SHA-256 y comparación Git sin errores de formato. Regla presente en los cuatro bloques copiables de inicio/retoma y plantilla de agentes; obligación universal sustituida en las seis ubicaciones afectadas. No se ejecutaron pruebas de comportamiento con otras IAs ni validaciones operativas de proyectos.
 
@@ -676,7 +680,7 @@ Autorización: Felipe pidió aplicar los ajustes recomendados al kit. Se conserv
 - Ajustada reanudación para repetir pruebas según cambios, vigencia o riesgo.
 - Añadida plantilla 08 de pausa, auditoría de continuidad y retoma.
 
-Aplicación: estas mejoras rigen futuras instancias del kit; no actualizan automáticamente proyectos existentes. Web Tecno permanece pausado y no fue modificado en esta revisión.
+Aplicación: estas mejoras rigen futuras instancias del kit; no actualizan automáticamente proyectos existentes. Un proyecto web permanece pausado y no fue modificado en esta revisión.
 
 ## 2026-10-05 — iniciador listo para copiar
 
@@ -684,7 +688,7 @@ A petición de Felipe, añadido `00_INICIADOR_PARA_ORQUESTADOR.md` con un mensaj
 
 ## 2026-10-05 — guía transversal de experiencia
 
-Por encargo de Felipe, incorporada `Guias_Complementarias/`: índice, seis módulos metodológicos, caso documentado de Web Tecno y seis plantillas prácticas con su índice. Se aborda levantamiento sin contenido, investigación con propósito, documentos extensos, diagramas, HTML, validación, estructura adaptable y continuidad. Se distingue portabilidad del método de capacidades de cada aplicación de IA. README e iniciador enlazan la consulta opcional. Web Tecno fue consultado en solo lectura, conserva pausa y no se modificó. No se realizó nueva investigación web ni se certificaron resultados del portal.
+Por encargo de Felipe, incorporada `Guias_Complementarias/`: índice, seis módulos metodológicos, caso documentado de un proyecto web y seis plantillas prácticas con su índice. Se aborda levantamiento sin contenido, investigación con propósito, documentos extensos, diagramas, HTML, validación, estructura adaptable y continuidad. Se distingue portabilidad del método de capacidades de cada aplicación de IA. README e iniciador enlazan la consulta opcional. Un proyecto web fue consultado en solo lectura, conserva pausa y no se modificó. No se realizó nueva investigación web ni se certificaron resultados del portal.
 
 ## 2026-10-05 — neutralización de guías complementarias
 
@@ -752,13 +756,13 @@ Registro de cierre en rama registro-integracion-2.5.19, con cinco originales SHA
 
 [PR17](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/17) MERGED, commit f6cf00e19fabec9cf03aa6e6b046755748107e95, 2026-10-09 13:58:24 UTC. Commit metodológico ae134e786f57215da649d7664d1c3c576218f2e9; antes de integrar: OPEN/MERGEABLE/CLEAN y sin checks automáticos configurados. Main local sincronizado por avance directo dentro de autorización permanente. Sin tag/release ni adopciones automáticas.
 
-Notas anteriores de preparación/publicación pendiente describen sus cortes previos. Registro de cierre en rama registro-integracion-2.5.20; cinco originales preservados con SHA-256, excluidos de publicación. Resultado de integración de este registro se localiza en Git. No se modifica Migración IA ni Tu Punto; siguiente acción en chat responsable: adopción, conciliación y comprobación de los documentos afectados. Recepción Claude y aceptación siguen pendientes.
+Notas anteriores de preparación/publicación pendiente describen sus cortes previos. Registro de cierre en rama registro-integracion-2.5.20; cinco originales preservados con SHA-256, excluidos de publicación. Resultado de integración de este registro se localiza en Git. No se modifican otros proyectos; siguiente acción en chat responsable: adopción, conciliación y comprobación de los documentos afectados. Recepción Claude y aceptación siguen pendientes.
 
 ## Publicación del índice MK-036 — 2026-10-09
 
 [PR19](https://github.com/felipecontrerassanzana-ux/kit-universal-inicio-proyectos-ia/pull/19) MERGED, commit 715186ab691efa8e402e1554bfd8a6fc7a1f28c8, 2026-10-10 01:47:51 UTC / 2026-10-09 local. Main local sincronizado; estado previo OPEN/MERGEABLE/CLEAN, seis archivos y sin checks automáticos configurados. Tabla contrastada con seis README y Git; 259 destinos locales existentes, bloques equilibrados y seis originales íntegros. Kit 2.5.20/migración 1.1.1 conservados. Notas previas de publicación pendiente son antecedentes.
 
-Registro posterior en rama registro-indice-versiones, tres originales preservados con SHA-256; su integración se identifica en Git. No escritura/adopción en proyectos usuarios; Tu Punto conserva pausa. Fechas de filas siguen los commits de carpetas de módulos, no este cambio del índice. No tag/release ni pruebas operativas.
+Registro posterior en rama registro-indice-versiones, tres originales preservados con SHA-256; su integración se identifica en Git. No escritura/adopción en proyectos usuarios; un proyecto web conserva pausa. Fechas de filas siguen los commits de carpetas de módulos, no este cambio del índice. No tag/release ni pruebas operativas.
 
 ## Integración comprobada de 2.5.21 — 2026-10-10
 

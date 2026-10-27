@@ -6,7 +6,7 @@ $scripts = Split-Path $PSScriptRoot -Parent
 . (Join-Path $scripts "modulos\estado-instalacion.ps1")
 New-Item -ItemType Directory -Path $CarpetaLogs -Force | Out-Null
 $resultados = [System.Collections.Generic.List[object]]::new()
-$baseTemporal = Join-Path ([IO.Path]::GetTempPath()) "IALocalPlantillaTests"
+$baseTemporal = Join-Path ([IO.Path]::GetTempPath()) "KitNucleoPruebas"
 $carpeta = Join-Path $baseTemporal ("flujo-integral-{0}" -f [guid]::NewGuid().ToString("N"))
 $logsMotor = Join-Path $carpeta "logs-motor"
 New-Item -ItemType Directory -Path $logsMotor -Force | Out-Null

@@ -1,7 +1,7 @@
 {
   "fecha": "2026-10-05",
   "versionKit": "2.4",
-  "origen": "Nucleo de ia-local, snapshot interno autorizado D-055; no dependencia de ejecucion ni sincronizacion automatica.",
+  "origen": "Nucleo de un proyecto propio del responsable, snapshot interno autorizado; no dependencia de ejecucion ni sincronizacion automatica.",
   "archivos": [
     {
       "ruta": "motor-instalacion.ps1",

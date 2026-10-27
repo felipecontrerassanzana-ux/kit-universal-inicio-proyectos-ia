@@ -32,7 +32,7 @@ $componentes = foreach ($propiedad in $estado.pasos.PSObject.Properties) {
 $porEstado=[PSCustomObject]@{}
 foreach($grupo in @($componentes|Group-Object estado)){$porEstado|Add-Member -NotePropertyName ([string]$grupo.Name) -NotePropertyValue ([int]$grupo.Count) -Force}
 $informe=[PSCustomObject]@{
-    tipo="diagnostico-ia-local";versionInforme=1;versionEsquemaEstado=$estado.versionEsquema
+    tipo="diagnostico-instalacion";versionInforme=1;versionEsquemaEstado=$estado.versionEsquema
     generado=(Get-Date).ToString("o");entorno="Windows";estadoGeneral=$estado.estadoGeneral
     ultimaActualizacion=$estado.ultimaActualizacion;ultimoPasoCompletado=$estado.ultimoPasoCompletado;pasoFallido=$estado.pasoFallido
     resumen=[PSCustomObject]@{total=@($componentes).Count;correctos=@($componentes|Where-Object estado -eq "correcto").Count;pendientes=@($componentes|Where-Object estado -eq "pendiente").Count;bloqueados=@($componentes|Where-Object estado -eq "bloqueado").Count;fallidos=@($componentes|Where-Object estado -eq "fallido").Count;porEstado=$porEstado}
