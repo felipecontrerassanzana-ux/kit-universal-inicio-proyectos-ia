@@ -33,7 +33,14 @@ Sin Python, el método funciona igual con pedidos en tus palabras, pero pierdes 
 ### Cinco pasos
 
 1. **Copia el kit a una carpeta de tu equipo,** la que prefieras, por ejemplo dentro de `Documentos`. Si después la mueves, el instalador lo resuelve: en su pestaña Mantenimiento, «Reinstalar los comandos».
-2. **Verifica los requisitos.** En Windows, lo más corto es abrir `Instalador del kit.cmd`, en la carpeta del kit: revisa el equipo, muestra qué falta, instala Git y Python solo si lo aceptas, también Claude Code o ChatGPT con Codex si faltan, deja los comandos del kit en las aplicaciones que elijas y, si quieres, los accesos de tus proyectos en el escritorio. Lo abres tú, desde la carpeta; la sesión de IA no lo ejecuta. Cómo se usa está en la [guía del instalador](<04_Recursos_Reutilizables/Codigo/Instalador_del_kit/Guía del instalador.md>). Si prefieres hacerlo a mano, o no usas Windows, abre la aplicación de IA en cualquier carpeta y pídele que lo verifique:
+2. **Verifica los requisitos.** En Windows, lo más corto es abrir `Instalador del kit.cmd`, en la carpeta del kit. Lo abres tú, desde la carpeta; la sesión de IA no lo ejecuta. El instalador:
+
+   - revisa el equipo y muestra qué falta;
+   - instala, solo si lo aceptas, Git y Python, y también Claude Code o ChatGPT con Codex si faltan;
+   - deja los comandos del kit en las aplicaciones que elijas;
+   - si quieres, crea en el escritorio un acceso por proyecto que lo abre en VS Code, el editor, y lo instala si falta.
+
+   Cómo se usa está en la [guía del instalador](<04_Recursos_Reutilizables/Codigo/Instalador_del_kit/Guía del instalador.md>). Si prefieres hacerlo a mano, o no usas Windows, abre la aplicación de IA en cualquier carpeta y pídele que lo verifique:
 
    > Antes de empezar, verifica los requisitos del kit. Comprueba que puedes escribir en esta carpeta y leer el kit en [ruta del kit], y qué versiones de Git y Python hay instaladas. Si falta algo, dime qué es y cómo instalarlo, sin instalar nada todavía.
 
@@ -267,9 +274,9 @@ Qué vive dónde, y qué pasa con ello al empezar una conversación nueva:
 | Cambios del proyecto | Archivos y, si hay Git, sus versiones | Siguen ahí |
 | Una idea conversada o una decisión sin registrar | Solo la conversación | Se pierde: regístrala antes con `/kit-cierre` |
 
-El modelo se elige en la aplicación y no queda en los archivos; en Claude Code se cambia con `/model` (ver [MODELOS.md](04_Recursos_Reutilizables/Adaptadores/Claude_Code/MODELOS.md)). Una conversación larga cuesta más porque cada mensaje vuelve a cargar todo lo anterior; por eso el ciclo cierra y abre en vez de alargar.
+El modelo se elige en la aplicación y no queda en los archivos; en Claude Code se cambia con `/model` (ver [MODELOS.md](04_Recursos_Reutilizables/Adaptadores/Claude_Code/MODELOS.md)).
 
-`/clear` vacía el contexto de la conversación, no el proyecto: las reglas (`CLAUDE.md` o `AGENTS.md`) se cargan de nuevo al empezar y los archivos siguen donde estaban. Lo que no estaba escrito en un archivo, como una idea conversada o una decisión sin registrar, no pasa a la conversación nueva; por eso se cierra antes con `/kit-cierre`. `/clear` y una ventana nueva cuestan lo mismo al empezar; para retomar no uses `/resume`, que vuelve a cargar la conversación vieja y con ella su costo: la continuidad la da `/kit-retomar` desde los archivos. `/compact` es distinto: resume la conversación y sigue en ella, útil cuando el mismo tema continúa.
+`/clear` y una ventana nueva cuestan lo mismo al empezar. Para retomar no uses `/resume`: vuelve a cargar la conversación vieja y con ella su costo, y la continuidad ya la da `/kit-retomar` desde los archivos. `/compact` es distinto: resume la conversación y sigue en ella, útil cuando el mismo tema continúa.
 
 En las otras aplicaciones el ciclo es el mismo; cambia el comando que abre una conversación nueva. Cómo se llama en cada una está pendiente de investigar.
 

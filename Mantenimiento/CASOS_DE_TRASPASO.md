@@ -20,6 +20,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-16 | 2026-10-23 | ia-local-piloto | `/kit-revisar` con la 3.3.2 | Revisión concluida sin tocar entregables; la copia del kit estaba en una rama de trabajo |
 | C-17 | 2026-10-25 | Carpeta que agrupa proyectos y contiene una copia del kit | `@kit-adoptar` en OpenCode | Cargó el comando; trató la carpeta contenedora como un proyecto sin nada y propuso nombres tomados del mantenimiento del kit; el responsable cancelaría |
 | C-19 | 2026-10-27 | Kit Universal, este repositorio | `/kit-redactar` | README y manual revisados con el lector fijado; primer uso del comando y de `/kit-retomar` con propuesta |
+| C-20 | 2026-10-27 | Kit Universal, este repositorio | `/kit-redactar` | Verificación del manual: VS Code faltaba y dos documentos desfasados sobre los comandos |
 | C-18 | 2026-10-25 | ia-local-piloto | `@kit-adoptar` en OpenCode | Caso (b) bien clasificado y propuesta mínima; cortó el turno al anunciar una lectura, dejó marcadores y supuso una fecha |
 | C-15 | 2026-10-18 | limpieza-web-tecnoingenieria | Adopción de la 3.1.0 | Declarada en su memoria |
 | C-14 | 2026-10-17 | Web Tu Punto de Inicio | `/kit-adoptar` a la 3.0.0 | Adoptada, D-056 |
@@ -350,6 +351,23 @@ Falló o quedó sin hacer:
 - No se pasó la prueba de guías en Windows PowerShell 5.1 y no hubo lectura de una persona ajena al kit.
 
 Cambios en el kit: ninguno por este caso; la revisión salió en MK-102 y MK-103.
+
+## C-20 · Kit Universal · `/kit-redactar` para verificar el manual
+
+Anotado el 2026-10-27 desde la sesión misma. Felipe pidió «manual verificar como esta» con Sonnet 5.5; el comando pidió el nivel más capaz y esperó, Felipe cambió a Opus 5.5 con `/model opus` (que cambia también el predeterminado). Se reutilizó el lector fijado en C-19 sin volver a preguntarlo, diciéndolo.
+
+Funcionó:
+
+- Contrastó con las fuentes y halló lo que había cambiado desde la revisión de la mañana: VS Code en el instalador (MK-091 y MK-104) no figuraba en el manual.
+- Informó antes de escribir y esperó el visto bueno; al ampliar a otros documentos, dijo que el comando solo autorizaba el manual y pidió permiso.
+- A la pregunta de Felipe por los comandos en todos los documentos, cruzó los diez comandos con doce archivos y encontró dos desfases: la guía de comandos daba `/kit-redactar` por no observado y `NIVELES_DE_MODELO.md` omitía `kit-redactar` y `kit-informe` del nivel más capaz.
+
+Falló o quedó sin hacer:
+
+- La revisión automática unió varias oraciones de una línea en una de 76 palabras al quitar el código; se trató como falso candidato.
+- No hubo lectura de una persona ajena al kit.
+
+Cambios en el kit: MK-105.
 
 ## Aprendizajes que cruzan varios casos
 

@@ -1002,6 +1002,14 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-105 — manual verificado y comandos al día en la documentación · 2026-10-27
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El manual no decía que el instalador instala VS Code ni que los accesos lo abren (MK-091, MK-104); la sección del ciclo de sesiones repetía tres veces que `/clear` no vacía el proyecto y dos que una conversación larga cuesta más. La guía de comandos daba `/kit-redactar` por no observado (C-19 lo observó) y el modo reducido de `NIVELES_DE_MODELO.md` no incluía `kit-redactar` ni `kit-informe` entre los comandos del nivel más capaz, como sí lo hace `MODELOS.md` | Revisión editorial, criterios 8 y 9; registro en la misma pasada | Documentos no actualizados al cambiar el instalador y al observar el comando | Manual: paso 2 con una lista de lo que hace el instalador, incluido VS Code; los dos párrafos finales del ciclo fundidos en uno con lo que no dicen la tabla ni el diagrama. Guía de comandos: `/kit-redactar` observado, sobre la documentación del kit. `NIVELES_DE_MODELO.md`: los dos comandos en la lista del nivel más capaz, en sus etapas. Sin cambio de versión | `MANUAL_USUARIO.md`, `Adaptadores/Comandos_del_kit/README.md`, `Adaptadores/NIVELES_DE_MODELO.md` |
+
+Con `/kit-redactar` a pedido de Felipe («manual verificar como esta») y su pregunta sobre si los comandos estaban en todos los documentos (C-20). Lector: el fijado en C-19. Contraste: `instalar.py` (Python 3.9), `ventana.xaml` (botón «Reinstalar los comandos», fila VS Code), `MODELOS.md`, los casos. Cruce de los diez comandos con README, manual, guía de comandos, adaptador de Claude Code, `MODELOS.md`, `NIVELES_DE_MODELO.md`, guía del instalador, perfiles, componentes 05 y 06, iniciador y `AHORRO_DE_CONTEXTO.md`: el núcleo no los nombra a propósito. Revisión automática: de 10 a 9 candidatos, dejados por ser enumeraciones, nombres propios o una unión falsa de oraciones. `/kit-cierre` se deja como no observado: no hay caso que lo registre entero. No comprobado: la lectura de corrido de una persona ajena al kit.
+
 ## MK-104 — VS Code visible en la ventana del instalador · 2026-10-27
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

@@ -36,6 +36,6 @@ Se aplica cuando el modelo de la sesión es del nivel rápido o tiene un context
 - Hacer un solo paso del comando por turno y esperar la confirmación antes de seguir.
 - No escribir en el proyecto hasta haber leído lo necesario para esa escritura. Si la sesión se acorta o se compacta, releer antes de escribir.
 - No afirmar contradicciones ni estados sin citar el archivo y la línea. Lo que no se pudo leer se dice como «no leído».
-- Si el comando exige el nivel más capaz (`kit-recibir`, `kit-adoptar`, `kit-revisar`, `kit-iniciar`), dar el resultado como parcial y recomendar repetirlo con un modelo de ese nivel.
+- Si el comando exige el nivel más capaz (`kit-recibir`, `kit-adoptar`, `kit-revisar`, `kit-iniciar`, y `kit-redactar` y `kit-informe` en el esquema, el primer borrador y la revisión final), dar el resultado como parcial y recomendar repetirlo con un modelo de ese nivel.
 
 El modo reducido no cambia lo que el comando debe producir; baja el ritmo y el alcance de cada turno para que un modelo chico no pierda ni invente.
