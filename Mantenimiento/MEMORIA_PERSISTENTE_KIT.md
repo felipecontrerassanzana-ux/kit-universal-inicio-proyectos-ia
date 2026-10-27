@@ -4,7 +4,7 @@
 
 Este apartado se reemplaza en cada cambio y no pasa de unos 4 KB. Lo fechado está en la [historia de la memoria](MEMORIA_HISTORIA_KIT.md), que no se reescribe.
 
-- Versión: kit 3.5.0 (MK-091, ubicación del kit portable, DK-029), en `main`, con los comandos instalados en 3.5.0 (verificado el 2026-10-26). MK-092 (`/clear` equivale a una ventana nueva) también está en `main`. MK-093 (licencia de uso no comercial, DK-030) va en la rama `licencia-no-comercial` hasta integrarse. Módulo de migración 1.3.0 y perfiles de aplicación 0.6. Comandos: nueve.
+- Versión: kit 3.5.0 (MK-091, ubicación del kit portable, DK-029), en `main`, con los comandos instalados en 3.5.0 (verificado el 2026-10-26). MK-092 (`/clear` equivale a una ventana nueva) también está en `main`. MK-093 (licencia de uso no comercial, DK-030) también está en `main`. Módulo de migración 1.3.0 y perfiles de aplicación 0.6. Comandos: nueve.
 - Conducción: Claude, desde Claude Code en el equipo de Felipe, con acceso comprobado a archivos, Git y GitHub. Felipe es la autoridad humana.
 - Permisos: delegación del mantenimiento con lo reservado explícito, en [DK-015](DECISIONES_KIT.md#dk-015--delegación-del-mantenimiento). No cubre escribir en proyectos usuarios.
 - Decisiones vigentes de Felipe: en el [registro de decisiones](DECISIONES_KIT.md), DK-001 a DK-030.
