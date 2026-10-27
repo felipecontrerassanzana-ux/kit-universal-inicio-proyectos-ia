@@ -29,7 +29,7 @@ Para cambios de continuidad entre espacios, contrastar recepción documental, co
 
 ## Derechos
 
-No añadir una licencia o declarar permisos sobre contribuciones ajenas sin confirmar autoridad. La falta de LICENSE no equivale a dominio público. Antes de una redistribución abierta, resolver los permisos del código y documentación.
+El kit tiene licencia de uso no comercial (`LICENSE`, DK-030). No declarar permisos sobre contribuciones ajenas sin confirmar autoridad. Antes de una redistribución abierta o comercial, resolver los permisos del código y la documentación y revisar que lo que se publique no lleve nombres de proyectos reales.
 
 ## Numeración de versiones
 
