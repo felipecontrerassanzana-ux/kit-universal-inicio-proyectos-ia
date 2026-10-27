@@ -2,63 +2,68 @@
 
 **Una forma de trabajar proyectos con inteligencia artificial en la que lo decidido queda escrito y no se pierde entre conversaciones.**
 
-Quien ha llevado un proyecto largo con una IA conoce el problema. Después de semanas de trabajo abres una conversación nueva y la IA ya no recuerda qué se decidió, qué estaba aprobado ni por qué se descartó una opción. Hay que volver a explicarlo todo, y en el camino algo que solo era una idea termina tratado como si estuviera aprobado.
+Quien ha llevado un proyecto largo con una IA conoce bien lo que ocurre. Después de semanas de trabajo abres una conversación nueva y la IA ya no recuerda qué se decidió ni por qué, así que toca explicarlo todo otra vez. Y en cada nueva explicación algo se pierde o se deforma: una idea que solo se comentó reaparece como si estuviera aprobada.
 
-El kit parte de una solución sencilla: que el proyecto viva en una carpeta de tu computador y no en la conversación. En esa carpeta quedan escritos el propósito, las decisiones con su motivo y lo que falta por hacer, y la IA trabaja directamente sobre esos documentos. Los lee al empezar cada sesión y los actualiza al terminarla, de modo que puedes cerrar una conversación y abrir otra, cambiar de aplicación o pasarle el proyecto a otra persona sin perder el hilo.
+El kit propone una salida sencilla: que el proyecto viva en una carpeta de tu computador y no dentro de la conversación. En esa carpeta quedan escritos el propósito, las decisiones con su motivo y lo que falta por hacer. La IA trabaja directamente sobre esos documentos: los lee al empezar cada sesión y los deja al día al terminarla. Así puedes cerrar una conversación y abrir otra, cambiar de aplicación o pasarle el proyecto a otra persona sin perder el hilo.
 
-Para lograrlo, el kit reúne tres cosas: los métodos y las plantillas que dicen qué escribir y cómo, unos comandos que guían a tu aplicación de IA en cada paso y, en Windows, un instalador que prepara el equipo.
+Para que eso funcione, el kit reúne los métodos y las plantillas que indican qué escribir y cómo, unos comandos que guían a tu aplicación de IA paso a paso y, en Windows, un instalador que deja el equipo listo.
 
 **Versión metodológica: 3.5.0 · 2026-10-26 · Repositorio privado, de uso no comercial ([licencia](LICENSE)).**
 
-[Cómo funciona](#cómo-funciona) · [Para quién es](#para-quién-es) · [Cómo empezar](#cómo-empezar) · [Los comandos](#los-comandos) · [Qué incluye](#qué-incluye) · [Estado y límites](#estado-y-límites) · [Manual de usuario](MANUAL_USUARIO.md)
+[Cómo funciona](#cómo-funciona) · [Para quién es](#para-quién-es-y-qué-necesitas) · [Cómo empezar](#cómo-empezar) · [Los comandos](#los-comandos) · [Qué incluye](#qué-incluye) · [Estado y límites](#estado-y-límites) · [Manual de usuario](MANUAL_USUARIO.md)
 
 ## Cómo funciona
 
-Todo el método gira en torno a esa carpeta. Un proyecto entra al kit una sola vez, por el camino que corresponde a su origen, y desde entonces cada sesión de trabajo sigue el mismo ciclo: retomar lo que dice la carpeta, trabajar y dejarla al día al cerrar.
+Todo gira en torno a esa carpeta. Un proyecto entra al kit una sola vez, por el camino que corresponde a su origen, y desde ese momento cada sesión de trabajo repite el mismo ciclo: retomar lo que dice la carpeta, trabajar y dejarla al día al cerrar.
 
-![Ciclo de trabajo con el kit: el proyecto entra una vez con /kit-iniciar, /kit-adoptar o /kit-recibir, lo que crea sus documentos en la carpeta; después cada sesión retoma leyendo la carpeta, trabaja y cierra escribiendo en ella](04_Recursos_Reutilizables/Imagenes/ciclo_de_sesiones.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="04_Recursos_Reutilizables/Imagenes/ciclo_de_sesiones_oscuro.svg">
+  <source media="(prefers-color-scheme: light)" srcset="04_Recursos_Reutilizables/Imagenes/ciclo_de_sesiones_claro.svg">
+  <img alt="Ciclo de trabajo con el kit: el proyecto entra una vez con /kit-iniciar, /kit-adoptar o /kit-recibir, lo que crea sus documentos en la carpeta; después cada sesión retoma leyendo la carpeta, trabaja y cierra escribiendo en ella" src="04_Recursos_Reutilizables/Imagenes/ciclo_de_sesiones_claro.svg">
+</picture>
 
-La entrada depende de dónde viene el proyecto. Si es nuevo, `/kit-iniciar` lo define contigo y propone cómo organizarlo. Si ya existe, `/kit-adoptar` propone qué agregarle sin reorganizar lo que tiene. Y si lo conducía otra IA, primero se recibe, luego se adopta y por último se revisa entero antes de seguir. En los tres casos la IA presenta un diagnóstico o una propuesta y solo escribe cuando la apruebas. Al terminar, la carpeta tiene sus documentos base, desde el diagnóstico hasta las reglas del proyecto, que el [manual](MANUAL_USUARIO.md#qué-queda-en-la-carpeta-de-un-proyecto) describe uno por uno.
+La entrada cambia según de dónde venga el proyecto. Uno nuevo empieza con `/kit-iniciar`, que lo define contigo y propone cómo organizarlo. Uno que ya existe pasa por `/kit-adoptar`, que propone qué agregarle sin desordenar lo que tiene. Y uno que conducía otra IA se recibe, se adopta y se revisa entero antes de seguir. En los tres casos la IA presenta primero un diagnóstico o una propuesta, y solo escribe cuando la apruebas. Al terminar, la carpeta queda con sus documentos base, que el [manual](MANUAL_USUARIO.md#qué-queda-en-la-carpeta-de-un-proyecto) describe uno por uno.
 
-A partir de ahí, la carpeta hace de puente entre una sesión y la siguiente. Al cerrar, la IA deja escrito el estado del proyecto; al retomar, lo lee y te dice dónde quedó el trabajo y qué sigue. Como nada importante depende del chat, cada sesión puede empezar en una conversación nueva (en Claude Code, con `/clear`), y eso además evita arrastrar conversaciones largas que consumen el límite de uso.
+Desde entonces, la carpeta es el puente entre una sesión y la siguiente. Al cerrar, la IA deja escrito dónde quedó el trabajo y qué sigue; al retomar, lo lee y te lo resume. Con Git, cada cierre queda guardado como una versión, de modo que siempre puedes ver qué cambió o volver atrás. Y como nada importante depende del chat, cada sesión puede empezar en una conversación nueva (en Claude Code, con `/clear`), lo que además evita arrastrar conversaciones largas que consumen el límite de uso.
 
-Durante el trabajo rige la misma regla que en la entrada: la IA propone y tú decides. Si le preguntas qué opina de una idea, te responde sin crear archivos ni empezar a construir. Si le entregas un documento, como la propuesta de un proveedor, lo analiza como material y no lo convierte en requisito mientras tú no lo indiques. Y antes de comprometerse a algo, declara qué herramientas tiene y a qué puede acceder de verdad. Estas reglas están escritas una sola vez, en el [componente 05](01_Inicio_Universal/05_AGENTS_PLANTILLA.md), y cada proyecto lleva un resumen en su archivo `AGENTS.md`.
+Mientras se trabaja rige la misma regla de la entrada: la IA propone y tú decides. Si le preguntas qué opina de una idea, te responde sin crear archivos ni ponerse a construir. Si le entregas un documento, como la propuesta de un proveedor, lo analiza como material y no lo convierte en requisito mientras tú no lo indiques. Tampoco promete lo que no puede comprobar: antes de comprometerse, dice qué herramientas tiene y a qué puede acceder de verdad. Estas reglas están escritas una sola vez, en el [componente 05](01_Inicio_Universal/05_AGENTS_PLANTILLA.md), y cada proyecto lleva un resumen en su archivo `AGENTS.md`.
 
 ## Qué cambia en tu forma de trabajar
 
-En la práctica, ese ciclo cambia cosas concretas del trabajo diario:
+Visto desde el trabajo diario, ese ciclo cambia varias cosas concretas:
 
 | Sin el kit | Con el kit |
 |---|---|
 | Las decisiones quedan en el chat y se pierden al abrir otra conversación | Cada decisión se escribe en un registro, con su motivo |
 | Una idea se toma por un requisito aprobado | La IA separa lo comprobado, lo supuesto y lo que tú aprobaste |
 | Cada sesión empieza explicando todo de nuevo | La IA lee el estado del proyecto y continúa desde ahí |
-| Cambiar de IA obliga a reconstruir el contexto | Otra IA retoma el proyecto desde sus archivos |
+| Cambiar de IA obliga a reconstruir lo conversado | Otra IA retoma el proyecto desde sus archivos |
+| Un cambio sobrescribe al anterior sin dejar rastro | Cada cierre queda como una versión en Git y se puede volver atrás |
 | Las conversaciones largas gastan el límite de uso del plan | Cada tarea tiene su propia sesión, más corta, y el cierre deja todo escrito |
 | La IA empieza a construir en cuanto mencionas una idea | Conversar no es ejecutar: nada se crea sin tu autorización |
 
-## Para quién es
+## Para quién es y qué necesitas
 
-Este modo de trabajar rinde en proyectos que duran más de una conversación: preparar un informe para una gerencia, evaluar qué solución comprar, rehacer un sitio web, entender un proceso o intervenir un sistema. No hace falta usar todo el kit; cada proyecto toma solo las partes que necesita.
+Este modo de trabajar rinde cuando un proyecto dura más de una conversación: un informe para una gerencia, la evaluación de qué solución comprar, un sitio web que hay que rehacer, un proceso que conviene entender o un sistema que hay que intervenir. No hace falta usar todo el kit; cada proyecto toma solo las partes que necesita.
 
-Como la IA tiene que leer y escribir en la carpeta, necesitas una aplicación que trabaje con los archivos de tu computador, como Claude Code, ChatGPT Codex u OpenCode. Un chat que solo funciona en el navegador no sirve, porque no puede guardar nada en tus documentos. Los comandos del kit usan además Python, y Git, aunque es opcional, permite guardar cada versión del proyecto y volver atrás.
+Lo que sí hace falta son tres cosas en tu computador. La primera es una aplicación de IA que lea y escriba archivos, como Claude Code, ChatGPT Codex u OpenCode, porque la IA trabaja sobre la carpeta del proyecto; un chat que solo funciona en el navegador no sirve, ya que no puede guardar nada en tus documentos. La segunda es Git, que lleva el historial de cada proyecto y del propio kit. La tercera es Python, que usan los comandos y las herramientas del kit. En Windows, el instalador revisa las tres y ofrece instalar lo que falte.
 
-El kit ordena el trabajo, pero no garantiza resultados comerciales ni técnicos, y tampoco evita por sí solo que se pierda información: eso depende de aplicar los métodos y de validar lo que se produce.
+El kit ordena el trabajo, pero no garantiza resultados comerciales ni técnicos, ni evita por sí solo que se pierda información: eso depende de aplicar los métodos y de validar lo que se produce.
 
 ## Cómo empezar
 
 Si el kit te sirve, en Windows bastan cuatro pasos:
 
-1. **Consigue el kit.** Clónalo con Git, que permite actualizarlo después, o descárgalo como ZIP desde GitHub. Déjalo en una carpeta propia, separada de tus proyectos.
+1. **Consigue el kit.** Clónalo con Git desde GitHub, en una carpeta propia y separada de tus proyectos; así podrás actualizarlo después. Si todavía no tienes Git, descarga el ZIP para empezar: el instalador lo instala en el paso siguiente.
 2. **Instala.** Abre `Instalador del kit.cmd`, que está en esa carpeta. Revisa tu equipo, instala Git y Python si faltan y tú lo aceptas, y deja los comandos del kit en la aplicación de IA que elijas. No hace nada sin que marques una casilla y aceptes lo que se hará; la [guía del instalador](04_Recursos_Reutilizables/Codigo/Instalador_del_kit/Guía%20del%20instalador.md) explica cada pantalla.
 3. **Empieza un proyecto.** Abre tu aplicación de IA en la carpeta del proyecto (si es nuevo, créala vacía) y escribe `/kit-iniciar`, o `/kit-adoptar` si el proyecto ya existe. En OpenCode, los comandos se escriben con `@` en lugar de `/`.
-4. **Trabaja por sesiones.** Empieza cada una con `/kit-retomar` y termínala con `/kit-cierre`.
+4. **Trabaja por sesiones.** Empieza cada una con `/kit-retomar` y termínala con `/kit-cierre`, como muestra el diagrama.
 
-Fuera de Windows, la instalación se hace con `python instalar.py`, como explica la [guía de los comandos](04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/README.md). Y si prefieres no instalar nada, puedes copiar en el chat el bloque del [archivo de inicio](00_INICIADOR_PARA_ORQUESTADOR.md) y pedir «lee y aplica este iniciador para comenzar». El [manual](MANUAL_USUARIO.md#antes-de-empezar) detalla los requisitos y los primeros pasos.
+Fuera de Windows, la instalación se hace con `python instalar.py`, como explica la [guía de los comandos](04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/README.md). Y si prefieres no instalar los comandos, puedes copiar en el chat el bloque del [archivo de inicio](00_INICIADOR_PARA_ORQUESTADOR.md) y pedir «lee y aplica este iniciador para comenzar». El [manual](MANUAL_USUARIO.md#antes-de-empezar) detalla los requisitos y los primeros pasos.
 
 ## Los comandos
 
-Los comandos son la forma práctica de seguir el ciclo sin tener que recordar cada paso. Se escriben en el chat de tu aplicación, solo se ejecutan cuando tú los pides, y cada uno avisa si le conviene un modelo de IA más capaz o uno más rápido.
+Los comandos son la forma práctica de seguir ese ciclo sin tener que recordar cada paso. Se escriben en el chat de tu aplicación, se ejecutan solo cuando tú los pides y cada uno avisa si le conviene un modelo de IA más capaz o uno más rápido.
 
 | Comando | Cuándo usarlo |
 |---|---|
@@ -75,7 +80,7 @@ La [guía de los comandos](04_Recursos_Reutilizables/Adaptadores/Comandos_del_ki
 
 ## Qué incluye
 
-Detrás de los comandos hay una biblioteca organizada por capas: un núcleo que usa todo proyecto, métodos que se eligen según la pregunta por resolver, módulos para tipos de trabajo concretos y recursos opcionales.
+Detrás de los comandos hay una biblioteca organizada por capas: un núcleo que usa todo proyecto, métodos que se eligen según la pregunta por resolver, módulos para tipos de trabajo concretos y recursos opcionales. Lo que sigue es la referencia de cada una.
 
 ```text
 KitUniversalInicioProyectosIA/
@@ -118,7 +123,7 @@ Los [métodos transversales](02_Metodos_Transversales/README.md) se eligen segú
 
 ### Módulos especializados
 
-Se eligen por necesidad; seleccionar uno no activa todos sus pasos, y se combinan dentro de una organización única, sin duplicar memorias ni decisiones. Siguen la versión del kit, salvo el de migración, que declara la suya.
+Los módulos se suman solo cuando el trabajo lo pide, y elegir uno no obliga a seguir todos sus pasos. Varios pueden convivir en el mismo proyecto, que mantiene una sola memoria y un solo registro de decisiones. Todos siguen la versión del kit, salvo el de migración, que tiene la suya.
 
 | Necesidad | Módulo | Versión | Resultados que ayuda a formular |
 |---|---|---|---|
