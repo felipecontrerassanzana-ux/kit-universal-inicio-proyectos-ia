@@ -226,6 +226,15 @@
                   <TextBlock Foreground="{StaticResource TextoSuave}" FontSize="12" VerticalAlignment="Center" TextWrapping="NoWrap" Text="requisito del kit"/>
                 </DockPanel>
               </Border>
+              <Border x:Name="FilaVscode" Style="{StaticResource Fila}">
+                <DockPanel LastChildFill="False">
+                  <TextBlock DockPanel.Dock="Right" Style="{StaticResource Ayuda}" ToolTip="Editor donde corren las extensiones de Claude Code y Codex. Los accesos de los proyectos en el escritorio lo abren; sin él esos accesos no funcionan, y el resto del kit sí."/>
+                  <CheckBox x:Name="ChkInstVscode" DockPanel.Dock="Right" Content="Instalar" Margin="16,0,0,0" VerticalAlignment="Center"/>
+                  <TextBlock Style="{StaticResource Nombre}" Text="VS Code" Width="150"/>
+                  <TextBlock x:Name="TextoVscode" Style="{StaticResource Insignia}"/>
+                  <TextBlock Foreground="{StaticResource TextoSuave}" FontSize="12" VerticalAlignment="Center" TextWrapping="NoWrap" Text="editor de los accesos de proyectos"/>
+                </DockPanel>
+              </Border>
               <Border x:Name="FilaQuotepath" Style="{StaticResource Fila}">
                 <DockPanel LastChildFill="False">
                   <TextBlock DockPanel.Dock="Right" Style="{StaticResource Ayuda}" ToolTip="Sin este ajuste, Git muestra los nombres con tildes y ñ como códigos: Gu\303\255a en vez de Guía. La IA lee esa salida al cerrar una sesión o preparar un commit, y puede no reconocer el archivo.&#10;&#10;Sirve si usas Git y tus nombres llevan tildes o ñ. No cambia ningún archivo. Es el ajuste core.quotepath; se deshace con: git config --global --unset core.quotepath"/>
@@ -256,8 +265,6 @@
                       <DockPanel>
                         <TextBlock DockPanel.Dock="Right" Style="{StaticResource Ayuda}" ToolTip="Crea en el escritorio la carpeta «Proyectos IA», con un acceso de VS Code por proyecto, y los archivos «Actualizar accesos.cmd» y «Horas por proyecto.cmd» si todavía no están. No toca tus proyectos."/>
                         <CheckBox x:Name="ChkAccesos" DockPanel.Dock="Right" Content="Crear" Margin="16,0,0,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TextoVscode" DockPanel.Dock="Right" Foreground="#E5C07B" FontSize="12" Text="Falta VS Code" Cursor="Help" Margin="16,0,0,0" VerticalAlignment="Center" TextWrapping="NoWrap" ToolTipService.InitialShowDelay="150" ToolTipService.ShowDuration="60000"/>
-                        <CheckBox x:Name="ChkInstVscode" DockPanel.Dock="Right" Content="Instalar VS Code" Margin="16,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/>
                         <TextBlock Style="{StaticResource Nombre}" Text="Accesos de los proyectos en el escritorio"/>
                       </DockPanel>
                       <StackPanel x:Name="PanelAccesos" Margin="0,8,0,0" Visibility="Collapsed">

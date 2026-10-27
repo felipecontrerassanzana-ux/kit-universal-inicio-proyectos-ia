@@ -1002,6 +1002,14 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-104 — VS Code visible en la ventana del instalador · 2026-10-27
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Felipe ejecutó el instalador y VS Code no aparecía entre las cosas a instalar. Con VS Code ya instalado, la casilla y el texto «Falta VS Code» quedaban ocultos (`Collapsed`) y no había ninguna señal de que se hubiera detectado; la casilla vivía en la fila de los accesos del escritorio, dentro de «Opcional» | MK-091: VS Code por `winget` con casilla junto a los accesos | El estado de VS Code solo se veía cuando faltaba, y no tenía fila propia como las demás herramientas | Fila «VS Code» en «Herramientas», después de Git, con insignia «Instalado» (con la ruta al pasar el mouse) o «Falta», y la casilla «Instalar» solo cuando falta. Se quitaron de la fila de accesos el texto y la casilla. No cambia la versión | `interfaz/ventana.xaml`, `instalador.ps1`, `Guía del instalador.md` |
+
+Por observación de Felipe, que corrigió la primera propuesta («que lo muestre»). Comprobado: el equipo de Felipe tiene `Code.exe` en `%LOCALAPPDATA%\Programs\Microsoft VS Code`, que es la ruta que mira el detector. Pruebas de la ventana (8/8, 74 controles) y de aplicaciones (7/7) en PowerShell 7 y en Windows PowerShell 5.1; PSScriptAnalyzer sin hallazgos y BOM conservado en `instalador.ps1`. No comprobado: cómo se ve la fila en la ventana abierta, ni la instalación real con la casilla (requiere un equipo sin VS Code). Las pruebas no cubren que la fila se vea, solo que los controles existen.
+
 ## MK-103 — revisión editorial del manual de usuario · 2026-10-27
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
