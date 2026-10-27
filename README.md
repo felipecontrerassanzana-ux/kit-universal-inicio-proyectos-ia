@@ -37,6 +37,22 @@ En Windows, el camino más corto tiene tres pasos.
 2. **Empieza.** Abre tu aplicación en la carpeta del proyecto y escribe `/kit-iniciar` si es nuevo, o `/kit-adoptar` si ya existe. En OpenCode, los comandos se escriben con `@` en lugar de `/`.
 3. **Trabaja y cierra.** Cada sesión empieza con `/kit-retomar` y termina con `/kit-cierre`. El estado queda en los archivos, no en la conversación.
 
+El ciclo completo se ve así. Un proyecto nuevo o uno existente entran por un comando distinto y, desde entonces, todas las sesiones siguen el mismo recorrido.
+
+```mermaid
+flowchart TD
+    N["Proyecto nuevo<br/>/kit-iniciar"] --> T
+    E["Proyecto existente<br/>/kit-adoptar"] --> T
+    subgraph ciclo ["Cada sesión siguiente"]
+        R["/kit-retomar<br/>lee el estado de los archivos"] --> T["Trabajar<br/>la IA propone, tú apruebas"]
+        T --> C["/kit-cierre<br/>deja el estado escrito"]
+        C --> L["/clear<br/>conversación vacía"]
+        L --> R
+    end
+```
+
+El estado vive en los archivos del proyecto y la conversación se descarta. Por eso es seguro empezar de nuevo con `/clear` después de cerrar.
+
 Fuera de Windows, la instalación se hace con `python instalar.py`, que explica la [guía de los comandos](04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/README.md). Si prefieres no instalar nada, copia el bloque del [archivo de inicio](00_INICIADOR_PARA_ORQUESTADOR.md) en el chat y pide «lee y aplica este iniciador para comenzar». Los requisitos y los primeros pasos, con más detalle, están en el [manual](MANUAL_USUARIO.md#antes-de-empezar).
 
 ## Los comandos
