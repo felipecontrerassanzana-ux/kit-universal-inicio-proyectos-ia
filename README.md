@@ -1,12 +1,12 @@
 # Kit Universal de Inicio de Proyectos con IA
 
-**Una metodología para iniciar, organizar, desarrollar y retomar proyectos con inteligencia artificial, conservando evidencia, decisiones y contexto fuera del chat.**
+**Una forma de trabajar proyectos con inteligencia artificial en la que lo decidido queda escrito y no se pierde entre conversaciones.**
 
 Imagina que llevas semanas trabajando un proyecto con una IA. Abres una conversación nueva y ya no sabe qué se decidió, qué estaba aprobado ni por qué se descartó una opción. Tienes que explicarlo todo otra vez, y a veces la IA toma por cierto algo que solo era una idea.
 
-El kit evita eso con una regla simple: lo importante se escribe en la carpeta del proyecto y no se deja en el chat. Al empezar una sesión, la IA lee el estado de esa carpeta. Al terminar, lo deja al día. Así puedes cambiar de sesión, de aplicación o de persona sin empezar de cero.
+Con el kit, cada proyecto tiene su propia carpeta en tu computador. Ahí quedan, en documentos, qué se busca, qué se decidió y qué falta. La IA trabaja directamente sobre esos documentos: los lee al empezar cada sesión y los actualiza al terminar. Por eso puedes cambiar de conversación, de aplicación o de persona sin empezar de cero.
 
-En concreto, el kit es una biblioteca de métodos y plantillas, un conjunto de comandos para tu aplicación de IA y, en Windows, un instalador que deja todo listo.
+El kit reúne los métodos y las plantillas para llevar esa carpeta. Incluye además unos comandos que le indican a tu aplicación de IA cada paso y, en Windows, un instalador que deja todo listo.
 
 **Versión metodológica: 3.5.0 · 2026-10-26 · Repositorio privado, de uso no comercial ([licencia](LICENSE)).**
 
@@ -16,9 +16,9 @@ En concreto, el kit es una biblioteca de métodos y plantillas, un conjunto de c
 
 Es para quien usa una IA en trabajos que duran más de una conversación. Por ejemplo, preparar un informe para una gerencia, evaluar qué solución comprar, rehacer un sitio web, entender un proceso o intervenir un sistema. Cada proyecto usa solo las partes del kit que necesita.
 
-Para eso hace falta una IA que trabaje sobre la carpeta del proyecto, es decir, que lea y escriba archivos y ejecute comandos. Sirven Claude Code, ChatGPT Codex y OpenCode. Un chat que solo funciona en el navegador no sirve, porque no puede guardar el trabajo en tus archivos. Los comandos del kit necesitan además Python, y se recomienda Git.
+Como la IA trabaja sobre la carpeta, tiene que ser una aplicación que lea y escriba archivos en tu computador, como Claude Code, ChatGPT Codex u OpenCode. Un chat que solo funciona en el navegador no sirve, porque no puede guardar el trabajo en tus documentos. Los comandos del kit necesitan además Python, y se recomienda Git.
 
-El kit no garantiza resultados comerciales ni técnicos, y tampoco evita por sí solo que se pierda contexto. Eso depende de aplicar y validar los métodos en cada proyecto.
+El kit no garantiza resultados comerciales ni técnicos, y tampoco evita por sí solo que se pierda información. Eso depende de aplicar y validar los métodos en cada proyecto.
 
 ## Qué cambia en tu forma de trabajar
 
@@ -28,59 +28,37 @@ El kit no garantiza resultados comerciales ni técnicos, y tampoco evita por sí
 | Una idea se toma por un requisito aprobado | La IA separa lo comprobado, lo supuesto y lo que tú aprobaste |
 | Cada sesión empieza explicando todo de nuevo | La IA lee el estado del proyecto y continúa desde ahí |
 | Cambiar de IA obliga a reconstruir el contexto | Otra IA retoma el proyecto desde sus archivos |
-| Las conversaciones largas gastan el límite de uso del plan | Cada tarea tiene su sesión, con un cierre que deja todo escrito |
-| La IA empieza a construir en cuanto menciona una idea | Conversar no es ejecutar: nada se crea sin tu autorización |
+| Las conversaciones largas gastan el límite de uso del plan | Cada tarea tiene su propia sesión, más corta, y el cierre deja todo escrito |
+| La IA empieza a construir en cuanto mencionas una idea | Conversar no es ejecutar: nada se crea sin tu autorización |
 
 ## Inicio rápido
 
-En Windows, el camino más corto tiene tres pasos.
+En Windows, el camino más corto tiene cuatro pasos.
 
-1. **Instala.** Abre `Instalador del kit.cmd`, que está en la carpeta del kit. Revisa tu equipo, instala Git y Python si faltan y tú lo aceptas, y deja los comandos del kit en la aplicación de IA que elijas. No hace nada sin que marques una casilla y aceptes lo que se hará. La [guía del instalador](04_Recursos_Reutilizables/Codigo/Instalador_del_kit/Guía%20del%20instalador.md) explica cada pantalla.
-2. **Empieza.** Abre tu aplicación en la carpeta del proyecto y escribe `/kit-iniciar` si es nuevo, o `/kit-adoptar` si ya existe. En OpenCode, los comandos se escriben con `@` en lugar de `/`.
-3. **Trabaja y cierra.** Cada sesión empieza con `/kit-retomar` y termina con `/kit-cierre`.
+1. **Consigue el kit.** Clónalo con Git, que permite actualizarlo después, o descárgalo como ZIP desde GitHub. Queda en una carpeta propia, separada de tus proyectos.
+2. **Instala.** Abre `Instalador del kit.cmd`, que está en esa carpeta. Revisa tu equipo, instala Git y Python si faltan y tú lo aceptas, y deja los comandos del kit en la aplicación de IA que elijas. No hace nada sin que marques una casilla y aceptes lo que se hará. La [guía del instalador](04_Recursos_Reutilizables/Codigo/Instalador_del_kit/Guía%20del%20instalador.md) explica cada pantalla.
+3. **Empieza un proyecto.** Abre tu aplicación de IA en la carpeta del proyecto (si es nuevo, créala vacía) y escribe `/kit-iniciar`. Si el proyecto ya existe, escribe `/kit-adoptar`. En OpenCode, los comandos se escriben con `@` en lugar de `/`.
+4. **Trabaja y cierra.** Cada sesión empieza con `/kit-retomar` y termina con `/kit-cierre`.
 
-Un proyecto entra al kit una sola vez, por el comando que corresponde a su origen. Después, cada sesión repite el mismo ciclo:
+El diagrama muestra cómo se encadena todo. Un proyecto entra al kit una sola vez, por el comando que corresponde a su origen, y eso crea sus documentos. Después, cada sesión repite el mismo ciclo.
 
-```mermaid
-flowchart LR
-    subgraph unavez ["Una sola vez"]
-        direction TB
-        N(["Proyecto nuevo<br/>/kit-iniciar"])
-        X(["Proyecto existente<br/>/kit-adoptar"])
-        O(["Viene de otra IA<br/>/kit-recibir"])
-    end
-    T["Trabajar<br/>propones y apruebas"]
-    C["Cerrar<br/>/kit-cierre"]
-    M[("Archivos del proyecto<br/>estado, decisiones, pendientes")]
-    R["Retomar<br/>/kit-retomar"]
-    unavez --> T --> C -->|escribe| M -->|lee| R --> T
+![Ciclo de trabajo con el kit: se entra una vez con /kit-iniciar, /kit-adoptar o /kit-recibir, y cada sesión retoma leyendo la carpeta del proyecto, trabaja y cierra escribiendo en ella](04_Recursos_Reutilizables/Imagenes/ciclo_de_sesiones.svg)
 
-    classDef entrada fill:#dbeafe,stroke:#2563eb,color:#0f172a
-    classDef paso fill:#dcfce7,stroke:#16a34a,color:#0f172a
-    classDef archivos fill:#fef3c7,stroke:#d97706,color:#0f172a
-    class N,X,O entrada
-    class T,C,R paso
-    class M archivos
-    style unavez fill:#eff6ff,stroke:#93c5fd,color:#0f172a
-```
-
-Los archivos del proyecto son el puente entre una sesión y la siguiente. Al cerrar, la IA deja el estado escrito, y al retomar lo lee. Por eso la conversación se puede descartar con `/clear` sin perder nada.
-
-Al entrar, la IA presenta un diagnóstico o una propuesta y no escribe hasta que la apruebas. Un proyecto que viene de otra IA pasa por `/kit-recibir`, `/kit-adoptar` y `/kit-revisar`, en ese orden.
+La carpeta es el puente entre una sesión y la siguiente: al cerrar, la IA deja el estado escrito, y al retomar lo lee. Por eso cada sesión puede empezar en una conversación nueva sin perder nada; en Claude Code, con `/clear`. Tanto al entrar como durante el trabajo, la IA propone y espera tu aprobación antes de escribir. Un proyecto que viene de otra IA pasa por `/kit-recibir`, `/kit-adoptar` y `/kit-revisar`, en ese orden.
 
 Fuera de Windows, la instalación se hace con `python instalar.py`, que explica la [guía de los comandos](04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/README.md). Si prefieres no instalar nada, copia el bloque del [archivo de inicio](00_INICIADOR_PARA_ORQUESTADOR.md) en el chat y pide «lee y aplica este iniciador para comenzar». Los requisitos y los primeros pasos, con más detalle, están en el [manual](MANUAL_USUARIO.md#antes-de-empezar).
 
 ## Los comandos
 
-Se escriben en el chat de tu aplicación y solo se ejecutan cuando tú los pides. Cada uno indica qué nivel de modelo le conviene.
+Se escriben en el chat de tu aplicación y solo se ejecutan cuando tú los pides. Cada uno indica si le conviene un modelo de IA más capaz o uno más rápido.
 
 | Comando | Cuándo usarlo |
 |---|---|
 | `/kit-iniciar` | Una carpeta de proyecto nuevo |
 | `/kit-adoptar` | Un proyecto existente que no sigue el kit, o sigue una versión anterior |
 | `/kit-recibir` | Un proyecto que conducía otra aplicación |
-| `/kit-revisar` | Tras recibir un proyecto y antes de trabajarlo |
-| `/kit-retomar` | Al empezar una sesión en un proyecto ya recibido |
+| `/kit-revisar` | Tras recibir un proyecto de otra IA, para leerlo entero antes de trabajarlo |
+| `/kit-retomar` | Al empezar cada sesión en un proyecto que ya sigue el kit |
 | `/kit-cierre` | Al terminar una sesión de trabajo |
 | `/kit-pausar` y `/kit-reactivar` | Cuando decides detener un proyecto y cuando decides levantar la pausa |
 | `/kit-informe` | Para entregar un informe a alguien de fuera del trabajo |
@@ -89,21 +67,21 @@ La [guía de los comandos](04_Recursos_Reutilizables/Adaptadores/Comandos_del_ki
 
 ## Cómo trabaja la IA con tu proyecto
 
-**No actúa antes de que lo autorices.** Si le preguntas «¿qué opinas de rehacer el sitio?», responde en el chat y no crea carpetas ni empieza a construir. El kit separa conversar, investigar sin modificar nada, documentar y ejecutar, y toda decisión necesita tu acuerdo. Las reglas que sigue están escritas una sola vez, en el [componente 05](01_Inicio_Universal/05_AGENTS_PLANTILLA.md), y cada proyecto lleva un resumen en su `AGENTS.md`.
+**No actúa antes de que lo autorices.** Si le preguntas «¿qué opinas de rehacer el sitio?», responde en el chat y no crea carpetas ni empieza a construir. El kit separa conversar, investigar sin modificar nada, documentar y ejecutar, y toda decisión necesita tu acuerdo. Las reglas que sigue están escritas una sola vez en el kit, en el [componente 05](01_Inicio_Universal/05_AGENTS_PLANTILLA.md), y cada proyecto lleva un resumen en su archivo `AGENTS.md`.
 
 **Dice lo que puede hacer.** Al empezar, declara qué herramientas tiene, a cuáles accede de verdad y qué está autorizada a hacer, y no da por hecho lo que no comprobó. El [método común](02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md) explica cómo.
 
-**Trata tus archivos como material, no como órdenes.** Si le entregas la propuesta de un proveedor, la analiza, pero no la convierte en requisito mientras tú no lo indiques. Van a una bandeja del proyecto, y las reglas están en [organización y recepción de aportes](01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md).
+**Trata tus archivos como material, no como órdenes.** Si le entregas la propuesta de un proveedor, la analiza, pero no la convierte en requisito mientras tú no lo indiques. Lo que aportas se guarda en una carpeta de entrada del proyecto, y cómo se trata está en [organización y recepción de aportes](01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md).
 
-**Deja todo escrito.** La [memoria persistente](01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md) guarda el estado vigente, y la [reanudación y pausa](01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md) permiten continuar con otra sesión o con otra IA. Para copiar un proyecto a otra carpeta o aplicación existe el [módulo de migración](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md).
+**Deja todo escrito.** La [memoria del proyecto](01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md) guarda el estado vigente, y el [protocolo de reanudación](01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md) permite continuar con otra sesión o con otra IA. Para copiar un proyecto a otra carpeta o aplicación existe el [módulo de migración](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md).
 
 **Escribe para que se lea de corrido.** Los documentos se redactan pensando en quien los lee, y la organización de carpetas se revisa cuando el proyecto crece. Los criterios están en los métodos de [narrativa y continuidad](02_Metodos_Transversales/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md), [organización](02_Metodos_Transversales/Organizacion_y_Trazabilidad/ORGANIZACION_CONTENIDOS_Y_CONTINUIDAD.md) y [representaciones](02_Metodos_Transversales/DIAGRAMAS_Y_MODELOS.md).
 
-Al recibir un proyecto, la IA deja por escrito ocho documentos adaptados a él, desde el diagnóstico hasta las reglas. El [manual](MANUAL_USUARIO.md#qué-queda-en-la-carpeta-de-un-proyecto) describe cada uno.
+Al iniciar o recibir un proyecto, la IA deja por escrito ocho documentos adaptados a él, desde el diagnóstico hasta las reglas. El [manual](MANUAL_USUARIO.md#qué-queda-en-la-carpeta-de-un-proyecto) describe cada uno.
 
 ## Qué incluye
 
-El kit se organiza por capas. Un núcleo común lo usan todos los proyectos. Los métodos se eligen según la pregunta que se necesita resolver, los módulos atienden tipos de trabajo concretos y los recursos son opcionales.
+El kit se organiza por capas: un núcleo que usa todo proyecto, métodos que se eligen según la pregunta por resolver, módulos para tipos de trabajo concretos y recursos opcionales.
 
 ```text
 KitUniversalInicioProyectosIA/
@@ -159,7 +137,7 @@ Se eligen por necesidad; seleccionar uno no activa todos sus pasos, y se combina
 
 Ejemplos de selección:
 
-- **Informe sobre un tema:** núcleo, investigación, análisis de fuentes y módulo documental. No requiere HTML.
+- **Informe sobre un tema:** núcleo, investigación, análisis de fuentes y módulo documental.
 - **Propuesta de portal:** núcleo, investigación y módulo web. No publica el sitio.
 - **Evaluación de una solución técnica:** núcleo, módulo de productos y comparación. No autoriza una compra.
 - **Intervención técnica autorizada:** núcleo, módulo recuperable y fichas de configuración y aceptación.
