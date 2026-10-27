@@ -9,7 +9,7 @@ New-Item -ItemType Directory -Path $CarpetaSalida -Force | Out-Null
 $marca = Get-Date -Format "yyyyMMdd-HHmmss-fff"
 $log = Join-Path $CarpetaSalida "pruebas-recuperacion-interfaz-$marca.log"
 $json = Join-Path $CarpetaSalida "pruebas-recuperacion-interfaz-$marca.json"
-$temporal = Join-Path ([System.IO.Path]::GetTempPath()) ("IALocalPlantillaInterfaz-" + [guid]::NewGuid().ToString("N"))
+$temporal = Join-Path ([System.IO.Path]::GetTempPath()) ("KitNucleoInterfaz-" + [guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $temporal | Out-Null
 $resultados = [System.Collections.Generic.List[object]]::new()
 . (Join-Path $scripts "modulos\recuperacion-interfaz.ps1")
@@ -55,7 +55,7 @@ try {
     Stop-Transcript | Out-Null
     $base = [System.IO.Path]::GetTempPath().TrimEnd('\') + '\'
     $resuelta = [System.IO.Path]::GetFullPath($temporal)
-    if ($resuelta.StartsWith($base, [StringComparison]::OrdinalIgnoreCase) -and (Split-Path $resuelta -Leaf).StartsWith("IALocalPlantillaInterfaz-")) { Remove-Item -LiteralPath $resuelta -Recurse -Force }
+    if ($resuelta.StartsWith($base, [StringComparison]::OrdinalIgnoreCase) -and (Split-Path $resuelta -Leaf).StartsWith("KitNucleoInterfaz-")) { Remove-Item -LiteralPath $resuelta -Recurse -Force }
 }
 if ($fallidas -gt 0) { exit 1 }
 exit 0

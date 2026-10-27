@@ -55,7 +55,7 @@ Probar-Caso "Integración de límites persistentes" {
 }
 Probar-Caso "Persistencia sin canario" {
     $canario = "tskey-auth-NUNCA_DEBE_QUEDAR_123456"
-    $temporal = Join-Path ([System.IO.Path]::GetTempPath()) ("ia-local-secretos-{0}.log" -f [guid]::NewGuid().ToString("N"))
+    $temporal = Join-Path ([System.IO.Path]::GetTempPath()) ("kit-secretos-{0}.log" -f [guid]::NewGuid().ToString("N"))
     try {
         Proteger-TextoSensible "salida externa: $canario" | Out-File -LiteralPath $temporal -Encoding utf8
         $contenido = Get-Content -LiteralPath $temporal -Raw
@@ -63,7 +63,7 @@ Probar-Caso "Persistencia sin canario" {
     } finally { Remove-Item -LiteralPath $temporal -Force -ErrorAction SilentlyContinue }
 }
 Probar-Caso "Motor censura salida antes de eventos y log" {
-    $carpetaTemporal = Join-Path ([System.IO.Path]::GetTempPath()) ("IALocalPlantillaTests\secretos-{0}" -f [guid]::NewGuid().ToString("N"))
+    $carpetaTemporal = Join-Path ([System.IO.Path]::GetTempPath()) ("KitNucleoPruebas\secretos-{0}" -f [guid]::NewGuid().ToString("N"))
     New-Item -ItemType Directory -Path $carpetaTemporal -Force | Out-Null
     try {
         $canarioMotor = "tskey-auth-MOTOR_SECRETO_123456789"
@@ -78,7 +78,7 @@ Probar-Caso "Motor censura salida antes de eventos y log" {
         $persistido = (Get-Content -LiteralPath $eventos -Raw) + (Get-Content -LiteralPath (Get-ChildItem -LiteralPath $logsMotor -Filter "paso-T1-*.log" | Select-Object -First 1).FullName -Raw)
         $codigoMotor -eq 0 -and $persistido -notmatch [regex]::Escape($canarioMotor) -and $persistido -match '\[REDACTADO\]'
     } finally {
-        if ($carpetaTemporal -like (Join-Path ([System.IO.Path]::GetTempPath()) "IALocalPlantillaTests\secretos-*")) {
+        if ($carpetaTemporal -like (Join-Path ([System.IO.Path]::GetTempPath()) "KitNucleoPruebas\secretos-*")) {
             Remove-Item -LiteralPath $carpetaTemporal -Recurse -Force -ErrorAction SilentlyContinue
         }
     }

@@ -6,7 +6,7 @@ $raizScripts = Split-Path $PSScriptRoot -Parent
 . (Join-Path $raizScripts "modulos\estado-instalacion.ps1")
 New-Item -ItemType Directory -Path $CarpetaLogs -Force | Out-Null
 $resultados = [System.Collections.Generic.List[object]]::new()
-$raizPruebas = Join-Path ([System.IO.Path]::GetTempPath()) "IALocalPlantillaTests"
+$raizPruebas = Join-Path ([System.IO.Path]::GetTempPath()) "KitNucleoPruebas"
 $carpeta = Join-Path $raizPruebas ("migracion-{0}" -f [guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $carpeta -Force | Out-Null
 

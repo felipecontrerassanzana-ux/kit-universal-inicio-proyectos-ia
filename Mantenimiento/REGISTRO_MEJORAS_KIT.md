@@ -1002,6 +1002,14 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-095 — neutralizar nombres de proyectos fuera de `Mantenimiento/` · 2026-10-27
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Fuera de `Mantenimiento/` quedaban nombres de proyectos reales: «ia-local» y un identificador interno en la procedencia del núcleo de Windows, en una etiqueta del informe de diagnóstico y en carpetas temporales de las pruebas, y nombres de proyectos web en diez pasajes del CHANGELOG | DK-030 y `AGENTS.md`: el núcleo y los recursos son neutrales y los casos no se exponen | Compartir el kit con personas específicas exponía esos nombres (RK-49) | La procedencia dice «un proyecto propio del responsable»; la etiqueta del diagnóstico pasa a `diagnostico-instalacion` y las carpetas temporales a `KitNucleoPruebas`, `KitNucleoInterfaz-` y `kit-secretos-`; el CHANGELOG nombra «un proyecto web» u «otros proyectos». Sin cambio de reglas ni de versión | `PROCEDENCIA.json`, `exportar-diagnostico.ps1`, cinco `pruebas/*.ps1` del núcleo de Windows y `CHANGELOG.md` |
+
+Por decisión de Felipe del 2026-10-26 (RK-49). Se comprobó con `git grep` que no quedan esos nombres fuera de `Mantenimiento/`, y que ningún archivo consume la etiqueta `diagnostico-ia-local`. Las cinco pruebas del núcleo pasan en PowerShell 7 (20/20, 8/8, 8/8, 9/9 y 5/5). No se probaron en Windows PowerShell 5.1: la política de ejecución del equipo bloquea los scripts y no se la cambió. Quedan sin hacer la copia generada sin `Mantenimiento/` y con historial nuevo, que RK-49 deja como decisión, y el historial de Git, que conserva lo ya subido. El CHANGELOG es un registro histórico y se editó por esa decisión expresa.
+
 ## MK-094 — README como presentación del kit · 2026-10-26
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
