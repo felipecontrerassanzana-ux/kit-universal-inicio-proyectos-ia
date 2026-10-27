@@ -1026,6 +1026,8 @@ Se añadió una prueba (ahora 8 casos de guías) con el bloque entre dos párraf
 
 Por indicación de Felipe, tras el informe de uso. No se midió el ahorro: el informe no desglosa si el consumo vino de las lecturas, de las ejecuciones o del modelo. Se propuso además bajar el nivel de modelo a intermedio y no se aplicó: MODELOS.md lo fija como más capaz y no hay un fallo observado que lo justifique; queda como prueba pendiente (adoptar un proyecto real con el modelo intermedio y anotarlo como caso). Pruebas del instalador de comandos: 25 de 25; `instalar.py` ejecutado.
 
+Corrección del 2026-10-27, el mismo día: Felipe pidió revertir los dos cambios. La propuesta partía de un 25% de consumo que no se había visto en un informe y no se comprobó que leer menos conservara la comprensión de la continuidad; en los casos (b) y (c) la plantilla adaptable es la referencia con la que se contrasta la memoria del proyecto. `skills/kit-adoptar/SKILL.md` vuelve al texto de la 3.5.0, sin ahorro de lectura, y `instalar.py` se ejecutó de nuevo. Antes de recortar lecturas de un comando de entrada hace falta medir el consumo y probar una adopción real con ambas versiones.
+
 ## MK-095 — neutralizar nombres de proyectos fuera de `Mantenimiento/` · 2026-10-27
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
