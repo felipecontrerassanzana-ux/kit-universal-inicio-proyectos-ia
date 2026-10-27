@@ -2,7 +2,9 @@
 
 **Una metodología para iniciar, organizar, desarrollar y retomar proyectos con inteligencia artificial, conservando evidencia, decisiones y contexto fuera del chat.**
 
-Cuando un proyecto se trabaja con una IA, lo que se decidió suele quedar disperso en conversaciones: se confunde una idea con un requisito aprobado, se reutiliza información antigua y se pierde el contexto al cambiar de sesión o de herramienta. El kit propone una forma de trabajar para que el proyecto viva en sus archivos y no en el chat: define el propósito y el alcance, separa lo comprobado de lo supuesto, registra las decisiones y deja el estado escrito para que otra sesión, otra persona o otra IA pueda retomarlo.
+Un proyecto que se trabaja con una IA suele guardar sus decisiones dentro de las conversaciones. Allí una idea se confunde con un requisito aprobado, la información vieja se reutiliza como si siguiera vigente y el contexto se pierde al cambiar de sesión o de herramienta.
+
+El kit resuelve esto escribiendo el trabajo en los archivos del proyecto y no en el chat. Define el propósito y el alcance, separa lo comprobado de lo supuesto y registra cada decisión. Deja además el estado por escrito, de modo que otra sesión, otra persona u otra IA pueda retomar el proyecto sin reconstruirlo.
 
 **Versión metodológica: 3.5.0 · 2026-10-26 · Repositorio privado, de uso no comercial ([licencia](LICENSE)).**
 
@@ -10,34 +12,36 @@ Cuando un proyecto se trabaja con una IA, lo que se decidió suele quedar disper
 
 ## Para quién es
 
-Es para quien trabaja proyectos con una IA y quiere que el trabajo sea ordenado, verificable y retomable: investigaciones, documentación, evaluación de soluciones, sitios y portales, análisis de procesos o intervenciones técnicas. Cada proyecto elige las herramientas que necesita; el kit no obliga a usar una tecnología ni todos sus módulos.
+Es para quien trabaja con una IA y quiere hacerlo de forma ordenada y verificable. Sirve para una investigación, un informe, la evaluación de una solución, un sitio web, el análisis de un proceso o una intervención técnica. Cada proyecto usa solo las partes del kit que necesita.
 
-**Requisito:** una IA que trabaje sobre la carpeta del proyecto, que lea y escriba archivos y ejecute comandos, como Claude Code, ChatGPT Codex u OpenCode. Un chat que solo funciona en el navegador no sirve, porque no puede llevar los archivos del proyecto. Para los comandos y las herramientas hace falta además Python, y se recomienda Git.
+Hace falta una IA que trabaje sobre la carpeta del proyecto: que lea y escriba archivos y ejecute comandos, como Claude Code, ChatGPT Codex u OpenCode. Un chat que solo funciona en el navegador no sirve, porque no puede llevar los archivos. Los comandos del kit necesitan además Python, y se recomienda Git.
 
-**No es** un producto que garantice resultados comerciales o técnicos, ni evita por sí solo la pérdida de contexto: el resultado depende de aplicar y validar los métodos en cada proyecto.
+El kit no garantiza resultados comerciales ni técnicos. Tampoco evita por sí solo que se pierda contexto: eso depende de aplicar y validar los métodos en cada proyecto.
 
 ## Qué obtienes
 
-- Revisar lo que realmente existe antes de escribir o implementar.
-- Definir objetivos, usuarios, límites y resultados de cada etapa.
-- Separar hechos comprobados, declaraciones, inferencias, candidatos y decisiones, y no tomar una fuente previa por vigente o aprobada.
-- Una estructura de carpetas propia del proyecto, que se revisa cuando el proyecto crece.
-- Una memoria con el estado vigente breve y la historia aparte, un registro de decisiones y un roadmap.
-- Pausas y traspasos que conservan el historial, de modo que una IA nueva entienda desde los archivos qué está autorizado y qué falta.
+Al aplicar el kit, cada proyecto cuenta con:
+
+- Un diagnóstico de lo que realmente existe, antes de escribir o construir.
+- Objetivos, usuarios, límites y resultados definidos para cada etapa.
+- Hechos, supuestos, candidatos y decisiones por separado, para no tomar una fuente antigua por vigente.
+- Una estructura de carpetas propia, que se revisa cuando el proyecto crece.
+- Una memoria con el estado vigente, un registro de decisiones y un roadmap.
+- Pausas y traspasos que conservan el historial, para que una IA nueva sepa qué está autorizado y qué falta.
 
 ## Inicio rápido
 
-En Windows:
+En Windows, el camino más corto tiene tres pasos.
 
-1. **Abre `Instalador del kit.cmd`**, en la carpeta del kit. Revisa el equipo, instala Git y Python si faltan y tú lo aceptas, detecta Claude Code, ChatGPT Codex y OpenCode, y deja los comandos del kit en las que elijas. No instala nada sin que marques una casilla y aceptes lo que se hará. Cómo se usa: la [guía del instalador](04_Recursos_Reutilizables/Codigo/Instalador_del_kit/Guía%20del%20instalador.md). Para quien prefiere la línea de comandos, o en otro sistema, `python instalar.py`, que explica la [guía de los comandos](04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/README.md).
-2. **Abre tu aplicación de IA en la carpeta del proyecto** y escribe `/kit-iniciar` si es un proyecto nuevo, o `/kit-adoptar` si ya existe. En OpenCode los comandos se escriben con `@` en lugar de `/`.
-3. **Trabaja y cierra cada sesión.** Empieza con `/kit-retomar` y termina con `/kit-cierre`; el estado queda en los archivos del proyecto, no en la conversación.
+1. **Instala.** Abre `Instalador del kit.cmd`, que está en la carpeta del kit. Revisa tu equipo, instala Git y Python si faltan y tú lo aceptas, y deja los comandos del kit en la aplicación de IA que elijas. No hace nada sin que marques una casilla y aceptes lo que se hará. La [guía del instalador](04_Recursos_Reutilizables/Codigo/Instalador_del_kit/Guía%20del%20instalador.md) explica cada pantalla.
+2. **Empieza.** Abre tu aplicación en la carpeta del proyecto y escribe `/kit-iniciar` si es nuevo, o `/kit-adoptar` si ya existe. En OpenCode, los comandos se escriben con `@` en lugar de `/`.
+3. **Trabaja y cierra.** Cada sesión empieza con `/kit-retomar` y termina con `/kit-cierre`. El estado queda en los archivos, no en la conversación.
 
-Sin instalar los comandos, el kit también funciona pidiendo en tus palabras «lee y aplica este iniciador para comenzar» con el [iniciador](00_INICIADOR_PARA_ORQUESTADOR.md), que lleva un bloque listo para copiar. Los requisitos y los primeros pasos, con más detalle, están en el [manual](MANUAL_USUARIO.md#antes-de-empezar).
+Fuera de Windows, la instalación se hace con `python instalar.py`, que explica la [guía de los comandos](04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/README.md). Si prefieres no instalar nada, copia el bloque del [archivo de inicio](00_INICIADOR_PARA_ORQUESTADOR.md) en el chat y pide «lee y aplica este iniciador para comenzar». Los requisitos y los primeros pasos, con más detalle, están en el [manual](MANUAL_USUARIO.md#antes-de-empezar).
 
 ## Los comandos
 
-Se escriben en el chat de tu aplicación, solo cuando tú los pides. Cada uno dice qué nivel de modelo le conviene.
+Se escriben en el chat de tu aplicación y solo se ejecutan cuando tú los pides. Cada uno indica qué nivel de modelo le conviene.
 
 | Comando | Cuándo usarlo |
 |---|---|
@@ -50,17 +54,21 @@ Se escriben en el chat de tu aplicación, solo cuando tú los pides. Cada uno di
 | `/kit-pausar` y `/kit-reactivar` | Cuando decides detener un proyecto y cuando decides levantar la pausa |
 | `/kit-informe` | Para entregar un informe a alguien de fuera del trabajo |
 
-Qué hace cada uno: [guía de los comandos](04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/README.md). Para Claude Code hay además un [adaptador](04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md) con un bloqueo de escritura para proyectos pausados, accesos directos por proyecto y el cálculo de horas por proyecto.
+La [guía de los comandos](04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/README.md) describe qué hace cada uno. Claude Code cuenta además con un [adaptador](04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md) que bloquea la escritura en los proyectos pausados, crea accesos directos y calcula las horas dedicadas a cada uno.
 
 ## Cómo trabaja la IA con tu proyecto
 
-- **Conversar no es ejecutar.** Pedir opinión no autoriza crear archivos ni desarrollar una solución. El kit distingue conversación, investigación de solo lectura, documentación y ejecución; las decisiones requieren tu acuerdo con un alcance definido. Las reglas que la IA debe seguir están una sola vez, en el [componente 05](01_Inicio_Universal/05_AGENTS_PLANTILLA.md), y resumidas en el `AGENTS.md` de cada proyecto.
-- **Tus aportes son material para analizar, no reglas.** Los PDF, imágenes y planillas que reúnes van a una bandeja del proyecto; solo tu indicación explícita les da autoridad. Ver [organización y recepción de aportes](01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md).
-- **Declara qué puede hacer.** Al empezar, la IA dice qué herramientas tiene, a qué tiene acceso comprobado y qué está autorizada a hacer. Ver el [método común](02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md).
-- **Todo queda escrito.** La [memoria persistente](01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md) guarda el estado vigente, y la [reanudación y pausa](01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md) permiten continuar con otra sesión o con otra IA. Para copiar un proyecto a otra carpeta o aplicación está el [módulo de migración](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md).
-- **Los documentos se leen de corrido** y la organización se revisa cuando el proyecto crece: [narrativa y continuidad](02_Metodos_Transversales/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md), [organización](02_Metodos_Transversales/Organizacion_y_Trazabilidad/ORGANIZACION_CONTENIDOS_Y_CONTINUIDAD.md) y [representaciones](02_Metodos_Transversales/DIAGRAMAS_Y_MODELOS.md).
+**Pregunta antes de actuar.** Pedir una opinión no autoriza a crear archivos ni a desarrollar una solución. El kit separa conversar, investigar sin modificar nada, documentar y ejecutar, y las decisiones necesitan tu acuerdo. Las reglas que la IA sigue están escritas una sola vez, en el [componente 05](01_Inicio_Universal/05_AGENTS_PLANTILLA.md), y cada proyecto lleva un resumen en su `AGENTS.md`.
 
-Tras la recepción de un proyecto quedan, adaptados a él: un diagnóstico, una matriz inicial del proyecto, un esquema de carpetas propio, la memoria persistente, el registro de decisiones, las preguntas pendientes, un roadmap, y las reglas y el iniciador del proyecto. Lo que cada uno contiene está en el [manual](MANUAL_USUARIO.md#qué-queda-en-la-carpeta-de-un-proyecto).
+**Dice lo que puede hacer.** Al empezar, la IA declara qué herramientas tiene, a cuáles accede de verdad y qué está autorizada a hacer. El [método común](02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md) explica cómo.
+
+**Trata tus archivos como material, no como órdenes.** Los PDF, imágenes y planillas que le entregas van a una bandeja del proyecto y se analizan. Solo tu indicación explícita les da autoridad. Las reglas están en [organización y recepción de aportes](01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md).
+
+**Deja todo escrito.** La [memoria persistente](01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md) guarda el estado vigente. La [reanudación y pausa](01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md) permiten continuar con otra sesión o con otra IA. Para copiar un proyecto a otra carpeta o aplicación existe el [módulo de migración](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md).
+
+**Cuida que se pueda leer.** Los documentos se escriben para leerse de corrido, y la organización de carpetas se revisa cuando el proyecto crece. Los criterios están en los métodos de [narrativa y continuidad](02_Metodos_Transversales/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md), [organización](02_Metodos_Transversales/Organizacion_y_Trazabilidad/ORGANIZACION_CONTENIDOS_Y_CONTINUIDAD.md) y [representaciones](02_Metodos_Transversales/DIAGRAMAS_Y_MODELOS.md).
+
+Cuando recibe un proyecto, la IA deja por escrito varios documentos adaptados a él: el diagnóstico, la matriz inicial, el esquema de carpetas, la memoria, las decisiones, las preguntas pendientes, el roadmap y las reglas. El [manual](MANUAL_USUARIO.md#qué-queda-en-la-carpeta-de-un-proyecto) describe qué contiene cada uno.
 
 ## Qué incluye
 
@@ -101,7 +109,7 @@ Muchas veces el núcleo y los métodos transversales bastan, sin ningún módulo
 
 ### Métodos transversales
 
-Los [métodos transversales](02_Metodos_Transversales/README.md) se eligen por la pregunta que se necesita resolver: investigación, análisis documental, comparación de alternativas, diagramas y modelos, organización y trazabilidad, narrativa y continuidad, y capacidades y autoridad. Apoyan distintos tipos de proyecto sin imponer una solución sectorial.
+Los [métodos transversales](02_Metodos_Transversales/README.md) se eligen según la pregunta que se necesita resolver. Cubren investigación, análisis documental, comparación de alternativas, diagramas y modelos, organización y trazabilidad, narrativa y continuidad, y capacidades y autoridad. Sirven a cualquier tipo de proyecto sin imponer una solución.
 
 ### Módulos especializados
 
@@ -118,7 +126,7 @@ Se eligen por necesidad; seleccionar uno no activa todos sus pasos, y se combina
 
 Ejemplos de selección:
 
-- **Informe de investigación:** núcleo, investigación, análisis de fuentes y módulo documental. No requiere HTML.
+- **Informe sobre un tema:** núcleo, investigación, análisis de fuentes y módulo documental. No requiere HTML.
 - **Propuesta de portal:** núcleo, investigación y módulo web. No publica el sitio.
 - **Evaluación de una solución técnica:** núcleo, módulo de productos y comparación. No autoriza una compra.
 - **Intervención técnica autorizada:** núcleo, módulo recuperable y fichas de configuración y aceptación.
@@ -132,12 +140,12 @@ Ejemplos de selección:
 
 ## Estado y límites
 
-- **Versión 3.5.0 (2026-10-26).** Los archivos de reglas de los proyectos dejan de llevar la ruta del kit, que es de cada equipo, y remiten a `.kit-universal/ruta.txt`, que deja el instalador de los comandos. La evolución de todas las versiones está en el [CHANGELOG](CHANGELOG.md).
-- **Qué se ha probado.** La recepción y la adopción de proyectos con los comandos se observaron en casos reales; el instalador se probó en un equipo. No se ha probado un traspaso con copia entre carpetas o hacia otra aplicación, ni el uso de los comandos en ChatGPT Codex. Las revisiones de documentación, enlaces y sintaxis tienen un alcance acotado y no equivalen a probar la metodología con distintos usuarios, aplicaciones de IA o entornos.
-- **Cómo usar una copia.** Como referencia local, el kit permanece separado y en solo lectura y el proyecto registra la versión y los módulos que usa. Como biblioteca completa, se mantiene el árbol de componentes vigentes con sus rutas relativas. Como paquete seleccionado, se incluyen el núcleo, los módulos elegidos y todas sus dependencias, se adapta el índice para no apuntar a módulos ausentes y se comprueban los enlaces.
-- **Actualizar el kit no actualiza los proyectos ya iniciados.** Un proyecto adopta una versión con `/kit-adoptar`, cuando está integrada en la rama principal. Qué versión está publicada se comprueba en Git.
-- **Licencia de uso no comercial.** Puedes usarlo, copiarlo, adaptarlo y compartirlo con atribución, sin venderlo ni cobrar por él. La documentación va con Creative Commons Atribución-NoComercial 4.0 y el código con PolyForm Noncommercial 1.0.0; el resumen está en [LICENSE](LICENSE) y los textos en [Licencias](Licencias/). El núcleo de Windows conserva sus [atribuciones](04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/Metadatos_Procedencia/ATRIBUCIONES.md). No se otorgan permisos nuevos sobre aportes ajenos.
-- **Para colaborar.** El repositorio es privado y usa la rama `main`; incluye plantillas de incidencias y de solicitudes de revisión, y no ejecuta automáticamente el código técnico. Antes de proponer cambios, [CONTRIBUTING](CONTRIBUTING.md); para el tratamiento de información, [SECURITY](SECURITY.md).
+- **Versión 3.5.0 (2026-10-26).** Los archivos de reglas de los proyectos ya no llevan la ubicación del kit, porque cambia en cada equipo. En su lugar remiten a `.kit-universal/ruta.txt`, que escribe el instalador de los comandos. Todas las versiones están en el [CHANGELOG](CHANGELOG.md).
+- **Qué se probó.** Recibir y adoptar proyectos con los comandos se observó en casos reales, y el instalador se probó en un equipo. Falta probar un traspaso con copia entre carpetas o hacia otra aplicación, y el uso de los comandos en ChatGPT Codex. Las revisiones de documentos, enlaces y sintaxis no equivalen a probar la metodología con otros usuarios, aplicaciones o entornos.
+- **Los proyectos no se actualizan solos.** Actualizar el kit no cambia los proyectos ya iniciados: cada uno adopta la versión nueva con `/kit-adoptar`, cuando está integrada en la rama principal. Qué versión está publicada se comprueba en Git.
+- **Cómo usar una copia.** Hay tres formas. Como referencia local, el kit queda separado y en solo lectura, y el proyecto anota la versión y los módulos que usa. Como biblioteca completa, se conserva el árbol de componentes con sus rutas relativas. Como paquete seleccionado, se incluyen el núcleo, los módulos que elijas y sus dependencias. Se adapta el índice para no apuntar a partes ausentes y después se comprueban los enlaces.
+- **Licencia de uso no comercial.** Puedes usar, copiar, adaptar y compartir el kit con atribución, sin venderlo ni cobrar por él. La documentación va con Creative Commons Atribución-NoComercial 4.0 y el código con PolyForm Noncommercial 1.0.0. El resumen está en [LICENSE](LICENSE) y los textos en [Licencias](Licencias/). El núcleo de Windows conserva sus [atribuciones](04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/Metadatos_Procedencia/ATRIBUCIONES.md). No se otorgan permisos nuevos sobre aportes ajenos.
+- **Colaborar.** El repositorio es privado y usa la rama `main`. Incluye plantillas de incidencias y de solicitudes de revisión, y no ejecuta automáticamente el código técnico. Antes de proponer cambios, lee [CONTRIBUTING](CONTRIBUTING.md); para el tratamiento de la información, [SECURITY](SECURITY.md).
 
 ## Para quienes mantienen el kit
 
