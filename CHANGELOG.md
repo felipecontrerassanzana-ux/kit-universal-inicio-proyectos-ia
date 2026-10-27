@@ -8,7 +8,7 @@ Detalle en el [registro de mejoras, MK-098](Mantenimiento/REGISTRO_MEJORAS_KIT.m
 
 Detalle en el [registro de mejoras, MK-097](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-097--el-visor-de-guías-entiende-picture--2026-10-27).
 
-## 2026-10-27 — MK-096 · `/kit-adoptar` lee menos, sin cambio metodológico
+## 2026-10-27 — MK-096 · `/kit-adoptar` lee menos, revertido el mismo día, sin cambio metodológico
 
 Detalle en el [registro de mejoras, MK-096](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-096--kit-adoptar-lee-menos--2026-10-27).
 
