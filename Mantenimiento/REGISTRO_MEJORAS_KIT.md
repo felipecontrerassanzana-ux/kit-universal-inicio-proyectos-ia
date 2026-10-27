@@ -1002,6 +1002,14 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-098 — el manual muestra el ciclo de sesiones y qué vive dónde · 2026-10-27
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El manual explicaba el ciclo de sesiones solo en prosa; quien lo leía no veía de un golpe qué se pierde al abrir una conversación nueva (RK-46) | MK-089 y MK-092: la continuidad sale de los archivos y `/clear` equivale a una ventana nueva | Faltaba un esquema y la tabla de qué vive dónde | En «Cómo se encadenan las sesiones»: un flujo con flechas en bloque de texto, una tabla «qué vive dónde» (reglas, memoria, bitácora, cambios, lo que solo está en la conversación) y dos frases sobre dónde se elige el modelo y por qué una conversación larga cuesta más | `MANUAL_USUARIO.md` |
+
+Formato en texto, como se decidió el 2026-10-26: se ve igual en GitHub, en el visor del instalador y en cualquier editor. No reutilicé el SVG del README porque el visor lo muestra como «[imagen: …]». Todo lo escrito sale de lo que el manual y MODELOS.md ya decían; no se añadió ninguna regla. La conversión de todos los `.md` del kit sigue pasando (8 de 8 en las pruebas de guías, PowerShell 7). Falta que una persona ajena al kit lo lea.
+
 ## MK-097 — el visor de guías entiende `<picture>` · 2026-10-27
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

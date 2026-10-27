@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-10-27 — MK-098 · el manual muestra el ciclo de sesiones, sin cambio metodológico
+
+Detalle en el [registro de mejoras, MK-098](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-098--el-manual-muestra-el-ciclo-de-sesiones-y-qué-vive-dónde--2026-10-27).
+
 ## 2026-10-27 — MK-097 · el visor de guías entiende `<picture>`, sin cambio metodológico
 
 Detalle en el [registro de mejoras, MK-097](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-097--el-visor-de-guías-entiende-picture--2026-10-27).

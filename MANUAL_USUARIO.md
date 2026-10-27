@@ -245,6 +245,24 @@ Abrir una conversación nueva en el mismo proyecto no pierde nada, porque el est
 3. **Cerrar:** `/kit-cierre`. Deja la memoria al día para la próxima sesión.
 4. **Empezar de nuevo,** en la misma ventana o en otra: en Claude Code, `/clear` abre una conversación vacía; la anterior queda guardada y vuelve con `/resume`. Luego, otra vez `/kit-retomar`.
 
+```
+/kit-retomar  ->  trabajar una tarea  ->  /kit-cierre  ->  /clear o ventana nueva  ->  /kit-retomar ...
+ lee archivos      tú pides y apruebas     escribe en los    vacía la conversación,     lee archivos
+ del proyecto                              archivos          no el proyecto             del proyecto
+```
+
+Qué vive dónde, y qué pasa con ello al empezar una conversación nueva:
+
+| Qué | Dónde vive | En la conversación nueva |
+|---|---|---|
+| Reglas del proyecto | `AGENTS.md` y, si existe, `CLAUDE.md` | Se cargan de nuevo solas |
+| Estado, decisiones y pendientes | Memoria persistente del proyecto | Los lee `/kit-retomar`; están al día si cerraste con `/kit-cierre` |
+| Cuándo y qué se hizo en cada sesión | Bitácora | Siguen ahí |
+| Cambios del proyecto | Archivos y, si hay Git, sus versiones | Siguen ahí |
+| Una idea conversada o una decisión sin registrar | Solo la conversación | Se pierde: regístrala antes con `/kit-cierre` |
+
+El modelo se elige en la aplicación y no queda en los archivos; en Claude Code se cambia con `/model` (ver [MODELOS.md](04_Recursos_Reutilizables/Adaptadores/Claude_Code/MODELOS.md)). Una conversación larga cuesta más porque cada mensaje vuelve a cargar todo lo anterior; por eso el ciclo cierra y abre en vez de alargar.
+
 `/clear` vacía el contexto de la conversación, no el proyecto: las reglas (`CLAUDE.md` o `AGENTS.md`) se cargan de nuevo al empezar y los archivos siguen donde estaban. Lo que no estaba escrito en un archivo, como una idea conversada o una decisión sin registrar, no pasa a la conversación nueva; por eso se cierra antes con `/kit-cierre`. `/clear` y una ventana nueva cuestan lo mismo al empezar; para retomar no uses `/resume`, que vuelve a cargar la conversación vieja y con ella su costo: la continuidad la da `/kit-retomar` desde los archivos. `/compact` es distinto: resume la conversación y sigue en ella, útil cuando el mismo tema continúa.
 
 En las otras aplicaciones el ciclo es el mismo; cambia el comando que abre una conversación nueva. Cómo se llama en cada una está pendiente de investigar.
