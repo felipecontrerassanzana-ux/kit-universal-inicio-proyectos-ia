@@ -52,18 +52,18 @@ El kit ordena el trabajo, pero no garantiza resultados comerciales ni técnicos,
 
 ## Cómo empezar
 
-Si el kit te sirve, en Windows bastan cuatro pasos:
+En Windows son cuatro pasos:
 
-1. **Consigue el kit.** Clónalo con Git desde GitHub, en una carpeta propia y separada de tus proyectos; así podrás actualizarlo después. Si todavía no tienes Git, descarga el ZIP para empezar: el instalador lo instala en el paso siguiente.
-2. **Instala.** Abre `Instalador del kit.cmd`, que está en esa carpeta. Revisa tu equipo, instala Git y Python si faltan y tú lo aceptas, y deja los comandos del kit en la aplicación de IA que elijas. No hace nada sin que marques una casilla y aceptes lo que se hará; la [guía del instalador](04_Recursos_Reutilizables/Codigo/Instalador_del_kit/Guía%20del%20instalador.md) explica cada pantalla.
-3. **Empieza un proyecto.** Abre tu aplicación de IA en la carpeta del proyecto (si es nuevo, créala vacía) y escribe `/kit-iniciar`, o `/kit-adoptar` si el proyecto ya existe. En OpenCode, los comandos se escriben con `@` en lugar de `/`.
+1. **Obtén el kit.** Descárgalo o recíbelo de quien te lo comparte, y déjalo en una carpeta propia, separada de tus proyectos.
+2. **Abre el instalador.** Haz doble clic en `Instalador del kit.cmd`, dentro de esa carpeta. Revisa tu equipo, instala lo que falte y deja los comandos listos en tu aplicación de IA, siempre preguntando antes. La [guía del instalador](04_Recursos_Reutilizables/Codigo/Instalador_del_kit/Guía%20del%20instalador.md) explica cada pantalla.
+3. **Empieza un proyecto.** Abre tu aplicación de IA en la carpeta del proyecto y escribe `/kit-iniciar`, o `/kit-adoptar` si el proyecto ya existe.
 4. **Trabaja por sesiones.** Empieza cada una con `/kit-retomar` y termínala con `/kit-cierre`, como muestra el diagrama.
 
-Fuera de Windows, la instalación se hace con `python instalar.py`, como explica la [guía de los comandos](04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/README.md). Y si prefieres no instalar los comandos, puedes copiar en el chat el bloque del [archivo de inicio](00_INICIADOR_PARA_ORQUESTADOR.md) y pedir «lee y aplica este iniciador para comenzar». El [manual](MANUAL_USUARIO.md#antes-de-empezar) detalla los requisitos y los primeros pasos.
+El [manual](MANUAL_USUARIO.md#antes-de-empezar) explica cada paso con más detalle, también fuera de Windows.
 
 ## Los comandos
 
-Los comandos son la forma práctica de seguir ese ciclo sin tener que recordar cada paso. Se escriben en el chat de tu aplicación, se ejecutan solo cuando tú los pides y cada uno avisa si le conviene un modelo de IA más capaz o uno más rápido.
+Los comandos son la forma práctica de seguir ese ciclo sin tener que recordar cada paso. Se escriben en el chat de tu aplicación (en OpenCode, con `@` en lugar de `/`), se ejecutan solo cuando tú los pides y cada uno avisa si le conviene un modelo de IA más capaz o uno más rápido.
 
 | Comando | Cuándo usarlo |
 |---|---|
