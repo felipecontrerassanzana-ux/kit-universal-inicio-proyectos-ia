@@ -1010,6 +1010,8 @@ Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el 
 
 Contraste: `instalar.py` (aplicaciones `claude-code`, `codex` y `opencode`), la guía del instalador (OpenCode se instala a mano), `MODELOS.md` y los casos. Revisión automática: 10 candidatos, dejados por ser enumeraciones o causa con consecuencia. Pruebas de guías del instalador 8/8 en PowerShell 7; no se corrieron en 5.1. Aprobado por Felipe el 2026-10-27; falta que lo lea de corrido una persona ajena al kit, igual que el README.
 
+En la misma unidad, al contrastar el README con el manual corregido: el README decía que el instalador ofrece instalar lo que falte, y OpenCode se instala a mano (guía del instalador); se precisó.
+
 ## MK-102 — revisión editorial del README para una persona invitada · 2026-10-27
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
