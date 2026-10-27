@@ -1002,6 +1002,14 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-096 — `/kit-adoptar` lee menos · 2026-10-27
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El informe de uso de Felipe atribuyó a `/kit-adoptar` el 25% del consumo | `AHORRO_DE_CONTEXTO.md` y la regla de `/kit-retomar`: documentos de más de unos 20 KB se leen por secciones | `/kit-adoptar` leía los componentes 04 y 05 enteros (25 KB y 29 KB) y no limitaba la lectura de documentos grandes del proyecto | Paso 3: mirar el tamaño antes de leer y no leer enteros los registros históricos. Paso 4: del componente 04 solo el protocolo de continuidad, y la plantilla adaptable solo en el caso (a). El comando no usa subagentes | `skills/kit-adoptar/SKILL.md` |
+
+Por indicación de Felipe, tras el informe de uso. No se midió el ahorro: el informe no desglosa si el consumo vino de las lecturas, de las ejecuciones o del modelo. Se propuso además bajar el nivel de modelo a intermedio y no se aplicó: MODELOS.md lo fija como más capaz y no hay un fallo observado que lo justifique; queda como prueba pendiente (adoptar un proyecto real con el modelo intermedio y anotarlo como caso). Pruebas del instalador de comandos: 25 de 25; `instalar.py` ejecutado.
+
 ## MK-095 — neutralizar nombres de proyectos fuera de `Mantenimiento/` · 2026-10-27
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
