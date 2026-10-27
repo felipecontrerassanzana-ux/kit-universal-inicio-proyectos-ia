@@ -19,7 +19,7 @@ Todo gira en torno a esa carpeta. Un proyecto entra al kit una sola vez, por el 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="04_Recursos_Reutilizables/Imagenes/ciclo_de_sesiones_oscuro.svg">
   <source media="(prefers-color-scheme: light)" srcset="04_Recursos_Reutilizables/Imagenes/ciclo_de_sesiones_claro.svg">
-  <img alt="Ciclo de trabajo con el kit: el proyecto entra una vez con /kit-iniciar, /kit-adoptar o /kit-recibir, lo que crea sus documentos en la carpeta; después cada sesión retoma leyendo la carpeta, trabaja y cierra escribiendo en ella" src="04_Recursos_Reutilizables/Imagenes/ciclo_de_sesiones_claro.svg">
+  <img alt="Ciclo de trabajo con el kit: el proyecto entra una vez con /kit-iniciar, con /kit-adoptar o, si viene de otra IA, con /kit-recibir, /kit-adoptar y /kit-revisar, lo que crea sus documentos en la carpeta; después cada sesión retoma leyendo la carpeta, trabaja y cierra escribiendo en ella, y Git guarda cada cierre como una versión" src="04_Recursos_Reutilizables/Imagenes/ciclo_de_sesiones_claro.svg">
 </picture>
 
 La entrada cambia según de dónde venga el proyecto. Uno nuevo empieza con `/kit-iniciar`, que lo define contigo y propone cómo organizarlo. Uno que ya existe pasa por `/kit-adoptar`, que propone qué agregarle sin desordenar lo que tiene. Y uno que conducía otra IA se recibe, se adopta y se revisa entero antes de seguir. En los tres casos la IA presenta primero un diagnóstico o una propuesta, y solo escribe cuando la apruebas. Al terminar, la carpeta queda con sus documentos base, que el [manual](MANUAL_USUARIO.md#qué-queda-en-la-carpeta-de-un-proyecto) describe uno por uno.

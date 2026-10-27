@@ -1010,6 +1010,8 @@ Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el 
 
 Contraste: casos C-01 a C-18 para lo probado; `instalar.py`, el paso 04 y la ventana del instalador para mover el kit (26 pruebas de `instalar.py` pasan; no se observó mover el kit y reinstalar en la ventana). Revisión automática: 14 candidatos, dejados por ser enumeraciones, causa con consecuencia o el bloque del diagrama. Los dos SVG tienen los mismos textos entre sí y con el README; no se vieron dibujados en GitHub. Fuera del alcance del comando, para otra unidad: el manual dice que OpenCode no se ha probado (C-17 y C-18 lo contradicen) y el README del adaptador de Claude Code no nombra `/kit-redactar`. Falta que lo lea de corrido una persona ajena al kit.
 
+Segunda versión, a pedido de Felipe tras ver el diagrama: la entrada desde otra IA muestra los tres comandos en orden (`/kit-recibir → /kit-adoptar → /kit-revisar`, antes «/kit-recibir, adoptar, revisar») y la carpeta dice que Git guarda cada cierre como una versión, como el texto; descripción del SVG y texto alternativo del README al día. Se cambió `generar_diagramas.py` y se regeneraron las dos versiones; capturas de Edge sin interfaz con tema claro y oscuro, revisadas a la vista. No se vio en GitHub ni en un teléfono. En la misma pasada: el README del adaptador de Claude Code nombra `/kit-redactar`, y el de los comandos dice veintiséis pruebas, las que hoy pasan.
+
 ## MK-101 — RK-50 cerrado y RK-49 fuera de la cola · 2026-10-27
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
