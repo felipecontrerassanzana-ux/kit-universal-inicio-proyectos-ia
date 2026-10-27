@@ -1,67 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 272" width="880" height="272" role="img" aria-labelledby="titulo desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 304" width="912" height="304" role="img" aria-labelledby="titulo desc">
   <title id="titulo">Ciclo de trabajo con el kit</title>
   <desc id="desc">Un proyecto entra al kit una sola vez: si es nuevo con /kit-iniciar, si ya existe con /kit-adoptar y si viene de otra IA con /kit-recibir, adoptar y revisar. Eso crea los documentos en la carpeta del proyecto. Después, cada sesión retoma leyendo la carpeta, trabaja y cierra escribiendo en ella; la sesión siguiente empieza en una conversación nueva.</desc>
   <defs>
-    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#6e7a8a"/>
+    <marker id="gris" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="acento" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6366f1"/>
     </marker>
   </defs>
-  <g font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif">
 
-    <!-- 1. Entrar al kit, una sola vez -->
-    <text x="20" y="18" font-size="12" font-weight="700" fill="#6e7a8a" letter-spacing="0.6">1 · ENTRAR AL KIT · UNA SOLA VEZ</text>
-    <rect x="8" y="28" width="290" height="236" rx="14" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <rect x="0.5" y="0.5" width="911" height="303" rx="16" fill="#f8fafc" stroke="#e2e8f0"/>
 
-    <rect x="24" y="44" width="258" height="50" rx="10" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
-    <text x="40" y="65" font-size="14" font-weight="600" fill="#0f172a">Proyecto nuevo</text>
-    <text x="40" y="84" font-size="12" fill="#1e3a8a" font-family="Consolas, Menlo, monospace">/kit-iniciar</text>
+  <g transform="translate(16,16)" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif">
 
-    <rect x="24" y="104" width="258" height="50" rx="10" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
-    <text x="40" y="125" font-size="14" font-weight="600" fill="#0f172a">Proyecto existente</text>
-    <text x="40" y="144" font-size="12" fill="#1e3a8a" font-family="Consolas, Menlo, monospace">/kit-adoptar</text>
+    <!-- Entrar al kit, una sola vez -->
+    <text x="12" y="14" font-size="11.5" font-weight="700" fill="#64748b" letter-spacing="0.8">UNA SOLA VEZ</text>
+    <rect x="0" y="26" width="290" height="236" rx="14" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 5"/>
 
-    <rect x="24" y="164" width="258" height="50" rx="10" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
-    <text x="40" y="185" font-size="14" font-weight="600" fill="#0f172a">Viene de otra IA</text>
-    <text x="40" y="204" font-size="11.5" fill="#1e3a8a" font-family="Consolas, Menlo, monospace">/kit-recibir, adoptar, revisar</text>
+    <rect x="16" y="42" width="258" height="50" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="32" y="63" font-size="14" font-weight="600" fill="#0f172a">Proyecto nuevo</text>
+    <text x="32" y="82" font-size="12" fill="#475569" font-family="Consolas, Menlo, monospace">/kit-iniciar</text>
 
-    <text x="153" y="245" font-size="12.5" font-style="italic" fill="#6e7a8a" text-anchor="middle">la IA propone · tú apruebas</text>
+    <rect x="16" y="102" width="258" height="50" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="32" y="123" font-size="14" font-weight="600" fill="#0f172a">Proyecto existente</text>
+    <text x="32" y="142" font-size="12" fill="#475569" font-family="Consolas, Menlo, monospace">/kit-adoptar</text>
+
+    <rect x="16" y="162" width="258" height="50" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="32" y="183" font-size="14" font-weight="600" fill="#0f172a">Viene de otra IA</text>
+    <text x="32" y="202" font-size="11.5" fill="#475569" font-family="Consolas, Menlo, monospace">/kit-recibir, adoptar, revisar</text>
+
+    <text x="145" y="243" font-size="12.5" font-style="italic" fill="#64748b" text-anchor="middle">la IA propone · tú apruebas</text>
 
     <!-- De la entrada a la carpeta -->
-    <line x1="298" y1="226" x2="388" y2="226" stroke="#6e7a8a" stroke-width="1.8" marker-end="url(#flecha)"/>
-    <text x="343" y="205" font-size="11" fill="#6e7a8a" text-anchor="middle">crea los</text>
-    <text x="343" y="218" font-size="11" fill="#6e7a8a" text-anchor="middle">documentos</text>
+    <line x1="290" y1="226" x2="382" y2="226" stroke="#6366f1" stroke-width="1.8" marker-end="url(#acento)"/>
+    <text x="336" y="204" font-size="11" fill="#4f46e5" text-anchor="middle">crea los</text>
+    <text x="336" y="217" font-size="11" fill="#4f46e5" text-anchor="middle">documentos</text>
 
-    <!-- 2. Cada sesión -->
-    <text x="392" y="18" font-size="12" font-weight="700" fill="#6e7a8a" letter-spacing="0.6">2 · CADA SESIÓN</text>
+    <!-- Cada sesión -->
+    <text x="386" y="14" font-size="11.5" font-weight="700" fill="#64748b" letter-spacing="0.8">EN CADA SESIÓN</text>
 
-    <path d="M816,58 V44 H457 V56" fill="none" stroke="#6e7a8a" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#flecha)"/>
-    <text x="636" y="38" font-size="11.5" fill="#6e7a8a" text-anchor="middle">sesión siguiente, en una conversación nueva</text>
+    <path d="M818,58 V42 H451 V54" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#gris)"/>
+    <text x="634" y="36" font-size="11.5" fill="#64748b" text-anchor="middle">la sesión siguiente empieza en una conversación nueva</text>
 
-    <rect x="392" y="60" width="130" height="64" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
-    <text x="457" y="87" font-size="15" font-weight="600" fill="#0f172a" text-anchor="middle">Retomar</text>
-    <text x="457" y="107" font-size="12" fill="#14532d" text-anchor="middle" font-family="Consolas, Menlo, monospace">/kit-retomar</text>
+    <rect x="386" y="58" width="130" height="64" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+    <text x="451" y="85" font-size="15" font-weight="600" fill="#0f172a" text-anchor="middle">Retomar</text>
+    <text x="451" y="105" font-size="12" fill="#475569" text-anchor="middle" font-family="Consolas, Menlo, monospace">/kit-retomar</text>
 
-    <line x1="522" y1="92" x2="554" y2="92" stroke="#6e7a8a" stroke-width="1.8" marker-end="url(#flecha)"/>
+    <line x1="516" y1="90" x2="548" y2="90" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#gris)"/>
 
-    <rect x="556" y="60" width="176" height="64" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
-    <text x="644" y="87" font-size="15" font-weight="600" fill="#0f172a" text-anchor="middle">Trabajar</text>
-    <text x="644" y="107" font-size="11.5" fill="#14532d" text-anchor="middle">la IA propone, tú apruebas</text>
+    <rect x="550" y="58" width="176" height="64" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+    <text x="638" y="85" font-size="15" font-weight="600" fill="#0f172a" text-anchor="middle">Trabajar</text>
+    <text x="638" y="105" font-size="11.5" fill="#475569" text-anchor="middle">la IA propone · tú apruebas</text>
 
-    <line x1="732" y1="92" x2="758" y2="92" stroke="#6e7a8a" stroke-width="1.8" marker-end="url(#flecha)"/>
+    <line x1="726" y1="90" x2="758" y2="90" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#gris)"/>
 
-    <rect x="760" y="60" width="112" height="64" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
-    <text x="816" y="87" font-size="15" font-weight="600" fill="#0f172a" text-anchor="middle">Cerrar</text>
-    <text x="816" y="107" font-size="12" fill="#14532d" text-anchor="middle" font-family="Consolas, Menlo, monospace">/kit-cierre</text>
+    <rect x="760" y="58" width="116" height="64" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+    <text x="818" y="85" font-size="15" font-weight="600" fill="#0f172a" text-anchor="middle">Cerrar</text>
+    <text x="818" y="105" font-size="12" fill="#475569" text-anchor="middle" font-family="Consolas, Menlo, monospace">/kit-cierre</text>
 
     <!-- La carpeta del proyecto, puente entre sesiones -->
-    <line x1="816" y1="124" x2="816" y2="194" stroke="#6e7a8a" stroke-width="1.8" marker-end="url(#flecha)"/>
-    <text x="826" y="164" font-size="12" fill="#6e7a8a">escribe</text>
-    <line x1="457" y1="196" x2="457" y2="126" stroke="#6e7a8a" stroke-width="1.8" marker-end="url(#flecha)"/>
-    <text x="467" y="164" font-size="12" fill="#6e7a8a">lee</text>
+    <line x1="818" y1="122" x2="818" y2="192" stroke="#6366f1" stroke-width="1.8" marker-end="url(#acento)"/>
+    <text x="828" y="162" font-size="12" font-weight="600" fill="#4f46e5">escribe</text>
+    <line x1="451" y1="194" x2="451" y2="124" stroke="#6366f1" stroke-width="1.8" marker-end="url(#acento)"/>
+    <text x="461" y="162" font-size="12" font-weight="600" fill="#4f46e5">lee</text>
 
-    <rect x="392" y="196" width="480" height="60" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-    <path d="M512,213 h12 l4,5 h18 v20 h-34 z" fill="#fbbf24" stroke="#b45309" stroke-width="1.2"/>
-    <text x="646" y="222" font-size="15" font-weight="600" fill="#0f172a" text-anchor="middle">Carpeta del proyecto</text>
-    <text x="646" y="242" font-size="12.5" fill="#78350f" text-anchor="middle">estado · decisiones · pendientes</text>
+    <rect x="386" y="194" width="490" height="68" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
+    <path d="M512,212 h13 l5,6 h20 v22 h-38 z" fill="#6366f1"/>
+    <text x="648" y="222" font-size="15.5" font-weight="700" fill="#312e81" text-anchor="middle">Carpeta del proyecto</text>
+    <text x="648" y="243" font-size="12.5" fill="#4338ca" text-anchor="middle">estado · decisiones · pendientes</text>
   </g>
 </svg>
