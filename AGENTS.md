@@ -38,6 +38,8 @@ Estado: EN_EJECUCION desde 2026-10-12 · decisión: DK-015, delegación del mant
 - Subir la versión solo cuando cambia una regla del núcleo. Los cambios de comandos, herramientas o registros no cambian la versión.
 - No escribir commits, números de solicitud de revisión ni estados de rama en la documentación vigente.
 - No agregar una regla sin un fallo observado que la justifique. El núcleo y los recursos se mantienen neutrales: sin nombres ni datos de proyectos; lo particular va en `Mantenimiento/`.
+- Lo que se extrae de otro proyecto para robustecer el kit no se fusiona tal cual: entra adaptado, neutral y con su procedencia registrada (qué se tomó, de dónde y quién es su autor). Una idea de otro proyecto se reimplementa en el kit; el código se trae solo si su autoría está verificada. Los casos de aprendizaje mejoran el kit y no se exponen en lo que se comparte (DK-030).
+- El README es la presentación del kit en GitHub y debe leerse bien por sí solo: qué es, para quién es, cómo se empieza, qué incluye y qué falta probar. Al cerrar una unidad que cambie algo que ve una persona (versión, comandos, instalador, requisitos o módulos), revisar el README y ajustarlo en esa misma pasada.
 - Antes de escribir algo que dependa del comportamiento de una aplicación, consultar su documentación oficial vigente y, si se puede, observarlo en una prueba.
 - Probar lo ejecutable antes de darlo por hecho: pruebas automáticas para Python; analizador estático y ejecución en Windows PowerShell 5.1 y PowerShell 7 para scripts de PowerShell. Decir qué se observó y qué no.
 - Después de cambiar un comando en `04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills/`, ejecutar `instalar.py` para actualizar la copia instalada.
