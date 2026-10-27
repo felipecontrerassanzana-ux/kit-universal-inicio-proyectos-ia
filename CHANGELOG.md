@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-10-27 — MK-100 · salida de `instalar.py` en UTF-8 con `-I` y verificación al cerrar la sesión, sin cambio metodológico
+
+Detalle en el [registro de mejoras, MK-100](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-100--salida-de-instalarpy-en-utf-8-con--i-y-verificación-al-cerrar-la-sesión--2026-10-27).
+
 ## 2026-10-27 — v3.6.0 — Git como requisito y revisión editorial de los documentos para personas
 
 Por qué MENOR. Según la regla de numeración de CONTRIBUTING, se cambian reglas del núcleo: Git pasa de recomendado a requisito, y el bloque de reglas pide la revisión editorial en todo documento que lee una persona.
