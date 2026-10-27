@@ -29,9 +29,9 @@ PALETAS = {
     },
 }
 
-PLANTILLA = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 304" width="912" height="304" role="img" aria-labelledby="titulo desc">
+PLANTILLA = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 320" width="912" height="320" role="img" aria-labelledby="titulo desc">
   <title id="titulo">Ciclo de trabajo con el kit</title>
-  <desc id="desc">Un proyecto entra al kit una sola vez: si es nuevo con /kit-iniciar, si ya existe con /kit-adoptar y si viene de otra IA con /kit-recibir, adoptar y revisar. Eso crea los documentos en la carpeta del proyecto. Después, cada sesión retoma leyendo la carpeta, trabaja y cierra escribiendo en ella; la sesión siguiente empieza en una conversación nueva.</desc>
+  <desc id="desc">Un proyecto entra al kit una sola vez: si es nuevo con /kit-iniciar, si ya existe con /kit-adoptar y si viene de otra IA con /kit-recibir, luego /kit-adoptar y /kit-revisar. Eso crea los documentos en la carpeta del proyecto. Después, cada sesión retoma leyendo la carpeta, trabaja y cierra escribiendo en ella, y Git guarda cada cierre como una versión; la sesión siguiente empieza en una conversación nueva.</desc>
   <defs>
     <marker id="gris" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="$flecha"/>
@@ -41,13 +41,13 @@ PLANTILLA = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 304" wid
     </marker>
   </defs>
 
-  <rect x="0.5" y="0.5" width="911" height="303" rx="16" fill="$fondo" stroke="$borde_fondo"/>
+  <rect x="0.5" y="0.5" width="911" height="319" rx="16" fill="$fondo" stroke="$borde_fondo"/>
 
   <g transform="translate(16,16)" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
 
     <!-- Entrar al kit, una sola vez -->
     <text x="12" y="14" font-size="11.5" font-weight="700" fill="$rotulo" letter-spacing="0.8">UNA SOLA VEZ</text>
-    <rect x="0" y="26" width="290" height="236" rx="14" fill="none" stroke="$borde_caja" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <rect x="0" y="26" width="290" height="252" rx="14" fill="none" stroke="$borde_caja" stroke-width="1.5" stroke-dasharray="6 5"/>
 
     <rect x="16" y="42" width="258" height="50" rx="10" fill="$caja" stroke="$borde_caja" stroke-width="1.2"/>
     <text x="32" y="63" font-size="14" font-weight="600" fill="$texto">Proyecto nuevo</text>
@@ -57,11 +57,12 @@ PLANTILLA = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 304" wid
     <text x="32" y="123" font-size="14" font-weight="600" fill="$texto">Proyecto existente</text>
     <text x="32" y="142" font-size="12" fill="$texto_suave" font-family="Consolas, Menlo, monospace">/kit-adoptar</text>
 
-    <rect x="16" y="162" width="258" height="50" rx="10" fill="$caja" stroke="$borde_caja" stroke-width="1.2"/>
+    <rect x="16" y="162" width="258" height="68" rx="10" fill="$caja" stroke="$borde_caja" stroke-width="1.2"/>
     <text x="32" y="183" font-size="14" font-weight="600" fill="$texto">Viene de otra IA</text>
-    <text x="32" y="202" font-size="11.5" fill="$texto_suave" font-family="Consolas, Menlo, monospace">/kit-recibir, adoptar, revisar</text>
+    <text x="32" y="202" font-size="12" fill="$texto_suave" font-family="Consolas, Menlo, monospace">/kit-recibir → /kit-adoptar</text>
+    <text x="32" y="219" font-size="12" fill="$texto_suave" font-family="Consolas, Menlo, monospace">→ /kit-revisar</text>
 
-    <text x="145" y="243" font-size="12.5" font-style="italic" fill="$texto_suave" text-anchor="middle">la IA propone · tú apruebas</text>
+    <text x="145" y="258" font-size="12.5" font-style="italic" fill="$texto_suave" text-anchor="middle">la IA propone · tú apruebas</text>
 
     <!-- De la entrada a la carpeta -->
     <line x1="290" y1="226" x2="382" y2="226" stroke="$acento" stroke-width="1.8" marker-end="url(#acento)"/>
@@ -96,10 +97,11 @@ PLANTILLA = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 304" wid
     <line x1="451" y1="194" x2="451" y2="124" stroke="$acento" stroke-width="1.8" marker-end="url(#acento)"/>
     <text x="461" y="162" font-size="12" font-weight="600" fill="$acento_texto">lee</text>
 
-    <rect x="386" y="194" width="490" height="68" rx="12" fill="$carpeta" stroke="$acento" stroke-width="2"/>
+    <rect x="386" y="194" width="490" height="84" rx="12" fill="$carpeta" stroke="$acento" stroke-width="2"/>
     <path d="M512,212 h13 l5,6 h20 v22 h-38 z" fill="$acento"/>
     <text x="648" y="222" font-size="15.5" font-weight="700" fill="$carpeta_titulo" text-anchor="middle">Carpeta del proyecto</text>
     <text x="648" y="243" font-size="12.5" fill="$carpeta_texto" text-anchor="middle">estado · decisiones · pendientes</text>
+    <text x="648" y="265" font-size="11.5" font-style="italic" fill="$carpeta_texto" text-anchor="middle">Git guarda cada cierre como una versión</text>
   </g>
 </svg>
 """

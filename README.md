@@ -10,7 +10,7 @@ Para que eso funcione, el kit reúne los métodos y las plantillas que indican q
 
 **Versión metodológica: 3.6.0 · 2026-10-27 · Repositorio privado, de uso no comercial ([licencia](LICENSE)).**
 
-[Cómo funciona](#cómo-funciona) · [Para quién es](#para-quién-es-y-qué-necesitas) · [Cómo empezar](#cómo-empezar) · [Los comandos](#los-comandos) · [Qué incluye](#qué-incluye) · [Estado y límites](#estado-y-límites) · [Manual de usuario](MANUAL_USUARIO.md)
+[Cómo funciona](#cómo-funciona) · [Qué cambia](#qué-cambia-en-tu-forma-de-trabajar) · [Para quién es](#para-quién-es-y-qué-necesitas) · [Cómo empezar](#cómo-empezar) · [Los comandos](#los-comandos) · [Qué incluye](#qué-incluye) · [Estado y límites](#estado-y-límites) · [Manual de usuario](MANUAL_USUARIO.md)
 
 ## Cómo funciona
 
@@ -19,14 +19,14 @@ Todo gira en torno a esa carpeta. Un proyecto entra al kit una sola vez, por el 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="04_Recursos_Reutilizables/Imagenes/ciclo_de_sesiones_oscuro.svg">
   <source media="(prefers-color-scheme: light)" srcset="04_Recursos_Reutilizables/Imagenes/ciclo_de_sesiones_claro.svg">
-  <img alt="Ciclo de trabajo con el kit: el proyecto entra una vez con /kit-iniciar, /kit-adoptar o /kit-recibir, lo que crea sus documentos en la carpeta; después cada sesión retoma leyendo la carpeta, trabaja y cierra escribiendo en ella" src="04_Recursos_Reutilizables/Imagenes/ciclo_de_sesiones_claro.svg">
+  <img alt="Ciclo de trabajo con el kit: el proyecto entra una vez con /kit-iniciar, con /kit-adoptar o, si viene de otra IA, con /kit-recibir, /kit-adoptar y /kit-revisar, lo que crea sus documentos en la carpeta; después cada sesión retoma leyendo la carpeta, trabaja y cierra escribiendo en ella, y Git guarda cada cierre como una versión" src="04_Recursos_Reutilizables/Imagenes/ciclo_de_sesiones_claro.svg">
 </picture>
 
 La entrada cambia según de dónde venga el proyecto. Uno nuevo empieza con `/kit-iniciar`, que lo define contigo y propone cómo organizarlo. Uno que ya existe pasa por `/kit-adoptar`, que propone qué agregarle sin desordenar lo que tiene. Y uno que conducía otra IA se recibe, se adopta y se revisa entero antes de seguir. En los tres casos la IA presenta primero un diagnóstico o una propuesta, y solo escribe cuando la apruebas. Al terminar, la carpeta queda con sus documentos base, que el [manual](MANUAL_USUARIO.md#qué-queda-en-la-carpeta-de-un-proyecto) describe uno por uno.
 
-Desde entonces, la carpeta es el puente entre una sesión y la siguiente. Al cerrar, la IA deja escrito dónde quedó el trabajo y qué sigue; al retomar, lo lee y te lo resume. Con Git, cada cierre queda guardado como una versión, de modo que siempre puedes ver qué cambió o volver atrás. Y como nada importante depende del chat, cada sesión puede empezar en una conversación nueva (en Claude Code, con `/clear`), lo que además evita arrastrar conversaciones largas que consumen el límite de uso.
+Desde entonces, la carpeta es el puente entre una sesión y la siguiente. Al cerrar, la IA deja escrito dónde quedó el trabajo y qué sigue; al retomar, lo lee y te lo resume. Con Git, un programa que guarda el historial de una carpeta, cada cierre queda como una versión, de modo que siempre puedes ver qué cambió o volver atrás. Y como nada importante depende del chat, cada sesión puede empezar en una conversación nueva (en Claude Code, con `/clear`), lo que además evita arrastrar conversaciones largas que consumen el límite de uso.
 
-Mientras se trabaja rige la misma regla de la entrada: la IA propone y tú decides. Si le preguntas qué opina de una idea, te responde sin crear archivos ni ponerse a construir. Si le entregas un documento, como la propuesta de un proveedor, lo analiza como material y no lo convierte en requisito mientras tú no lo indiques. Tampoco promete lo que no puede comprobar: antes de comprometerse, dice qué herramientas tiene y a qué puede acceder de verdad. Estas reglas están escritas una sola vez, en el [componente 05](01_Inicio_Universal/05_AGENTS_PLANTILLA.md), y cada proyecto lleva un resumen en su archivo `AGENTS.md`.
+Mientras se trabaja rige la misma regla de la entrada: la IA propone y tú decides. Si le preguntas qué opina de una idea, te responde sin crear archivos ni ponerse a construir. Si le entregas un documento, como la propuesta de un proveedor, lo analiza como material y no lo convierte en requisito mientras tú no lo indiques. Tampoco promete lo que no puede comprobar: antes de comprometerse, dice qué herramientas tiene y a qué puede acceder de verdad. Todo lo que la IA debe respetar está escrito una sola vez, en un [documento del kit](01_Inicio_Universal/05_AGENTS_PLANTILLA.md), y cada proyecto lleva un resumen en su archivo `AGENTS.md`, que la IA lee al empezar.
 
 ## Qué cambia en tu forma de trabajar
 
@@ -54,12 +54,12 @@ El kit ordena el trabajo, pero no garantiza resultados comerciales ni técnicos,
 
 En Windows son cuatro pasos:
 
-1. **Obtén el kit.** Descárgalo o recíbelo de quien te lo comparte, y déjalo en una carpeta propia, separada de tus proyectos.
+1. **Obtén el kit.** Descárgalo o recíbelo de quien te lo comparte, y déjalo en la carpeta que prefieras, separada de tus proyectos. Si después la mueves, el instalador lo resuelve: en su pestaña Mantenimiento, «Reinstalar los comandos».
 2. **Abre el instalador.** Haz doble clic en `Instalador del kit.cmd`, dentro de esa carpeta. Revisa tu equipo, instala lo que falte y deja los comandos listos en tu aplicación de IA, siempre preguntando antes. La [guía del instalador](04_Recursos_Reutilizables/Codigo/Instalador_del_kit/Guía%20del%20instalador.md) explica cada pantalla.
-3. **Empieza un proyecto.** Abre tu aplicación de IA en la carpeta del proyecto y escribe `/kit-iniciar`, o `/kit-adoptar` si el proyecto ya existe.
+3. **Empieza un proyecto.** Cada proyecto tiene su propia carpeta. Ábrela en tu aplicación de IA y escribe `/kit-iniciar`, o `/kit-adoptar` si el proyecto ya existe.
 4. **Trabaja por sesiones.** Empieza cada una con `/kit-retomar` y termínala con `/kit-cierre`, como muestra el diagrama.
 
-El [manual](MANUAL_USUARIO.md#antes-de-empezar) explica cada paso con más detalle, también fuera de Windows.
+El [manual](MANUAL_USUARIO.md#antes-de-empezar) explica cada paso con más detalle, también fuera de Windows, y su [glosario](MANUAL_USUARIO.md#glosario) aclara los términos del kit.
 
 ## Los comandos
 
@@ -88,7 +88,7 @@ KitUniversalInicioProyectosIA/
 ├── README.md                          esta presentación
 ├── MANUAL_USUARIO.md                  guía para quien usa el kit
 ├── Instalador del kit.cmd             instalador para Windows
-├── 00_INICIADOR_PARA_ORQUESTADOR.md   mensaje listo para copiar
+├── 00_INICIADOR_PARA_ORQUESTADOR.md   texto para empezar sin los comandos
 ├── 01_Inicio_Universal/               núcleo común de recepción y continuidad
 ├── 02_Metodos_Transversales/          investigación, análisis y organización
 ├── 03_Modulos_Especializados/         métodos seleccionables por necesidad
@@ -132,7 +132,7 @@ Los módulos se suman solo cuando el trabajo lo pide, y elegir uno no obliga a s
 | Evaluar productos o soluciones completas | [Productos y soluciones](03_Modulos_Especializados/Evaluacion_de_Productos_y_Soluciones/README.md) | Del kit | Requisitos, configuraciones, operación, costos y aceptación |
 | Estructurar un sitio o portal | [Sitios y portales web](03_Modulos_Especializados/Sitios_y_Portales_Web/README.md) | Del kit | Levantamiento público, arquitectura, contenidos y prototipo autorizado |
 | Comprender o formular un proceso | [Procesos y flujos](03_Modulos_Especializados/Procesos_y_Flujos/README.md) | Del kit | Actores, tareas, decisiones, excepciones y validación |
-| Montar o mantener sistemas con recuperación | [Instalación y mantenimiento recuperable](03_Modulos_Especializados/Instalacion_y_Mantenimiento_Recuperable/README.md) | Del kit | Diagnóstico, dependencias, checkpoints, reanudación, reversión, secuencias seguras y respuesta a incidentes |
+| Montar o mantener sistemas con recuperación | [Instalación y mantenimiento recuperable](03_Modulos_Especializados/Instalacion_y_Mantenimiento_Recuperable/README.md) | Del kit | Diagnóstico, dependencias, puntos de control, reanudación, reversión, secuencias seguras y respuesta a incidentes |
 | Traspasar contexto entre aplicaciones de IA | [Migración y continuidad](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md) | 1.3.0 | Recepción de un proyecto por otra aplicación; copia, coordinación y pruebas de recepción |
 
 Ejemplos de selección:
@@ -145,14 +145,14 @@ Ejemplos de selección:
 ### Recursos reutilizables
 
 - **[Doce plantillas](04_Recursos_Reutilizables/Plantillas/README.md):** diez fichas vacías, una versión breve de las reglas del proyecto y un informe ejecutivo. Se copian al proyecto solo las necesarias.
-- **[Comandos del kit](04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/README.md) e [instalador para Windows](04_Recursos_Reutilizables/Codigo/Instalador_del_kit/README.md):** ya descritos arriba. Opcionales; no contienen reglas propias, cada comando remite al núcleo.
+- **[Comandos del kit](04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/README.md) e [instalador para Windows](04_Recursos_Reutilizables/Codigo/Instalador_del_kit/README.md):** ya descritos arriba. Son el camino recomendado, no el único: sin ellos, el [iniciador](00_INICIADOR_PARA_ORQUESTADOR.md) y los pedidos con tus palabras que muestra el [manual](MANUAL_USUARIO.md#cómo-se-hace-en-cada-aplicación) siguen el mismo método, porque ningún comando tiene reglas propias.
 - **Herramientas opcionales sin dependencias:** [inventario y verificación](04_Recursos_Reutilizables/Codigo/Inventario_y_Verificacion/README.md) de los archivos de un proyecto, [revisión de redacción](04_Recursos_Reutilizables/Codigo/Revision_de_Redaccion/README.md) para antes de entregar un documento y [generador de informes en PDF](04_Recursos_Reutilizables/Codigo/Generador_PDF/README.md).
-- **[Referencia técnica para Windows](04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/README.md):** scripts PowerShell y suites de prueba. La metodología universal no depende de Windows. Su [validación](04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/VALIDACION.md) corresponde al núcleo aislado y no acredita una instalación completa ni el funcionamiento en un proyecto nuevo.
+- **[Referencia técnica para Windows](04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/README.md):** scripts PowerShell y suites de prueba. La metodología universal no depende de Windows. Sus [pruebas](04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/VALIDACION.md) cubren esos scripts por separado; no acreditan una instalación completa ni su funcionamiento en un proyecto nuevo.
 
 ## Estado y límites
 
 - **Versión 3.6.0, del 2026-10-27.** El [CHANGELOG](CHANGELOG.md) cuenta qué cambió en cada versión.
-- **Qué está probado.** Recibir y adoptar proyectos con los comandos se observó en casos reales, y el instalador se probó en un equipo. Falta probar el traspaso de un proyecto copiado entre carpetas o hacia otra aplicación, y el uso de los comandos en ChatGPT Codex. Las revisiones de documentos, enlaces y sintaxis no equivalen a probar la metodología con otras personas, aplicaciones o entornos.
+- **Qué está probado.** Recibir, adoptar, revisar y retomar proyectos con los comandos se observó en casos reales, casi todos en Claude Code; en OpenCode, solo la adopción. El instalador se probó en un equipo. Todavía no se han usado en un caso real `/kit-iniciar`, `/kit-pausar`, `/kit-reactivar` ni `/kit-informe`, y faltan el traspaso de un proyecto copiado entre carpetas o hacia otra aplicación y el uso de los comandos en ChatGPT Codex. Las revisiones de documentos, enlaces y sintaxis no equivalen a probar la metodología con otras personas, aplicaciones o entornos.
 - **Licencia de uso no comercial.** Puedes usar, copiar, adaptar y compartir el kit con atribución, sin venderlo ni cobrar por él. El detalle está en [LICENSE](LICENSE).
 
 Si quieres proponer una mejora, [CONTRIBUTING](CONTRIBUTING.md) explica cómo.
