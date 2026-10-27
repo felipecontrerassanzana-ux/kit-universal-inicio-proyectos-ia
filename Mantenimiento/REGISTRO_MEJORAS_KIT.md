@@ -1010,6 +1010,8 @@ Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el 
 
 Por observación de Felipe, que corrigió la primera propuesta («que lo muestre»). Comprobado: el equipo de Felipe tiene `Code.exe` en `%LOCALAPPDATA%\Programs\Microsoft VS Code`, que es la ruta que mira el detector. Pruebas de la ventana (8/8, 74 controles) y de aplicaciones (7/7) en PowerShell 7 y en Windows PowerShell 5.1; PSScriptAnalyzer sin hallazgos y BOM conservado en `instalador.ps1`. No comprobado: cómo se ve la fila en la ventana abierta, ni la instalación real con la casilla (requiere un equipo sin VS Code). Las pruebas no cubren que la fila se vea, solo que los controles existen.
 
+Corrección del 2026-10-27: Felipe abrió el instalador y confirmó que la fila de VS Code se ve. Sigue sin comprobarse la instalación con la casilla.
+
 ## MK-103 — revisión editorial del manual de usuario · 2026-10-27
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
