@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-10-27 — MK-105 · manual verificado y comandos al día en la documentación, sin cambio metodológico
+
+Detalle en el [registro de mejoras, MK-105](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-105--manual-verificado-y-comandos-al-día-en-la-documentación--2026-10-27).
+
 ## 2026-10-27 — MK-104 · VS Code visible en la ventana del instalador, sin cambio metodológico
 
 Detalle en el [registro de mejoras, MK-104](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-104--vs-code-visible-en-la-ventana-del-instalador--2026-10-27).

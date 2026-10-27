@@ -4,6 +4,12 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-10-27 · Manual verificado y comandos al día (MK-105)
+
+En la misma sesión, Felipe pidió `/kit-redactar` para verificar el manual; se cambió a Opus 5.5. VS Code se agregó al paso 2 y se fundió la repetición del ciclo de sesiones. Felipe preguntó si los comandos estaban en todos los documentos: se cruzaron con doce archivos y se corrigieron la guía de comandos (`/kit-redactar` observado) y `NIVELES_DE_MODELO.md` (`kit-redactar` y `kit-informe` en el nivel más capaz). Caso C-20.
+
+Estado que dejó de ser vigente: «Uso real» contaba diecinueve casos.
+
 ## 2026-10-27 · VS Code visible en el instalador (MK-104)
 
 Con Sonnet 5.5, tras `/kit-retomar` (sin encargo), Felipe preguntó por VS Code en el instalador y dijo que no aparecía entre las aplicaciones. La casilla existía desde MK-091 pero se ocultaba cuando VS Code ya estaba instalado, como en su equipo, y no había señal de detección. Primero se propuso mostrar el estado; Felipe pidió que se muestre siempre. Fila «VS Code» en «Herramientas», con «Instalado» o «Falta» y la casilla solo si falta; guía del instalador ajustada. Pruebas de ventana y aplicaciones en 7 y 5.1 sin fallos; no se vio la ventana abierta ni se instaló VS Code con la casilla.
