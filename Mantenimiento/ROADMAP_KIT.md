@@ -84,7 +84,7 @@ Preparada en MK-055. Reúne los cambios que tocaban reglas del núcleo: RK-01, R
 
 | ID | Qué pasó |
 |---|---|
-| RK-53 | Aplicada en MK-099 (3.6.0, DK-031): Git local es requisito en el núcleo, el manual, la guía y el rótulo del instalador; sin Git, pendiente en la memoria y respaldos por hito. La conducta del instalador sigue en RK-58 |
+| RK-53 | Aplicada en MK-099 (3.6.0, DK-031): Git local es requisito en el núcleo, el manual, la guía y el rótulo del instalador; si falta, se resuelve en el momento con el instalador del kit o instalándolo la IA, con autorización (DK-032); el pendiente queda solo si el responsable lo posterga. La conducta del instalador sigue en RK-58 |
 | RK-54 | Aplicada en MK-099 (3.6.0): sección «Revisión editorial» en el método de narrativa, distinción entre documentos para personas y para la IA, una línea en el componente 05 y la plantilla 11, `/kit-redactar` y `/kit-informe` reducido a lo propio. Falta usar `/kit-redactar` en un documento real y que lo lea una persona ajena |
 | RK-55 | Aplicada en MK-099 (3.6.0): `/kit-retomar` propone cómo seguir y con qué nivel de modelo, y el componente 06 lo dice. Falta observarlo en una sesión |
 | RK-51 | Aplicada en MK-094: el README se reescribió como presentación del kit, con una escena inicial, la tabla «sin el kit / con el kit», el inicio rápido con el instalador y un diagrama SVG del ciclo de sesión. Falta que lo lea una persona ajena al kit |

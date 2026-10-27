@@ -62,7 +62,7 @@ Al iniciar un proyecto con el kit, la IA te propone una organización y, cuando 
 | Bitácora de sesiones | Una línea por sesión: cuándo y qué se hizo |
 | Bandeja de aportes | La carpeta donde dejas tus documentos, por ejemplo `Documentos/00 Aportes del usuario/` |
 
-Además, el proyecto lleva su historial en Git, aunque no sea de programación: cada cierre queda como una versión de los archivos y se puede volver atrás. Si la carpeta todavía no lo tiene, la IA propone iniciarlo y te pide permiso antes.
+Además, el proyecto lleva su historial en Git, aunque no sea de programación: cada cierre queda como una versión de los archivos y se puede volver atrás. Si falta, la IA lo resuelve en el momento, con tu permiso: si Git no está instalado, puedes usar el instalador del kit o pedirle que lo instale ella; si la carpeta todavía no tiene repositorio, lo inicia.
 
 El resto de la estructura se adapta a cada proyecto. No hay un número obligatorio de carpetas, y la organización crece cuando la información lo necesita.
 

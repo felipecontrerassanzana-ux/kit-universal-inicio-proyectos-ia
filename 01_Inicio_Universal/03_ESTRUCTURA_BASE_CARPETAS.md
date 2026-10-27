@@ -103,7 +103,7 @@ proyecto/
 - Los datos reales no se usan como fixtures ni demostraciones.
 - Un entregable aprobado se separa de borradores y renders temporales.
 - Respaldar no equivale a versionar; versionar no equivale a publicar.
-- El historial se lleva en Git local, requisito del kit, también en proyectos que no son de código y sin remoto. Inicializarlo requiere autorización. Mientras un proyecto no lo tenga, el pendiente se anota en la memoria y los respaldos se hacen solo por hito o entrega, no como carpetas de copias por cada cambio.
+- El historial se lleva en Git local, requisito del kit, también en proyectos que no son de código y sin remoto. Si falta, se resuelve en el momento y con autorización: Git se instala con el instalador del kit o lo instala la IA, y el repositorio lo inicializa la IA. Solo si el responsable lo posterga, el pendiente se anota en la memoria y los respaldos se hacen solo por hito o entrega, no como carpetas de copias por cada cambio.
 - Antes de mover archivos existentes se revisan referencias, automatizaciones y
   rutas configuradas.
 

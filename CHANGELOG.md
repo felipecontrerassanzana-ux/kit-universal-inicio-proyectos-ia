@@ -4,11 +4,11 @@
 
 Por qué MENOR. Según la regla de numeración de CONTRIBUTING, se cambian reglas del núcleo: Git pasa de recomendado a requisito, y el bloque de reglas pide la revisión editorial en todo documento que lee una persona.
 
-Qué cambia. Git local es requisito del kit (componentes 03, 04, 05, 07 y 08, plantilla 11, manual, instalador); inicializarlo sigue pidiendo autorización y, mientras falte, queda como pendiente en la memoria. El método de narrativa distingue los documentos para personas de los que lee la IA y trae un proceso de revisión editorial con diez criterios. Comando nuevo `/kit-redactar`; `/kit-informe` remite a ese proceso. `/kit-retomar` propone cómo seguir y con qué nivel de modelo. Detalle en el [registro de mejoras, MK-099](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-099--versión-360-git-como-requisito-revisión-editorial-y-kit-retomar-que-propone--2026-10-27).
+Qué cambia. Git local es requisito del kit (componentes 03, 04, 05, 07 y 08, plantilla 11, manual, instalador); si falta, la IA lo resuelve en el momento con autorización, con el instalador del kit o instalándolo ella misma, e inicializa el repositorio; solo si el responsable lo posterga queda como pendiente (DK-031 y DK-032). El método de narrativa distingue los documentos para personas de los que lee la IA y trae un proceso de revisión editorial con diez criterios. Comando nuevo `/kit-redactar`; `/kit-informe` remite a ese proceso. `/kit-retomar` propone cómo seguir y con qué nivel de modelo. Detalle en el [registro de mejoras, MK-099](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-099--versión-360-git-como-requisito-revisión-editorial-y-kit-retomar-que-propone--2026-10-27).
 
-Qué se conserva. Todo lo de 3.5.0. Un proyecto sin Git sigue funcionando, con el pendiente anotado.
+Qué se conserva. Todo lo de 3.5.0. Un proyecto cuyo responsable posterga Git sigue funcionando, con el pendiente anotado.
 
-Qué hace un proyecto que la adopta. `/kit-adoptar` actualiza las líneas de Git y de revisión editorial del bloque de reglas y, si el proyecto no tiene Git, propone iniciarlo. Los comandos se toman reinstalándolos.
+Qué hace un proyecto que la adopta. `/kit-adoptar` actualiza las líneas de Git y de revisión editorial del bloque de reglas y, si el proyecto no tiene Git, ofrece resolverlo antes de escribir. Los comandos se toman reinstalándolos.
 
 Cómo se comprobó y límites. Pruebas de `instalar.py` y del instalador en PowerShell 7; en 5.1, dos casos de tildes que ya fallaban antes. No se observó en un proyecto real. Autoría: Claude, por indicación de Felipe.
 
