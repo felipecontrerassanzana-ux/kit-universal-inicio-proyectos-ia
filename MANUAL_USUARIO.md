@@ -88,7 +88,7 @@ Cuando un proyecto ya existe y lo conducía otra IA, se recibe en su lugar, sin 
 
 ### Actualizar un proyecto a una versión nueva del kit
 
-Es el mismo paso de adoptar. La IA lee qué cambió en el kit desde la versión que declara el proyecto y te propone solo lo necesario, sin renombrar ni reorganizar lo existente.
+Actualizar el kit no cambia los proyectos ya iniciados: cada uno adopta la versión nueva cuando está integrada en la rama principal del kit. Es el mismo paso de adoptar. La IA lee qué cambió en el kit desde la versión que declara el proyecto y te propone solo lo necesario, sin renombrar ni reorganizar lo existente.
 
 ### Retomar una sesión
 

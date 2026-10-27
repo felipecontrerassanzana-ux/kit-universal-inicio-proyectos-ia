@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-10-26 — MK-094 · README como presentación del kit, sin cambio metodológico
+
+Detalle en el [registro de mejoras, MK-094](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-094--readme-como-presentación-del-kit--2026-10-26).
+
 ## 2026-10-26 — MK-093 · licencia de uso no comercial, sin cambio metodológico
 
 Detalle en el [registro de mejoras, MK-093](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-093--licencia-de-uso-no-comercial--2026-10-26).
