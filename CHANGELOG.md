@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-10-27 — MK-103 · revisión editorial del manual de usuario, sin cambio metodológico
+
+Detalle en el [registro de mejoras, MK-103](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-103--revisión-editorial-del-manual-de-usuario--2026-10-27).
+
 ## 2026-10-27 — MK-102 · revisión editorial del README para una persona invitada, sin cambio metodológico
 
 Detalle en el [registro de mejoras, MK-102](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-102--revisión-editorial-del-readme-para-una-persona-invitada--2026-10-27).
