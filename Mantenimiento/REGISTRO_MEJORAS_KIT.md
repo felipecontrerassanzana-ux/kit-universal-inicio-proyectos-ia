@@ -1002,6 +1002,14 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-093 — licencia de uso no comercial · 2026-10-26
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El kit no tenía licencia; el README decía «licencia pendiente» y la elección estaba reservada a Felipe (DK-015) | `CONTRIBUTING.md`: la falta de LICENSE no equivale a dominio público | Compartirlo con otras personas exigía una licencia que expresara «no se vende ni se cobra» | `LICENSE` con el resumen y el aviso de autoría, y `Licencias/` con los textos oficiales: CC BY-NC 4.0 para la documentación y PolyForm Noncommercial 1.0.0 para el código. El núcleo de Windows queda cubierto y conserva sus atribuciones. DK-030 | `LICENSE`, `Licencias/`, README, `CONTRIBUTING.md`, `DECISIONES_KIT.md`, roadmap, memoria, CHANGELOG |
+
+Por indicación de Felipe, que pidió no vender ni cobrar, compartir solo con personas específicas y aplicar la licencia conveniente. Los textos se descargaron de las fuentes oficiales el 2026-10-26 (`raw.githubusercontent.com/polyformproject/polyform-licenses` etiqueta 1.0.0, y `creativecommons.org/licenses/by-nc/4.0/legalcode.txt`) y se copiaron sin cambios. Corrección del mismo día: `ATRIBUCIONES.md` nombra a otra persona con correcciones en el núcleo de Windows y se dejó la carpeta fuera de la licencia por precaución; Felipe aclaró que el archivo original era suyo, que esa persona lo probó y lo mejoró y se lo devolvió, y que lo extrajo del piloto a propósito para aprovechar lo ya desarrollado. Se retiró la exclusión. Búsqueda de nombres de proyectos reales fuera de `Mantenimiento/`: 10 menciones en cuatro archivos (RK-49). Se escriben en `AGENTS.md` y `CONTRIBUTING.md` dos reglas, con el fallo de este caso como fundamento: lo que viene de otro proyecto entra adaptado, neutral y con procedencia registrada, y el README se revisa en cada unidad que cambie algo que ve una persona. Comprobado: los dos textos descargados y su cabecera; enlaces del README. No comprobado: revisión legal; que la clasificación por extensión de archivo cubra todo el código; el efecto en cómo GitHub muestra la licencia.
+
 ## MK-092 — `/clear` equivale a una ventana nueva · 2026-10-26
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

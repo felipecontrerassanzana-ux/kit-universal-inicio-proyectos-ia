@@ -132,6 +132,7 @@ KitUniversalInicioProyectosIA/
 ├── Mantenimiento/                    memoria, roadmap, casos y registros de quienes mantienen el kit
 ├── .github/                          plantillas de colaboración
 ├── AGENTS.md y CLAUDE.md             reglas de quien mantiene este repositorio
+├── LICENSE y Licencias/              licencia de uso no comercial y sus textos
 ├── CONTRIBUTING.md                   cómo proponer y comprobar cambios
 ├── SECURITY.md                       tratamiento seguro de información
 └── CHANGELOG.md                      evolución de la metodología
@@ -221,7 +222,7 @@ La [memoria del kit](Mantenimiento/MEMORIA_PERSISTENTE_KIT.md) registra comproba
 
 El repositorio es privado y usa la rama `main`. Incluye plantillas de incidencias y solicitudes de revisión; no configura CI ni ejecuta automáticamente el código técnico. Consultar [CONTRIBUTING](CONTRIBUTING.md) antes de proponer cambios y [SECURITY](SECURITY.md) para el tratamiento de información.
 
-**Licencia de distribución abierta pendiente.** No se otorgan permisos nuevos sobre aportes ajenos ni se asume dominio público. Conservar atribuciones y comprobar derechos antes de una redistribución pública.
+**Licencia: uso no comercial.** Se puede usar, copiar, adaptar y compartir con atribución, sin venderlo ni cobrar por él. La documentación va con Creative Commons Atribución-NoComercial 4.0 y el código con PolyForm Noncommercial 1.0.0; el resumen está en [LICENSE](LICENSE) y los textos en [Licencias](Licencias/). El núcleo de Windows conserva sus [atribuciones](04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/Metadatos_Procedencia/ATRIBUCIONES.md). No se otorgan permisos nuevos sobre aportes ajenos.
 
 ## Mantenimiento del kit
 

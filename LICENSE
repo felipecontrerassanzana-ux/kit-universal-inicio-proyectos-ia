@@ -1,0 +1,24 @@
+Kit Universal de Inicio de Proyectos con IA
+
+Required Notice: Copyright (c) 2026 Felipe Contreras
+
+Este kit se comparte para uso no comercial. Puedes usarlo, copiarlo y adaptarlo, y compartirlo con atribución, siempre que no lo vendas ni cobres por él ni lo uses con fines comerciales. Los textos legales que obligan son los de los dos archivos de la carpeta Licencias, en inglés; este resumen no los reemplaza.
+
+Qué licencia cubre qué
+
+- Documentación y metodología (los archivos Markdown, las plantillas, los comandos del kit escritos como instrucciones y los metadatos): Creative Commons Atribución-NoComercial 4.0 Internacional. Texto en Licencias/CC-BY-NC-4.0.txt, y en https://creativecommons.org/licenses/by-nc/4.0/
+- Código (los archivos .py, .ps1, .psd1, .cmd y .xaml): PolyForm Noncommercial License 1.0.0. Texto en Licencias/PolyForm-Noncommercial-1.0.0.md, y en https://polyformproject.org/licenses/noncommercial/1.0.0
+
+Atribución
+
+Al compartir o adaptar, conserva el aviso «Required Notice» de arriba y cita: Felipe Contreras, Kit Universal de Inicio de Proyectos con IA, con la versión que uses (consta en el README).
+
+Procedencia
+
+La carpeta 04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows parte de un trabajo anterior de quien mantiene el kit, probado y mejorado luego por un colaborador que figura en Metadatos_Procedencia/ATRIBUCIONES.md. Está cubierta por esta licencia y conserva sus atribuciones.
+
+Uso comercial u otros permisos
+
+Para cualquier uso que estas licencias no permitan, pide autorización por escrito a quien mantiene el kit.
+
+Quien mantiene el kit conserva todos sus derechos sobre su propia obra y puede usarla como quiera; estas licencias obligan a quien la recibe.
