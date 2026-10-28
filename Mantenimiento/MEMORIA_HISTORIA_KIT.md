@@ -4,6 +4,12 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-10-27 · Captura del instalador, barra oscura y ventana maximizada (MK-107 a MK-109)
+
+Felipe preguntó si valía la pena una imagen del instalador en el README; se le recomendó una sola, en el inicio rápido, y aportó la captura (de un equipo ya preparado, aceptada así tras advertirlo). Se recortó la barra de título y se redujo a 1200 px (MK-107, solicitud 129). Después pidió la barra de título negra: se consultó la documentación de Microsoft (`DwmSetWindowAttribute`, desde Windows 11 compilación 22000) y se aplicó con falla silenciosa (MK-108, solicitud 130); lo vio en una ventana de prueba con PowerShell 7, y en Windows PowerShell 5.1 pasaron las pruebas de ventana y guías 8/8 que Felipe ejecutó porque el clasificador de permisos bloqueó dos veces el `-ExecutionPolicy Bypass` y no se evadió; abrió el instalador real y la vio bien. Por último, la ventana se abre siempre maximizada, opción elegida entre tres (MK-109, solicitud 131), vista por Felipe. La captura del README no se rehizo porque se recortó sin la barra. Sin decisión nueva ni cambio de versión.
+
+Estado que dejó de ser vigente: la lista de MK integrados llegaba a MK-106.
+
 ## 2026-10-27 · Diagramas de operación y `/kit-cierre` funcional (MK-106, DK-034)
 
 Siguiendo con `/kit-redactar` sobre el README, Felipe declaró `/kit-cierre` funcional por su uso repetido de cierre y retoma (DK-034) y pidió verificar el diagrama contra la operación. Se halló que Git guarda también cada trabajo terminado y que «Trabajar» escribe; Felipe planteó que un solo diagrama podía no bastar y, tras un malentendido (se entendió un diagrama de `/kit-redactar` y luego diagramas para el manual), aprobó el esquema de tres diagramas en el README. Hechos y vistos en claro y oscuro; la frase sobre Git se alineó en el manual, la guía y la ventana del instalador. Felipe pidió después el README en PDF para enviarlo a un amigo: se generó con el generador del kit más un script de la sesión (imágenes incrustadas, enlaces internos como texto) y se dejó en su escritorio; el script no se guardó en el kit.
