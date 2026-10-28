@@ -6,7 +6,7 @@ Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio 
 
 ## 2026-10-27 · Diagramas de operación y `/kit-cierre` funcional (MK-106, DK-034)
 
-Siguiendo con `/kit-redactar` sobre el README, Felipe declaró `/kit-cierre` funcional por su uso repetido de cierre y retoma (DK-034) y pidió verificar el diagrama contra la operación. Se halló que Git guarda también cada trabajo terminado y que «Trabajar» escribe; Felipe planteó que un solo diagrama podía no bastar y, tras un malentendido (se entendió un diagrama de `/kit-redactar` y luego diagramas para el manual), aprobó el esquema de tres diagramas en el README. Hechos y vistos en claro y oscuro; la frase sobre Git se alineó en el manual, la guía y la ventana del instalador.
+Siguiendo con `/kit-redactar` sobre el README, Felipe declaró `/kit-cierre` funcional por su uso repetido de cierre y retoma (DK-034) y pidió verificar el diagrama contra la operación. Se halló que Git guarda también cada trabajo terminado y que «Trabajar» escribe; Felipe planteó que un solo diagrama podía no bastar y, tras un malentendido (se entendió un diagrama de `/kit-redactar` y luego diagramas para el manual), aprobó el esquema de tres diagramas en el README. Hechos y vistos en claro y oscuro; la frase sobre Git se alineó en el manual, la guía y la ventana del instalador. Felipe pidió después el README en PDF para enviarlo a un amigo: se generó con el generador del kit más un script de la sesión (imágenes incrustadas, enlaces internos como texto) y se dejó en su escritorio; el script no se guardó en el kit.
 
 Estado que dejó de ser vigente: «Sin observar» incluía la bitácora de `/kit-cierre` y el nuevo `/kit-retomar`.
 
