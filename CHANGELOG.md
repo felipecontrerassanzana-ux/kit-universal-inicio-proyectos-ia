@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-10-27 — MK-108 · barra de título oscura en la ventana del instalador, sin cambio metodológico
+
+Detalle en el [registro de mejoras, MK-108](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-108--barra-de-título-oscura-en-la-ventana-del-instalador--2026-10-27).
+
 ## 2026-10-27 — MK-107 · captura del instalador en el README, sin cambio metodológico
 
 Detalle en el [registro de mejoras, MK-107](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-107--captura-del-instalador-en-el-readme--2026-10-27).

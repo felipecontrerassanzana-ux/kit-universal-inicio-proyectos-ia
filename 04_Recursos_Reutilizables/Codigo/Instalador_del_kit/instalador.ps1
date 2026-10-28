@@ -566,6 +566,22 @@ $c.BtnAbrirGuia.Add_Click({
 })
 if ($guias.Count -gt 0) { $c.ListaGuias.SelectedIndex = 0 }
 
+# La barra de título la dibuja Windows y nace clara. Desde Windows 11 (22000) se le puede dar el color de la ventana; en otro sistema la llamada falla y se deja como está.
+function Aplicar-BarraOscura {
+    param([System.Windows.Window]$Ventana)
+    try {
+        if (-not ("KitBarraTitulo" -as [type])) {
+            Add-Type -Namespace "" -Name KitBarraTitulo -MemberDefinition '[System.Runtime.InteropServices.DllImport("dwmapi.dll")] public static extern int DwmSetWindowAttribute(System.IntPtr hwnd, int atributo, ref int valor, int tamano);'
+        }
+        $hwnd = (New-Object System.Windows.Interop.WindowInteropHelper($Ventana)).Handle
+        $oscuro = 1; $fondo = 0x221F1E; $texto = 0xE6E6E6
+        [void][KitBarraTitulo]::DwmSetWindowAttribute($hwnd, 20, [ref]$oscuro, 4)
+        [void][KitBarraTitulo]::DwmSetWindowAttribute($hwnd, 35, [ref]$fondo, 4)
+        [void][KitBarraTitulo]::DwmSetWindowAttribute($hwnd, 36, [ref]$texto, 4)
+    }
+    catch { Write-Verbose "Barra de título sin cambiar: $($_.Exception.Message)" }
+}
+$ventana.Add_SourceInitialized({ Aplicar-BarraOscura -Ventana $ventana })
 $ventana.Add_Loaded({ Mostrar-Registro; Iniciar-Diagnostico })
 $ventana.Add_Closing({
     $evento = $args[1]
