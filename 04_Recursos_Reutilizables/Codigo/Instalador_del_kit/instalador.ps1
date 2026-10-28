@@ -63,11 +63,8 @@ foreach ($nombre in $controlesEsperados) {
     if ($null -eq $control) { throw "Falta el control '$nombre' en interfaz\ventana.xaml" }
     $c[$nombre] = $control
 }
-$areaUtil = [System.Windows.SystemParameters]::WorkArea
-$ventana.Width = [Math]::Max($ventana.MinWidth, [Math]::Min(1180, [Math]::Floor($areaUtil.Width * 0.72)))
-$ventana.Height = [Math]::Max($ventana.MinHeight, [Math]::Min(940, [Math]::Floor($areaUtil.Height * 0.88)))
-# En una pantalla más chica que el mínimo, la ventana se abre maximizada en vez de salirse.
-if ($areaUtil.Width -lt $ventana.MinWidth -or $areaUtil.Height -lt $ventana.MinHeight) { $ventana.WindowState = [System.Windows.WindowState]::Maximized }
+# Se abre maximizada: ocupa el área útil de la pantalla, cualquiera sea su resolución.
+$ventana.WindowState = [System.Windows.WindowState]::Maximized
 
 $casillas = [ordered]@{ "claude-code" = $c.ChkClaude; "codex" = $c.ChkCodex; "opencode" = $c.ChkOpencode }
 $textosApp = [ordered]@{ "claude-code" = $c.TextoAppClaude; "codex" = $c.TextoAppCodex; "opencode" = $c.TextoAppOpencode }

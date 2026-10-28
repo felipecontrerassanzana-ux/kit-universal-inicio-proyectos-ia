@@ -1002,6 +1002,14 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-109 — ventana del instalador siempre maximizada · 2026-10-27
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La ventana abría con el 72 % del ancho (tope 1180 px) y el 88 % del alto (tope 940 px) del área útil; en una pantalla grande quedaba chica y Felipe la expandía a mano cada vez | Ninguna | Los topes fijos no se adaptan a la resolución | Se abre siempre maximizada y se quitan los cálculos de tamaño y el caso de pantalla chica, que quedaba cubierto | `instalador.ps1` |
+
+Por elección de Felipe entre tres opciones (maximizada, topes mayores, recordar el último tamaño). PSScriptAnalyzer sin hallazgos, BOM conservado, pruebas de la ventana 8/8 en PowerShell 7. No comprobado: abrir el instalador real maximizado, y las pruebas en Windows PowerShell 5.1. La captura del README no cambia: es una imagen de la ventana ya hecha.
+
 ## MK-108 — barra de título oscura en la ventana del instalador · 2026-10-27
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
