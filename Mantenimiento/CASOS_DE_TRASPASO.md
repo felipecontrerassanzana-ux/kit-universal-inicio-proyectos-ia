@@ -369,6 +369,8 @@ Falló o quedó sin hacer:
 
 Cambios en el kit: MK-105.
 
+Ampliación del mismo día, con el comando sobre el README: Felipe pidió diagramas de operación y la IA entendió primero un diagrama del proceso de `/kit-redactar` y después diagramas para el manual; Felipe tuvo que aclararlo dos veces. Al proponer, nombrar el documento y la sección destino de cada diagrama evita ese ida y vuelta. El esquema se mostró y aprobó antes de dibujar, y los seis SVG se vieron en claro y oscuro. Cambios: MK-106.
+
 ## Aprendizajes que cruzan varios casos
 
 - **Los comandos cortos bastan.** Las recepciones funcionaron con un comando de unas veinte líneas más los archivos del proyecto, sin leer el módulo de migración.

@@ -25,7 +25,7 @@ Otras aplicaciones con acceso a archivos pueden funcionar, pero no tienen guía 
 | Nivel | Qué | Para qué |
 |---|---|---|
 | Obligatorio | Una de las tres aplicaciones, con su cuenta | Todo |
-| Obligatorio | Git | Llevar el historial de cada proyecto: cada cierre de sesión queda como una versión, y se puede ver qué cambió o volver atrás. Funciona en tu equipo, sin cuenta ni internet |
+| Obligatorio | Git | Llevar el historial de cada proyecto: cada trabajo terminado y cada cierre de sesión quedan como una versión, y se puede ver qué cambió o volver atrás. Funciona en tu equipo, sin cuenta ni internet |
 | Para los comandos y las herramientas | Python 3.9 o posterior; Chrome o Edge para generar PDF | Instalar los comandos del kit, hacer inventarios, revisar la redacción y generar informes en PDF |
 
 Sin Python, el método funciona igual con pedidos en tus palabras, pero pierdes los comandos y las herramientas.
@@ -69,7 +69,7 @@ Al iniciar un proyecto con el kit, la IA te propone una organización y, cuando 
 | Bitácora de sesiones | Una línea por sesión: cuándo y qué se hizo |
 | Bandeja de aportes | La carpeta donde dejas tus documentos, por ejemplo `Documentos/00 Aportes del usuario/` |
 
-Además, el proyecto lleva su historial en Git, aunque no sea de programación: cada cierre queda como una versión de los archivos y se puede volver atrás. Si falta, la IA lo resuelve en el momento, con tu permiso: si Git no está instalado, puedes usar el instalador del kit o pedirle que lo instale ella; si la carpeta todavía no tiene repositorio, lo inicia.
+Además, el proyecto lleva su historial en Git, aunque no sea de programación: cada trabajo terminado y cada cierre quedan como una versión de los archivos, y se puede volver atrás. Si falta, la IA lo resuelve en el momento, con tu permiso: si Git no está instalado, puedes usar el instalador del kit o pedirle que lo instale ella; si la carpeta todavía no tiene repositorio, lo inicia.
 
 El resto de la estructura se adapta a cada proyecto. No hay un número obligatorio de carpetas, y la organización crece cuando la información lo necesita.
 

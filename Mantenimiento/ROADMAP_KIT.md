@@ -25,7 +25,7 @@ Preparada en MK-055. Reúne los cambios que tocaban reglas del núcleo: RK-01, R
 
 | ID | Mejora | Evidencia | Prioridad | Estado |
 |---|---|---|---|---|
-| RK-07 | Observar en uso real `/kit-iniciar`, `/kit-pausar` y la bitácora de `/kit-cierre`. `/kit-iniciar` es el más pesado y el de todo proyecto nuevo | Ninguno se ha ejecutado sobre un proyecto | Alta | Pendiente de casos |
+| RK-07 | Observar en uso real `/kit-iniciar` y `/kit-pausar`. `/kit-iniciar` es el más pesado y el de todo proyecto nuevo | Ninguno se ha ejecutado sobre un proyecto. `/kit-cierre`, con su bitácora, salió de esta mejora el 2026-10-27: Felipe lo declaró funcional por su uso en el mantenimiento del kit (DK-034) | Alta | Pendiente de casos |
 | RK-16 | Que `/kit-revisar` diga qué hacer con Git, cómo tratar una carpeta local fuera de Git y que pida anotar riesgos y preguntas en cada parte | C-07 | Baja | Propuesta |
 | RK-22 | Observar la versión 3.0.0 en uso: una adopción que separe estado vigente e historia, un cierre con registro mínimo y una reactivación | C-12 mostró la recepción, la memoria con historia, Git local y una delegación; C-13 y C-14, dos adopciones desde proyectos usuarios, sin revisar en detalle. Falta observar una reactivación | Alta | En parte |
 | RK-25 | Convertir el anexo de respuesta a incidentes en un módulo propio | Un solo caso, C-12, con dos tandas de observaciones; el responsable decidió esperar un segundo caso, distinto | Media | Esperar un segundo caso |

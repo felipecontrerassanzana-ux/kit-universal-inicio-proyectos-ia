@@ -1,12 +1,13 @@
-"""Genera el diagrama del ciclo de sesiones en dos versiones, para tema claro y oscuro.
+"""Genera los diagramas de operación del README, cada uno en dos versiones, para tema claro y oscuro.
 
-Las dos salen de la misma plantilla, así que no se desalinean: un cambio de texto o de
-posición se hace aquí y se vuelven a generar. Los colores son los de GitHub (Primer),
-para que el diagrama continúe la página en cada tema. Sin dependencias.
+Las dos versiones de cada diagrama salen de la misma plantilla, así que no se desalinean:
+un cambio de texto o de posición se hace aquí y se vuelven a generar. Los colores son los
+de GitHub (Primer), para que el diagrama continúe la página en cada tema. Sin dependencias.
 
     python generar_diagramas.py
 """
 from pathlib import Path
+from string import Template
 
 CARPETA = Path(__file__).resolve().parent
 
@@ -29,17 +30,19 @@ PALETAS = {
     },
 }
 
-PLANTILLA = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 320" width="912" height="320" role="img" aria-labelledby="titulo desc">
-  <title id="titulo">Ciclo de trabajo con el kit</title>
-  <desc id="desc">Un proyecto entra al kit una sola vez: si es nuevo con /kit-iniciar, si ya existe con /kit-adoptar y si viene de otra IA con /kit-recibir, luego /kit-adoptar y /kit-revisar. Eso crea los documentos en la carpeta del proyecto. Después, cada sesión retoma leyendo la carpeta, trabaja y cierra escribiendo en ella, y Git guarda cada cierre como una versión; la sesión siguiente empieza en una conversación nueva.</desc>
-  <defs>
+MARCADORES = """  <defs>
     <marker id="gris" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="$flecha"/>
     </marker>
     <marker id="acento" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="$acento"/>
     </marker>
-  </defs>
+  </defs>"""
+
+CICLO = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 320" width="912" height="320" role="img" aria-labelledby="titulo desc">
+  <title id="titulo">Ciclo de trabajo con el kit</title>
+  <desc id="desc">Un proyecto entra al kit una sola vez: si es nuevo con /kit-iniciar, si ya existe con /kit-adoptar y si viene de otra IA con /kit-recibir, luego /kit-adoptar y /kit-revisar. Eso crea los documentos en la carpeta del proyecto. Después, cada sesión retoma leyendo la carpeta, trabaja y cierra escribiendo en ella, y Git guarda una versión de cada trabajo terminado y de cada cierre; la sesión siguiente empieza en una conversación nueva.</desc>
+$marcadores
 
   <rect x="0.5" y="0.5" width="911" height="319" rx="16" fill="$fondo" stroke="$borde_fondo"/>
 
@@ -92,27 +95,157 @@ PLANTILLA = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 320" wid
     <text x="818" y="105" font-size="12" fill="$texto_suave" text-anchor="middle" font-family="Consolas, Menlo, monospace">/kit-cierre</text>
 
     <!-- La carpeta del proyecto, puente entre sesiones -->
-    <line x1="818" y1="122" x2="818" y2="192" stroke="$acento" stroke-width="1.8" marker-end="url(#acento)"/>
-    <text x="828" y="162" font-size="12" font-weight="600" fill="$acento_texto">escribe</text>
     <line x1="451" y1="194" x2="451" y2="124" stroke="$acento" stroke-width="1.8" marker-end="url(#acento)"/>
     <text x="461" y="162" font-size="12" font-weight="600" fill="$acento_texto">lee</text>
+    <line x1="638" y1="122" x2="638" y2="192" stroke="$acento" stroke-width="1.8" marker-end="url(#acento)"/>
+    <text x="648" y="162" font-size="12" font-weight="600" fill="$acento_texto">escribe</text>
+    <line x1="818" y1="122" x2="818" y2="192" stroke="$acento" stroke-width="1.8" marker-end="url(#acento)"/>
+    <text x="828" y="162" font-size="12" font-weight="600" fill="$acento_texto">escribe</text>
 
     <rect x="386" y="194" width="490" height="84" rx="12" fill="$carpeta" stroke="$acento" stroke-width="2"/>
     <path d="M512,212 h13 l5,6 h20 v22 h-38 z" fill="$acento"/>
     <text x="648" y="222" font-size="15.5" font-weight="700" fill="$carpeta_titulo" text-anchor="middle">Carpeta del proyecto</text>
     <text x="648" y="243" font-size="12.5" fill="$carpeta_texto" text-anchor="middle">estado · decisiones · pendientes</text>
-    <text x="648" y="265" font-size="11.5" font-style="italic" fill="$carpeta_texto" text-anchor="middle">Git guarda cada cierre como una versión</text>
+    <text x="648" y="265" font-size="11.5" font-style="italic" fill="$carpeta_texto" text-anchor="middle">Git guarda una versión de cada trabajo terminado y de cada cierre</text>
   </g>
 </svg>
 """
 
+SESION = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 360" width="912" height="360" role="img" aria-labelledby="titulo desc">
+  <title id="titulo">Una sesión por dentro</title>
+  <desc id="desc">Una sesión tiene tres tramos. Retomar, con /kit-retomar: la IA lee la carpeta del proyecto, la compara con Git, te dice en qué quedó, propone cómo seguir y avisa si conviene otro modelo. Trabajar, por cada parte: tú pides, la IA propone, tú apruebas, la IA ejecuta y comprueba, y se guarda una versión; si lo que se hace es un documento para personas se usa /kit-redactar, y si es un informe, /kit-informe. Cerrar, con /kit-cierre: memoria al día, decisiones y bitácora, versión guardada y verificación de que todo quedó escrito; después puedes hacer /clear y la sesión siguiente empieza en una conversación nueva.</desc>
+$marcadores
+
+  <rect x="0.5" y="0.5" width="911" height="359" rx="16" fill="$fondo" stroke="$borde_fondo"/>
+
+  <g transform="translate(16,16)" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="12" y="14" font-size="11.5" font-weight="700" fill="$rotulo" letter-spacing="0.8">DENTRO DE UNA SESIÓN</text>
+
+    <!-- Retomar -->
+    <rect x="0" y="28" width="230" height="250" rx="12" fill="$caja" stroke="$borde_paso" stroke-width="1.4"/>
+    <text x="115" y="56" font-size="15" font-weight="600" fill="$texto" text-anchor="middle">Retomar</text>
+    <text x="115" y="76" font-size="12" fill="$texto_suave" text-anchor="middle" font-family="Consolas, Menlo, monospace">/kit-retomar</text>
+    <g font-size="12.5" fill="$texto">
+      <text x="18" y="112">• lee la carpeta del proyecto</text>
+      <text x="18" y="136">• la compara con Git</text>
+      <text x="18" y="160">• te dice en qué quedó</text>
+      <text x="18" y="184">• propone cómo seguir</text>
+      <text x="18" y="208">• avisa si la tarea pide</text>
+      <text x="30" y="226">otro modelo</text>
+    </g>
+
+    <line x1="230" y1="153" x2="248" y2="153" stroke="$flecha" stroke-width="1.8" marker-end="url(#gris)"/>
+
+    <!-- Trabajar -->
+    <rect x="250" y="28" width="380" height="250" rx="12" fill="$caja" stroke="$borde_paso" stroke-width="1.4"/>
+    <text x="440" y="56" font-size="15" font-weight="600" fill="$texto" text-anchor="middle">Trabajar</text>
+    <text x="440" y="76" font-size="12" fill="$texto_suave" text-anchor="middle">por cada parte del trabajo</text>
+
+    <g font-size="12.5" text-anchor="middle">
+      <rect x="300" y="88" width="250" height="24" rx="12" fill="$fondo" stroke="$borde_caja"/>
+      <text x="425" y="104" fill="$texto">tú pides</text>
+      <line x1="425" y1="112" x2="425" y2="121" stroke="$flecha" stroke-width="1.5" marker-end="url(#gris)"/>
+      <rect x="300" y="122" width="250" height="24" rx="12" fill="$fondo" stroke="$borde_caja"/>
+      <text x="425" y="138" fill="$texto">la IA propone</text>
+      <line x1="425" y1="146" x2="425" y2="155" stroke="$flecha" stroke-width="1.5" marker-end="url(#gris)"/>
+      <rect x="300" y="156" width="250" height="24" rx="12" fill="$fondo" stroke="$borde_caja"/>
+      <text x="425" y="172" fill="$texto">tú apruebas</text>
+      <line x1="425" y1="180" x2="425" y2="189" stroke="$flecha" stroke-width="1.5" marker-end="url(#gris)"/>
+      <rect x="300" y="190" width="250" height="24" rx="12" fill="$fondo" stroke="$borde_caja"/>
+      <text x="425" y="206" fill="$texto">la IA ejecuta y comprueba</text>
+      <line x1="425" y1="214" x2="425" y2="223" stroke="$acento" stroke-width="1.5" marker-end="url(#acento)"/>
+      <rect x="300" y="224" width="250" height="24" rx="12" fill="$carpeta" stroke="$acento"/>
+      <text x="425" y="240" fill="$carpeta_titulo" font-weight="600">se guarda una versión en Git</text>
+    </g>
+    <path d="M550,236 H584 V100 H554" fill="none" stroke="$flecha" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#gris)"/>
+    <text x="602" y="168" font-size="11" fill="$texto_suave" text-anchor="middle" transform="rotate(-90 602 168)">otra parte</text>
+
+    <text x="440" y="268" font-size="11.5" fill="$texto_suave" text-anchor="middle">documento: <tspan font-family="Consolas, Menlo, monospace">/kit-redactar</tspan> · informe: <tspan font-family="Consolas, Menlo, monospace">/kit-informe</tspan></text>
+
+    <line x1="630" y1="153" x2="648" y2="153" stroke="$flecha" stroke-width="1.8" marker-end="url(#gris)"/>
+
+    <!-- Cerrar -->
+    <rect x="650" y="28" width="230" height="250" rx="12" fill="$caja" stroke="$borde_paso" stroke-width="1.4"/>
+    <text x="765" y="56" font-size="15" font-weight="600" fill="$texto" text-anchor="middle">Cerrar</text>
+    <text x="765" y="76" font-size="12" fill="$texto_suave" text-anchor="middle" font-family="Consolas, Menlo, monospace">/kit-cierre</text>
+    <g font-size="12.5" fill="$texto">
+      <text x="668" y="112">• deja la memoria al día</text>
+      <text x="668" y="136">• registra decisiones</text>
+      <text x="680" y="154">y la bitácora</text>
+      <text x="668" y="178">• guarda la versión</text>
+      <text x="668" y="202">• verifica que todo</text>
+      <text x="680" y="220">quedó escrito</text>
+    </g>
+    <text x="765" y="258" font-size="12" font-weight="600" fill="$acento_texto" text-anchor="middle">puedes hacer <tspan font-family="Consolas, Menlo, monospace">/clear</tspan></text>
+
+    <!-- A la sesión siguiente -->
+    <path d="M765,278 V304 H115 V282" fill="none" stroke="$flecha" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#gris)"/>
+    <text x="440" y="322" font-size="11.5" fill="$texto_suave" text-anchor="middle">la sesión siguiente empieza en una conversación nueva y retoma desde los archivos</text>
+  </g>
+</svg>
+"""
+
+ESTADOS = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 280" width="912" height="280" role="img" aria-labelledby="titulo desc">
+  <title id="titulo">Estados de un proyecto</title>
+  <desc id="desc">Un proyecto sin el kit entra en ejecución con /kit-iniciar, /kit-adoptar o /kit-recibir. En ejecución, cada sesión retoma, trabaja y cierra. Con /kit-pausar pasa a pausado, donde no se hace trabajo nuevo y retomar solo informa la pausa; vuelve a ejecución con /kit-reactivar, con el alcance que decidas. Cuando sale una versión nueva del kit, el proyecto la adopta con /kit-adoptar, cuando tú lo decides y sin reorganizarse.</desc>
+$marcadores
+
+  <rect x="0.5" y="0.5" width="911" height="279" rx="16" fill="$fondo" stroke="$borde_fondo"/>
+
+  <g transform="translate(16,16)" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="12" y="14" font-size="11.5" font-weight="700" fill="$rotulo" letter-spacing="0.8">ESTADOS DE UN PROYECTO</text>
+
+    <!-- Sin el kit -->
+    <rect x="0" y="70" width="180" height="96" rx="12" fill="$caja" stroke="$borde_caja" stroke-width="1.2" stroke-dasharray="6 5"/>
+    <text x="90" y="110" font-size="14.5" font-weight="600" fill="$texto" text-anchor="middle">Sin el kit</text>
+    <text x="90" y="132" font-size="12" fill="$texto_suave" text-anchor="middle">nuevo, existente</text>
+    <text x="90" y="149" font-size="12" fill="$texto_suave" text-anchor="middle">o de otra IA</text>
+
+    <g font-size="11.5" fill="$acento_texto" text-anchor="middle" font-family="Consolas, Menlo, monospace">
+      <text x="260" y="78">/kit-iniciar</text>
+      <text x="260" y="94">/kit-adoptar</text>
+      <text x="260" y="110">/kit-recibir</text>
+    </g>
+    <line x1="180" y1="122" x2="338" y2="122" stroke="$acento" stroke-width="1.8" marker-end="url(#acento)"/>
+    <text x="260" y="140" font-size="11" fill="$texto_suave" text-anchor="middle">entra una sola vez</text>
+
+    <!-- En ejecución -->
+    <rect x="340" y="70" width="200" height="96" rx="12" fill="$carpeta" stroke="$acento" stroke-width="2"/>
+    <text x="440" y="110" font-size="15.5" font-weight="700" fill="$carpeta_titulo" text-anchor="middle">En ejecución</text>
+    <text x="440" y="134" font-size="12" fill="$carpeta_texto" text-anchor="middle">cada sesión retoma,</text>
+    <text x="440" y="151" font-size="12" fill="$carpeta_texto" text-anchor="middle">trabaja y cierra</text>
+
+    <!-- Pausar y reactivar -->
+    <line x1="540" y1="96" x2="698" y2="96" stroke="$flecha" stroke-width="1.8" marker-end="url(#gris)"/>
+    <text x="619" y="86" font-size="11.5" fill="$texto_suave" text-anchor="middle" font-family="Consolas, Menlo, monospace">/kit-pausar</text>
+    <line x1="700" y1="142" x2="542" y2="142" stroke="$flecha" stroke-width="1.8" marker-end="url(#gris)"/>
+    <text x="619" y="162" font-size="11.5" fill="$texto_suave" text-anchor="middle" font-family="Consolas, Menlo, monospace">/kit-reactivar</text>
+    <text x="619" y="177" font-size="11" fill="$texto_suave" text-anchor="middle">con el alcance que decidas</text>
+
+    <!-- Pausado -->
+    <rect x="700" y="70" width="180" height="96" rx="12" fill="$caja" stroke="$borde_paso" stroke-width="1.4"/>
+    <text x="790" y="110" font-size="14.5" font-weight="600" fill="$texto" text-anchor="middle">Pausado</text>
+    <text x="790" y="132" font-size="12" fill="$texto_suave" text-anchor="middle">sin trabajo nuevo;</text>
+    <text x="790" y="149" font-size="12" fill="$texto_suave" text-anchor="middle">retomar solo informa</text>
+
+    <!-- Versión nueva del kit -->
+    <path d="M400,166 V208 H480 V170" fill="none" stroke="$flecha" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#gris)"/>
+    <text x="440" y="228" font-size="12" fill="$texto" text-anchor="middle">versión nueva del kit: <tspan font-family="Consolas, Menlo, monospace" fill="$acento_texto">/kit-adoptar</tspan></text>
+    <text x="440" y="245" font-size="11" fill="$texto_suave" text-anchor="middle">cuando tú lo decides, sin reorganizar el proyecto</text>
+  </g>
+</svg>
+"""
+
+DIAGRAMAS = {"ciclo_de_sesiones": CICLO, "sesion_por_dentro": SESION, "estados_del_proyecto": ESTADOS}
+
 
 def main():
-    from string import Template
-    for tema, colores in PALETAS.items():
-        destino = CARPETA / f"ciclo_de_sesiones_{tema}.svg"
-        destino.write_text(Template(PLANTILLA).substitute(colores), encoding="utf-8", newline="\n")
-        print(destino.name)
+    for nombre, plantilla in DIAGRAMAS.items():
+        for tema, colores in PALETAS.items():
+            marcadores = Template(MARCADORES).substitute(colores)
+            destino = CARPETA / f"{nombre}_{tema}.svg"
+            destino.write_text(Template(plantilla).substitute(colores, marcadores=marcadores), encoding="utf-8", newline="\n")
+            print(destino.name)
 
 
 if __name__ == "__main__":

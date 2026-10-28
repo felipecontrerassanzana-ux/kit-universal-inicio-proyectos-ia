@@ -4,6 +4,12 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-10-27 · Diagramas de operación y `/kit-cierre` funcional (MK-106, DK-034)
+
+Siguiendo con `/kit-redactar` sobre el README, Felipe declaró `/kit-cierre` funcional por su uso repetido de cierre y retoma (DK-034) y pidió verificar el diagrama contra la operación. Se halló que Git guarda también cada trabajo terminado y que «Trabajar» escribe; Felipe planteó que un solo diagrama podía no bastar y, tras un malentendido (se entendió un diagrama de `/kit-redactar` y luego diagramas para el manual), aprobó el esquema de tres diagramas en el README. Hechos y vistos en claro y oscuro; la frase sobre Git se alineó en el manual, la guía y la ventana del instalador.
+
+Estado que dejó de ser vigente: «Sin observar» incluía la bitácora de `/kit-cierre` y el nuevo `/kit-retomar`.
+
 ## 2026-10-27 · Manual verificado y comandos al día (MK-105)
 
 En la misma sesión, Felipe pidió `/kit-redactar` para verificar el manual; se cambió a Opus 5.5. VS Code se agregó al paso 2 y se fundió la repetición del ciclo de sesiones. Felipe preguntó si los comandos estaban en todos los documentos: se cruzaron con doce archivos y se corrigieron la guía de comandos (`/kit-redactar` observado) y `NIVELES_DE_MODELO.md` (`kit-redactar` y `kit-informe` en el nivel más capaz). Caso C-20.

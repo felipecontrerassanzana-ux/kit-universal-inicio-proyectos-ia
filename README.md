@@ -10,7 +10,7 @@ Para que eso funcione, el kit reúne los métodos y las plantillas que indican q
 
 **Versión metodológica: 3.6.0 · 2026-10-27 · Repositorio privado, de uso no comercial ([licencia](LICENSE)).**
 
-[Cómo funciona](#cómo-funciona) · [Qué cambia](#qué-cambia-en-tu-forma-de-trabajar) · [Para quién es](#para-quién-es-y-qué-necesitas) · [Cómo empezar](#cómo-empezar) · [Los comandos](#los-comandos) · [Qué incluye](#qué-incluye) · [Estado y límites](#estado-y-límites) · [Manual de usuario](MANUAL_USUARIO.md)
+[Cómo funciona](#cómo-funciona) · [Qué cambia](#qué-cambia-en-tu-forma-de-trabajar) · [Para quién es](#para-quién-es-y-qué-necesitas) · [Cómo empezar](#cómo-empezar) · [Los comandos](#los-comandos) · [Cómo se opera](#cómo-se-opera) · [Qué incluye](#qué-incluye) · [Estado y límites](#estado-y-límites) · [Manual de usuario](MANUAL_USUARIO.md)
 
 ## Cómo funciona
 
@@ -19,12 +19,12 @@ Todo gira en torno a esa carpeta. Un proyecto entra al kit una sola vez, por el 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="04_Recursos_Reutilizables/Imagenes/ciclo_de_sesiones_oscuro.svg">
   <source media="(prefers-color-scheme: light)" srcset="04_Recursos_Reutilizables/Imagenes/ciclo_de_sesiones_claro.svg">
-  <img alt="Ciclo de trabajo con el kit: el proyecto entra una vez con /kit-iniciar, con /kit-adoptar o, si viene de otra IA, con /kit-recibir, /kit-adoptar y /kit-revisar, lo que crea sus documentos en la carpeta; después cada sesión retoma leyendo la carpeta, trabaja y cierra escribiendo en ella, y Git guarda cada cierre como una versión" src="04_Recursos_Reutilizables/Imagenes/ciclo_de_sesiones_claro.svg">
+  <img alt="Ciclo de trabajo con el kit: el proyecto entra una vez con /kit-iniciar, con /kit-adoptar o, si viene de otra IA, con /kit-recibir, /kit-adoptar y /kit-revisar, lo que crea sus documentos en la carpeta; después cada sesión retoma leyendo la carpeta, trabaja y cierra escribiendo en ella, y Git guarda una versión de cada trabajo terminado y de cada cierre" src="04_Recursos_Reutilizables/Imagenes/ciclo_de_sesiones_claro.svg">
 </picture>
 
 La entrada cambia según de dónde venga el proyecto. Uno nuevo empieza con `/kit-iniciar`, que lo define contigo y propone cómo organizarlo. Uno que ya existe pasa por `/kit-adoptar`, que propone qué agregarle sin desordenar lo que tiene. Y uno que conducía otra IA se recibe, se adopta y se revisa entero antes de seguir. En los tres casos la IA presenta primero un diagnóstico o una propuesta, y solo escribe cuando la apruebas. Al terminar, la carpeta queda con sus documentos base, que el [manual](MANUAL_USUARIO.md#qué-queda-en-la-carpeta-de-un-proyecto) describe uno por uno.
 
-Desde entonces, la carpeta es el puente entre una sesión y la siguiente. Al cerrar, la IA deja escrito dónde quedó el trabajo y qué sigue; al retomar, lo lee y te lo resume. Con Git, un programa que guarda el historial de una carpeta, cada cierre queda como una versión, de modo que siempre puedes ver qué cambió o volver atrás. Y como nada importante depende del chat, cada sesión puede empezar en una conversación nueva (en Claude Code, con `/clear`), lo que además evita arrastrar conversaciones largas que consumen el límite de uso.
+Desde entonces, la carpeta es el puente entre una sesión y la siguiente. Al cerrar, la IA deja escrito dónde quedó el trabajo y qué sigue; al retomar, lo lee y te lo resume. Con Git, un programa que guarda el historial de una carpeta, cada trabajo terminado y cada cierre quedan como una versión, de modo que siempre puedes ver qué cambió o volver atrás. Y como nada importante depende del chat, cada sesión puede empezar en una conversación nueva (en Claude Code, con `/clear`), lo que además evita arrastrar conversaciones largas que consumen el límite de uso.
 
 Mientras se trabaja rige la misma regla de la entrada: la IA propone y tú decides. Si le preguntas qué opina de una idea, te responde sin crear archivos ni ponerse a construir. Si le entregas un documento, como la propuesta de un proveedor, lo analiza como material y no lo convierte en requisito mientras tú no lo indiques. Tampoco promete lo que no puede comprobar: antes de comprometerse, dice qué herramientas tiene y a qué puede acceder de verdad. Todo lo que la IA debe respetar está escrito una sola vez, en un [documento del kit](01_Inicio_Universal/05_AGENTS_PLANTILLA.md), y cada proyecto lleva un resumen en su archivo `AGENTS.md`, que la IA lee al empezar.
 
@@ -38,7 +38,7 @@ Visto desde el trabajo diario, ese ciclo cambia varias cosas concretas:
 | Una idea se toma por un requisito aprobado | La IA separa lo comprobado, lo supuesto y lo que tú aprobaste |
 | Cada sesión empieza explicando todo de nuevo | La IA lee el estado del proyecto y continúa desde ahí |
 | Cambiar de IA obliga a reconstruir lo conversado | Otra IA retoma el proyecto desde sus archivos |
-| Un cambio sobrescribe al anterior sin dejar rastro | Cada cierre queda como una versión en Git y se puede volver atrás |
+| Un cambio sobrescribe al anterior sin dejar rastro | Cada trabajo terminado y cada cierre quedan como una versión en Git, y se puede volver atrás |
 | Las conversaciones largas gastan el límite de uso del plan | Cada tarea tiene su propia sesión, más corta, y el cierre deja todo escrito |
 | La IA empieza a construir en cuanto mencionas una idea | Conversar no es ejecutar: nada se crea sin tu autorización |
 
@@ -57,7 +57,7 @@ En Windows son cuatro pasos:
 1. **Obtén el kit.** Descárgalo o recíbelo de quien te lo comparte, y déjalo en la carpeta que prefieras, separada de tus proyectos. Si después la mueves, el instalador lo resuelve: en su pestaña Mantenimiento, «Reinstalar los comandos».
 2. **Abre el instalador.** Haz doble clic en `Instalador del kit.cmd`, dentro de esa carpeta. Revisa tu equipo, instala lo que falte y deja los comandos listos en tu aplicación de IA, siempre preguntando antes. La [guía del instalador](04_Recursos_Reutilizables/Codigo/Instalador_del_kit/Guía%20del%20instalador.md) explica cada pantalla.
 3. **Empieza un proyecto.** Cada proyecto tiene su propia carpeta. Ábrela en tu aplicación de IA y escribe `/kit-iniciar`, o `/kit-adoptar` si el proyecto ya existe.
-4. **Trabaja por sesiones.** Empieza cada una con `/kit-retomar` y termínala con `/kit-cierre`, como muestra el diagrama.
+4. **Trabaja por sesiones.** Empieza cada una con `/kit-retomar` y termínala con `/kit-cierre`, como muestra el diagrama de [Cómo funciona](#cómo-funciona).
 
 El [manual](MANUAL_USUARIO.md#antes-de-empezar) explica cada paso con más detalle, también fuera de Windows, y su [glosario](MANUAL_USUARIO.md#glosario) aclara los términos del kit.
 
@@ -78,6 +78,26 @@ Los comandos son la forma práctica de seguir ese ciclo sin tener que recordar c
 | `/kit-informe` | Cuando tienes que entregar un informe a alguien de fuera del trabajo |
 
 La [guía de los comandos](04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/README.md) explica qué hace cada uno. Claude Code tiene además un [adaptador](04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md) que bloquea la escritura en los proyectos pausados, crea accesos directos y calcula las horas dedicadas a cada proyecto.
+
+## Cómo se opera
+
+El diagrama de [Cómo funciona](#cómo-funciona) muestra el recorrido completo. Estos dos muestran lo que pasa dentro de él: qué ocurre en una sesión y en qué estados puede estar un proyecto.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="04_Recursos_Reutilizables/Imagenes/sesion_por_dentro_oscuro.svg">
+  <source media="(prefers-color-scheme: light)" srcset="04_Recursos_Reutilizables/Imagenes/sesion_por_dentro_claro.svg">
+  <img alt="Una sesión por dentro: al retomar, con /kit-retomar, la IA lee la carpeta, la compara con Git, te dice en qué quedó, propone cómo seguir y avisa si conviene otro modelo; al trabajar, por cada parte, tú pides, la IA propone, tú apruebas, la IA ejecuta y comprueba y se guarda una versión, con /kit-redactar para un documento y /kit-informe para un informe; al cerrar, con /kit-cierre, deja la memoria al día, registra decisiones y bitácora, guarda la versión y verifica que todo quedó escrito, y después puedes hacer /clear" src="04_Recursos_Reutilizables/Imagenes/sesion_por_dentro_claro.svg">
+</picture>
+
+Cada sesión empieza leyendo y termina escribiendo. En medio, el trabajo avanza por partes: pides, la IA propone, apruebas, y solo entonces ejecuta y comprueba; cada parte terminada queda como una versión en Git antes de pasar a la siguiente. Si la parte es un documento que leerá una persona, se trabaja con `/kit-redactar`, y si es un informe, con `/kit-informe`. El cierre no da la sesión por terminada hasta comprobar que todo quedó escrito.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="04_Recursos_Reutilizables/Imagenes/estados_del_proyecto_oscuro.svg">
+  <source media="(prefers-color-scheme: light)" srcset="04_Recursos_Reutilizables/Imagenes/estados_del_proyecto_claro.svg">
+  <img alt="Estados de un proyecto: sin el kit, entra en ejecución una sola vez con /kit-iniciar, /kit-adoptar o /kit-recibir; en ejecución, cada sesión retoma, trabaja y cierra; con /kit-pausar pasa a pausado, sin trabajo nuevo, y vuelve con /kit-reactivar con el alcance que decidas; una versión nueva del kit se adopta con /kit-adoptar cuando tú lo decides, sin reorganizar el proyecto" src="04_Recursos_Reutilizables/Imagenes/estados_del_proyecto_claro.svg">
+</picture>
+
+Un proyecto entra al kit una sola vez y desde entonces está en ejecución o pausado. Pausar es una decisión tuya, con su motivo escrito; mientras dura, la IA no hace trabajo nuevo salvo una revisión que autorices expresamente, y al retomar solo te recuerda la pausa. Reactivar también lo decides tú, con el alcance que quieras. Cuando sale una versión nueva del kit, el proyecto no cambia solo: la adopta con `/kit-adoptar` cuando lo decides.
 
 ## Qué incluye
 
@@ -152,7 +172,7 @@ Ejemplos de selección:
 ## Estado y límites
 
 - **Versión 3.6.0, del 2026-10-27.** El [CHANGELOG](CHANGELOG.md) cuenta qué cambió en cada versión.
-- **Qué está probado.** Recibir, adoptar, revisar y retomar proyectos con los comandos se observó en casos reales, casi todos en Claude Code; en OpenCode, solo la adopción. El instalador se probó en un equipo. Todavía no se han usado en un caso real `/kit-iniciar`, `/kit-pausar`, `/kit-reactivar` ni `/kit-informe`, y faltan el traspaso de un proyecto copiado entre carpetas o hacia otra aplicación y el uso de los comandos en ChatGPT Codex. Las revisiones de documentos, enlaces y sintaxis no equivalen a probar la metodología con otras personas, aplicaciones o entornos.
+- **Qué está probado.** Recibir, adoptar, revisar, retomar y cerrar sesiones con los comandos se observó en casos reales, casi todos en Claude Code; en OpenCode, solo la adopción. `/kit-redactar` se usó en este README y en el manual. El instalador se probó en un equipo. Todavía no se han usado en un caso real `/kit-iniciar`, `/kit-pausar`, `/kit-reactivar` ni `/kit-informe`, y faltan el traspaso de un proyecto copiado entre carpetas o hacia otra aplicación y el uso de los comandos en ChatGPT Codex. Las revisiones de documentos, enlaces y sintaxis no equivalen a probar la metodología con otras personas, aplicaciones o entornos.
 - **Licencia de uso no comercial.** Puedes usar, copiar, adaptar y compartir el kit con atribución, sin venderlo ni cobrar por él. El detalle está en [LICENSE](LICENSE).
 
 Si quieres proponer una mejora, [CONTRIBUTING](CONTRIBUTING.md) explica cómo.
