@@ -1002,6 +1002,14 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-106 — diagramas de operación en el README y `/kit-cierre` declarado funcional · 2026-10-27
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El README daba `/kit-cierre` por no usado y omitía `/kit-redactar` entre lo probado. Su diagrama decía que Git guarda cada cierre y que solo el cierre escribe en la carpeta, cuando el componente 04 guarda cada unidad de trabajo como un commit y el trabajo también escribe. Un solo diagrama no mostraba lo que pasa dentro de una sesión ni los estados de un proyecto (Felipe: «a no ser que un solo diagrama no soporte todos los procesos») | README como presentación (AGENTS.md); revisión editorial, criterios 9 y 10 | Diagrama y textos atrasados respecto de la operación real; operación sin diagrama | DK-034: `/kit-cierre` funcional, en el README y la guía de comandos; RK-07 sin la bitácora del cierre. Diagrama del ciclo: «Trabajar» también escribe y Git guarda cada trabajo terminado y cada cierre. Sección nueva «Cómo se opera» con dos diagramas, «Una sesión por dentro» y «Estados de un proyecto», cada uno con un párrafo. `generar_diagramas.py` genera los tres en claro y oscuro. Misma frase sobre Git en el manual, la guía del instalador y la ayuda de la ventana | `README.md`, `Imagenes/generar_diagramas.py` y seis SVG, `MANUAL_USUARIO.md`, `Guía del instalador.md`, `interfaz/ventana.xaml`, `Comandos_del_kit/README.md`, `DECISIONES_KIT.md`, `ROADMAP_KIT.md` |
+
+Con `/kit-redactar` sobre el README; esquema de los tres diagramas aprobado por Felipe antes de dibujar. Contraste: componente 04 (cada unidad de trabajo, un commit), `kit-retomar` (compara con Git, propone, avisa el nivel, no levanta la pausa), `kit-cierre` (pasos 1 a 7, verificación y «puedes hacer `/clear`»), `kit-pausar` y `kit-reactivar`. Vistos con Edge sin interfaz en tema claro y oscuro, los seis SVG. Pruebas de la ventana y de las guías 8/8 en PowerShell 7 y 5.1. Revisión automática: los hallazgos de los bloques `<picture>` son marcado, no texto; las oraciones largas nuevas encadenan pasos o causa y consecuencia. No comprobado: los diagramas en GitHub y en un teléfono, ni la lectura de una persona ajena.
+
 ## MK-105 — manual verificado y comandos al día en la documentación · 2026-10-27
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

@@ -18,7 +18,7 @@ Lo abres tú, con doble clic en `Instalador del kit.cmd`, que está en la carpet
    |---|---|
    | Aplicación de IA, elige al menos una | Es con quien trabajas cada proyecto. Cada fila dice si está instalada y en qué estado están sus comandos: al día, sin comandos, atrasados o de otra copia del kit. «Comandos» los pone en esa aplicación |
    | Python | Necesario para los comandos del kit, que se instalan con él; también lo usan sus herramientas. Sin Python el kit funciona con pedidos en tus palabras, pero sin comandos |
-   | Git | Requisito del kit: lleva el historial de cada proyecto, de modo que cada cierre queda como una versión y se puede volver atrás, sin cuenta ni internet. El instalador no bloquea si falta, pero el kit lo da por instalado |
+   | Git | Requisito del kit: lleva el historial de cada proyecto, de modo que cada trabajo terminado y cada cierre quedan como una versión y se puede volver atrás, sin cuenta ni internet. El instalador no bloquea si falta, pero el kit lo da por instalado |
    | Tildes en Git | Que Git muestre bien los nombres con tildes y ñ. Aparece solo si hace falta |
    | Opcional, desplegable | La herramienta de GitHub o GitLab, si respaldas ahí tus proyectos, y los accesos de tus proyectos en el escritorio |
 

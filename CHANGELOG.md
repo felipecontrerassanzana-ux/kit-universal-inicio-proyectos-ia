@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-10-27 — MK-106 · diagramas de operación en el README y `/kit-cierre` declarado funcional, sin cambio metodológico
+
+Detalle en el [registro de mejoras, MK-106](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-106--diagramas-de-operación-en-el-readme-y-kit-cierre-declarado-funcional--2026-10-27).
+
 ## 2026-10-27 — MK-105 · manual verificado y comandos al día en la documentación, sin cambio metodológico
 
 Detalle en el [registro de mejoras, MK-105](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-105--manual-verificado-y-comandos-al-día-en-la-documentación--2026-10-27).

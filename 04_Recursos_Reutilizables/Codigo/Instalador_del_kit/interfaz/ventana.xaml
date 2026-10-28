@@ -219,7 +219,7 @@
               </Border>
               <Border x:Name="FilaGit" Style="{StaticResource Fila}">
                 <DockPanel LastChildFill="False">
-                  <TextBlock DockPanel.Dock="Right" Style="{StaticResource Ayuda}" ToolTip="Requisito del kit. Lleva el historial de cada proyecto: cada cierre queda como una versión y se puede volver atrás. Funciona en tu equipo, sin cuenta ni internet.&#10;&#10;Se instala con winget (paquete Git.Git). Windows puede pedir permiso de administrador."/>
+                  <TextBlock DockPanel.Dock="Right" Style="{StaticResource Ayuda}" ToolTip="Requisito del kit. Lleva el historial de cada proyecto: cada trabajo terminado y cada cierre quedan como una versión y se puede volver atrás. Funciona en tu equipo, sin cuenta ni internet.&#10;&#10;Se instala con winget (paquete Git.Git). Windows puede pedir permiso de administrador."/>
                   <CheckBox x:Name="ChkGit" DockPanel.Dock="Right" Content="Instalar" Margin="16,0,0,0" VerticalAlignment="Center"/>
                   <TextBlock Style="{StaticResource Nombre}" Text="Git" Width="150"/>
                   <TextBlock x:Name="TextoGit" Style="{StaticResource Insignia}"/>
