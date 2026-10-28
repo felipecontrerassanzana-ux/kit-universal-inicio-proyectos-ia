@@ -19,6 +19,8 @@ Comprobar enlaces relativos, bloques Markdown, separación de estados y ausencia
 
 Si cambia un comando en `04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills/`, ejecutar `instalar.py` para actualizar la copia instalada, y sus pruebas. Si cambia el código Windows, actualizar huellas tras probar la versión nueva; no modificar hashes solo para ocultar discrepancias. Las reglas de bytes/BOM deben conservarse. No subir logs, temporales ni secretos.
 
+La captura de la pestaña Inicio del instalador está en el README (`04_Recursos_Reutilizables/Imagenes/instalador_inicio.png`). Si cambia esa pantalla, rehacerla en la misma pasada, sin nombre de usuario, rutas personales ni proyectos reales a la vista, recortada a la ventana y a unos 1200 px de ancho.
+
 Antes de cerrar una modificación, aplicar el control nuclear 04: contrastar requisitos afectados con artefactos finales y evidencia localizada en el registro existente. Incluir documentos no editados que reproduzcan datos cambiados, organización declarada frente a real y bloques entregables frente a controles reservados. No declarar coherencia global a partir de enlaces, huellas o revisión de una parte; corregir y revalidar o delimitar pendientes.
 
 La edición de organización se comprueba con casos de proyecto mínimo, existente, mixto y publicable: función/ruta/estado y transiciones, fuentes/MP únicas, permisos y exclusiones. Conservar ejemplos como candidatos y no exigir árboles completos. Git es requisito del kit (DK-031 y DK-032); un caso mínimo puede tenerlo pendiente solo si su responsable lo posterga, anotado en su memoria.

@@ -59,6 +59,10 @@ En Windows son cuatro pasos:
 3. **Empieza un proyecto.** Cada proyecto tiene su propia carpeta. Ábrela en tu aplicación de IA y escribe `/kit-iniciar`, o `/kit-adoptar` si el proyecto ya existe.
 4. **Trabaja por sesiones.** Empieza cada una con `/kit-retomar` y termínala con `/kit-cierre`, como muestra el diagrama de [Cómo funciona](#cómo-funciona).
 
+Así se ve la pantalla inicial del instalador. La captura es de un equipo que ya tiene todo, por eso no hay nada marcado ni el botón Instalar activo: en uno al que le falta algo, las filas lo indican y «Qué se hará» lista lo que se instalaría al aceptar.
+
+![Pestaña Inicio del instalador del kit en un equipo ya preparado: el equipo revisado, tres aplicaciones de IA con su casilla de comandos, Python, Git y VS Code instalados, y abajo el recuadro «Qué se hará» con «Nada marcado» y el botón Instalar apagado](04_Recursos_Reutilizables/Imagenes/instalador_inicio.png)
+
 El [manual](MANUAL_USUARIO.md#antes-de-empezar) explica cada paso con más detalle, también fuera de Windows, y su [glosario](MANUAL_USUARIO.md#glosario) aclara los términos del kit.
 
 ## Los comandos

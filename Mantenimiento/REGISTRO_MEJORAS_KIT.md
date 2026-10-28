@@ -1002,6 +1002,14 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-107 — captura del instalador en el README · 2026-10-27
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El inicio rápido del README manda abrir el instalador sin mostrar cómo se ve; quien lo lee por primera vez no sabe qué esperar | README como presentación (AGENTS.md): debe leerse bien por sí solo | Los tres diagramas explican la operación, pero ninguna imagen muestra lo primero que ve la persona | Captura de la pestaña Inicio, recortada sin la barra de título y reducida a 1200 px, con texto alternativo y una frase que aclara que es de un equipo ya preparado. Regla en CONTRIBUTING: rehacerla si cambia la pantalla | README, `Imagenes/instalador_inicio.png`, CONTRIBUTING |
+
+Por idea de Felipe, que aportó la captura. Revisada: sin nombre de usuario, rutas ni proyectos reales. Límite: muestra el estado «todo instalado»; una captura en un equipo limpio mostraría casillas por marcar y el botón activo, y Felipe eligió esta. No comprobado: cómo se ve en GitHub ni en un teléfono.
+
 ## MK-106 — diagramas de operación en el README y `/kit-cierre` declarado funcional · 2026-10-27
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
