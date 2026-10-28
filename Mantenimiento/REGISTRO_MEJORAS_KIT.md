@@ -1002,6 +1002,14 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-108 — barra de título oscura en la ventana del instalador · 2026-10-27
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La ventana es oscura, pero su barra de título salía blanca: la dibuja Windows y toda ventana nace en modo claro | Ninguna | Detalle visual sin tratar | `Aplicar-BarraOscura` llama a `DwmSetWindowAttribute` (dwmapi) al iniciar la ventana: modo oscuro (atributo 20), color de barra igual al fondo `#1E1F22` (35) y texto `#E6E6E6` (36). Falla en silencio si el sistema no lo admite | `instalador.ps1` |
+
+Por pedido de Felipe. Contraste con la documentación oficial de Microsoft (`DWMWINDOWATTRIBUTE`): los tres atributos se admiten desde Windows 11 compilación 22000. Observado: Felipe vio la barra negra en una ventana de prueba con PowerShell 7 en Windows 11 (10.0.26200). PSScriptAnalyzer sin hallazgos, sintaxis sin errores en 5.1 y 7, BOM conservado, pruebas de la ventana y de las guías 8/8 en PowerShell 7. No comprobado: ejecución en Windows PowerShell 5.1 (la política de ejecución de este equipo bloqueó el script de prueba y no se evadió), el instalador real abierto con el cambio, Windows 10. La captura del README no cambia: está recortada sin la barra de título.
+
 ## MK-107 — captura del instalador en el README · 2026-10-27
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
