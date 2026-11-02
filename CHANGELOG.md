@@ -10,6 +10,23 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 Nada por ahora.
 
+## [3.9.0] - 2026-11-02
+
+Por qué MENOR: se agrega una regla al núcleo y una variante a una plantilla.
+
+### Agregado
+
+- Variante documental del CHANGELOG de un proyecto: es el registro de cambios del proyecto, con la estructura de Keep a Changelog, tipos adaptados (Agregado, Cambiado, Corregido, Retirado) y cada línea nombrando el documento o tema que cambió. Está en la plantilla [13_CHANGELOG.md](04_Recursos_Reutilizables/Plantillas/13_CHANGELOG.md), que trae además cómo volver atrás con Git.
+- Etiqueta de Git por entrega en los proyectos con CHANGELOG: la IA la propone al cerrar una entrega y no la crea ni la sube sin autorización. La cita la entrada y permite recuperar un documento tal como estaba. Está en el bloque de reglas, la plantilla breve 11, `/kit-cierre`, `/kit-adoptar`, `/kit-iniciar` y el manual.
+
+### Para adoptarla
+
+`/kit-adoptar` propone la variante que corresponde al proyecto, para las entradas nuevas, y no reescribe lo ya escrito. Un proyecto sin versiones ni entregas no está obligado a tener CHANGELOG ni etiquetas.
+
+### Comprobación
+
+El comando para recuperar un documento desde una etiqueta se probó en un repositorio de prueba. Enlaces sin rotos y pruebas de `instalar.py` sin fallos. No se observó en un proyecto real. Detalle en el [registro de mejoras, MK-115](Mantenimiento/Registro_mejoras/MK-111_y_siguientes.md#mk-115--versión-390-changelog-documental-y-etiquetas-de-entrega--2026-11-02). Autoría: Claude, por indicación de Felipe.
+
 ## [3.8.0] - 2026-11-02
 
 Por qué MENOR: se agrega una regla al núcleo y una plantilla.

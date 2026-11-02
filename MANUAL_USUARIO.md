@@ -1,6 +1,6 @@
 # Manual de usuario del Kit Universal de Inicio de Proyectos con IA
 
-Versión del kit 3.8.0 · 2026-11-02. Este manual explica cómo conducir un proyecto con una IA usando el kit, sea cual sea la aplicación que uses. No hace falta programar.
+Versión del kit 3.9.0 · 2026-11-02. Este manual explica cómo conducir un proyecto con una IA usando el kit, sea cual sea la aplicación que uses. No hace falta programar.
 
 ## Qué es el kit y qué necesitas
 
@@ -69,7 +69,7 @@ Al iniciar un proyecto con el kit, la IA te propone una organización y, cuando 
 | Bitácora de sesiones | Una línea por sesión: cuándo y qué se hizo |
 | Bandeja de aportes | La carpeta donde dejas tus documentos, por ejemplo `Documentos/00 Aportes del usuario/` |
 
-Además, el proyecto lleva su historial en Git, aunque no sea de programación: cada trabajo terminado y cada cierre quedan como una versión de los archivos, y se puede volver atrás. Si falta, la IA lo resuelve en el momento, con tu permiso: si Git no está instalado, puedes usar el instalador del kit o pedirle que lo instale ella; si la carpeta todavía no tiene repositorio, lo inicia.
+Además, el proyecto lleva su historial en Git, aunque no sea de programación: cada trabajo terminado y cada cierre quedan como una versión de los archivos, y se puede volver atrás. Si el proyecto lleva un registro de cambios (`CHANGELOG.md`), cada entrega queda anotada con los documentos que cambió; la IA te propone una etiqueta de Git para esa entrega, y con ella se puede recuperar un documento tal como estaba. Si falta Git, la IA lo resuelve en el momento, con tu permiso: si Git no está instalado, puedes usar el instalador del kit o pedirle que lo instale ella; si la carpeta todavía no tiene repositorio, lo inicia.
 
 El resto de la estructura se adapta a cada proyecto. No hay un número obligatorio de carpetas, y la organización crece cuando la información lo necesita.
 
