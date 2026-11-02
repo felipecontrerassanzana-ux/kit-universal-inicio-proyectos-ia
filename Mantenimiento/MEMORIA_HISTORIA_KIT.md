@@ -4,6 +4,12 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-11-02 · Registro de mejoras en índice y tramos (MK-111)
+
+Primera sesión con el `/kit-retomar` de MK-110: Felipe respondió por número a las siete propuestas (C-21). Pidió sacar de Claude Code la conversación de la adopción de Phoenix_OS para que no se retome y poder medir desde cero (RK-56); se movió a una carpeta temporal de la sesión, sin borrarla, advirtiendo que la adopción sigue en los archivos del proyecto y que las horas de ese proyecto dejan de contarse. Dejó para más adelante formular la medición que calibre los umbrales de RK-44. Subió a Opus 5.5 con `/model opus`, que cambia también el predeterminado, y se aplicó RK-45 en MK-111: el registro de mejoras es un índice y el texto está en tramos; las cerradas del roadmap, en su archivo.
+
+Estado que dejó de ser vigente: «qué sigue» daba como siguiente observar el nuevo `/kit-retomar`, y RK-45 figuraba sin hacer.
+
 ## 2026-11-02 · Git obligatorio y `/kit-retomar` con propuestas numeradas (MK-110)
 
 Felipe respondió a la propuesta de `/kit-retomar`: la lectura de corrido del README por una persona ajena estaba lista; RK-48 funciona (el cierre termina y avisa que puede hacer `/clear`); la barra oscura quedó bien en Windows 11, que es el que usa; VS Code sin instalar y el instalador en un equipo limpio siguen sin probar. Descartó convertir el README a PDF en herramienta del kit (fue algo puntual). Pidió que los códigos como RK-56 se expliquen al citarlos y que las propuestas vayan numeradas, y decidió que Git es obligatorio (DK-035, RK-58). Phoenix_OS ya estaba adoptado, por lo que RK-56 necesita otro proyecto o una copia.

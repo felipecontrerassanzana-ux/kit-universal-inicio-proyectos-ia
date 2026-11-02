@@ -19,7 +19,7 @@ Estado: EN_EJECUCION desde 2026-10-12 · decisión: DK-015, delegación del mant
 - Decisiones del responsable, incluida la delegación y lo que sigue reservado: `Mantenimiento/DECISIONES_KIT.md`.
 - Mejoras pendientes: `Mantenimiento/ROADMAP_KIT.md`.
 - Qué pasó en cada uso real: `Mantenimiento/CASOS_DE_TRASPASO.md`.
-- Mejoras aplicadas y su fundamento: `Mantenimiento/REGISTRO_MEJORAS_KIT.md`.
+- Mejoras aplicadas y su fundamento: `Mantenimiento/REGISTRO_MEJORAS_KIT.md`, un índice; el detalle de cada entrada está en `Mantenimiento/Registro_mejoras/` y se busca, no se lee entero.
 - Evolución de versiones: `CHANGELOG.md`.
 - Cómo se cambia el kit: `CONTRIBUTING.md`.
 - Commits, ramas e integraciones: Git, no la documentación.

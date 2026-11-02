@@ -1,0 +1,30 @@
+# Mejoras cerradas del roadmap
+
+Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se descartaron, con una línea que dice cuál de las dos. La más reciente va primero. Se separaron del roadmap el 2026-11-02 (RK-45, MK-111) sin cambiar el texto de sus líneas; lo que se añade después lleva su fecha.
+
+| ID | Qué pasó |
+|---|---|
+| RK-45 | Aplicada en MK-111: el registro de mejoras es un índice de una línea por sección y el texto está en tramos en `Registro_mejoras/`; las cerradas del roadmap pasan a este archivo |
+| RK-58 | Aplicada en MK-110 (DK-035): el instalador bloquea si falta Git y no está marcado. Falta ver la ventana real sin Git |
+| RK-50 | Descartada el 2026-10-27 por decisión de Felipe (DK-033): avisar a la otra persona de las atribuciones no es una determinación del mantenimiento y no se hace desde aquí |
+| RK-57 | Aplicada en MK-100: `instalar.py` miraba `PYTHONIOENCODING` y con `-I` Python la ignora; ahora decide por la codificación real del flujo. Pruebas de pasos y de mantenimiento sin fallos en 5.1 y en 7 |
+| RK-48 | Aplicada en MK-100: `kit-cierre` termina con una verificación de solo lectura y dice «Cierre completo: puedes hacer `/clear`». Ningún hook bloquea `/clear` (documentación oficial, 2026-10-27). Observada por Felipe el 2026-11-02: cierra el cierre y avisa que puede hacer `/clear` |
+| RK-53 | Aplicada en MK-099 (3.6.0, DK-031): Git local es requisito en el núcleo, el manual, la guía y el rótulo del instalador; si falta, se resuelve en el momento con el instalador del kit o instalándolo la IA, con autorización (DK-032); el pendiente queda solo si el responsable lo posterga. La conducta del instalador sigue en RK-58 |
+| RK-54 | Aplicada en MK-099 (3.6.0): sección «Revisión editorial» en el método de narrativa, distinción entre documentos para personas y para la IA, una línea en el componente 05 y la plantilla 11, `/kit-redactar` y `/kit-informe` reducido a lo propio. Falta usar `/kit-redactar` en un documento real y que lo lea una persona ajena |
+| RK-55 | Aplicada en MK-099 (3.6.0): `/kit-retomar` propone cómo seguir y con qué nivel de modelo, y el componente 06 lo dice. Falta observarlo en una sesión. Observada el 2026-11-02: Felipe respondió por número a las propuestas numeradas y dio la primera por resuelta |
+| RK-51 | Aplicada en MK-094: el README se reescribió como presentación del kit, con una escena inicial, la tabla «sin el kit / con el kit», el inicio rápido con el instalador y un diagrama SVG del ciclo de sesión. Falta que lo lea una persona ajena al kit |
+| RK-43 | Aplicada en MK-091 (3.5.0, DK-029): el proyecto referencia el kit por nombre y remite a `.kit-universal/ruta.txt`, que deja el instalador de los comandos. Falta ver que OpenCode y Codex lo lean y verlo en un segundo equipo |
+| RK-14 | Aplicada: revisión integral del 2026-10-13 |
+| RK-17 | Aplicada en MK-072: `instalar.py --retirar-obsoletos` |
+| RK-24 | Aplicada en MK-061: el mantenimiento tiene registro de decisiones, la delegación tiene su lista de lo reservado y el changelog enlaza el registro de mejoras en las unidades sin cambio de versión. RK-06 queda tratada en parte |
+| RK-23 | Aplicada en MK-060: la memoria del kit tiene un estado vigente breve y su historia aparte |
+| RK-20 | Descartada por ahora, por decisión del responsable del 2026-10-14: el campo `model` no se aplica en ningún comando. Vale solo para el primer turno, cambia de modelo sin preguntar y se ignora sin aviso si la organización bloquea el modelo; el aviso de nivel de cada comando cubre la necesidad |
+| RK-05 | Aplicada en 2.6.0: un solo bloque de reglas, en el componente 05 |
+| RK-01 | Aplicada en 2.6.0: línea de estado en el archivo de reglas |
+| RK-02 | Aplicada en 2.6.0: adoptar actualiza el bloque de reglas del proyecto |
+| RK-03 | Aplicada en 2.6.0: traspasos fuera del prompt de reanudación, del checklist 07, del método común y del manual |
+| RK-04 | Aplicada en 2.6.0: ruta corta y anexo, sin borrar nada |
+| RK-15 | Aplicada en 2.6.0: perfiles de aplicación junto a los adaptadores |
+| RK-08 | Aplicada en el lote MK-054: el manual explica que una decisión la escribe el responsable |
+| Inventario sin exclusiones | Aplicada en el lote MK-054: `/kit-recibir` y `/kit-revisar` excluyen entornos, dependencias y perfiles |
+| Carpeta vacía en los métodos | Resuelta: era local y se borró |

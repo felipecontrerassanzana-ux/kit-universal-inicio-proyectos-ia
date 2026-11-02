@@ -43,9 +43,9 @@ Son de quienes mantienen el kit y se leen desde `AGENTS.md`; un proyecto que usa
 
 - [Memoria persistente](Mantenimiento/MEMORIA_PERSISTENTE_KIT.md), con su [historia](Mantenimiento/MEMORIA_HISTORIA_KIT.md): estado vigente, alcance autorizado y pendientes.
 - [Decisiones](Mantenimiento/DECISIONES_KIT.md) del responsable, con la delegación del mantenimiento y lo reservado.
-- [Roadmap](Mantenimiento/ROADMAP_KIT.md): mejoras propuestas, con su evidencia y prioridad.
+- [Roadmap](Mantenimiento/ROADMAP_KIT.md): mejoras propuestas, con su evidencia y prioridad; las aplicadas o descartadas, en [mejoras cerradas](Mantenimiento/ROADMAP_CERRADAS.md).
 - [Casos reales](Mantenimiento/CASOS_DE_TRASPASO.md): qué funcionó y qué falló en cada uso; registro interno, no distribuible.
-- [Registro de mejoras](Mantenimiento/REGISTRO_MEJORAS_KIT.md): criterios generalizables y comprobaciones.
+- [Registro de mejoras](Mantenimiento/REGISTRO_MEJORAS_KIT.md): criterios generalizables y comprobaciones. Es un índice de una línea por entrada; el detalle está en sus tramos, en `Mantenimiento/Registro_mejoras/`, y se lee buscando la entrada.
 - [Continuidad](Mantenimiento/CONTINUIDAD_2026-10-13.md), [revisión integral](Mantenimiento/REVISION_INTEGRAL_2026-10-13.md) y [relevo MK-042](Mantenimiento/RELEVO_MANTENIMIENTO_KIT.md): antecedentes.
 
 ## Numeración de versiones
@@ -80,11 +80,11 @@ Integrar una versión en la rama principal antes de adoptarla en un proyecto usu
 
 ## Seguimiento de mejoras
 
-Usar [REGISTRO_MEJORAS_KIT.md](Mantenimiento/REGISTRO_MEJORAS_KIT.md) para relacionar problema, regla existente, brecha, propuesta, archivos y comprobación. Conservar estados y fundamentos. Separar preparación local, integración y publicación; la adopción en cada proyecto requiere su propio alcance y autorización.
+Usar el [registro de mejoras](Mantenimiento/REGISTRO_MEJORAS_KIT.md), que dice en qué tramo va una entrada nueva, para relacionar problema, regla existente, brecha, propuesta, archivos y comprobación. Conservar estados y fundamentos. Separar preparación local, integración y publicación; la adopción en cada proyecto requiere su propio alcance y autorización.
 
 ## Casos y roadmap
 
-Cada uso de un comando sobre un proyecto real se anota en [casos reales](Mantenimiento/CASOS_DE_TRASPASO.md) cuando ocurre: contexto, qué funcionó, qué falló y qué cambió en el kit. Una mejora propuesta y no aplicada se anota en el [roadmap](Mantenimiento/ROADMAP_KIT.md) con el caso que la sostiene, y sale de ahí cuando se aplica o se descarta. No dejar una mejora propuesta solo en una conversación.
+Cada uso de un comando sobre un proyecto real se anota en [casos reales](Mantenimiento/CASOS_DE_TRASPASO.md) cuando ocurre: contexto, qué funcionó, qué falló y qué cambió en el kit. Una mejora propuesta y no aplicada se anota en el [roadmap](Mantenimiento/ROADMAP_KIT.md) con el caso que la sostiene, y sale de ahí, a las [mejoras cerradas](Mantenimiento/ROADMAP_CERRADAS.md), cuando se aplica o se descarta. No dejar una mejora propuesta solo en una conversación.
 
 ## Memoria de mantenimiento
 
