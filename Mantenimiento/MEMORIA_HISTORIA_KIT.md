@@ -10,6 +10,8 @@ Primera sesión con el `/kit-retomar` de MK-110: Felipe respondió por número a
 
 Estado que dejó de ser vigente: «qué sigue» daba como siguiente observar el nuevo `/kit-retomar`, y RK-45 figuraba sin hacer.
 
+Corrección del mismo día: no hace falta una copia anterior a la adopción. La carpeta de Phoenix_OS ya no tenía rastros del kit (C-21).
+
 ## 2026-11-02 · Git obligatorio y `/kit-retomar` con propuestas numeradas (MK-110)
 
 Felipe respondió a la propuesta de `/kit-retomar`: la lectura de corrido del README por una persona ajena estaba lista; RK-48 funciona (el cierre termina y avisa que puede hacer `/clear`); la barra oscura quedó bien en Windows 11, que es el que usa; VS Code sin instalar y el instalador en un equipo limpio siguen sin probar. Descartó convertir el README a PDF en herramienta del kit (fue algo puntual). Pidió que los códigos como RK-56 se expliquen al citarlos y que las propuestas vayan numeradas, y decidió que Git es obligatorio (DK-035, RK-58). Phoenix_OS ya estaba adoptado, por lo que RK-56 necesita otro proyecto o una copia.

@@ -387,6 +387,8 @@ Falló o quedó sin hacer:
 
 Cambios en el kit: ninguno por este caso; la propuesta 2 salió en MK-111.
 
+Corrección del 2026-11-02, misma sesión: la IA afirmó que la adopción seguía en los archivos de Phoenix_OS sin haberlo mirado. Al revisarlo en solo lectura, la carpeta no tenía `AGENTS.md`, memoria persistente ni otra mención del kit, porque Felipe la había borrado y vuelto a poner sin ellos; tampoco tiene Git en su raíz. La advertencia no hacía falta y la copia anterior a la adopción tampoco.
+
 ## Aprendizajes que cruzan varios casos
 
 - **Los comandos cortos bastan.** Las recepciones funcionaron con un comando de unas veinte líneas más los archivos del proyecto, sin leer el módulo de migración.
