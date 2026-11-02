@@ -22,6 +22,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-19 | 2026-10-27 | Kit Universal, este repositorio | `/kit-redactar` | README y manual revisados con el lector fijado; primer uso del comando y de `/kit-retomar` con propuesta |
 | C-20 | 2026-10-27 | Kit Universal, este repositorio | `/kit-redactar` | Verificación del manual: VS Code faltaba y dos documentos desfasados sobre los comandos |
 | C-21 | 2026-11-02 | Kit Universal, este repositorio | `/kit-retomar` con propuestas numeradas | Felipe respondió por número a las siete propuestas en un solo mensaje |
+| C-22 | 2026-11-02 | Phoenix_Subtitle_Workflow | `/kit-adoptar` con la 3.10.0, con medición | Adopción escrita con +86,2k tokens de contexto; RK-56 cerrada; el commit y la comprobación de la carga quedan de Felipe |
 | C-18 | 2026-10-25 | ia-local-piloto | `@kit-adoptar` en OpenCode | Caso (b) bien clasificado y propuesta mínima; cortó el turno al anunciar una lectura, dejó marcadores y supuso una fecha |
 | C-15 | 2026-10-18 | limpieza-web-tecnoingenieria | Adopción de la 3.1.0 | Declarada en su memoria |
 | C-14 | 2026-10-17 | Web Tu Punto de Inicio | `/kit-adoptar` a la 3.0.0 | Adoptada, D-056 |
@@ -388,6 +389,39 @@ Falló o quedó sin hacer:
 Cambios en el kit: ninguno por este caso; la propuesta 2 salió en MK-111.
 
 Corrección del 2026-11-02, misma sesión: la IA afirmó que la adopción seguía en los archivos de Phoenix_OS sin haberlo mirado. Al revisarlo en solo lectura, la carpeta no tenía `AGENTS.md`, memoria persistente ni otra mención del kit, porque Felipe la había borrado y vuelto a poner sin ellos; tampoco tiene Git en su raíz. La advertencia no hacía falta y la copia anterior a la adopción tampoco.
+
+## C-22 · Phoenix_Subtitle_Workflow · `/kit-adoptar` con la 3.10.0, con medición
+
+Anotado el 2026-11-02 desde las capturas y los mensajes que Felipe trajo de la ventana del proyecto; no se vio la sesión. Proyecto de código con Git y remoto, unos 145 KB de documentos propios (CHANGELOG de 74 KB, DEVLOG de 58 KB), reglas propias en `CLAUDE.md` y ningún rastro del kit. Antes, Felipe lo sacó de una carpeta superior que lo contenía (Phoenix_OS): movió `Historico/` y `.vscode/` dentro, subió la carpeta a `Proyectos IA` y borró lo que quedaba arriba. Sesión nueva en la carpeta nueva; no retomó la conversación anterior.
+
+Medición (RK-56), con `/context` y `/usage` de Felipe. El informe de uso suma todas las sesiones de la máquina, incluida la del mantenimiento, así que sus puntos son un techo; la cifra limpia es la de contexto.
+
+| Momento | Contexto | Sesión | Peticiones en 24 h |
+|---|---|---|---|
+| Antes | 42,4k | 35 % | 183 |
+| Tras el análisis (13:11) | 106,1k | 38 % | 192 |
+| Tras escribir (13:29) | 128,6k | 44 % | 212 |
+
+Analizar costó 63,7k tokens y escribir 22,5k; escribir subió más puntos de sesión porque cada petición reenvía el contexto ya acumulado. El `/context` final dice Sonnet 5.5 y el del medio Opus 5.5; no se sabe en qué modelo corrió la escritura.
+
+Funcionó:
+
+- Preguntó por el modelo, esperó la respuesta y siguió con Opus. Clasificó bien la situación (b), un proyecto con reglas propias que no conoce el kit.
+- Leyó según el tamaño: el componente 05, de 55 KB, por rangos; no leyó enteros el CHANGELOG ni el DEVLOG.
+- Ofreció lo nuevo de la 3.10.0, el formato Keep a Changelog y dividir el CHANGELOG, y recomendó postergar la división porque la pestaña «Acerca de» de la aplicación lee ese archivo entero.
+- Con Claude Code 2.1.296 y un `CLAUDE.md` presente, `AGENTS.md` no figura entre los archivos de memoria cargados del `/context`, lo que confirma el perfil P-02; por eso `CLAUDE.md` pasó a importar `@AGENTS.md`.
+- Propuso por iniciativa cuatro hallazgos conexos sin que se los pidieran (cambios sin commit en el motor, `Historico/` dentro del repositorio, un `.bat` roto, `.vscode/` sin seguimiento), que es lo que busca MK-116. Al escribir halló que `.vscode/settings.json` fijaba el Python del sistema contra la regla del proyecto «no usar ningún Python del sistema», lo dejó como pendiente y Felipe lo resolvió antes del commit.
+- Registró como desviación deliberada del kit mantener en el README la versión y las novedades, que es una regla propia del proyecto.
+- No tocó los cinco archivos de `phoenix/core/` con cambios de Felipe sin commit.
+
+Falló o quedó sin hacer:
+
+- Antes de preguntar por el modelo ya había leído la tabla de niveles y el README del kit. Es poco, y no cambió el resultado.
+- `/kit-cierre` en un proyecto sin adopción dejó escrito `BITACORA_SESIONES.md` en la raíz y dijo que el cierre estaba incompleto y que no hiciera `/clear`, porque la propuesta vivía solo en el chat. Corrección del 2026-11-02, misma sesión: la primera lectura fue que el comando fallaba; al leer su texto, el último párrafo permite escribir esa línea cuando hubo trabajo de análisis y el paso 4 manda crear la bitácora si no hay otro registro, así que hizo lo que dice. Era útil y la adopción la reutilizó. No se anota como mejora.
+- La IA contó mal los archivos del commit en dos mensajes (nueve, diez) y eran ocho.
+- Falta que Felipe revise y haga el commit, y que compruebe en una sesión nueva que `CLAUDE.md` carga los imports; la IA no pudo comprobarlo. La división de registros y el formato del CHANGELOG no se aplicaron, solo se ofrecieron.
+
+Cambios en el kit: ninguno por este caso. RK-56 se cerró con él.
 
 ## Aprendizajes que cruzan varios casos
 
