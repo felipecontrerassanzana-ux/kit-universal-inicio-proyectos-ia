@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-116 — versión 3.10.0: el kit pide proponer por iniciativa y agrupar · 2026-11-02
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La conducta de proponer por iniciativa propia las mejoras conexas y agruparlas en una versión quedó solo en la memoria automática de esta instalación de Claude Code y en la memoria del kit: otra IA, otra persona o un proyecto adoptado no la reciben. El mismo día salieron cuatro versiones seguidas | Plantilla breve: «proponer mejoras con su fundamento y esfuerzo, sin ejecutarlas hasta que se autoricen»; el mantenimiento agrupa «correcciones chicas» | La regla era pasiva: no pedía revisar lo conexo, ni proponer sin que se lo pidieran, ni agrupar versiones | Regla de ser propositivo en el bloque de reglas y la plantilla breve; `/kit-cierre` conserva las mejoras conexas no hechas entre los pendientes; reglas del mantenimiento (publicar una versión al cerrar la unidad o la sesión, y revisar lo conexo antes de integrar). Versión 3.10.0 | Bloque de reglas (05), plantilla 11, `kit-cierre`, `AGENTS.md`, `CONTRIBUTING.md`, README, manual, módulo de migración y perfiles |
+
+Por indicación de Felipe, que preguntó si la conducta era parte del kit o solo de la memoria de Claude, y señaló que era algo que la IA debía proponer ella. No comprobado: la regla en una sesión real de un proyecto.
+
 ## MK-115 — versión 3.9.0: CHANGELOG documental y etiquetas de entrega · 2026-11-02
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

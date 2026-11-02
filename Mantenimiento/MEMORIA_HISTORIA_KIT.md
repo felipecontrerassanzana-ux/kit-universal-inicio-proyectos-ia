@@ -4,6 +4,12 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-11-02 · Versión 3.10.0, el kit pide proponer por iniciativa (MK-116)
+
+Felipe preguntó si la conducta de proponer y agrupar era parte del kit o solo de la memoria de Claude; era lo segundo, y no llegaba a otras IA ni a los proyectos. Se llevó al bloque de reglas y a la plantilla breve, y al mantenimiento se le agregó publicar una versión por unidad o sesión.
+
+Estado que dejó de ser vigente: versión 3.9.0; la conducta solo en la memoria automática.
+
 ## 2026-11-02 · Versión 3.9.0, CHANGELOG documental y etiquetas de entrega (MK-115)
 
 Felipe propuso que en un proyecto documental el CHANGELOG sea el registro de cambios y que sirva para volver atrás. Claude aclaró que volver atrás es de Git y que el registro es el índice para encontrar el punto, con una etiqueta por entrega, y esperó la aprobación; Felipe la dio y pidió algo más: que Claude proponga por iniciativa propia las mejoras al núcleo y las agrupe, porque cuatro versiones en un día eran demasiadas. Quedó como conducta (memoria automática, «Proponer y agrupar cambios al núcleo»).

@@ -36,6 +36,7 @@ Estado: EN_EJECUCION desde 2026-10-12 · decisión: DK-015, delegación del mant
 
 - Trabajar en una rama, abrir una solicitud de revisión e integrarla en la rama principal. Agrupar varias correcciones chicas en una sola.
 - Subir la versión solo cuando cambia una regla del núcleo. Los cambios de comandos, herramientas o registros no cambian la versión.
+- Publicar una versión al cerrar la unidad o la sesión, no por cada cambio: lo que se hace entre una publicación y la otra va en «Sin publicar» del CHANGELOG y sale junto. Antes de integrar un cambio al núcleo, revisar qué más debe moverse con él (plantillas, comandos, iniciador, manual, módulos, README) y qué brechas conexas se vieron, y proponerlas juntas y numeradas sin esperar a que el responsable las pida; dentro de DK-015 se aplican las que el roadmap, un caso o una decisión sostengan.
 - No escribir commits, números de solicitud de revisión ni estados de rama en la documentación vigente.
 - No agregar una regla sin un fallo observado que la justifique. El núcleo y los recursos se mantienen neutrales: sin nombres ni datos de proyectos; lo particular va en `Mantenimiento/`.
 - Lo que se extrae de otro proyecto para robustecer el kit no se fusiona tal cual: entra adaptado, neutral y con su procedencia registrada (qué se tomó, de dónde y quién es su autor). Una idea de otro proyecto se reimplementa en el kit; el código se trae solo si su autoría está verificada. Los casos de aprendizaje mejoran el kit y no se exponen en lo que se comparte (DK-030).

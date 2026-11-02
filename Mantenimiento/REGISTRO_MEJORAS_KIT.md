@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-116 — versión 3.10.0: el kit pide proponer por iniciativa y agrupar · 2026-11-02
 - MK-115 — versión 3.9.0: CHANGELOG documental y etiquetas de entrega · 2026-11-02
 - MK-114 — versión 3.8.0: formato del CHANGELOG de los proyectos · 2026-11-02
 - MK-113 — versión 3.7.0: registros que crecen en índice y tramos, y CHANGELOG según Keep a Changelog · 2026-11-02

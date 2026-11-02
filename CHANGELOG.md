@@ -10,6 +10,27 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 Nada por ahora.
 
+## [3.10.0] - 2026-11-02
+
+Por qué MENOR: se agrega una regla al núcleo.
+
+### Agregado
+
+- Regla de ser propositivo en el bloque de reglas y la plantilla breve: al terminar una unidad de trabajo, la IA revisa qué otras partes debían moverse con ella y qué brechas vio, las presenta juntas, numeradas y con su fundamento, sin esperar a que el responsable las pida, y agrupa lo que va junto en una sola entrega. Proponer no es ejecutar. Reemplaza la regla anterior, que solo pedía proponer mejoras sin ejecutarlas.
+- `/kit-cierre` deja entre los pendientes las mejoras conexas que se vieron y no se hicieron, para que la próxima sesión las proponga.
+
+### Cambiado
+
+- Reglas del mantenimiento del kit: una versión se publica al cerrar la unidad o la sesión y no por cada cambio, acumulando lo intermedio en «Sin publicar»; y antes de integrar un cambio al núcleo se revisa qué más debe moverse con él. No afecta a los proyectos.
+
+### Para adoptarla
+
+`/kit-adoptar` actualiza la línea del bloque de reglas del proyecto. Nada más cambia.
+
+### Comprobación
+
+Enlaces sin rotos y pruebas de `instalar.py` sin fallos. No se observó en una sesión de un proyecto real: se verá si, al terminar una unidad, la IA presenta propuestas conexas sin que se las pidan. Detalle en el [registro de mejoras, MK-116](Mantenimiento/Registro_mejoras/MK-111_y_siguientes.md#mk-116--versión-3100-el-kit-pide-proponer-por-iniciativa-y-agrupar--2026-11-02). Autoría: Claude, por indicación de Felipe.
+
 ## [3.9.0] - 2026-11-02
 
 Por qué MENOR: se agrega una regla al núcleo y una variante a una plantilla.
