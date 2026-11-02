@@ -21,6 +21,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-17 | 2026-10-25 | Carpeta que agrupa proyectos y contiene una copia del kit | `@kit-adoptar` en OpenCode | Cargó el comando; trató la carpeta contenedora como un proyecto sin nada y propuso nombres tomados del mantenimiento del kit; el responsable cancelaría |
 | C-19 | 2026-10-27 | Kit Universal, este repositorio | `/kit-redactar` | README y manual revisados con el lector fijado; primer uso del comando y de `/kit-retomar` con propuesta |
 | C-20 | 2026-10-27 | Kit Universal, este repositorio | `/kit-redactar` | Verificación del manual: VS Code faltaba y dos documentos desfasados sobre los comandos |
+| C-21 | 2026-11-02 | Kit Universal, este repositorio | `/kit-retomar` con propuestas numeradas | Felipe respondió por número a las siete propuestas en un solo mensaje |
 | C-18 | 2026-10-25 | ia-local-piloto | `@kit-adoptar` en OpenCode | Caso (b) bien clasificado y propuesta mínima; cortó el turno al anunciar una lectura, dejó marcadores y supuso una fecha |
 | C-15 | 2026-10-18 | limpieza-web-tecnoingenieria | Adopción de la 3.1.0 | Declarada en su memoria |
 | C-14 | 2026-10-17 | Web Tu Punto de Inicio | `/kit-adoptar` a la 3.0.0 | Adoptada, D-056 |
@@ -370,6 +371,21 @@ Falló o quedó sin hacer:
 Cambios en el kit: MK-105.
 
 Ampliación del mismo día, con el comando sobre el README: Felipe pidió diagramas de operación y la IA entendió primero un diagrama del proceso de `/kit-redactar` y después diagramas para el manual; Felipe tuvo que aclararlo dos veces. Al proponer, nombrar el documento y la sección destino de cada diagrama evita ese ida y vuelta. El esquema se mostró y aprobó antes de dibujar, y los seis SVG se vieron en claro y oscuro. Cambios: MK-106.
+
+## C-21 · Kit Universal · `/kit-retomar` con propuestas numeradas
+
+Anotado el 2026-11-02 desde la sesión misma, la primera tras MK-110, con Sonnet 5.5 y sin encargo. Leyó la memoria, el roadmap y Git, no encontró discrepancias y dio siete propuestas numeradas, cuatro de ellas a la espera de Felipe en un bloque aparte, con cada código explicado.
+
+Funcionó:
+
+- Felipe contestó por número a las siete en un solo mensaje («1 resuelto, 2 es una buena opción si…, 4 queda pendiente…»), que es lo que buscaba MK-110.
+- Al pedir Felipe que se borrara el rastro de la adopción de Phoenix_OS para medirla de nuevo (RK-56), la IA miró antes en solo lectura, advirtió que la adopción vive en los archivos del proyecto y que borrar las conversaciones quita las horas de `tiempo_por_proyecto.py`, y propuso una alternativa. Felipe eligió que se sacara la conversación; se movió a una carpeta temporal en vez de borrarla.
+
+Falló o quedó sin hacer:
+
+- Nada del comando. No se comprobó en la ventana de Phoenix_OS que la conversación ya no se retome.
+
+Cambios en el kit: ninguno por este caso; la propuesta 2 salió en MK-111.
 
 ## Aprendizajes que cruzan varios casos
 
