@@ -4,6 +4,12 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-11-02 · Cierre de la segunda sesión
+
+Cerrada con Sonnet 5.5 tras usar Opus 5.5 para el registro, el iniciador y las reglas. En orden: registro de mejoras partido en índice y tramos (MK-111, RK-45); iniciador al día y corrección de «íntegros» (MK-112, 3.6.1); división de registros y CHANGELOG del kit (MK-113, 3.7.0, RK-06); CHANGELOG de los proyectos (MK-114, 3.8.0, RK-59); variante documental y etiquetas (MK-115, 3.9.0); regla de ser propositivo (MK-116, 3.10.0). Se sacó de Claude Code, sin borrarla, la conversación de la adopción de Phoenix_OS. La IA afirmó sin mirar que la adopción seguía en los archivos de Phoenix_OS y no era cierto; se corrigió (C-21).
+
+Estado que dejó de ser vigente (el texto anterior de la memoria, resumido): la versión 3.6.0 como vigente; los comandos instalados en 3.6.0; «pueden adoptar la 3.6.0»; el seguimiento de MK-110 y de las pruebas del 2026-10-27, que se conservan en las entradas de esas fechas; y el detalle de las versiones 3.6.1 a 3.9.0, que está en sus entradas de esta fecha.
+
 ## 2026-11-02 · Versión 3.10.0, el kit pide proponer por iniciativa (MK-116)
 
 Felipe preguntó si la conducta de proponer y agrupar era parte del kit o solo de la memoria de Claude; era lo segundo, y no llegaba a otras IA ni a los proyectos. Se llevó al bloque de reglas y a la plantilla breve, y al mantenimiento se le agregó publicar una versión por unidad o sesión.
