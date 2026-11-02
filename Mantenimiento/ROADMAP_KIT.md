@@ -56,12 +56,6 @@ Preparada en MK-055. Reúne los cambios que tocaban reglas del núcleo: RK-01, R
 | RK-36 | Mover los proyectos a otro equipo: exportar a un ZIP con manifiesto e importar con verificación. Los proyectos con remoto se clonan; se excluye lo regenerable; los secretos se listan aparte y decide la persona; se avisa de cambios sin commit o sin subir; se detectan rutas absolutas que cambian con el usuario de Windows (DK-001); ZIP en UTF-8 por las tildes (DK-021); reutiliza la herramienta de inventario | Pedido de Felipe, 2026-10-24; DK-026. Es el traspaso con copia de RK-12, que nunca se ejecutó | Media | Diseño propio pendiente; construirlo exige reabrir DK-005 |
 | RK-10 | Estimar la duración de un proyecto o etapa a partir de la historia de horas | Pedido del responsable. Hoy hay dos días de datos | Baja | Esperar historia suficiente |
 
-## Registros del mantenimiento
-
-| ID | Mejora | Evidencia | Prioridad | Estado |
-|---|---|---|---|---|
-| RK-06 | Separar en el CHANGELOG los cambios de método del registro operativo. Su orden es mixto y las unidades sin cambio de versión siguen entrando en él | Revisión, registros históricos | Baja | Parcial |
-
 ## Pruebas que faltan
 
 | ID | Prueba | Por qué importa | Estado |

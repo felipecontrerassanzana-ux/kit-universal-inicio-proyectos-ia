@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-113 — versión 3.7.0: registros que crecen en índice y tramos, y CHANGELOG según Keep a Changelog · 2026-11-02
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Los registros históricos crecen por diseño y una IA que los lee enteros gasta contexto: el registro de mejoras del kit llegó a 249 KB (MK-111) y la memoria de un proyecto, a 188 KB. El CHANGELOG del kit (114 KB) mezclaba tres formatos, versiones con líneas de unidades sin versión y entradas desordenadas al final, con números de solicitud de revisión y commits (RK-06) | Lectura según el tamaño (3.4.0); el componente 04 pedía «capas e índices cuando crezca», sin decir cómo; Keep a Changelog 1.1.0, consultado el 2026-11-02 | Nada impedía «aligerar» un registro resumiéndolo, que es justo lo que no debe hacerse; el CHANGELOG no seguía un formato conocido | Regla nueva en el bloque de reglas, la plantilla breve y el componente 04: un registro histórico que pasa de unos 60 KB se divide en índice y tramos sin cambiar su texto; procedimiento y comprobación en la regla 8 de `AHORRO_DE_CONTEXTO.md`; `/kit-adoptar` lo propone. CHANGELOG según Keep a Changelog, con «Sin publicar» para las unidades sin versión; lo anterior a la 2.6.0 y las líneas de unidades, sin cambios, en `CHANGELOG_ANTERIOR.md`. Versión 3.7.0 | Bloque de reglas (05), plantilla 11, componente 04, `AHORRO_DE_CONTEXTO.md`, `kit-adoptar`, `CHANGELOG.md`, `CHANGELOG_ANTERIOR.md`, `AGENTS.md`, `CONTRIBUTING.md`, README, manual, módulo de migración y perfiles |
+
+Por indicación de Felipe: el CHANGELOG según el estándar de desarrollo de software y lo antiguo enlazado para que se pueda ver completo; los registros que crecen sin resumir ni quitar, y que llegue a los proyectos al adoptar. Comprobado: cada una de las 138 secciones del CHANGELOG anterior está, completa y una sola vez, en uno de los dos archivos; las entradas de las versiones 2.6.0 a 3.6.1, que `/kit-adoptar` recorre en el caso (c), siguen en el CHANGELOG; enlaces sin rotos; pruebas de `instalar.py`. No comprobado: la regla en un proyecto real. El umbral de 60 KB coincide con el de la regla 4 de lectura y se calibra con el uso (RK-44).
+
 ## MK-112 — versión 3.6.1: iniciador al día y lectura según el tamaño en el núcleo · 2026-11-02
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

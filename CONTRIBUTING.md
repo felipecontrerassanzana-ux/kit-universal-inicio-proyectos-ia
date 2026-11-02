@@ -58,12 +58,12 @@ La versión del kit tiene tres números, `MAYOR.MENOR.PARCHE`. Cuál sube depend
 | MENOR | Se agrega, se quita o se cambia una regla del núcleo, o cambia lo que un proyecto debe tener, como una línea de estado o un archivo de entrada | `/kit-adoptar`, que suma o ajusta lo nuevo sin reorganizar |
 | PARCHE | Se corrige una regla del núcleo que estaba mal escrita, era ambigua o contradecía a otra, sin agregar obligaciones | Ninguna acción obligatoria; se toma en la siguiente adopción |
 
-No cambian la versión del kit: las correcciones editoriales, los comandos, las herramientas, las plantillas opcionales, los registros de mantenimiento ni el orden del repositorio. Se anotan en el CHANGELOG como unidades sin cambio de versión, en una línea que enlaza su entrada del registro de mejoras sin repetirla; el detalle vive en el registro.
+No cambian la versión del kit: las correcciones editoriales, los comandos, las herramientas, las plantillas opcionales, los registros de mantenimiento ni el orden del repositorio. Se anotan en la sección «Sin publicar» del CHANGELOG, bajo su tipo, en una línea que enlaza su entrada del registro de mejoras sin repetirla; al publicar una versión pasan a ella. El detalle vive en el registro.
 
 - Al subir MAYOR o MENOR, los números de la derecha vuelven a cero: de 2.7.3 se pasa a 2.8.0 o a 3.0.0.
 - Un cambio que mezcla niveles sube por el más alto. Varias reglas nuevas en una misma tanda son una sola versión MENOR.
 - Quien mantiene el kit propone el número en la solicitud de revisión, con el motivo según esta tabla. Una versión MAYOR requiere la aprobación del responsable humano antes de integrarse.
-- Cada versión tiene su entrada en el CHANGELOG con tres partes: qué cambia, qué se conserva y qué tiene que hacer un proyecto para adoptarla.
+- Cada versión tiene su entrada en el CHANGELOG con el formato de [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0/): encabezado `## [X.Y.Z] - AAAA-MM-DD`, por qué sube ese número, los cambios agrupados por tipo (Agregado, Cambiado, Obsoleto, Eliminado, Corregido, Seguridad; se omiten los vacíos), «Para adoptarla», con lo que tiene que hacer un proyecto, y «Comprobación». Lo que se conserva se dice en «Para adoptarla» cuando no es obvio.
 - Los módulos y recursos con versión propia, como el módulo de migración o los perfiles de aplicación, siguen la misma tabla aplicada a su propio contenido. Su cabecera indica además la versión del kit de referencia, que se concilia al subir la del kit.
 
 Esta regla rige desde la versión 2.6.0. Hasta la 2.5.27 cada cambio de regla subía solo el tercer número; esas versiones no se renumeran.

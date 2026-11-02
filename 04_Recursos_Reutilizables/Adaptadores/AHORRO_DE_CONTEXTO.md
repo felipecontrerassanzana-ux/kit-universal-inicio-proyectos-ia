@@ -19,10 +19,17 @@ La causa es la longitud de la conversación: cada mensaje reenvía todo lo anter
 1. **Una sesión, una tarea.** Al terminarla, se cierra con `kit-cierre` y la siguiente va en una sesión nueva; el proyecto se retoma desde sus archivos. Es el ahorro mayor. En Claude Code, `/clear` en la misma ventana y una ventana nueva dan el mismo punto de partida: medido el 2026-10-26 tras `/kit-retomar`, 65,2k y 66,3k tokens de 1M, con la misma base fija. La conversación anterior queda guardada en el equipo y no se envía mientras no se abra con `/resume`; para retomar no hace falta, porque la continuidad sale de los archivos.
 2. **Señales para cerrar la sesión.** La IA lo dice, en una línea, cuando ocurre alguna: se cerró la tarea pedida; el usuario pasa a un tema sin relación; la aplicación compactó la conversación; la sesión lleva muchos turnos o el uso de contexto pasa de la mitad de la ventana, si la aplicación lo muestra. No cierra por su cuenta.
 3. **Nivel de modelo según la tarea,** con el intermedio como predeterminado. Subir al más capaz solo para lo que lo pide.
-4. **Leer según el tamaño, no por costumbre.** Antes de leer un documento, mirar su tamaño. Hasta unos 20 KB se lee entero si hace falta. Entre 20 y 60 KB, por secciones o buscando lo que se necesita. Sobre 60 KB, solo buscando; un documento histórico no se lee entero salvo que la tarea lo pida. Estos umbrales son iniciales y se calibran con el uso.
+4. **Leer según el tamaño, no por costumbre.** Antes de leer un documento, mirar su tamaño. Hasta unos 20 KB se lee entero si hace falta. Entre 20 y 60 KB, por secciones o buscando lo que se necesita. Sobre 60 KB, solo buscando; un documento histórico no se lee entero salvo que la tarea lo pida, y se divide según la regla 8. Estos umbrales son iniciales y se calibran con el uso.
 5. **Las salidas voluminosas no entran enteras.** Los logs y las salidas de pruebas se filtran antes de leerlos, con `grep` o con la propia herramienta, o se encargan a un subagente que devuelve un resumen.
 6. **Lo que no cambia se lee una vez.** No releer un archivo ya leído en la sesión salvo que pudiera haber cambiado.
 7. **Medir antes de optimizar.** Mirar el informe de uso de la aplicación y el contexto cargado antes de añadir herramientas.
+8. **Un registro histórico que crece se divide, no se resume.** La historia de la memoria, las decisiones, el changelog o una bitácora crecen por diseño, y eso está bien; lo que cuesta es leerlos enteros. Cuando uno pasa de unos 60 KB, la IA propone dividirlo y lo hace con autorización:
+   - El archivo original queda como **índice**: un párrafo que dice qué es y cómo se busca, y una línea por entrada con su identificador o fecha y su título, agrupadas por tramo con un enlace a cada uno.
+   - El texto pasa a **tramos** de unos 40 KB, en una carpeta junto al índice, **sin cambiar una palabra**: ni resumir, ni corregir, ni reordenar. Cada tramo se nombra por su primera y última entrada; el más reciente, por la primera y `_y_siguientes`, y no se renombra después para no romper enlaces.
+   - Las entradas nuevas van al tramo más reciente y a su línea del índice, en la misma pasada. Cuando ese tramo pasa de unos 40 KB, la entrada siguiente abre uno nuevo.
+   - Se comprueba antes de dar la división por hecha: cada entrada original está, completa y una sola vez, en algún tramo; los enlaces que apuntaban a una entrada se ajustan a su tramo y ninguno queda roto. Se dice qué se comprobó.
+   - Desde entonces se lee el índice y se busca la entrada en su tramo.
+   Se observó con el registro de mejoras del propio kit (249 KB, dividido en un índice de 11 KB y seis tramos el 2026-11-02) y con la memoria de un proyecto que llegó a 188 KB.
 
 ## Qué no se adopta, y por qué
 
