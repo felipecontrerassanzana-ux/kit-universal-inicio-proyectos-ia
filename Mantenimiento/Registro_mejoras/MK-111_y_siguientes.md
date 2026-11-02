@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-115 — versión 3.9.0: CHANGELOG documental y etiquetas de entrega · 2026-11-02
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La 3.8.0 llevó Keep a Changelog a los proyectos pensando en software; un proyecto documental registra documentos, temas y mejoras, y necesita además poder volver atrás | Plantilla 13; el kit pide un commit por trabajo terminado | Sin variante documental, sin etiquetas de entrega y sin forma documentada de recuperar un documento | Variante documental en la plantilla 13, con «Retirado» y la lista de documentos por entrada; etiqueta de Git por entrega, que la IA propone y no crea sin autorización; cómo volver atrás, probado; mención en el bloque de reglas, la plantilla 11, `/kit-cierre`, `/kit-adoptar`, `/kit-iniciar`, el manual y los README. Versión 3.9.0 | Plantillas 11 y 13, bloque de reglas (05), componente 03, tres comandos, manual, iniciador, README y referencias de versión |
+
+Por indicación de Felipe, que además pidió que Claude proponga por iniciativa propia las mejoras conexas y las agrupe en una versión (memoria automática: «Proponer y agrupar cambios al núcleo»). Lección: esta versión y las tres anteriores del mismo día (3.6.1, 3.7.0, 3.8.0) debieron ser una sola. Comprobado: `git restore --source=<etiqueta> -- <archivo>` devolvió el archivo a su versión etiquetada en un repositorio de prueba. No comprobado: la variante en un proyecto documental real.
+
 ## MK-114 — versión 3.8.0: formato del CHANGELOG de los proyectos · 2026-11-02
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

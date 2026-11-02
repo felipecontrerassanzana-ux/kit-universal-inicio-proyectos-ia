@@ -4,6 +4,12 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-11-02 · Versión 3.9.0, CHANGELOG documental y etiquetas de entrega (MK-115)
+
+Felipe propuso que en un proyecto documental el CHANGELOG sea el registro de cambios y que sirva para volver atrás. Claude aclaró que volver atrás es de Git y que el registro es el índice para encontrar el punto, con una etiqueta por entrega, y esperó la aprobación; Felipe la dio y pidió algo más: que Claude proponga por iniciativa propia las mejoras al núcleo y las agrupe, porque cuatro versiones en un día eran demasiadas. Quedó como conducta (memoria automática, «Proponer y agrupar cambios al núcleo»).
+
+Estado que dejó de ser vigente: versión 3.8.0.
+
 ## 2026-11-02 · Versión 3.8.0, formato del CHANGELOG de los proyectos (MK-114)
 
 Felipe preguntó si el formato llegaba a los módulos, a los proyectos nuevos y a las adopciones. La IA había dejado el formato como propuesta (RK-59) para esperar; Felipe respondió que una mejora al kit debe llegar a los proyectos nuevos y a los antiguos, no quedarse en el kit. Se aplicó en la 3.8.0 y RK-59 pasó a cerradas. Lección para el mantenimiento: una mejora transversal se aplica donde llega a los proyectos, y no se deja como idea para esperar sin un fallo que lo justifique.

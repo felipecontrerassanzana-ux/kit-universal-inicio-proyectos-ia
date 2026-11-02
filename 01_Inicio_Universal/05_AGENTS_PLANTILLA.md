@@ -92,7 +92,10 @@ Es el orden de arranque del proyecto: lo que el agente lee antes de actuar y có
   de la plantilla 13 del kit (`04_Recursos_Reutilizables/Plantillas/13_CHANGELOG.md`):
   una entrada por versión o entrega, la más reciente primero, con fecha, agrupada por
   tipo y sin volcados de commits. Lo ya escrito no se reescribe; al adoptar, el formato
-  vale para las entradas nuevas.
+  vale para las entradas nuevas. En un proyecto documental es el registro de cambios:
+  cada entrada nombra los documentos que cambió y, al cerrar una entrega, propón al
+  responsable una etiqueta de Git con su nombre; no la crees ni la subas por tu cuenta.
+  La etiqueta permite volver atrás.
 - Escribir el estado, las decisiones y los pendientes en los registros del proyecto. La memoria automática que una aplicación guarde fuera de la carpeta no sustituye la memoria persistente: otra aplicación u otro equipo no puede leerla.
 - Persistir decisiones autorizadas y resultados verificables durante la sesión, antes de cambiar de hito; aplicar siempre el protocolo de memoria del componente 04; los checkpoints técnicos adicionales dependen del método y alcance seleccionados.
 - Identificar el nivel y entorno de evidencia; enlazar implementación y prueba en el registro existente cuando el proyecto sea técnico.
