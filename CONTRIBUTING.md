@@ -60,6 +60,7 @@ La versión del kit tiene tres números, `MAYOR.MENOR.PARCHE`. Cuál sube depend
 
 No cambian la versión del kit: las correcciones editoriales, los comandos, las herramientas, las plantillas opcionales, los registros de mantenimiento ni el orden del repositorio. Se anotan en la sección «Sin publicar» del CHANGELOG, bajo su tipo, en una línea que enlaza su entrada del registro de mejoras sin repetirla; al publicar una versión pasan a ella. El detalle vive en el registro.
 
+- Una versión no se publica por cada cambio: se acumulan en «Sin publicar» del CHANGELOG los cambios de una misma unidad o sesión, y salen juntos en una sola versión, la que corresponda al más alto.
 - Al subir MAYOR o MENOR, los números de la derecha vuelven a cero: de 2.7.3 se pasa a 2.8.0 o a 3.0.0.
 - Un cambio que mezcla niveles sube por el más alto. Varias reglas nuevas en una misma tanda son una sola versión MENOR.
 - Quien mantiene el kit propone el número en la solicitud de revisión, con el motivo según esta tabla. Una versión MAYOR requiere la aprobación del responsable humano antes de integrarse.
