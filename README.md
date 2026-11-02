@@ -8,7 +8,7 @@ El kit propone una salida sencilla: que el proyecto viva en una carpeta de tu co
 
 Para que eso funcione, el kit reúne los métodos y las plantillas que indican qué escribir y cómo, unos comandos que guían a tu aplicación de IA paso a paso y, en Windows, un instalador que deja el equipo listo.
 
-**Versión metodológica: 3.7.0 · 2026-11-02 · Repositorio privado, de uso no comercial ([licencia](LICENSE)).**
+**Versión metodológica: 3.8.0 · 2026-11-02 · Repositorio privado, de uso no comercial ([licencia](LICENSE)).**
 
 [Cómo funciona](#cómo-funciona) · [Qué cambia](#qué-cambia-en-tu-forma-de-trabajar) · [Para quién es](#para-quién-es-y-qué-necesitas) · [Cómo empezar](#cómo-empezar) · [Los comandos](#los-comandos) · [Cómo se opera](#cómo-se-opera) · [Qué incluye](#qué-incluye) · [Estado y límites](#estado-y-límites) · [Manual de usuario](MANUAL_USUARIO.md)
 
@@ -169,14 +169,14 @@ Ejemplos de selección:
 
 ### Recursos reutilizables
 
-- **[Doce plantillas](04_Recursos_Reutilizables/Plantillas/README.md):** diez fichas vacías, una versión breve de las reglas del proyecto y un informe ejecutivo. Se copian al proyecto solo las necesarias.
+- **[Trece plantillas](04_Recursos_Reutilizables/Plantillas/README.md):** diez fichas vacías, una versión breve de las reglas del proyecto, un informe ejecutivo y un CHANGELOG. Se copian al proyecto solo las necesarias.
 - **[Comandos del kit](04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/README.md) e [instalador para Windows](04_Recursos_Reutilizables/Codigo/Instalador_del_kit/README.md):** ya descritos arriba. Son el camino recomendado, no el único: sin ellos, el [iniciador](00_INICIADOR_PARA_ORQUESTADOR.md) y los pedidos con tus palabras que muestra el [manual](MANUAL_USUARIO.md#cómo-se-hace-en-cada-aplicación) siguen el mismo método, porque ningún comando tiene reglas propias.
 - **Herramientas opcionales sin dependencias:** [inventario y verificación](04_Recursos_Reutilizables/Codigo/Inventario_y_Verificacion/README.md) de los archivos de un proyecto, [revisión de redacción](04_Recursos_Reutilizables/Codigo/Revision_de_Redaccion/README.md) para antes de entregar un documento y [generador de informes en PDF](04_Recursos_Reutilizables/Codigo/Generador_PDF/README.md).
 - **[Referencia técnica para Windows](04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/README.md):** scripts PowerShell y suites de prueba. La metodología universal no depende de Windows. Sus [pruebas](04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/VALIDACION.md) cubren esos scripts por separado; no acreditan una instalación completa ni su funcionamiento en un proyecto nuevo.
 
 ## Estado y límites
 
-- **Versión 3.7.0, del 2026-11-02.** El [CHANGELOG](CHANGELOG.md) cuenta qué cambió en cada versión.
+- **Versión 3.8.0, del 2026-11-02.** El [CHANGELOG](CHANGELOG.md) cuenta qué cambió en cada versión.
 - **Qué está probado.** Recibir, adoptar, revisar, retomar y cerrar sesiones con los comandos se observó en casos reales, casi todos en Claude Code; en OpenCode, solo la adopción. `/kit-redactar` se usó en este README y en el manual. El instalador se probó en un equipo. Todavía no se han usado en un caso real `/kit-iniciar`, `/kit-pausar`, `/kit-reactivar` ni `/kit-informe`, y faltan el traspaso de un proyecto copiado entre carpetas o hacia otra aplicación y el uso de los comandos en ChatGPT Codex. Las revisiones de documentos, enlaces y sintaxis no equivalen a probar la metodología con otras personas, aplicaciones o entornos.
 - **Licencia de uso no comercial.** Puedes usar, copiar, adaptar y compartir el kit con atribución, sin venderlo ni cobrar por él. El detalle está en [LICENSE](LICENSE).
 

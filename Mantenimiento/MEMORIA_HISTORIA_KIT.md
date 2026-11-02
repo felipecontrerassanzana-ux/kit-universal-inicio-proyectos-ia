@@ -4,6 +4,12 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-11-02 · Versión 3.8.0, formato del CHANGELOG de los proyectos (MK-114)
+
+Felipe preguntó si el formato llegaba a los módulos, a los proyectos nuevos y a las adopciones. La IA había dejado el formato como propuesta (RK-59) para esperar; Felipe respondió que una mejora al kit debe llegar a los proyectos nuevos y a los antiguos, no quedarse en el kit. Se aplicó en la 3.8.0 y RK-59 pasó a cerradas. Lección para el mantenimiento: una mejora transversal se aplica donde llega a los proyectos, y no se deja como idea para esperar sin un fallo que lo justifique.
+
+Estado que dejó de ser vigente: versión 3.7.0; RK-59 abierta.
+
 ## 2026-11-02 · Versión 3.7.0, registros que crecen y CHANGELOG (MK-113)
 
 Felipe aprobó las dos propuestas que quedaban en conversación y preguntó si llegarían a los proyectos al adoptar. Para que lleguen, la división de registros se escribió como regla del núcleo (versión MENOR) y no solo como recomendación en un recurso, y `/kit-adoptar` la propone. El CHANGELOG del kit es propio del mantenimiento y no viaja a los proyectos.
