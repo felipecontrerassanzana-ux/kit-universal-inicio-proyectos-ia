@@ -60,6 +60,7 @@ Responsable humano: [RESPONSABLE HUMANO DEL PROYECTO].
 - Una sola memoria persistente por proyecto. El estado, las decisiones y los pendientes se escriben ahí, no en la memoria automática de la aplicación.
 - El estado se escribe en dos lugares: la línea de estado de este archivo y la memoria. La versión del kit, las versiones de entregables y los cortes van solo en la memoria.
 - La memoria empieza con un único estado vigente, breve, que se reemplaza en cada cambio; lo fechado pasa a su archivo de historia. En una intervención, los pendientes operativos van al plan, y el tamaño se revisa al cerrar cada unidad.
+- Un registro histórico (historia, decisiones, changelog, bitácora) no se resume ni se recorta. Si pasa de unos 60 KB, proponer dividirlo en un índice de una línea por entrada y tramos con el texto sin cambios; desde entonces se busca en él, no se lee entero.
 - Cada cambio se registra solo donde corresponde a su tipo: una decisión, en decisiones, en la memoria y en el documento afectado; la cobertura, solo al cerrar una fase o adoptar una versión.
 - El historial va en Git local, requisito del kit. Si falta, resolverlo en el momento, con autorización: sin Git instalado, ofrecer el instalador del kit o instalarlo la IA (en Windows, `winget install -e --id Git.Git`); sin repositorio, inicializarlo. Solo si el responsable lo posterga, anotarlo como pendiente y respaldar por hito o entrega.
 - Actualizar memoria, decisiones y documentos afectados después de un cambio material y antes de cambiar de hito o cerrar la sesión.

@@ -4,6 +4,12 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-11-02 · Versión 3.7.0, registros que crecen y CHANGELOG (MK-113)
+
+Felipe aprobó las dos propuestas que quedaban en conversación y preguntó si llegarían a los proyectos al adoptar. Para que lleguen, la división de registros se escribió como regla del núcleo (versión MENOR) y no solo como recomendación en un recurso, y `/kit-adoptar` la propone. El CHANGELOG del kit es propio del mantenimiento y no viaja a los proyectos.
+
+Estado que dejó de ser vigente: versión 3.6.1; RK-06 abierta; propuestas sin decidir sobre el CHANGELOG y los registros que crecen.
+
 ## 2026-11-02 · Versión 3.6.1, iniciador al día (MK-112)
 
 Felipe preguntó si el iniciador para el orquestador seguía teniendo sentido o debía pasar al manual o al README, y pidió hacer las mejoras sustanciales «porque es parte del motor». Se conservó como archivo, porque `/kit-iniciar` lo aplica e `instalar.py` lo usa para reconocer el kit, y se reescribió en pasos numerados sin quitar reglas. Al hacerlo apareció una contradicción del núcleo: cuatro documentos mandaban leer los componentes 01 a 08 «íntegros». Se corrigió en la 3.6.1. En la misma conversación se respondieron, sin escribir, dos preguntas sobre el CHANGELOG y los registros que crecen; quedan como propuestas en «qué sigue».
