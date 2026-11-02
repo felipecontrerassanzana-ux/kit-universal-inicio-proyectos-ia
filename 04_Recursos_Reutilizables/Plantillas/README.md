@@ -15,6 +15,7 @@ Copiar únicamente la ficha necesaria al lugar vigente del proyecto, después de
 10. [Implementación y aceptación](10_IMPLEMENTACION_Y_ACEPTACION.md).
 11. [AGENTS.md breve](11_AGENTS_BREVE.md): reglas del proyecto resumidas y línea de estado, para aplicaciones que las cargan en cada sesión.
 12. [Informe ejecutivo](12_INFORME_EJECUTIVO.md): estructura para un informe a quien no es técnico, con bloque de firma y variantes de cierre, avance y propuesta para decidir. Con Claude Code, `/kit-informe` la aplica.
+13. [CHANGELOG del proyecto](13_CHANGELOG.md): formato Keep a Changelog para contar qué cambió en cada versión o entrega, con las reglas para escribirlo.
 
 Las fichas 7–10 apoyan el módulo de evaluación de productos y soluciones; no son obligatorias para otros proyectos.
 

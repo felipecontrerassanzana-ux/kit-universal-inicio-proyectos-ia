@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-114 — versión 3.8.0: formato del CHANGELOG de los proyectos · 2026-11-02
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La 3.7.0 puso el CHANGELOG del kit en Keep a Changelog, pero los proyectos seguían sin formato: el bloque de reglas decía «actualizar changelog» sin decir cómo, y un proyecto nuevo o adoptado podía tener uno desordenado que la IA leería mal (RK-59) | Bloque de reglas; árbol del componente 03; Keep a Changelog 1.1.0 | Una mejora al kit que solo mejoraba el propio kit | Regla en el bloque de reglas, la plantilla breve y el componente 03; plantilla nueva 13; `/kit-iniciar` y el iniciador la usan; `/kit-adoptar` propone el formato para las entradas nuevas sin tocar lo escrito. Versión 3.8.0 | Bloque de reglas (05), plantilla 11, plantilla 13, componente 03, `kit-iniciar`, `kit-adoptar`, iniciador, README de plantillas, README, manual, módulo de migración y perfiles |
+
+Por indicación de Felipe, que señaló que una mejora debe llegar a los proyectos nuevos y a los antiguos, no quedarse en el kit. No se dejó opcional por tipo de proyecto: aplica a todo proyecto que lleve CHANGELOG, y uno sin versiones ni entregas no está obligado a tener uno. No comprobado: la plantilla ni la regla en un proyecto real.
+
 ## MK-113 — versión 3.7.0: registros que crecen en índice y tramos, y CHANGELOG según Keep a Changelog · 2026-11-02
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

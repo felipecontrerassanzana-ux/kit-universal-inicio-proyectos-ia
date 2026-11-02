@@ -68,6 +68,7 @@ Distingue hechos comprobados, declaraciones del responsable, inferencias, antece
 - Con la autorización, crea `AGENTS.md` con la plantilla breve [RUTA_DEL_KIT]/04_Recursos_Reutilizables/Plantillas/11_AGENTS_BREVE.md y completa su línea de estado. Si el proyecto se usa con Claude Code, agrega el `CLAUDE.md` de respaldo del perfil P-02 de [RUTA_DEL_KIT]/04_Recursos_Reutilizables/Adaptadores/PERFILES_DE_APLICACION.md, que solo importa `AGENTS.md`; si no sabes con qué aplicaciones se usa, pregunta. Los nombres de archivo son los del componente 03, sin sufijos.
 - Crea la memoria persistente con el componente 04: empieza con un estado vigente breve y la historia aparte. La versión del kit, los entregables y el corte van en ella; los demás documentos la enlazan.
 - No escribas en el proyecto la ruta del kit en este equipo: el kit se nombra sin ruta, como en la plantilla breve.
+- Si el proyecto va a tener versiones o entregas, su `CHANGELOG.md` se crea con la plantilla [RUTA_DEL_KIT]/04_Recursos_Reutilizables/Plantillas/13_CHANGELOG.md.
 - Inicializa Git cuando se autorice. Si el responsable lo posterga, anótalo como pendiente en la memoria.
 - Mantén un esquema único del proyecto y revísalo cuando crezcan o cambien contenidos, relaciones, alcance o hitos; la revisión puede mantener, ampliar, subdividir o combinar espacios, con fundamento, y actualiza árbol, índices y memoria dentro del alcance autorizado.
 - Después del diagnóstico, aplica las autorizaciones recibidas dentro de su alcance y registra memoria, decisiones, preguntas y roadmap.

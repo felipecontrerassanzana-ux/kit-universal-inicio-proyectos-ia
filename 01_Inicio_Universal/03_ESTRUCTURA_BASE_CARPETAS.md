@@ -61,7 +61,7 @@ proyecto/
 ├── INICIO_PROYECTO.md          (contenido, responsable y momento: 05, «Definición de INICIO_PROYECTO.md»)
 ├── README.md
 ├── ROADMAP.md
-├── CHANGELOG.md
+├── CHANGELOG.md                (si el proyecto tiene versiones o entregas: formato de la plantilla 13)
 ├── SECURITY.md
 ├── 00 Inicio IA/
 │   └── documentos de inicio del proyecto o referencia al núcleo del kit

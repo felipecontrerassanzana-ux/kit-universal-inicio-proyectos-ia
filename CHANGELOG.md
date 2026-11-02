@@ -10,6 +10,23 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 Nada por ahora.
 
+## [3.8.0] - 2026-11-02
+
+Por qué MENOR: se agrega una regla al núcleo y una plantilla.
+
+### Agregado
+
+- Formato del CHANGELOG de un proyecto: Keep a Changelog 1.1.0, con una entrada por versión o entrega, la más reciente primero, con fecha, agrupada por tipo y sin volcados de commits. Está en el bloque de reglas del componente 05, en la plantilla breve 11, en el árbol del componente 03 y en la plantilla nueva [13_CHANGELOG.md](04_Recursos_Reutilizables/Plantillas/13_CHANGELOG.md), con las reglas para escribirlo. `/kit-iniciar` y el iniciador la usan en un proyecto con versiones o entregas.
+- `/kit-adoptar` propone ese formato para las entradas nuevas de un proyecto que tiene otro, o que no tiene CHANGELOG y lo necesita.
+
+### Para adoptarla
+
+`/kit-adoptar` actualiza la línea del bloque de reglas y propone el formato como cambio aparte, que el responsable acepta o no. Lo ya escrito en el CHANGELOG del proyecto no se reescribe ni se borra. Un proyecto sin versiones ni entregas no está obligado a tener CHANGELOG.
+
+### Comprobación
+
+Enlaces sin rotos; pruebas de `instalar.py` sin fallos. No se observó en un proyecto real. Detalle en el [registro de mejoras, MK-114](Mantenimiento/Registro_mejoras/MK-111_y_siguientes.md#mk-114--versión-380-formato-del-changelog-de-los-proyectos--2026-11-02). Autoría: Claude, por indicación de Felipe.
+
 ## [3.7.0] - 2026-11-02
 
 Por qué MENOR: se agrega una regla al núcleo.

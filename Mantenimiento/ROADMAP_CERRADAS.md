@@ -4,6 +4,7 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-59 | Aplicada en MK-114 (3.8.0): el formato del CHANGELOG de un proyecto está en el núcleo, la plantilla 13 y los comandos de iniciar y adoptar. Se propuso primero como idea para esperar y Felipe señaló que una mejora debe llegar a los proyectos nuevos y a los antiguos |
 | RK-06 | Aplicada en MK-113 (3.7.0): el CHANGELOG sigue Keep a Changelog, con «Sin publicar» para las unidades sin versión; lo anterior a la 2.6.0 y las líneas de unidades, sin cambios, en `CHANGELOG_ANTERIOR.md` |
 | RK-45 | Aplicada en MK-111: el registro de mejoras es un índice de una línea por sección y el texto está en tramos en `Registro_mejoras/`; las cerradas del roadmap pasan a este archivo |
 | RK-58 | Aplicada en MK-110 (DK-035): el instalador bloquea si falta Git y no está marcado. Falta ver la ventana real sin Git |
