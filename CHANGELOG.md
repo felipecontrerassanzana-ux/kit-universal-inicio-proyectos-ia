@@ -1,5 +1,17 @@
 # Cambios del kit
 
+## 2026-11-02 — v3.6.1 — iniciador al día y lectura según el tamaño en todo el núcleo
+
+Por qué PARCHE. Según la regla de numeración de CONTRIBUTING, se corrige una contradicción entre reglas del núcleo sin agregar obligaciones: el iniciador, el componente 01, el README de `01_Inicio_Universal/` y el método general mandaban leer los componentes 01 a 08 «íntegros», y el bloque de reglas pide desde la 3.4.0 leer según el tamaño.
+
+Qué cambia. Los cuatro documentos remiten a la lectura según el tamaño. El iniciador se reescribe en pasos numerados para la IA y recoge lo que ya era regla en otros lugares: Git como requisito (3.6.0), la ubicación del kit en `.kit-universal/ruta.txt` (3.5.0), la carpeta de un solo proyecto (C-17), la plantilla breve de `AGENTS.md` y el `CLAUDE.md` de respaldo, y la memoria con estado vigente. Detalle en el [registro de mejoras, MK-112](Mantenimiento/Registro_mejoras/MK-111_y_siguientes.md#mk-112--versión-361-iniciador-al-día-y-lectura-según-el-tamaño-en-el-núcleo--2026-11-02).
+
+Qué se conserva. Todas las reglas del iniciador anterior, el nombre del archivo y su bloque para copiar, que `/kit-iniciar` sigue aplicando.
+
+Qué hace un proyecto que la adopta. Nada obligatorio: el iniciador solo se usa al empezar un proyecto, y el bloque de reglas no cambia.
+
+Cómo se comprobó y límites. Contraste regla por regla con el iniciador anterior y enlaces sin rotos. No se observó en un proyecto real: `/kit-iniciar` sigue sin uso (RK-07). Autoría: Claude, por indicación de Felipe.
+
 ## 2026-11-02 — MK-111 · registro de mejoras en índice y tramos, y roadmap solo con lo vigente, sin cambio metodológico
 
 Detalle en el [registro de mejoras, MK-111](Mantenimiento/Registro_mejoras/MK-111_y_siguientes.md#mk-111--registro-de-mejoras-en-índice-y-tramos-y-roadmap-solo-con-lo-vigente--2026-11-02).
