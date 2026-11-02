@@ -421,7 +421,7 @@ Falló o quedó sin hacer:
 - La IA contó mal los archivos del commit en dos mensajes (nueve, diez) y eran ocho.
 - Falta que Felipe revise y haga el commit, y que compruebe en una sesión nueva que `CLAUDE.md` carga los imports; la IA no pudo comprobarlo. La división de registros y el formato del CHANGELOG no se aplicaron, solo se ofrecieron.
 
-Cambios en el kit: ninguno por este caso. RK-56 se cerró con él.
+Cambios en el kit: ninguno por el comando. RK-56 se cerró con este caso. Añadido el 2026-11-02, misma sesión: MK-117 recoge el procedimiento de medición, y RK-60 anota la regla del CHANGELOG de la plantilla 11 que la IA tuvo que recortar.
 
 ## Aprendizajes que cruzan varios casos
 

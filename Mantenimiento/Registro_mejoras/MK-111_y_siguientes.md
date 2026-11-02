@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-117 — procedimiento para medir un comando en un proyecto real · 2026-11-02
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Al medir la adopción de la 3.10.0 en un proyecto real (C-22) no había un procedimiento escrito, y el informe de uso suma todas las sesiones de la máquina, con lo que es fácil medir mal | Regla 7 de `AHORRO_DE_CONTEXTO.md`: «medir antes de optimizar», sin decir cómo | RK-44 pedía formular qué se mide, con qué instrumento y en qué sesiones | Procedimiento en la regla 7: tres puntos de medición en la misma conversación, sin `/clear` y con el mismo modelo, cifra limpia de contexto y puntos de `/usage` como techo. Evidencia añadida a RK-44 y a RK-47 y RK-60 anotada, esperando un segundo caso. RK-56 se cerró con la medición. Sin cambio de versión | `AHORRO_DE_CONTEXTO.md`, roadmap, mejoras cerradas, casos |
+
+Por indicación de Felipe, que pidió dejar un último grupo de mejoras antes del cierre. No comprobado: el procedimiento repetido por otra persona o en otro proyecto.
+
 ## MK-116 — versión 3.10.0: el kit pide proponer por iniciativa y agrupar · 2026-11-02
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
