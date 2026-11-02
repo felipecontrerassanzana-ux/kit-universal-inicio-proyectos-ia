@@ -219,11 +219,12 @@ function Obtener-Pendientes {
 function Obtener-Bloqueos {
     <#
       Lo que impide instalar, cada cosa con su razón. La ventana deja el botón inactivo mientras haya algo aquí
-      y muestra estas frases. Git es requisito del kit, pero no bloquea: sin él se pueden instalar los comandos.
+      y muestra estas frases. Git es requisito del kit: si falta y no está marcado, bloquea.
     #>
     param([Parameter(Mandatory = $true)][object]$Equipo, [Parameter(Mandatory = $true)][object]$Seleccion, [object]$Apps = $null)
     $bloqueos = @()
     if ([int]$Equipo.fallos -gt 0) { $bloqueos += "Hay $($Equipo.fallos) problema(s) en el equipo que impiden instalar; el detalle está en las etiquetas de Equipo y en la pestaña Consola." }
+    if (-not $Equipo.git -and -not $Seleccion.instalarGit) { $bloqueos += "Git es requisito del kit y falta en este equipo: márcalo para instalarlo." }
     # El editor no cuenta como aplicación de IA.
     $conIA = @(@($Apps.aplicaciones) | Where-Object { $_.detectada }).Count -gt 0 -or @($Seleccion.instalarApps | Where-Object { $_ -ne "vscode" }).Count -gt 0
     if (-not $conIA) { $bloqueos += "Elige al menos una aplicación de IA: sin ella el kit no tiene con quién trabajar. OpenCode se instala a mano; después pulsa «Volver a revisar»." }

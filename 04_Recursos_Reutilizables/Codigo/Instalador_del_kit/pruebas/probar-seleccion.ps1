@@ -111,6 +111,15 @@ try {
         Exigir ((@(Obtener-Bloqueos -Equipo $equipo -Seleccion (Nueva-Seleccion -ComandosApps @("claude-code")) -Apps $apps)).Count -eq 0) "Sin Git ni otra cosa marcada, reinstalar comandos no debe bloquear"
     }
 
+    Probar-Caso "Git es obligatorio: sin Git y sin marcarlo bloquea; marcado o ya instalado, no" {
+        $sinGit = Nuevo-Equipo -Git $false
+        $apps = Nuevas-Apps @((Nueva-App "claude-code" "Claude Code" $true "al día" "los 9"))
+        $sin = Nueva-Seleccion -ComandosApps @("claude-code")
+        Exigir ((@(Obtener-Bloqueos -Equipo $sinGit -Seleccion $sin -Apps $apps) -join " ") -match "Git es requisito del kit") "Sin Git y sin marcarlo debía bloquear"
+        $con = Nueva-Seleccion -ComandosApps @("claude-code") -InstalarGit $true
+        Exigir (@(Obtener-Bloqueos -Equipo $sinGit -Seleccion $con -Apps $apps).Count -eq 0) "Con Git marcado no debía bloquear"
+    }
+
     Probar-Caso "core.quotepath: se propone si Git lo tiene mal y no si está bien" {
         $mal = Nuevo-Equipo -Quotepath ""
         $p = Nueva-Propuesta -Equipo $mal -Apps $appsVacias

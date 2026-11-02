@@ -1002,6 +1002,14 @@ Por indicación de Felipe, que preguntó si Python era un requisito y si hacía 
 
 Por indicación de Felipe: DK-024, que además fija Git y su hook siempre en el instalador y la herramienta del servicio remoto según la cuenta. Comprobación: enlaces locales.
 
+## MK-110 — Git obligatorio en el instalador y propuestas numeradas en `/kit-retomar` · 2026-11-02
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El instalador rotulaba Git como «requisito del kit» pero dejaba instalar sin él (RK-58); y el informe de `/kit-retomar` citaba códigos internos sin explicarlos y daba las propuestas sin numerar, de modo que Felipe no podía indicar cuáles estaban listas | DK-031 (Git es requisito); paso 6 de `/kit-retomar` | La conducta del instalador no seguía la regla; `/kit-retomar` no pedía describir los códigos ni numerar | DK-035: si falta Git y no está marcado, el instalador bloquea con una razón. `/kit-retomar` describe cada código que cita y numera las propuestas. Comandos reinstalados en Claude Code y en la carpeta que comparten OpenCode y Codex | `modulos/plan.ps1`, `pruebas/probar-seleccion.ps1`, guía del instalador, `kit-retomar/SKILL.md` |
+
+Por indicación de Felipe: «git es obligatorio» y «haz el cambio en retomar». Pruebas de selección 10/10 en PowerShell 7 y en Windows PowerShell 5.1 (con `-ExecutionPolicy Bypass`), PSScriptAnalyzer sin hallazgos, BOM conservado. No comprobado: la ventana real sin Git, ni el nuevo `/kit-retomar` en una sesión (se observa en la próxima).
+
 ## MK-109 — ventana del instalador siempre maximizada · 2026-10-27
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

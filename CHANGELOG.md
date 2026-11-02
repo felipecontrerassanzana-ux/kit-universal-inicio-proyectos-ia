@@ -1,5 +1,9 @@
 # Cambios del kit
 
+## 2026-11-02 — MK-110 · Git obligatorio en el instalador y propuestas numeradas en `/kit-retomar`, sin cambio metodológico
+
+Detalle en el [registro de mejoras, MK-110](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-110--git-obligatorio-en-el-instalador-y-propuestas-numeradas-en-kit-retomar--2026-11-02).
+
 ## 2026-10-27 — MK-109 · ventana del instalador siempre maximizada, sin cambio metodológico
 
 Detalle en el [registro de mejoras, MK-109](Mantenimiento/REGISTRO_MEJORAS_KIT.md#mk-109--ventana-del-instalador-siempre-maximizada--2026-10-27).
