@@ -4,6 +4,12 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-11-02 · Versión 3.6.1, iniciador al día (MK-112)
+
+Felipe preguntó si el iniciador para el orquestador seguía teniendo sentido o debía pasar al manual o al README, y pidió hacer las mejoras sustanciales «porque es parte del motor». Se conservó como archivo, porque `/kit-iniciar` lo aplica e `instalar.py` lo usa para reconocer el kit, y se reescribió en pasos numerados sin quitar reglas. Al hacerlo apareció una contradicción del núcleo: cuatro documentos mandaban leer los componentes 01 a 08 «íntegros». Se corrigió en la 3.6.1. En la misma conversación se respondieron, sin escribir, dos preguntas sobre el CHANGELOG y los registros que crecen; quedan como propuestas en «qué sigue».
+
+Estado que dejó de ser vigente: versión 3.6.0.
+
 ## 2026-11-02 · Registro de mejoras en índice y tramos (MK-111)
 
 Primera sesión con el `/kit-retomar` de MK-110: Felipe respondió por número a las siete propuestas (C-21). Pidió sacar de Claude Code la conversación de la adopción de Phoenix_OS para que no se retome y poder medir desde cero (RK-56); se movió a una carpeta temporal de la sesión, sin borrarla, advirtiendo que la adopción sigue en los archivos del proyecto y que las horas de ese proyecto dejan de contarse. Dejó para más adelante formular la medición que calibre los umbrales de RK-44. Subió a Opus 5.5 con `/model opus`, que cambia también el predeterminado, y se aplicó RK-45 en MK-111: el registro de mejoras es un índice y el texto está en tramos; las cerradas del roadmap, en su archivo.
