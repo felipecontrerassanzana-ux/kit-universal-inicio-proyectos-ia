@@ -4,6 +4,12 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-11-02 · Git obligatorio y `/kit-retomar` con propuestas numeradas (MK-110)
+
+Felipe respondió a la propuesta de `/kit-retomar`: la lectura de corrido del README por una persona ajena estaba lista; RK-48 funciona (el cierre termina y avisa que puede hacer `/clear`); la barra oscura quedó bien en Windows 11, que es el que usa; VS Code sin instalar y el instalador en un equipo limpio siguen sin probar. Descartó convertir el README a PDF en herramienta del kit (fue algo puntual). Pidió que los códigos como RK-56 se expliquen al citarlos y que las propuestas vayan numeradas, y decidió que Git es obligatorio (DK-035, RK-58). Phoenix_OS ya estaba adoptado, por lo que RK-56 necesita otro proyecto o una copia.
+
+Estado que dejó de ser vigente: «qué sigue» daba la lectura ajena, RK-58 y RK-48 como pendientes.
+
 ## 2026-10-27 · Captura del instalador, barra oscura y ventana maximizada (MK-107 a MK-109)
 
 Felipe preguntó si valía la pena una imagen del instalador en el README; se le recomendó una sola, en el inicio rápido, y aportó la captura (de un equipo ya preparado, aceptada así tras advertirlo). Se recortó la barra de título y se redujo a 1200 px (MK-107, solicitud 129). Después pidió la barra de título negra: se consultó la documentación de Microsoft (`DwmSetWindowAttribute`, desde Windows 11 compilación 22000) y se aplicó con falla silenciosa (MK-108, solicitud 130); lo vio en una ventana de prueba con PowerShell 7, y en Windows PowerShell 5.1 pasaron las pruebas de ventana y guías 8/8 que Felipe ejecutó porque el clasificador de permisos bloqueó dos veces el `-ExecutionPolicy Bypass` y no se evadió; abrió el instalador real y la vio bien. Por último, la ventana se abre siempre maximizada, opción elegida entre tres (MK-109, solicitud 131), vista por Felipe. La captura del README no se rehizo porque se recortó sin la barra. Sin decisión nueva ni cambio de versión.
