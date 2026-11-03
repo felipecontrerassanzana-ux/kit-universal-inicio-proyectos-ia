@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-131 — ubicación, lectura para retomar y verificación del cierre en código; evaluación de procesos · 2026-11-03 · RK-68
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| (1) Si un proyecto cambia de carpeta, la IA debía darse cuenta sola y nada se lo decía; solo avisaba el usuario. (2) `/kit-retomar` leía el estado, Git y los tamaños con varias consultas, y `/kit-cierre` verificaba el cierre a mano. (3) No había un análisis de qué procesos del kit son mecánicos | `/kit-retomar` y `/kit-cierre`; la lectura mecánica se pasa a código (MK-123, MK-125, MK-128) | Faltaba detectar el movimiento sin pedirlo, y llevar a código lo mecánico de abrir y cerrar una sesión | `Codigo/Herramientas_de_sesion/estado_proyecto.py` y las órdenes `ubicacion`, `retomar` y `cierre` de `sesion.py`: la identidad del proyecto es la huella de su primer commit y el equipo guarda sus carpetas en `~/.kit-universal/proyectos.json`, nunca dentro del proyecto; `MOVIDA` propone la orden de `mover_proyecto.py`. `/kit-retomar` y `/kit-cierre` las usan, con respaldo manual si no hay Python. 22 pruebas nuevas (53 en la carpeta). Borrador de evaluación de procesos; RK-68 cerrada y RK-76 a RK-78 anotadas. Sin cambio de versión | `Codigo/Herramientas_de_sesion/`, `skills/kit-retomar`, `kit-cierre`, `Codigo/Mover_proyecto/README.md`, `04_Recursos_Reutilizables/README.md`, `README.md`, `MANUAL_USUARIO.md`, `Mantenimiento/BORRADOR_EVALUACION_PROCESOS_MECANICOS.md`, roadmap |
+
+Por indicación de Felipe, que preguntó si el cambio de carpeta se detectaba solo y pidió evaluar qué otros procesos del kit podían ser código; desde esta sesión pidió que lo preguntado como opinión se ejecute y después se le dé la opinión. Comprobado: las 53 pruebas de la carpeta pasan; las 26 de `instalar.py` pasan y los comandos se reinstalaron; el flujo completo se ejecutó sobre una copia temporal de un proyecto real con Git (registrar, mover la carpeta, `MOVIDA` con la carpeta anterior, la orden sugerida de `mover_proyecto.py`, registrar, `IGUAL`) sin cambiar el original; con un proyecto real sin Git dio `SIN_IDENTIDAD`, y `retomar` se ejecutó con la orden del comando instalado sobre un proyecto real. **Lo que mostró el uso real:** uno de los seis proyectos reales no tiene Git, y sin Git no hay identidad con que seguirlo: el kit lo pide y la herramienta lo dice. No comprobado: una sesión real con `/kit-retomar` y `/kit-cierre`, que la IA ejecute y lea bien la salida, cuántos tokens ahorra, Windows PowerShell 5.1 y macOS o Linux.
+
 ## MK-130 — `mover_proyecto.py`: mover un proyecto de carpeta sin romper sus rutas · 2026-11-03 · RK-75
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

@@ -109,7 +109,7 @@ Actualizar el kit no cambia los proyectos ya iniciados: cada uno adopta la versi
 
 ### Retomar una sesión
 
-Al empezar cada sesión, la IA lee el estado vigente y lo compara con los archivos reales y con lo último guardado en Git. Después te informa en pocas líneas: estado, qué trabajo está habilitado y si encontró diferencias, y te propone cómo seguir. Si el proyecto está pausado, no lo retoma por su cuenta.
+Al empezar cada sesión, la IA lee el estado vigente y lo compara con los archivos reales y con lo último guardado en Git. Después te informa en pocas líneas: estado, qué trabajo está habilitado y si encontró diferencias, y te propone cómo seguir. La parte mecánica de esa lectura, incluida la comprobación de si cambiaste la carpeta del proyecto de lugar, la hace un programa del kit antes de que la IA lea nada. Si el proyecto está pausado, no lo retoma por su cuenta.
 
 ### Trabajar
 

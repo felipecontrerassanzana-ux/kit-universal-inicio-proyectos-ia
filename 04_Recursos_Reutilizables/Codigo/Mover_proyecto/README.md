@@ -23,6 +23,10 @@ Opciones:
 - `--forzar`: aplica aunque el proyecto tenga cambios sin guardar en Git. Sin ella, se niega, para que la diferencia que deja sea solo esta y se pueda revisar o deshacer con Git.
 - `--proyecto RUTA`: carpeta donde buscar, si no es ninguna de las dos.
 
+## Cómo se sabe que un proyecto se movió
+
+Sin que nadie lo diga: `/kit-retomar` ejecuta `sesion.py ubicacion` (ver [herramientas de sesión](../Herramientas_de_sesion/README.md)), que compara la carpeta actual con la que este equipo tenía registrada para ese proyecto, identificado por la huella de su primer commit de Git. Si la registrada ya no existe, el proyecto se movió: la IA lo dice con la carpeta anterior y la actual, simula esta herramienta y, con la autorización del usuario, la aplica. Si el usuario avisa («la cambié y está aquí») o el equipo no tenía registro, basta pasar las dos rutas a mano. Si el proyecto no tiene Git, no hay identidad y hay que decir la ruta anterior.
+
 ## Qué reescribe y qué no
 
 Reescribe la ruta antigua en sus cuatro formas: con `\`, con `/`, con `\\` (como en un JSON) y codificada en un enlace, sin distinguir mayúsculas y solo cuando va seguida de un separador, del cierre de una cadena o de un signo de puntuación. Una aparición seguida de un espacio y una palabra es **ambigua**, porque puede ser el nombre de otra carpeta (`...\Proyecto 2`): no se reescribe y se informa para revisarla a mano.
