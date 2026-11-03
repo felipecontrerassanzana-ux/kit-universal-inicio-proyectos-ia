@@ -4,6 +4,14 @@ Lo que fue vigente y dejó de serlo. No se reescribe: una corrección se añade 
 
 Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio mantenimiento. Todo lo que sigue estaba hasta ese día en la memoria persistente y se trasladó sin cambios, en el mismo orden; las entradas más recientes van primero.
 
+## 2026-11-03 · Cierre de la cuarta sesión
+
+Retomada con Sonnet 5.5 y sin encargo. Felipe indicó leer en solo lectura `docs/06-gobierno/PRUEBA_DIVISION_DECISIONES.md` de Web Tu Punto de Inicio: la división de decisiones en dos tramos no perdió contexto (6 de 6) y no ahorró contexto con 66 KB. Se anotó como C-23. Se leyó ia-local-piloto en solo lectura (registros de 58 a 190 KB, decisiones D-0NN que se sustituyen) y se dejó la prueba equivalente preparada en un borrador local, `BORRADOR_PRUEBA_DIVISION_IA_LOCAL_PILOTO.md` en la raíz, que Felipe pidió excluir de Git porque es para uso interno; se excluyó en `.git/info/exclude`, solo en este equipo.
+
+Se verificaron los tres hallazgos del aviso contra el kit y se aplicaron en MK-118, sin cambio de versión: dos líneas en la regla 8 (enlaces relativos en subcarpeta, cortes congelados) y la ruta `[RUTA_DEL_KIT]` fuera de la plantilla 11. RK-62 (umbral de 60 KB) y RK-63 (marcas en el índice) quedaron en el roadmap esperando la prueba de ia-local-piloto. Felipe autorizó con «haz los 3» aplicar, anotar e integrar la solicitud de revisión de `cierre-rk-56`.
+
+Estado que dejó de ser vigente: MK-117 «sin integrar»; «veintidós casos»; el pendiente de observar la división de registros en otra adopción, que pasó a ser la prueba de ia-local-piloto con RK-62 y RK-63.
+
 ## 2026-11-02 · Cierre de la tercera sesión
 
 Retomada tras `/clear` con Sonnet 5.5 y sin encargo; Felipe midió la adopción de la 3.10.0 en Phoenix_Subtitle_Workflow desde la ventana de ese proyecto, y aquí se contrastó en solo lectura. Antes de medir, Felipe reorganizó esa carpeta (era una subcarpeta de Phoenix_OS) y se comprobó con `git status` que quedaba igual. Cifras de la medición (C-22): contexto de 42,4k a 106,1k tras el análisis y a 128,6k tras escribir (+86,2k), sesión de 35 % a 44 %, 183 a 212 peticiones; `/usage` suma todas las sesiones de la máquina, así que sus puntos son un techo. Se verificó el resultado de la adopción (ocho archivos, sin rutas del equipo, imports de `CLAUDE.md`, `Iniciar_Phoenix.bat` borrado) y se corrigió el conteo de archivos del commit, que la IA dio como nueve y diez. Se ajustó con la documentación oficial de la extensión de Python el `settings.json` del proyecto, que fijaba el Python del sistema contra su propia regla; ese ajuste lo hizo la IA del proyecto con un texto redactado aquí.

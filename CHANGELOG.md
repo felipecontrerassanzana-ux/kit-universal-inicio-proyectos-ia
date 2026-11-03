@@ -12,6 +12,14 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 - Procedimiento para medir un comando en un proyecto real, en la regla 7 de `AHORRO_DE_CONTEXTO.md` ([MK-117](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
+### Cambiado
+
+- La regla 8 de `AHORRO_DE_CONTEXTO.md` dice qué pasa con los enlaces relativos cuando los tramos quedan en una subcarpeta y que un corte congelado no se toca ([MK-118](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Corregido
+
+- La plantilla breve 11 ya no escribe `[RUTA_DEL_KIT]` en la línea de ahorro de contexto, en línea con la regla de la 3.5.0 ([MK-118](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ## [3.10.0] - 2026-11-02
 
 Por qué MENOR: se agrega una regla al núcleo.

@@ -23,6 +23,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-20 | 2026-10-27 | Kit Universal, este repositorio | `/kit-redactar` | Verificación del manual: VS Code faltaba y dos documentos desfasados sobre los comandos |
 | C-21 | 2026-11-02 | Kit Universal, este repositorio | `/kit-retomar` con propuestas numeradas | Felipe respondió por número a las siete propuestas en un solo mensaje |
 | C-22 | 2026-11-02 | Phoenix_Subtitle_Workflow | `/kit-adoptar` con la 3.10.0, con medición | Adopción escrita con +86,2k tokens de contexto; RK-56 cerrada; el commit y la comprobación de la carga quedan de Felipe |
+| C-23 | 2026-11-02 | Web Tu Punto de Inicio | Adopción de la 3.10.0 con división de registros, y prueba de lectura | Dos registros divididos sin perder texto ni enlaces; 6 de 6 preguntas correctas sin ahorro de contexto; tres hallazgos aplicados en MK-118 |
 | C-18 | 2026-10-25 | ia-local-piloto | `@kit-adoptar` en OpenCode | Caso (b) bien clasificado y propuesta mínima; cortó el turno al anunciar una lectura, dejó marcadores y supuso una fecha |
 | C-15 | 2026-10-18 | limpieza-web-tecnoingenieria | Adopción de la 3.1.0 | Declarada en su memoria |
 | C-14 | 2026-10-17 | Web Tu Punto de Inicio | `/kit-adoptar` a la 3.0.0 | Adoptada, D-056 |
@@ -422,6 +423,27 @@ Falló o quedó sin hacer:
 - Falta que Felipe revise y haga el commit, y que compruebe en una sesión nueva que `CLAUDE.md` carga los imports; la IA no pudo comprobarlo. La división de registros y el formato del CHANGELOG no se aplicaron, solo se ofrecieron.
 
 Cambios en el kit: ninguno por el comando. RK-56 se cerró con este caso. Añadido el 2026-11-02, misma sesión: MK-117 recoge el procedimiento de medición, y RK-60 anota la regla del CHANGELOG de la plantilla 11 que la IA tuvo que recortar.
+
+## C-23 · Web Tu Punto de Inicio · adopción de la 3.10.0 con división de registros, y prueba de lectura
+
+Anotado el 2026-11-03 desde el documento `docs/06-gobierno/PRUEBA_DIVISION_DECISIONES.md` del proyecto, que Felipe indicó leer en solo lectura; no se vio la sesión. El proyecto adoptó la 3.10.0 el 2026-11-02 y dividió dos registros de más de 60 KB: la historia de la memoria (82 KB, en tres tramos) y el registro de decisiones (66 KB, en dos). El texto no cambió y no quedaron enlaces rotos.
+
+Prueba de lectura: Felipe la corrió el 2026-11-02 en conversaciones nuevas con Sonnet 5.5, sin `/kit-retomar` y sin pistas. Seis preguntas sobre decisiones que se sustituyen o amplían entre sí, cuatro desde el tema y dos desde la entrada antigua (una de ellas entre tramos); las seis respuestas citaron la decisión vigente y la que sustituía. El contexto de mensajes subió 30,8k tokens; leer los dos tramos enteros (unos 70 KB) costaría del orden de 20k, estimación sin medir. Felipe decidió mantener la división.
+
+Funcionó:
+
+- La división no perdió respuestas, ni de tema a decisión nueva ni de entrada antigua a la que la cambia.
+- La sesión declaró lo que no leyó (en la pregunta 5 y en la 6) en lugar de afirmarlo.
+
+Falló o quedó sin probar:
+
+- La sesión buscó por palabra en los tramos y no usó el índice; las marcas «sustituida por» no se probaron.
+- Con 66 KB, dividir no ahorró contexto frente a leer el archivo entero.
+- Los tramos en una subcarpeta obligaron a anteponer `../` a los enlaces relativos del texto, y la regla pedía no cambiar el texto.
+- Los cortes congelados con manifiestos de huellas no debían tocarse al ajustar enlaces, y la regla no lo decía.
+- Aviso anterior del proyecto, sin corregir en la 3.10.0: la plantilla breve 11 conservaba `[RUTA_DEL_KIT]` en la línea de ahorro de contexto.
+
+Cambios en el kit: MK-118 aplica los tres hallazgos, sin cambio de versión. RK-62 anota la revisión del umbral y RK-63 las marcas en el índice, con este caso como evidencia. La prueba equivalente con registros mayores está preparada para ia-local-piloto, sin hacer.
 
 ## Aprendizajes que cruzan varios casos
 

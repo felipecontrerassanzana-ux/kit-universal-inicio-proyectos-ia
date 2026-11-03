@@ -34,6 +34,8 @@ La causa es la longitud de la conversación: cada mensaje reenvía todo lo anter
    - El texto pasa a **tramos** de unos 40 KB, en una carpeta junto al índice, **sin cambiar una palabra**: ni resumir, ni corregir, ni reordenar. Cada tramo se nombra por su primera y última entrada; el más reciente, por la primera y `_y_siguientes`, y no se renombra después para no romper enlaces.
    - Las entradas nuevas van al tramo más reciente y a su línea del índice, en la misma pasada. Cuando ese tramo pasa de unos 40 KB, la entrada siguiente abre uno nuevo.
    - Se comprueba antes de dar la división por hecha: cada entrada original está, completa y una sola vez, en algún tramo; los enlaces que apuntaban a una entrada se ajustan a su tramo y ninguno queda roto. Se dice qué se comprobó.
+   - Si los tramos quedan en una subcarpeta, los enlaces relativos del propio texto necesitan un `../` más: es lo único que se ajusta, y se dice cuáles. «Sin cambiar una palabra» vale para el texto, no para esa ruta.
+   - Un corte congelado, con su manifiesto de huellas, no se toca al ajustar enlaces; se dice cuáles se dejaron.
    - Desde entonces se lee el índice y se busca la entrada en su tramo.
    Se observó con el registro de mejoras del propio kit (249 KB, dividido en un índice de 11 KB y seis tramos el 2026-11-02) y con la memoria de un proyecto que llegó a 188 KB.
 
