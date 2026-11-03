@@ -1,0 +1,130 @@
+"""Pruebas del verificador de proyecto con carpetas temporales sintéticas."""
+
+from __future__ import annotations
+
+import hashlib
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+import verificar_proyecto as vp  # noqa: E402
+
+ESTADO = "Estado: EN_EJECUCION desde 2026-01-01 · decisión D-001. Detalle en la memoria.\n"
+MEMORIA = "# Memoria\n\n## Estado vigente\n\nTodo en orden.\n\n## Historia\n\nAntes.\n"
+
+
+def escribir(raiz: Path, ruta: str, texto: str) -> None:
+    destino = raiz / ruta
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_text(texto, encoding="utf-8")
+
+
+def proyecto_sano(raiz: Path) -> None:
+    escribir(raiz, "AGENTS.md", ESTADO + "\nReglas.\n")
+    escribir(raiz, "CLAUDE.md", "@AGENTS.md\n")
+    escribir(raiz, "Documentos/MEMORIA_PERSISTENTE.md", MEMORIA)
+
+
+def categorias(hallazgos: list[vp.Hallazgo]) -> list[str]:
+    return sorted(f"{h.nivel}:{h.categoria}" for h in hallazgos)
+
+
+class PruebasVerificador(unittest.TestCase):
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.raiz = Path(self._tmp.name)
+        proyecto_sano(self.raiz)
+
+    def tearDown(self) -> None:
+        self._tmp.cleanup()
+
+    def test_proyecto_sano_no_da_hallazgos(self) -> None:
+        self.assertEqual(vp.verificar(self.raiz), [])
+
+    def test_sin_agents(self) -> None:
+        (self.raiz / "AGENTS.md").unlink()
+        self.assertEqual(categorias(vp.verificar(self.raiz)), ["ERROR:reglas"])
+
+    def test_sin_linea_de_estado(self) -> None:
+        escribir(self.raiz, "AGENTS.md", "# Reglas\n\nSolo reglas.\n")
+        self.assertEqual(categorias(vp.verificar(self.raiz)), ["ERROR:reglas"])
+
+    def test_linea_de_estado_con_encabezado_antes(self) -> None:
+        escribir(self.raiz, "AGENTS.md", "# Reglas\n\n" + ESTADO)
+        self.assertEqual(vp.verificar(self.raiz), [])
+
+    def test_agents_sobre_el_tope_de_codex(self) -> None:
+        escribir(self.raiz, "AGENTS.md", ESTADO + "x" * vp.TOPE_AGENTS)
+        self.assertEqual(categorias(vp.verificar(self.raiz)), ["ERROR:reglas"])
+
+    def test_claude_sin_importar_agents(self) -> None:
+        escribir(self.raiz, "CLAUDE.md", "Otras cosas.\n")
+        self.assertEqual(categorias(vp.verificar(self.raiz)), ["AVISO:reglas"])
+
+    def test_marcador_de_ruta_sin_resolver(self) -> None:
+        escribir(self.raiz, "AGENTS.md", ESTADO + "Detalle: [RUTA_DEL_KIT]/x.md\n")
+        hallazgos = vp.verificar(self.raiz)
+        self.assertEqual(categorias(hallazgos), ["ERROR:marcadores"])
+        self.assertIn("AGENTS.md:2", hallazgos[0].donde)
+
+    def test_memoria_ausente_y_sin_estado_vigente(self) -> None:
+        (self.raiz / "Documentos/MEMORIA_PERSISTENTE.md").unlink()
+        self.assertEqual(categorias(vp.verificar(self.raiz)), ["AVISO:memoria"])
+        escribir(self.raiz, "MEMORIA_PERSISTENTE.md", "# Memoria\n\nSin apartado.\n")
+        self.assertEqual(categorias(vp.verificar(self.raiz)), ["AVISO:memoria"])
+
+    def test_estado_vigente_demasiado_grande(self) -> None:
+        escribir(self.raiz, "Documentos/MEMORIA_PERSISTENTE.md",
+                 "## Estado vigente\n\n" + "linea\n" * 1000 + "\n## Historia\n\nAntes.\n")
+        self.assertEqual(categorias(vp.verificar(self.raiz)), ["AVISO:memoria"])
+
+    def test_estado_vigente_grande_pero_historia_fuera_del_apartado(self) -> None:
+        escribir(self.raiz, "Documentos/MEMORIA_PERSISTENTE.md",
+                 "## Estado vigente\n\nBreve.\n\n## Historia\n\n" + "linea\n" * 5000)
+        self.assertEqual(vp.verificar(self.raiz), [])
+
+    def test_registro_historico_grande(self) -> None:
+        escribir(self.raiz, "Documentos/MEMORIA_HISTORIA.md", "linea\n" * 12000)
+        hallazgos = vp.verificar(self.raiz)
+        self.assertEqual(categorias(hallazgos), ["AVISO:registros"])
+        self.assertIn("MEMORIA_HISTORIA.md", hallazgos[0].donde)
+
+    def test_secreto_se_informa_sin_mostrar_el_valor(self) -> None:
+        valor = "ghp_" + "a1B2c3D4" * 4 + "e5F6"
+        escribir(self.raiz, "notas.md", f"Mi token es {valor}\n")
+        hallazgos = vp.verificar(self.raiz)
+        self.assertEqual(categorias(hallazgos), ["ERROR:secretos"])
+        self.assertNotIn(valor, str(hallazgos[0]))
+        self.assertIn("notas.md:1", hallazgos[0].donde)
+
+    def test_contrasena_asignada_y_marcador_de_lugar(self) -> None:
+        escribir(self.raiz, "config.yaml", "password: " + "Tr0ub4dor" + "9xQ\n")
+        self.assertEqual(categorias(vp.verificar(self.raiz)), ["ERROR:secretos"])
+        escribir(self.raiz, "config.yaml", "password: <la guarda el gestor>\nclave: ver el gestor\n")
+        self.assertEqual(vp.verificar(self.raiz), [])
+
+    def test_enlace_roto_y_enlaces_validos(self) -> None:
+        escribir(self.raiz, "README.md", "[bien](AGENTS.md#reglas) [web](https://x.org) [roto](no_existe.md)\n")
+        hallazgos = vp.verificar(self.raiz)
+        self.assertEqual(categorias(hallazgos), ["ERROR:enlaces"])
+        self.assertIn("README.md:1", hallazgos[0].donde)
+
+    def test_bloques_de_codigo_y_carpetas_excluidas_se_ignoran(self) -> None:
+        escribir(self.raiz, "README.md", "```\n[roto](no.md)\n```\n")
+        escribir(self.raiz, "node_modules/x/LEEME.md", "[roto](no.md)\npassword: Tr0ub4dor9xQ\n")
+        self.assertEqual(vp.verificar(self.raiz), [])
+
+    def test_solo_lee_no_escribe_nada(self) -> None:
+        def huellas() -> dict[str, str]:
+            return {p.relative_to(self.raiz).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                    for p in self.raiz.rglob("*") if p.is_file()}
+        antes = huellas()
+        vp.verificar(self.raiz)
+        self.assertEqual(huellas(), antes)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -2,6 +2,12 @@
 
 Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). La entrada más reciente va primero.
 
+## 2026-11-03 · Estándares abiertos, proyectos parecidos y verificador de proyecto
+
+Felipe preguntó si el kit podía volverse software o un harness conectado y si algo así ya existía. Se investigó con búsquedas y subagentes que leyeron las especificaciones oficiales (`AGENTS.md`, Agent Skills, Claude Code, Codex, OpenCode) y seis proyectos parecidos con su licencia. Hallazgos principales: el instalador ya resuelve la portabilidad de los comandos entre aplicaciones; queda por verificar si Codex invoca solos los comandos (RK-66); ningún proyecto parecido reúne decisiones con motivo, pausa formal y módulos para proyectos que no son de software, lo que no prueba que no exista. Felipe pidió pasar a código lo que no necesita a la IA y tomar ideas según la licencia: se escribió el verificador de proyecto (MK-123), se guardó la investigación en un borrador y se anotaron RK-66 a RK-73. Corrección de lo dicho en la sesión: ai-memory no es un proyecto chico (15.000 estrellas).
+
+Estado que dejó de ser vigente: «Nada sin publicar».
+
 ## 2026-11-03 · Versión 3.10.1 y documentación para personas
 
 Con «haz todo» sobre cinco propuestas de documentación que leen personas: el README dice quién lee cada parte del kit, el manual suma «por dónde empezar», la división de registros y lo que revisa `/kit-adoptar`, y el comprobador verifica los comandos (MK-121; no se recortó el README, porque sus diagramas no están en el manual). Felipe leyó los documentos y los aprobó: se integraron las solicitudes #145 y #146. Con «autorizo las ramas y publica» se borraron las ramas integradas de la sesión y se publicó la 3.10.1 (MK-122), PATCH y no MENOR porque lo acumulado no agrega una regla al núcleo; el número queda a corrección de Felipe.
