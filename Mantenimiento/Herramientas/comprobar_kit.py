@@ -16,6 +16,9 @@ Comprobaciones:
               carpeta
   comandos    el README y el manual solo nombran comandos que existen, y cada
               comando existente aparece en los dos
+  skills      cada comando cumple lo que la especificación Agent Skills pide de
+              un SKILL.md: name igual a su carpeta y bien formado, description
+              de 1 a 1024 caracteres y menos de 500 líneas
 
 Sale con 0 si no hay problemas y con 1 si encuentra alguno.
 """
@@ -39,6 +42,7 @@ VERSION_README_PIE = re.compile(r"\*\*Versión (\d+\.\d+\.\d+), del")
 COMANDO = re.compile(r"(?<![\w/])[/@](kit-[a-z]+)\b")
 COMANDOS_CARPETA = "04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills"
 DOCUMENTOS_DE_COMANDOS = ("README.md", "MANUAL_USUARIO.md")
+NOMBRE_DE_SKILL = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
 # Índices de registros divididos: archivo índice y carpeta de sus tramos.
 INDICES = (
@@ -181,10 +185,42 @@ def comprobar_comandos(raiz: Path) -> list[str]:
     return problemas
 
 
+def comprobar_skills(raiz: Path) -> list[str]:
+    """Cada comando cumple lo que la especificación Agent Skills pide de un SKILL.md."""
+    carpeta = raiz / COMANDOS_CARPETA
+    if not carpeta.is_dir():
+        return []
+    problemas = []
+    for skill in sorted(p for p in carpeta.iterdir() if (p / "SKILL.md").is_file()):
+        texto = (skill / "SKILL.md").read_text(encoding="utf-8")
+        donde = f"skills: {skill.name}/SKILL.md"
+        cabecera = re.match(r"---\n(.*?)\n---\n", texto, re.DOTALL)
+        campos = {}
+        if cabecera:
+            for linea in cabecera.group(1).split("\n"):
+                clave, separador, valor = linea.partition(":")
+                if separador and not linea.startswith((" ", "\t")):
+                    campos[clave.strip()] = valor.strip().strip("\"'")
+        else:
+            problemas.append(f"{donde} no empieza con un encabezado entre «---»")
+        nombre = campos.get("name", "")
+        if nombre != skill.name:
+            problemas.append(f"{donde}: name es «{nombre}» y debe coincidir con la carpeta «{skill.name}»")
+        if not NOMBRE_DE_SKILL.match(nombre) or len(nombre) > 64:
+            problemas.append(f"{donde}: name «{nombre}» no cumple a-z, 0-9 y guiones, sin guion al borde ni doble, de hasta 64 caracteres")
+        descripcion = campos.get("description", "")
+        if not 1 <= len(descripcion) <= 1024:
+            problemas.append(f"{donde}: description tiene {len(descripcion)} caracteres y debe tener entre 1 y 1024")
+        lineas = texto.count("\n") + 1
+        if lineas >= 500:
+            problemas.append(f"{donde} tiene {lineas} líneas y la especificación recomienda menos de 500")
+    return problemas
+
+
 def comprobar(raiz: Path) -> list[str]:
     return (comprobar_enlaces(raiz) + comprobar_version(raiz)
             + comprobar_marcadores(raiz) + comprobar_indices(raiz)
-            + comprobar_comandos(raiz))
+            + comprobar_comandos(raiz) + comprobar_skills(raiz))
 
 
 def main() -> int:

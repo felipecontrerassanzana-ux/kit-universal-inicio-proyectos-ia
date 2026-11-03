@@ -2,6 +2,16 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-124 — comandos en Codex, comprobación contra Agent Skills y corrección de RK-66 · 2026-11-03
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| (1) El README y el manual solo decían cómo se escriben los comandos en Claude Code y OpenCode, no en Codex. (2) Nada comprobaba que los comandos cumplieran la especificación Agent Skills. (3) RK-66 afirmaba que el instalador no apagaba la invocación implícita en Codex | `AGENTS.md`: consultar la documentación oficial vigente antes de escribir lo que depende de una aplicación | El instalador ya apagaba esa invocación (`OPENAI_YAML`, con una prueba); la brecha real era la documentación para personas y la falta de una comprobación contra la especificación | README, manual y guía de comandos dicen que en Codex se escriben con `$` o se eligen con `/skills`, según su documentación y sin observar. El comprobador de coherencia suma `comprobar_skills` con cuatro pruebas (17 en total). RK-66 descartada y RK-67 aplicada, ambas en las cerradas | `README.md`, `MANUAL_USUARIO.md`, `Comandos_del_kit/README.md`, `CONTRIBUTING.md`, `comprobar_kit.py` y su prueba, roadmap, borrador |
+
+Por indicación de Felipe («integra y continúa con el desarrollo»). Comprobado: la documentación literal de Codex (cuatro páginas oficiales leídas por un subagente) confirma la ruta `<skill>/agents/openai.yaml`, el campo `policy.allow_implicit_invocation` con valor por defecto verdadero y que con `false` la invocación explícita con `$` sigue funcionando; el instalador escribe ese archivo con esa política y una prueba lo cubre (se vio instalando en una carpeta temporal); las 17 pruebas del comprobador pasan y el comprobador da 0 problemas, así que los diez comandos cumplen la especificación. No comprobado: nada de esto se observó en Codex; de la configuración de skills de Codex solo se leyó una parte, y `/skills` con la política en `false` no consta en su documentación.
+
+**Corrección de MK-123, 2026-11-03.** Su texto y el resumen de la sesión daban por hallazgo (RK-66) que el instalador no apagaba la invocación implícita en Codex. Era falso: lo hace desde antes. Se debió a que la búsqueda en `instalar.py` no incluyó `openai.yaml`.
+
 ## MK-123 — verificador de proyecto y borrador de investigación sobre estándares y proyectos parecidos · 2026-11-03
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

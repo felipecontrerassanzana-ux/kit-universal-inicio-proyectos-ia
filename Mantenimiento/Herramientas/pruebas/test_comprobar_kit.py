@@ -125,6 +125,37 @@ class PruebasVersionMarcadoresIndices(unittest.TestCase):
         self.assertEqual(len(problemas), 1)
         self.assertIn("MANUAL_USUARIO.md no menciona", problemas[0])
 
+    def _skill(self, carpeta: str, cabecera: str, cuerpo: str = "texto\n") -> None:
+        base = "04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills"
+        escribir(self.raiz, f"{base}/{carpeta}/SKILL.md", f"---\n{cabecera}\n---\n{cuerpo}")
+
+    def test_skill_valida(self) -> None:
+        self._skill("kit-uno", 'name: kit-uno\ndescription: "Hace algo útil."\nargument-hint: "[x]"')
+        self.assertEqual(ck.comprobar_skills(self.raiz), [])
+
+    def test_skill_con_nombre_distinto_a_su_carpeta_o_mal_formado(self) -> None:
+        self._skill("kit-uno", "name: kit-dos\ndescription: Algo.")
+        self.assertEqual(len(ck.comprobar_skills(self.raiz)), 1)
+        self._skill("Kit_Uno", "name: Kit_Uno\ndescription: Algo.")
+        problemas = ck.comprobar_skills(self.raiz)
+        self.assertEqual(len(problemas), 2)  # el primero sigue mal; el segundo coincide con su carpeta pero no cumple a-z
+        self.assertTrue(any("Kit_Uno" in x and "a-z" in x for x in problemas))
+
+    def test_skill_sin_descripcion_o_con_descripcion_demasiado_larga(self) -> None:
+        self._skill("kit-uno", "name: kit-uno")
+        self.assertEqual(len(ck.comprobar_skills(self.raiz)), 1)
+        self._skill("kit-uno", "name: kit-uno\ndescription: " + "a" * 1025)
+        self.assertEqual(len(ck.comprobar_skills(self.raiz)), 1)
+
+    def test_skill_demasiado_larga_o_sin_encabezado(self) -> None:
+        self._skill("kit-uno", "name: kit-uno\ndescription: Algo.", "línea\n" * 500)
+        self.assertEqual(len(ck.comprobar_skills(self.raiz)), 1)
+        base = "04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills"
+        escribir(self.raiz, f"{base}/kit-uno/SKILL.md", "sin encabezado\n")
+        problemas = ck.comprobar_skills(self.raiz)
+        self.assertEqual(len(problemas), 4)  # sin encabezado, name vacío distinto de la carpeta, name mal formado y sin descripción
+        self.assertTrue(any("encabezado" in x for x in problemas))
+
 
 if __name__ == "__main__":
     unittest.main()
