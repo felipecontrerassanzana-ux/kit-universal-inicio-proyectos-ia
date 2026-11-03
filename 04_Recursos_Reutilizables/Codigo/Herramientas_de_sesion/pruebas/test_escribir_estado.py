@@ -171,6 +171,26 @@ class Estado(Base):
             self.assertEqual(sesion.main(["estado", str(self.raiz / "no.md"), "--proyecto", str(self.raiz)]), 2)
 
 
+class CierreRepetido(Estado):
+    def test_repetir_el_mismo_estado_no_duplica_la_historia(self) -> None:
+        self.memoria()
+        self.escribir("Documentos/MEMORIA_HISTORIA.md", "# Historia\n\n## 2026-11-02 · B\n\nb\n")
+        ee.reemplazar_estado(self.raiz, self.nuevo, "Cierre", HOY)
+        memoria, historia = self.leer("Documentos/MEMORIA_PERSISTENTE.md"), self.leer("Documentos/MEMORIA_HISTORIA.md")
+        informe = ee.reemplazar_estado(self.raiz, self.nuevo, "Cierre", HOY)
+        self.assertEqual(self.leer("Documentos/MEMORIA_PERSISTENTE.md"), memoria)
+        self.assertEqual(self.leer("Documentos/MEMORIA_HISTORIA.md"), historia)
+        self.assertIn("ya es este", informe[0])
+
+    def test_un_estado_distinto_el_mismo_dia_si_pasa_a_la_historia(self) -> None:
+        self.memoria()
+        self.escribir("Documentos/MEMORIA_HISTORIA.md", "# Historia\n\n## 2026-11-02 · B\n\nb\n")
+        ee.reemplazar_estado(self.raiz, self.nuevo, "Cierre", HOY)
+        self.nuevo.write_text("## Estado vigente — 2026-11-04\n\nOtro estado.\n", encoding="utf-8")
+        ee.reemplazar_estado(self.raiz, self.nuevo, "Segundo cierre", HOY)
+        self.assertEqual(self.leer("Documentos/MEMORIA_HISTORIA.md").count("Todo nuevo."), 1)
+
+
 class Bloqueo(Base):
     def test_copia_si_no_existe_y_no_repite(self) -> None:
         ee.colocar_bloqueo(self.raiz)

@@ -96,6 +96,15 @@ def limpiar(texto: str) -> str:
     return una_linea.replace("|", "\\|")
 
 
+def ya_registrada(archivo: Path, texto: str, ahora: datetime) -> bool:
+    """Si la bitácora ya tiene hoy una línea con este mismo texto (un cierre repetido no la duplica)."""
+    if not archivo.exists():
+        return False
+    final = f" | {limpiar(texto)} |"
+    inicio = f"| {ahora:%Y-%m-%d} |"
+    return any(l.startswith(inicio) and l.rstrip().endswith(final) for l in archivo.read_text(encoding="utf-8").splitlines())
+
+
 def agregar(archivo: Path, texto: str, ahora: datetime, simular: bool = False) -> str:
     """Agrega la línea de esta sesión y devuelve la línea escrita."""
     texto = limpiar(texto)
@@ -200,7 +209,11 @@ def main(argumentos: list[str] | None = None) -> int:
         if not raiz.is_dir():
             raise ErrorDeUso(f"{raiz} no es una carpeta")
         archivo = ubicar_bitacora(raiz)
-        linea = agregar(archivo, args.texto, datetime.now(), args.simular)
+        ahora = datetime.now()
+        if ya_registrada(archivo, args.texto, ahora):
+            print(f"La bitácora ya tiene hoy una línea con ese texto en {archivo.relative_to(raiz).as_posix()}; no se agregó otra.")
+            return 0
+        linea = agregar(archivo, args.texto, ahora, args.simular)
     except ErrorDeUso as error:
         print(f"Error: {error}", file=sys.stderr)
         return 2

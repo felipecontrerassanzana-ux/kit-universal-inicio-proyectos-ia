@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-138 — Un cierre repetido no duplica la historia ni la bitácora · 2026-11-03
 - MK-137 — Marca de cierre en curso: un cierre interrumpido se ve al retomar · 2026-11-03
 - MK-136 — Detector de repeticiones en el comprobador del kit · 2026-11-03 · RK-83
 - MK-135 — Menos lectura y sin reglas repetidas: arranque único, bloque de reglas completo, comandos que leen por secciones, comparador de reglas y consumo al cerrar · 2026-11-03 · RK-86

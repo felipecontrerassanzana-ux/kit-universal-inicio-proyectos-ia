@@ -13,6 +13,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 - Marca de cierre en curso: `sesion.py cierre --iniciar`, y `retomar` avisa de un cierre interrumpido (MK-137) ([MK-137](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Detector de repeticiones en el comprobador del kit (`--repeticiones`), como aviso (MK-136) ([MK-136](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
+### Corregido
+
+- Repetir el cierre ya no duplica la historia ni la bitácora (MK-138) ([MK-138](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ## [3.11.0] - 2026-11-03
 
 Por qué MENOR: el bloque de reglas del componente 05 queda completo y sin secciones que lo repitan, y el arranque de un proyecto queda en un solo lugar, el iniciador, con una lectura más corta.

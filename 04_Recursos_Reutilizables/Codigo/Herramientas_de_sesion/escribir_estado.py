@@ -184,6 +184,8 @@ def reemplazar_estado(raiz: Path, nuevo: Path, titulo: str | None, hoy: date, hi
     i, j = limites
     anterior = "\n".join(lineas[i:j]).strip("\n")
     cuerpo_anterior = "\n".join(lineas[i + 1:j]).strip("\n")
+    if [l.rstrip() for l in anterior.split("\n")] == [l.rstrip() for l in nuevo_texto.split("\n")]:
+        return [f"Memoria: `{memoria.relative_to(raiz).as_posix()}`: el estado vigente ya es este; no se escribió nada (un cierre repetido no duplica la historia)."]
     fecha_anterior = FECHA.search(lineas[i])
     titulo = titulo or f"Estado vigente anterior{' (' + fecha_anterior.group(0) + ')' if fecha_anterior else ''}"
     cuerpo_movido = cuerpo_anterior

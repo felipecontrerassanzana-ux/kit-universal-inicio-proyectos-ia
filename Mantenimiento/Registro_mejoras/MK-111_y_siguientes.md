@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-138 — Un cierre repetido no duplica la historia ni la bitácora · 2026-11-03
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Al probar MK-137 se comprobó que ejecutar dos veces `sesion.py estado` dejaba el mismo estado dos veces en la historia, y dos veces `sesion.py bitacora` dejaba dos líneas idénticas. Un cierre repetido por error, o reanudado tras una interrupción, no puede duplicar nada. | Ninguna regla del núcleo cambia; cambian las herramientas de sesión y el comando `/kit-cierre`. | Las órdenes de escritura del cierre no eran idempotentes: repetirlas escribía de nuevo. | `estado` reconoce que el estado nuevo es idéntico al vigente (sin contar espacios al final de línea) y no escribe nada; un estado distinto el mismo día sí pasa a la historia. `bitacora` no agrega una línea cuyo texto ya esté hoy en la bitácora; un texto distinto sí se agrega. `/kit-cierre` dice que repetirlo es seguro y que, ante un cierre interrumpido, se ejecuta primero `sesion.py cierre` sin `--iniciar` y se hace solo lo que dice que falta. Comandos reinstalados para Claude Code. | `04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/escribir_estado.py`, `sesion.py`, `README.md`, `pruebas/test_escribir_estado.py`, `pruebas/test_sesion.py`; comando `kit-cierre` |
+
+Probado: 95 pruebas de las herramientas de sesión, 26 del instalador y el comprobador en 0 problemas; además se reprodujo el fallo en un proyecto sintético y se comprobó que desaparece. No observado: un cierre repetido en una sesión real, ni la reinstalación en Codex y OpenCode.
+
 ## MK-137 — Marca de cierre en curso: un cierre interrumpido se ve al retomar · 2026-11-03
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
