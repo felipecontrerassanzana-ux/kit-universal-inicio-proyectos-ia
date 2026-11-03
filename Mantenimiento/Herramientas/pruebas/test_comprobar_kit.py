@@ -1,0 +1,110 @@
+"""Pruebas del comprobador de coherencia con repositorios del kit sintéticos."""
+
+from __future__ import annotations
+
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+import comprobar_kit as ck  # noqa: E402
+
+
+def escribir(raiz: Path, ruta: str, texto: str) -> None:
+    destino = raiz / ruta
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_text(texto, encoding="utf-8")
+
+
+def kit_minimo(raiz: Path) -> None:
+    escribir(raiz, "README.md", "**Versión metodológica: 1.2.3 · fecha**\n\n- **Versión 1.2.3, del 2026-01-01.**\n")
+    escribir(raiz, "CHANGELOG.md", "# Cambios\n\n## [Sin publicar]\n\n## [1.2.3] - 2026-01-01\n")
+    escribir(raiz, "04_Recursos_Reutilizables/Plantillas/11_X.md", "Metodología sin ruta.\n")
+
+
+class PruebasEnlaces(unittest.TestCase):
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.raiz = Path(self._tmp.name)
+        kit_minimo(self.raiz)
+
+    def tearDown(self) -> None:
+        self._tmp.cleanup()
+
+    def test_kit_coherente_no_da_problemas(self) -> None:
+        escribir(self.raiz, "a.md", "# Título\n\nVer [b](b.md#sección-uno) y [ancla](#título).\n")
+        escribir(self.raiz, "b.md", "## Sección uno\n")
+        self.assertEqual(ck.comprobar(self.raiz), [])
+
+    def test_enlace_a_archivo_inexistente(self) -> None:
+        escribir(self.raiz, "a.md", "[roto](no_existe.md)\n")
+        problemas = ck.comprobar_enlaces(self.raiz)
+        self.assertEqual(len(problemas), 1)
+        self.assertIn("a.md:1", problemas[0])
+
+    def test_ancla_inexistente(self) -> None:
+        escribir(self.raiz, "a.md", "[x](b.md#no-hay)\n")
+        escribir(self.raiz, "b.md", "## Hay\n")
+        self.assertEqual(len(ck.comprobar_enlaces(self.raiz)), 1)
+
+    def test_ancla_de_encabezado_con_codigo_en_linea(self) -> None:
+        escribir(self.raiz, "a.md", "[x](b.md#mk-092--clear-equivale--2026)\n")
+        escribir(self.raiz, "b.md", "## MK-092 — `/clear` equivale — 2026\n")
+        self.assertEqual(ck.comprobar_enlaces(self.raiz), [])
+
+    def test_encabezados_repetidos_numeran_sus_anclas(self) -> None:
+        escribir(self.raiz, "a.md", "[x](b.md#igual-1)\n")
+        escribir(self.raiz, "b.md", "## Igual\n\n## Igual\n")
+        self.assertEqual(ck.comprobar_enlaces(self.raiz), [])
+
+    def test_enlaces_externos_y_bloques_de_codigo_se_ignoran(self) -> None:
+        escribir(self.raiz, "a.md", "[web](https://ejemplo.org/x)\n\n```\n[roto](no.md)\n```\n\n`[roto](no.md)`\n")
+        self.assertEqual(ck.comprobar_enlaces(self.raiz), [])
+
+    def test_enlace_a_carpeta_existente(self) -> None:
+        escribir(self.raiz, "a.md", "[c](carpeta/)\n")
+        (self.raiz / "carpeta").mkdir()
+        self.assertEqual(ck.comprobar_enlaces(self.raiz), [])
+
+
+class PruebasVersionMarcadoresIndices(unittest.TestCase):
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.raiz = Path(self._tmp.name)
+        kit_minimo(self.raiz)
+
+    def tearDown(self) -> None:
+        self._tmp.cleanup()
+
+    def test_version_desconciliada_en_las_dos_menciones(self) -> None:
+        escribir(self.raiz, "README.md", "**Versión metodológica: 1.2.2 · f**\n\n- **Versión 1.2.1, del 2026-01-01.**\n")
+        problemas = ck.comprobar_version(self.raiz)
+        self.assertEqual(len(problemas), 2)
+        self.assertIn("1.2.2", problemas[0])
+
+    def test_marcador_de_ruta_en_plantilla(self) -> None:
+        escribir(self.raiz, "04_Recursos_Reutilizables/Plantillas/11_X.md", "uno\nDetalle: [RUTA_DEL_KIT]/x.md\n")
+        problemas = ck.comprobar_marcadores(self.raiz)
+        self.assertEqual(len(problemas), 1)
+        self.assertIn("11_X.md:2", problemas[0])
+
+    def test_tramo_sin_enlazar_desde_el_indice(self) -> None:
+        escribir(self.raiz, "Mantenimiento/MEMORIA_HISTORIA_KIT.md", "[t1](Historia_memoria/t1.md)\n")
+        escribir(self.raiz, "Mantenimiento/Historia_memoria/t1.md", "## a\n")
+        escribir(self.raiz, "Mantenimiento/Historia_memoria/t2.md", "## b\n")
+        problemas = ck.comprobar_indices(self.raiz)
+        self.assertEqual(len(problemas), 1)
+        self.assertIn("t2.md", problemas[0])
+
+    def test_indices_completos(self) -> None:
+        escribir(self.raiz, "Mantenimiento/MEMORIA_HISTORIA_KIT.md",
+                 "[t1](Historia_memoria/t1.md)\n[t2](Historia_memoria/t2.md)\n")
+        escribir(self.raiz, "Mantenimiento/Historia_memoria/t1.md", "## a\n")
+        escribir(self.raiz, "Mantenimiento/Historia_memoria/t2.md", "## b\n")
+        self.assertEqual(ck.comprobar_indices(self.raiz), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

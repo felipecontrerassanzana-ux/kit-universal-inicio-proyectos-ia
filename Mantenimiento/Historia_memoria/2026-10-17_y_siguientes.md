@@ -1,0 +1,287 @@
+# Historia de la memoria del mantenimiento del kit — desde 2026-10-17
+
+Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). La entrada más reciente va primero.
+
+## 2026-11-03 · Cierre de la cuarta sesión
+
+Retomada con Sonnet 5.5 y sin encargo. Felipe indicó leer en solo lectura `docs/06-gobierno/PRUEBA_DIVISION_DECISIONES.md` de Web Tu Punto de Inicio: la división de decisiones en dos tramos no perdió contexto (6 de 6) y no ahorró contexto con 66 KB. Se anotó como C-23. Se leyó ia-local-piloto en solo lectura (registros de 58 a 190 KB, decisiones D-0NN que se sustituyen) y se dejó la prueba equivalente preparada en un borrador local, `BORRADOR_PRUEBA_DIVISION_IA_LOCAL_PILOTO.md` en la raíz, que Felipe pidió excluir de Git porque es para uso interno; se excluyó en `.git/info/exclude`, solo en este equipo.
+
+Se verificaron los tres hallazgos del aviso contra el kit y se aplicaron en MK-118, sin cambio de versión: dos líneas en la regla 8 (enlaces relativos en subcarpeta, cortes congelados) y la ruta `[RUTA_DEL_KIT]` fuera de la plantilla 11. RK-62 (umbral de 60 KB) y RK-63 (marcas en el índice) quedaron en el roadmap esperando la prueba de ia-local-piloto. Felipe autorizó con «haz los 3» aplicar, anotar e integrar la solicitud de revisión de `cierre-rk-56`.
+
+Después, con «hazlos» sobre cinco mejoras que propuse (MK-119, rama `mejoras-coherencia-2026-11-03`): la historia del kit se dividió en índice y dos tramos de 34 KB, porque el kit no cumplía su propia regla 8; se escribió el comprobador de coherencia con 11 pruebas y se corrigieron dos falsos positivos de su primera versión; se armó el banco de pruebas con un proyecto ficticio para los cuatro comandos sin observar; `/kit-adoptar` busca marcadores sin resolver; y se quitó de la memoria una afirmación sobre el estado de una rama, que `CONTRIBUTING.md` prohíbe. Quedó pendiente el «integra» de Felipe para esa rama.
+
+Estado que dejó de ser vigente: MK-117 «sin integrar»; «veintidós casos»; el pendiente de observar la división de registros en otra adopción, que pasó a ser la prueba de ia-local-piloto con RK-62 y RK-63.
+
+## 2026-11-02 · Cierre de la tercera sesión
+
+Retomada tras `/clear` con Sonnet 5.5 y sin encargo; Felipe midió la adopción de la 3.10.0 en Phoenix_Subtitle_Workflow desde la ventana de ese proyecto, y aquí se contrastó en solo lectura. Antes de medir, Felipe reorganizó esa carpeta (era una subcarpeta de Phoenix_OS) y se comprobó con `git status` que quedaba igual. Cifras de la medición (C-22): contexto de 42,4k a 106,1k tras el análisis y a 128,6k tras escribir (+86,2k), sesión de 35 % a 44 %, 183 a 212 peticiones; `/usage` suma todas las sesiones de la máquina, así que sus puntos son un techo. Se verificó el resultado de la adopción (ocho archivos, sin rutas del equipo, imports de `CLAUDE.md`, `Iniciar_Phoenix.bat` borrado) y se corrigió el conteo de archivos del commit, que la IA dio como nueve y diez. Se ajustó con la documentación oficial de la extensión de Python el `settings.json` del proyecto, que fijaba el Python del sistema contra su propia regla; ese ajuste lo hizo la IA del proyecto con un texto redactado aquí.
+
+Decisiones de Felipe: cerrar RK-56 (sin evidencia para recortar `/kit-adoptar`, sin probar el modelo intermedio) y registrar el procedimiento de medición, RK-60 y RK-61. En la rama `cierre-rk-56`: RK-56 cerrada y C-22 anotado, MK-117 (regla 7 de `AHORRO_DE_CONTEXTO.md`, sin cambio de versión), evidencia en RK-44 y RK-47, RK-60 anotada esperando un segundo caso y RK-61, la idea de Felipe de instalar solo lo que es kit en una carpeta fija, con redacción provisional. Corrección propia: se dio por fallo a `/kit-cierre` sin adopción antes de leer su texto; al leerlo, hacía lo que dice (C-22). Aprendizaje anotado en los casos: la IA afirma contenido sin haberlo leído (C-21 y este). Felipe autorizó cambiar o crear ramas en este repositorio.
+
+Estado que dejó de ser vigente (el texto anterior de la memoria, resumido): la medición de RK-56 como pendiente de Felipe en Phoenix_OS; «veintiún casos»; la idea sin registrar de la carpeta fija, ahora RK-61; y el recuento de lo nuevo de la 3.6.1 a la 3.10.0 como novedad del día, que sigue en las entradas de la sesión anterior.
+
+Mejoras conexas vistas y no hechas: la lista de siete tareas para Phoenix_Subtitle_Workflow (respaldo de `Historico/`, revisión de los cinco archivos de `phoenix/core/`, cifras de calidad, referencias a su ubicación, saltos de línea, la pestaña «Acerca de» y el primer trabajo de código) se entregó a Felipe para su ventana y no se aplicó desde aquí. Descartada: que `/kit-adoptar` diga el nivel de modelo antes de leer (sin consecuencia observada). A observar: que `/kit-adoptar` no comprueba una carpeta con un solo proyecto dentro de una subcarpeta, que era el caso de Phoenix_OS; no hay fallo documentado.
+
+## 2026-11-02 · Cierre de la segunda sesión
+
+Cerrada con Sonnet 5.5 tras usar Opus 5.5 para el registro, el iniciador y las reglas. En orden: registro de mejoras partido en índice y tramos (MK-111, RK-45); iniciador al día y corrección de «íntegros» (MK-112, 3.6.1); división de registros y CHANGELOG del kit (MK-113, 3.7.0, RK-06); CHANGELOG de los proyectos (MK-114, 3.8.0, RK-59); variante documental y etiquetas (MK-115, 3.9.0); regla de ser propositivo (MK-116, 3.10.0). Se sacó de Claude Code, sin borrarla, la conversación de la adopción de Phoenix_OS. La IA afirmó sin mirar que la adopción seguía en los archivos de Phoenix_OS y no era cierto; se corrigió (C-21).
+
+Estado que dejó de ser vigente (el texto anterior de la memoria, resumido): la versión 3.6.0 como vigente; los comandos instalados en 3.6.0; «pueden adoptar la 3.6.0»; el seguimiento de MK-110 y de las pruebas del 2026-10-27, que se conservan en las entradas de esas fechas; y el detalle de las versiones 3.6.1 a 3.9.0, que está en sus entradas de esta fecha.
+
+## 2026-11-02 · Versión 3.10.0, el kit pide proponer por iniciativa (MK-116)
+
+Felipe preguntó si la conducta de proponer y agrupar era parte del kit o solo de la memoria de Claude; era lo segundo, y no llegaba a otras IA ni a los proyectos. Se llevó al bloque de reglas y a la plantilla breve, y al mantenimiento se le agregó publicar una versión por unidad o sesión.
+
+Estado que dejó de ser vigente: versión 3.9.0; la conducta solo en la memoria automática.
+
+## 2026-11-02 · Versión 3.9.0, CHANGELOG documental y etiquetas de entrega (MK-115)
+
+Felipe propuso que en un proyecto documental el CHANGELOG sea el registro de cambios y que sirva para volver atrás. Claude aclaró que volver atrás es de Git y que el registro es el índice para encontrar el punto, con una etiqueta por entrega, y esperó la aprobación; Felipe la dio y pidió algo más: que Claude proponga por iniciativa propia las mejoras al núcleo y las agrupe, porque cuatro versiones en un día eran demasiadas. Quedó como conducta (memoria automática, «Proponer y agrupar cambios al núcleo»).
+
+Estado que dejó de ser vigente: versión 3.8.0.
+
+## 2026-11-02 · Versión 3.8.0, formato del CHANGELOG de los proyectos (MK-114)
+
+Felipe preguntó si el formato llegaba a los módulos, a los proyectos nuevos y a las adopciones. La IA había dejado el formato como propuesta (RK-59) para esperar; Felipe respondió que una mejora al kit debe llegar a los proyectos nuevos y a los antiguos, no quedarse en el kit. Se aplicó en la 3.8.0 y RK-59 pasó a cerradas. Lección para el mantenimiento: una mejora transversal se aplica donde llega a los proyectos, y no se deja como idea para esperar sin un fallo que lo justifique.
+
+Estado que dejó de ser vigente: versión 3.7.0; RK-59 abierta.
+
+## 2026-11-02 · Versión 3.7.0, registros que crecen y CHANGELOG (MK-113)
+
+Felipe aprobó las dos propuestas que quedaban en conversación y preguntó si llegarían a los proyectos al adoptar. Para que lleguen, la división de registros se escribió como regla del núcleo (versión MENOR) y no solo como recomendación en un recurso, y `/kit-adoptar` la propone. El CHANGELOG del kit es propio del mantenimiento y no viaja a los proyectos.
+
+Estado que dejó de ser vigente: versión 3.6.1; RK-06 abierta; propuestas sin decidir sobre el CHANGELOG y los registros que crecen.
+
+## 2026-11-02 · Versión 3.6.1, iniciador al día (MK-112)
+
+Felipe preguntó si el iniciador para el orquestador seguía teniendo sentido o debía pasar al manual o al README, y pidió hacer las mejoras sustanciales «porque es parte del motor». Se conservó como archivo, porque `/kit-iniciar` lo aplica e `instalar.py` lo usa para reconocer el kit, y se reescribió en pasos numerados sin quitar reglas. Al hacerlo apareció una contradicción del núcleo: cuatro documentos mandaban leer los componentes 01 a 08 «íntegros». Se corrigió en la 3.6.1. En la misma conversación se respondieron, sin escribir, dos preguntas sobre el CHANGELOG y los registros que crecen; quedan como propuestas en «qué sigue».
+
+Estado que dejó de ser vigente: versión 3.6.0.
+
+## 2026-11-02 · Registro de mejoras en índice y tramos (MK-111)
+
+Primera sesión con el `/kit-retomar` de MK-110: Felipe respondió por número a las siete propuestas (C-21). Pidió sacar de Claude Code la conversación de la adopción de Phoenix_OS para que no se retome y poder medir desde cero (RK-56); se movió a una carpeta temporal de la sesión, sin borrarla, advirtiendo que la adopción sigue en los archivos del proyecto y que las horas de ese proyecto dejan de contarse. Dejó para más adelante formular la medición que calibre los umbrales de RK-44. Subió a Opus 5.5 con `/model opus`, que cambia también el predeterminado, y se aplicó RK-45 en MK-111: el registro de mejoras es un índice y el texto está en tramos; las cerradas del roadmap, en su archivo.
+
+Estado que dejó de ser vigente: «qué sigue» daba como siguiente observar el nuevo `/kit-retomar`, y RK-45 figuraba sin hacer.
+
+Corrección del mismo día: no hace falta una copia anterior a la adopción. La carpeta de Phoenix_OS ya no tenía rastros del kit (C-21).
+
+## 2026-11-02 · Git obligatorio y `/kit-retomar` con propuestas numeradas (MK-110)
+
+Felipe respondió a la propuesta de `/kit-retomar`: la lectura de corrido del README por una persona ajena estaba lista; RK-48 funciona (el cierre termina y avisa que puede hacer `/clear`); la barra oscura quedó bien en Windows 11, que es el que usa; VS Code sin instalar y el instalador en un equipo limpio siguen sin probar. Descartó convertir el README a PDF en herramienta del kit (fue algo puntual). Pidió que los códigos como RK-56 se expliquen al citarlos y que las propuestas vayan numeradas, y decidió que Git es obligatorio (DK-035, RK-58). Phoenix_OS ya estaba adoptado, por lo que RK-56 necesita otro proyecto o una copia.
+
+Estado que dejó de ser vigente: «qué sigue» daba la lectura ajena, RK-58 y RK-48 como pendientes.
+
+## 2026-10-27 · Captura del instalador, barra oscura y ventana maximizada (MK-107 a MK-109)
+
+Felipe preguntó si valía la pena una imagen del instalador en el README; se le recomendó una sola, en el inicio rápido, y aportó la captura (de un equipo ya preparado, aceptada así tras advertirlo). Se recortó la barra de título y se redujo a 1200 px (MK-107, solicitud 129). Después pidió la barra de título negra: se consultó la documentación de Microsoft (`DwmSetWindowAttribute`, desde Windows 11 compilación 22000) y se aplicó con falla silenciosa (MK-108, solicitud 130); lo vio en una ventana de prueba con PowerShell 7, y en Windows PowerShell 5.1 pasaron las pruebas de ventana y guías 8/8 que Felipe ejecutó porque el clasificador de permisos bloqueó dos veces el `-ExecutionPolicy Bypass` y no se evadió; abrió el instalador real y la vio bien. Por último, la ventana se abre siempre maximizada, opción elegida entre tres (MK-109, solicitud 131), vista por Felipe. La captura del README no se rehizo porque se recortó sin la barra. Sin decisión nueva ni cambio de versión.
+
+Estado que dejó de ser vigente: la lista de MK integrados llegaba a MK-106.
+
+## 2026-10-27 · Diagramas de operación y `/kit-cierre` funcional (MK-106, DK-034)
+
+Siguiendo con `/kit-redactar` sobre el README, Felipe declaró `/kit-cierre` funcional por su uso repetido de cierre y retoma (DK-034) y pidió verificar el diagrama contra la operación. Se halló que Git guarda también cada trabajo terminado y que «Trabajar» escribe; Felipe planteó que un solo diagrama podía no bastar y, tras un malentendido (se entendió un diagrama de `/kit-redactar` y luego diagramas para el manual), aprobó el esquema de tres diagramas en el README. Hechos y vistos en claro y oscuro; la frase sobre Git se alineó en el manual, la guía y la ventana del instalador. Felipe pidió después el README en PDF para enviarlo a un amigo: se generó con el generador del kit más un script de la sesión (imágenes incrustadas, enlaces internos como texto) y se dejó en su escritorio; el script no se guardó en el kit.
+
+Estado que dejó de ser vigente: «Sin observar» incluía la bitácora de `/kit-cierre` y el nuevo `/kit-retomar`.
+
+## 2026-10-27 · Manual verificado y comandos al día (MK-105)
+
+En la misma sesión, Felipe pidió `/kit-redactar` para verificar el manual; se cambió a Opus 5.5. VS Code se agregó al paso 2 y se fundió la repetición del ciclo de sesiones. Felipe preguntó si los comandos estaban en todos los documentos: se cruzaron con doce archivos y se corrigieron la guía de comandos (`/kit-redactar` observado) y `NIVELES_DE_MODELO.md` (`kit-redactar` y `kit-informe` en el nivel más capaz). Caso C-20.
+
+Estado que dejó de ser vigente: «Uso real» contaba diecinueve casos.
+
+## 2026-10-27 · VS Code visible en el instalador (MK-104)
+
+Con Sonnet 5.5, tras `/kit-retomar` (sin encargo), Felipe preguntó por VS Code en el instalador y dijo que no aparecía entre las aplicaciones. La casilla existía desde MK-091 pero se ocultaba cuando VS Code ya estaba instalado, como en su equipo, y no había señal de detección. Primero se propuso mostrar el estado; Felipe pidió que se muestre siempre. Fila «VS Code» en «Herramientas», con «Instalado» o «Falta» y la casilla solo si falta; guía del instalador ajustada. Pruebas de ventana y aplicaciones en 7 y 5.1 sin fallos; no se vio la ventana abierta ni se instaló VS Code con la casilla.
+
+Estado que dejó de ser vigente: «Pruebas de Felipe» listaba «la casilla de VS Code» sin precisar que estaba oculta si el editor ya estaba instalado.
+
+## 2026-10-27 · RK-50 cerrado, README y manual revisados (MK-101 a MK-103)
+
+Con Sonnet 5.5, tras `/kit-retomar`, Felipe cerró RK-50 y sacó de la cola lo que queda de RK-49 («eso lo decido yo cuándo y cómo»): DK-033, MK-101, solicitud 118. Después subió a Opus 5.5 para `/kit-redactar readme`, con el lector fijado en una persona invitada que usa la IA en el chat y revisión completa sin cambiar el orden. README (MK-102, solicitud 119): términos presentados en su primer uso, comandos como camino recomendado y no «opcionales», paso 1 sin carpeta fija (Felipe recordó que el instalador resuelve mover el kit; se comprobó en `instalar.py`, el paso 04 y la guía, no en uso), límites con lo no observado. A Felipe se le mostró el README en una rama antes de integrarlo; vio el diagrama en capturas de Edge con tema claro y oscuro y pidió las dos mejoras: los tres comandos de la entrada desde otra IA en orden y Git en la carpeta. Se cambió `generar_diagramas.py` y se regeneraron los SVG. Felipe pidió además integrar `/kit-redactar` en el README y el manual y revisar el manual: MK-103 (solicitud 120) corrigió OpenCode y Codex (comandos instalables, `@` en OpenCode, C-17 y C-18), el orden de los cinco pasos, la tabla de niveles de modelo, retomar que propone y cierre que verifica, y añadió «Comando» al glosario; solicitud 121, el README precisa que OpenCode se instala a mano. Pruebas de guías 8/8 en PowerShell 7; en 5.1 no se corrieron porque el permiso con `-ExecutionPolicy Bypass` se rechazó. No se vio el diagrama en GitHub ni en un teléfono. Las cuatro solicitudes, de la 118 a la 121, están integradas y solo queda `main`.
+
+Estado que dejó de ser vigente: «Qué sigue (2)» listaba RK-50 y el resto de RK-49 entre los pasos de Felipe; «Sin observar» incluía `/kit-redactar`.
+
+## 2026-10-27 · RK-57 y RK-48 (MK-100)
+
+Con Sonnet 5.5, tras `/kit-retomar`, Felipe pidió «hace las rk»; se entendieron como las dos de la cola del nivel intermedio, RK-57 y RK-48, y se dejó fuera RK-58, que la memoria condiciona a su decisión. RK-57: la causa no era el instalador de PowerShell sino `instalar.py`, que omitía el UTF-8 si existía `PYTHONIOENCODING` aunque se lance con `-I`; en este equipo la sesión de Claude Code define esa variable. Se corrigió y se añadió una prueba de Python. RK-48: la documentación oficial de hooks no ofrece ninguno que bloquee `/clear`; `kit-cierre` recibió la verificación de solo lectura. Comandos reinstalados. Detalle y pruebas en MK-100.
+
+Estado que dejó de ser vigente: «Qué sigue (3)» incluía RK-57 y RK-48, y «(1)» decía que no quedaba unidad a medias.
+
+## 2026-10-27 · Versión 3.6.0
+
+Con Opus 5.5, tras `/clear` y `/kit-retomar`, Felipe pidió hacer la unidad RK-53 + RK-54 + RK-55 en la rama `version-3.6.0` (MK-099): Git como requisito, revisión editorial con `/kit-redactar`, `/kit-informe` reducido y `/kit-retomar` que propone cómo seguir. Antes de reducir `/kit-informe` se leyó entero: la mitad era general y lo propio (firma, variantes, exclusiones, PDF) justificaba mantenerlo aparte; cita el proceso del método en vez de invocar a `/kit-redactar`. El criterio propio de que un proyecto sin Git siguiera con un pendiente anotado lo corrigió Felipe (DK-032): la falta de Git se resuelve en el momento, con el instalador del kit o instalándolo la IA. Windows PowerShell 5.1 se pudo ejecutar por primera vez en el equipo y mostró dos fallos de tildes que ya existían (RK-57); el instalador solo cambió el rótulo de Git (RK-58).
+
+Estado que dejó de ser vigente: «Qué sigue (1)» era esta unidad.
+
+## 2026-10-27 · Cola del modelo intermedio y un recorte revertido
+
+Tras `/clear` y `/kit-retomar`, sin encargo del día, Felipe pidió seguir con el modelo intermedio. Se hizo RK-49 en parte (#106, MK-095: nombres neutralizados; las cinco pruebas del núcleo de Windows pasan en PowerShell 7, no en 5.1 por la política de ejecución del equipo), RK-52 (#108, MK-097, con una prueba nueva) y RK-46 (#109, MK-098, flujo en texto y tabla de qué vive dónde).
+
+Un mensaje en inglés, enviado por un clic accidental en la sección de uso, pidió abaratar `/kit-adoptar` por un 25% de consumo que no se vio en ningún informe. Se mostraron tres cambios y, tras un «sigue y aplica» ambiguo, se aplicaron dos (leer menos) en la #107 (MK-096). Felipe dudó de que leer menos conservara la comprensión de la continuidad y pidió revertir; la reversión se integró y la copia instalada volvió al texto de la 3.5.0. Aprendizaje: ante una instrucción ambigua que toca un comando de entrada, preguntar el alcance antes de aplicar. RK-56 queda en medir antes de recortar.
+
+Felipe aprobó el enfoque de RK-54: un proceso editorial único, `/kit-redactar` general y `/kit-informe` reducido a lo propio del informe. Se ejecuta con Opus 5.5.
+
+## 2026-10-27 · Integración de la #103 y plan de sesiones
+
+Tras `/clear` y `/kit-retomar`, Felipe aprobó integrar la #103 (hecho: README como presentación en `main`), confirmó el nombre `/kit-redactar` para RK-54 y pidió incluir RK-55 (que `/kit-retomar` proponga cómo seguir) en la misma unidad de la 3.6.0. Plan: esa unidad con el modelo más capaz; RK-49 y RK-50, y luego RK-52, RK-46 y RK-48, con el intermedio. El estado vigente trae el orden.
+
+## 2026-10-27 · MK-093 y MK-094, cierre de sesión
+
+Cierre de la sesión larga del 26 al 27 de octubre. Resuelto: `/clear` equivale a una ventana nueva (MK-092, medido con `/context`: 65,2k y 66,3k tokens). Licencia de uso no comercial, CC BY-NC 4.0 para la documentación y PolyForm Noncommercial 1.0.0 para el código (MK-093, DK-030, solicitud 102 integrada), con la aclaración de Felipe de que el núcleo de Windows parte de un archivo suyo que otra persona probó y mejoró. Dos reglas nuevas en `AGENTS.md` y `CONTRIBUTING.md`: lo que viene de otro proyecto entra adaptado, neutral y con procedencia registrada, y el README se revisa cuando cambia lo que ve una persona. README reescrito en cinco pasadas (MK-094, RK-51), con la lección de que acortar oraciones por la herramienta de redacción lo dejó entrecortado y de que el orden por las preguntas del lector y «cada sección prepara la siguiente» es lo que da hilo; el primer diagrama no se había contrastado con el manual y omitía el camino de otro origen. Diagrama SVG en versión clara y oscura, verificado con Chrome. Git pasa a requisito (DK-031). Quedaron fuera del README los registros internos y las tres formas de usar una copia, que pasan a `CONTRIBUTING.md`. Registradas RK-48 a RK-54. La solicitud 103 quedó abierta: el clasificador de permisos bloqueó su integración. Antes de este cierre, el estado vigente decía que MK-093 estaba en una rama.
+
+## 2026-10-26 · MK-092
+
+`/clear` equivale a una ventana nueva, por indicación de Felipe, que prefirió `/clear` para no acumular conversaciones y pidió comparar. Medido con `/context` tras `/kit-retomar`: 65,2k tokens tras `/clear` y 66,3k en ventana nueva, con la misma base fija (~35k). El motivo de «no con `/clear`» en `AGENTS.md` no constaba en ningún registro. `AGENTS.md`, el manual y `AHORRO_DE_CONTEXTO.md` quedan alineados; se anota RK-48. Antes de este cambio, el estado vigente decía que la 3.5.0 seguía en su rama; ya estaba en `main` (solicitud 100). Detalle en el registro de mejoras, MK-092.
+
+## 2026-10-26 · MK-091
+
+Ubicación del kit portable y VS Code en el instalador, versión 3.5.0 (MENOR), por indicación de Felipe, que pidió algo efectivo para que un proyecto se ejecute limpio sin importar la carpeta ni si llegó por GitHub o AnyDesk, y añadir VS Code al instalador. Decisión DK-029. RK-43 aplicado: el archivo de reglas referencia el kit por nombre y remite a `~/.kit-universal/ruta.txt`, que escribe `instalar.py` (y por tanto el instalador de Windows); `--versiones` avisa si falta o apunta a otra copia; `kit-adoptar` sustituye una ruta escrita y `kit-iniciar` no escribe la del equipo. VS Code: winget `Microsoft.VisualStudioCode`, documentado en la documentación de winget de Microsoft (la página de VS Code no lo menciona) y observado como instalador de usuario; casilla «Instalar VS Code» junto a los accesos, que esperan a ese paso. Comprobado: 25 pruebas de `instalar.py`; las seis suites del instalador en PowerShell 7 y 5.1 (la de guías falló una vez al cerrar con una excepción de DLL tras 7/7 y no se repitió); PSScriptAnalyzer limpio. No comprobado: instalación real de VS Code, la ventana con una persona, OpenCode y Codex leyendo `ruta.txt`, un segundo equipo. Felipe informó que ejecutó `instalar.py` al inicio de la sesión y que cerró la sesión anterior y retomó con `/clear` en la misma ventana; falta medir el peso con `/context` para decidir `/clear` frente a ventana nueva.
+
+## 2026-10-26 · MK-090
+
+Ahorro de contexto en el bloque de reglas, versión 3.4.0 (MENOR), por indicación de Felipe, que preguntó si el ahorro debía ser parte de la operativa del núcleo y no solo de los comandos. Medido en bytes: el bloque completo 15 KB y la plantilla breve 7 KB; la regla suma unos 500 bytes a cada una. Sin recortes: no hay evidencia en los casos de que alguna línea falle o sobre. Fusionadas las solicitudes de revisión 98 y 99 en `main`. En el roadmap: RK-46 con el formato decidido (texto, no Mermaid ni imagen, por el renderizador del instalador), RK-47 nuevo (contabilizador de consumo por proyecto, con la evidencia de que los registros de Claude Code traen los tokens) y RK-44 al día. Documentación consultada: conteo de tokens de Anthropic (gratuito, exige clave de API, estimación, tokenizador nuevo con cerca de un 30 % más de tokens). Comprobado: 21 pruebas del instalador de comandos y búsqueda de la versión anterior en lo vigente. No comprobado: la regla en un proyecto real ni su costo con `/context`. Quedó abierta la contradicción sobre `/clear` frente a una ventana nueva.
+
+## 2026-10-25 · MK-087
+
+- Felipe probó `@kit-adoptar` en OpenCode 2.1.3 en otro equipo, primero en una carpeta que agrupa proyectos y luego en el piloto de IA local. Mostró que en OpenCode los comandos se usan con `@` y no con `/`, y varios fallos de los comandos de entrada (C-17 y C-18). Se corrigieron los comandos y la documentación (MK-087). Quedan RK-42, perfil por aplicación y modelo, y RK-43, la ruta del kit portable en los proyectos.
+
+## 2026-10-25 · MK-086
+
+- La tanda 2 del piloto halló que un paso que escribía por stderr cortaba la lectura del motor y quedaba fallido aunque terminara bien. Se reprodujo en el motor del kit y se corrigió en el motor y en las llamadas a programas externos de los pasos, con una prueba para cada lugar que falla con el código anterior. La guía de instaladores ganó el criterio P13.
+
+## 2026-10-25 · MK-085
+
+- La evaluación del piloto con la guía halló dos defectos que el motor del kit compartía: la simulación no validaba que el script existiera y los parámetros con valor vacío se pasaban a los pasos. Se corrigieron en el motor, con una prueba para cada uno que falla con el código anterior.
+
+## 2026-10-25 · MK-084
+
+- Felipe pidió definir cómo construir bien un instalador y poder pedir a otro chat que evalúe con esa definición el de su proyecto. Se revisaron en solo lectura el instalador del piloto de IA local y el lanzador de Phoenix Chapter Manager y se escribió el borrador de la guía (DK-028): tres niveles, criterios comprobables y catálogo de fallas. Se aplicó el mismo día al instalador del piloto, en su sesión: lo clasificó en el nivel 3 con 11 hallazgos, y dejó seis correcciones a la guía y un hallazgo para el motor del kit (RK-40). El comando que la ejecuta espera la prueba real del instalador del kit y revisar Phoenix.
+
+## 2026-10-25 · MK-083
+
+- Felipe hizo la primera prueba real del instalador: cuatro pasos, cero fallos. Los logs mostraron tildes rotas en el paso 04 y un paso 01 contado como omitido aunque cambió `core.quotepath`. Pidió logs lo más completos posible, porque permiten evaluar el desempeño y lo que puede salir mal. Se enriquecieron el motor y los pasos 01 y 04. Codex y OpenCode comparten carpeta pero no se deduplican: OpenCode agrega metadatos propios.
+
+## 2026-10-25 · MK-082
+
+- Felipe encontró Inicio cargado de texto y pidió que la ventana se ajuste a la pantalla. Inicio pasó a filas con insignias y ayuda al pasar el mouse, lo opcional desplegable y una barra fija abajo; la ventana toma su tamaño del área útil de la pantalla.
+
+## 2026-10-25 · MK-081
+
+- Felipe vio que el instalador ofrecía comandos que Claude Code ya tenía y preguntó qué pasa en un equipo sin nada. Inicio pasó a «Qué necesitas»: cuatro niveles con su porqué, casillas por cosa, estado de los comandos por aplicación y bloqueos con su razón. La prueba en un equipo limpio queda descrita con Windows Sandbox.
+
+## 2026-10-24 · MK-080
+
+- Guía del instalador para personas, primera en la pestaña Guías. Al escribirla se vio que el aviso de `core.quotepath` no tenía casilla de aceptación cuando no había nada más que instalar; ahora cuenta como pendiente.
+
+## 2026-10-24 · MK-079 y DK-027
+
+- La aplicación de escritorio de OpenCode no deja el comando `opencode`; ahora se detecta por su entrada de desinstalación. Felipe propuso integrar Qwen Code con el modelo local de su piloto: queda como DK-027 y RK-37, condicionado a que el modelo pase la prueba de herramientas y a una prueba guiada.
+
+## 2026-10-24 · MK-078
+
+- Pestaña Guías para consulta: ocho documentos con formato, búsqueda en todos y enlaces. Para verla sin repetir el incidente de las teclas simuladas, la ventana se manejó con UI Automation sobre su propio proceso y se capturó con PrintWindow.
+
+## 2026-10-24 · Caso C-16
+
+- Anotada como caso la revisión de ia-local-piloto con `/kit-revisar` del 2026-10-23; el reflog del kit muestra que su copia estaba en la rama `instalador-etapa-2`. Fecha del estado vigente puesta al día.
+
+## 2026-10-24 · MK-077
+
+- Etapa 4b del instalador: aplicaciones de IA con el método que documenta su fabricante y accesos de los proyectos en el escritorio. La documentación oficial corrigió dos supuestos de DK-026: OpenCode no documenta `winget` y la aplicación de escritorio de ChatGPT es la que trae Codex. Al intentar desplazar la ventana con teclas simuladas, las teclas llegaron a otra ventana de Felipe; la captura se borró y el método se dejó de usar.
+
+## 2026-10-24 · MK-076
+
+- Etapas 4 y 5 del instalador: mantenimiento con sus comprobaciones, lanzador `Instalador del kit.cmd` y documentos al día. En el equipo de Felipe, la identidad de Git es por proyecto y no global: el aviso se rehízo para leer la que Git ve dentro del kit. Un `git checkout .` escrito por error, que habría descartado el trabajo sin confirmar, fue bloqueado por el control de permisos; después se confirmó el trabajo en la rama como punto seguro.
+
+## 2026-10-24 · DK-026
+
+- Felipe aprobó ampliar el instalador: instalar las aplicaciones de IA que falten y elegir con cuáles trabajar, más seis comprobaciones salidas de lo vivido (rama del kit, comandos de otra copia, accesos del escritorio, Git, modelo predeterminado y registro de lo instalado). Al roadmap: cambiar de aplicación (RK-35) y mover proyectos de equipo (RK-36). Lo que vio en ia-local-piloto fue, por las fechas, la copia del kit en la rama `instalador-etapa-2` durante su revisión del 2026-10-23; no está escrito en ese proyecto.
+
+## 2026-10-24 · MK-075
+
+- Etapa 3 del instalador: ventana WPF con tema oscuro y seis pestañas, que diagnostica al abrir y ejecuta los pasos con el motor del núcleo. Antes, Felipe preguntó si un instalador afecta a las sesiones que usan el kit; la respuesta, en el chat, fue que no: ningún comando lo lee, no cambia reglas y escribe fuera del kit.
+
+## 2026-10-24 · MK-074
+
+- Etapa 2 del instalador completa: pasos 02 (Python con el gestor oficial, DK-025) y 03 (detección de aplicaciones), y módulo de detección que no ejecuta los accesos de `WindowsApps`. La solicitud de revisión 74 se integró antes. Felipe pasó la sesión al modelo más capaz con `/model opus`, que cambia también el predeterminado.
+
+## 2026-10-21 · MK-073
+
+- Etapa 2 del instalador, parcial: pasos 00, 01, 01b, 04 y 05 en `Codigo/Instalador_del_kit/`, con su suite de 12 casos en 5.1 y 7. Quedaron para el nivel más capaz el paso 02 (Python) y el 03 (aplicaciones). La etapa 1 se integró antes, en la solicitud de revisión 73.
+
+## 2026-10-20 · MK-072
+
+- Etapa 1 del instalador: los comandos y `instalar.py` pasaron a `Adaptadores/Comandos_del_kit/`; cada comando instalado lleva la versión del kit; `--versiones` y `--retirar-obsoletos` (RK-17 cerrada). Comandos reinstalados en Claude Code.
+
+## 2026-10-20 · Revisión de los registros
+
+- A pedido de Felipe se revisó que todo quedara registrado. Se actualizaron el título del estado vigente, la versión recomendada para los proyectos, lo no observado, los comandos instalados y la adopción propia; se añadió la entrada de MK-065 que faltaba en el registro de mejoras y se actualizó RK-28.
+
+## 2026-10-20 · MK-071
+
+- DK-024 corrige DK-023: Git y su hook siempre; GitHub CLI o GitLab CLI según la cuenta. Versión 3.3.2: GitHub como un servicio remoto entre otros.
+
+## 2026-10-20 · DK-023
+
+- Felipe decidió el lanzador, Git solo con cuenta de GitHub, tema oscuro y el hook donde haya Git.
+
+## 2026-10-20 · Diseño del instalador
+
+- Felipe propuso un instalador en PowerShell con pestaña de mantenimiento, tomando como patrón el de su proyecto ia-local-piloto. Diseño escrito para su revisión, en Opus.
+
+## 2026-10-20 · MK-070
+
+- Requisitos en tres niveles y primeros pasos en el manual, y primeros pasos de cada aplicación en el borrador de guías, por indicación de Felipe.
+
+## 2026-10-20 · MK-069
+
+- Instalador de los comandos para ChatGPT Codex y OpenCode y borrador de sus guías, por indicación de Felipe en DK-022.
+
+## 2026-10-20 · MK-068
+
+- Felipe aprobó la estructura del manual común. Versión 3.3.1 preparada para que la vea antes de integrarla.
+
+## 2026-10-20 · DK-022
+
+- Felipe definió el alcance del kit, agentes con acceso a archivos, y pidió un manual común con guías para Claude Code, ChatGPT Codex y OpenCode: DK-022 y RK-32.
+
+## 2026-10-20 · MK-067
+
+- Convención de nombres con el criterio de Felipe, DK-021. Felipe aprobó la 3.3.0 con tildes y ñ permitidas fuera de lo técnico, e indicó integrarla.
+
+## 2026-10-18 · MK-066
+
+- Tercer seguimiento del caso C-12: pertinencia de cada sección en informes a terceros, aprobado por Felipe en DK-020. Sin cambio de versión.
+
+## 2026-10-18 · RK-30
+
+- Felipe planteó que el criterio de tamaño de la memoria se fijó en una sesión extrema de la limpieza web. Anotado en el roadmap para observar, sin cambiar la regla.
+
+## 2026-10-18 · MK-065
+
+- Corrección: el estado vigente decía que ningún proyecto usuario había adoptado la 3.0.0. Web Tecno y Tu Punto la adoptaron el 2026-10-17 y la limpieza web declara la 3.1.0. Casos C-13 a C-15.
+
+## 2026-10-18 · MK-064
+
+- Felipe aprobó e indicó integrar la 3.2.0, y pidió `/kit-informe`: DK-019.
+
+## 2026-10-18 · MK-063
+
+- Segunda tanda de observaciones del caso C-12, con las prioridades de DK-018. Versión 3.2.0 preparada para que Felipe la vea antes de integrarla.
+
+## 2026-10-18 · MK-062
+
+- Felipe trajo seis observaciones de la intervención en el sitio del proyecto de limpieza web, caso C-12, y decidió prioridades y la forma del recorrido de incidentes: DK-017. Versión 3.1.0, MENOR, integrada dentro de la delegación DK-015.
+
+## 2026-10-17 · MK-061
+
+- Las decisiones del responsable pasan a un registro propio, `DECISIONES_KIT.md`, extraídas de esta historia, de la continuidad y de los casos. El estado vigente las enlaza en vez de resumirlas.
+- La autorización del mantenimiento queda registrada como delegación, DK-015, con la lista de lo reservado.
+- Las unidades sin cambio de versión se anotan en el changelog con una línea que enlaza su entrada del registro de mejoras.
+
+## 2026-10-17 · MK-059 y MK-060
+
+- Felipe trajo diez observaciones de su trabajo en Web Tu Punto de Inicio, escritas por él; caso C-11. De ellas salió la versión 3.0.0, preparada en MK-059.
+- Felipe indicó integrarla después de verla, lo que aprobó el número MAYOR que exige la regla de numeración, y reinstalar los comandos. Pidió además adoptarla en el propio kit; Tu Punto la adopta él desde su ventana, y Web Tecno cuando lo reactive.
+- MK-060: adopción en el mantenimiento. La memoria se separó en este archivo y un estado vigente breve.

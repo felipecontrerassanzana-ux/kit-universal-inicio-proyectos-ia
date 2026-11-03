@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-119 — comprobador de coherencia, historia dividida, banco de pruebas y marcadores sin resolver en la adopción · 2026-11-03
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| (1) `MEMORIA_HISTORIA_KIT.md` pesaba 68 KB y el kit no cumplía su propia regla 8. (2) Enlaces, versión, marcadores e índices se comprobaban a mano, sin herramienta ni flujos en `.github`. (3) Cuatro comandos nunca se habían observado y no había cómo hacerlo sin un proyecto real. (4) Los proyectos con la plantilla 11 anterior conservan `[RUTA_DEL_KIT]` y `/kit-adoptar` no lo buscaba. (5) La memoria vigente afirmaba el estado de una rama | Regla 8 de `AHORRO_DE_CONTEXTO.md`; `CONTRIBUTING.md` manda comprobar enlaces y versión y no afirmar el estado de ramas en lo vigente | Faltaba una herramienta que repita esas comprobaciones, un lugar para probar los comandos sin datos reales y la búsqueda de marcadores al adoptar | (1) La historia queda como índice de 4 KB y dos tramos de 34 KB en `Historia_memoria/`, con el texto de las 72 entradas sin cambios y solo un `../` más en sus enlaces relativos. (2) `Herramientas/comprobar_kit.py`, con 11 pruebas: enlaces y anclas, versión del README contra el CHANGELOG, marcadores en plantillas e índices con sus tramos. (3) `Banco_de_pruebas/`: generador de un proyecto ficticio con Git y un guion para `/kit-iniciar`, `/kit-pausar`, `/kit-reactivar` y `/kit-informe`, con 3 pruebas. (4) `/kit-adoptar` busca en el archivo de reglas un marcador entre corchetes sin resolver y propone reemplazarlo. (5) Quitado de la memoria. Sin cambio de versión | `MEMORIA_HISTORIA_KIT.md`, `Historia_memoria/`, `Herramientas/`, `Banco_de_pruebas/`, `kit-adoptar/SKILL.md`, `CONTRIBUTING.md`, `AGENTS.md`, CHANGELOG, memoria |
+
+Por indicación de Felipe, a partir de la lista de mejoras propuesta el 2026-11-03. Comprobado: las 72 entradas originales están cada una, íntegra y una sola vez, en un tramo (comparación con el `../` quitado); el comprobador da 0 problemas en 113 documentos, tras corregir dos falsos positivos de su primera versión (código en línea en encabezados y marcas de versión que el instalador, no las fuentes, escribe); las 26 pruebas de `instalar.py` pasan y la copia instalada de `/kit-adoptar` se actualizó con `instalar.py`. No comprobado: el comprobador en un equipo ajeno; el cálculo de anclas imita el de GitHub y no se contrastó con él en todos los casos; el guion del banco de pruebas corrido por una persona; `/kit-adoptar` con la línea nueva sobre un proyecto real.
+
 ## MK-118 — regla 8 con enlaces en subcarpeta y cortes congelados, y ruta del kit fuera de la plantilla 11 · 2026-11-03
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
