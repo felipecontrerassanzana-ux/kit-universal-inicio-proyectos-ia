@@ -12,8 +12,11 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 - Procedimiento para medir un comando en un proyecto real, en la regla 7 de `AHORRO_DE_CONTEXTO.md` ([MK-117](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
+- Comprobador de coherencia del kit y banco de pruebas de los comandos, herramientas del mantenimiento ([MK-119](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ### Cambiado
 
+- `/kit-adoptar` busca en el archivo de reglas un marcador sin resolver, como el de la ruta del kit, y propone reemplazarlo ([MK-119](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - La regla 8 de `AHORRO_DE_CONTEXTO.md` dice qué pasa con los enlaces relativos cuando los tramos quedan en una subcarpeta y que un corte congelado no se toca ([MK-118](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ### Corregido
