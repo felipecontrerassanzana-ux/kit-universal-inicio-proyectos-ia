@@ -81,7 +81,7 @@ Los comandos son la forma práctica de seguir ese ciclo sin tener que recordar c
 | `/kit-redactar` | Cuando tienes que escribir o revisar un documento que leerá una persona: un README, un manual, una guía |
 | `/kit-informe` | Cuando tienes que entregar un informe a alguien de fuera del trabajo |
 
-La [guía de los comandos](04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/README.md) explica qué hace cada uno. Claude Code tiene además un [adaptador](04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md) que bloquea la escritura en los proyectos pausados, crea accesos directos y calcula las horas dedicadas a cada proyecto.
+La [guía de los comandos](04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/README.md) explica qué hace cada uno, y el [manual](MANUAL_USUARIO.md#el-ciclo-de-un-proyecto) cuenta cada momento del ciclo y cómo pedirlo con tus palabras. Claude Code tiene además un [adaptador](04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md) que bloquea la escritura en los proyectos pausados, crea accesos directos y calcula las horas dedicadas a cada proyecto.
 
 ## Cómo se opera
 
@@ -117,7 +117,7 @@ KitUniversalInicioProyectosIA/
 ├── 02_Metodos_Transversales/          investigación, análisis y organización
 ├── 03_Modulos_Especializados/         métodos seleccionables por necesidad
 ├── 04_Recursos_Reutilizables/         plantillas, adaptadores y código opcional
-├── Mantenimiento/                     registros de quienes mantienen el kit
+├── Mantenimiento/                     registros de quienes mantienen el kit; no hace falta para usarlo
 ├── LICENSE y Licencias/               licencia de uso no comercial y sus textos
 ├── CONTRIBUTING.md y SECURITY.md      cómo proponer cambios y tratar información
 ├── CHANGELOG.md                       evolución de la metodología
@@ -125,6 +125,17 @@ KitUniversalInicioProyectosIA/
 ```
 
 Este árbol organiza el kit. Cada proyecto formula su propio árbol, adaptado a su naturaleza, fase y restricciones.
+
+No todo está escrito para el mismo lector. Para usar el kit te bastan el README, el manual y el instalador; el resto lo lee sobre todo la IA, o quien mantiene el kit:
+
+| Qué | Quién lo lee | Cuándo abrirlo tú |
+|---|---|---|
+| `README.md`, `MANUAL_USUARIO.md` e `Instalador del kit.cmd` | Tú | Para entender el kit, instalarlo y usarlo |
+| `00_INICIADOR_PARA_ORQUESTADOR.md` y las carpetas `01_` a `03_` | La IA, cuando un comando o un pedido se lo indica | Si quieres saber qué regla sigue o qué módulo conviene a tu proyecto; el `README.md` de cada carpeta te orienta |
+| `04_Recursos_Reutilizables/` | Ambos: las plantillas y los comandos los lee la IA; las guías de cada recurso, tú | Para instalar, usar una herramienta o revisar qué hace un comando |
+| `CHANGELOG.md` | Tú | Antes de adoptar una versión nueva en un proyecto |
+| `CONTRIBUTING.md`, `SECURITY.md` y `LICENSE` | Tú | Para proponer un cambio, tratar información sensible o saber qué puedes hacer con el kit |
+| `Mantenimiento/` | Quienes mantienen el kit; no se comparte con él | Casi nunca: es el registro de por qué el kit es como es |
 
 ### Núcleo universal
 

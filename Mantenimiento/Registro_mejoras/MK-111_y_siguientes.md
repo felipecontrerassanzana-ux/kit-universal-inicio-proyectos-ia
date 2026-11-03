@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-121 — documentación para personas: quién lee qué, por dónde empezar y comprobación de comandos · 2026-11-03
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El README no distinguía lo que lee una persona de lo que lee la IA ni decía que `Mantenimiento/` no hace falta para usar el kit. El manual (25 KB) no tenía un «por dónde empezar» y no recogía la división de registros (regla 8) ni lo que `/kit-adoptar` revisa desde MK-119. Nada comprobaba que README y manual nombraran los diez comandos | El README es la presentación del kit y se ajusta al cerrar una unidad que cambie algo que ve una persona (`AGENTS.md`); el manual explica cómo usarlo | Los documentos de lectura humana quedaron atrás de MK-117 a MK-120 y sin una comprobación que lo detectara | README: tabla «quién lo lee y cuándo abrirlo tú» tras el árbol y enlace al ciclo del manual desde «Los comandos». Manual: lista «por dónde empezar», párrafo sobre la división de registros y una frase sobre lo que revisa `/kit-adoptar`. Comprobador: `comprobar_comandos`, con dos pruebas nuevas (13 en total). Sin cambio de versión | `README.md`, `MANUAL_USUARIO.md`, `Mantenimiento/Herramientas/comprobar_kit.py` y su prueba, `CONTRIBUTING.md` |
+
+Por indicación de Felipe, tras preguntar cómo están estructurados los documentos que leen personas. De las cinco propuestas, la 2 (recortar «Los comandos» y «Cómo se opera» del README) no se recortó: leídos, los diagramas y su texto no están en el manual, y lo repetido es una tabla corta; se enlazó el manual en vez de quitar texto. Comprobado: las 13 pruebas del comprobador pasan y el comprobador da 0 problemas en 113 documentos, con los diez comandos presentes en README y manual. No comprobado: que una persona ajena lea el README y el manual de corrido (queda como paso humano del método de narrativa) ni que el manual esté al día en todo lo demás. Sigue pendiente, por ser decisión de Felipe, si se publica una versión con MK-117 a MK-121.
+
 ## MK-120 — documentación al día tras MK-119, y RK-64 y RK-65 · 2026-11-03
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
