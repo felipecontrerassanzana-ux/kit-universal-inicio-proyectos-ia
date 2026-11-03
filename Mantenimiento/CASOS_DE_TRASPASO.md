@@ -23,6 +23,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-20 | 2026-10-27 | Kit Universal, este repositorio | `/kit-redactar` | Verificación del manual: VS Code faltaba y dos documentos desfasados sobre los comandos |
 | C-21 | 2026-11-02 | Kit Universal, este repositorio | `/kit-retomar` con propuestas numeradas | Felipe respondió por número a las siete propuestas en un solo mensaje |
 | C-22 | 2026-11-02 | Phoenix_Subtitle_Workflow | `/kit-adoptar` con la 3.10.0, con medición | Adopción escrita con +86,2k tokens de contexto; RK-56 cerrada; el commit y la comprobación de la carga quedan de Felipe |
+| C-26 | 2026-11-03 | Copias de Phoenix_Subtitle_Workflow e ia-local-piloto | `/kit-retomar`, `/kit-cierre` repetido y `/kit-adoptar` sin intervención | Retoma con cobertura completa y 8 de 8; el cierre destapó cuatro fallos de las herramientas con proyectos reales (corregidos en MK-143); la adopción se detuvo bien ante el kit fuera de su rama principal y propuso sin escribir |
 | C-25 | 2026-11-03 | Copias de Web Tu Punto de Inicio y del Kit Universal | `/kit-retomar` sin intervención (`claude -p`) con lectura comprobada | Dos retomas con Sonnet: cobertura completa verificada aparte y 8 de 8 preguntas de control en cada una; la del kit detectó los desfases de su memoria |
 | C-24 | 2026-11-03 | Kit Universal | `/kit-retomar` con lectura incompleta, y prueba de la marca de cierre sobre una copia de Web Tu Punto de Inicio | La sesión retomó con la salida del script y búsquedas sueltas, sin leer el roadmap ni el resumen de casos, y Felipe lo notó; origina MK-137 |
 | C-23 | 2026-11-02 | Web Tu Punto de Inicio | Adopción de la 3.10.0 con división de registros, y prueba de lectura | Dos registros divididos sin perder texto ni enlaces; 6 de 6 preguntas correctas sin ahorro de contexto; tres hallazgos aplicados en MK-118 |
@@ -464,6 +465,28 @@ Falló:
 Limitaciones de la prueba: la copia mostró 126 cambios sin guardar en Git que el original no tenía (rutas largas de la carpeta histórica que Windows no copió bien), así que no se tomó ese dato como del proyecto; y se ejecutó `sesion.py`, no el comando `/kit-retomar` completo con una sesión nueva sobre la copia.
 
 Cambios en el kit: MK-137 (marca de cierre en curso). Pendiente: decidir si `sesion.py retomar` debe listar los documentos que el comando manda leer y la sesión no abrió, para que una lectura incompleta se vea.
+
+## C-26 · Copias de Phoenix_Subtitle_Workflow e ia-local-piloto · retomar, cierre repetido y adopción sin intervención
+
+Contexto: segunda tanda de pruebas del mantenimiento bajo DK-037, a pedido de Felipe, antes de cerrar la sesión. Phoenix se copió con sus cambios sin commit (la adopción de la 3.10.0 de C-22), con el mismo estado de Git que el original. ia-local-piloto se clonó limpio, en su rama de trabajo. A las dos copias se les quitó el remoto, para que un `git push` no llegara al original.
+
+Funcionó:
+
+- Phoenix, `/kit-retomar` con Sonnet: cobertura completa, verificada aparte, y 8 de 8 preguntas de control. La sesión vio desfases reales del proyecto: una frase repetida en la próxima acción y una memoria que habla de un remoto.
+- Phoenix, `/kit-cierre` dos veces en la misma sesión, ya con las correcciones: la línea de la bitácora quedó escrita una sola vez, en el formato de lista del proyecto y con la hora del reloj. La memoria quedó sin tocar, porque no hubo cambios materiales. El cierre quedó incompleto solo por el commit, que el proyecto reserva a Felipe.
+- ia-local-piloto, `/kit-adoptar` con Opus: se detuvo en el paso 1 porque el kit no estaba en su rama principal y tenía cambios sin commit, y lo dijo con tres opciones. Autorizada a seguir, leyó lo exigido, cruzó las reglas una por una (el comparador había dado 0 coincidencias de texto) y propuso sin escribir. Costo estimado: 3,99 dólares, la prueba más cara.
+
+Falló y se corrigió (MK-143):
+
+- La bitácora de Phoenix es una lista. `sesion.py bitacora` se negaba a escribir en ella y la verificación del cierre no la reconocía, así que el cierre de ese proyecto nunca podía quedar completo.
+- Una sesión sin cambios no podía cerrar completa, porque la verificación exigía la fecha de hoy en el estado vigente y el comando manda no editar. En la primera corrida la sesión no dejó la marca; en la segunda, sí.
+- Un cierre con pendientes conocidos se habría anunciado como «interrumpido» en la retoma siguiente.
+- La cobertura de la adopción dio una falta falsa: la memoria de ia-local-piloto se llama `ESTADO.md` y `MEMORIA.md`. La sesión lo explicó bien en su informe.
+- El orden de arranque de Phoenix dice «`docs/INDICE.md`: para ubicar… No hace falta leerlo entero.». La aclaración, en otra frase, no se aplicaba a la ruta.
+
+Límites: una corrida válida por comando y proyecto. `CIERRE_PENDIENTE` y `CIERRE_INTERRUMPIDO` solo están en las pruebas automáticas. Al terminar se restauraron el registro de ubicaciones y las marcas del equipo, y se borraron las copias y los registros de las sesiones de prueba.
+
+Cambios en el kit: MK-143.
 
 ## C-25 · Copias de Web Tu Punto de Inicio y del Kit Universal · `/kit-retomar` sin intervención con lectura comprobada
 

@@ -88,12 +88,14 @@ class Requisitos(Base):
         (self.raiz / "docs/aportes").mkdir()
         (self.raiz / "docs/aportes/README.md").write_text("# A\n", encoding="utf-8")
         (self.raiz / "docs/aportes/REGISTRO.md").write_text("# R\n", encoding="utf-8")
+        (self.raiz / "docs/OTRO2.md").write_text("# O2\n", encoding="utf-8")
         (self.raiz / "INICIO_PROYECTO.md").write_text(
             "# Inicio y reanudación\n\nAplicación: carga AGENTS.md; CLAUDE.md lo importa.\n\n## Orden de arranque\n\n"
             "1. Leer el estado vigente de la [memoria](docs/MEMORIA_PERSISTENTE.md). La [historia](docs/HISTORIA.md), solo si hace falta.\n"
             "2. Buscar en el índice de [decisiones](docs/DECISIONES.md) las que cite el estado.\n"
             "3. Revisar los aportes: docs/aportes/README.md y REGISTRO.md.\n"
-            "4. Según la tarea: [roadmap](docs/ROADMAP.md), [otro](<docs/OTRO.md>).\n\n## Referencias\n\nVer [casos](docs/CASOS.md).\n",
+            "4. Según la tarea: [roadmap](docs/ROADMAP.md), [otro](<docs/OTRO.md>).\n"
+            "5. [docs/OTRO2.md](docs/OTRO2.md): para ubicar cualquier otro documento. No hace falta leerlo entero.\n\n## Referencias\n\nVer [casos](docs/CASOS.md).\n",
             encoding="utf-8")
         (self.raiz / "AGENTS.md").write_text("# Reglas\n\nSin sección de inicio.\n", encoding="utf-8")
         lista = {r.nombre: r for r in cb.requisitos(self.raiz, "retomar")}
@@ -106,6 +108,7 @@ class Requisitos(Base):
         self.assertTrue(lista["docs/aportes/REGISTRO.md"].obligatorio)
         self.assertFalse(lista["docs/ROADMAP.md"].obligatorio)
         self.assertFalse(lista["docs/OTRO.md"].obligatorio)
+        self.assertFalse(lista["docs/OTRO2.md"].obligatorio)
         self.assertNotIn("docs/CASOS.md", lista)
         self.assertNotIn("CLAUDE.md", lista)
 
@@ -176,6 +179,18 @@ class Evaluacion(Base):
         lineas, codigo = self.evaluar()
         self.assertEqual(codigo, 0, lineas)
         self.assertTrue(any("lo carga Claude Code" in l for l in lineas))
+
+    def test_una_memoria_con_otro_nombre_es_aviso_y_no_falta(self) -> None:
+        (self.raiz / "docs/MEMORIA_PERSISTENTE.md").rename(self.raiz / "docs/ESTADO.md")
+        (self.raiz / "AGENTS.md").write_text("# Reglas propias\n\nSin línea de estado del kit.\n", encoding="utf-8")
+        self.usuario("<command-name>/kit-adoptar</command-name>")
+        self.leer("AGENTS.md")
+        for r in cb.requisitos(self.raiz, "adoptar"):
+            if r.archivo.is_file():
+                self.herramienta("Read", {"file_path": str(r.archivo)})
+        lineas, codigo = self.evaluar("adoptar")
+        self.assertEqual(codigo, 0, lineas)
+        self.assertTrue(any(l.startswith("aviso: no se ubicó la memoria") for l in lineas))
 
     def test_sin_registro_lista_lo_que_hay_que_leer(self) -> None:
         lineas, codigo = cb.evaluar(self.raiz, "retomar", None)

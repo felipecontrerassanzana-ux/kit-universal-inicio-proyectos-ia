@@ -8,6 +8,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+### Corregido
+
+- Bitácora en lista, sesión sin cambios (`cierre --sin-cambios`), cierre con pendientes (`CIERRE_PENDIENTE`) y memoria con otro nombre en la cobertura (MK-143) ([MK-143](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ## [3.12.0] - 2026-11-03
 
 Por qué MENOR: Retomar sin el contexto completo fue un fallo crítico observado (C-24): la lectura que decide cómo seguir se lee entera, se declara y se comprueba por código, y la plantilla breve recibe las reglas del bloque que le faltaban.

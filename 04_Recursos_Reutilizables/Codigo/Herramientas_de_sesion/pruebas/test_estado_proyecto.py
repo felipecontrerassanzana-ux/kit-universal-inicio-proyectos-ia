@@ -310,6 +310,34 @@ class PruebasCierreEnCurso(Base):
         self.assertEqual(self.correr("cierre", "--proyecto", str(self.proyecto), "--marcas", str(self.marcas))[0], 1)
         self.assertEqual(len(list(self.marcas.glob("*.json"))), 1)
 
+    def test_un_cierre_verificado_con_pendientes_dice_pendiente_y_no_interrumpido(self) -> None:
+        self.proyecto_con_git(memoria("2026-11-01"))
+        self.correr("cierre", "--iniciar", "--proyecto", str(self.proyecto), "--marcas", str(self.marcas))
+        codigo, texto = self.correr("cierre", "--proyecto", str(self.proyecto), "--marcas", str(self.marcas))
+        self.assertEqual(codigo, 1)
+        self.assertIn("CIERRE_PENDIENTE", texto)
+        informe = "\n".join(ep.informe_retomar(self.proyecto, self.registro, HOY, self.marcas))
+        self.assertIn("CIERRE_PENDIENTE", informe)
+        self.assertNotIn("CIERRE_INTERRUMPIDO", informe)
+        self.assertIn("falta: el estado vigente de la memoria no lleva la fecha de hoy", informe)
+
+    def test_sin_cambios_no_exige_la_fecha_y_el_tamano_previo_es_aviso(self) -> None:
+        self.proyecto_con_git(memoria("2026-11-01", extra="x" * 5000))
+        lineas, completo = ep.informe_cierre(self.proyecto, HOY)
+        self.assertFalse(completo)
+        lineas, completo = ep.informe_cierre(self.proyecto, HOY, sin_cambios=True)
+        self.assertTrue(completo, lineas)
+        self.assertTrue(any(l.startswith("aviso: el estado vigente pesa") for l in lineas))
+        self.assertTrue(any("sin cambios materiales" in l for l in lineas))
+
+    def test_una_bitacora_en_lista_cuenta_para_el_cierre(self) -> None:
+        self.proyecto_con_git()
+        self.escribir("Documentos/BITACORA_SESIONES.md", "# Bitácora\n\n- 2026-11-03 10:00 — Trabajo.\n")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "lista")
+        lineas, completo = ep.informe_cierre(self.proyecto, HOY)
+        self.assertTrue(completo, lineas)
+
     def test_una_marca_ilegible_se_avisa_y_no_se_ignora(self) -> None:
         self.proyecto_con_git()
         ep.poner_marca(self.proyecto, self.marcas, datetime(2026, 11, 3, 9, 0, 0))

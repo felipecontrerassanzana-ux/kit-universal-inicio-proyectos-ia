@@ -102,8 +102,16 @@ def de_la_seccion_de_inicio(raiz: Path) -> list[Requisito]:
         for linea in lineas_de_arranque(ep.leer(fuente), patron):
             linea = ENLACE_MD.sub(lambda m: f"{m.group(1)} `{m.group(2)}`", linea)
             previo: Path | None = None
+            de_la_clausula_anterior: list[Requisito] = []
             for clausula in re.split(r"(?<=[.;])\s+", linea):
                 obligatorio = not OPCIONAL.search(clausula)
+                if not RUTA_MD.search(clausula):
+                    # «X: para ubicar otros. No hace falta leerlo entero.»: la aclaración sin ruta va con lo anterior.
+                    if not obligatorio:
+                        for r in de_la_clausula_anterior:
+                            r.obligatorio = False
+                    continue
+                de_la_clausula_anterior = []
                 anterior = 0
                 for r in RUTA_MD.finditer(clausula):
                     ruta = (r.group(1) or r.group(2)).strip().replace("\\", "/").split("#", 1)[0]
@@ -124,7 +132,9 @@ def de_la_seccion_de_inicio(raiz: Path) -> list[Requisito]:
                         modo, seccion = "busqueda", None
                     else:
                         modo, seccion = "entero", None
-                    salida.append(Requisito(archivo, ruta, modo, seccion, obligatorio, nombre))
+                    requisito = Requisito(archivo, ruta, modo, seccion, obligatorio, nombre)
+                    salida.append(requisito)
+                    de_la_clausula_anterior.append(requisito)
     return salida
 
 
@@ -136,7 +146,9 @@ def requisitos(raiz: Path, comando: str, kit: Path = KIT) -> list[Requisito]:
     for item in entrada.get("proyecto", []):
         archivo = ep.ubicar_memoria(raiz) if item.get("memoria") else raiz / item["ruta"]
         if archivo is None:
-            lista.append(Requisito(raiz / "MEMORIA_PERSISTENTE.md", "memoria persistente", item["modo"], None, True, "manifiesto"))
+            # Un proyecto que aún no sigue el kit puede llamar a su memoria de otro modo (ESTADO.md, MEMORIA.md…):
+            # no se inventa una falta; se pide declararla.
+            lista.append(Requisito(raiz / "MEMORIA_PERSISTENTE.md", "memoria persistente", item["modo"], None, True, "sin_ubicar"))
             continue
         if item.get("si_existe") and not archivo.is_file():
             continue
@@ -403,9 +415,13 @@ def evaluar(raiz: Path, comando: str, registro: Path | None, kit: Path = KIT) ->
                  "nota: no hay registro de Claude Code para esta carpeta; declara a mano qué leíste entero, qué en parte y qué no.",
                  "Lo que hay que leer:"] + [f"- {describir(r)}" for r in lista]), 3
     leido = lecturas(desde_el_comando(eventos_de(registro), comando), lista)
-    hechos, faltas, consultas = [], [], []
+    hechos, faltas, consultas, avisos = [], [], [], []
     for r in lista:
         etiqueta = describir(r)
+        if r.origen == "sin_ubicar":
+            avisos.append("no se ubicó la memoria persistente por código (ni la que nombra la línea de estado ni "
+                          "`MEMORIA_PERSISTENTE.md`); si el proyecto la llama de otro modo, declara en el informe qué leíste de ella")
+            continue
         if not r.archivo.is_file():
             (faltas if r.obligatorio else consultas).append(f"{etiqueta}: el archivo no existe")
             continue
@@ -439,7 +455,8 @@ def evaluar(raiz: Path, comando: str, registro: Path | None, kit: Path = KIT) ->
         (faltas if r.obligatorio else consultas).append(f"{etiqueta}: {detalle}")
     completa = not faltas
     salida = [f"COBERTURA: {'COMPLETA' if completa else 'INCOMPLETA'} ({comando})", f"registro: {registro}"]
-    salida += [f"ok: {h}" for h in hechos] + [f"falta: {f}" for f in faltas] + [f"consulta sin leer: {c}" for c in consultas]
+    salida += ([f"ok: {h}" for h in hechos] + [f"falta: {f}" for f in faltas] + [f"consulta sin leer: {c}" for c in consultas]
+               + [f"aviso: {a}" for a in avisos])
     if not completa:
         salida.append("Lee lo que falta (con Read, entero o desde la línea que indica) y vuelve a ejecutar esta orden antes de informar.")
     return salida, 0 if completa else 1
