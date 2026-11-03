@@ -63,6 +63,24 @@ python tiempo_por_proyecto.py --raiz RUTA_CONTENEDORA --csv horas.csv
 
 Límites: mide el tiempo dentro de Claude Code en este equipo, no lo pensado o hecho fuera ni lo trabajado con otras aplicaciones. Los registros viven en el perfil del usuario y la aplicación puede depurarlos con el tiempo; para conservar la historia, guardar el CSV periódicamente. El script dice cuánto; `/kit-cierre` anota en la bitácora del proyecto qué se hizo en cada sesión, y ambas cosas se cruzan por fecha.
 
+## Tokens por proyecto, sesión y comando
+
+Cada respuesta del modelo queda en esos mismos registros con su consumo. [consumo_por_proyecto.py](consumo_por_proyecto.py) lo suma por proyecto, por sesión y por comando del kit, y es el instrumento para medir un comando antes y después de cambiarlo (regla 7 de [AHORRO_DE_CONTEXTO.md](../AHORRO_DE_CONTEXTO.md)):
+
+```text
+python consumo_por_proyecto.py
+python consumo_por_proyecto.py --dias 7 --sesiones
+python consumo_por_proyecto.py --raiz RUTA_DEL_PROYECTO --csv consumo.csv
+```
+
+- **Contexto** es lo que el modelo leyó en una respuesta: la entrada más la caché. Crece con la conversación, porque cada respuesta relee todo lo anterior. **Entrada procesada** es la suma del contexto de todas las respuestas: lo que una conversación larga multiplica.
+- **Por comando**: cada invocación de un `/kit-…`, hasta el comando siguiente o `/clear`. «Lo que sumó hasta su primera respuesta» es cuánto creció el contexto hasta lo que el comando entregó antes del siguiente mensaje de la persona: lo que leyó para cumplirlo. El resto del tramo es el trabajo que siguió en la misma conversación.
+- **Por sesión** (`--sesiones`): comandos usados, modelo, contexto inicial y máximo, y los subagentes aparte. Marca como larga la que llega a 150 mil tokens de contexto; `--larga` cambia el umbral.
+- Una misma respuesta aparece en varias líneas del registro, una por bloque; se cuenta una vez. Un nombre de comando dentro de la salida de una herramienta no cuenta como invocación.
+- Del contenido toma solo el nombre de los comandos invocados. No muestra nada más de las conversaciones.
+
+Límites: no es lo que descuenta el plan. La caché leída cuesta menos que la entrada nueva, y la proporción depende del modelo y del plan; `/usage`, dentro de la aplicación, da el uso de la cuenta, pero suma todas las sesiones de la máquina. Si la aplicación compactó la conversación a mitad de un comando, lo que sumó ese comando sale bajo. Mide Claude Code; OpenCode y Codex guardan otros registros.
+
 ## Comprobado y no comprobado
 
 Observado el 2026-10-12 con Claude Code 2.1.296 en Windows, en carpetas de prueba sintéticas y sesiones no interactivas:
@@ -76,5 +94,7 @@ En un proyecto real abierto con la extensión de VS Code 2.1.296, las reglas de 
 `accesos_directos.ps1`: analizador estático sin hallazgos y ejecución en Windows PowerShell 5.1 y PowerShell 7 sobre carpetas sintéticas, incluidos nombres con acentos, nombres repetidos, retiro de accesos obsoletos y conservación de accesos ajenos. La primera ejecución real mostró un fallo, ya corregido: con un destino escrito como `carpeta\.` los accesos se creaban y se retiraban en la misma pasada. No se probó abrir VS Code haciendo doble clic en un acceso.
 
 `tiempo_por_proyecto.py`: siete pruebas automáticas con registros sintéticos y una ejecución sobre los registros reales del equipo, cuyo resultado coincidió con las horas de inicio y fin conocidas de las conversaciones.
+
+`consumo_por_proyecto.py`: nueve pruebas automáticas con registros sintéticos (respuestas repetidas, comandos frente a salidas de herramientas, `/model` y `/clear`, primera respuesta, subagentes, líneas dañadas, filtros, informe y CSV) y una ejecución el 2026-11-03 sobre los 55 registros reales del equipo (Claude Code de la extensión de VS Code). Los campos de consumo se comprobaron en ese registro; no se comprobó si versiones anteriores de la aplicación los guardaban igual.
 
 Qué comandos se observaron y cuáles no, y las pruebas del instalador, están en [Comandos del kit](../Comandos_del_kit/README.md#comprobado-y-no-comprobado).

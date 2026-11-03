@@ -72,3 +72,36 @@ Suma de los documentos `.md` del kit que el texto de cada comando cita, por su t
 Tamaño del material: núcleo, 9 documentos y 128 KB; métodos transversales, 9 y 82 KB; módulos especializados, 18 y 216 KB. El documento más pesado es el anexo de copia y coordinación del módulo de migración (50 KB), seguido de la plantilla de reglas del componente 05 (30 KB) y la plantilla de memoria del componente 04 (25 KB).
 
 Lectura: la carga que queda no es mecánica sino de reglas que la IA debe leer. Lo mecánico que se puede agregar es una herramienta que extraiga una sección por su encabezado; decidir qué secciones necesita cada comando es juicio y es el objeto del análisis profundo (RK-79).
+
+## Análisis profundo del kit (RK-79), 2026-11-03, en curso
+
+Encargo de Felipe: analizar el kit completo (núcleo, métodos y módulos) para ver qué puede pasar a Python, para gastar menos tokens o mejorar la operativa. Felipe aprobó hacer el registro, el contador de consumo y los arreglos chicos; la eliminación de reglas repetidas del núcleo es decisión suya (opinión dada en el chat: casi toda la repetición sobra, salvo la plantilla breve y el bloque copiable del componente 05, que tienen motivo).
+
+### Medido
+
+- Contexto al primer mensaje de una sesión de Claude Code: **unos 48k tokens** antes de leer el proyecto (registro de la sesión del 2026-11-03, campo `usage` de cada respuesta). Los archivos del kit que se cargan solos (`AGENTS.md`, `CLAUDE.md`, la memoria automática y el texto del comando) son unos 5k; el resto es de la aplicación: herramientas, conectores y skills instalados.
+- `/kit-iniciar` lee más de lo anotado en la medición anterior (68 KB): el iniciador, en su paso 5, manda leer los componentes 01 a 08 en orden (unos 126 KB), además del README del kit (22 KB), la entrada vigente del CHANGELOG y los índices de métodos y módulos (unos 12 KB). Cota superior: unos 160 KB, del orden de 45k tokens.
+- `/kit-adoptar` lee enteros documentos de los que usa una parte: de `PERFILES_DE_APLICACION.md` (17 KB) solo P-02 (4,7 KB); de `03_ESTRUCTURA_BASE_CARPETAS.md` (22 KB) solo los nombres (unos 2,3 KB); los componentes 04 y 05 completos (55 KB).
+
+### Repeticiones en el núcleo
+
+1. El componente 05 dice que su bloque de reglas es el único completo, pero sus secciones «Reglas obligatorias», «Primera respuesta», «Continuidad y autoridad» y «Organización propia y evolutiva» (unos 5 KB) repiten parte de él.
+2. El prompt 01 y el iniciador 00 son dos versiones del mismo arranque; `/kit-iniciar` aplica el 00, que manda leer también el 01.
+3. El checklist 07 (19 KB) reescribe como casillas reglas del bloque y del protocolo 04; en un inicio bastan sus secciones «Acuse del diagnóstico completo» y «Estructura».
+4. Crear `AGENTS.md` breve, `CLAUDE.md` de P-02, CHANGELOG y Git se dice en tres lugares: `kit-iniciar` (paso 4), el iniciador (paso 8) y el bloque de reglas.
+5. Los diez comandos repiten el párrafo del nivel de modelo; tres repiten la comprobación de carpeta única y el párrafo «Lo que propongas o escribas».
+
+Deliberadas: la plantilla breve 11 (resumen para el archivo que se carga en cada sesión; vale el 05 si difieren) y el bloque del 05 (se copia cuando la IA no tendrá acceso al kit).
+
+### Candidatos a código
+
+| # | Herramienta | Valor | Estado |
+|---|---|---|---|
+| 1 | Contador de consumo por proyecto y sesión desde los registros de Claude Code (RK-47) | Alto: permite medir lo demás | En esta unidad |
+| 2 | `leer_seccion.py` y comandos que citan secciones | Estimado: unos 9k tokens por adopción y 15k por inicio, sin medir | Después de medir |
+| 3 | Comparador de reglas para adoptar: `AGENTS.md` del proyecto frente a la plantilla 11, y extracto del CHANGELOG entre la versión declarada y la vigente | Evita leer 55 KB de plantillas y 35 KB de CHANGELOG | Después de medir |
+| 4 | `sesion.py estado`: la IA escribe el estado nuevo; el código pasa el anterior a la historia con su fecha y revisa los 4 KB | Se usa en cada cierre, pausa y reactivación | En esta unidad |
+| 5 | Bloqueo de la pausa por código (RK-76) | Evita dañar `.claude/settings.json` | En esta unidad |
+| 6 | Base del proyecto al iniciar o adoptar (RK-77) | Una vez por proyecto | Propuesta |
+| 7 | `sesion.py retomar` no halló la memoria del propio kit, que se llama `MEMORIA_PERSISTENTE_KIT.md` | Proyectos con otro nombre de memoria | En esta unidad |
+| 8 | Comprobación de carpeta única en el reconocimiento, que hoy repiten tres comandos | Menor | En esta unidad |

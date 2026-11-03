@@ -181,7 +181,7 @@ class PruebasRetomar(Base):
     def test_sin_memoria_ni_git_lo_dice(self) -> None:
         self.escribir("AGENTS.md", ESTADO)
         texto = "\n".join(ep.informe_retomar(self.proyecto, self.registro, HOY))
-        self.assertIn("no se encontró `MEMORIA_PERSISTENTE.md`", texto)
+        self.assertIn("Memoria persistente: no se encontró", texto)
         self.assertIn("No es un repositorio Git", texto)
 
     def test_avisa_los_documentos_grandes_y_los_registros_historicos(self) -> None:

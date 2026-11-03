@@ -178,5 +178,31 @@ class PruebasOrden(Base):
             self.assertEqual(rp.main([str(self.raiz / "no_existe")]), 2)
 
 
+class PruebasCarpeta(Base):
+    def test_un_proyecto(self) -> None:
+        self.proyecto()
+        self.assertIn("\nCARPETA: UN_PROYECTO\n", rp.informe(self.raiz, None))
+
+    def test_carpeta_que_contiene_el_kit_no_se_reconoce(self) -> None:
+        for ruta in ("Kit/01_Inicio_Universal/a.md", "Kit/04_Recursos_Reutilizables/b.md"):
+            escribir(self.raiz, ruta, "x\n")
+        texto = rp.informe(self.raiz, None)
+        self.assertIn("CARPETA: CONTIENE_EL_KIT", texto)
+        self.assertNotIn("## Resumen", texto)
+
+    def test_carpeta_que_agrupa_proyectos(self) -> None:
+        escribir(self.raiz, "Uno/AGENTS.md", ESTADO)
+        escribir(self.raiz, "Dos/CLAUDE.md", "@AGENTS.md\n")
+        escribir(self.raiz, "Notas/a.md", "x\n")
+        texto = rp.informe(self.raiz, None)
+        self.assertIn("CARPETA: AGRUPA_PROYECTOS", texto)
+        self.assertIn("Dos, Uno", texto)
+
+    def test_una_sola_subcarpeta_con_reglas_es_un_proyecto(self) -> None:
+        self.proyecto()
+        escribir(self.raiz, "Modulo/AGENTS.md", ESTADO)
+        self.assertIn("CARPETA: UN_PROYECTO", rp.informe(self.raiz, None))
+
+
 if __name__ == "__main__":
     unittest.main()
