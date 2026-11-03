@@ -2,6 +2,14 @@
 
 Versión del kit 3.10.0 · 2026-11-02. Este manual explica cómo conducir un proyecto con una IA usando el kit, sea cual sea la aplicación que uses. No hace falta programar.
 
+Por dónde empezar, según lo que necesites:
+
+- **Es tu primera vez:** lee «Qué es el kit y qué necesitas», «Antes de empezar» y «El ciclo de un proyecto».
+- **Ya tienes un proyecto en marcha:** ve a «Recibir un proyecto que viene de otra aplicación» o a «Actualizar un proyecto a una versión nueva del kit».
+- **Quieres pedir mejor o revisar lo que hace la IA:** «Cómo pedir las cosas» y «Cómo revisar lo que hace la IA».
+- **Se te agota el límite de uso:** «Modelos y ahorro de sesiones».
+- **Un término no te suena:** el «Glosario», al final.
+
 ## Qué es el kit y qué necesitas
 
 El kit es una forma de trabajar con una IA en proyectos que duran más de una conversación. Su idea central es que el proyecto vive en sus archivos, no en el chat. Las reglas, el estado, las decisiones y lo que falta quedan escritos en su carpeta. Así puedes cerrar una sesión, abrir otra días después, o cambiar de aplicación, y la IA retoma desde donde quedó sin que tengas que volver a explicarlo.
@@ -69,6 +77,8 @@ Al iniciar un proyecto con el kit, la IA te propone una organización y, cuando 
 | Bitácora de sesiones | Una línea por sesión: cuándo y qué se hizo |
 | Bandeja de aportes | La carpeta donde dejas tus documentos, por ejemplo `Documentos/00 Aportes del usuario/` |
 
+Los registros que solo crecen (la historia de la memoria, las decisiones, el registro de cambios y la bitácora) no se resumen ni se recortan. Cuando uno pasa de unos 60 KB, la IA te propone dividirlo en un índice y tramos, sin cambiar una palabra de su texto, para no tener que leerlo entero en cada sesión. Solo lo hace si lo autorizas.
+
 Además, el proyecto lleva su historial en Git, aunque no sea de programación: cada trabajo terminado y cada cierre quedan como una versión de los archivos, y se puede volver atrás. Si el proyecto lleva un registro de cambios (`CHANGELOG.md`), cada entrega queda anotada con los documentos que cambió; la IA te propone una etiqueta de Git para esa entrega, y con ella se puede recuperar un documento tal como estaba. Si falta Git, la IA lo resuelve en el momento, con tu permiso: si Git no está instalado, puedes usar el instalador del kit o pedirle que lo instale ella; si la carpeta todavía no tiene repositorio, lo inicia.
 
 El resto de la estructura se adapta a cada proyecto. No hay un número obligatorio de carpetas, y la organización crece cuando la información lo necesita.
@@ -95,7 +105,7 @@ Cuando un proyecto ya existe y lo conducía otra IA, se recibe en su lugar, sin 
 
 ### Actualizar un proyecto a una versión nueva del kit
 
-Actualizar el kit no cambia los proyectos ya iniciados: cada uno adopta la versión nueva cuando tú lo decides, con el mismo paso de adoptar. La IA lee qué cambió en el kit desde la versión que declara el proyecto y te propone solo lo necesario, sin renombrar ni reorganizar lo existente.
+Actualizar el kit no cambia los proyectos ya iniciados: cada uno adopta la versión nueva cuando tú lo decides, con el mismo paso de adoptar. La IA lee qué cambió en el kit desde la versión que declara el proyecto y te propone solo lo necesario, sin renombrar ni reorganizar lo existente. Entre lo que revisa están la ruta del kit o un marcador sin resolver que haya quedado escrito en las reglas del proyecto, y los registros históricos que ya pasan de unos 60 KB.
 
 ### Retomar una sesión
 

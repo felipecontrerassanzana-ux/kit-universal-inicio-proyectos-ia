@@ -14,6 +14,8 @@ Comprobaciones:
               según la regla de la 3.5.0
   indices     cada índice de registro dividido enlaza todos los tramos de su
               carpeta
+  comandos    el README y el manual solo nombran comandos que existen, y cada
+              comando existente aparece en los dos
 
 Sale con 0 si no hay problemas y con 1 si encuentra alguno.
 """
@@ -33,6 +35,10 @@ ENCABEZADO = re.compile(r"^#{1,6}\s+(.*?)\s*#*\s*$")
 VERSION_README = re.compile(r"Versión metodológica: (\d+\.\d+\.\d+)")
 VERSION_CHANGELOG = re.compile(r"^## \[(\d+\.\d+\.\d+)\]", re.MULTILINE)
 VERSION_README_PIE = re.compile(r"\*\*Versión (\d+\.\d+\.\d+), del")
+
+COMANDO = re.compile(r"(?<![\w/])[/@](kit-[a-z]+)\b")
+COMANDOS_CARPETA = "04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills"
+DOCUMENTOS_DE_COMANDOS = ("README.md", "MANUAL_USUARIO.md")
 
 # Índices de registros divididos: archivo índice y carpeta de sus tramos.
 INDICES = (
@@ -154,9 +160,31 @@ def comprobar_indices(raiz: Path) -> list[str]:
     return problemas
 
 
+def comprobar_comandos(raiz: Path) -> list[str]:
+    carpeta = raiz / COMANDOS_CARPETA
+    if not carpeta.is_dir():
+        return []
+    existentes = {d.name for d in carpeta.iterdir() if d.is_dir()}
+    problemas = []
+    for nombre in DOCUMENTOS_DE_COMANDOS:
+        archivo = raiz / nombre
+        if not archivo.exists():
+            continue
+        mencionados: set[str] = set()
+        for n, linea in enumerate(archivo.read_text(encoding="utf-8").split("\n"), 1):
+            for comando in COMANDO.findall(linea):
+                mencionados.add(comando)
+                if comando not in existentes:
+                    problemas.append(f"comandos: {nombre}:{n} nombra «{comando}», que no existe")
+        for comando in sorted(existentes - mencionados):
+            problemas.append(f"comandos: {nombre} no menciona «{comando}»")
+    return problemas
+
+
 def comprobar(raiz: Path) -> list[str]:
     return (comprobar_enlaces(raiz) + comprobar_version(raiz)
-            + comprobar_marcadores(raiz) + comprobar_indices(raiz))
+            + comprobar_marcadores(raiz) + comprobar_indices(raiz)
+            + comprobar_comandos(raiz))
 
 
 def main() -> int:

@@ -105,6 +105,26 @@ class PruebasVersionMarcadoresIndices(unittest.TestCase):
         escribir(self.raiz, "Mantenimiento/Historia_memoria/t2.md", "## b\n")
         self.assertEqual(ck.comprobar_indices(self.raiz), [])
 
+    def test_comando_inexistente_y_comando_sin_mencionar(self) -> None:
+        carpeta = "04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills"
+        escribir(self.raiz, f"{carpeta}/kit-uno/SKILL.md", "x\n")
+        escribir(self.raiz, f"{carpeta}/kit-dos/SKILL.md", "x\n")
+        escribir(self.raiz, "README.md", "linea uno\n\n`/kit-uno` y `/kit-fantasma`; en OpenCode, `@kit-dos`.\n")
+        escribir(self.raiz, "MANUAL_USUARIO.md", "`/kit-uno` y `/kit-dos`.\n")
+        problemas = ck.comprobar_comandos(self.raiz)
+        self.assertEqual(len(problemas), 1)
+        self.assertIn("README.md:3", problemas[0])
+        self.assertIn("kit-fantasma", problemas[0])
+
+    def test_comando_ausente_de_un_documento(self) -> None:
+        carpeta = "04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills"
+        escribir(self.raiz, f"{carpeta}/kit-uno/SKILL.md", "x\n")
+        escribir(self.raiz, "README.md", "`/kit-uno`\n")
+        escribir(self.raiz, "MANUAL_USUARIO.md", "sin comandos\n")
+        problemas = ck.comprobar_comandos(self.raiz)
+        self.assertEqual(len(problemas), 1)
+        self.assertIn("MANUAL_USUARIO.md no menciona", problemas[0])
+
 
 if __name__ == "__main__":
     unittest.main()
