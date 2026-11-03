@@ -2,6 +2,12 @@
 
 Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). La entrada más reciente va primero.
 
+## 2026-11-03 · Herramienta de sesión: la bitácora con la hora real
+
+Con «integra 149 y continúa» se integró la #149 y se siguió con RK-68. Se escribió `sesion.py bitacora`, que agrega la línea de la bitácora con la fecha y la hora del reloj del equipo y no admite otra, porque en esta misma sesión la IA inventó una hora. `/kit-cierre` la usa en su paso 4. Se probó con 12 pruebas y ejecutando la orden instalada desde bash, Windows PowerShell 5.1 y PowerShell 7. Detalle en MK-125.
+
+Estado que dejó de ser vigente: «RK-68 con `bitacora`, `estado` y `dividir` pendientes».
+
 ## 2026-11-03 · Corrección sobre RK-66 y comandos en Codex
 
 Tras integrar la #148, Felipe pidió continuar el desarrollo. Al empezar RK-66 se comprobó que el instalador ya escribe `agents/openai.yaml` con la invocación implícita apagada para Codex y OpenCode, con una prueba: el «hallazgo» de la entrada anterior («queda por verificar si Codex invoca solos los comandos») era un error de la búsqueda, que no incluyó ese archivo. RK-66 se descartó. Se leyó la documentación literal de Codex y se documentó cómo se invocan los comandos en esa aplicación (`$` o `/skills`); el comprobador pasó a validar los comandos contra la especificación Agent Skills (RK-67). Detalle en MK-124.
