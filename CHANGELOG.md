@@ -8,6 +8,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+### Agregado
+
+- `mover_proyecto.py`: una herramienta opcional que reescribe por código las rutas absolutas escritas en los archivos de un proyecto al moverlo de carpeta, con simulación primero ([MK-130](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ## [3.10.2] - 2026-11-03
 
 Por qué PATCH: se agregan herramientas opcionales y se ajustan comandos y documentos, sin una regla nueva en el núcleo.

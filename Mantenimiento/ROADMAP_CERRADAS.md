@@ -4,6 +4,7 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-75 | Aplicada en MK-130 el 2026-11-03 como `mover_proyecto.py`, sin la opción de renombrar el historial de Claude Code: esa carpeta se guarda por ruta con una convención no documentada y la herramienta solo la informa |
 | RK-74 | Aplicada en MK-128 el 2026-11-03: `reconocer_proyecto.py` genera el informe previo y `/kit-adoptar`, `/kit-recibir` y `/kit-revisar` lo leen antes que nada. Queda sin medir cuántos tokens ahorra, que se haría con el procedimiento de MK-117 en una adopción real, antes y después |
 | RK-70 | Aplicada en MK-127 el 2026-11-03, con menos de lo que se anotó: el perfil P-02 ya documentaba que Claude Code lee `AGENTS.md` desde la 2.1.277 y por qué el `CLAUDE.md` de respaldo se sigue recomendando; la propuesta lo daba por pendiente porque no se leyó el perfil. Se sumó lo observado en Claude Code 2.1.296, el tope de 32 KiB de Codex y lo leído de la versión 1 de OpenCode, que falta contrastar con la 2 |
 | RK-67 | Aplicada en MK-124: el comprobador de coherencia valida cada comando contra la especificación Agent Skills (nombre igual a su carpeta y bien formado, descripción de 1 a 1024 caracteres, menos de 500 líneas). Los diez comandos la cumplen |
