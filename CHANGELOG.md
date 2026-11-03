@@ -10,6 +10,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Corregido
 
+- La cobertura reconoce lecturas «cuando sean pertinentes» y exige entera una memoria sin apartado «Estado vigente» (MK-144) ([MK-144](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Bitácora en lista, sesión sin cambios (`cierre --sin-cambios`), cierre con pendientes (`CIERRE_PENDIENTE`) y memoria con otro nombre en la cobertura (MK-143) ([MK-143](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ## [3.12.0] - 2026-11-03

@@ -192,6 +192,26 @@ class Evaluacion(Base):
         self.assertEqual(codigo, 0, lineas)
         self.assertTrue(any(l.startswith("aviso: no se ubicó la memoria") for l in lineas))
 
+    def test_memoria_sin_estado_vigente_se_exige_entera_y_pertinente_es_consulta(self) -> None:
+        (self.raiz / "docs/MEMORIA_PERSISTENTE.md").write_text("# Memoria\n\n## Identidad y corte\n\nA.\n\n## Próxima acción\n\nB.\n", encoding="utf-8")
+        texto = AGENTS.replace("- Para el porqué, consultar `docs/HISTORIA.md`; no hace falta leerlo en cada sesión.",
+                               "- `docs/HISTORIA.md`: fundamentos, cuando sean pertinentes.")
+        (self.raiz / "AGENTS.md").write_text(texto, encoding="utf-8")
+        lista = {r.nombre: r for r in cb.requisitos(self.raiz, "retomar")}
+        self.assertFalse(lista["docs/HISTORIA.md"].obligatorio)
+        memoria = lista["docs/MEMORIA_PERSISTENTE.md"]
+        self.assertIn("no tiene apartado", cb.describir(memoria))
+        self.assertEqual(cb.rango_requerido(memoria), (1, 9))
+        self.usuario("<command-name>/kit-retomar</command-name>")
+        self.herramienta("Bash", {"command": "python sesion.py retomar"})
+        self.leer("AGENTS.md")
+        self.leer("docs/ROADMAP.md")
+        self.leer("docs/CASOS.md")
+        lineas, codigo = self.evaluar()
+        self.assertEqual(codigo, 1)  # retomar no muestra una memoria sin apartado: hay que leerla
+        self.leer("docs/MEMORIA_PERSISTENTE.md")
+        self.assertEqual(self.evaluar()[1], 0)
+
     def test_sin_registro_lista_lo_que_hay_que_leer(self) -> None:
         lineas, codigo = cb.evaluar(self.raiz, "retomar", None)
         self.assertEqual(codigo, 3)

@@ -23,6 +23,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-20 | 2026-10-27 | Kit Universal, este repositorio | `/kit-redactar` | Verificación del manual: VS Code faltaba y dos documentos desfasados sobre los comandos |
 | C-21 | 2026-11-02 | Kit Universal, este repositorio | `/kit-retomar` con propuestas numeradas | Felipe respondió por número a las siete propuestas en un solo mensaje |
 | C-22 | 2026-11-02 | Phoenix_Subtitle_Workflow | `/kit-adoptar` con la 3.10.0, con medición | Adopción escrita con +86,2k tokens de contexto; RK-56 cerrada; el commit y la comprobación de la carga quedan de Felipe |
+| C-27 | 2026-11-03 | Copias de PhoenixChapterManager y Web Tecno | `/kit-retomar` sin intervención en un proyecto a medio adoptar y en uno con el kit 3.3.2 | Cobertura completa y 8 de 8 en los dos; cada sesión halló desfases reales de su proyecto; dos ajustes de la cobertura antes de correr (MK-144) |
 | C-26 | 2026-11-03 | Copias de Phoenix_Subtitle_Workflow e ia-local-piloto | `/kit-retomar`, `/kit-cierre` repetido y `/kit-adoptar` sin intervención | Retoma con cobertura completa y 8 de 8; el cierre destapó cuatro fallos de las herramientas con proyectos reales (corregidos en MK-143); la adopción se detuvo bien ante el kit fuera de su rama principal y propuso sin escribir |
 | C-25 | 2026-11-03 | Copias de Web Tu Punto de Inicio y del Kit Universal | `/kit-retomar` sin intervención (`claude -p`) con lectura comprobada | Dos retomas con Sonnet: cobertura completa verificada aparte y 8 de 8 preguntas de control en cada una; la del kit detectó los desfases de su memoria |
 | C-24 | 2026-11-03 | Kit Universal | `/kit-retomar` con lectura incompleta, y prueba de la marca de cierre sobre una copia de Web Tu Punto de Inicio | La sesión retomó con la salida del script y búsquedas sueltas, sin leer el roadmap ni el resumen de casos, y Felipe lo notó; origina MK-137 |
@@ -465,6 +466,22 @@ Falló:
 Limitaciones de la prueba: la copia mostró 126 cambios sin guardar en Git que el original no tenía (rutas largas de la carpeta histórica que Windows no copió bien), así que no se tomó ese dato como del proyecto; y se ejecutó `sesion.py`, no el comando `/kit-retomar` completo con una sesión nueva sobre la copia.
 
 Cambios en el kit: MK-137 (marca de cierre en curso). Pendiente: decidir si `sesion.py retomar` debe listar los documentos que el comando manda leer y la sesión no abrió, para que una lectura incompleta se vea.
+
+## C-27 · Copias de PhoenixChapterManager y Web Tecno · `/kit-retomar` sin intervención
+
+Contexto: tercera tanda, autorizada por Felipe con esos dos proyectos. PhoenixChapterManager está a medio adoptar: sus `AGENTS.md`, `INICIO_PROYECTO.md` y memoria están sin commit, no tiene línea de estado y su memoria es anterior al formato del kit. Web Tecno adoptó la 3.3.2. Copias fieles (mismo estado de Git que el original, cambios sin commit incluidos), sin remoto; Sonnet, sin permiso de escritura.
+
+Funcionó:
+
+- Cobertura completa en los dos, verificada aparte sobre sus registros, y 8 de 8 preguntas de control en cada uno. Ninguna sesión registró la carpeta temporal.
+- PhoenixChapterManager: la sesión informó los archivos de la adopción sin seguimiento, la falta de línea de estado y la referencia al kit 2.5.26. Encontró además una sesión de su registro de desarrollo abierta desde el 2026-09-15 y nunca cerrada. También vio que los «nueve candidatos restantes» de la memoria no tienen respaldo en los documentos que leyó, y lo dejó como dato sin contrastar, sin inventarlo.
+- Web Tecno: vio que su roadmap y su guía de relevo siguen en la decisión D037 y en la maqueta v0.13, mientras la memoria va en WEB-D-047 y la v0.14, y aplicó la memoria. También señaló el desfase de versión del kit.
+
+Ajustado antes de correr (MK-144): la cobertura exigía entero un traspaso de 111 KB marcado «cuando sean pertinentes». Además, una memoria sin apartado «Estado vigente» habría dado una falta imposible de cumplir.
+
+Hallazgos de los proyectos, que no se corrigen desde el kit (cada proyecto, en su sesión): PhoenixChapterManager, con su adopción sin commit, sin línea de estado y con una sesión abierta; Web Tecno, con el roadmap y la guía de relevo desfasados y la adopción en la 3.3.2.
+
+Cambios en el kit: MK-144.
 
 ## C-26 · Copias de Phoenix_Subtitle_Workflow e ia-local-piloto · retomar, cierre repetido y adopción sin intervención
 

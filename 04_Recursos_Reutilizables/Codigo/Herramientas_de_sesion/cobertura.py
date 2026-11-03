@@ -28,7 +28,8 @@ KIT = Path(__file__).resolve().parents[3]
 MANIFIESTO = Path(__file__).resolve().with_name("lecturas.json")
 REGISTROS = Path.home() / ".claude" / "projects"
 LIMITE_READ = 2000  # líneas que entrega Read sin límite explícito
-OPCIONAL = re.compile(r"consult|no hace falta|no en cada sesi[oó]n|solo si|si hace falta|seg[uú]n la tarea|cuando (la tarea|el encargo)", re.IGNORECASE)
+OPCIONAL = re.compile(r"consult|no hace falta|no en cada sesi[oó]n|solo si|si hace falta|seg[uú]n la tarea|cuando (la tarea|el encargo)"
+                      r"|cuando sean? pertinentes?|si es pertinente|cuando corresponda|si corresponde", re.IGNORECASE)
 RUTA_MD = re.compile(r"`([^`\n]+?\.md)`|(?<![\w/.`\\-])([\w][\w./\\-]*\.md)(?![\w`])")
 REGISTRO_HISTORICO = re.compile(r"DECISIONES|BITACORA|CHANGELOG|HISTORIA", re.IGNORECASE)
 COMANDOS = ("retomar", "adoptar", "iniciar")
@@ -181,7 +182,9 @@ def requisitos(raiz: Path, comando: str, kit: Path = KIT) -> list[Requisito]:
 
 
 def describir(r: Requisito) -> str:
-    modo = {"entero": "entero", "seccion": f"sección «{r.seccion}»", "estado_vigente": "estado vigente",
+    sin_apartado = r.modo == "estado_vigente" and r.archivo.is_file() and ep.estado_vigente(ep.leer(r.archivo)) is None
+    modo = {"entero": "entero", "seccion": f"sección «{r.seccion}»",
+            "estado_vigente": "entera: no tiene apartado «Estado vigente»" if sin_apartado else "estado vigente",
             "busqueda": "buscar en él lo que se necesita, no leerlo entero"}[r.modo]
     peso = f" · {ep.kb(r.archivo.stat().st_size)}" if r.archivo.is_file() else " · NO EXISTE"
     return f"`{r.nombre}` ({modo}{peso})" + ("" if r.obligatorio else " · consulta, no obligatorio")
@@ -385,7 +388,8 @@ def rango_requerido(r: Requisito) -> tuple[int, int] | None:
                 while fin > i + 1 and not lineas[fin - 1].strip():
                     fin -= 1
                 return i + 1, fin
-        raise ErrorDeUso(f"`{r.nombre}` no tiene un apartado «Estado vigente»")
+        # Memoria anterior al formato del kit, sin apartado «Estado vigente»: el corte es toda la memoria.
+        return 1, max(total, 1)
     return None
 
 
@@ -434,8 +438,8 @@ def evaluar(raiz: Path, comando: str, registro: Path | None, kit: Path = KIT) ->
             (hechos if ok else (faltas if r.obligatorio else consultas)).append(etiqueta + ("" if ok else ": sin búsqueda ni lectura"))
             continue
         if r.modo == "estado_vigente" and leido.estado_por_retomar:
-            tamano = len((ep.estado_vigente(ep.leer(r.archivo)) or "").encode("utf-8"))
-            if tamano <= ep.MOSTRAR_ESTADO:
+            texto_estado = ep.estado_vigente(ep.leer(r.archivo))
+            if texto_estado is not None and len(texto_estado.encode("utf-8")) <= ep.MOSTRAR_ESTADO:
                 hechos.append(etiqueta + ": mostrado entero por `sesion.py retomar`")
                 continue
         try:

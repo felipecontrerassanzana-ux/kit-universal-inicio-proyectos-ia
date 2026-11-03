@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-144 — Cobertura para memorias anteriores al formato del kit y lecturas «cuando sean pertinentes» · 2026-11-03
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Al preparar las pruebas de C-27, la lista de lectura de PhoenixChapterManager pedía entero `TRASPASO_TOTAL_IA.md` (111 KB), que su orden de arranque marca para leer «cuando sean pertinentes», y su memoria, anterior al formato del kit, no tiene apartado «Estado vigente», lo que habría dado una falta imposible de cumplir. | Ninguna regla del núcleo cambia; cambia la herramienta de cobertura. | La detección de consultas no reconocía «cuando sean pertinentes», «si es pertinente», «cuando corresponda» ni «si corresponde», y el modo «estado vigente» suponía el formato del kit. | Esas expresiones marcan la lectura como consulta. Una memoria sin apartado «Estado vigente» se exige entera, la lista lo dice («entera: no tiene apartado…») y no se da por leída por `sesion.py retomar`, que no la muestra. | `04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/cobertura.py`, `pruebas/test_cobertura.py` |
+
+Probado: 118 pruebas de las herramientas de sesión. Observado en C-27 sobre copias de PhoenixChapterManager y Web Tecno: cobertura completa verificada aparte y 8 de 8 preguntas de control en cada uno.
+
 ## MK-143 — Cierre y cobertura ajustados a proyectos reales: bitácora en lista, sesión sin cambios, cierre pendiente y memoria con otro nombre · 2026-11-03
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
