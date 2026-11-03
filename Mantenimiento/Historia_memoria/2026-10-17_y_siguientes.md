@@ -2,6 +2,12 @@
 
 Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). La entrada más reciente va primero.
 
+## 2026-11-03 · Versión 3.10.1 y documentación para personas
+
+Con «haz todo» sobre cinco propuestas de documentación que leen personas: el README dice quién lee cada parte del kit, el manual suma «por dónde empezar», la división de registros y lo que revisa `/kit-adoptar`, y el comprobador verifica los comandos (MK-121; no se recortó el README, porque sus diagramas no están en el manual). Felipe leyó los documentos y los aprobó: se integraron las solicitudes #145 y #146. Con «autorizo las ramas y publica» se borraron las ramas integradas de la sesión y se publicó la 3.10.1 (MK-122), PATCH y no MENOR porque lo acumulado no agrega una regla al núcleo; el número queda a corrección de Felipe.
+
+Estado que dejó de ser vigente: «Sin publicar: MK-117 a MK-119» y «MK-120 pendiente de integrar».
+
 ## 2026-11-03 · Cierre de la cuarta sesión
 
 Retomada con Sonnet 5.5 y sin encargo. Felipe indicó leer en solo lectura `docs/06-gobierno/PRUEBA_DIVISION_DECISIONES.md` de Web Tu Punto de Inicio: la división de decisiones en dos tramos no perdió contexto (6 de 6) y no ahorró contexto con 66 KB. Se anotó como C-23. Se leyó ia-local-piloto en solo lectura (registros de 58 a 190 KB, decisiones D-0NN que se sustituyen) y se dejó la prueba equivalente preparada en un borrador local, `BORRADOR_PRUEBA_DIVISION_IA_LOCAL_PILOTO.md` en la raíz, que Felipe pidió excluir de Git porque es para uso interno; se excluyó en `.git/info/exclude`, solo en este equipo.

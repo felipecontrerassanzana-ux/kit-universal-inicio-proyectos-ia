@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-122 — versión 3.10.1, publica lo acumulado desde la 3.10.0 · 2026-11-03
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| MK-117 a MK-121 llevaban acumulados en «Sin publicar» y el kit no los publicaba | `AGENTS.md`: una versión se publica al cerrar la unidad o la sesión; la versión sube solo si cambia una regla del núcleo | Había que decidir el número. Lo acumulado no agrega una regla al núcleo: corrige la plantilla 11, aclara las reglas 7 y 8 de ahorro de contexto y ajusta un comando y los documentos | PATCH y no MENOR: 3.10.1. «Sin publicar» pasó a la 3.10.1 con su «Para adoptarla» y su «Comprobación». Versión en README, manual y las dos cabeceras que citan el kit como referencia. Comandos reinstalados con `instalar.py` | `CHANGELOG.md`, `README.md`, `MANUAL_USUARIO.md`, módulo de migración, perfiles de aplicación |
+
+Por indicación de Felipe («publica»); el número lo elegí yo por la regla de versiones y queda a su corrección. Comprobado: comprobador sin problemas, 13 pruebas del comprobador y las de `instalar.py`. No comprobado: la línea nueva de `/kit-adoptar` en un proyecto real. No se creó etiqueta de Git: el repositorio no tiene ninguna.
+
 ## MK-121 — documentación para personas: quién lee qué, por dónde empezar y comprobación de comandos · 2026-11-03
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
