@@ -2,6 +2,12 @@
 
 Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). La entrada más reciente va primero.
 
+## 2026-11-03 · Ubicación, retomar y cierre en código; evaluación de procesos
+
+Con «integra 154» se integró la #154. Felipe aclaró que mover un proyecto no se trata de los chats sino de las rutas fijas, y preguntó si la IA lo detecta sola o si el usuario debe avisar, y pidió evaluar qué otros procesos del kit pueden ser código. Pidió además que, cuando pregunte una opinión en esta etapa, se ejecute y después se le dé la opinión. Se construyó `sesion.py ubicacion`, `retomar` y `cierre`: la identidad de un proyecto es la huella de su primer commit y el equipo guarda dónde lo vio en `~/.kit-universal/proyectos.json`; si la carpeta registrada ya no existe, el proyecto se movió y la IA propone `mover_proyecto.py`. Se evaluaron los diez comandos en un borrador: RK-68 se cerró y se anotaron RK-76 a RK-78. Detalle en MK-131.
+
+Estado que dejó de ser vigente: RK-68 en el roadmap.
+
 ## 2026-11-03 · `mover_proyecto.py`
 
 Con «integra 153 y construye» se integró la #153 y se construyó RK-75: `mover_proyecto.py` rehace por código las rutas absolutas escritas en los archivos de un proyecto al moverlo, con simulación primero. Probado en simulación sobre tres proyectos reales y aplicando sobre una copia temporal de uno: 3 archivos y 4 líneas, sin cambiar el original. El recuento previo de rutas absolutas sobrestimaba el trabajo real. Felipe preguntó también si convenía usar un modelo más capaz que Sonnet: se respondió que para esta obra bastaba, y que conviene uno más capaz para decidir reglas del núcleo y para la primera adopción real. Detalle en MK-130.

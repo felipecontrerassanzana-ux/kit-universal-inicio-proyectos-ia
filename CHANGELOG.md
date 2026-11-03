@@ -10,7 +10,12 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Agregado
 
+- `sesion.py ubicacion`, `retomar` y `cierre`, en las herramientas de sesión: detectan por código que un proyecto cambió de carpeta, entregan la lectura mecánica para abrir una sesión y verifican el cierre ([MK-131](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `mover_proyecto.py`: una herramienta opcional que reescribe por código las rutas absolutas escritas en los archivos de un proyecto al moverlo de carpeta, con simulación primero ([MK-130](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Cambiado
+
+- `/kit-retomar` ejecuta primero la lectura mecánica y avisa si el proyecto cambió de carpeta; `/kit-cierre` verifica el cierre con una herramienta en vez de a mano ([MK-131](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ## [3.10.2] - 2026-11-03
 

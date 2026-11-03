@@ -1,0 +1,308 @@
+"""Lo mecánico de abrir y cerrar una sesión: dónde está el proyecto, en qué estado quedó y si el cierre está completo.
+
+Lo usa `sesion.py` (órdenes `ubicacion`, `retomar` y `cierre`). Solo lee el proyecto; lo único que escribe es
+el registro de ubicaciones del equipo, `~/.kit-universal/proyectos.json`, y solo con `--registrar`.
+
+Cómo sabe que un proyecto cambió de lugar: la identidad de un proyecto es la huella de su primer commit de
+Git, que no cambia al mover ni al clonar la carpeta. El equipo guarda, por identidad, las carpetas donde
+vio ese proyecto. Si el proyecto está ahora en una carpeta nueva y la que tenía registrada ya no existe,
+se movió; si la anterior sigue existiendo, es una copia. La ruta no se guarda dentro del proyecto, porque
+viajaría con él por GitHub y avisaría de un movimiento falso en cada equipo.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import subprocess
+from datetime import date
+from pathlib import Path
+
+REGISTRO = Path.home() / ".kit-universal" / "proyectos.json"
+LINEA_DE_ESTADO = re.compile(r"^Estado:\s*(EN_EJECUCION|PAUSADO|TERMINADO|POR_CONFIRMAR)\b")
+ENCABEZADO = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
+LINEAS_DE_ESTADO = 10
+TOPE_ESTADO = 4 * 1024
+TOPE_DOCUMENTO = 20 * 1024
+TOPE_REGISTRO = 60 * 1024
+MOSTRAR_ESTADO = 6 * 1024
+NOMBRES_DE_REGISTRO = (("Decisiones", "DECISIONES"), ("Bitácora", "BITACORA"), ("CHANGELOG", "CHANGELOG"), ("Historia", "HISTORIA"))
+EXCLUIDAS = {".git", "node_modules", ".venv", "venv", "__pycache__"}
+
+
+class ErrorDeUso(Exception):
+    pass
+
+
+def git(raiz: Path, *args: str) -> str | None:
+    try:
+        salida = subprocess.run(["git", "-C", str(raiz), *args], capture_output=True, check=True, timeout=30).stdout
+    except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired):
+        return None
+    return salida.decode("utf-8", errors="replace").strip()
+
+
+def raiz_del_proyecto(carpeta: Path) -> tuple[Path, bool]:
+    """La raíz del repositorio de la carpeta y si la carpeta dada es esa raíz; si no hay Git, la carpeta misma."""
+    superior = git(carpeta, "rev-parse", "--show-toplevel")
+    if not superior:
+        return carpeta.resolve(), True
+    raiz = Path(superior).resolve()
+    return raiz, os.path.normcase(str(raiz)) == os.path.normcase(str(carpeta.resolve()))
+
+
+def identidad(raiz: Path) -> str | None:
+    """Huella del primer commit del proyecto; None sin Git o sin commits."""
+    salida = git(raiz, "rev-list", "--max-parents=0", "HEAD")
+    return sorted(salida.split())[0] if salida else None
+
+
+def misma(a: str, b: str) -> bool:
+    return os.path.normcase(os.path.normpath(a)) == os.path.normcase(os.path.normpath(b))
+
+
+# ---------------------------------------------------------------- ubicación
+
+def cargar_registro(archivo: Path) -> dict:
+    if not archivo.exists():
+        return {"version": 1, "proyectos": {}}
+    try:
+        datos = json.loads(archivo.read_text(encoding="utf-8"))
+        if not isinstance(datos, dict) or not isinstance(datos.get("proyectos"), dict):
+            raise ValueError("estructura inesperada")
+    except (OSError, ValueError) as error:
+        raise ErrorDeUso(f"{archivo} no se puede leer ({error}); no se modificó") from error
+    return datos
+
+
+def guardar_registro(archivo: Path, datos: dict) -> None:
+    archivo.parent.mkdir(parents=True, exist_ok=True)
+    temporal = archivo.with_suffix(".tmp")
+    temporal.write_text(json.dumps(datos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    os.replace(temporal, archivo)
+
+
+def evaluar_ubicacion(raiz: Path, registro: dict) -> tuple[str, str | None, list[str]]:
+    """(estado, ruta anterior si se movió, rutas registradas). Estados: SIN_IDENTIDAD, NUEVA, IGUAL, MOVIDA, COPIA."""
+    clave = identidad(raiz)
+    if clave is None:
+        return "SIN_IDENTIDAD", None, []
+    rutas = list(registro["proyectos"].get(clave, {}).get("rutas", []))
+    if not rutas:
+        return "NUEVA", None, []
+    if any(misma(r, str(raiz)) for r in rutas):
+        return "IGUAL", None, rutas
+    faltan = [r for r in rutas if not os.path.isdir(r)]
+    if faltan:
+        return "MOVIDA", faltan[-1], rutas
+    return "COPIA", None, rutas
+
+
+def registrar_ubicacion(archivo: Path, registro: dict, raiz: Path, hoy: date) -> None:
+    clave = identidad(raiz)
+    if clave is None:
+        raise ErrorDeUso("el proyecto no tiene Git con commits: no hay identidad que registrar")
+    entrada = registro["proyectos"].setdefault(clave, {"nombre": raiz.name, "rutas": []})
+    rutas = [r for r in entrada.get("rutas", []) if os.path.isdir(r) and not misma(r, str(raiz))]
+    entrada.update({"nombre": raiz.name, "rutas": rutas + [str(raiz)], "visto": hoy.isoformat()})
+    guardar_registro(archivo, registro)
+
+
+def comando_mover(antes: str, ahora: str) -> str | None:
+    herramienta = Path(__file__).resolve().parent.parent / "Mover_proyecto" / "mover_proyecto.py"
+    if not herramienta.is_file():
+        return None
+    return f'python "{herramienta.as_posix()}" "{antes}" "{ahora}"'
+
+
+def informe_ubicacion(carpeta: Path, archivo_registro: Path, registrar: bool, hoy: date) -> list[str]:
+    raiz, es_raiz = raiz_del_proyecto(carpeta)
+    registro = cargar_registro(archivo_registro)
+    estado, antes, rutas = evaluar_ubicacion(raiz, registro)
+    lineas = [f"UBICACION: {estado}", f"ahora: {raiz}"]
+    if not es_raiz:
+        lineas.append("nota: la carpeta de trabajo no es la raíz del repositorio; se usa la raíz")
+    if estado == "SIN_IDENTIDAD":
+        lineas.append("nota: sin Git o sin commits no hay identidad para seguir al proyecto si se mueve (el kit pide Git)")
+    elif estado == "NUEVA":
+        lineas.append("nota: el equipo no había visto este proyecto" + ("; registrada su ubicación" if registrar else "; se registra con `registrar`"))
+    elif estado == "IGUAL":
+        lineas.append("nota: está donde el equipo lo registró")
+    elif estado == "COPIA":
+        lineas.append("nota: ya hay otra copia del proyecto en: " + "; ".join(rutas) + ("; registrada también esta" if registrar else ""))
+    elif estado == "MOVIDA":
+        lineas.append(f"antes: {antes}")
+        lineas.append("nota: la carpeta registrada ya no existe: el proyecto se movió. Las rutas absolutas escritas en sus archivos pueden haber quedado "
+                      "apuntando al lugar anterior." + ("; registrada la nueva ubicación" if registrar else " El registro no se actualiza hasta que se ejecute `ubicacion --registrar`."))
+        orden = comando_mover(antes or "", str(raiz))
+        if orden:
+            lineas.append(f"siguiente: simular con `{orden}`; con la autorización del usuario, repetir con `--aplicar`, y después ejecutar `ubicacion --registrar`")
+    if registrar and estado != "SIN_IDENTIDAD":
+        registrar_ubicacion(archivo_registro, registro, raiz, hoy)
+    return lineas
+
+
+# ---------------------------------------------------------------- lectura de la memoria y las reglas
+
+def leer(ruta: Path) -> str:
+    return ruta.read_text(encoding="utf-8", errors="replace")
+
+
+def mas_cercano(raiz: Path, patron: str) -> Path | None:
+    """El archivo con ese nombre más cercano a la raíz, sin carpetas excluidas."""
+    encontrados = []
+    for carpeta, subcarpetas, nombres in os.walk(raiz):
+        subcarpetas[:] = [d for d in subcarpetas if d not in EXCLUIDAS]
+        encontrados += [Path(carpeta) / n for n in nombres if re.fullmatch(patron, n, re.IGNORECASE)]
+    return min(encontrados, key=lambda p: len(p.parts), default=None)
+
+
+def linea_de_estado(raiz: Path) -> str | None:
+    reglas = raiz / "AGENTS.md"
+    if not reglas.is_file():
+        return None
+    for linea in [l for l in leer(reglas).split("\n") if l.strip()][:LINEAS_DE_ESTADO]:
+        if LINEA_DE_ESTADO.match(linea):
+            return linea.strip()
+    return None
+
+
+def estado_vigente(texto: str) -> str | None:
+    lineas = texto.split("\n")
+    for i, linea in enumerate(lineas):
+        m = ENCABEZADO.match(linea)
+        if m and "estado vigente" in m.group(2).lower():
+            nivel = len(m.group(1))
+            fin = len(lineas)
+            for j in range(i + 1, len(lineas)):
+                s = ENCABEZADO.match(lineas[j])
+                if s and len(s.group(1)) <= nivel:
+                    fin = j
+                    break
+            return "\n".join(lineas[i:fin]).rstrip()
+    return None
+
+
+def kb(n: int) -> str:
+    return f"{n / 1024:.1f} KB" if n >= 1024 else f"{n} B"
+
+
+# ---------------------------------------------------------------- retomar
+
+def informe_retomar(carpeta: Path, archivo_registro: Path, hoy: date) -> list[str]:
+    raiz, _ = raiz_del_proyecto(carpeta)
+    salida = ["# Lectura mecánica para retomar", "", "Generada por código y en solo lectura. No comprende el contenido: la IA lee y decide.", ""]
+    try:
+        ubicacion = informe_ubicacion(carpeta, archivo_registro, False, hoy)
+    except ErrorDeUso as error:
+        ubicacion = [f"UBICACION: ERROR", f"nota: {error}"]
+    salida += ["## Ubicación", ""] + [f"- {l}" for l in ubicacion] + [""]
+
+    estado = linea_de_estado(raiz)
+    memoria = mas_cercano(raiz, r"MEMORIA_PERSISTENTE\.md")
+    salida += ["## Estado", "", f"- Línea de estado: {estado or 'no hay (AGENTS.md ausente o sin la línea)'}"]
+    pausado = bool(estado and re.match(r"^Estado:\s*PAUSADO\b", estado))
+    if pausado:
+        salida.append("- **El proyecto está PAUSADO: no se retoma; `/kit-reactivar` lo levanta.**")
+    ajustes = raiz / ".claude" / "settings.json"
+    if ajustes.is_file() and '"deny"' in leer(ajustes):
+        salida.append("- `.claude/settings.json` tiene reglas de denegación: probablemente el bloqueo de escritura de una pausa.")
+    texto_estado = None
+    if memoria:
+        contenido = leer(memoria)
+        texto_estado = estado_vigente(contenido)
+        salida.append(f"- Memoria: `{memoria.relative_to(raiz).as_posix()}` ({kb(memoria.stat().st_size)}); estado vigente: "
+                      + (kb(len(texto_estado.encode('utf-8'))) if texto_estado is not None else "sin apartado «Estado vigente»"))
+        if texto_estado and estado:
+            en_linea = re.match(r"^Estado:\s*(\w+)", estado)
+            if en_linea and en_linea.group(1) == "EN_EJECUCION" and re.search(r"\bPAUSAD[OA]\b", texto_estado):
+                salida.append("- POSIBLE DISCREPANCIA (heurística): la línea dice EN_EJECUCION y el estado vigente menciona una pausa.")
+            if en_linea and en_linea.group(1) == "PAUSADO" and not re.search(r"\bPAUSAD[OA]\b", texto_estado):
+                salida.append("- POSIBLE DISCREPANCIA (heurística): la línea dice PAUSADO y el estado vigente no la menciona.")
+    else:
+        salida.append("- Memoria persistente: no se encontró `MEMORIA_PERSISTENTE.md`.")
+    salida.append("")
+    if texto_estado:
+        recortado = texto_estado.encode("utf-8")[:MOSTRAR_ESTADO].decode("utf-8", errors="ignore")
+        salida += ["## Estado vigente (tal como está escrito)", "", recortado] + (["", f"(recortado a {kb(MOSTRAR_ESTADO)}; el resto está en el archivo)"] if len(texto_estado.encode("utf-8")) > MOSTRAR_ESTADO else []) + [""]
+
+    salida += ["## Git", ""]
+    if (git(raiz, "rev-parse", "--is-inside-work-tree") or "") != "true":
+        salida += ["- No es un repositorio Git: es requisito del kit; hay que resolverlo.", ""]
+    else:
+        rama = git(raiz, "rev-parse", "--abbrev-ref", "HEAD") or "(sin commits)"
+        cambios = [l for l in (git(raiz, "status", "--porcelain") or "").split("\n") if l]
+        salida += [f"- Rama: `{rama}`. Cambios sin guardar: {len(cambios)}."]
+        salida += [f"  {l}" for l in cambios[:10]] + ([f"  (+{len(cambios) - 10} más)"] if len(cambios) > 10 else [])
+        contador = git(raiz, "rev-list", "--left-right", "--count", "@{u}...HEAD")
+        if contador:
+            detras, adelante = contador.split()
+            salida.append(f"- Respecto de su remoto, sin hacer `git fetch`: {adelante} commits por subir, {detras} por traer.")
+        else:
+            salida.append("- Sin remoto configurado para esta rama.")
+        commits = git(raiz, "log", "-5", "--format=%h · %cs · %s") or ""
+        salida += ["- Últimos commits:"] + [f"  {l}" for l in commits.split("\n") if l]
+        salida.append("")
+
+    salida += ["## Documentos y tamaños", ""]
+    filas = [("AGENTS.md", raiz / "AGENTS.md"), ("INICIO_PROYECTO.md", raiz / "INICIO_PROYECTO.md"), ("Memoria", memoria)]
+    for etiqueta, patron in NOMBRES_DE_REGISTRO:
+        filas.append((etiqueta, mas_cercano(raiz, rf".*{patron}.*\.md")))
+    for etiqueta, ruta in filas:
+        if ruta and ruta.is_file():
+            tamano = ruta.stat().st_size
+            nota = " · registro histórico de más de 60 KB: no se lee entero" if etiqueta in ("Decisiones", "Bitácora", "CHANGELOG", "Historia") and tamano > TOPE_REGISTRO \
+                else (" · de más de 20 KB: se lee por secciones" if tamano > TOPE_DOCUMENTO else "")
+            salida.append(f"- {etiqueta}: `{ruta.relative_to(raiz).as_posix()}` {kb(tamano)}{nota}")
+    bitacora = mas_cercano(raiz, r"BITACORA_SESIONES\.md")
+    if bitacora:
+        ultimas = [l for l in leer(bitacora).split("\n") if l.startswith("|") and not l.startswith(("| Fecha", "|---"))][-3:]
+        salida += ["", "## Últimas líneas de la bitácora", ""] + [f"- {l[:200]}" for l in ultimas]
+    return salida
+
+
+# ---------------------------------------------------------------- cierre
+
+def informe_cierre(carpeta: Path, hoy: date) -> tuple[list[str], bool]:
+    """Verifica el cierre de la sesión y dice qué falta. Solo lee."""
+    raiz, _ = raiz_del_proyecto(carpeta)
+    faltan, hechos = [], []
+    memoria = mas_cercano(raiz, r"MEMORIA_PERSISTENTE\.md")
+    if not memoria:
+        faltan.append("no se encontró `MEMORIA_PERSISTENTE.md`")
+    else:
+        texto_estado = estado_vigente(leer(memoria))
+        if texto_estado is None:
+            faltan.append("la memoria no tiene un apartado «Estado vigente»")
+        elif hoy.isoformat() not in texto_estado:
+            faltan.append(f"el estado vigente de la memoria no lleva la fecha de hoy ({hoy.isoformat()})")
+        else:
+            hechos.append("el estado vigente de la memoria lleva la fecha de hoy")
+        if texto_estado is not None and len(texto_estado.encode("utf-8")) > TOPE_ESTADO:
+            faltan.append(f"el estado vigente pesa {kb(len(texto_estado.encode('utf-8')))} y debería caber en unos {kb(TOPE_ESTADO)}")
+    bitacora = mas_cercano(raiz, r"BITACORA_SESIONES\.md")
+    if not bitacora:
+        faltan.append("no hay `BITACORA_SESIONES.md`")
+    elif not any(l.startswith(f"| {hoy.isoformat()} |") for l in leer(bitacora).split("\n")):
+        faltan.append("la bitácora no tiene la línea de esta sesión (hoy)")
+    else:
+        hechos.append("la bitácora tiene la línea de hoy")
+    if (git(raiz, "rev-parse", "--is-inside-work-tree") or "") != "true":
+        faltan.append("no es un repositorio Git (requisito del kit)")
+    else:
+        cambios = [l for l in (git(raiz, "status", "--porcelain") or "").split("\n") if l]
+        if cambios:
+            faltan.append(f"hay {len(cambios)} cambios sin guardar en Git")
+        else:
+            hechos.append("Git no tiene cambios sin guardar")
+        contador = git(raiz, "rev-list", "--left-right", "--count", "@{u}...HEAD")
+        if contador is None:
+            hechos.append("la rama no tiene remoto configurado (no hay nada que subir)")
+        else:
+            adelante = int(contador.split()[1])
+            (faltan if adelante else hechos).append(f"hay {adelante} commits sin subir al remoto" if adelante else "no hay commits sin subir al remoto")
+    completo = not faltan
+    lineas = [f"CIERRE: {'COMPLETO' if completo else 'INCOMPLETO'}"]
+    lineas += [f"ok: {h}" for h in hechos] + [f"falta: {f}" for f in faltan]
+    return lineas, completo

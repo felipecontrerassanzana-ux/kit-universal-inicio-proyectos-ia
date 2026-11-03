@@ -1,0 +1,279 @@
+"""Pruebas de ubicación, lectura para retomar y verificación de cierre, con carpetas y repositorios temporales."""
+
+from __future__ import annotations
+
+import hashlib
+import io
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from datetime import date
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+import estado_proyecto as ep  # noqa: E402
+import sesion  # noqa: E402
+
+HOY = date(2026, 11, 3)
+ESTADO = "Estado: EN_EJECUCION desde 2026-01-01 · decisión D-001. Detalle en la memoria.\n"
+
+
+def memoria(fecha: str = "2026-11-03", extra: str = "") -> str:
+    return f"# Memoria\n\n## Estado vigente — {fecha}\n\nTodo en orden.\n{extra}\n## Historia\n\nAntes.\n"
+
+
+@unittest.skipUnless(shutil.which("git"), "requiere Git")
+class Base(unittest.TestCase):
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.base = Path(self._tmp.name).resolve()
+        self.registro = self.base / "home" / "proyectos.json"
+        self.proyecto = self.base / "A" / "Mi proyecto"
+        self.proyecto.mkdir(parents=True)
+
+    def tearDown(self) -> None:
+        self._tmp.cleanup()
+
+    def git(self, *args: str, carpeta: Path | None = None) -> None:
+        subprocess.run(["git", "-C", str(carpeta or self.proyecto), "-c", "user.name=t", "-c", "user.email=t@t", *args],
+                       check=True, capture_output=True)
+
+    def escribir(self, ruta: str, texto: str, carpeta: Path | None = None) -> None:
+        destino = (carpeta or self.proyecto) / ruta
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_text(texto, encoding="utf-8", newline="")
+
+    def proyecto_con_git(self, memoria_texto: str | None = None) -> None:
+        self.escribir("AGENTS.md", ESTADO + "\nReglas.\n")
+        self.escribir("Documentos/MEMORIA_PERSISTENTE.md", memoria_texto if memoria_texto is not None else memoria())
+        self.escribir("Documentos/BITACORA_SESIONES.md",
+                      "| Fecha | Cierre | Qué se hizo |\n|---|---|---|\n| 2026-11-03 | 10:00 | Trabajo. |\n")
+        self.git("init", "-q")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "base")
+
+    def estado_de(self, carpeta: Path, registrar: bool = False) -> str:
+        return ep.informe_ubicacion(carpeta, self.registro, registrar, HOY)[0]
+
+
+class PruebasUbicacion(Base):
+    def test_un_proyecto_que_el_equipo_no_conocia_es_nuevo_y_registrarlo_lo_deja_igual(self) -> None:
+        self.proyecto_con_git()
+        self.assertEqual(self.estado_de(self.proyecto), "UBICACION: NUEVA")
+        self.assertFalse(self.registro.exists())
+        self.assertEqual(self.estado_de(self.proyecto, registrar=True), "UBICACION: NUEVA")
+        self.assertEqual(self.estado_de(self.proyecto), "UBICACION: IGUAL")
+        datos = json.loads(self.registro.read_text(encoding="utf-8"))
+        self.assertEqual(len(datos["proyectos"]), 1)
+
+    def test_un_proyecto_movido_se_detecta_con_su_ruta_anterior(self) -> None:
+        self.proyecto_con_git()
+        self.estado_de(self.proyecto, registrar=True)
+        nuevo = self.base / "B" / "Mi proyecto"
+        nuevo.parent.mkdir()
+        shutil.move(str(self.proyecto), str(nuevo))
+        lineas = ep.informe_ubicacion(nuevo, self.registro, False, HOY)
+        self.assertEqual(lineas[0], "UBICACION: MOVIDA")
+        self.assertIn(f"antes: {self.proyecto}", lineas)
+        self.assertTrue(any("mover_proyecto.py" in l for l in lineas))
+        self.assertEqual(self.estado_de(nuevo), "UBICACION: MOVIDA")  # el registro no cambia solo
+        self.assertEqual(self.estado_de(nuevo, registrar=True), "UBICACION: MOVIDA")
+        self.assertEqual(self.estado_de(nuevo), "UBICACION: IGUAL")
+        rutas = next(iter(json.loads(self.registro.read_text(encoding="utf-8"))["proyectos"].values()))["rutas"]
+        self.assertEqual(len(rutas), 1)
+
+    def test_una_copia_con_la_original_en_pie_no_es_un_movimiento(self) -> None:
+        self.proyecto_con_git()
+        self.estado_de(self.proyecto, registrar=True)
+        copia = self.base / "C" / "Mi proyecto"
+        copia.parent.mkdir()
+        shutil.copytree(self.proyecto, copia)
+        lineas = ep.informe_ubicacion(copia, self.registro, False, HOY)
+        self.assertEqual(lineas[0], "UBICACION: COPIA")
+        ep.informe_ubicacion(copia, self.registro, True, HOY)
+        datos = next(iter(json.loads(self.registro.read_text(encoding="utf-8"))["proyectos"].values()))
+        self.assertEqual(len(datos["rutas"]), 2)
+        self.assertEqual(self.estado_de(self.proyecto), "UBICACION: IGUAL")
+
+    def test_la_identidad_sobrevive_a_nuevos_commits(self) -> None:
+        self.proyecto_con_git()
+        self.estado_de(self.proyecto, registrar=True)
+        self.escribir("nuevo.md", "x\n")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "otro")
+        self.assertEqual(self.estado_de(self.proyecto), "UBICACION: IGUAL")
+
+    def test_sin_git_o_sin_commits_no_hay_identidad(self) -> None:
+        self.escribir("AGENTS.md", ESTADO)
+        self.assertEqual(self.estado_de(self.proyecto), "UBICACION: SIN_IDENTIDAD")
+        self.git("init", "-q")
+        self.assertEqual(self.estado_de(self.proyecto), "UBICACION: SIN_IDENTIDAD")
+
+    def test_desde_una_subcarpeta_usa_la_raiz_del_repositorio(self) -> None:
+        self.proyecto_con_git()
+        lineas = ep.informe_ubicacion(self.proyecto / "Documentos", self.registro, False, HOY)
+        self.assertIn(f"ahora: {self.proyecto}", lineas)
+        self.assertTrue(any("no es la raíz" in l for l in lineas))
+
+    def test_un_registro_dañado_no_se_sobrescribe(self) -> None:
+        self.proyecto_con_git()
+        self.registro.parent.mkdir(parents=True)
+        self.registro.write_text("{no es json", encoding="utf-8")
+        with self.assertRaises(ep.ErrorDeUso):
+            self.estado_de(self.proyecto, registrar=True)
+        self.assertEqual(self.registro.read_text(encoding="utf-8"), "{no es json")
+
+    def test_la_ruta_no_se_escribe_dentro_del_proyecto(self) -> None:
+        self.proyecto_con_git()
+        self.estado_de(self.proyecto, registrar=True)
+        for ruta in self.proyecto.rglob("*"):
+            if ruta.is_file() and ".git" not in ruta.parts:
+                self.assertNotIn(str(self.proyecto), ruta.read_text(encoding="utf-8", errors="ignore"))
+
+
+class PruebasRetomar(Base):
+    def test_trae_ubicacion_estado_git_y_tamanos(self) -> None:
+        self.proyecto_con_git()
+        texto = "\n".join(ep.informe_retomar(self.proyecto, self.registro, HOY))
+        for titulo in ("## Ubicación", "## Estado", "## Estado vigente (tal como está escrito)", "## Git", "## Documentos y tamaños"):
+            self.assertIn(titulo, texto)
+        self.assertIn("Línea de estado: Estado: EN_EJECUCION", texto)
+        self.assertIn("Todo en orden.", texto)
+        self.assertIn("Cambios sin guardar: 0", texto)
+        self.assertIn("base", texto)
+        self.assertIn("| 2026-11-03 | 10:00 | Trabajo. |", texto)
+
+    def test_un_proyecto_pausado_se_marca_y_el_bloqueo_se_detecta(self) -> None:
+        self.proyecto_con_git(memoria("2026-11-03", "El proyecto está PAUSADO.\n"))
+        self.escribir("AGENTS.md", "Estado: PAUSADO desde 2026-11-01 · decisión D-009.\n")
+        self.escribir(".claude/settings.json", '{"permissions": {"deny": ["Edit(**)"]}}\n')
+        texto = "\n".join(ep.informe_retomar(self.proyecto, self.registro, HOY))
+        self.assertIn("PAUSADO: no se retoma", texto)
+        self.assertIn("bloqueo de escritura", texto)
+        self.assertNotIn("DISCREPANCIA", texto)
+
+    def test_detecta_una_posible_discrepancia_entre_la_linea_y_la_memoria(self) -> None:
+        self.proyecto_con_git(memoria("2026-11-03", "El proyecto está PAUSADO.\n"))
+        texto = "\n".join(ep.informe_retomar(self.proyecto, self.registro, HOY))
+        self.assertIn("POSIBLE DISCREPANCIA (heurística): la línea dice EN_EJECUCION", texto)
+
+    def test_cambios_sin_guardar_y_commits_por_subir(self) -> None:
+        self.proyecto_con_git()
+        remoto = self.base / "remoto.git"
+        subprocess.run(["git", "init", "-q", "--bare", str(remoto)], check=True, capture_output=True)
+        self.git("remote", "add", "origin", str(remoto))
+        rama = subprocess.run(["git", "-C", str(self.proyecto), "rev-parse", "--abbrev-ref", "HEAD"], capture_output=True, check=True).stdout.decode().strip()
+        self.git("push", "-q", "-u", "origin", rama)
+        self.escribir("a.md", "x\n")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "local")
+        self.escribir("b.md", "sin guardar\n")
+        texto = "\n".join(ep.informe_retomar(self.proyecto, self.registro, HOY))
+        self.assertIn("Cambios sin guardar: 1", texto)
+        self.assertIn("1 commits por subir", texto)
+        self.assertIn("sin hacer `git fetch`", texto)
+
+    def test_sin_memoria_ni_git_lo_dice(self) -> None:
+        self.escribir("AGENTS.md", ESTADO)
+        texto = "\n".join(ep.informe_retomar(self.proyecto, self.registro, HOY))
+        self.assertIn("no se encontró `MEMORIA_PERSISTENTE.md`", texto)
+        self.assertIn("No es un repositorio Git", texto)
+
+    def test_avisa_los_documentos_grandes_y_los_registros_historicos(self) -> None:
+        self.proyecto_con_git()
+        self.escribir("Documentos/MEMORIA_HISTORIA.md", "linea\n" * 12000)
+        self.escribir("Documentos/informe.md", "x" * 1)
+        texto = "\n".join(ep.informe_retomar(self.proyecto, self.registro, HOY))
+        self.assertIn("registro histórico de más de 60 KB: no se lee entero", texto)
+
+    def test_solo_lee_no_escribe_nada(self) -> None:
+        self.proyecto_con_git()
+
+        def huellas() -> dict[str, str]:
+            return {p.relative_to(self.base).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                    for p in self.base.rglob("*") if p.is_file() and ".git" not in p.parts}
+        antes = huellas()
+        ep.informe_retomar(self.proyecto, self.registro, HOY)
+        self.assertEqual(huellas(), antes)
+        self.assertFalse(self.registro.exists())
+
+
+class PruebasCierre(Base):
+    def test_un_cierre_completo(self) -> None:
+        self.proyecto_con_git()
+        lineas, completo = ep.informe_cierre(self.proyecto, HOY)
+        self.assertTrue(completo)
+        self.assertEqual(lineas[0], "CIERRE: COMPLETO")
+
+    def test_faltan_la_fecha_en_la_memoria_y_la_linea_de_bitacora(self) -> None:
+        self.proyecto_con_git(memoria("2026-11-01"))
+        self.escribir("Documentos/BITACORA_SESIONES.md", "| Fecha | Cierre | Qué se hizo |\n|---|---|---|\n| 2026-11-01 | 10:00 | Antes. |\n")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "ajuste")
+        lineas, completo = ep.informe_cierre(self.proyecto, HOY)
+        self.assertFalse(completo)
+        texto = "\n".join(lineas)
+        self.assertIn("no lleva la fecha de hoy (2026-11-03)", texto)
+        self.assertIn("la bitácora no tiene la línea de esta sesión", texto)
+
+    def test_cambios_sin_guardar_y_commits_sin_subir(self) -> None:
+        self.proyecto_con_git()
+        remoto = self.base / "remoto.git"
+        subprocess.run(["git", "init", "-q", "--bare", str(remoto)], check=True, capture_output=True)
+        self.git("remote", "add", "origin", str(remoto))
+        rama = subprocess.run(["git", "-C", str(self.proyecto), "rev-parse", "--abbrev-ref", "HEAD"], capture_output=True, check=True).stdout.decode().strip()
+        self.git("push", "-q", "-u", "origin", rama)
+        self.assertTrue(ep.informe_cierre(self.proyecto, HOY)[1])
+        self.escribir("a.md", "x\n")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "local")
+        lineas, completo = ep.informe_cierre(self.proyecto, HOY)
+        self.assertFalse(completo)
+        self.assertIn("falta: hay 1 commits sin subir al remoto", lineas)
+        self.escribir("b.md", "x\n")
+        self.assertIn("falta: hay 1 cambios sin guardar en Git", ep.informe_cierre(self.proyecto, HOY)[0])
+
+    def test_estado_vigente_demasiado_grande(self) -> None:
+        self.proyecto_con_git(memoria("2026-11-03", "linea\n" * 1000))
+        lineas, completo = ep.informe_cierre(self.proyecto, HOY)
+        self.assertFalse(completo)
+        self.assertTrue(any("debería caber" in l for l in lineas))
+
+
+class PruebasOrdenes(Base):
+    def correr(self, *argumentos: str) -> tuple[int, str]:
+        salida, error = io.StringIO(), io.StringIO()
+        with redirect_stdout(salida), redirect_stderr(error):
+            codigo = sesion.main(list(argumentos))
+        return codigo, salida.getvalue() + error.getvalue()
+
+    def test_cierre_sale_con_1_si_falta_algo_y_con_0_si_esta_completo(self) -> None:
+        self.proyecto_con_git(memoria("2026-01-01"))
+        codigo, texto = self.correr("cierre", "--proyecto", str(self.proyecto))
+        self.assertEqual(codigo, 1)
+        self.assertIn("CIERRE: INCOMPLETO", texto)
+
+    def test_ubicacion_y_retomar_por_la_orden(self) -> None:
+        self.proyecto_con_git()
+        codigo, texto = self.correr("ubicacion", "--proyecto", str(self.proyecto), "--registro", str(self.registro), "--registrar")
+        self.assertEqual(codigo, 0)
+        self.assertIn("UBICACION: NUEVA", texto)
+        codigo, texto = self.correr("retomar", "--proyecto", str(self.proyecto), "--registro", str(self.registro))
+        self.assertEqual(codigo, 0)
+        self.assertIn("UBICACION: IGUAL", texto)
+
+    def test_carpeta_inexistente_y_registro_dañado_salen_con_2(self) -> None:
+        self.assertEqual(self.correr("retomar", "--proyecto", str(self.base / "no_existe"))[0], 2)
+        self.proyecto_con_git()
+        self.registro.parent.mkdir(parents=True)
+        self.registro.write_text("[]", encoding="utf-8")
+        self.assertEqual(self.correr("ubicacion", "--proyecto", str(self.proyecto), "--registro", str(self.registro))[0], 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

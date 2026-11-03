@@ -3,6 +3,17 @@
 Uso:
 
     python sesion.py bitacora "Lo que se hizo en la sesión." [--proyecto RUTA] [--simular]
+    python sesion.py ubicacion [--proyecto RUTA] [--registrar]
+    python sesion.py retomar   [--proyecto RUTA]
+    python sesion.py cierre    [--proyecto RUTA]
+
+ubicacion  dice si el proyecto cambió de lugar desde la última vez que este equipo lo vio
+           (NUEVA, IGUAL, COPIA, MOVIDA o SIN_IDENTIDAD) y, con --registrar, guarda su
+           ubicación actual en ~/.kit-universal/proyectos.json. Ver estado_proyecto.py.
+retomar    lectura mecánica para abrir una sesión, en solo lectura: ubicación, línea de
+           estado, estado vigente, Git y tamaños de los documentos.
+cierre     verifica el cierre: estado vigente con la fecha de hoy, línea de bitácora de hoy,
+           Git sin cambios y sin commits por subir. Sale con 1 si falta algo.
 
 bitacora   agrega una línea a BITACORA_SESIONES.md con la fecha y la hora de cierre
            leídas del reloj del equipo; nunca se escriben a mano ni se reciben por
@@ -22,6 +33,10 @@ import os
 import sys
 from datetime import datetime
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import estado_proyecto  # noqa: E402
 
 NOMBRE = "BITACORA_SESIONES.md"
 EXCLUIDAS = {".git", "node_modules", ".venv", "venv", "__pycache__"}
@@ -98,8 +113,32 @@ def main(argumentos: list[str] | None = None) -> int:
     b.add_argument("texto", help="qué se hizo en la sesión, en una frase")
     b.add_argument("--proyecto", type=Path, default=Path.cwd(), help="carpeta del proyecto")
     b.add_argument("--simular", action="store_true", help="mostrar la línea sin escribirla")
+    for nombre, ayuda in (("ubicacion", "dice si el proyecto cambió de lugar desde la última vez que el equipo lo vio"),
+                          ("retomar", "lectura mecánica para abrir una sesión: ubicación, estado, Git y tamaños"),
+                          ("cierre", "verifica que el cierre de la sesión está completo")):
+        o = sub.add_parser(nombre, help=ayuda)
+        o.add_argument("--proyecto", type=Path, default=Path.cwd(), help="carpeta del proyecto")
+        o.add_argument("--registro", type=Path, default=estado_proyecto.REGISTRO, help="archivo del registro de ubicaciones del equipo")
+        if nombre == "ubicacion":
+            o.add_argument("--registrar", action="store_true", help="guardar la ubicación actual en el registro del equipo")
     args = analizador.parse_args(argumentos)
     raiz = args.proyecto.resolve()
+    if args.orden != "bitacora":
+        try:
+            if not raiz.is_dir():
+                raise ErrorDeUso(f"{raiz} no es una carpeta")
+            hoy = datetime.now().date()
+            if args.orden == "ubicacion":
+                lineas = estado_proyecto.informe_ubicacion(raiz, args.registro, args.registrar, hoy)
+            elif args.orden == "retomar":
+                lineas = estado_proyecto.informe_retomar(raiz, args.registro, hoy)
+            else:
+                lineas, completo = estado_proyecto.informe_cierre(raiz, hoy)
+        except (ErrorDeUso, estado_proyecto.ErrorDeUso) as error:
+            print(f"Error: {error}", file=sys.stderr)
+            return 2
+        print("\n".join(lineas))
+        return 0 if args.orden != "cierre" or completo else 1
     try:
         if not raiz.is_dir():
             raise ErrorDeUso(f"{raiz} no es una carpeta")
