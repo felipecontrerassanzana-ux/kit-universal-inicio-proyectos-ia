@@ -2,6 +2,12 @@
 
 Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). La entrada más reciente va primero.
 
+## 2026-11-03 · Corrección sobre RK-66 y comandos en Codex
+
+Tras integrar la #148, Felipe pidió continuar el desarrollo. Al empezar RK-66 se comprobó que el instalador ya escribe `agents/openai.yaml` con la invocación implícita apagada para Codex y OpenCode, con una prueba: el «hallazgo» de la entrada anterior («queda por verificar si Codex invoca solos los comandos») era un error de la búsqueda, que no incluyó ese archivo. RK-66 se descartó. Se leyó la documentación literal de Codex y se documentó cómo se invocan los comandos en esa aplicación (`$` o `/skills`); el comprobador pasó a validar los comandos contra la especificación Agent Skills (RK-67). Detalle en MK-124.
+
+Estado que dejó de ser vigente: RK-66 en el roadmap y «En desarrollo con Felipe: RK-66».
+
 ## 2026-11-03 · Estándares abiertos, proyectos parecidos y verificador de proyecto
 
 Felipe preguntó si el kit podía volverse software o un harness conectado y si algo así ya existía. Se investigó con búsquedas y subagentes que leyeron las especificaciones oficiales (`AGENTS.md`, Agent Skills, Claude Code, Codex, OpenCode) y seis proyectos parecidos con su licencia. Hallazgos principales: el instalador ya resuelve la portabilidad de los comandos entre aplicaciones; queda por verificar si Codex invoca solos los comandos (RK-66); ningún proyecto parecido reúne decisiones con motivo, pausa formal y módulos para proyectos que no son de software, lo que no prueba que no exista. Felipe pidió pasar a código lo que no necesita a la IA y tomar ideas según la licencia: se escribió el verificador de proyecto (MK-123), se guardó la investigación en un borrador y se anotaron RK-66 a RK-73. Corrección de lo dicho en la sesión: ai-memory no es un proyecto chico (15.000 estrellas).

@@ -21,7 +21,7 @@ Para usarlo necesitas una IA que trabaje sobre tu equipo: que abra la carpeta de
 | Aplicación | Guía |
 |---|---|
 | Claude Code, de Anthropic | [Comandos del kit](04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/README.md) y [adaptador para Claude Code](04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md) |
-| ChatGPT Codex, de OpenAI | En preparación. Los comandos del kit ya se instalan en ella. La documentación de OpenAI la llama Codex |
+| ChatGPT Codex, de OpenAI | En preparación. Los comandos del kit ya se instalan en ella y, según su documentación, se escriben con `$` en lugar de `/` (`$kit-retomar`) o se eligen con `/skills`; no se ha observado. La documentación de OpenAI la llama Codex |
 | OpenCode | En preparación. Los comandos del kit ya se instalan en ella y se escriben con `@` en lugar de `/` |
 
 Otras aplicaciones con acceso a archivos pueden funcionar, pero no tienen guía todavía. Lo que se sabe de cada una está en los [perfiles de aplicación](04_Recursos_Reutilizables/Adaptadores/PERFILES_DE_APLICACION.md).

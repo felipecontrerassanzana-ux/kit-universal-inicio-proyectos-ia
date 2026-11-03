@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-124 — comandos en Codex, comprobación contra Agent Skills y corrección de RK-66 · 2026-11-03
 - MK-123 — verificador de proyecto y borrador de investigación sobre estándares y proyectos parecidos · 2026-11-03
 - MK-122 — versión 3.10.1, publica lo acumulado desde la 3.10.0 · 2026-11-03
 - MK-121 — documentación para personas: quién lee qué, por dónde empezar y comprobación de comandos · 2026-11-03
