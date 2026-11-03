@@ -49,7 +49,7 @@ Aplicar el [protocolo obligatorio del núcleo 04](../../01_Inicio_Universal/04_M
 
 ## Memoria contundente y manejable
 
-Conservar fundamentos y evolución sustantiva con un estado vigente breve al inicio de la memoria, que se reemplaza en cada cambio, y un archivo de historia aparte para lo fechado, según el [núcleo 04](../../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md). Evitar tanto reemplazar todo por un resumen como acumular aclaraciones sin actualizar prioridades.
+La forma de la memoria, un estado vigente breve y una historia aparte, es la del [núcleo 04](../../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md). Lo propio de la organización: no reemplazar todo por un resumen ni acumular aclaraciones sin actualizar prioridades.
 
 Registrar decisiones sin reescribir el pasado: una decisión nueva sustituye o delimita otra con referencia. Preguntas, candidatos y temas emergentes tienen funciones distintas; pueden compartir archivo si se distinguen sus estados.
 

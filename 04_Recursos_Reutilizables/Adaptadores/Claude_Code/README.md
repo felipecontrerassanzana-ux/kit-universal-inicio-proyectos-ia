@@ -75,6 +75,7 @@ python consumo_por_proyecto.py --raiz RUTA_DEL_PROYECTO --csv consumo.csv
 
 - **Contexto** es lo que el modelo leyó en una respuesta: la entrada más la caché. Crece con la conversación, porque cada respuesta relee todo lo anterior. **Entrada procesada** es la suma del contexto de todas las respuestas: lo que una conversación larga multiplica.
 - **Por comando**: cada invocación de un `/kit-…`, hasta el comando siguiente o `/clear`. «Lo que sumó hasta su primera respuesta» es cuánto creció el contexto hasta lo que el comando entregó antes del siguiente mensaje de la persona: lo que leyó para cumplirlo. El resto del tramo es el trabajo que siguió en la misma conversación.
+- **La sesión en curso** (`--actual`, desde la carpeta del proyecto): en pocas líneas, `CONSUMO: EN_RANGO` o `CONSUMO: LARGA`, el contexto actual, el máximo y la entrada procesada de la sesión más reciente de ese proyecto. `/kit-cierre` lo usa para decir con el dato cuánto pesa ya la conversación.
 - **Por sesión** (`--sesiones`): comandos usados, modelo, contexto inicial y máximo, y los subagentes aparte. Marca como larga la que llega a 150 mil tokens de contexto; `--larga` cambia el umbral.
 - Una misma respuesta aparece en varias líneas del registro, una por bloque; se cuenta una vez. Un nombre de comando dentro de la salida de una herramienta no cuenta como invocación.
 - Del contenido toma solo el nombre de los comandos invocados. No muestra nada más de las conversaciones.
@@ -95,6 +96,6 @@ En un proyecto real abierto con la extensión de VS Code 2.1.296, las reglas de 
 
 `tiempo_por_proyecto.py`: siete pruebas automáticas con registros sintéticos y una ejecución sobre los registros reales del equipo, cuyo resultado coincidió con las horas de inicio y fin conocidas de las conversaciones.
 
-`consumo_por_proyecto.py`: nueve pruebas automáticas con registros sintéticos (respuestas repetidas, comandos frente a salidas de herramientas, `/model` y `/clear`, primera respuesta, subagentes, líneas dañadas, filtros, informe y CSV) y una ejecución el 2026-11-03 sobre los 55 registros reales del equipo (Claude Code de la extensión de VS Code). Los campos de consumo se comprobaron en ese registro; no se comprobó si versiones anteriores de la aplicación los guardaban igual.
+`consumo_por_proyecto.py`: once pruebas automáticas con registros sintéticos (respuestas repetidas, comandos frente a salidas de herramientas, `/model` y `/clear`, primera respuesta, subagentes, líneas dañadas, filtros, informe, CSV y la sesión en curso) y una ejecución el 2026-11-03 sobre los 55 registros reales del equipo (Claude Code de la extensión de VS Code). Los campos de consumo se comprobaron en ese registro; no se comprobó si versiones anteriores de la aplicación los guardaban igual.
 
 Qué comandos se observaron y cuáles no, y las pruebas del instalador, están en [Comandos del kit](../Comandos_del_kit/README.md#comprobado-y-no-comprobado).

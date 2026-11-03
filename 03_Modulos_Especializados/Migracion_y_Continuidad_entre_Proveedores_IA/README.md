@@ -1,6 +1,6 @@
 # Migración y continuidad entre proveedores de IA
 
-Módulo opcional · v1.3.0 · 2026-10-13 · referencia kit 3.10.2; publicación en el [README del kit](../../README.md). Preparación no acredita recepción, transferencia o trabajo posterior.
+Módulo opcional · v1.3.0 · 2026-10-13 · referencia kit 3.11.0; publicación en el [README del kit](../../README.md). Preparación no acredita recepción, transferencia o trabajo posterior.
 
 ## Cómo leer este módulo
 
@@ -117,11 +117,11 @@ Los resultados deben decir qué se comprobó: por ejemplo, fuentes presentes y h
 
 ## Conducción entre unidades
 
-Aplicar el [acuerdo común de continuidad](../README.md) en todas las transiciones pertinentes. Después del inventario, recomendar selección/diagnóstico; después del diagnóstico, proponer revisión y preparación fundamentada por proyecto con cobertura/rutas/criterio delimitados; después de preparar, concretar destino/modalidad si falta para adaptar. Distinguir preparación neutral autorizable de acceso instalado necesario para recepción real; no declarar preparados todos los proyectos por guardar el diagnóstico o la MP del coordinador. Tras adaptación, proponer recepción pertinente con criterios/acceso; al cerrar, conservar pendientes y vigencia. Si el objeto incluye transferencia/continuidad, conducir además copia o acceso compartido, autoridad en destino y recuperación posterior según el recorrido, sin cerrar todo por recibir documentos. No esperar «qué sigue» ni transferir, probar o retomar por esta secuencia. Comunicar el siguiente paso en la entrega, no solo guardarlo en archivos; proceder dentro del permiso vigente o pedir la decisión mínima antes de lo dependiente. No imponer todas las fases ni nuevas aprobaciones por rutina.
+Además de la [conducción común](../README.md#continuidad-entre-unidades-y-fases): Después del inventario, recomendar selección/diagnóstico; después del diagnóstico, proponer revisión y preparación fundamentada por proyecto con cobertura/rutas/criterio delimitados; después de preparar, concretar destino/modalidad si falta para adaptar. Distinguir preparación neutral autorizable de acceso instalado necesario para recepción real; no declarar preparados todos los proyectos por guardar el diagnóstico o la MP del coordinador. Tras adaptación, proponer recepción pertinente con criterios/acceso; al cerrar, conservar pendientes y vigencia. Si el objeto incluye transferencia/continuidad, conducir además copia o acceso compartido, autoridad en destino y recuperación posterior según el recorrido, sin cerrar todo por recibir documentos. No esperar «qué sigue» ni transferir, probar o retomar por esta secuencia.
 
 ## Organización documental del módulo
 
-Aplicar primero el [recorrido común de organización](../../01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md) y sus ejemplos por naturaleza: funciones, ubicaciones/nombres, estados/transiciones, publicación y revisión de crecimiento. Las rutas siguientes son candidatas y se integran en el esquema único existente, no habilitan otro expediente ni publicación.
+Rutas candidatas, que se integran en el esquema único del proyecto según «[Organización al combinar módulos](../README.md#organización-al-combinar-módulos)»; no son una instrucción de creación.
 
 Aplicar [esquema único](../../01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md) y [continuidad](../../02_Metodos_Transversales/Organizacion_y_Trazabilidad/ORGANIZACION_CONTENIDOS_Y_CONTINUIDAD.md). Reutilizar paquetes de traspaso y gobierno existentes; no reemplazar estructura del proyecto.
 

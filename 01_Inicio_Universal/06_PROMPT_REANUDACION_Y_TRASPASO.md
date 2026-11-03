@@ -68,4 +68,4 @@ Para compatibilidad, adaptación y recepción verificable, seleccionar cuando co
 
 Las reglas para preparar, recibir y transferir un traspaso están en ese módulo, no en este prompt. Para un traspaso ya definido puede usarse el [iniciador específico opcional](../03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/INICIADOR_TRASPASO.md). Distingue proyecto existente de coordinación de varios; remite al núcleo y no reinicia recepción ni autoriza cambios por seleccionar módulo.
 
-Criterios comunes de estado: [componente 04](04_MEMORIA_PERSISTENTE_PLANTILLA.md). Revisión y retoma tienen objetos distintos; no usar el verbo retomar para activar trabajo cuando solo se pidió revisión. El núcleo y métodos transversales pueden bastar sin seleccionar un módulo especializado. Consultar índices vigentes y justificar solo necesidades pertinentes; la selección no activa todos sus pasos.
+Criterios comunes de estado: [componente 04](04_MEMORIA_PERSISTENTE_PLANTILLA.md). Revisión y retoma tienen objetos distintos; no usar el verbo retomar para activar trabajo cuando solo se pidió revisión.

@@ -278,6 +278,29 @@ def informar(sesiones: list[Sesion], detalle: bool, larga_mil: int) -> list[str]
     return lineas
 
 
+def informar_actual(sesiones: list[Sesion], carpeta: str, larga_mil: int) -> list[str]:
+    """Resumen corto de la sesión más reciente del proyecto, para el cierre: cuánto pesa ya la conversación."""
+    propia = os.path.normcase(os.path.normpath(carpeta))
+    del_proyecto = [s for s in sesiones if os.path.normcase(os.path.normpath(s.carpeta)) == propia]
+    if not del_proyecto:
+        return ["CONSUMO: SIN_DATOS", f"nota: no hay sesiones de Claude Code registradas para {carpeta}"]
+    s = max(del_proyecto, key=lambda x: x.fin or x.inicio)
+    ultimo = s.tramos[-1] if s.tramos else None
+    ahora = ultimo.contexto_final if ultimo and ultimo.respuestas else s.contexto_maximo
+    estado = "LARGA" if ahora >= larga_mil * 1000 else "EN_RANGO"
+    lineas = [f"CONSUMO: {estado}",
+              f"sesión: empezó {s.inicio.astimezone():%Y-%m-%d %H:%M}, {s.respuestas} respuestas, modelo {', '.join(sorted(m.replace('claude-', '') for m in s.modelos)) or '—'}",
+              f"contexto ahora: {mil(ahora)} tokens (máximo {mil(s.contexto_maximo)}; al empezar {mil(s.contexto_inicial)})",
+              f"entrada procesada en la sesión: {mil(s.entrada)}" + (f"; subagentes: {mil(s.entrada_subagentes)}" if s.subagentes else "")]
+    if s.comandos:
+        lineas.append("comandos del kit: " + " ".join("/" + c for c in s.comandos))
+    if estado == "LARGA":
+        lineas.append(f"nota: pasó de {larga_mil}k de contexto; cada mensaje más relee todo eso. Conviene seguir en una conversación nueva (`/clear`).")
+    else:
+        lineas.append("nota: la conversación todavía es corta; igual conviene `/clear` al cambiar de tarea.")
+    return lineas
+
+
 def guardar_csv(sesiones: list[Sesion], salida: Path) -> None:
     with salida.open("w", encoding="utf-8-sig", newline="") as f:
         escritor = csv.writer(f)
@@ -303,6 +326,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--larga", type=int, default=LARGA_MIL, metavar="MIL",
                         help=f"Miles de tokens de contexto desde los que una sesión cuenta como larga. Por defecto {LARGA_MIL}.")
     parser.add_argument("--csv", metavar="ARCHIVO", help="Guardar además el detalle por sesión en un CSV.")
+    parser.add_argument("--actual", nargs="?", const=".", metavar="CARPETA",
+                        help="Solo la sesión más reciente del proyecto de esa carpeta (por defecto, la actual), en pocas líneas.")
     args = parser.parse_args(argv)
 
     for flujo in (sys.stdout, sys.stderr):
@@ -319,6 +344,10 @@ def main(argv: list[str] | None = None) -> int:
     desde = args.desde
     if args.dias:
         desde = date.today() - timedelta(days=args.dias - 1)
+    if args.actual:
+        carpeta = str(Path(args.actual).resolve())
+        print("\n".join(informar_actual(reunir(registros, carpeta, [], desde, args.hasta), carpeta, args.larga)))
+        return 0
     sesiones = reunir(registros, args.raiz, args.excluir, desde, args.hasta)
     print("\n".join(informar(sesiones, args.sesiones, args.larga)))
     if args.csv and sesiones:

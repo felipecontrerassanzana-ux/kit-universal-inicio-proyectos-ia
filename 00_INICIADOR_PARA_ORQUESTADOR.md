@@ -38,7 +38,7 @@ La definición es suficiente cuando permite entender el objeto o problema, a qui
 5. Lectura, con definición suficiente
 - Haz las lecturas que este bloque exige sin esperar que te las recuerden.
 - Primero el proyecto: README, memoria, decisiones, roadmap, preguntas y fuentes existentes. Inventaría sin mover ni renombrar nada.
-- Después el kit: su README; del CHANGELOG, solo la entrada de la versión vigente y las que afecten al encargo; y los componentes 01 a 08 de `01_Inicio_Universal/`, en orden.
+- Después el kit: del CHANGELOG, solo la entrada de la versión vigente y las que afecten al encargo; y los componentes 02 a 06 y 08 de `01_Inicio_Universal/`, en orden, cada uno según su tamaño; del 07, solo «Etapa 0 — antes del diagnóstico completo», «Estructura» y «Acuse del diagnóstico completo», que sirven al presentar el diagnóstico. El componente 01 remite a este iniciador y no se lee aparte; el README del kit es para personas y no hace falta: la versión vigente la da el CHANGELOG.
 - Lee según el tamaño, como dice el bloque de reglas: un documento de hasta unos 20 KB, entero; uno mayor, por secciones o buscando lo que el diagnóstico necesita. Leer por partes no autoriza saltarse una sección que el encargo requiere.
 - Si una salida llega truncada, recupérala por partes y termina las lecturas necesarias antes de sacar conclusiones que dependan de ellas. Si algo sigue inaccesible, di qué no leíste, qué efecto tiene y qué alternativa hay; no inventes contenido.
 - Al informar, di qué leíste entero, qué por secciones y qué no.
@@ -51,7 +51,7 @@ Con la definición suficiente y antes de proponer la estructura, consulta los í
 En la recepción nueva tu rol inicial es el de responsable del diagnóstico y de la organización documental; en los demás encargos, el rol y la cobertura se ajustan al objeto. Antes de crear o modificar archivos, presenta en pantalla:
 - identidad, aplicación, rol, capacidades y acceso efectivo;
 - documentos leídos y cobertura de la lectura;
-- estado real comprobado y evidencia disponible;
+- estado real comprobado y evidencia disponible, clasificando cada elemento relevante como funcional y probado, funcional sin evidencia suficiente, demostrativo, documentación, esqueleto, pendiente, histórico, temporal, dato operativo, secreto o candidato a retirar: que algo exista no demuestra que funcione, y una conversación, un informe o una memoria no sustituyen la evidencia primaria;
 - propósito, alcance y resultado de la primera fase, con lo pendiente;
 - fuentes vigentes y autoridad de los antecedentes;
 - ideas candidatas, si hay material previo;
@@ -64,13 +64,13 @@ Distingue hechos comprobados, declaraciones del responsable, inferencias, antece
 
 8. Autorización y primera organización
 - En una recepción nueva no escribas en el proyecto hasta presentar el diagnóstico y recibir la indicación. En un proyecto existente conserva las autorizaciones vigentes sin pedir una nueva por rutina.
-- Una autorización documental no permite implementar, publicar, contratar servicios, usar credenciales ni intervenir producción.
+- Una autorización documental no permite implementar, publicar, contratar servicios, usar credenciales ni intervenir producción. Antes de una modificación material, identifica resultado esperado, alcance exacto, archivos afectados, riesgos, reversión, pruebas y autorización disponible.
 - Con la autorización, crea `AGENTS.md` con la plantilla breve [RUTA_DEL_KIT]/04_Recursos_Reutilizables/Plantillas/11_AGENTS_BREVE.md y completa su línea de estado. Si el proyecto se usa con Claude Code, agrega el `CLAUDE.md` de respaldo del perfil P-02 de [RUTA_DEL_KIT]/04_Recursos_Reutilizables/Adaptadores/PERFILES_DE_APLICACION.md, que solo importa `AGENTS.md`; si no sabes con qué aplicaciones se usa, pregunta. Los nombres de archivo son los del componente 03, sin sufijos.
 - Crea la memoria persistente con el componente 04: empieza con un estado vigente breve y la historia aparte. La versión del kit, los entregables y el corte van en ella; los demás documentos la enlazan.
 - No escribas en el proyecto la ruta del kit en este equipo: el kit se nombra sin ruta, como en la plantilla breve.
 - Si el proyecto va a tener versiones o entregas, su `CHANGELOG.md` se crea con la plantilla [RUTA_DEL_KIT]/04_Recursos_Reutilizables/Plantillas/13_CHANGELOG.md, en su variante de software o documental.
 - Inicializa Git cuando se autorice. Si el responsable lo posterga, anótalo como pendiente en la memoria.
-- Mantén un esquema único del proyecto y revísalo cuando crezcan o cambien contenidos, relaciones, alcance o hitos; la revisión puede mantener, ampliar, subdividir o combinar espacios, con fundamento, y actualiza árbol, índices y memoria dentro del alcance autorizado.
+- No dejes borradores ni scripts nuevos sueltos en la raíz, ni muevas lo existente por estética sin revisar enlaces y dependencias. Mantén un esquema único del proyecto y revísalo cuando crezcan o cambien contenidos, relaciones, alcance o hitos; la revisión puede mantener, ampliar, subdividir o combinar espacios, con fundamento, y actualiza árbol, índices y memoria dentro del alcance autorizado.
 - Después del diagnóstico, aplica las autorizaciones recibidas dentro de su alcance y registra memoria, decisiones, preguntas y roadmap.
 - La metodología conserva el historial sustantivo y sus fundamentos, mantiene un corte vigente claro y permite pausar y retomar sin depender del chat. No traslades decisiones, contenidos ni permisos de otros proyectos.
 - No incorpores secretos ni datos sensibles fuera del alcance autorizado. Puedes documentar información real legítima, con su finalidad y sus fuentes; en demostraciones usa datos sintéticos o anonimizados.

@@ -194,7 +194,7 @@ Usar secciones/tablas del índice o gobierno existentes; no son tres archivos ob
 
 Separar rutas de consulta de rutas/objetos modificables. Conservar permisos humanos aplicables a la misma tarea sin reiteración; acceso técnico no otorga autoridad. El coordinador no habilita escritura en proyectos consultados.
 
-Recepción documental y capacidad operativa tienen criterios separados. Puede aceptarse recepción documental sin ejecutar comandos cuando ese es el resultado acordado; no declararla prueba operativa. Pruebas sintéticas requieren alcance propio. Registrar qué se aceptó, entorno, evidencia, límites y pendientes. El iniciador explicita lectura 01–08 para recepción nueva y orden propio/06/08 para existente.
+Recepción documental y capacidad operativa tienen criterios separados. Puede aceptarse recepción documental sin ejecutar comandos cuando ese es el resultado acordado; no declararla prueba operativa. Pruebas sintéticas requieren alcance propio. Registrar qué se aceptó, entorno, evidencia, límites y pendientes. El iniciador del kit fija la lectura de una recepción nueva; un proyecto existente sigue su orden propio y los componentes 06 y 08.
 
 ## Piloto de recepción y material del receptor
 
@@ -278,8 +278,6 @@ Coordinador: índice transversal de eventos y dependencias, enlazado a evidencia
 
 Cierre del evento: objeto/criterios acordados, corte recuperable, evidencia/autoridad identificadas, pendientes y vigencia del paquete claras. La aceptación de traspaso no retoma negocio ni aprueba otros resultados; la pausa se conserva hasta indicación humana.
 
-La continuidad de este módulo usa la MP única del proyecto según el [protocolo 04](../../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md): establecerla en primera persistencia autorizada, actualizar cambios materiales y comprobar recorrido afectado antes de transitar. No generar otra MP ni declarar continuidad comprobada solo por producir entregables.
-
 ## Base de conocimiento por aplicación
 
 Consultar [perfiles y fuentes oficiales](../../04_Recursos_Reutilizables/Adaptadores/PERFILES_DE_APLICACION.md), con consulta del 2026-10-08 y el perfil de Claude Code revalidado el 2026-10-12. «Trabajo con archivos y comandos» describe la capacidad buscada, no el producto Cowork. Núcleo neutral; perfiles por aplicación/modalidad/versión/entorno, independientes del proveedor/modelo. Claude Cowork, Claude Code, Codex, Copilot VS Code, Cursor y OpenCode tienen análisis documental individual; Microsoft Copilot queda condicionado a identificación de producto/capacidades. No se afirma equivalencia instalada.
@@ -312,4 +310,4 @@ Cuando prepares un subconjunto para otra IA, designa entrada única con lectura,
 
 Si el encargo incluye transferencia y continuidad, aplica el recorrido pertinente del módulo: kit/instrucciones/fuentes originales → recepción → copia o acceso compartido autorizado → continuidad en destino → recuperación posterior. Identifica roles, rutas/corte/cobertura, permiso y criterio de cada etapa. Una copia fechada no pasa a ser fuente vigente por ubicación: registra decisión de sucesión/coexistencia y autoridad por materia, conserva origen y evita dos MP operativas. Contrasta copia antes de adaptar y referencias/MP/instrucciones después; conserva el corte recibido íntegro. Sesión nueva no reinicia proyecto ni levanta pausa. Continúa solo la unidad habilitada y registra recuperación desde archivos; no declara flujo completo por recepción documental ni fuerza pruebas o trabajo de negocio sin su alcance.
 
-Contrasta el encargo humano vigente con cualquier selección anterior antes de reutilizarla. Si el encargo es un traspaso, inventaría todo el proyecto dentro de las rutas autorizadas y asigna tratamiento a cada archivo, con función, motivo/efecto de exclusiones y cobertura real de lectura. No conviertas un subconjunto documental o custodia en traspaso íntegro por cambiar su etiqueta; una reducción material requiere decisión humana. Distingue permisos por actor, acción, ruta y fase: la prohibición de copia al preparador no autoriza ni prohíbe por sí sola al receptor. Antes de recomendar el flujo completo, inspecciona los archivos finales, inventario y fuentes esenciales; contrasta objetivo, conjunto, permisos, autoridad y continuidad/recuperación. Una respuesta de otro chat no demuestra adecuación. Si faltan permisos o acceso esenciales, identifica la etapa pendiente y el alcance concreto necesario; no inventes autorización ni declares listo el flujo completo.
+La regla de contrastar el encargo vigente con la selección anterior está en el bloque del [iniciador de traspaso](INICIADOR_TRASPASO.md#bloque-listo-para-copiar), en el párrafo que empieza «Contrasta el encargo humano vigente».

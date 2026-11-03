@@ -16,17 +16,13 @@ Usar cuando el resultado principal sea un expediente, informe, procedimiento, in
 
 Usar [organización y contenidos](../../02_Metodos_Transversales/Organizacion_y_Trazabilidad/ORGANIZACION_CONTENIDOS_Y_CONTINUIDAD.md). Para diagramar procesos dentro de un documento, seleccionar también el módulo de procesos. Para evaluaciones de productos y presupuestos combinar, si corresponde, con [productos y soluciones](../Evaluacion_de_Productos_y_Soluciones/README.md). No activar HTML salvo que una propuesta interactiva tenga una función explícita.
 
-La continuidad de este módulo usa la MP única del proyecto según el [protocolo 04](../../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md): establecerla en primera persistencia autorizada, actualizar cambios materiales y comprobar recorrido afectado antes de transitar. No generar otra MP ni declarar continuidad comprobada solo por producir entregables.
-
 ## Conducción entre unidades
 
-Aplicar el [acuerdo común de continuidad](../README.md) en todas las transiciones pertinentes. Al entregar un índice, borrador o informe, recomendar la siguiente revisión o entrega pertinente y conducir su condición de avance; no llamar aprobado al documento ni exigir otra fase si el encargo terminó. Comunicar el siguiente paso en la entrega, no solo guardarlo en archivos; proceder dentro del permiso vigente o pedir la decisión mínima antes de lo dependiente. No imponer todas las fases ni nuevas aprobaciones por rutina.
+Además de la [conducción común](../README.md#continuidad-entre-unidades-y-fases): Al entregar un índice, borrador o informe, recomendar la siguiente revisión o entrega pertinente y conducir su condición de avance; no llamar aprobado al documento ni exigir otra fase si el encargo terminó.
 
 ## Organización documental del módulo
 
-Aplicar primero el [recorrido común de organización](../../01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md) y sus ejemplos por naturaleza: funciones, ubicaciones/nombres, estados/transiciones, publicación y revisión de crecimiento. Las rutas siguientes son candidatas y se integran en el esquema único existente, no habilitan otro expediente ni publicación.
-
-Antes de crear carpetas, aplicar la [estructura base e integración de módulos](../../01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md). Este árbol muestra ubicaciones candidatas dentro de un único proyecto, no otro expediente completo. Reutilizar rutas existentes mediante un mapa de equivalencias; crear solo espacios que recibirán resultados del trabajo autorizado.
+Rutas candidatas, que se integran en el esquema único del proyecto según «[Organización al combinar módulos](../README.md#organización-al-combinar-módulos)»; no son una instrucción de creación.
 
 ```text
 Documentos/
@@ -47,8 +43,6 @@ Entregables/                            documentos aprobados e índice de entreg
 
 Si el informe contiene evaluación, flujos o arquitectura web, enlazar sus registros del módulo correspondiente; no reproducirlos como fuentes independientes. Conservar como evidencia las capturas necesarias antes de limpiar renders temporales.
 
-Fuentes, memoria, decisiones, preguntas, roadmap y evidencias compartidas tienen una ubicación vigente por materia. No crear registros de gobierno por cada módulo. Un trabajo pequeño puede usar secciones en archivos existentes, conservando separación de estados y trazabilidad.
-
 ## Alcance y aceptación adaptados
 
-Aplicar el [acuerdo común de trabajo por módulo](../README.md). No activar automáticamente investigación externa, diagramas, prototipos ni exportación a todos los formatos. Acordar el documento, cobertura y validaciones pertinentes. Los árboles y tablas de resultados son orientativos: reutilizar ubicaciones y registros comunes, sin producir todo por defecto. Verificar el entregable acordado y declarar límites; si surge otra necesidad, revisar únicamente sus efectos dentro de la autorización vigente.
+Además del [acuerdo de trabajo por módulo](../README.md#acuerdo-de-trabajo-por-módulo): No activar automáticamente investigación externa, diagramas, prototipos ni exportación a todos los formatos. Acordar el documento, cobertura y validaciones pertinentes.

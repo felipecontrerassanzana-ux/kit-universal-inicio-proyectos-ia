@@ -48,6 +48,20 @@ El informe trae:
 
 **Lo que no hace.** No comprende el contenido, no detecta contradicciones entre documentos ni decide qué es vigente: lo marcado como heurística es una pista que se confirma leyendo. La lectura de lo vigente sigue siendo de la IA.
 
+## `comparar_reglas.py`
+
+Lo mecánico de una adopción, para `/kit-adoptar`: en vez de leer enteros los componentes 04 y 05 y el CHANGELOG del kit, la IA lee qué cambió.
+
+```text
+python comparar_reglas.py [RUTA_DEL_PROYECTO] [--kit RUTA_DEL_KIT] [--desde VERSION] [--sin-changelog]
+```
+
+- Compara cada regla del bloque de la [plantilla breve](../../Plantillas/11_AGENTS_BREVE.md) vigente con las líneas del `AGENTS.md` del proyecto, por las palabras que comparten, y las clasifica en iguales o casi, parecidas con cambios (muestra las dos redacciones) y sin equivalente. Lista aparte las líneas del proyecto que no se parecen a ninguna regla del kit: son propias y se conservan.
+- Lee la versión del kit que declara la memoria, o la de `--desde`, y extrae sin cambiar su texto las entradas de `CHANGELOG.md` y `CHANGELOG_ANTERIOR.md` entre esa versión y la vigente, más «Sin publicar». Si el proyecto no declara versión, lo dice: es el caso (b) de la adopción.
+- Solo lee. El parecido es una heurística: lo que marca se confirma leyendo esas líneas.
+
+El 2026-11-03 se ejecutó en solo lectura sobre un proyecto real: 44 reglas de la plantilla, 25 iguales, 10 cambiadas, 9 sin equivalente y 22 líneas propias; desde la 3.0.0, el extracto del CHANGELOG fue de 27 KB, frente a los 131 KB de los dos archivos.
+
 ## Límites conocidos
 
 - Los patrones de secretos son una red gruesa: encuentran formatos conocidos y asignaciones evidentes, no cualquier secreto. Un valor sin letras y números mezclados, o escrito con otro formato, pasa.
@@ -62,6 +76,6 @@ El informe trae:
 python -I -m unittest discover -s pruebas
 ```
 
-`test_verificar_proyecto.py` tiene veinte casos sobre carpetas temporales sintéticas: proyecto sano, reglas ausentes, sin línea de estado y con encabezado antes de ella, tope de Codex, `CLAUDE.md` sin importar, marcador de ruta, memoria ausente, sin estado vigente y demasiado grande, historia fuera del apartado, registro grande, secreto sin mostrar su valor, valor de relleno, enlaces rotos y válidos, bloques de código y carpetas excluidas, que no escribe nada, los enlaces rotos de una carpeta histórica como aviso, un hallazgo por documento, los enlaces que empiezan con barra y los secretos en carpetas históricas, que siguen siendo error. `test_reconocer_proyecto.py` tiene veinte: la línea de carpeta (un proyecto, una que contiene el kit, una que agrupa proyectos y una con una sola subcarpeta con reglas), secciones del informe, las situaciones (a), (b) y (c) y la comparación de versiones como números, tamaño acotado con 150 documentos, secretos sin mostrar su valor, rutas absolutas, copias y documentos sin enlazar, carpetas históricas, resumen de Git con credenciales ocultas, lo que Git ignora, que no escribe nada y la salida dentro y fuera del proyecto.
+`test_verificar_proyecto.py` tiene veinte casos sobre carpetas temporales sintéticas: proyecto sano, reglas ausentes, sin línea de estado y con encabezado antes de ella, tope de Codex, `CLAUDE.md` sin importar, marcador de ruta, memoria ausente, sin estado vigente y demasiado grande, historia fuera del apartado, registro grande, secreto sin mostrar su valor, valor de relleno, enlaces rotos y válidos, bloques de código y carpetas excluidas, que no escribe nada, los enlaces rotos de una carpeta histórica como aviso, un hallazgo por documento, los enlaces que empiezan con barra y los secretos en carpetas históricas, que siguen siendo error. `test_comparar_reglas.py` tiene cinco: la clasificación en iguales, cambiadas, ausentes y propias, el extracto del CHANGELOG desde la versión de la memoria y desde una anterior a la 3.0.0, el proyecto al día y sin versión, y la orden con sus errores. `test_reconocer_proyecto.py` tiene veinte: la línea de carpeta (un proyecto, una que contiene el kit, una que agrupa proyectos y una con una sola subcarpeta con reglas), secciones del informe, las situaciones (a), (b) y (c) y la comparación de versiones como números, tamaño acotado con 150 documentos, secretos sin mostrar su valor, rutas absolutas, copias y documentos sin enlazar, carpetas históricas, resumen de Git con credenciales ocultas, lo que Git ignora, que no escribe nada y la salida dentro y fuera del proyecto.
 
 El 2026-11-03 se ejecutó sobre el propio kit, sobre el proyecto de ensayo del banco de pruebas y, solo en lectura, sobre seis proyectos reales de la misma carpeta. Esa corrida mostró un problema que las pruebas sintéticas no habían mostrado: cientos de enlaces rotos por diseño dentro de carpetas históricas se informaban como errores y la memoria de una carpeta histórica se tomaba por la vigente; ya no. Con esos seis, el informe pesó entre 4 y 9,5 KB y tardó entre 1 y 9 segundos; el verificador no encontró secretos en ninguno. No se ha medido cuántos tokens ahorra ni se han usado los comandos con él en una adopción real.

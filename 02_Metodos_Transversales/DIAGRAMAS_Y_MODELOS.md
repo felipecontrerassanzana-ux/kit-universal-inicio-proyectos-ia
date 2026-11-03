@@ -39,7 +39,7 @@ Comprobar elementos sin relación, etiquetas coherentes y entidades compartidas.
 
 ## Representaciones según necesidad y alcance
 
-Al definir un entregable o detectar mayor complejidad, evaluar si una representación visual facilitaría su comprensión o validación. Proponer el formato, su propósito y la factibilidad de producirlo y mostrarlo. Consultar al usuario cuando su incorporación amplíe el alcance; proceder si ya está autorizada. No exigir diagramas por defecto ni declarar una validación visual que no se haya realizado.
+La regla es la de representaciones del [bloque de reglas](../01_Inicio_Universal/05_AGENTS_PLANTILLA.md#bloque-de-reglas): evaluar si una representación ayuda, proponerla y no exigirla por defecto. Aquí, cómo aplicarla.
 
 No activar esta evaluación como requisito de la etapa 0 ni producir gráficos ante una mera solicitud de opinión. Los módulos ofrecen criterios; el orquestador recomienda y el usuario valida ampliaciones. Una tabla puede bastar para una comparación simple; un árbol expresa jerarquía, sin sustituir recorridos operativos cuando estos sean el objeto acordado.
 

@@ -144,3 +144,7 @@ Lo que no conviene pasar a código, confirmado al leer los módulos: los módulo
 2. Decisión de Felipe sobre las repeticiones 1 a 11: quitarlas es cambiar el núcleo y va en una versión MENOR. El orden sugerido: primero lo que leen los comandos (01, 07, las secciones del 05, el bloque repetido de los módulos), porque además ahorra tokens; después lo conceptual.
 3. RK-81 y RK-82, midiendo una adopción y un inicio reales con el contador antes y después.
 4. RK-83 a RK-85, de mantenimiento.
+
+### Aplicado (MK-135, versión 3.11.0)
+
+Felipe aprobó el plan el 2026-11-03 («integra 158, haz lo demás»). Hechos RK-80, RK-81, RK-82 y RK-86: consumo de la sesión en `/kit-cierre`, `leer_seccion.py`, `comparar_reglas.py`, bloque de reglas completo, arranque único y repeticiones literales reemplazadas por remisiones. Lectura citada por tamaño en disco: `/kit-iniciar` de 202 a 140 KB; `/kit-adoptar`, caso (c) desde la 3.0.0, de 143 a 86 KB. Pendiente: medir ambos en una sesión real con el contador; RK-83 a RK-85 y RK-77 siguen en el roadmap. El checklist 07 conserva su contenido: reformular reglas como casillas es su función.

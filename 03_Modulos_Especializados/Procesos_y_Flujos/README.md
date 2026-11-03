@@ -49,17 +49,13 @@ Un procedimiento aprobado puede no estar utilizado; uno utilizado puede diferir 
 
 Ejemplo sintético: la guía aprobada incluye revisión previa, pero una fuente declara que a veces se omite. Registrar práctica declarada y pregunta de contraste; no eliminar la revisión aprobada ni afirmar observación real sin evidencia. El cierre documental se evalúa por el [resultado acordado](../README.md), no por completar todas las formas de evidencia.
 
-La continuidad de este módulo usa la MP única del proyecto según el [protocolo 04](../../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md): establecerla en primera persistencia autorizada, actualizar cambios materiales y comprobar recorrido afectado antes de transitar. No generar otra MP ni declarar continuidad comprobada solo por producir entregables.
-
 ## Conducción entre unidades
 
-Aplicar el [acuerdo común de continuidad](../README.md) en todas las transiciones pertinentes. Al entregar levantamiento, modelo o recorrido, recomendar resolver los vacíos o validar el resultado según el encargo; no activar entrevistas, cambios de operación o automatización por cerrar documentación. Comunicar el siguiente paso en la entrega, no solo guardarlo en archivos; proceder dentro del permiso vigente o pedir la decisión mínima antes de lo dependiente. No imponer todas las fases ni nuevas aprobaciones por rutina.
+Además de la [conducción común](../README.md#continuidad-entre-unidades-y-fases): Al entregar levantamiento, modelo o recorrido, recomendar resolver los vacíos o validar el resultado según el encargo; no activar entrevistas, cambios de operación o automatización por cerrar documentación.
 
 ## Organización documental del módulo
 
-Aplicar primero el [recorrido común de organización](../../01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md) y sus ejemplos por naturaleza: funciones, ubicaciones/nombres, estados/transiciones, publicación y revisión de crecimiento. Las rutas siguientes son candidatas y se integran en el esquema único existente, no habilitan otro expediente ni publicación.
-
-Antes de crear carpetas, aplicar la [estructura base e integración de módulos](../../01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md). Este árbol muestra ubicaciones candidatas dentro de un único proyecto, no otro expediente completo. Reutilizar rutas existentes mediante un mapa de equivalencias; crear solo espacios que recibirán resultados del trabajo autorizado.
+Rutas candidatas, que se integran en el esquema único del proyecto según «[Organización al combinar módulos](../README.md#organización-al-combinar-módulos)»; no son una instrucción de creación.
 
 ```text
 Documentos/
@@ -81,12 +77,10 @@ Entregables/                            procedimientos o mapas aprobados
 
 Un proceso descrito en un informe mantiene un modelo fuente único. Si se automatiza, el código y sus pruebas pertenecen a las ubicaciones técnicas del proyecto; no crear una segunda memoria ni tratar el mapa como implementación.
 
-Fuentes, memoria, decisiones, preguntas, roadmap y evidencias compartidas tienen una ubicación vigente por materia. No crear registros de gobierno por cada módulo. Un trabajo pequeño puede usar secciones en archivos existentes, conservando separación de estados y trazabilidad.
-
 ## Cuándo proponer diagramas
 
 Recomendarlos cuando sea necesario comprender etapas, responsables, decisiones, derivaciones o excepciones; una lista o tabla puede bastar para un procedimiento simple. Explicar propósito y factibilidad al definir el entregable o al aumentar la complejidad. Consultar ampliaciones de alcance y verificar los diagramas solo cuando estén acordados, sin tratar el módulo como permiso automático para producirlos.
 
 ## Alcance y aceptación adaptados
 
-Aplicar el [acuerdo común de trabajo por módulo](../README.md). Comprender o documentar un proceso no autoriza modificar su operación, entrevistar personas, contactar terceros ni automatizarlo. Acordar cobertura y recorridos necesarios. Los árboles y tablas de resultados son orientativos: reutilizar ubicaciones y registros comunes, sin producir todo por defecto. Verificar el entregable acordado y declarar límites; si surge otra necesidad, revisar únicamente sus efectos dentro de la autorización vigente.
+Además del [acuerdo de trabajo por módulo](../README.md#acuerdo-de-trabajo-por-módulo): Comprender o documentar un proceso no autoriza modificar su operación, entrevistar personas, contactar terceros ni automatizarlo. Acordar cobertura y recorridos necesarios.

@@ -6,7 +6,7 @@ Ayudar a que una persona comprenda una respuesta o documento sin reconstruir el 
 
 ## Regla transversal de generación y mantenimiento documental
 
-Toda creación o actualización documental debe mantener continuidad de lectura dentro del documento y entre sus archivos relacionados, según destinatario y propósito. Ordena contexto, desarrollo, evidencia y siguiente paso; explica términos al primer uso, integra cambios donde corresponden y evita repeticiones o instrucciones contradictorias. Al crecer el conjunto, revisa entradas, índices, referencias, versiones y distinción entre vigente e histórico sin duplicar fuentes ni imponer carpetas o formatos. Aplica proporcionalmente a cualquier documento o representación, esté o no en un repositorio remoto, y solo dentro de la escritura autorizada; conserva fundamentos y reglas esenciales de bloques copiables. Relee el alcance afectado antes de entregar; declara límites de revisión editorial, visual y comprensión con personas.
+La regla es la de continuidad de lectura del [bloque de reglas](../01_Inicio_Universal/05_AGENTS_PLANTILLA.md#bloque-de-reglas), la que empieza «Responder primero al encargo»; esta sección explica cómo aplicarla.
 
 La regla se aplica a informes, guías, planes, memorias, fichas, tablas, planillas, presentaciones, maquetas y conjuntos documentales según su forma. No depende de repositorio, publicación, módulo o proveedor. En una planilla, continuidad incluye nombres de hojas, instrucciones, unidades y relaciones; en una presentación, secuencia y transiciones; en una guía, requisitos, pasos y resultado esperado. No exigir convertirlos en informes ni revisar formatos que no están en el alcance.
 
