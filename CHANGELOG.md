@@ -8,6 +8,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+## [3.10.1] - 2026-11-03
+
+Por qué PATCH: se corrige una plantilla y se aclaran reglas de ahorro de contexto, sin una regla nueva en el núcleo.
+
 ### Agregado
 
 - Procedimiento para medir un comando en un proyecto real, en la regla 7 de `AHORRO_DE_CONTEXTO.md` ([MK-117](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
@@ -24,6 +28,14 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 ### Corregido
 
 - La plantilla breve 11 ya no escribe `[RUTA_DEL_KIT]` en la línea de ahorro de contexto, en línea con la regla de la 3.5.0 ([MK-118](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Para adoptarla
+
+Un proyecto que adoptó el kit con la plantilla breve 11 anterior puede tener `[RUTA_DEL_KIT]` escrito en la línea de ahorro de contexto de su archivo de reglas: `/kit-adoptar` lo busca y propone reemplazarlo por la redacción vigente. Un proyecto sin ese marcador no necesita cambiar nada.
+
+### Comprobación
+
+Comprobador de coherencia sin problemas en 113 documentos, con sus 13 pruebas; 26 pruebas de `instalar.py` sin fallos. No se observó la línea nueva de `/kit-adoptar` en un proyecto real. Detalle en el [registro de mejoras, MK-122](Mantenimiento/Registro_mejoras/MK-111_y_siguientes.md#mk-122--versión-3101-publica-lo-acumulado-desde-la-3100--2026-11-03). Autoría: Claude, por indicación de Felipe.
 
 ## [3.10.0] - 2026-11-02
 
