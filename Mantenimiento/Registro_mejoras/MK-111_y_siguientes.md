@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-120 — documentación al día tras MK-119, y RK-64 y RK-65 · 2026-11-03
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Tras integrar MK-119, `CONTRIBUTING.md` no decía que la historia de la memoria está dividida ni nombraba las herramientas y el banco de pruebas, y `AGENTS.md` no listaba el banco entre las fuentes ni decía que la historia es un índice | `AGENTS.md`: cerrar un hallazgo actualizando en la misma pasada lo que depende de él | Los documentos de reglas del mantenimiento no recogían lo nuevo | Dos líneas en la sección de registros de `CONTRIBUTING.md` y una en cada lista de `AGENTS.md`. RK-64 (anticipar la división de los casos) y RK-65 (flujo automático para el comprobador) anotadas en el roadmap. Sin cambio de versión | `CONTRIBUTING.md`, `AGENTS.md`, roadmap |
+
+Por indicación de Felipe. Comprobado: el comprobador da 0 problemas; `RELEVO_MANTENIMIENTO_KIT.md` ya figura como antecedente en `CONTRIBUTING.md`, así que no se tocó. Sin tocar, por ser decisión de Felipe: si el README cuenta la división de registros y si se publica una versión con lo acumulado.
+
 ## MK-119 — comprobador de coherencia, historia dividida, banco de pruebas y marcadores sin resolver en la adopción · 2026-11-03
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
