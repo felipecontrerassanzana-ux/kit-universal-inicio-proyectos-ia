@@ -8,16 +8,34 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+## [3.12.0] - 2026-11-03
+
+Por qué MENOR: Retomar sin el contexto completo fue un fallo crítico observado (C-24): la lectura que decide cómo seguir se lee entera, se declara y se comprueba por código, y la plantilla breve recibe las reglas del bloque que le faltaban.
+
 ### Agregado
 
+- La plantilla breve trae las catorce reglas del bloque del componente 05 que le faltaban (MK-141) ([MK-141](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- Lectura comprobada: manifiesto `lecturas.json` y `sesion.py cobertura`, que compara lo que un comando exige leer con lo que la sesión abrió (MK-141) ([MK-141](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Marca de cierre en curso: `sesion.py cierre --iniciar`, y `retomar` avisa de un cierre interrumpido (MK-137) ([MK-137](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Detector de repeticiones en el comprobador del kit (`--repeticiones`), como aviso (MK-136) ([MK-136](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Cambiado
+
+- Al iniciar, retomar o adoptar se lee entero lo que decide cómo seguir, se declara y se comprueba; una herramienta no reemplaza una lectura y una comprobación posible se hace (MK-141, DK-038) ([MK-141](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ### Corregido
 
 - `/kit-adoptar` lee completo el bloque de reglas y avisa que el comparador no ve lo que la plantilla breve no trae (MK-140) ([MK-140](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `/kit-retomar` exige leer los documentos de la sección de inicio y declarar «Leído» y «No leído»; `sesion.py retomar` los lista (MK-139) ([MK-139](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Repetir el cierre ya no duplica la historia ni la bitácora (MK-138) ([MK-138](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Para adoptarla
+
+Los proyectos que siguen el kit adoptan la 3.12.0 con /kit-adoptar: suma a su AGENTS.md la lectura entera de lo que decide cómo seguir, la regla de comprobar lo que se puede comprobar y las reglas de la plantilla breve que faltaban. Para recibir los comandos, ejecuta de nuevo el instalador del kit o instalar.py.
+
+### Comprobación
+
+111 pruebas de las herramientas de sesión, pruebas del instalador, del verificador y del mantenimiento, comprobador en 0 problemas, y dos /kit-retomar sin intervención sobre copias con cobertura completa y 8 de 8 preguntas de control (C-25).
 
 ## [3.11.0] - 2026-11-03
 

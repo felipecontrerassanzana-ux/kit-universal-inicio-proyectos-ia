@@ -150,6 +150,8 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-142 — Publicación de la versión 3.12.0 · 2026-11-03
+- MK-141 — Lectura comprobada al retomar, adoptar e iniciar, y reglas que la plantilla breve no traía · 2026-11-03
 - MK-140 — Adopción: el bloque de reglas se lee completo y se contrasta regla por regla · 2026-11-03
 - MK-139 — Retomar no puede quedarse con la salida del script: lectura obligatoria declarada · 2026-11-03 · RK-21
 - MK-138 — Un cierre repetido no duplica la historia ni la bitácora · 2026-11-03

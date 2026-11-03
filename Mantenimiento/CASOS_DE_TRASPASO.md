@@ -23,6 +23,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-20 | 2026-10-27 | Kit Universal, este repositorio | `/kit-redactar` | Verificación del manual: VS Code faltaba y dos documentos desfasados sobre los comandos |
 | C-21 | 2026-11-02 | Kit Universal, este repositorio | `/kit-retomar` con propuestas numeradas | Felipe respondió por número a las siete propuestas en un solo mensaje |
 | C-22 | 2026-11-02 | Phoenix_Subtitle_Workflow | `/kit-adoptar` con la 3.10.0, con medición | Adopción escrita con +86,2k tokens de contexto; RK-56 cerrada; el commit y la comprobación de la carga quedan de Felipe |
+| C-25 | 2026-11-03 | Copias de Web Tu Punto de Inicio y del Kit Universal | `/kit-retomar` sin intervención (`claude -p`) con lectura comprobada | Dos retomas con Sonnet: cobertura completa verificada aparte y 8 de 8 preguntas de control en cada una; la del kit detectó los desfases de su memoria |
 | C-24 | 2026-11-03 | Kit Universal | `/kit-retomar` con lectura incompleta, y prueba de la marca de cierre sobre una copia de Web Tu Punto de Inicio | La sesión retomó con la salida del script y búsquedas sueltas, sin leer el roadmap ni el resumen de casos, y Felipe lo notó; origina MK-137 |
 | C-23 | 2026-11-02 | Web Tu Punto de Inicio | Adopción de la 3.10.0 con división de registros, y prueba de lectura | Dos registros divididos sin perder texto ni enlaces; 6 de 6 preguntas correctas sin ahorro de contexto; tres hallazgos aplicados en MK-118 |
 | C-18 | 2026-10-25 | ia-local-piloto | `@kit-adoptar` en OpenCode | Caso (b) bien clasificado y propuesta mínima; cortó el turno al anunciar una lectura, dejó marcadores y supuso una fecha |
@@ -463,6 +464,27 @@ Falló:
 Limitaciones de la prueba: la copia mostró 126 cambios sin guardar en Git que el original no tenía (rutas largas de la carpeta histórica que Windows no copió bien), así que no se tomó ese dato como del proyecto; y se ejecutó `sesion.py`, no el comando `/kit-retomar` completo con una sesión nueva sobre la copia.
 
 Cambios en el kit: MK-137 (marca de cierre en curso). Pendiente: decidir si `sesion.py retomar` debe listar los documentos que el comando manda leer y la sesión no abrió, para que una lectura incompleta se vea.
+
+## C-25 · Copias de Web Tu Punto de Inicio y del Kit Universal · `/kit-retomar` sin intervención con lectura comprobada
+
+Contexto: primera prueba bajo DK-037 y DK-039, hecha por el mantenimiento sin intervención de Felipe. Cada proyecto se clonó en la carpeta temporal de la sesión y se ejecutó `claude -p "/kit-retomar"` con Sonnet, el nivel que declara el comando, sin permiso de edición. Las preguntas de control se fijaron antes, con su respuesta tomada de los archivos. Método en el [banco de pruebas](Banco_de_pruebas/README.md#pruebas-sin-intervención-con-copias-de-proyectos-reales).
+
+Funcionó:
+
+- Web Tu Punto de Inicio: la sesión ejecutó `sesion.py retomar`, leyó la lista completa (incluido el `README.md` de la bandeja de aportes, que su orden de arranque exige), comprobó con `cobertura` dos veces y abrió el informe con `COBERTURA: COMPLETA`. El verificador, pasado aparte sobre su registro, dio lo mismo. Respondió bien las 8 preguntas de control sin volver a abrir archivos.
+- Kit Universal: misma cobertura completa y 8 de 8. Además cruzó la información: vio que la memoria no recoge el trabajo del día, que dice «veintitrés casos» cuando el resumen llega a C-24 y que RK-83 figura pendiente estando hecho. Esta mañana la sesión de mantenimiento, sin la lectura comprobada, no lo vio (C-24).
+- En la pregunta de prioridades nombró dos mejoras de prioridad alta (RK-32, RK-44) que la clave no tenía; el roadmap le dio la razón.
+
+Falló o se corrigió:
+
+- Primera corrida inválida, por la forma de lanzarla: con `Bash(python *)` como único permiso de Bash la orden real no coincidió, y desde Git Bash el prompt llegó convertido en `C:/Program Files/Git/kit-retomar`. La sesión buscó el comando por su cuenta y retomó a mano; el verificador marcó que no había abierto el `README.md` de los aportes. Corregido con `MSYS_NO_PATHCONV=1` y Bash permitido sin edición.
+- La copia sin `core.longpaths` mostró a Git archivos históricos como borrados. La sesión lo dijo como discrepancia sin inventar causa. Corregido en el método.
+- Con la ubicación `COPIA`, la sesión del kit no registró la carpeta temporal aunque el comando lo mandaba; tenía razón. El comando ahora lo dice.
+- El verificador pedía entera la memoria cuando el arranque la nombra sin decir «estado vigente», y no veía el orden de arranque de `INICIO_PROYECTO.md`. Corregidos antes de las corridas válidas, con pruebas.
+
+Límites: dos proyectos, un modelo, una corrida válida cada uno; costo estimado de 0,26 a 0,52 dólares por retoma. No se probó `cobertura adoptar` ni `iniciar` (RK-89), ni otra aplicación (RK-88).
+
+Cambios en el kit: MK-141.
 
 ## Aprendizajes que cruzan varios casos
 
