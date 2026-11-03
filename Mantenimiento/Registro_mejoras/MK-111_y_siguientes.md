@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-123 — verificador de proyecto y borrador de investigación sobre estándares y proyectos parecidos · 2026-11-03
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Lo mecánico que el kit pide de un proyecto (línea de estado, tamaño de la memoria y de los registros, secretos, enlaces) lo comprobaba la IA o nadie, con gasto de tokens y errores observados (hora inventada en la bitácora, división de la historia verificada con un script aparte) | `AGENTS.md`: probar lo ejecutable; `SECURITY.md`: no dejar credenciales en archivos; regla 8 del ahorro de contexto | El comprobador de coherencia revisa el kit, no un proyecto, y no había una herramienta equivalente para proyectos | Herramienta nueva `Codigo/Verificador_de_proyecto/verificar_proyecto.py`, solo lectura, con 16 pruebas, que informa ERROR o AVISO por comprobación y nunca muestra el valor de un secreto. Borrador de investigación sobre estándares abiertos y seis proyectos parecidos, con licencias y procedencia. RK-66 a RK-73 anotadas en el roadmap. Sin cambio de versión | `04_Recursos_Reutilizables/Codigo/Verificador_de_proyecto/`, `04_Recursos_Reutilizables/README.md`, `README.md`, `Mantenimiento/BORRADOR_INVESTIGACION_ESTANDARES_Y_PARES.md`, roadmap |
+
+Por indicación de Felipe («haz lo que propones y lo vamos desarrollando»), tras preguntar si lo mecánico podía hacerse en código y qué se podía tomar de proyectos parecidos. Comprobado: las 16 pruebas pasan; el verificador sobre el propio kit da 0 errores y 2 avisos (no hay `MEMORIA_PERSISTENTE.md` con ese nombre y `CHANGELOG_ANTERIOR.md` pesa 93 KB, que se anotó en RK-64), sin falsos positivos de secretos ni de enlaces; sobre el proyecto de ensayo del banco de pruebas da el error esperado, porque aún no tiene `AGENTS.md`. No comprobado: en un proyecto real, en Windows PowerShell 5.1 (solo se ejecutó con Python, que es lo que requiere) ni con cuántos tokens ahorra; eso se mediría con el procedimiento de MK-117. De las ideas de proyectos parecidos solo entró el escáner de secretos; las demás quedan en RK-69. La licencia de los repositorios se leyó en sus archivos; no es asesoría legal.
+
 ## MK-122 — versión 3.10.1, publica lo acumulado desde la 3.10.0 · 2026-11-03
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

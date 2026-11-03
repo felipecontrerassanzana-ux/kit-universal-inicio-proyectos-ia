@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-123 — verificador de proyecto y borrador de investigación sobre estándares y proyectos parecidos · 2026-11-03
 - MK-122 — versión 3.10.1, publica lo acumulado desde la 3.10.0 · 2026-11-03
 - MK-121 — documentación para personas: quién lee qué, por dónde empezar y comprobación de comandos · 2026-11-03
 - MK-120 — documentación al día tras MK-119, y RK-64 y RK-65 · 2026-11-03

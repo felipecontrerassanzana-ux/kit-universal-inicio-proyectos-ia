@@ -8,6 +8,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+### Agregado
+
+- Verificador de proyecto, una herramienta opcional que comprueba sin IA y solo en lectura la línea de estado, el tamaño de la memoria y de los registros, los secretos y los enlaces de un proyecto ([MK-123](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ## [3.10.1] - 2026-11-03
 
 Por qué PATCH: se corrige una plantilla y se aclaran reglas de ahorro de contexto, sin una regla nueva en el núcleo.
