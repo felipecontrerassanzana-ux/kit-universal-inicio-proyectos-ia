@@ -1,7 +1,8 @@
 """Lo mecánico de abrir y cerrar una sesión: dónde está el proyecto, en qué estado quedó y si el cierre está completo.
 
 Lo usa `sesion.py` (órdenes `ubicacion`, `retomar` y `cierre`). Solo lee el proyecto; lo único que escribe es
-el registro de ubicaciones del equipo, `~/.kit-universal/proyectos.json`, y solo con `--registrar`.
+el registro de ubicaciones del equipo, `~/.kit-universal/proyectos.json`, y solo con `--registrar`, y la marca
+de cierre en curso, `~/.kit-universal/cierres/`, que `cierre --iniciar` pone y un cierre completo retira.
 
 Cómo sabe que un proyecto cambió de lugar: la identidad de un proyecto es la huella de su primer commit de
 Git, que no cambia al mover ni al clonar la carpeta. El equipo guarda, por identidad, las carpetas donde
@@ -12,14 +13,16 @@ viajaría con él por GitHub y avisaría de un movimiento falso en cada equipo.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
 import subprocess
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 REGISTRO = Path.home() / ".kit-universal" / "proyectos.json"
+MARCAS = Path.home() / ".kit-universal" / "cierres"
 LINEA_DE_ESTADO = re.compile(r"^Estado:\s*(EN_EJECUCION|PAUSADO|TERMINADO|POR_CONFIRMAR)\b")
 ENCABEZADO = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 LINEAS_DE_ESTADO = 10
@@ -206,9 +209,50 @@ def kb(n: int) -> str:
     return f"{n / 1024:.1f} KB" if n >= 1024 else f"{n} B"
 
 
+# ---------------------------------------------------------------- marca de cierre en curso
+
+def archivo_de_marca(raiz: Path, carpeta: Path) -> Path:
+    """Una marca por proyecto, fuera de él: dentro ensuciaría Git y viajaría por GitHub."""
+    clave = identidad(raiz) or hashlib.sha1(os.path.normcase(str(raiz)).encode("utf-8")).hexdigest()
+    return carpeta / f"{clave}.json"
+
+
+def poner_marca(raiz: Path, carpeta: Path, ahora: datetime) -> str:
+    """Anota que un cierre empezó; se conserva la hora del primer intento si ya había una."""
+    archivo = archivo_de_marca(raiz, carpeta)
+    inicio = (leer_marca(raiz, carpeta) or {}).get("inicio") or ahora.isoformat(timespec="seconds")
+    carpeta.mkdir(parents=True, exist_ok=True)
+    temporal = archivo.with_suffix(".tmp")
+    temporal.write_text(json.dumps({"ruta": str(raiz), "inicio": inicio}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    os.replace(temporal, archivo)
+    return inicio
+
+
+def leer_marca(raiz: Path, carpeta: Path) -> dict | None:
+    """La marca de cierre en curso; None si no hay; con «error» si no se puede leer (no se ignora)."""
+    archivo = archivo_de_marca(raiz, carpeta)
+    if not archivo.exists():
+        return None
+    try:
+        datos = json.loads(archivo.read_text(encoding="utf-8"))
+        if not isinstance(datos, dict) or not isinstance(datos.get("inicio"), str):
+            raise ValueError("estructura inesperada")
+        return datos
+    except (OSError, ValueError) as error:
+        return {"error": f"{archivo} no se puede leer ({error})"}
+
+
+def retirar_marca(raiz: Path, carpeta: Path) -> bool:
+    archivo = archivo_de_marca(raiz, carpeta)
+    if not archivo.exists():
+        return False
+    archivo.unlink()
+    return True
+
+
 # ---------------------------------------------------------------- retomar
 
-def informe_retomar(carpeta: Path, archivo_registro: Path, hoy: date) -> list[str]:
+def informe_retomar(carpeta: Path, archivo_registro: Path, hoy: date, marcas: Path = MARCAS) -> list[str]:
     raiz, _ = raiz_del_proyecto(carpeta)
     salida = ["# Lectura mecánica para retomar", "", "Generada por código y en solo lectura. No comprende el contenido: la IA lee y decide.", ""]
     try:
@@ -216,6 +260,16 @@ def informe_retomar(carpeta: Path, archivo_registro: Path, hoy: date) -> list[st
     except ErrorDeUso as error:
         ubicacion = [f"UBICACION: ERROR", f"nota: {error}"]
     salida += ["## Ubicación", ""] + [f"- {l}" for l in ubicacion] + [""]
+
+    marca = leer_marca(raiz, marcas)
+    if marca:
+        if "error" in marca:
+            salida += ["## Cierre en curso", "", f"- CIERRE_INTERRUMPIDO: la marca del cierre no se puede leer; revisa a mano que la memoria, la bitácora y Git estén al día. {marca['error']}", ""]
+        else:
+            pendientes, _ = informe_cierre(carpeta, hoy)
+            salida += ["## Cierre en curso", "",
+                       f"- CIERRE_INTERRUMPIDO: un cierre empezó el {marca['inicio'].replace('T', ' a las ')} y no llegó a verificarse como completo. Dilo antes de actuar y termina lo que falte.",
+                       *[f"  {l}" for l in pendientes], ""]
 
     estado = linea_de_estado(raiz)
     memoria = ubicar_memoria(raiz)
@@ -298,7 +352,7 @@ def informe_cierre(carpeta: Path, hoy: date) -> tuple[list[str], bool]:
         else:
             hechos.append("el estado vigente de la memoria lleva la fecha de hoy")
         if texto_estado is not None and len(texto_estado.encode("utf-8")) > TOPE_ESTADO:
-            faltan.append(f"el estado vigente pesa {kb(len(texto_estado.encode('utf-8')))} y debería caber en unos {kb(TOPE_ESTADO)}")
+            faltan.append(f"el estado vigente pesa {len(texto_estado.encode('utf-8'))} bytes y debería caber en unos {TOPE_ESTADO}")
     bitacora = mas_cercano(raiz, r"BITACORA_SESIONES\.md")
     if not bitacora:
         faltan.append("no hay `BITACORA_SESIONES.md`")

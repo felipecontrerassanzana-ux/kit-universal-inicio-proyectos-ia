@@ -30,7 +30,7 @@ Estado: EN_EJECUCION desde 2026-10-12 · decisión: DK-015, delegación del mant
 - Las reglas de trabajo del bloque de reglas del componente 05 valen también en este mantenimiento; las de este archivo las complementan.
 - La autoridad es el responsable humano. Lo delegado y lo reservado están en `Mantenimiento/DECISIONES_KIT.md`, DK-015; no se amplía por inferencia. Una decisión nueva se registra ahí, en el estado vigente de la memoria y en el documento que cambia.
 - Una opinión o una pregunta se responde en el chat, sin crear ni modificar archivos.
-- Desde este repositorio no se escribe en proyectos usuarios. Se pueden leer para contrastar lo que el responsable informa de ellos; cada proyecto se modifica en su propia sesión y con sus reglas.
+- Desde este repositorio no se escribe en proyectos usuarios. Se pueden leer para contrastar lo que el responsable informa de ellos; cada proyecto se modifica en su propia sesión y con sus reglas. Excepción, DK-037: durante las mejoras del kit se pueden probar comandos y herramientas en copias completas de proyectos hechas en la carpeta temporal de la sesión, nunca en los originales; el resultado se anota como caso y las copias se borran.
 - No reescribir el historial de Git ni los registros históricos. Una corrección se añade con su fecha.
 
 ## Cómo se cambia el kit

@@ -2,6 +2,22 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-137 — Marca de cierre en curso: un cierre interrumpido se ve al retomar · 2026-11-03
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Si una sesión moría a medias en `/kit-cierre` (por ejemplo, con la memoria escrita y sin la bitácora), la sesión siguiente retomaba sin enterarse y podía partir de un estado parcialmente actualizado. Idea de `agent-handover` (MIT, hikari716): un cierre interrumpido debe detectarse y retomarse, no ignorarse. | Ninguna regla del núcleo cambia; cambian los comandos `/kit-cierre` y `/kit-retomar` y las herramientas de sesión. | `sesion.py cierre` verificaba el cierre, pero solo si alguien lo ejecutaba; si la sesión moría antes, no quedaba huella de que el cierre había empezado. | `sesion.py cierre --iniciar` pone una marca por proyecto en `~/.kit-universal/cierres/`, fuera del proyecto para no ensuciar Git ni viajar por GitHub; el cierre completo la retira; `sesion.py retomar` abre con `CIERRE_INTERRUMPIDO` y lo que falta según la misma verificación del cierre, y una marca ilegible se avisa y no se ignora. `/kit-cierre` la pone en su primer paso y `/kit-retomar` manda decirlo antes de actuar. En lugar de marcar cada paso, se reutiliza la verificación que ya existía. El mensaje del tamaño del estado ahora da bytes, porque con kilobytes decía «pesa 4.0 KB y debería caber en unos 4.0 KB». Comandos reinstalados para Claude Code. | `04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/estado_proyecto.py`, `sesion.py`, `README.md` y `pruebas/test_estado_proyecto.py`; comandos `kit-cierre` y `kit-retomar` |
+
+Probado: 81 pruebas de las herramientas de sesión (cinco nuevas de la marca) y 26 del instalador, todas en verde; comprobador en 0 problemas. Observado en una copia de Web Tu Punto de Inicio: la marca aparece al retomar con lo que falta y un cierre incompleto la conserva. No observado: un cierre real interrumpido por una sesión que muere, ni la reinstalación en Codex y OpenCode.
+
+## MK-136 — Detector de repeticiones en el comprobador del kit · 2026-11-03 · RK-83
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El análisis de MK-134 midió 19,5 KB de frases idénticas entre documentos y no había cómo verlas al integrar un cambio; las copias se desfasan y gastan contexto. | Ninguna regla del núcleo cambia: es una herramienta del mantenimiento, que avisa y no bloquea. | Solo había comprobaciones de enlaces, versión, marcadores, índices, comandos y skills; nada detectaba texto repetido entre documentos. | `comprobar_kit.py --repeticiones` lista los pares de documentos que comparten frases idénticas de al menos 80 caracteres, sin contar bloques de código ni registros históricos. Es un aviso: no cambia la salida ni el código de salida. En el kit actual halló 64 pares; los mayores son los comandos de adopción, recepción e inicio (1,0 a 1,3 KB) y los README de los módulos. No detecta párrafos parecidos pero no idénticos. | `Mantenimiento/Herramientas/comprobar_kit.py`, `Mantenimiento/Herramientas/pruebas/test_comprobar_kit.py` |
+
+Probado con 39 pruebas automáticas y con el comprobador sobre el kit real (0 problemas). Falta decidir si el aviso corre siempre o solo a pedido; queda a pedido.
+
 ## MK-135 — Menos lectura y sin reglas repetidas: arranque único, bloque de reglas completo, comandos que leen por secciones, comparador de reglas y consumo al cerrar · 2026-11-03 · RK-86
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

@@ -11,7 +11,7 @@ import sys
 import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -273,6 +273,55 @@ class PruebasOrdenes(Base):
         self.registro.parent.mkdir(parents=True)
         self.registro.write_text("[]", encoding="utf-8")
         self.assertEqual(self.correr("ubicacion", "--proyecto", str(self.proyecto), "--registro", str(self.registro))[0], 2)
+
+
+class PruebasCierreEnCurso(Base):
+    def setUp(self) -> None:
+        super().setUp()
+        self.marcas = self.base / "home" / "cierres"
+
+    def correr(self, *argumentos: str) -> tuple[int, str]:
+        return PruebasOrdenes.correr(self, *argumentos)  # type: ignore[arg-type]
+
+    def test_un_cierre_interrumpido_se_ve_al_retomar_con_lo_que_falta(self) -> None:
+        self.proyecto_con_git(memoria("2026-11-01"))
+        codigo, texto = self.correr("cierre", "--iniciar", "--proyecto", str(self.proyecto), "--marcas", str(self.marcas))
+        self.assertEqual(codigo, 0)
+        self.assertIn("CIERRE: EN_CURSO", texto)
+        informe = "\n".join(ep.informe_retomar(self.proyecto, self.registro, HOY, self.marcas))
+        self.assertIn("CIERRE_INTERRUMPIDO", informe)
+        self.assertIn("falta: el estado vigente de la memoria no lleva la fecha de hoy", informe)
+
+    def test_un_cierre_completo_retira_la_marca_y_retomar_no_avisa(self) -> None:
+        self.proyecto_con_git()
+        self.correr("cierre", "--iniciar", "--proyecto", str(self.proyecto), "--marcas", str(self.marcas))
+        self.assertEqual(len(list(self.marcas.glob("*.json"))), 1)
+        codigo, texto = self.correr("cierre", "--proyecto", str(self.proyecto), "--marcas", str(self.marcas))
+        self.assertEqual(codigo, 0)
+        self.assertIn("se retiró la marca", texto)
+        self.assertEqual(list(self.marcas.glob("*.json")), [])
+        self.assertNotIn("CIERRE_INTERRUMPIDO", "\n".join(ep.informe_retomar(self.proyecto, self.registro, HOY, self.marcas)))
+
+    def test_un_cierre_incompleto_conserva_la_marca_y_la_hora_del_primer_intento(self) -> None:
+        self.proyecto_con_git(memoria("2026-11-01"))
+        primero = ep.poner_marca(self.proyecto, self.marcas, datetime(2026, 11, 3, 9, 0, 0))
+        segundo = ep.poner_marca(self.proyecto, self.marcas, datetime(2026, 11, 3, 18, 0, 0))
+        self.assertEqual(primero, segundo)
+        self.assertEqual(self.correr("cierre", "--proyecto", str(self.proyecto), "--marcas", str(self.marcas))[0], 1)
+        self.assertEqual(len(list(self.marcas.glob("*.json"))), 1)
+
+    def test_una_marca_ilegible_se_avisa_y_no_se_ignora(self) -> None:
+        self.proyecto_con_git()
+        ep.poner_marca(self.proyecto, self.marcas, datetime(2026, 11, 3, 9, 0, 0))
+        ep.archivo_de_marca(self.proyecto, self.marcas).write_text("no es json", encoding="utf-8")
+        informe = "\n".join(ep.informe_retomar(self.proyecto, self.registro, HOY, self.marcas))
+        self.assertIn("CIERRE_INTERRUMPIDO: la marca del cierre no se puede leer", informe)
+
+    def test_la_marca_no_se_escribe_dentro_del_proyecto(self) -> None:
+        self.proyecto_con_git()
+        antes = sorted(p.name for p in self.proyecto.rglob("*") if ".git" not in p.parts)
+        ep.poner_marca(self.proyecto, self.marcas, datetime(2026, 11, 3, 9, 0, 0))
+        self.assertEqual(sorted(p.name for p in self.proyecto.rglob("*") if ".git" not in p.parts), antes)
 
 
 if __name__ == "__main__":

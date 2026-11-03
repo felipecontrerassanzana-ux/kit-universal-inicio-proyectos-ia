@@ -166,5 +166,37 @@ class PruebasVersionMarcadoresIndices(unittest.TestCase):
         self.assertTrue(any("encabezado" in x for x in problemas))
 
 
+class PruebasRepeticiones(unittest.TestCase):
+    FRASE = "Esta frase es lo bastante larga para contarse como repetida entre dos documentos del kit."
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.raiz = Path(self._tmp.name)
+        kit_minimo(self.raiz)
+
+    def tearDown(self) -> None:
+        self._tmp.cleanup()
+
+    def test_frase_larga_repetida_entre_dos_documentos(self) -> None:
+        escribir(self.raiz, "a.md", f"- **{self.FRASE}**\n")
+        escribir(self.raiz, "b.md", f"{self.FRASE}\nOtra cosa.\n")
+        avisos = ck.avisar_repeticiones(self.raiz)
+        self.assertEqual(len(avisos), 1)
+        self.assertIn("a.md y b.md comparten 1 frase", avisos[0])
+
+    def test_frases_cortas_bloques_y_registros_historicos_se_ignoran(self) -> None:
+        contenido = "Frase corta.\n```\n" + self.FRASE + "\n```\n"
+        escribir(self.raiz, "a.md", contenido)
+        escribir(self.raiz, "b.md", contenido)
+        escribir(self.raiz, "Mantenimiento/Registro_mejoras/t.md", self.FRASE + "\n")
+        escribir(self.raiz, "c.md", self.FRASE + "\n")
+        self.assertEqual(ck.avisar_repeticiones(self.raiz), [])
+
+    def test_el_aviso_no_entra_en_los_problemas(self) -> None:
+        escribir(self.raiz, "a.md", self.FRASE + "\n")
+        escribir(self.raiz, "b.md", self.FRASE + "\n")
+        self.assertEqual(ck.comprobar(self.raiz), [])
+
+
 if __name__ == "__main__":
     unittest.main()

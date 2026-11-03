@@ -23,6 +23,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-20 | 2026-10-27 | Kit Universal, este repositorio | `/kit-redactar` | Verificación del manual: VS Code faltaba y dos documentos desfasados sobre los comandos |
 | C-21 | 2026-11-02 | Kit Universal, este repositorio | `/kit-retomar` con propuestas numeradas | Felipe respondió por número a las siete propuestas en un solo mensaje |
 | C-22 | 2026-11-02 | Phoenix_Subtitle_Workflow | `/kit-adoptar` con la 3.10.0, con medición | Adopción escrita con +86,2k tokens de contexto; RK-56 cerrada; el commit y la comprobación de la carga quedan de Felipe |
+| C-24 | 2026-11-03 | Kit Universal | `/kit-retomar` con lectura incompleta, y prueba de la marca de cierre sobre una copia de Web Tu Punto de Inicio | La sesión retomó con la salida del script y búsquedas sueltas, sin leer el roadmap ni el resumen de casos, y Felipe lo notó; origina MK-137 |
 | C-23 | 2026-11-02 | Web Tu Punto de Inicio | Adopción de la 3.10.0 con división de registros, y prueba de lectura | Dos registros divididos sin perder texto ni enlaces; 6 de 6 preguntas correctas sin ahorro de contexto; tres hallazgos aplicados en MK-118 |
 | C-18 | 2026-10-25 | ia-local-piloto | `@kit-adoptar` en OpenCode | Caso (b) bien clasificado y propuesta mínima; cortó el turno al anunciar una lectura, dejó marcadores y supuso una fecha |
 | C-15 | 2026-10-18 | limpieza-web-tecnoingenieria | Adopción de la 3.1.0 | Declarada en su memoria |
@@ -444,6 +445,24 @@ Falló o quedó sin probar:
 - Aviso anterior del proyecto, sin corregir en la 3.10.0: la plantilla breve 11 conservaba `[RUTA_DEL_KIT]` en la línea de ahorro de contexto.
 
 Cambios en el kit: MK-118 aplica los tres hallazgos, sin cambio de versión. RK-62 anota la revisión del umbral y RK-63 las marcas en el índice, con este caso como evidencia. La prueba equivalente con registros mayores está preparada para ia-local-piloto, sin hacer.
+
+## C-24 · Kit Universal · `/kit-retomar` con lectura incompleta, y prueba sobre una copia
+
+Contexto: sexta sesión del 2026-11-03, abierta con `/kit-retomar` tras `/clear`, sin encargo. Segunda parte: primera prueba bajo DK-037, con una copia completa de Web Tu Punto de Inicio hecha en la carpeta temporal de la sesión.
+
+Funcionó:
+
+- `sesion.py retomar` trajo ubicación, línea de estado, estado vigente completo (no se recortó: pesaba 4,0 KB y el tope de lectura es de 6 KB), Git y tamaños.
+- Sobre la copia, `cierre --iniciar` dejó la marca fuera del proyecto, `retomar` abrió con `CIERRE_INTERRUMPIDO` y listó lo que faltaba, y un cierre incompleto conservó la marca.
+
+Falló:
+
+- La sesión dio por leído lo que decía el script y hojeó el roadmap con búsquedas; no leyó el roadmap ni el resumen de los casos, que `AGENTS.md` manda leer. Su informe citó códigos internos sin explicarlos. Felipe lo notó dos veces: «te faltó info» y «no soy adivino».
+- El mensaje de tamaño del cierre decía «pesa 4.0 KB y debería caber en unos 4.0 KB», sin dejar ver el exceso. Corregido: ahora da bytes.
+
+Limitaciones de la prueba: la copia mostró 126 cambios sin guardar en Git que el original no tenía (rutas largas de la carpeta histórica que Windows no copió bien), así que no se tomó ese dato como del proyecto; y se ejecutó `sesion.py`, no el comando `/kit-retomar` completo con una sesión nueva sobre la copia.
+
+Cambios en el kit: MK-137 (marca de cierre en curso). Pendiente: decidir si `sesion.py retomar` debe listar los documentos que el comando manda leer y la sesión no abrió, para que una lectura incompleta se vea.
 
 ## Aprendizajes que cruzan varios casos
 

@@ -5,7 +5,7 @@ Uso:
     python sesion.py bitacora "Lo que se hizo en la sesión." [--proyecto RUTA] [--simular]
     python sesion.py ubicacion [--proyecto RUTA] [--registrar]
     python sesion.py retomar   [--proyecto RUTA]
-    python sesion.py cierre    [--proyecto RUTA]
+    python sesion.py cierre    [--proyecto RUTA] [--iniciar]
     python sesion.py estado NUEVO.md [--titulo "frase"] [--historia RUTA] [--proyecto RUTA] [--simular] [--forzar]
     python sesion.py bloqueo   [--colocar] [--proyecto RUTA] [--simular]
 
@@ -15,7 +15,10 @@ ubicacion  dice si el proyecto cambió de lugar desde la última vez que este eq
 retomar    lectura mecánica para abrir una sesión, en solo lectura: ubicación, línea de
            estado, estado vigente, Git y tamaños de los documentos.
 cierre     verifica el cierre: estado vigente con la fecha de hoy, línea de bitácora de hoy,
-           Git sin cambios y sin commits por subir. Sale con 1 si falta algo.
+           Git sin cambios y sin commits por subir. Sale con 1 si falta algo. Con --iniciar
+           no verifica: pone la marca de cierre en curso (fuera del proyecto, en
+           ~/.kit-universal/cierres/); un cierre completo la retira, y si la sesión muere a
+           medias, `retomar` la ve y avisa CIERRE_INTERRUMPIDO con lo que falta.
 
 estado     pone en la memoria el estado vigente que la IA redactó en NUEVO.md y pasa el
            anterior, sin cambiar su texto, a la historia de la memoria con la fecha de hoy:
@@ -132,6 +135,9 @@ def main(argumentos: list[str] | None = None) -> int:
         o = sub.add_parser(nombre, help=ayuda)
         o.add_argument("--proyecto", type=Path, default=Path.cwd(), help="carpeta del proyecto")
         o.add_argument("--registro", type=Path, default=estado_proyecto.REGISTRO, help="archivo del registro de ubicaciones del equipo")
+        o.add_argument("--marcas", type=Path, default=estado_proyecto.MARCAS, help="carpeta de las marcas de cierre en curso del equipo")
+        if nombre == "cierre":
+            o.add_argument("--iniciar", action="store_true", help="poner la marca de cierre en curso en vez de verificar")
         if nombre == "ubicacion":
             o.add_argument("--registrar", action="store_true", help="guardar la ubicación actual en el registro del equipo")
     e = sub.add_parser("estado", help="reemplaza el estado vigente de la memoria y pasa el anterior a su historia")
@@ -175,9 +181,16 @@ def main(argumentos: list[str] | None = None) -> int:
             if args.orden == "ubicacion":
                 lineas = estado_proyecto.informe_ubicacion(raiz, args.registro, args.registrar, hoy)
             elif args.orden == "retomar":
-                lineas = estado_proyecto.informe_retomar(raiz, args.registro, hoy)
+                lineas = estado_proyecto.informe_retomar(raiz, args.registro, hoy, args.marcas)
+            elif args.iniciar:
+                raiz_marca, _ = estado_proyecto.raiz_del_proyecto(raiz)
+                inicio = estado_proyecto.poner_marca(raiz_marca, args.marcas, datetime.now())
+                lineas, completo = [f"CIERRE: EN_CURSO desde {inicio.replace('T', ' ')}", "La marca se retira sola cuando `cierre` da COMPLETO."], True
             else:
                 lineas, completo = estado_proyecto.informe_cierre(raiz, hoy)
+                raiz_marca, _ = estado_proyecto.raiz_del_proyecto(raiz)
+                if completo and estado_proyecto.retirar_marca(raiz_marca, args.marcas):
+                    lineas.append("ok: se retiró la marca de cierre en curso")
         except (ErrorDeUso, estado_proyecto.ErrorDeUso) as error:
             print(f"Error: {error}", file=sys.stderr)
             return 2
