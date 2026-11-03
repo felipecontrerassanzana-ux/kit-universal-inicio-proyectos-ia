@@ -15,6 +15,7 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
+- 2026-11-03 · Cierre de la quinta sesión
 - 2026-11-03 · `unidad.py` y el índice de la historia al día
 - 2026-11-03 · Ubicación, retomar y cierre en código; evaluación de procesos
 - 2026-11-03 · `mover_proyecto.py`

@@ -2,6 +2,12 @@
 
 Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). La entrada más reciente va primero.
 
+## 2026-11-03 · Cierre de la quinta sesión
+
+Con «integra la 156, hacemos un cierre, clear, retomar y un análisis profundo del kit completo» se integró la #156 y se cerró la sesión. Felipe decidió dejar la 3.10.2 publicada y mantener las comprobaciones, porque son herramientas (DK-036). Se midió la lectura fija de cada comando: `/kit-adoptar` cita 121 KB de documentos (unos 35k tokens) y `/kit-iniciar` 68 KB; el resto, mucho menos. Conclusión: casi no quedan procesos mecánicos que pasar a código; la carga que queda es leer reglas, y decidir qué se puede leer por secciones es juicio puro, para el modelo más capaz y en una sesión limpia (RK-79). La sesión integró las solicitudes #148 a #156: el reconocimiento previo y la versión 3.10.2, `mover_proyecto.py`, `sesion.py ubicacion`, `retomar` y `cierre`, `unidad.py` del mantenimiento y el comprobador de índices.
+
+Estado que dejó de ser vigente: «Sin publicar: MK-130 y MK-131», «RK-76 a RK-78 en desarrollo» y la duda sobre si la 3.10.2 se deja publicada.
+
 ## 2026-11-03 · `unidad.py` y el índice de la historia al día
 
 Con «integra 155 y continúa» se integró la #155 y se construyó RK-78: `unidad.py` registra una unidad en todos los lugares del mantenimiento y publica versiones desde un JSON, y restaura todo si el comprobador halla un problema nuevo. Al usar su orden `indices` sobre el repositorio, halló 9 entradas de la historia de esta sesión que no estaban en su índice, un descuido de la regla 8; se agregaron y el comprobador verifica ahora esa condición. También se corrigió «PATCH» por «PARCHE» en el CHANGELOG. Esta entrada se escribió con la propia herramienta. Queda una duda para Felipe: la 3.10.2 no cambia ninguna regla del núcleo, y la regla del mantenimiento dice que la versión sube solo cuando cambia una. Detalle en MK-132.

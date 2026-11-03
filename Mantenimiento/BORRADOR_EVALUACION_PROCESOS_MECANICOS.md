@@ -54,3 +54,21 @@ El diagnóstico y la propuesta de un proyecto, el estado vigente de la memoria, 
 ## Sin medir
 
 Cuántos tokens se ahorran con cada pieza no está medido. Se mediría con el procedimiento de la regla 7 de `AHORRO_DE_CONTEXTO.md`, antes y después, en una sesión real.
+
+## Lectura fija por comando (medición del 2026-11-03)
+
+Suma de los documentos `.md` del kit que el texto de cada comando cita, por su tamaño en disco. Son cotas superiores: algunas lecturas son condicionales (por ejemplo, del CHANGELOG solo se leen las entradas entre dos versiones). Los tokens son una estimación de 3,5 caracteres por token, no una medición; la real se haría con `/context` y el procedimiento de la regla 7 de `AHORRO_DE_CONTEXTO.md`.
+
+| Comando | Documentos citados | Tokens aprox. | Lo más pesado |
+|---|---|---|---|
+| `/kit-adoptar` | 121 KB | ~35k | CHANGELOG, README, estructura de carpetas, perfiles de aplicación, componentes 04 y 05 |
+| `/kit-iniciar` | 68 KB | ~20k | estructura de carpetas, perfiles, iniciador, plantilla breve |
+| `/kit-recibir` | 44 KB | ~13k | estructura de carpetas, perfiles |
+| `/kit-informe` | 25 KB | ~7k | método de narrativa |
+| `/kit-redactar` | 20 KB | ~6k | método de narrativa |
+| `/kit-pausar`, `/kit-reactivar`, `/kit-retomar` | de 11 a 12 KB | ~3,4k | el componente 06 u 08, y `MODELOS.md` |
+| `/kit-cierre`, `/kit-revisar` | 5 KB | ~1,3k | `MODELOS.md`, que solo se consulta si el modelo no corresponde |
+
+Tamaño del material: núcleo, 9 documentos y 128 KB; métodos transversales, 9 y 82 KB; módulos especializados, 18 y 216 KB. El documento más pesado es el anexo de copia y coordinación del módulo de migración (50 KB), seguido de la plantilla de reglas del componente 05 (30 KB) y la plantilla de memoria del componente 04 (25 KB).
+
+Lectura: la carga que queda no es mecánica sino de reglas que la IA debe leer. Lo mecánico que se puede agregar es una herramienta que extraiga una sección por su encabezado; decidir qué secciones necesita cada comando es juicio y es el objeto del análisis profundo (RK-79).

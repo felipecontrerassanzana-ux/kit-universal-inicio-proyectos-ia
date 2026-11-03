@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-133 — cierre de la quinta sesión: decisión sobre la 3.10.2 y plan del análisis profundo del kit · 2026-11-03 · RK-79
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Al cerrar la sesión faltaba dejar por escrito la decisión de Felipe sobre la 3.10.2 y la preparación del análisis profundo del kit con un modelo más capaz, porque el chat no es la fuente de contexto | `/kit-cierre`: dejar el estado vigente al día, registrar cada decisión donde corresponde y la bitácora; `AGENTS.md`: el chat no es la fuente de contexto | La decisión sobre la versión y el plan del análisis estaban solo en la conversación | DK-036 (la 3.10.2 se deja publicada y las comprobaciones se mantienen). Estado vigente de la memoria reescrito para la sesión siguiente, con el análisis profundo como primer paso y con Opus. RK-79 en el roadmap, con la medición de la lectura fija por comando en el borrador de procesos. Sin cambio de versión | `DECISIONES_KIT.md`, `MEMORIA_PERSISTENTE_KIT.md`, `BITACORA_SESIONES.md`, `BORRADOR_EVALUACION_PROCESOS_MECANICOS.md`, roadmap |
+
+Por indicación de Felipe («hacemos un cierre, clear, retomar y un análisis profundo del kit completo»). Comprobado: el comprobador de coherencia da 0 problemas; la medición de la lectura fija se hizo sobre el repositorio (el comando de adopción cita 121 KB de documentos, el de inicio 68 KB). No comprobado: los tokens reales de esas lecturas, que se medirían con `/context` en una adopción real.
+
 ## MK-132 — `unidad.py`: registrar unidades y publicar versiones por código, y el índice de la historia al día · 2026-11-03 · RK-78
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
