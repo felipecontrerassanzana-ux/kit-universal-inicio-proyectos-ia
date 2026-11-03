@@ -2,6 +2,22 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-129 — versión 3.10.2, publica las herramientas y los ajustes acumulados desde la 3.10.1 · 2026-11-03
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| MK-123 a MK-128 llevaban acumulados en «Sin publicar» | `AGENTS.md`: una versión se publica al cerrar la unidad o la sesión; la versión sube solo si cambia una regla del núcleo | Había que decidir el número. Lo acumulado agrega herramientas opcionales y ajusta comandos y documentos, sin una regla nueva del núcleo | PATCH: 3.10.2. «Sin publicar» pasó a la 3.10.2 con su «Para adoptarla» y su «Comprobación». Versión en README, manual y las dos cabeceras que citan el kit como referencia. Comandos reinstalados con `instalar.py` | `CHANGELOG.md`, `README.md`, `MANUAL_USUARIO.md`, módulo de migración, perfiles de aplicación |
+
+Por indicación de Felipe («lo demás hazlo»); el número lo elegí yo por la regla de versiones y queda a su corrección. Comprobado: comprobador de coherencia sin problemas, las pruebas de cada herramienta y las de `instalar.py`. No comprobado: las herramientas y los comandos modificados en un proyecto real.
+
+## MK-128 — `reconocer_proyecto.py`: reconocimiento previo del proyecto, y enlaces históricos como aviso · 2026-11-03 · RK-74
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| `/kit-recibir` y `/kit-revisar` ya inventarían en código, pero el inventario da solo ruta, tamaño y huella; la estructura la descubría la IA explorando y leyendo archivos, y un análisis de adopción de unos 145 KB de documentos sumó 63,7k tokens (C-22). `/kit-adoptar` no usaba ninguna herramienta | `AHORRO_DE_CONTEXTO.md`: mirar tamaños sin leer los archivos enteros; `kit-adoptar`, paso 3 | Nada daba a la IA un resumen por código de qué hay y cómo está organizado antes de leer | `Codigo/Verificador_de_proyecto/reconocer_proyecto.py`: informe de 4 a 10 KB con resumen, Git, archivos del kit y situación para adoptar, esquema de los documentos y hallazgos mecánicos. `/kit-adoptar`, `/kit-recibir` y `/kit-revisar` lo ejecutan y leen primero, con la advertencia de que no reemplaza la lectura. El verificador agrupa los enlaces rotos por documento, trata como aviso los de carpetas históricas y ya no marca como roto un enlace que empieza con barra. 36 pruebas. Sin cambio de versión | `04_Recursos_Reutilizables/Codigo/Verificador_de_proyecto/`, `skills/kit-adoptar`, `kit-recibir`, `kit-revisar`, `04_Recursos_Reutilizables/README.md`, `README.md`, roadmap |
+
+Por indicación de Felipe («RK-74, hazlo»). Comprobado: las 36 pruebas pasan; las 26 de `instalar.py` pasan y los comandos se reinstalaron con `instalar.py`; la orden tal como queda escrita en el comando instalado se ejecutó sobre un proyecto real. **Lo que mostró el uso real y no las pruebas sintéticas:** en seis proyectos reales de la misma carpeta, el verificador daba entre 33 y 1.533 errores de enlaces, casi todos dentro de carpetas históricas con cortes congelados cuyos enlaces apuntan a donde estaban los archivos, y el informe tomaba como memoria vigente una copia histórica; se corrigió (aviso en vez de error, un hallazgo por documento, las copias históricas no cuentan). Después el informe pesó entre 4 y 9,5 KB y tardó entre 1 y 9 segundos, y no se halló ningún secreto. Los datos de esos proyectos no se copian al kit; solo las cifras. No comprobado: cuántos tokens ahorra (se mediría con el procedimiento de MK-117 en una adopción real, antes y después), el flujo completo de un comando con el informe, ni la neutralización del texto para Codex y OpenCode más allá de las pruebas del instalador.
+
 ## MK-127 — perfiles de aplicación con lo observado y documentado el 2026-11-03 · 2026-11-03 · RK-70
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

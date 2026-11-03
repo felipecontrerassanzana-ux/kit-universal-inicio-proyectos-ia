@@ -2,6 +2,12 @@
 
 Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). La entrada más reciente va primero.
 
+## 2026-11-03 · Reconocimiento previo del proyecto y versión 3.10.2
+
+Con «integra 152, RK-74 hazlo, lo demás hazlo» se integró la #152, se escribió `reconocer_proyecto.py` y se publicó la 3.10.2. El reconocimiento genera un informe de 4 a 10 KB que `/kit-adoptar`, `/kit-recibir` y `/kit-revisar` leen antes que nada. Probado en seis proyectos reales en solo lectura, mostró lo que las pruebas sintéticas no mostraron: cientos de enlaces rotos por diseño en carpetas históricas contados como errores y una copia histórica tomada por la memoria vigente; se corrigió. La 3.10.2 es PATCH porque lo acumulado no agrega una regla al núcleo; el número queda a corrección de Felipe. Detalle en MK-128 y MK-129.
+
+Estado que dejó de ser vigente: «Nada sin publicar» tras la 3.10.1 y RK-74 en el roadmap.
+
 ## 2026-11-03 · Perfiles de aplicación y RK-70
 
 Con «integra la 151 … y continúa con lo demás» se integró la #151. Al abrir RK-70 se vio que el perfil P-02 ya documentaba la lectura directa de `AGENTS.md` desde la 2.1.277 y por qué el respaldo se mantiene: la propuesta se había anotado sin leerlo. Se observó el comportamiento en Claude Code 2.1.296 (con solo `AGENTS.md` carga; con un `CLAUDE.md` que no lo importa, no), y se sumó el tope de 32 KiB de Codex y lo leído de OpenCode. RK-70 se cerró y RK-69 quedó en las cuatro ideas que requieren decisión; dos se descartaron. Detalle en MK-127.

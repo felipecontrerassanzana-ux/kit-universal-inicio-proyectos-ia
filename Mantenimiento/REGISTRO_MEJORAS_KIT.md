@@ -150,6 +150,8 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-129 — versión 3.10.2, publica las herramientas y los ajustes acumulados desde la 3.10.1 · 2026-11-03
+- MK-128 — `reconocer_proyecto.py`: reconocimiento previo del proyecto, y enlaces históricos como aviso · 2026-11-03 · RK-74
 - MK-127 — perfiles de aplicación con lo observado y documentado el 2026-11-03 · 2026-11-03 · RK-70
 - MK-126 — `dividir_registro.py`: la regla 8 en código · 2026-11-03 · RK-68
 - MK-125 — herramienta de sesión con la orden `bitacora`, conectada a `/kit-cierre` · 2026-11-03
