@@ -259,12 +259,34 @@ def seccion_hallazgos(raiz: Path, todos: list[Path]) -> list[str]:
     return lineas + [""]
 
 
+MARCAS_DE_PROYECTO = ("AGENTS.md", "CLAUDE.md", "INICIO_PROYECTO.md", ".git")
+
+
+def es_el_kit(carpeta: Path) -> bool:
+    return (carpeta / "01_Inicio_Universal").is_dir() and (carpeta / "04_Recursos_Reutilizables").is_dir()
+
+
+def linea_de_carpeta(raiz: Path) -> str:
+    """Si la carpeta es la de un solo proyecto, contiene el kit o agrupa varios proyectos (un proyecto, una carpeta)."""
+    subcarpetas = [d for d in sorted(raiz.iterdir()) if d.is_dir() and not d.name.startswith(".")]
+    if es_el_kit(raiz) or any(es_el_kit(d) for d in subcarpetas):
+        return "CARPETA: CONTIENE_EL_KIT · no es la carpeta de un proyecto: abrir la aplicación en la del proyecto."
+    proyectos = [d.name for d in subcarpetas if any((d / m).exists() for m in MARCAS_DE_PROYECTO)]
+    if len(proyectos) >= 2:
+        return ("CARPETA: AGRUPA_PROYECTOS · subcarpetas con reglas o Git propios: " + ", ".join(proyectos[:8])
+                + (f" (+{len(proyectos) - 8})" if len(proyectos) > 8 else "") + ". Abrir la aplicación en la del proyecto.")
+    return "CARPETA: UN_PROYECTO"
+
+
 def informe(raiz: Path, vigente: str | None) -> str:
-    todos, ignorados = archivos_del_proyecto(raiz)
-    kit, _ = seccion_kit(raiz, todos, vigente)
-    partes = [f"# Reconocimiento de «{raiz.name}» · {date.today().isoformat()}", "",
+    carpeta = linea_de_carpeta(raiz)
+    partes = [f"# Reconocimiento de «{raiz.name}» · {date.today().isoformat()}", "", carpeta, "",
               "Generado por código y en solo lectura. Dice qué hay y cómo está organizado; no comprende el contenido ni detecta contradicciones. "
               "Lo marcado como heurística es una pista, no una conclusión: confírmela leyendo antes de afirmarla.", ""]
+    if not carpeta.startswith("CARPETA: UN_PROYECTO"):
+        return "\n".join(partes + ["No se reconoció el contenido: esta carpeta no es la de un solo proyecto."]) + "\n"
+    todos, ignorados = archivos_del_proyecto(raiz)
+    kit, _ = seccion_kit(raiz, todos, vigente)
     partes += seccion_resumen(raiz, todos, ignorados) + seccion_git(raiz) + kit + seccion_documentos(raiz, todos) + seccion_hallazgos(raiz, todos)
     return "\n".join(partes).rstrip() + "\n"
 

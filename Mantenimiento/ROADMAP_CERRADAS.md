@@ -4,6 +4,8 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-79 | Hecho en MK-134: análisis del kit completo con mediciones reales de consumo y de repeticiones; el plan y sus candidatos quedaron como RK-80 a RK-85 y las repeticiones para la decisión de Felipe ([borrador](BORRADOR_EVALUACION_PROCESOS_MECANICOS.md#análisis-profundo-del-kit-rk-79-2026-11-03)) |
+| RK-76 | Hecho en MK-134: `sesion.py bloqueo --colocar` copia o fusiona la regla y comprueba el JSON; no la retira, porque eso es de la persona |
 | RK-78 | Aplicada en MK-132 el 2026-11-03 como `Mantenimiento/Herramientas/unidad.py` (`ids`, `registrar`, `publicar`, `indices`), sin compartirse con el kit. Queda sin medir cuántos tokens ahorra: se verá en la próxima unidad registrada con ella |
 | RK-68 | Aplicada en MK-125, MK-126 y MK-131: `bitacora`, `dividir_registro.py` y, en lugar de `estado`, las órdenes `retomar`, `cierre` y `ubicacion`, que dan lo mismo con más alcance. La duda sobre `estado` (que la IA igual leería su salida) se resolvió haciéndolo parte de la lectura de `/kit-retomar`, donde reemplaza varias consultas |
 | RK-75 | Aplicada en MK-130 el 2026-11-03 como `mover_proyecto.py`, sin la opción de renombrar el historial de Claude Code: esa carpeta se guarda por ruta con una convención no documentada y la herramienta solo la informa |

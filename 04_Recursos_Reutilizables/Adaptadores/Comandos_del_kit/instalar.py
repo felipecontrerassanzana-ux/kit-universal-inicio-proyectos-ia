@@ -53,11 +53,11 @@ FRASES_CON_CLAUDE_CODE = ("se usa o se usará con Claude Code",)
 
 # Texto propio de Claude Code y su versión neutral, en el orden en que se aplica.
 LINEAS_NEUTRAS = {
-    "4. Ofrece el bloqueo técnico de escritura:": (
+    "4. Ofrece el bloqueo técnico de escritura": (
         "4. Si esta aplicación permite bloquear la escritura en la carpeta del proyecto, ofrécelo como protección "
         "adicional y hazlo en último lugar. Explica cómo se retira y que no impide escrituras hechas por scripts. "
         "Si no lo permite, dilo."),
-    "4. Si el proyecto tiene la regla de bloqueo de escritura": (
+    "4. Comprueba el bloqueo de escritura": (
         "4. Si el proyecto tiene un bloqueo de escritura de la aplicación, pide al usuario que lo retire a mano "
         "antes de seguir, y espera."),
 }

@@ -1,6 +1,6 @@
 # Herramientas de sesión
 
-Recurso opcional. Hace en código lo mecánico del cierre de una sesión y del mantenimiento de los registros, para que la IA no gaste tokens en ello y no se equivoque. Tiene `sesion.py` (con las órdenes `bitacora`, `ubicacion`, `retomar` y `cierre`) y `dividir_registro.py`; el [roadmap](../../../Mantenimiento/ROADMAP_KIT.md) (RK-68) anota las que siguen. El comando `/kit-cierre` la usa en su paso de bitácora.
+Recurso opcional. Hace en código lo mecánico del cierre de una sesión y del mantenimiento de los registros, para que la IA no gaste tokens en ello y no se equivoque. Tiene `sesion.py` (con las órdenes `bitacora`, `ubicacion`, `retomar`, `cierre`, `estado` y `bloqueo`) y `dividir_registro.py`; el [roadmap](../../../Mantenimiento/ROADMAP_KIT.md) (RK-68) anota las que siguen. El comando `/kit-cierre` la usa en su paso de bitácora.
 
 Requiere Python 3.9 o posterior, sin dependencias externas. Funciona en Windows, macOS y Linux.
 
@@ -47,6 +47,28 @@ Un registro ilegible no se sobrescribe. Con `--registro ARCHIVO` se usa otro arc
 
 Ninguna de las tres comprende el contenido: la IA lee el resultado y decide.
 
+Las tres buscan la memoria persistente primero en la que nombra la línea de estado de `AGENTS.md` («Detalle en `ruta`»), después en `MEMORIA_PERSISTENTE.md` y, si no hay, en otro `MEMORIA_PERSISTENTE…md` que no sea una plantilla. Antes solo buscaban el nombre exacto, y en un proyecto con otro nombre decían que no había memoria.
+
+## `estado` y `bloqueo`
+
+Las dos órdenes que escriben en el proyecto. Cada una comprueba lo que escribió.
+
+```text
+python sesion.py estado NUEVO.md [--titulo "frase"] [--historia RUTA] [--proyecto RUTA] [--simular] [--forzar]
+python sesion.py bloqueo [--colocar] [--proyecto RUTA] [--simular]
+```
+
+**`estado`** reemplaza el estado vigente de la memoria. La IA redacta el estado nuevo, con su encabezado (`## Estado vigente — AAAA-MM-DD`), en un archivo fuera del proyecto, y la orden:
+
+- pone ese texto en lugar del apartado «Estado vigente» de la memoria, sin tocar el resto;
+- pasa el anterior, sin cambiar su texto, a la historia de la memoria como una entrada `## fecha · título`, con la fecha de hoy y el título de `--titulo` (por defecto, «Estado vigente anterior» con su fecha). La historia es el archivo que la memoria enlaza, uno `*HISTORIA*.md` junto a ella, el de `--historia` o la sección «Historia» de la misma memoria; si no hay ninguna, crea `MEMORIA_HISTORIA.md` junto a ella y avisa que el estado debería enlazarla;
+- respeta el orden del archivo (la más reciente primero o al final, según sus fechas). Si la historia está dividida según la regla 8, escribe al principio del tramo `…_y_siguientes.md` y su línea al principio de la lista de ese tramo en el índice;
+- rehace los enlaces relativos del texto movido si la historia está en otra carpeta, y conserva los saltos de línea (LF o CRLF) de cada archivo.
+
+Se niega, sin tocar nada, si el estado nuevo no empieza con su encabezado, si pasa de unos 4 KB (`--forzar` lo acepta, solo si el responsable lo decide), si la memoria no tiene el apartado o si un archivo tiene BOM. Después de escribir vuelve a leer: si el estado nuevo no está en la memoria o el anterior no quedó en la historia, deja los archivos como estaban. `--simular` muestra la entrada sin escribir. La IA no necesita leer la historia para esto, que es lo que más crece de una sesión a otra.
+
+**`bloqueo`** dice si el proyecto tiene la regla de escritura de la pausa (`BLOQUEO: PUESTO` o `BLOQUEO: SIN_BLOQUEO`). Con `--colocar`, copia la regla de [`pausa.settings.json`](../../Adaptadores/Claude_Code/pausa.settings.json) como `.claude/settings.json` o la agrega a la lista `deny` del que exista, conservando todo lo demás, y comprueba que el JSON escrito sea el esperado. Un `.claude/settings.json` con JSON dañado no se toca. **No hay orden para retirarla**: la regla existe para que la IA no escriba durante la pausa, y la retira la persona al reactivar.
+
 ## `dividir_registro.py`
 
 La regla 8 de [`AHORRO_DE_CONTEXTO.md`](../../Adaptadores/AHORRO_DE_CONTEXTO.md) hecha en código: un registro histórico que pasó de unos 60 KB queda como **índice** y su texto pasa a **tramos** de unos 40 KB, sin cambiar el texto de ninguna entrada.
@@ -71,7 +93,9 @@ Límites: reconoce enlaces en línea (`[texto](ruta)`), no los de referencia ni 
 python -I -m unittest discover -s pruebas
 ```
 
-`test_estado_proyecto.py` tiene veintidós casos sobre carpetas y repositorios temporales (los tres estados de ubicación y su registro, la identidad que sobrevive a nuevos commits, la raíz desde una subcarpeta, el registro dañado, que la ruta no se escribe en el proyecto, la lectura para retomar con pausa, discrepancias, commits por subir y documentos grandes, que no escribe nada, y los cierres completos e incompletos). `test_sesion.py` tiene doce casos sobre carpetas temporales: creación junto a la memoria y en la raíz, elección de la bitácora más cercana, agregar sin tocar lo anterior, saltos de línea CRLF, archivo sin salto final, texto en una línea con barras escapadas, texto vacío, archivo que no es una tabla, `--simular`, que la orden toma la hora del reloj y rechaza `--hora`, y carpeta inexistente. `test_dividir_registro.py` tiene diecinueve: nombres de tramo en los dos órdenes, entradas íntegras y una sola vez, índice con una línea por entrada, enlaces relativos y de ancla, bloques de código, saltos de línea CRLF, verificación fallida que deja el original intacto y borra lo creado, un tramo alterado que la verificación detecta, encabezados repetidos, límites de tamaño, carpeta, BOM e identificadores repetidos, `--simular` y enlaces entrantes (informar, ajustar y excluir).
+`test_estado_proyecto.py` tiene veintidós casos sobre carpetas y repositorios temporales (los tres estados de ubicación y su registro, la identidad que sobrevive a nuevos commits, la raíz desde una subcarpeta, el registro dañado, que la ruta no se escribe en el proyecto, la lectura para retomar con pausa, discrepancias, commits por subir y documentos grandes, que no escribe nada, y los cierres completos e incompletos). `test_sesion.py` tiene doce casos sobre carpetas temporales: creación junto a la memoria y en la raíz, elección de la bitácora más cercana, agregar sin tocar lo anterior, saltos de línea CRLF, archivo sin salto final, texto en una línea con barras escapadas, texto vacío, archivo que no es una tabla, `--simular`, que la orden toma la hora del reloj y rechaza `--hora`, y carpeta inexistente. `test_dividir_registro.py` tiene diecinueve: nombres de tramo en los dos órdenes, entradas íntegras y una sola vez, índice con una línea por entrada, enlaces relativos y de ancla, bloques de código, saltos de línea CRLF, verificación fallida que deja el original intacto y borra lo creado, un tramo alterado que la verificación detecta, encabezados repetidos, límites de tamaño, carpeta, BOM e identificadores repetidos, `--simular` y enlaces entrantes (informar, ajustar y excluir). `test_escribir_estado.py` tiene dieciocho: cómo se ubica la memoria (por la línea de estado, con enlace Markdown y ruta con espacios, por nombre, sin confundirla con una plantilla), el estado con historia en archivo en los dos órdenes, en índice y tramo con los enlaces ajustados, en la misma memoria y sin historia previa, saltos CRLF, los rechazos sin tocar nada, `--simular`, una comprobación fallida que deja todo como estaba y la orden; y el bloqueo copiado, fusionado conservando lo que había, sin repetir la regla, con JSON dañado y por la orden.
+
+El 2026-11-03 se simuló `estado` sobre el propio kit: halló su memoria por la línea de estado y su historia dividida en índice y tramo, y ajustó los enlaces del texto movido. `bloqueo` se ejecutó sobre el kit (`SIN_BLOQUEO`). No se han usado en un cierre ni en una pausa reales.
 
 El 2026-11-03 se ejecutó la orden instalada en `/kit-cierre` desde bash, Windows PowerShell 5.1 y PowerShell 7 (en simulación sobre el propio kit). No se ha probado en un cierre real de un proyecto.
 

@@ -6,6 +6,8 @@ Uso:
     python sesion.py ubicacion [--proyecto RUTA] [--registrar]
     python sesion.py retomar   [--proyecto RUTA]
     python sesion.py cierre    [--proyecto RUTA]
+    python sesion.py estado NUEVO.md [--titulo "frase"] [--historia RUTA] [--proyecto RUTA] [--simular] [--forzar]
+    python sesion.py bloqueo   [--colocar] [--proyecto RUTA] [--simular]
 
 ubicacion  dice si el proyecto cambió de lugar desde la última vez que este equipo lo vio
            (NUEVA, IGUAL, COPIA, MOVIDA o SIN_IDENTIDAD) y, con --registrar, guarda su
@@ -14,6 +16,16 @@ retomar    lectura mecánica para abrir una sesión, en solo lectura: ubicación
            estado, estado vigente, Git y tamaños de los documentos.
 cierre     verifica el cierre: estado vigente con la fecha de hoy, línea de bitácora de hoy,
            Git sin cambios y sin commits por subir. Sale con 1 si falta algo.
+
+estado     pone en la memoria el estado vigente que la IA redactó en NUEVO.md y pasa el
+           anterior, sin cambiar su texto, a la historia de la memoria con la fecha de hoy:
+           al principio del tramo más reciente y del índice si la historia está dividida,
+           en su orden si es un archivo, o en la sección «Historia» si va en la misma memoria.
+           Rechaza un estado de más de unos 4 KB. Comprueba lo escrito y, si algo no
+           coincide, deja los archivos como estaban. Ver escribir_estado.py.
+bloqueo    dice si el proyecto tiene la regla de escritura de la pausa; con --colocar la copia
+           como .claude/settings.json o la fusiona en el existente, conservando lo que tenga.
+           No la retira: eso lo hace la persona al reactivar.
 
 bitacora   agrega una línea a BITACORA_SESIONES.md con la fecha y la hora de cierre
            leídas del reloj del equipo; nunca se escriben a mano ni se reciben por
@@ -36,6 +48,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import escribir_estado  # noqa: E402
 import estado_proyecto  # noqa: E402
 
 NOMBRE = "BITACORA_SESIONES.md"
@@ -68,7 +81,7 @@ def ubicar_bitacora(raiz: Path) -> Path:
     existente = buscar(raiz, NOMBRE)
     if existente:
         return existente
-    memoria = buscar(raiz, "MEMORIA_PERSISTENTE.md")
+    memoria = estado_proyecto.ubicar_memoria(raiz)
     return (memoria.parent if memoria else raiz) / NOMBRE
 
 
@@ -121,8 +134,39 @@ def main(argumentos: list[str] | None = None) -> int:
         o.add_argument("--registro", type=Path, default=estado_proyecto.REGISTRO, help="archivo del registro de ubicaciones del equipo")
         if nombre == "ubicacion":
             o.add_argument("--registrar", action="store_true", help="guardar la ubicación actual en el registro del equipo")
+    e = sub.add_parser("estado", help="reemplaza el estado vigente de la memoria y pasa el anterior a su historia")
+    e.add_argument("nuevo", type=Path, help="archivo con el estado vigente nuevo, encabezado incluido")
+    e.add_argument("--titulo", help="título de la entrada de historia (por defecto, «Estado vigente anterior (fecha)»)")
+    e.add_argument("--historia", type=Path, help="archivo de historia, si no es el que la memoria enlaza")
+    e.add_argument("--forzar", action="store_true", help="aceptar un estado de más de unos 4 KB")
+    k = sub.add_parser("bloqueo", help="dice si está el bloqueo de escritura de la pausa y, con --colocar, lo coloca")
+    k.add_argument("--colocar", action="store_true", help="copiar o fusionar la regla en .claude/settings.json")
+    for o in (e, k):
+        o.add_argument("--proyecto", type=Path, default=Path.cwd(), help="carpeta del proyecto")
+        o.add_argument("--simular", action="store_true", help="mostrar el resultado sin escribir")
     args = analizador.parse_args(argumentos)
     raiz = args.proyecto.resolve()
+    if args.orden in ("estado", "bloqueo"):
+        try:
+            if not raiz.is_dir():
+                raise ErrorDeUso(f"{raiz} no es una carpeta")
+            raiz, _ = estado_proyecto.raiz_del_proyecto(raiz)
+            if args.orden == "estado":
+                if not args.nuevo.is_file():
+                    raise ErrorDeUso(f"no existe {args.nuevo}")
+                historia = args.historia.resolve() if args.historia else None
+                lineas = escribir_estado.reemplazar_estado(raiz, args.nuevo, args.titulo, datetime.now().date(),
+                                                           historia, args.forzar, args.simular)
+            elif args.colocar:
+                lineas = escribir_estado.colocar_bloqueo(raiz, args.simular)
+            else:
+                puesto, detalle = escribir_estado.estado_del_bloqueo(raiz)
+                lineas = [f"BLOQUEO: {'PUESTO' if puesto else 'SIN_BLOQUEO'}", f"nota: {detalle}"]
+        except (ErrorDeUso, escribir_estado.ErrorDeEscritura, OSError, UnicodeDecodeError) as error:
+            print(f"Error: {error}", file=sys.stderr)
+            return 2
+        print("\n".join(lineas))
+        return 0
     if args.orden != "bitacora":
         try:
             if not raiz.is_dir():

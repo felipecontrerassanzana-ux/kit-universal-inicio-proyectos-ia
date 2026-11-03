@@ -168,6 +168,24 @@ def linea_de_estado(raiz: Path) -> str | None:
     return None
 
 
+RUTA_EN_LINEA = re.compile(r"[`(<]([^`()<>\n]+?\.md)(?:#[^`()<>\n]*)?[`)>]")
+
+
+def ubicar_memoria(raiz: Path) -> Path | None:
+    """La memoria persistente del proyecto. Primero, la que nombra la línea de estado en «Detalle en …»;
+    si no, `MEMORIA_PERSISTENTE.md`; si tampoco, otro `MEMORIA_PERSISTENTE…md` que no sea una plantilla."""
+    estado = linea_de_estado(raiz)
+    if estado and "Detalle en" in estado:
+        for m in RUTA_EN_LINEA.finditer(estado.split("Detalle en", 1)[1]):
+            candidato = raiz / m.group(1).strip()
+            if candidato.is_file():
+                return candidato
+    exacta = mas_cercano(raiz, r"MEMORIA_PERSISTENTE\.md")
+    if exacta:
+        return exacta
+    return mas_cercano(raiz, r"(?!.*PLANTILLA)MEMORIA_PERSISTENTE[\w-]*\.md")
+
+
 def estado_vigente(texto: str) -> str | None:
     lineas = texto.split("\n")
     for i, linea in enumerate(lineas):
@@ -200,7 +218,7 @@ def informe_retomar(carpeta: Path, archivo_registro: Path, hoy: date) -> list[st
     salida += ["## Ubicación", ""] + [f"- {l}" for l in ubicacion] + [""]
 
     estado = linea_de_estado(raiz)
-    memoria = mas_cercano(raiz, r"MEMORIA_PERSISTENTE\.md")
+    memoria = ubicar_memoria(raiz)
     salida += ["## Estado", "", f"- Línea de estado: {estado or 'no hay (AGENTS.md ausente o sin la línea)'}"]
     pausado = bool(estado and re.match(r"^Estado:\s*PAUSADO\b", estado))
     if pausado:
@@ -221,7 +239,7 @@ def informe_retomar(carpeta: Path, archivo_registro: Path, hoy: date) -> list[st
             if en_linea and en_linea.group(1) == "PAUSADO" and not re.search(r"\bPAUSAD[OA]\b", texto_estado):
                 salida.append("- POSIBLE DISCREPANCIA (heurística): la línea dice PAUSADO y el estado vigente no la menciona.")
     else:
-        salida.append("- Memoria persistente: no se encontró `MEMORIA_PERSISTENTE.md`.")
+        salida.append("- Memoria persistente: no se encontró (ni la que nombra la línea de estado ni `MEMORIA_PERSISTENTE.md`).")
     salida.append("")
     if texto_estado:
         recortado = texto_estado.encode("utf-8")[:MOSTRAR_ESTADO].decode("utf-8", errors="ignore")
@@ -268,9 +286,9 @@ def informe_cierre(carpeta: Path, hoy: date) -> tuple[list[str], bool]:
     """Verifica el cierre de la sesión y dice qué falta. Solo lee."""
     raiz, _ = raiz_del_proyecto(carpeta)
     faltan, hechos = [], []
-    memoria = mas_cercano(raiz, r"MEMORIA_PERSISTENTE\.md")
+    memoria = ubicar_memoria(raiz)
     if not memoria:
-        faltan.append("no se encontró `MEMORIA_PERSISTENTE.md`")
+        faltan.append("no se encontró la memoria persistente (ni la que nombra la línea de estado ni `MEMORIA_PERSISTENTE.md`)")
     else:
         texto_estado = estado_vigente(leer(memoria))
         if texto_estado is None:
