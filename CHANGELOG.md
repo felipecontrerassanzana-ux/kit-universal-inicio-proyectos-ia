@@ -12,6 +12,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 - Verificador de proyecto, una herramienta opcional que comprueba sin IA y solo en lectura la línea de estado, el tamaño de la memoria y de los registros, los secretos y los enlaces de un proyecto ([MK-123](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Herramientas de sesión, una herramienta opcional que escribe la línea de la bitácora con la fecha y la hora leídas del reloj del equipo ([MK-125](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- `dividir_registro.py`, en las herramientas de sesión: aplica la regla 8 en código y comprueba la lectura de cada tramo antes de reemplazar el original ([MK-126](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - El README, el manual y la guía de comandos dicen cómo se invocan los comandos en Codex, con `$`, según su documentación y sin observar ([MK-124](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ### Cambiado
