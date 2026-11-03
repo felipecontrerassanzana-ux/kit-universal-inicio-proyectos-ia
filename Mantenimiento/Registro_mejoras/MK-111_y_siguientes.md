@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-130 — `mover_proyecto.py`: mover un proyecto de carpeta sin romper sus rutas · 2026-11-03 · RK-75
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Mover la carpeta de un proyecto deja rotas las rutas absolutas del equipo escritas en sus archivos, y rehacerlas la hacía la IA a costa de tokens y con riesgo de errores o de tocar lo que no debía. Felipe tiene proyectos que no mueve por ese motivo | `AGENTS.md`: probar lo ejecutable; los cortes congelados no se tocan (regla 8) | No había herramienta que encontrara y reescribiera esas rutas ni que dijera lo que queda fuera de los archivos | `Codigo/Mover_proyecto/mover_proyecto.py`: reescribe la ruta antigua en cuatro formas (`\\`, `\`, `/`, codificada), con simulación primero, sin tocar carpetas históricas, binarios ni lo que Git ignora, con Git limpio como condición, conservando saltos de línea y BOM; informa las apariciones ambiguas, otros proyectos que mencionan la ruta antigua, el historial de Claude Code, los accesos directos y las ventanas recientes; `--mover` mueve también la carpeta. 19 pruebas. El manual lo menciona. Sin cambio de versión | `04_Recursos_Reutilizables/Codigo/Mover_proyecto/`, `04_Recursos_Reutilizables/README.md`, `README.md`, `MANUAL_USUARIO.md`, roadmap |
+
+Por indicación de Felipe («construye»). Comprobado: las 19 pruebas pasan; en simulación sobre tres proyectos reales y con `--aplicar` sobre una copia temporal de uno de ellos, donde cambió 3 archivos y 4 líneas, el `git diff` mostró solo el cambio de ruta y el original no varió. **Lo que mostró el uso real:** el recuento de rutas absolutas de MK-128 sobrestimaba el trabajo (24 apariciones en un proyecto; solo 4 eran de su propia ruta, y 17 más estaban en carpetas históricas), y la primera versión sumaba al informe las formas de archivos que luego no se tocaban; se corrigió. Una prueba escrita al principio llevaba una ruta real de un equipo y un nombre de proyecto; se cambió por un ejemplo neutral antes de integrar. No comprobado: mover de verdad un proyecto con `--mover`, el renombrado del historial de Claude Code (no se hace), Windows PowerShell 5.1 y macOS o Linux.
+
 ## MK-129 — versión 3.10.2, publica las herramientas y los ajustes acumulados desde la 3.10.1 · 2026-11-03
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

@@ -2,6 +2,12 @@
 
 Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). La entrada más reciente va primero.
 
+## 2026-11-03 · `mover_proyecto.py`
+
+Con «integra 153 y construye» se integró la #153 y se construyó RK-75: `mover_proyecto.py` rehace por código las rutas absolutas escritas en los archivos de un proyecto al moverlo, con simulación primero. Probado en simulación sobre tres proyectos reales y aplicando sobre una copia temporal de uno: 3 archivos y 4 líneas, sin cambiar el original. El recuento previo de rutas absolutas sobrestimaba el trabajo real. Felipe preguntó también si convenía usar un modelo más capaz que Sonnet: se respondió que para esta obra bastaba, y que conviene uno más capaz para decidir reglas del núcleo y para la primera adopción real. Detalle en MK-130.
+
+Estado que dejó de ser vigente: «Nada sin publicar» tras la 3.10.2 y RK-75 en el roadmap.
+
 ## 2026-11-03 · Reconocimiento previo del proyecto y versión 3.10.2
 
 Con «integra 152, RK-74 hazlo, lo demás hazlo» se integró la #152, se escribió `reconocer_proyecto.py` y se publicó la 3.10.2. El reconocimiento genera un informe de 4 a 10 KB que `/kit-adoptar`, `/kit-recibir` y `/kit-revisar` leen antes que nada. Probado en seis proyectos reales en solo lectura, mostró lo que las pruebas sintéticas no mostraron: cientos de enlaces rotos por diseño en carpetas históricas contados como errores y una copia histórica tomada por la memoria vigente; se corrigió. La 3.10.2 es PATCH porque lo acumulado no agrega una regla al núcleo; el número queda a corrección de Felipe. Detalle en MK-128 y MK-129.
