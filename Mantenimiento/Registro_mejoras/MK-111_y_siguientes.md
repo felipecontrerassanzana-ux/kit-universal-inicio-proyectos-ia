@@ -2,6 +2,16 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-127 — perfiles de aplicación con lo observado y documentado el 2026-11-03 · 2026-11-03 · RK-70
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| RK-70 daba por pendiente actualizar los perfiles con lo leído en la documentación oficial de Claude Code, Codex y OpenCode | `AGENTS.md`: consultar la documentación oficial vigente y, si se puede, observarlo en una prueba | El perfil P-02 ya decía que Claude Code lee `AGENTS.md` desde la 2.1.277 y por qué el respaldo se mantiene; faltaban una observación propia, el tope de 32 KiB de Codex y lo leído de OpenCode | P-02: observación en Claude Code 2.1.296 (con solo `AGENTS.md` la sesión lo ve; con un `CLAUDE.md` que no lo importa, no). P-03: tope de 32 KiB de Codex. P-06: lo leído en la versión 1 de OpenCode, marcado como pendiente de contrastar con la 2. RK-70 cerrada; RK-69 acotada a las cuatro ideas que requieren decisión. RK-74 anotada: reconocimiento previo del proyecto por código, idea de Felipe. Sin cambio de versión | `PERFILES_DE_APLICACION.md`, roadmap |
+
+Por indicación de Felipe («continúa con lo demás»). Comprobado: la observación se hizo con una carpeta nueva, `AGENTS.md` con una palabra clave y `claude -p` en el modelo rápido, con y sin `CLAUDE.md`; la documentación de Codex y de OpenCode es la leída por subagentes el 2026-11-03. No comprobado: Claude Code en otra versión, OpenCode 2 y Codex en una instalación real.
+
+**Corrección de lo dicho al abrir RK-70, 2026-11-03.** Su texto afirmaba que, según la documentación, el `CLAUDE.md` de respaldo del perfil P-02 «pasa a ser opcional en versiones nuevas», como si el perfil no lo supiera. El perfil ya lo explicaba; se anotó sin haberlo leído.
+
 ## MK-126 — `dividir_registro.py`: la regla 8 en código · 2026-11-03 · RK-68
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

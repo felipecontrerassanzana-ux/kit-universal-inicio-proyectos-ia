@@ -2,6 +2,12 @@
 
 Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). La entrada más reciente va primero.
 
+## 2026-11-03 · Perfiles de aplicación y RK-70
+
+Con «integra la 151 … y continúa con lo demás» se integró la #151. Al abrir RK-70 se vio que el perfil P-02 ya documentaba la lectura directa de `AGENTS.md` desde la 2.1.277 y por qué el respaldo se mantiene: la propuesta se había anotado sin leerlo. Se observó el comportamiento en Claude Code 2.1.296 (con solo `AGENTS.md` carga; con un `CLAUDE.md` que no lo importa, no), y se sumó el tope de 32 KiB de Codex y lo leído de OpenCode. RK-70 se cerró y RK-69 quedó en las cuatro ideas que requieren decisión; dos se descartaron. Detalle en MK-127.
+
+Estado que dejó de ser vigente: RK-70 en el roadmap y RK-69 con seis ideas.
+
 ## 2026-11-03 · `dividir_registro.py`
 
 Con «integra 150 y continúa» se integró la #150 y se escribió `dividir_registro.py`, la regla 8 en código: parte un registro grande en índice y tramos, relee del disco cada tramo antes de reemplazar el original y informa o reescribe los enlaces entrantes. Se probó con 19 pruebas y dividiendo en una carpeta temporal la historia del kit de antes de MK-119: 72 entradas, dos tramos, índice de 4 KB, con una comprobación independiente que halló las 72 idénticas. Detalle en MK-126.

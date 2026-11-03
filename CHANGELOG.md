@@ -17,6 +17,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Cambiado
 
+- Los perfiles de aplicación suman una observación en Claude Code 2.1.296, el tope de 32 KiB de `AGENTS.md` en Codex y lo leído de la documentación de OpenCode ([MK-127](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `/kit-cierre` escribe la línea de la bitácora con la herramienta de sesión y no a mano, con la hora del reloj del equipo; si no hay Python, la escribe con la hora consultada, como antes ([MK-125](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ## [3.10.1] - 2026-11-03
