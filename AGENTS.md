@@ -8,7 +8,7 @@ Estado: EN_EJECUCION desde 2026-10-12 · decisión: DK-015, delegación del mant
 
 - Leer el estado vigente de `Mantenimiento/MEMORIA_PERSISTENTE_KIT.md`: dice quién conduce, qué permisos hay y qué sigue.
 - Leer `Mantenimiento/ROADMAP_KIT.md` y el resumen de `Mantenimiento/CASOS_DE_TRASPASO.md`.
-- Para el porqué de una decisión o el detalle de un hallazgo, consultar `Mantenimiento/MEMORIA_HISTORIA_KIT.md`, `Mantenimiento/CONTINUIDAD_2026-10-13.md` y `Mantenimiento/REVISION_INTEGRAL_2026-10-13.md`; no hace falta leerlos en cada sesión.
+- Para el porqué de una decisión o el detalle de un hallazgo, consultar `Mantenimiento/MEMORIA_HISTORIA_KIT.md` (un índice: se abre el tramo de `Mantenimiento/Historia_memoria/` que corresponde), `Mantenimiento/CONTINUIDAD_2026-10-13.md` y `Mantenimiento/REVISION_INTEGRAL_2026-10-13.md`; no hace falta leerlos en cada sesión.
 - Comprobar Git antes de creer cualquier estado escrito: `git fetch`, `git status` y que la rama principal esté al día con el remoto.
 - El chat no es la fuente de contexto. Tras una compresión o una sesión nueva, releer estos archivos.
 - Al terminar una tarea, cerrar con `/kit-cierre` y abrir la siguiente con `/clear` en la misma ventana o en una ventana nueva, equivalentes en consumo, y empezarla con `/kit-retomar`. La continuidad sale de los archivos, no de `/resume`. Una conversación larga recarga todo lo anterior en cada mensaje y gasta el límite de uso (`Adaptadores/AHORRO_DE_CONTEXTO.md`).
@@ -19,6 +19,7 @@ Estado: EN_EJECUCION desde 2026-10-12 · decisión: DK-015, delegación del mant
 - Decisiones del responsable, incluida la delegación y lo que sigue reservado: `Mantenimiento/DECISIONES_KIT.md`.
 - Mejoras pendientes: `Mantenimiento/ROADMAP_KIT.md`.
 - Qué pasó en cada uso real: `Mantenimiento/CASOS_DE_TRASPASO.md`.
+- Cómo se observan los comandos sin un proyecto real: `Mantenimiento/Banco_de_pruebas/README.md`. Lo que se observa se anota como caso.
 - Mejoras aplicadas y su fundamento: `Mantenimiento/REGISTRO_MEJORAS_KIT.md`, un índice; el detalle de cada entrada está en `Mantenimiento/Registro_mejoras/` y se busca, no se lee entero.
 - Evolución de versiones: `CHANGELOG.md`, según Keep a Changelog; lo anterior a la 2.6.0, en `CHANGELOG_ANTERIOR.md`.
 - Cómo se cambia el kit: `CONTRIBUTING.md`.

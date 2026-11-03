@@ -16,6 +16,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Cambiado
 
+- `CONTRIBUTING.md` y `AGENTS.md` recogen la historia dividida, las herramientas y el banco de pruebas ([MK-120](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `/kit-adoptar` busca en el archivo de reglas un marcador sin resolver, como el de la ruta del kit, y propone reemplazarlo ([MK-119](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - La regla 8 de `AHORRO_DE_CONTEXTO.md` dice qué pasa con los enlaces relativos cuando los tramos quedan en una subcarpeta y que un corte congelado no se toca ([MK-118](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
