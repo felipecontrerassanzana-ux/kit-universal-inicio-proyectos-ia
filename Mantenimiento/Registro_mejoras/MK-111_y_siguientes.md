@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-125 — herramienta de sesión con la orden `bitacora`, conectada a `/kit-cierre` · 2026-11-03
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| En esta sesión la IA escribió una hora inventada en la bitácora y hubo que corregirla con la del sistema; `/kit-cierre` pedía «consultarla con un comando de solo lectura» y dejaba a la IA escribir la línea a mano | `/kit-cierre`, paso 4; el kit pide no suponer fechas que no constan | Nada impedía que la hora saliera del modelo en vez del reloj | `Codigo/Herramientas_de_sesion/sesion.py bitacora`: agrega la línea con fecha y hora del reloj, sin parámetro para cambiarlas; crea el archivo junto a la memoria; conserva LF o CRLF; no toca un archivo que no termine en tabla. 12 pruebas. `/kit-cierre` la usa en su paso 4, con respaldo manual si no hay Python. Sin cambio de versión | `04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/`, `skills/kit-cierre/SKILL.md`, `04_Recursos_Reutilizables/README.md`, `README.md`, roadmap |
+
+Por indicación de Felipe («integra 149 y continúa»), como primera pieza de RK-68. Comprobado: las 12 pruebas pasan; las 26 de `instalar.py` pasan y la copia instalada de `/kit-cierre` se actualizó con `instalar.py`; la orden tal como queda escrita en el comando instalado se ejecutó, en simulación sobre el propio kit, desde bash, Windows PowerShell 5.1 y PowerShell 7. No comprobado: un cierre real de un proyecto con `/kit-cierre` usando la orden (si la IA la ejecuta bien y no escribe la línea a mano), ni la neutralización del texto para Codex y OpenCode más allá de las pruebas del instalador. Quedan `estado` y `dividir` en RK-68.
+
 ## MK-124 — comandos en Codex, comprobación contra Agent Skills y corrección de RK-66 · 2026-11-03
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
