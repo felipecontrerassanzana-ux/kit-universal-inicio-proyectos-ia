@@ -8,8 +8,13 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+## [3.10.2] - 2026-11-03
+
+Por qué PATCH: se agregan herramientas opcionales y se ajustan comandos y documentos, sin una regla nueva en el núcleo.
+
 ### Agregado
 
+- `reconocer_proyecto.py`, en el verificador de proyecto: un informe previo por código, de unos 4 a 10 KB, que `/kit-adoptar`, `/kit-recibir` y `/kit-revisar` leen antes que nada para decidir qué leer entero ([MK-128](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Verificador de proyecto, una herramienta opcional que comprueba sin IA y solo en lectura la línea de estado, el tamaño de la memoria y de los registros, los secretos y los enlaces de un proyecto ([MK-123](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Herramientas de sesión, una herramienta opcional que escribe la línea de la bitácora con la fecha y la hora leídas del reloj del equipo ([MK-125](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `dividir_registro.py`, en las herramientas de sesión: aplica la regla 8 en código y comprueba la lectura de cada tramo antes de reemplazar el original ([MK-126](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
@@ -17,8 +22,17 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Cambiado
 
+- `/kit-adoptar`, `/kit-recibir` y `/kit-revisar` ejecutan primero el reconocimiento por código y lo leen antes que nada; el verificador de proyecto trata como aviso los enlaces rotos de las carpetas históricas ([MK-128](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Los perfiles de aplicación suman una observación en Claude Code 2.1.296, el tope de 32 KiB de `AGENTS.md` en Codex y lo leído de la documentación de OpenCode ([MK-127](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `/kit-cierre` escribe la línea de la bitácora con la herramienta de sesión y no a mano, con la hora del reloj del equipo; si no hay Python, la escribe con la hora consultada, como antes ([MK-125](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Para adoptarla
+
+Los proyectos que ya siguen el kit no necesitan cambiar nada. Para recibir los comandos modificados, ejecuta de nuevo el instalador del kit (pestaña Mantenimiento, «Reinstalar los comandos») o `instalar.py`.
+
+### Comprobación
+
+Comprobador de coherencia sin problemas en 116 documentos; 17 pruebas del comprobador, 36 del verificador y el reconocimiento, 31 de las herramientas de sesión y 26 de `instalar.py`, sin fallos. El reconocimiento se ejecutó, en solo lectura, sobre seis proyectos reales. No se ha medido cuántos tokens ahorra ni se han usado los comandos modificados en una adopción real. Detalle en el [registro de mejoras, MK-129](Mantenimiento/Registro_mejoras/MK-111_y_siguientes.md#mk-129--versión-3102-publica-las-herramientas-y-los-ajustes-acumulados-desde-la-3101--2026-11-03). Autoría: Claude, por indicación de Felipe.
 
 ## [3.10.1] - 2026-11-03
 

@@ -39,6 +39,9 @@ LINEAS_DE_ESTADO = 10  # la línea de estado va «al comienzo»
 
 EXCLUIDAS = {".git", "node_modules", ".venv", "venv", "__pycache__", ".mypy_cache", ".pytest_cache"}
 SUFIJOS_DE_TEXTO = {".md", ".txt", ".json", ".yml", ".yaml", ".toml", ".ini", ".cfg", ".env", ".csv"}
+# Carpetas que guardan cortes congelados o copias: sus enlaces apuntan a donde estaban los archivos
+# y se rompen por diseño, así que no se tratan como errores. Se reconocen por el nombre.
+CARPETA_HISTORICA = re.compile(r"(?i)hist[oó]ric|historial|archiv|congelad|obsolet|_old\b|^old$|preconsolid")
 NOMBRES_DE_REGISTRO = ("HISTORIA", "DECISIONES", "CHANGELOG", "BITACORA", "BITÁCORA")
 
 LINEA_DE_ESTADO = re.compile(r"^Estado:\s*(EN_EJECUCION|PAUSADO|TERMINADO|POR_CONFIRMAR)\b")
@@ -91,6 +94,11 @@ def leer(ruta: Path) -> str:
 
 def rel(raiz: Path, ruta: Path) -> str:
     return ruta.relative_to(raiz).as_posix()
+
+
+def es_historica(raiz: Path, ruta: Path) -> bool:
+    """True si el archivo está dentro de una carpeta que por su nombre guarda historia o copias."""
+    return any(CARPETA_HISTORICA.search(parte) for parte in ruta.relative_to(raiz).parts[:-1])
 
 
 def sin_bloques(texto: str) -> list[tuple[int, str]]:
@@ -206,19 +214,27 @@ def comprobar_secretos(raiz: Path, todos: list[Path]) -> list[Hallazgo]:
 
 
 def comprobar_enlaces(raiz: Path, todos: list[Path]) -> list[Hallazgo]:
+    """Un hallazgo por documento con enlaces rotos; AVISO si está en una carpeta histórica."""
     hallazgos = []
     for ruta in todos:
         if ruta.suffix.lower() != ".md" or ruta.stat().st_size > TOPE_ESCANEO:
             continue
+        rotos = []
         for n, linea in sin_bloques(leer(ruta)):
             for objetivo in ENLACE.findall(re.sub(r"`[^`]*`", "", linea)):
                 objetivo = objetivo.strip("<>")
-                if re.match(r"^[a-z][a-z0-9+.-]*:", objetivo, re.IGNORECASE) or objetivo.startswith("#"):
+                if re.match(r"^[a-z][a-z0-9+.-]*:", objetivo, re.IGNORECASE) or objetivo.startswith(("#", "/")):
                     continue
                 destino = unquote(objetivo.partition("#")[0])
                 if destino and not (ruta.parent / destino).exists():
-                    hallazgos.append(Hallazgo("ERROR", "enlaces", f"{rel(raiz, ruta)}:{n}",
-                                              f"apunta a «{objetivo}», que no existe"))
+                    rotos.append((n, objetivo))
+        if rotos:
+            n, objetivo = rotos[0]
+            mensaje = (f"apunta a «{objetivo}», que no existe" if len(rotos) == 1
+                       else f"tiene {len(rotos)} enlaces rotos; el primero apunta a «{objetivo}»")
+            historica = es_historica(raiz, ruta)
+            hallazgos.append(Hallazgo("AVISO" if historica else "ERROR", "enlaces", f"{rel(raiz, ruta)}:{n}",
+                                      mensaje + (" (carpeta histórica: un corte congelado, no se toca)" if historica else "")))
     return hallazgos
 
 

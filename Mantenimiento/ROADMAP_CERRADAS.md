@@ -4,6 +4,7 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-74 | Aplicada en MK-128 el 2026-11-03: `reconocer_proyecto.py` genera el informe previo y `/kit-adoptar`, `/kit-recibir` y `/kit-revisar` lo leen antes que nada. Queda sin medir cuántos tokens ahorra, que se haría con el procedimiento de MK-117 en una adopción real, antes y después |
 | RK-70 | Aplicada en MK-127 el 2026-11-03, con menos de lo que se anotó: el perfil P-02 ya documentaba que Claude Code lee `AGENTS.md` desde la 2.1.277 y por qué el `CLAUDE.md` de respaldo se sigue recomendando; la propuesta lo daba por pendiente porque no se leyó el perfil. Se sumó lo observado en Claude Code 2.1.296, el tope de 32 KiB de Codex y lo leído de la versión 1 de OpenCode, que falta contrastar con la 2 |
 | RK-67 | Aplicada en MK-124: el comprobador de coherencia valida cada comando contra la especificación Agent Skills (nombre igual a su carpeta y bien formado, descripción de 1 a 1024 caracteres, menos de 500 líneas). Los diez comandos la cumplen |
 | RK-66 | Descartada el 2026-11-03: el hallazgo era un error del mantenimiento. El instalador ya escribe `agents/openai.yaml` con `allow_implicit_invocation: false` para Codex y OpenCode, y una prueba lo comprueba; no se vio porque la búsqueda no incluyó ese archivo. La documentación literal de Codex confirma la ruta (`<skill>/agents/openai.yaml`), el campo, su valor por defecto (verdadero) y que la invocación explícita con `$` sigue funcionando |

@@ -125,6 +125,28 @@ class PruebasVerificador(unittest.TestCase):
         vp.verificar(self.raiz)
         self.assertEqual(huellas(), antes)
 
+    def test_enlaces_rotos_en_una_carpeta_historica_son_un_aviso(self) -> None:
+        escribir(self.raiz, "07-historico/corte/informe.md", "[roto](../x.md)\n")
+        hallazgos = vp.verificar(self.raiz)
+        self.assertEqual(categorias(hallazgos), ["AVISO:enlaces"])
+        self.assertIn("corte congelado", hallazgos[0].mensaje)
+
+    def test_varios_enlaces_rotos_de_un_documento_dan_un_solo_hallazgo(self) -> None:
+        escribir(self.raiz, "README.md", "[a](a.md) [b](b.md)\n\n[c](c.md)\n")
+        hallazgos = vp.verificar(self.raiz)
+        self.assertEqual(categorias(hallazgos), ["ERROR:enlaces"])
+        self.assertIn("tiene 3 enlaces rotos", hallazgos[0].mensaje)
+        self.assertIn("README.md:1", hallazgos[0].donde)
+
+    def test_un_enlace_que_empieza_con_barra_no_es_relativo_y_se_ignora(self) -> None:
+        escribir(self.raiz, "README.md", "[sitio](/assets/logo.png)\n")
+        self.assertEqual(vp.verificar(self.raiz), [])
+
+    def test_los_secretos_en_una_carpeta_historica_siguen_siendo_error(self) -> None:
+        valor = "ghp_" + "a1B2c3D4" * 4 + "e5F6"
+        escribir(self.raiz, "Historico/nota.md", f"token {valor}\n")
+        self.assertEqual(categorias(vp.verificar(self.raiz)), ["ERROR:secretos"])
+
 
 if __name__ == "__main__":
     unittest.main()
