@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-140 — Adopción: el bloque de reglas se lee completo y se contrasta regla por regla · 2026-11-03
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| En la 3.11.0 `/kit-adoptar` dejó de leer los componentes 04 y 05 enteros y pasó a apoyarse en `comparar_reglas.py`, que compara solo contra la plantilla breve 11. Al cruzar a mano el bloque de reglas del componente 05 con esa plantilla se halló que la plantilla, que dice «no añade ni quita reglas», no trae al menos estas: la bandeja de aportes del usuario, la representación visual de un entregable, el registro de ideas como CANDIDATO, la evaluación de fuentes por materia y vigencia, que una pregunta de opinión durante un trabajo autorizado no revoca el encargo, no persistir en la memoria una idea sin escritura autorizada y la distinción entre comprobación documental, estática, simulada, visual y funcional. Una regla ausente de la plantilla nunca aparece como «ausente» en la salida del comparador. | Ninguna regla del núcleo cambia; cambia el paso 4 de `/kit-adoptar`. | El comando limitaba la lectura del bloque a las reglas que el comparador marca, y el comparador es ciego a lo que la plantilla breve no tiene. Mismo patrón que el fallo de retomar (C-24): un script reemplazando una lectura. | `/kit-adoptar` lee completo el «Bloque de reglas» del componente 05 y contrasta el `AGENTS.md` del proyecto con él regla por regla; el comparador queda como ayuda y el comando dice qué no ve. Comandos reinstalados para Claude Code. | comando `kit-adoptar` |
+
+Cruce hecho leyendo completos el bloque de reglas (19 KB) y la plantilla breve (9,6 KB); la clasificación de «parcial» frente a «ausente» es de lectura, no de herramienta. Queda por decidir, y es de Felipe, si esas reglas se agregan a la plantilla breve (cambia el núcleo: versión MENOR) o si su header deja de decir que no quita reglas. No observado: una adopción real con el paso nuevo.
+
 ## MK-139 — Retomar no puede quedarse con la salida del script: lectura obligatoria declarada · 2026-11-03 · RK-21
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
