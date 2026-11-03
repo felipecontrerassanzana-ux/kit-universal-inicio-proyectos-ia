@@ -48,6 +48,8 @@ IMPLICACION: no duplicar reglas ni MP en `CLAUDE.md`. Recomendado en los proyect
 - Es imprescindible con una versión anterior a 2.1.277, con una versión no comprobada o cuando existe algún `CLAUDE.md` en una carpeta superior.
 - Con la versión 2.1.277 o posterior `AGENTS.md` carga solo, y el respaldo cubre lo que esa carga directa deja fuera: el proyecto abierto desde otra instalación o equipo, la primera sesión posterior a una actualización y la comprobación visual, porque `CLAUDE.md` sí aparece en la lista de `/memory`.
 
+OBSERVADO el 2026-11-03 en Claude Code 2.1.296, con una carpeta nueva y una pregunta de una palabra: con solo `AGENTS.md` la sesión ve su contenido; con un `CLAUDE.md` que no lo importa, no lo ve. Confirma lo documentado y es la razón del respaldo: un `CLAUDE.md` sin `@AGENTS.md` deja las reglas fuera.
+
 ```text
 @AGENTS.md
 @INICIO_PROYECTO.md
@@ -73,6 +75,8 @@ PENDIENTE: ejecución en WSL, reglas que prevalecen entre archivos, límites de 
 ## P-03 — Codex / agente OpenAI en escritorio
 
 DOCUMENTADO F04: descubrimiento de AGENTS y overrides. F06 distingue terminal integrada del entorno del agente, con opciones Windows nativo/WSL. URLs consultadas redirigen a documentación de ChatGPT escritorio con agente Codex; registrar nombre/build observados y no asumir identidad de todas las distribuciones.
+
+DOCUMENTADO en la documentación de Codex (texto literal, consultada el 2026-11-03): lee `AGENTS.md` desde la raíz del proyecto hasta el directorio actual, a lo sumo un archivo por directorio y con un tope de 32 KiB en total (`project_doc_max_bytes`); los más cercanos al directorio actual pesan más. Un `AGENTS.md` que pase de ese tamaño se lee cortado: el verificador de proyecto lo avisa.
 
 IMPLICACION: mismo archivo AGENTS no garantiza mismo alcance que otros agentes. Registrar directorio inicial, overrides, entorno de ejecución y rutas; configuración de permisos no se migra como texto de instrucciones.
 
@@ -105,6 +109,8 @@ OBSERVADO el 2026-10-24 en un equipo Windows, no en la documentación: la aplica
 DOCUMENTADO en la documentación de la versión 2 de skills (consultada el 2026-10-25): lee skills de `~/.agents/skills`, `~/.claude/skills` y `~/.config/opencode/skills`, y del proyecto en `.opencode/skills`, `.claude/skills` y `.agents/skills`; con nombres repetidos gana el registrado después, en este orden de menor a mayor: integrados, `.claude/skills`, `.agents/skills`, `~/.config/opencode/skills`, `.opencode/skills` y la configuración explícita; el único metadato que interpreta es `opencode/autoinvoke` (con `false` el skill no se ofrece al modelo, igual que `disable-model-invocation: true`); el usuario carga un skill escribiendo `@` y su nombre. No documenta un metadato `opencode/slash`.
 
 OBSERVADO el 2026-10-25 por el responsable en OpenCode 2.1.3: los comandos del kit instalados en `~/.agents/skills` se cargan con `@kit-adoptar` aunque estén ocultos al modelo, y no aparecen en la lista de `/`.
+
+DOCUMENTADO en la documentación de la versión 1 de OpenCode (consultada el 2026-11-03, no la de la 2): no procesa referencias `@archivo` dentro de `AGENTS.md`, que se resuelven con el campo `instructions` de `opencode.json`; usa `CLAUDE.md` como respaldo cuando no hay `AGENTS.md`. Falta contrastarlo con la versión 2.
 
 PENDIENTE: interfaz Windows/WSL, esquema de configuración válido, orden real de instrucciones, permisos edición/comandos, continuidad de sesión, si el texto escrito junto a la mención llega como encargo, y la ventana de contexto de cada modelo, que la documentación consultada no publica; los niveles y cómo cambiar de modelo están en `NIVELES_DE_MODELO.md` (RK-42, MK-088). No instalar, conectar proveedores o introducir claves como parte del diagnóstico documental.
 

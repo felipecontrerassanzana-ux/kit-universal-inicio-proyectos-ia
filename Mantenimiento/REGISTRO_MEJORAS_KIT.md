@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-127 — perfiles de aplicación con lo observado y documentado el 2026-11-03 · 2026-11-03 · RK-70
 - MK-126 — `dividir_registro.py`: la regla 8 en código · 2026-11-03 · RK-68
 - MK-125 — herramienta de sesión con la orden `bitacora`, conectada a `/kit-cierre` · 2026-11-03
 - MK-124 — comandos en Codex, comprobación contra Agent Skills y corrección de RK-66 · 2026-11-03
