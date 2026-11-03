@@ -22,6 +22,8 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-19 | 2026-10-27 | Kit Universal, este repositorio | `/kit-redactar` | README y manual revisados con el lector fijado; primer uso del comando y de `/kit-retomar` con propuesta |
 | C-20 | 2026-10-27 | Kit Universal, este repositorio | `/kit-redactar` | Verificación del manual: VS Code faltaba y dos documentos desfasados sobre los comandos |
 | C-21 | 2026-11-02 | Kit Universal, este repositorio | `/kit-retomar` con propuestas numeradas | Felipe respondió por número a las siete propuestas en un solo mensaje |
+| C-22 | 2026-11-02 | Phoenix_Subtitle_Workflow | `/kit-adoptar` con la 3.10.0, con medición | Adopción escrita con +86,2k tokens de contexto; RK-56 cerrada; el commit y la comprobación de la carga quedan de Felipe |
+| C-23 | 2026-11-02 | Web Tu Punto de Inicio | Adopción de la 3.10.0 con división de registros, y prueba de lectura | Dos registros divididos sin perder texto ni enlaces; 6 de 6 preguntas correctas sin ahorro de contexto; tres hallazgos aplicados en MK-118 |
 | C-18 | 2026-10-25 | ia-local-piloto | `@kit-adoptar` en OpenCode | Caso (b) bien clasificado y propuesta mínima; cortó el turno al anunciar una lectura, dejó marcadores y supuso una fecha |
 | C-15 | 2026-10-18 | limpieza-web-tecnoingenieria | Adopción de la 3.1.0 | Declarada en su memoria |
 | C-14 | 2026-10-17 | Web Tu Punto de Inicio | `/kit-adoptar` a la 3.0.0 | Adoptada, D-056 |
@@ -389,6 +391,60 @@ Cambios en el kit: ninguno por este caso; la propuesta 2 salió en MK-111.
 
 Corrección del 2026-11-02, misma sesión: la IA afirmó que la adopción seguía en los archivos de Phoenix_OS sin haberlo mirado. Al revisarlo en solo lectura, la carpeta no tenía `AGENTS.md`, memoria persistente ni otra mención del kit, porque Felipe la había borrado y vuelto a poner sin ellos; tampoco tiene Git en su raíz. La advertencia no hacía falta y la copia anterior a la adopción tampoco.
 
+## C-22 · Phoenix_Subtitle_Workflow · `/kit-adoptar` con la 3.10.0, con medición
+
+Anotado el 2026-11-02 desde las capturas y los mensajes que Felipe trajo de la ventana del proyecto; no se vio la sesión. Proyecto de código con Git y remoto, unos 145 KB de documentos propios (CHANGELOG de 74 KB, DEVLOG de 58 KB), reglas propias en `CLAUDE.md` y ningún rastro del kit. Antes, Felipe lo sacó de una carpeta superior que lo contenía (Phoenix_OS): movió `Historico/` y `.vscode/` dentro, subió la carpeta a `Proyectos IA` y borró lo que quedaba arriba. Sesión nueva en la carpeta nueva; no retomó la conversación anterior.
+
+Medición (RK-56), con `/context` y `/usage` de Felipe. El informe de uso suma todas las sesiones de la máquina, incluida la del mantenimiento, así que sus puntos son un techo; la cifra limpia es la de contexto.
+
+| Momento | Contexto | Sesión | Peticiones en 24 h |
+|---|---|---|---|
+| Antes | 42,4k | 35 % | 183 |
+| Tras el análisis (13:11) | 106,1k | 38 % | 192 |
+| Tras escribir (13:29) | 128,6k | 44 % | 212 |
+
+Analizar costó 63,7k tokens y escribir 22,5k; escribir subió más puntos de sesión porque cada petición reenvía el contexto ya acumulado. El `/context` final dice Sonnet 5.5 y el del medio Opus 5.5; no se sabe en qué modelo corrió la escritura.
+
+Funcionó:
+
+- Preguntó por el modelo, esperó la respuesta y siguió con Opus. Clasificó bien la situación (b), un proyecto con reglas propias que no conoce el kit.
+- Leyó según el tamaño: el componente 05, de 55 KB, por rangos; no leyó enteros el CHANGELOG ni el DEVLOG.
+- Ofreció lo nuevo de la 3.10.0, el formato Keep a Changelog y dividir el CHANGELOG, y recomendó postergar la división porque la pestaña «Acerca de» de la aplicación lee ese archivo entero.
+- Con Claude Code 2.1.296 y un `CLAUDE.md` presente, `AGENTS.md` no figura entre los archivos de memoria cargados del `/context`, lo que confirma el perfil P-02; por eso `CLAUDE.md` pasó a importar `@AGENTS.md`.
+- Propuso por iniciativa cuatro hallazgos conexos sin que se los pidieran (cambios sin commit en el motor, `Historico/` dentro del repositorio, un `.bat` roto, `.vscode/` sin seguimiento), que es lo que busca MK-116. Al escribir halló que `.vscode/settings.json` fijaba el Python del sistema contra la regla del proyecto «no usar ningún Python del sistema», lo dejó como pendiente y Felipe lo resolvió antes del commit.
+- Registró como desviación deliberada del kit mantener en el README la versión y las novedades, que es una regla propia del proyecto.
+- No tocó los cinco archivos de `phoenix/core/` con cambios de Felipe sin commit.
+
+Falló o quedó sin hacer:
+
+- Antes de preguntar por el modelo ya había leído la tabla de niveles y el README del kit. Es poco, y no cambió el resultado.
+- `/kit-cierre` en un proyecto sin adopción dejó escrito `BITACORA_SESIONES.md` en la raíz y dijo que el cierre estaba incompleto y que no hiciera `/clear`, porque la propuesta vivía solo en el chat. Corrección del 2026-11-02, misma sesión: la primera lectura fue que el comando fallaba; al leer su texto, el último párrafo permite escribir esa línea cuando hubo trabajo de análisis y el paso 4 manda crear la bitácora si no hay otro registro, así que hizo lo que dice. Era útil y la adopción la reutilizó. No se anota como mejora.
+- La IA contó mal los archivos del commit en dos mensajes (nueve, diez) y eran ocho.
+- Falta que Felipe revise y haga el commit, y que compruebe en una sesión nueva que `CLAUDE.md` carga los imports; la IA no pudo comprobarlo. La división de registros y el formato del CHANGELOG no se aplicaron, solo se ofrecieron.
+
+Cambios en el kit: ninguno por el comando. RK-56 se cerró con este caso. Añadido el 2026-11-02, misma sesión: MK-117 recoge el procedimiento de medición, y RK-60 anota la regla del CHANGELOG de la plantilla 11 que la IA tuvo que recortar.
+
+## C-23 · Web Tu Punto de Inicio · adopción de la 3.10.0 con división de registros, y prueba de lectura
+
+Anotado el 2026-11-03 desde el documento `docs/06-gobierno/PRUEBA_DIVISION_DECISIONES.md` del proyecto, que Felipe indicó leer en solo lectura; no se vio la sesión. El proyecto adoptó la 3.10.0 el 2026-11-02 y dividió dos registros de más de 60 KB: la historia de la memoria (82 KB, en tres tramos) y el registro de decisiones (66 KB, en dos). El texto no cambió y no quedaron enlaces rotos.
+
+Prueba de lectura: Felipe la corrió el 2026-11-02 en conversaciones nuevas con Sonnet 5.5, sin `/kit-retomar` y sin pistas. Seis preguntas sobre decisiones que se sustituyen o amplían entre sí, cuatro desde el tema y dos desde la entrada antigua (una de ellas entre tramos); las seis respuestas citaron la decisión vigente y la que sustituía. El contexto de mensajes subió 30,8k tokens; leer los dos tramos enteros (unos 70 KB) costaría del orden de 20k, estimación sin medir. Felipe decidió mantener la división.
+
+Funcionó:
+
+- La división no perdió respuestas, ni de tema a decisión nueva ni de entrada antigua a la que la cambia.
+- La sesión declaró lo que no leyó (en la pregunta 5 y en la 6) en lugar de afirmarlo.
+
+Falló o quedó sin probar:
+
+- La sesión buscó por palabra en los tramos y no usó el índice; las marcas «sustituida por» no se probaron.
+- Con 66 KB, dividir no ahorró contexto frente a leer el archivo entero.
+- Los tramos en una subcarpeta obligaron a anteponer `../` a los enlaces relativos del texto, y la regla pedía no cambiar el texto.
+- Los cortes congelados con manifiestos de huellas no debían tocarse al ajustar enlaces, y la regla no lo decía.
+- Aviso anterior del proyecto, sin corregir en la 3.10.0: la plantilla breve 11 conservaba `[RUTA_DEL_KIT]` en la línea de ahorro de contexto.
+
+Cambios en el kit: MK-118 aplica los tres hallazgos, sin cambio de versión. RK-62 anota la revisión del umbral y RK-63 las marcas en el índice, con este caso como evidencia. La prueba equivalente con registros mayores está preparada para ia-local-piloto, sin hacer.
+
 ## Aprendizajes que cruzan varios casos
 
 - **Los comandos cortos bastan.** Las recepciones funcionaron con un comando de unas veinte líneas más los archivos del proyecto, sin leer el módulo de migración.
@@ -398,4 +454,5 @@ Corrección del 2026-11-02, misma sesión: la IA afirmó que la adopción seguí
 - **Recibir, adoptar, revisar y retomar son pasos distintos.** Mezclarlos en una sola instrucción no funciona con un proyecto pausado.
 - **Lo que se carga solo es lo que cuenta.** Estado, pausa y reglas vigentes tienen que estar en el archivo que la aplicación carga en cada sesión.
 - **Un modelo que no es del nivel pedido se nota en los detalles.** En OpenCode, con un modelo del que no se sabe el nivel, la adopción acertó en lo esencial y falló en marcadores, supuestos y un turno cortado (C-18). Los niveles del kit solo tienen traducción para Claude Code (RK-42).
+- **La IA afirma lo que un archivo o un comando dice sin haberlo leído.** Pasó en C-21, donde afirmó que una adopción seguía en los archivos de un proyecto sin mirarlo, y el 2026-11-02 en el mantenimiento, donde se dio por fallo el comportamiento de `/kit-cierre` antes de leer su texto (C-22). Las dos veces se corrigió al revisar, sin daño. Antes de afirmar el contenido de un archivo o de un comando, se lee; si se vuelve a repetir, es el momento de llevarlo a una regla del núcleo.
 - **La carpeta de trabajo importa tanto como el comando.** Un comando de entrada ejecutado en una carpeta que agrupa proyectos trata el conjunto como un proyecto (C-17).

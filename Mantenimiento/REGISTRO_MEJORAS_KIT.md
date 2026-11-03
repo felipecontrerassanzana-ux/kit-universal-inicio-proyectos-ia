@@ -150,6 +150,8 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-118 — regla 8 con enlaces en subcarpeta y cortes congelados, y ruta del kit fuera de la plantilla 11 · 2026-11-03
+- MK-117 — procedimiento para medir un comando en un proyecto real · 2026-11-02
 - MK-116 — versión 3.10.0: el kit pide proponer por iniciativa y agrupar · 2026-11-02
 - MK-115 — versión 3.9.0: CHANGELOG documental y etiquetas de entrega · 2026-11-02
 - MK-114 — versión 3.8.0: formato del CHANGELOG de los proyectos · 2026-11-02

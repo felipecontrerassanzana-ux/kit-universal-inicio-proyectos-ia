@@ -2,6 +2,22 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-118 — regla 8 con enlaces en subcarpeta y cortes congelados, y ruta del kit fuera de la plantilla 11 · 2026-11-03
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Web Tu Punto de Inicio adoptó la 3.10.0 y dividió dos registros (C-23): los tramos en una subcarpeta obligaron a anteponer `../` a los enlaces relativos del texto, que la regla pedía no cambiar; un corte congelado con manifiesto de huellas no debía tocarse y la regla no lo decía; y la plantilla breve 11 conservaba `[RUTA_DEL_KIT]` en la línea de ahorro de contexto, aviso que ese proyecto ya había dado antes | Regla 8 de `AHORRO_DE_CONTEXTO.md`: tramos «sin cambiar una palabra»; regla de la 3.5.0: el proyecto no escribe la ruta del kit | La regla 8 no distinguía el texto de las rutas de sus enlaces ni nombraba los cortes congelados; la plantilla 11 contradecía la 3.5.0 | Regla 8: dos líneas, una sobre los enlaces relativos en subcarpeta (único ajuste permitido, y se dice cuáles) y otra sobre los cortes congelados (no se tocan). Plantilla 11: «Detalle: `AHORRO_DE_CONTEXTO.md` de los adaptadores del kit», como el componente 05. Sin cambio de versión; las propuestas de umbral y de marcas en el índice quedaron en el roadmap (RK-62, RK-63) | `AHORRO_DE_CONTEXTO.md`, `11_AGENTS_BREVE.md`, CHANGELOG, roadmap, casos |
+
+Por indicación de Felipe, que pidió aplicar las correcciones conexas del aviso y anotar el resto con su evidencia. Comprobado: la línea de la plantilla 11 era la única con `[RUTA_DEL_KIT]` en las plantillas. No comprobado: la regla 8 aplicada con estas dos líneas en un proyecto real.
+
+## MK-117 — procedimiento para medir un comando en un proyecto real · 2026-11-02
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Al medir la adopción de la 3.10.0 en un proyecto real (C-22) no había un procedimiento escrito, y el informe de uso suma todas las sesiones de la máquina, con lo que es fácil medir mal | Regla 7 de `AHORRO_DE_CONTEXTO.md`: «medir antes de optimizar», sin decir cómo | RK-44 pedía formular qué se mide, con qué instrumento y en qué sesiones | Procedimiento en la regla 7: tres puntos de medición en la misma conversación, sin `/clear` y con el mismo modelo, cifra limpia de contexto y puntos de `/usage` como techo. Evidencia añadida a RK-44 y a RK-47 y RK-60 anotada, esperando un segundo caso. RK-56 se cerró con la medición. Sin cambio de versión | `AHORRO_DE_CONTEXTO.md`, roadmap, mejoras cerradas, casos |
+
+Por indicación de Felipe, que pidió dejar un último grupo de mejoras antes del cierre. No comprobado: el procedimiento repetido por otra persona o en otro proyecto.
+
 ## MK-116 — versión 3.10.0: el kit pide proponer por iniciativa y agrupar · 2026-11-02
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

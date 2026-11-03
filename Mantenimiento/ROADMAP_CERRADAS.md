@@ -4,6 +4,7 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-56 | Cerrada el 2026-11-02 por decisión de Felipe, tras medir una adopción de la 3.10.0 en Phoenix_Subtitle_Workflow (C-22): el análisis sumó 63,7k tokens de contexto, la escritura 22,5k y en total 86,2k, con a lo sumo 9 puntos de sesión (el informe de uso suma todas las sesiones de la máquina). Pesa, pero ocurre una vez por proyecto, y con el modelo más capaz acertó lo que importaba. No hay evidencia para recortar `/kit-adoptar`; MK-096, que lo recortó, se revirtió por eso. No se probó con el modelo intermedio y no se hará salvo que un caso muestre que el costo molesta |
 | RK-59 | Aplicada en MK-114 (3.8.0): el formato del CHANGELOG de un proyecto está en el núcleo, la plantilla 13 y los comandos de iniciar y adoptar. Se propuso primero como idea para esperar y Felipe señaló que una mejora debe llegar a los proyectos nuevos y a los antiguos |
 | RK-06 | Aplicada en MK-113 (3.7.0): el CHANGELOG sigue Keep a Changelog, con «Sin publicar» para las unidades sin versión; lo anterior a la 2.6.0 y las líneas de unidades, sin cambios, en `CHANGELOG_ANTERIOR.md` |
 | RK-45 | Aplicada en MK-111: el registro de mejoras es un índice de una línea por sección y el texto está en tramos en `Registro_mejoras/`; las cerradas del roadmap pasan a este archivo |
