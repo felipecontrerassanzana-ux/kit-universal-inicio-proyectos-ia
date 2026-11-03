@@ -161,6 +161,12 @@ def comprobar_indices(raiz: Path) -> list[str]:
         for tramo in sorted((raiz / carpeta).glob("*.md")):
             if tramo.name not in enlazados:
                 problemas.append(f"indices: {tramo.name} no está enlazado desde {indice}")
+        # el tramo más reciente recibe entradas nuevas: cada una debe tener su línea en el índice
+        for tramo in sorted((raiz / carpeta).glob("*_y_siguientes.md")):
+            lineas_del_indice = {l.strip() for l in texto.split("\n")}
+            for titulo in re.findall(r"(?m)^## (.+)$", tramo.read_text(encoding="utf-8")):
+                if f"- {titulo.strip()}" not in lineas_del_indice:
+                    problemas.append(f"indices: la entrada «{titulo.strip()[:60]}» de {tramo.name} no tiene su línea en {indice}")
     return problemas
 
 
