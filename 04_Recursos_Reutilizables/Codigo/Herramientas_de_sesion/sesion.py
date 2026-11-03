@@ -8,6 +8,7 @@ Uso:
     python sesion.py cierre    [--proyecto RUTA] [--iniciar]
     python sesion.py estado NUEVO.md [--titulo "frase"] [--historia RUTA] [--proyecto RUTA] [--simular] [--forzar]
     python sesion.py bloqueo   [--colocar] [--proyecto RUTA] [--simular]
+    python sesion.py cobertura {retomar,adoptar,iniciar} [--proyecto RUTA] [--sesion REGISTRO.jsonl] [--kit RUTA]
 
 ubicacion  dice si el proyecto cambió de lugar desde la última vez que este equipo lo vio
            (NUEVA, IGUAL, COPIA, MOVIDA o SIN_IDENTIDAD) y, con --registrar, guarda su
@@ -30,6 +31,10 @@ bloqueo    dice si el proyecto tiene la regla de escritura de la pausa; con --co
            como .claude/settings.json o la fusiona en el existente, conservando lo que tenga.
            No la retira: eso lo hace la persona al reactivar.
 
+cobertura  compara lo que el comando exige leer (manifiesto `lecturas.json` y sección de inicio de
+           AGENTS.md) con lo que la sesión abrió según el registro de Claude Code. COMPLETA sale con 0,
+           INCOMPLETA con 1 y la lista de lo que falta, SIN_REGISTRO con 3. Ver cobertura.py.
+
 bitacora   agrega una línea a BITACORA_SESIONES.md con la fecha y la hora de cierre
            leídas del reloj del equipo; nunca se escriben a mano ni se reciben por
            parámetro, porque una hora inventada fue un fallo observado. Si el
@@ -51,6 +56,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import cobertura  # noqa: E402
 import escribir_estado  # noqa: E402
 import estado_proyecto  # noqa: E402
 
@@ -159,8 +165,25 @@ def main(argumentos: list[str] | None = None) -> int:
     for o in (e, k):
         o.add_argument("--proyecto", type=Path, default=Path.cwd(), help="carpeta del proyecto")
         o.add_argument("--simular", action="store_true", help="mostrar el resultado sin escribir")
+    c = sub.add_parser("cobertura", help="dice si la sesión leyó lo que el comando exige leer")
+    c.add_argument("comando", choices=cobertura.COMANDOS, help="comando del kit cuya lectura se comprueba")
+    c.add_argument("--proyecto", type=Path, default=Path.cwd(), help="carpeta del proyecto")
+    c.add_argument("--sesion", type=Path, help="registro de la sesión (por defecto, el más reciente de esta carpeta)")
+    c.add_argument("--kit", type=Path, default=cobertura.KIT, help="carpeta del kit")
     args = analizador.parse_args(argumentos)
     raiz = args.proyecto.resolve()
+    if args.orden == "cobertura":
+        try:
+            if not raiz.is_dir():
+                raise ErrorDeUso(f"{raiz} no es una carpeta")
+            raiz, _ = estado_proyecto.raiz_del_proyecto(raiz)
+            registro = args.sesion.resolve() if args.sesion else cobertura.ubicar_registro(raiz)
+            lineas, codigo = cobertura.evaluar(raiz, args.comando, registro, args.kit.resolve())
+        except (ErrorDeUso, cobertura.ErrorDeUso, OSError, ValueError) as error:
+            print(f"Error: {error}", file=sys.stderr)
+            return 2
+        print("\n".join(lineas))
+        return codigo
     if args.orden in ("estado", "bloqueo"):
         try:
             if not raiz.is_dir():

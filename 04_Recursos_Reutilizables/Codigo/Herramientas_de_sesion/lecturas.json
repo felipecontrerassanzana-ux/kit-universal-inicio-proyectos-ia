@@ -1,0 +1,40 @@
+{
+  "_nota": "Manifiesto de lectura de los comandos del kit: lo que cada uno exige leer antes de informar o proponer. Es la única fuente de esa lista; los comandos y `sesion.py cobertura` la usan. Modos: «entero» (todas las líneas), «seccion» (la sección nombrada, con sus subsecciones) y «estado_vigente» (el apartado «Estado vigente» de la memoria). «seccion_de_inicio» suma lo que cita la sección de inicio del AGENTS.md del proyecto; ahí, una línea que dice «consulta» o «no hace falta… en cada sesión» queda como consulta, no obligatoria, y «el resumen de X» o «el estado vigente de X» piden solo esa parte. Un registro histórico de más de unos 60 KB no se exige entero: basta buscar en él.",
+  "retomar": {
+    "proyecto": [
+      {"ruta": "AGENTS.md", "modo": "entero"},
+      {"ruta": "INICIO_PROYECTO.md", "modo": "entero", "si_existe": true},
+      {"memoria": true, "modo": "estado_vigente"}
+    ],
+    "seccion_de_inicio": true
+  },
+  "adoptar": {
+    "proyecto": [
+      {"ruta": "AGENTS.md", "modo": "entero"},
+      {"ruta": "INICIO_PROYECTO.md", "modo": "entero", "si_existe": true},
+      {"memoria": true, "modo": "estado_vigente"}
+    ],
+    "kit": [
+      {"ruta": "01_Inicio_Universal/05_AGENTS_PLANTILLA.md", "modo": "seccion", "seccion": "Bloque de reglas"},
+      {"ruta": "01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md", "modo": "seccion", "seccion": "Estado vigente e historia"},
+      {"ruta": "01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md", "modo": "seccion", "seccion": "Mantener y comprobar antes de transitar"},
+      {"ruta": "01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md", "modo": "seccion", "seccion": "Control de aplicación y cierre con evidencia"},
+      {"ruta": "04_Recursos_Reutilizables/Plantillas/11_AGENTS_BREVE.md", "modo": "entero"}
+    ],
+    "seccion_de_inicio": true
+  },
+  "iniciar": {
+    "kit": [
+      {"ruta": "00_INICIADOR_PARA_ORQUESTADOR.md", "modo": "entero"},
+      {"ruta": "01_Inicio_Universal/02_MATRIZ_INICIAL_PROYECTO.md", "modo": "entero"},
+      {"ruta": "01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md", "modo": "entero"},
+      {"ruta": "01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md", "modo": "entero"},
+      {"ruta": "01_Inicio_Universal/05_AGENTS_PLANTILLA.md", "modo": "entero"},
+      {"ruta": "01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md", "modo": "entero"},
+      {"ruta": "01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md", "modo": "entero"},
+      {"ruta": "01_Inicio_Universal/07_CHECKLIST_ARRANQUE_Y_RECEPCION.md", "modo": "seccion", "seccion": "Etapa 0 — antes del diagnóstico completo"},
+      {"ruta": "01_Inicio_Universal/07_CHECKLIST_ARRANQUE_Y_RECEPCION.md", "modo": "seccion", "seccion": "Estructura"},
+      {"ruta": "01_Inicio_Universal/07_CHECKLIST_ARRANQUE_Y_RECEPCION.md", "modo": "seccion", "seccion": "Acuse del diagnóstico completo"}
+    ]
+  }
+}

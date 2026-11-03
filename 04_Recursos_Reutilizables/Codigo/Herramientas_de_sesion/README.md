@@ -1,6 +1,6 @@
 # Herramientas de sesión
 
-Recurso opcional. Hace en código lo mecánico del cierre de una sesión y del mantenimiento de los registros, para que la IA no gaste tokens en ello y no se equivoque. Tiene `sesion.py` (con las órdenes `bitacora`, `ubicacion`, `retomar`, `cierre`, `estado` y `bloqueo`), `leer_seccion.py` y `dividir_registro.py`; el [roadmap](../../../Mantenimiento/ROADMAP_KIT.md) (RK-68) anota las que siguen. El comando `/kit-cierre` la usa en su paso de bitácora.
+Recurso opcional. Hace en código lo mecánico del cierre de una sesión y del mantenimiento de los registros, para que la IA no gaste tokens en ello y no se equivoque. Tiene `sesion.py` (con las órdenes `bitacora`, `ubicacion`, `retomar`, `cierre`, `estado`, `bloqueo` y `cobertura`), `leer_seccion.py` y `dividir_registro.py`; el [roadmap](../../../Mantenimiento/ROADMAP_KIT.md) (RK-68) anota las que siguen. El comando `/kit-cierre` la usa en su paso de bitácora.
 
 Requiere Python 3.9 o posterior, sin dependencias externas. Funciona en Windows, macOS y Linux.
 
@@ -48,6 +48,34 @@ Un registro ilegible no se sobrescribe. Con `--registro ARCHIVO` se usa otro arc
 Ninguna de las tres comprende el contenido: la IA lee el resultado y decide.
 
 Las tres buscan la memoria persistente primero en la que nombra la línea de estado de `AGENTS.md` («Detalle en `ruta`»), después en `MEMORIA_PERSISTENTE.md` y, si no hay, en otro `MEMORIA_PERSISTENTE…md` que no sea una plantilla. Antes solo buscaban el nombre exacto, y en un proyecto con otro nombre decían que no había memoria.
+
+## `cobertura`: lectura comprobada
+
+```text
+python sesion.py cobertura {retomar,adoptar,iniciar} [--proyecto RUTA] [--sesion REGISTRO.jsonl] [--kit RUTA]
+```
+
+Dice si la sesión leyó lo que el comando exige leer. **El código reúne y verifica; nunca reemplaza la lectura.** Existe porque una sesión retomó con la salida de `retomar` y búsquedas sueltas, sin abrir el roadmap ni el resumen de los casos, y propuso cómo seguir a ciegas.
+
+- **Qué hay que leer** sale de dos fuentes. Una es el manifiesto [`lecturas.json`](lecturas.json), la única lista de lo que exige cada comando. La otra es la sección de inicio del `AGENTS.md` del proyecto.
+  - En esa sección, una línea que diga «consulta» o «no hace falta… en cada sesión» queda como consulta, no obligatoria.
+  - «El resumen de X» pide solo esa sección, y «el estado vigente de X», ese apartado.
+  - De la memoria se exige su estado vigente.
+  - Un registro histórico de más de unos 60 KB no se exige entero: basta buscar en él.
+  - Lo obligatorio se lee entero, sin importar su tamaño.
+- **Qué se leyó** sale del registro que Claude Code guarda de cada sesión, desde la última invocación del comando.
+  - Las lecturas con Read son exactas: archivo, desde qué línea y cuántas.
+  - `cat`, `sed -n 'a,bp'`, `head` y `leer_seccion.py` por Bash cuentan como pista.
+  - Una búsqueda (`grep`, Grep) no cuenta, y una lectura que terminó en error tampoco.
+  - El estado vigente que muestra `sesion.py retomar` cuenta como leído si no lo recortó.
+  - `AGENTS.md` cuenta como cargado si el `CLAUDE.md` de la raíz lo importa con `@AGENTS.md`, porque Claude Code lo carga al abrir la sesión.
+- **Salida.** La primera línea es `COBERTURA: COMPLETA`, `INCOMPLETA` o `SIN_REGISTRO`. Le sigue `ok:` y `falta:` por documento, con las líneas que faltan. Código de salida: 0, 1 o 3, en ese orden; 2 si hay un error de uso.
+
+Límites:
+
+- Solo ve el registro de Claude Code, cuyo formato es interno y puede cambiar entre versiones. Si cambia, lo dirá como faltas, no como lecturas inventadas.
+- En otras aplicaciones responde `SIN_REGISTRO` y la cobertura se declara a mano. Si puede servir para ellas está por investigar (RK-88).
+- Las lecturas por Bash se reconocen por el texto de la orden.
 
 ## `estado` y `bloqueo`
 

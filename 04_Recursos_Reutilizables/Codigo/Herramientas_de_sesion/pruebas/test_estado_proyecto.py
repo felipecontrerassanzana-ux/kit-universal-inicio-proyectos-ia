@@ -329,20 +329,20 @@ class PruebasLecturaDeInicio(Base):
         self.proyecto_con_git()
         self.escribir("AGENTS.md", ESTADO + "\n## Inicio de cada sesión\n\n- Leer `Documentos/MEMORIA_PERSISTENTE.md` y `ROADMAP.md`.\n- Ver `NO_EXISTE.md`.\n\n## Otra sección\n\n- No `OTRO.md`.\n")
         self.escribir("ROADMAP.md", "x" * 25000)
-        lectura = ep.lectura_de_inicio(self.proyecto)
-        self.assertEqual(len(lectura), 2)
-        self.assertIn("`Documentos/MEMORIA_PERSISTENTE.md`", lectura[0])
-        self.assertIn("`ROADMAP.md`", lectura[1])
-        self.assertIn("por secciones", lectura[1])
         informe = "\n".join(ep.informe_retomar(self.proyecto, self.registro, HOY))
-        self.assertIn("Lectura obligatoria al retomar", informe)
-        self.assertIn("«No leído»", informe)
+        self.assertIn("## Lectura obligatoria al retomar", informe)
+        self.assertIn("- `AGENTS.md` (entero", informe)
+        self.assertIn("- `Documentos/MEMORIA_PERSISTENTE.md` (estado vigente", informe)
+        self.assertIn("- `ROADMAP.md` (entero · 24.4 KB)", informe)
+        self.assertNotIn("NO_EXISTE", informe)
+        self.assertNotIn("OTRO.md", informe)
+        self.assertIn("sesion.py cobertura retomar", informe)
 
-    def test_sin_agents_o_sin_seccion_de_inicio_no_hay_lista(self) -> None:
+    def test_sin_seccion_de_inicio_quedan_las_lecturas_del_manifiesto(self) -> None:
         self.proyecto_con_git()
-        self.assertEqual(ep.lectura_de_inicio(self.proyecto), [])
-        (self.proyecto / "AGENTS.md").unlink()
-        self.assertEqual(ep.lectura_de_inicio(self.proyecto), [])
+        informe = "\n".join(ep.informe_retomar(self.proyecto, self.registro, HOY))
+        self.assertIn("- `AGENTS.md` (entero", informe)
+        self.assertIn("(estado vigente", informe)
 
 
 if __name__ == "__main__":

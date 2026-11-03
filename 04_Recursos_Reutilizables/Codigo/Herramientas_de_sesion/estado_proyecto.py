@@ -250,38 +250,6 @@ def retirar_marca(raiz: Path, carpeta: Path) -> bool:
     return True
 
 
-# ---------------------------------------------------------------- lectura obligatoria
-
-RUTA_CITADA = re.compile(r"`([^`\n]+\.md)`")
-
-
-def lectura_de_inicio(raiz: Path) -> list[str]:
-    """Documentos que la sección de inicio de AGENTS.md manda abrir, con su tamaño.
-
-    La salida del script no sustituye la lectura: la IA debe abrirlos y declarar cuáles leyó.
-    """
-    agentes = raiz / "AGENTS.md"
-    if not agentes.is_file():
-        return []
-    en_seccion, citadas = False, []
-    for linea in leer(agentes).split("\n"):
-        m = ENCABEZADO.match(linea)
-        if m:
-            en_seccion = bool(re.search(r"inicio|comienz|retom", m.group(2), re.IGNORECASE))
-            continue
-        if en_seccion:
-            for ruta in RUTA_CITADA.findall(linea):
-                if ruta not in citadas:
-                    citadas.append(ruta)
-    salida = []
-    for ruta in citadas:
-        archivo = raiz / ruta
-        if archivo.is_file():
-            tamano = archivo.stat().st_size
-            salida.append(f"- `{ruta}` {kb(tamano)}" + (" · de más de 20 KB: por secciones" if tamano > TOPE_DOCUMENTO else ""))
-    return salida
-
-
 # ---------------------------------------------------------------- retomar
 
 def informe_retomar(carpeta: Path, archivo_registro: Path, hoy: date, marcas: Path = MARCAS) -> list[str]:
@@ -302,6 +270,19 @@ def informe_retomar(carpeta: Path, archivo_registro: Path, hoy: date, marcas: Pa
             salida += ["## Cierre en curso", "",
                        f"- CIERRE_INTERRUMPIDO: un cierre empezó el {marca['inicio'].replace('T', ' a las ')} y no llegó a verificarse como completo. Dilo antes de actuar y termina lo que falte.",
                        *[f"  {l}" for l in pendientes], ""]
+
+    import cobertura  # aquí y no arriba: cobertura importa este módulo
+    try:
+        lista = cobertura.requisitos(raiz, "retomar")
+    except (cobertura.ErrorDeUso, OSError, ValueError) as error:
+        lista, aviso = [], f"- No se pudo armar la lista: {error}. Léela del archivo de reglas y del componente 06 del kit."
+    else:
+        aviso = None
+    salida += ["## Lectura obligatoria al retomar", "",
+               "Sale del manifiesto del kit (`lecturas.json`) y de la sección de inicio de AGENTS.md. Esta salida NO sustituye "
+               "la lectura: abre cada documento obligatorio en el modo que se indica y, antes de informar, ejecuta "
+               "`sesion.py cobertura retomar`; solo con COBERTURA: COMPLETA se informa.", ""]
+    salida += [f"- {cobertura.describir(r)}" for r in lista] + ([aviso] if aviso else []) + [""]
 
     estado = linea_de_estado(raiz)
     memoria = ubicar_memoria(raiz)
@@ -330,11 +311,6 @@ def informe_retomar(carpeta: Path, archivo_registro: Path, hoy: date, marcas: Pa
     if texto_estado:
         recortado = texto_estado.encode("utf-8")[:MOSTRAR_ESTADO].decode("utf-8", errors="ignore")
         salida += ["## Estado vigente (tal como está escrito)", "", recortado] + (["", f"(recortado a {kb(MOSTRAR_ESTADO)}; el resto está en el archivo)"] if len(texto_estado.encode("utf-8")) > MOSTRAR_ESTADO else []) + [""]
-
-    lectura = lectura_de_inicio(raiz)
-    if lectura:
-        salida += ["## Lectura obligatoria al retomar (citada por la sección de inicio de AGENTS.md)", "",
-                   "Esta salida NO sustituye la lectura: abre estos documentos y declara en el informe «Leído» y «No leído». Solo los que AGENTS.md marca como de consulta, no de cada sesión, pueden quedar «No leído».", ""] + lectura + [""]
 
     salida += ["## Git", ""]
     if (git(raiz, "rev-parse", "--is-inside-work-tree") or "") != "true":
