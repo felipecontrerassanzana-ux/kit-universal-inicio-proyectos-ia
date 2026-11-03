@@ -36,6 +36,7 @@ La causa es la longitud de la conversación: cada mensaje reenvía todo lo anter
    - Se comprueba antes de dar la división por hecha: cada entrada original está, completa y una sola vez, en algún tramo; los enlaces que apuntaban a una entrada se ajustan a su tramo y ninguno queda roto. Se dice qué se comprobó.
    - Si los tramos quedan en una subcarpeta, los enlaces relativos del propio texto necesitan un `../` más: es lo único que se ajusta, y se dice cuáles. «Sin cambiar una palabra» vale para el texto, no para esa ruta.
    - Un corte congelado, con su manifiesto de huellas, no se toca al ajustar enlaces; se dice cuáles se dejaron.
+   - Hay una herramienta que hace la división y la comprobación en código, sin gastar tokens: [`dividir_registro.py`](../Codigo/Herramientas_de_sesion/README.md). Siempre con `--simular` primero, para ver tramos y enlaces afectados antes de escribir.
    - Desde entonces se lee el índice y se busca la entrada en su tramo.
    Se observó con el registro de mejoras del propio kit (249 KB, dividido en un índice de 11 KB y seis tramos el 2026-11-02) y con la memoria de un proyecto que llegó a 188 KB.
 

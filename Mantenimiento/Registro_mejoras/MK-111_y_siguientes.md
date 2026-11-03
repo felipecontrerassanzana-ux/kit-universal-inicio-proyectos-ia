@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-126 — `dividir_registro.py`: la regla 8 en código · 2026-11-03 · RK-68
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Dividir un registro grande en índice y tramos se hizo a mano en el kit (MK-119) y llevó la verificación con un script aparte; cada proyecto que lo necesite repetiría ese trabajo con la IA, a un costo de tokens alto y con riesgo de cambiar el texto | Regla 8 de `AHORRO_DE_CONTEXTO.md`: dividir «sin cambiar una palabra» y comprobar que cada entrada está completa y una sola vez | La regla se aplicaba a mano; no había herramienta que la hiciera ni que la comprobara | `Codigo/Herramientas_de_sesion/dividir_registro.py`: parte el archivo por encabezados, arma tramos de unos 40 KB, escribe el índice, ajusta enlaces relativos y de ancla, relee del disco cada tramo y compara cada entrada antes de reemplazar el original (si falla, borra lo creado y no toca el original), informa o reescribe los enlaces entrantes y se niega ante archivos chicos, cambios sin guardar, BOM o carpeta ocupada. 19 pruebas. La regla 8 la nombra. Sin cambio de versión | `04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/`, `AHORRO_DE_CONTEXTO.md`, `04_Recursos_Reutilizables/README.md`, `README.md`, roadmap |
+
+Por indicación de Felipe («integra 150 y continúa»), como segunda pieza de RK-68. Comprobado: las 31 pruebas de la carpeta pasan; se dividió en una carpeta temporal la historia del kit anterior a MK-119 (68 KB, 72 entradas) y una comprobación independiente, con otro código, halló las 72 entradas idénticas en los tramos; el resultado (dos tramos y un índice de 4 KB) coincide con la división hecha a mano. No comprobado: su uso en un proyecto real, en Windows PowerShell 5.1 (solo se ejecutó con Python), con archivos de referencia o HTML en enlaces, ni la calidad de redacción del índice generado, que la IA o la persona deben revisar. `estado`, lo último de RK-68, aporta poco y queda pendiente.
+
 ## MK-125 — herramienta de sesión con la orden `bitacora`, conectada a `/kit-cierre` · 2026-11-03
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
