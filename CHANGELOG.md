@@ -10,6 +10,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Agregado
 
+- `unidad.py`, herramienta del mantenimiento que registra una unidad de trabajo en todos sus lugares y publica una versión, comprobando el resultado y restaurando todo si algo queda mal ([MK-132](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `sesion.py ubicacion`, `retomar` y `cierre`, en las herramientas de sesión: detectan por código que un proyecto cambió de carpeta, entregan la lectura mecánica para abrir una sesión y verifican el cierre ([MK-131](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `mover_proyecto.py`: una herramienta opcional que reescribe por código las rutas absolutas escritas en los archivos de un proyecto al moverlo de carpeta, con simulación primero ([MK-130](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
@@ -17,9 +18,13 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 - `/kit-retomar` ejecuta primero la lectura mecánica y avisa si el proyecto cambió de carpeta; `/kit-cierre` verifica el cierre con una herramienta en vez de a mano ([MK-131](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
+### Corregido
+
+- El índice de la historia del kit recoge las entradas de la sesión, que no estaban, y el comprobador de coherencia verifica ahora que cada entrada del tramo reciente tenga su línea; el CHANGELOG llama «PARCHE» al nivel de versión, como el kit ([MK-132](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ## [3.10.2] - 2026-11-03
 
-Por qué PATCH: se agregan herramientas opcionales y se ajustan comandos y documentos, sin una regla nueva en el núcleo.
+Por qué PARCHE: se agregan herramientas opcionales y se ajustan comandos y documentos, sin una regla nueva en el núcleo.
 
 ### Agregado
 
@@ -45,7 +50,7 @@ Comprobador de coherencia sin problemas en 116 documentos; 17 pruebas del compro
 
 ## [3.10.1] - 2026-11-03
 
-Por qué PATCH: se corrige una plantilla y se aclaran reglas de ahorro de contexto, sin una regla nueva en el núcleo.
+Por qué PARCHE: se corrige una plantilla y se aclaran reglas de ahorro de contexto, sin una regla nueva en el núcleo.
 
 ### Agregado
 

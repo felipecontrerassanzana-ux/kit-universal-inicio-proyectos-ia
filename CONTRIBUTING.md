@@ -46,7 +46,7 @@ Son de quienes mantienen el kit y se leen desde `AGENTS.md`; un proyecto que usa
 - [Roadmap](Mantenimiento/ROADMAP_KIT.md): mejoras propuestas, con su evidencia y prioridad; las aplicadas o descartadas, en [mejoras cerradas](Mantenimiento/ROADMAP_CERRADAS.md).
 - [Casos reales](Mantenimiento/CASOS_DE_TRASPASO.md): qué funcionó y qué falló en cada uso; registro interno, no distribuible.
 - [Registro de mejoras](Mantenimiento/REGISTRO_MEJORAS_KIT.md): criterios generalizables y comprobaciones. Es un índice de una línea por entrada; el detalle está en sus tramos, en `Mantenimiento/Registro_mejoras/`, y se lee buscando la entrada.
-- [Herramientas](Mantenimiento/Herramientas/comprobar_kit.py): el comprobador de coherencia del kit (enlaces, versión, marcadores, índices, comandos y que cada comando cumpla la especificación Agent Skills), con sus pruebas; solo lee.
+- [Herramientas](Mantenimiento/Herramientas/comprobar_kit.py): el comprobador de coherencia del kit (enlaces, versión, marcadores, índices, comandos y que cada comando cumpla la especificación Agent Skills), con sus pruebas; solo lee. Y `unidad.py`, que registra una unidad de trabajo en todos los lugares que le tocan (registro de mejoras y su índice, CHANGELOG, memoria, bitácora, historia y su índice, roadmap) y publica una versión, desde un JSON, comprobando el resultado con el comprobador y restaurando todo si algo queda mal.
 - [Banco de pruebas](Mantenimiento/Banco_de_pruebas/README.md): un proyecto ficticio y un guion para observar los comandos sin usar un proyecto real.
 - [Continuidad](Mantenimiento/CONTINUIDAD_2026-10-13.md), [revisión integral](Mantenimiento/REVISION_INTEGRAL_2026-10-13.md) y [relevo MK-042](Mantenimiento/RELEVO_MANTENIMIENTO_KIT.md): antecedentes.
 

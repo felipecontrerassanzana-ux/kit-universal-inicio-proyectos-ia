@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-132 — `unidad.py`: registrar unidades y publicar versiones por código, y el índice de la historia al día · 2026-11-03 · RK-78
 - MK-131 — ubicación, lectura para retomar y verificación del cierre en código; evaluación de procesos · 2026-11-03 · RK-68
 - MK-130 — `mover_proyecto.py`: mover un proyecto de carpeta sin romper sus rutas · 2026-11-03 · RK-75
 - MK-129 — versión 3.10.2, publica las herramientas y los ajustes acumulados desde la 3.10.1 · 2026-11-03

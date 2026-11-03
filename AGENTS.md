@@ -48,6 +48,7 @@ Estado: EN_EJECUCION desde 2026-10-12 · decisión: DK-015, delegación del mant
 
 ## Registro en la misma pasada
 
+- Una unidad se registra con `python -I Mantenimiento/Herramientas/unidad.py registrar DATOS.json` (y una versión se publica con `publicar`): escribe todos los lugares con su formato y no deja nada a medias. `ids` dice los identificadores libres; `indices` reconcilia los índices.
 - Cada resultado de un comando sobre un proyecto real se anota como caso cuando se conoce.
 - Cada mejora propuesta y no aplicada se anota en el roadmap, con su evidencia.
 - Una unidad sin cambio de versión se anota en «Sin publicar» del CHANGELOG, bajo su tipo, con una línea que enlaza su entrada del registro de mejoras, sin repetirla; al publicar una versión, esas líneas pasan a ella.

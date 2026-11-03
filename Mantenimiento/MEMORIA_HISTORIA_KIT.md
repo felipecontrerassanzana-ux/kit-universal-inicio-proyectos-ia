@@ -15,6 +15,16 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
+- 2026-11-03 · `unidad.py` y el índice de la historia al día
+- 2026-11-03 · Ubicación, retomar y cierre en código; evaluación de procesos
+- 2026-11-03 · `mover_proyecto.py`
+- 2026-11-03 · Reconocimiento previo del proyecto y versión 3.10.2
+- 2026-11-03 · Perfiles de aplicación y RK-70
+- 2026-11-03 · `dividir_registro.py`
+- 2026-11-03 · Herramienta de sesión: la bitácora con la hora real
+- 2026-11-03 · Corrección sobre RK-66 y comandos en Codex
+- 2026-11-03 · Estándares abiertos, proyectos parecidos y verificador de proyecto
+- 2026-11-03 · Versión 3.10.1 y documentación para personas
 - 2026-11-03 · Cierre de la cuarta sesión
 - 2026-11-02 · Cierre de la tercera sesión
 - 2026-11-02 · Cierre de la segunda sesión

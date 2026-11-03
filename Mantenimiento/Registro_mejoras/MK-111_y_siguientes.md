@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-132 — `unidad.py`: registrar unidades y publicar versiones por código, y el índice de la historia al día · 2026-11-03 · RK-78
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Cada unidad del mantenimiento obligaba a la IA a escribir un script de siete a diez ediciones (registro de mejoras y su índice, CHANGELOG, memoria, bitácora, historia y su índice, roadmap), y publicar una versión era otro más; varios fallaron por formato y hubo que rehacerlos. Al revisar con la herramienta nueva aparecieron dos descuidos de esta sesión: 9 entradas de la historia no estaban en su índice, y el CHANGELOG llamaba «PATCH» al nivel que el kit llama «PARCHE» | `AGENTS.md`: registrar en la misma pasada; regla 8: las entradas nuevas van al tramo más reciente y a su línea del índice; `CONTRIBUTING.md`: la numeración se llama MAYOR.MENOR.PARCHE | El registro de una unidad dependía de que la IA no olvidara ningún lugar, y el comprobador no verificaba que cada entrada del tramo más reciente tuviera su línea en el índice | `Mantenimiento/Herramientas/unidad.py` (no se comparte): `ids`, `registrar` desde un JSON, `publicar` e `indices`; escribe todo o nada, comprueba con el comprobador de coherencia y restaura si algo queda mal. El comprobador verifica ahora la línea de índice de cada entrada del tramo reciente. Se agregaron las 9 líneas que faltaban a la historia y se corrigió «PATCH» por «PARCHE». 19 pruebas nuevas (36 del mantenimiento). Sin cambio de versión | `Mantenimiento/Herramientas/unidad.py`, `comprobar_kit.py` y sus pruebas, `MEMORIA_HISTORIA_KIT.md`, `CHANGELOG.md`, `AGENTS.md`, `CONTRIBUTING.md` |
+
+Por indicación de Felipe («integra 155 y continúa»), como RK-78. Comprobado: las 36 pruebas del mantenimiento pasan; `indices` halló en el repositorio real exactamente las 9 entradas que faltaban en la historia y ninguna en el registro de mejoras; esta misma entrada se escribió con `registrar`, con el comprobador de coherencia en 0 problemas. **Dos descuidos propios que la herramienta dejó ver:** el índice de la historia no se actualizó en nueve entradas de esta sesión (regla 8) y el CHANGELOG llamaba «PATCH» al nivel «PARCHE». **Una duda de fondo, sin resolver:** la 3.10.2 reúne solo herramientas y ajustes de comandos y documentos, y `AGENTS.md` dice que la versión sube solo cuando cambia una regla del núcleo; se publicó por indicación expresa de Felipe, pero por esa regla no correspondía subirla, y queda a su decisión cómo tratarlo. No comprobado: `publicar` sobre una publicación real (solo sobre un kit sintético) y Windows PowerShell 5.1.
+
 ## MK-131 — ubicación, lectura para retomar y verificación del cierre en código; evaluación de procesos · 2026-11-03 · RK-68
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

@@ -98,6 +98,15 @@ class PruebasVersionMarcadoresIndices(unittest.TestCase):
         self.assertEqual(len(problemas), 1)
         self.assertIn("t2.md", problemas[0])
 
+    def test_entrada_del_tramo_reciente_sin_linea_en_el_indice(self) -> None:
+        escribir(self.raiz, "Mantenimiento/MEMORIA_HISTORIA_KIT.md",
+                 "[t](Historia_memoria/t_y_siguientes.md)\n\n- 2026-01-01 · Primera\n")
+        escribir(self.raiz, "Mantenimiento/Historia_memoria/t_y_siguientes.md",
+                 "# Tramo\n\n## 2026-01-02 · Nueva\n\n## 2026-01-01 · Primera\n")
+        problemas = ck.comprobar_indices(self.raiz)
+        self.assertEqual(len(problemas), 1)
+        self.assertIn("2026-01-02 · Nueva", problemas[0])
+
     def test_indices_completos(self) -> None:
         escribir(self.raiz, "Mantenimiento/MEMORIA_HISTORIA_KIT.md",
                  "[t1](Historia_memoria/t1.md)\n[t2](Historia_memoria/t2.md)\n")
