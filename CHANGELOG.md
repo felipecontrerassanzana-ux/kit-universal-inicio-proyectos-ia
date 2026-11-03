@@ -10,16 +10,20 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Agregado
 
+- `sesion.py estado`, que reemplaza el estado vigente de la memoria y pasa el anterior a su historia sin que la IA la lea, y `sesion.py bloqueo`, que coloca la regla de escritura de la pausa ([MK-134](Mantenimiento/REGISTRO_MEJORAS_KIT.md)) ([MK-134](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- `consumo_por_proyecto.py`, en el adaptador de Claude Code: tokens por proyecto, por sesión y por comando del kit, leídos de los registros de la aplicación; es el instrumento para medir un comando antes y después de cambiarlo ([MK-134](Mantenimiento/REGISTRO_MEJORAS_KIT.md)) ([MK-134](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `unidad.py`, herramienta del mantenimiento que registra una unidad de trabajo en todos sus lugares y publica una versión, comprobando el resultado y restaurando todo si algo queda mal ([MK-132](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `sesion.py ubicacion`, `retomar` y `cierre`, en las herramientas de sesión: detectan por código que un proyecto cambió de carpeta, entregan la lectura mecánica para abrir una sesión y verifican el cierre ([MK-131](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `mover_proyecto.py`: una herramienta opcional que reescribe por código las rutas absolutas escritas en los archivos de un proyecto al moverlo de carpeta, con simulación primero ([MK-130](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ### Cambiado
 
+- `/kit-cierre`, `/kit-pausar` y `/kit-reactivar` escriben el estado y el bloqueo con esas órdenes; `/kit-adoptar` y `/kit-recibir` comprueban la carpeta con la primera línea del reconocimiento, que ahora dice si es la de un solo proyecto ([MK-134](Mantenimiento/REGISTRO_MEJORAS_KIT.md)) ([MK-134](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `/kit-retomar` ejecuta primero la lectura mecánica y avisa si el proyecto cambió de carpeta; `/kit-cierre` verifica el cierre con una herramienta en vez de a mano ([MK-131](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ### Corregido
 
+- `sesion.py retomar` y `cierre` buscan la memoria en la que nombra la línea de estado; antes solo reconocían `MEMORIA_PERSISTENTE.md` y no hallaban una con otro nombre ([MK-134](Mantenimiento/REGISTRO_MEJORAS_KIT.md)) ([MK-134](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - El índice de la historia del kit recoge las entradas de la sesión, que no estaban, y el comprobador de coherencia verifica ahora que cada entrada del tramo reciente tenga su línea; el CHANGELOG llama «PARCHE» al nivel de versión, como el kit ([MK-132](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ## [3.10.2] - 2026-11-03

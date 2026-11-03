@@ -73,35 +73,74 @@ Tamaño del material: núcleo, 9 documentos y 128 KB; métodos transversales, 9 
 
 Lectura: la carga que queda no es mecánica sino de reglas que la IA debe leer. Lo mecánico que se puede agregar es una herramienta que extraiga una sección por su encabezado; decidir qué secciones necesita cada comando es juicio y es el objeto del análisis profundo (RK-79).
 
-## Análisis profundo del kit (RK-79), 2026-11-03, en curso
+## Análisis profundo del kit (RK-79), 2026-11-03
 
-Encargo de Felipe: analizar el kit completo (núcleo, métodos y módulos) para ver qué puede pasar a Python, para gastar menos tokens o mejorar la operativa. Felipe aprobó hacer el registro, el contador de consumo y los arreglos chicos; la eliminación de reglas repetidas del núcleo es decisión suya (opinión dada en el chat: casi toda la repetición sobra, salvo la plantilla breve y el bloque copiable del componente 05, que tienen motivo).
+Encargo de Felipe: analizar el kit completo (núcleo, métodos y módulos) para ver qué puede pasar a Python, para gastar menos tokens o mejorar la operativa. Aprobó hacer el registro, el contador de consumo y los arreglos chicos (MK-134). Quitar reglas repetidas es decisión suya; opinión dada en el chat: casi toda la repetición sobra, salvo la plantilla breve 11 y el bloque copiable del componente 05, que tienen motivo.
 
-### Medido
+### Cobertura
 
-- Contexto al primer mensaje de una sesión de Claude Code: **unos 48k tokens** antes de leer el proyecto (registro de la sesión del 2026-11-03, campo `usage` de cada respuesta). Los archivos del kit que se cargan solos (`AGENTS.md`, `CLAUDE.md`, la memoria automática y el texto del comando) son unos 5k; el resto es de la aplicación: herramientas, conectores y skills instalados.
-- `/kit-iniciar` lee más de lo anotado en la medición anterior (68 KB): el iniciador, en su paso 5, manda leer los componentes 01 a 08 en orden (unos 126 KB), además del README del kit (22 KB), la entrada vigente del CHANGELOG y los índices de métodos y módulos (unos 12 KB). Cota superior: unos 160 KB, del orden de 45k tokens.
-- `/kit-adoptar` lee enteros documentos de los que usa una parte: de `PERFILES_DE_APLICACION.md` (17 KB) solo P-02 (4,7 KB); de `03_ESTRUCTURA_BASE_CARPETAS.md` (22 KB) solo los nombres (unos 2,3 KB); los componentes 04 y 05 completos (55 KB).
+Leído entero: los diez comandos; los componentes 00, 01, 02, 04, 05, 06, 07, 08 y la plantilla 11; los nueve métodos; los dieciocho documentos de los seis módulos. Del componente 03 (22 KB), los encabezados y el peso de cada sección; no se leyó entero. Medido por código: el peso de cada sección del núcleo y de los adaptadores, las frases repetidas y los párrafos parecidos en 69 documentos, y el consumo real de 55 sesiones de Claude Code del equipo.
 
-### Repeticiones en el núcleo
+### Medido con los registros de Claude Code (`consumo_por_proyecto.py`)
 
-1. El componente 05 dice que su bloque de reglas es el único completo, pero sus secciones «Reglas obligatorias», «Primera respuesta», «Continuidad y autoridad» y «Organización propia y evolutiva» (unos 5 KB) repiten parte de él.
-2. El prompt 01 y el iniciador 00 son dos versiones del mismo arranque; `/kit-iniciar` aplica el 00, que manda leer también el 01.
-3. El checklist 07 (19 KB) reescribe como casillas reglas del bloque y del protocolo 04; en un inicio bastan sus secciones «Acuse del diagnóstico completo» y «Estructura».
-4. Crear `AGENTS.md` breve, `CLAUDE.md` de P-02, CHANGELOG y Git se dice en tres lugares: `kit-iniciar` (paso 4), el iniciador (paso 8) y el bloque de reglas.
-5. Los diez comandos repiten el párrafo del nivel de modelo; tres repiten la comprobación de carpeta única y el párrafo «Lo que propongas o escribas».
+Mediana por comando, sobre 13 proyectos y 55 sesiones del 2026-10-12 al 2026-11-03. «Lo que sumó» es cuánto creció el contexto hasta lo que el comando entregó antes del siguiente mensaje de la persona.
 
-Deliberadas: la plantilla breve 11 (resumen para el archivo que se carga en cada sesión; vale el 05 si difieren) y el bloque del 05 (se copia cuando la IA no tendrá acceso al kit).
+| Comando | Veces | Contexto al empezar | Lo que sumó hasta su primera respuesta | Tramo completo: respuestas |
+|---|---|---|---|---|
+| `/kit-retomar` | 25 | 48k | 13k | 33 |
+| `/kit-recibir` | 4 | 48k | 86k | 10 |
+| `/kit-redactar` | 4 | 109k | 28k | 25 |
+| `/kit-adoptar` | 23 | 558k | 15k | 21 |
+| `/kit-iniciar` | 2 | 47k | 8k (etapa 0: pregunta) | 124 |
+| `/kit-cierre` | 25 | 180k | 4k | 4 |
 
-### Candidatos a código
+- Una sesión parte con unos 48k tokens antes de leer el proyecto; los archivos del kit que se cargan solos son unos 5k y el resto es de la aplicación (herramientas, conectores, skills).
+- **Lo que más gasta no es leer el kit, sino seguir en conversaciones largas.** `/kit-adoptar` se invocó con una mediana de 558k tokens de contexto ya cargados: casi todas las adopciones se hicieron dentro de sesiones largas, donde cada respuesta relee todo. Trece de las veintiuna sesiones del mantenimiento llegaron a 150k de contexto. Una sola sesión de un proyecto procesó 502 M de tokens de entrada en 1.021 respuestas. Confirma RK-44 con datos: el ahorro mayor es `/clear` entre tareas.
+- `/kit-recibir` es el comando con más lectura propia (86k hasta su informe), y `/kit-retomar` el más barato (13k).
+- Cota de lectura que citan los comandos, por tamaño en disco: `/kit-iniciar` unos 160 KB (el iniciador manda leer los componentes 01 a 08 enteros, 126 KB, más README, CHANGELOG e índices); `/kit-adoptar` unos 121 KB, con documentos leídos enteros de los que usa una sección (P-02 son 4,7 de los 17 KB de perfiles; los nombres son 2,3 de los 22 KB del componente 03).
 
-| # | Herramienta | Valor | Estado |
+### Repeticiones
+
+Medidas por código: las frases idénticas de 80 o más caracteres suman 19,5 KB en 69 documentos; los párrafos parecidos (35 % o más de secuencias de cinco palabras compartidas) suman 26 KB de 396, cerca de un 7 %. La repetición literal es poca; lo que abunda es la misma regla dicha con otras palabras, que solo se encuentra leyendo.
+
+Literales o casi:
+
+1. Componente 05: «Reglas obligatorias», «Primera respuesta», «Continuidad y autoridad» y «Organización propia y evolutiva» (unos 5 KB) repiten su propio bloque, que dice ser el único completo.
+2. Prompt 01 e iniciador 00: dos versiones del mismo arranque; el 00 manda leer también el 01.
+3. Método de narrativa, «Regla transversal de generación y mantenimiento documental»: copia palabra por palabra una regla del bloque. Método de diagramas, primer párrafo de «Representaciones según necesidad y alcance»: también.
+4. Índice de módulos, «Selección desde el propósito»: copia un párrafo del prompt 01. La frase «El núcleo y métodos transversales pueden bastar…» y la siguiente están en seis lugares.
+5. Los seis módulos terminan con los mismos bloques: «La continuidad de este módulo usa la MP única…», el cierre de «Conducción entre unidades», los dos primeros párrafos de «Organización documental del módulo» y el último de «Alcance y aceptación adaptados» (unos 1,8 KB por módulo). El índice de módulos ya dice todo eso una vez, en «Acuerdo de trabajo por módulo» y «Memoria compartida».
+6. Módulo de migración: el último párrafo del anexo es idéntico a uno del bloque del iniciador de traspaso, y varios párrafos del bloque reescriben secciones del anexo.
+7. Comandos: el párrafo del nivel de modelo está en los diez; la comprobación de carpeta única y «Lo que propongas o escribas», en tres.
+
+Conceptuales (la misma regla, reescrita):
+
+8. Checklist 07 (19 KB): reescribe como casillas el bloque de reglas y el protocolo 04.
+9. Método de capacidades, «Recorrido común» y «Conducción de principio a fin»: repiten el orden de lectura del iniciador y la regla de conducción del bloque.
+10. Método de organización, «Memoria contundente» y «Actualizar el corte»: repiten el protocolo 04.
+11. Crear `AGENTS.md` breve, `CLAUDE.md` de P-02, CHANGELOG y Git: en `kit-iniciar`, en el iniciador y en el bloque.
+
+Deliberadas: la plantilla breve 11 y el bloque del componente 05.
+
+### Qué más se puede pasar a código
+
+Además de lo hecho en MK-134 (contador, `sesion.py estado` y `bloqueo`, memoria por la línea de estado y carpeta en el reconocimiento):
+
+| Candidato | Qué resuelve | Valor | Registro |
 |---|---|---|---|
-| 1 | Contador de consumo por proyecto y sesión desde los registros de Claude Code (RK-47) | Alto: permite medir lo demás | En esta unidad |
-| 2 | `leer_seccion.py` y comandos que citan secciones | Estimado: unos 9k tokens por adopción y 15k por inicio, sin medir | Después de medir |
-| 3 | Comparador de reglas para adoptar: `AGENTS.md` del proyecto frente a la plantilla 11, y extracto del CHANGELOG entre la versión declarada y la vigente | Evita leer 55 KB de plantillas y 35 KB de CHANGELOG | Después de medir |
-| 4 | `sesion.py estado`: la IA escribe el estado nuevo; el código pasa el anterior a la historia con su fecha y revisa los 4 KB | Se usa en cada cierre, pausa y reactivación | En esta unidad |
-| 5 | Bloqueo de la pausa por código (RK-76) | Evita dañar `.claude/settings.json` | En esta unidad |
-| 6 | Base del proyecto al iniciar o adoptar (RK-77) | Una vez por proyecto | Propuesta |
-| 7 | `sesion.py retomar` no halló la memoria del propio kit, que se llama `MEMORIA_PERSISTENTE_KIT.md` | Proyectos con otro nombre de memoria | En esta unidad |
-| 8 | Comprobación de carpeta única en el reconocimiento, que hoy repiten tres comandos | Menor | En esta unidad |
+| Consumo de la sesión al cerrar: `/kit-cierre` ejecuta el contador sobre la sesión en curso y dice su contexto y su entrada procesada | La recomendación de `/clear` pasa de regla a dato, que es lo que más ahorra | Alto, esfuerzo bajo | RK-80 |
+| `leer_seccion.py` y comandos que citan secciones, con medición antes y después | Unos 9k tokens por adopción y 15k por inicio (estimado) | Medio | RK-81 |
+| Comparador de reglas para adoptar y extracto del CHANGELOG entre versiones; etiquetas de Git al publicar una versión del kit, que hoy no tiene ninguna | Evita leer 55 KB de plantillas y 35 KB de CHANGELOG en cada adopción | Medio | RK-82 |
+| Detector de repeticiones en el comprobador del kit (los prototipos de esta sesión) | Que una copia nueva de una regla se vea al integrar | Medio para el mantenimiento | RK-83 |
+| Saltos de línea y BOM en el verificador de proyecto | Trampa conocida del método de capacidades; se reprodujo en esta sesión al reescribir archivos con Python en Windows | Bajo-medio | RK-84 |
+| Preámbulo de los comandos generado desde una sola fuente por `instalar.py` | Diez copias del párrafo del nivel de modelo | Bajo: solo mantenimiento | RK-85 |
+| Base del proyecto al iniciar o adoptar | Texto fijo con campos | Bajo | RK-77 |
+
+Lo que no conviene pasar a código, confirmado al leer los módulos: los módulos son método (criterios de juicio, contraste y aceptación), no pasos mecánicos. Lo mecánico que tienen ya está en código: inventario y contraste origen-destino (`inventario_traspaso.py`), núcleo recuperable de Windows, revisión de redacción y generador de PDF.
+
+### Plan propuesto, en orden
+
+1. RK-80, el consumo de la sesión al cerrar: es lo que más ahorra según los datos.
+2. Decisión de Felipe sobre las repeticiones 1 a 11: quitarlas es cambiar el núcleo y va en una versión MENOR. El orden sugerido: primero lo que leen los comandos (01, 07, las secciones del 05, el bloque repetido de los módulos), porque además ahorra tokens; después lo conceptual.
+3. RK-81 y RK-82, midiendo una adopción y un inicio reales con el contador antes y después.
+4. RK-83 a RK-85, de mantenimiento.

@@ -1,6 +1,6 @@
 # Adaptador para Claude Code
 
-Recurso opcional. Reúne lo específico de Claude Code para trabajar con proyectos que siguen el kit: los niveles de modelo, un bloqueo técnico de escritura para proyectos pausados, accesos directos por proyecto y el cálculo de horas. Los comandos y su instalador, comunes a las tres aplicaciones, están en [Comandos del kit](../Comandos_del_kit/README.md). Las reglas siguen estando en el núcleo; aquí no hay reglas nuevas.
+Recurso opcional. Reúne lo específico de Claude Code para trabajar con proyectos que siguen el kit: los niveles de modelo, un bloqueo técnico de escritura para proyectos pausados, accesos directos por proyecto y el cálculo de horas y de tokens consumidos. Los comandos y su instalador, comunes a las tres aplicaciones, están en [Comandos del kit](../Comandos_del_kit/README.md). Las reglas siguen estando en el núcleo; aquí no hay reglas nuevas.
 
 Cada proyecto lleva, como respaldo, un `CLAUDE.md` de una línea que importa `AGENTS.md`; los comandos lo proponen. El mecanismo de carga de instrucciones y ese archivo están descritos en el [perfil P-02](../PERFILES_DE_APLICACION.md).
 
