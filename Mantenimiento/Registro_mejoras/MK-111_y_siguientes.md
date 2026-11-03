@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-139 — Retomar no puede quedarse con la salida del script: lectura obligatoria declarada · 2026-11-03 · RK-21
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| En la sexta sesión, `/kit-retomar` en el nivel intermedio se conformó con la salida de `sesion.py` y búsquedas sueltas: no abrió el roadmap ni el resumen de los casos que `AGENTS.md` manda leer, y citó códigos internos sin explicarlos. Felipe tuvo que pedir la lectura dos veces. Una retoma con contexto incompleto puede causar fallos críticos en la continuidad (C-24). | Ninguna regla del núcleo cambia; cambian el comando `/kit-retomar` y `sesion.py retomar`. | El comando decía que el script era la lectura mecánica y nada obligaba a abrir los documentos ni dejaba ver que no se habían abierto. | `sesion.py retomar` agrega «Lectura obligatoria al retomar»: los documentos que cita la sección de inicio de `AGENTS.md`, con su tamaño y si se leen por secciones; solo los marcados como de consulta pueden quedar sin leer. `/kit-retomar` dice que el script no sustituye la lectura del punto 1, cita el fallo observado y exige que el informe empiece con «Leído:» y «No leído:» con el motivo; un documento obligatorio sin leer es un fallo. Comandos reinstalados para Claude Code. | `04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/estado_proyecto.py`, `pruebas/test_estado_proyecto.py`; comando `kit-retomar` |
+
+Probado: 97 pruebas de las herramientas de sesión (dos nuevas), 26 del instalador y el comprobador. La salida sobre el propio kit lista seis documentos. No observado: una sesión nueva con el comando ya reinstalado; si el nivel intermedio cumple ahora la lectura es lo que hay que medir (RK-21). Un proyecto cuya sección de inicio no cite archivos entre acentos graves no obtiene la lista.
+
 ## MK-138 — Un cierre repetido no duplica la historia ni la bitácora · 2026-11-03
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

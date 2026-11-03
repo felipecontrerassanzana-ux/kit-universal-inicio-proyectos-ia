@@ -15,6 +15,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Corregido
 
+- `/kit-retomar` exige leer los documentos de la sección de inicio y declarar «Leído» y «No leído»; `sesion.py retomar` los lista (MK-139) ([MK-139](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Repetir el cierre ya no duplica la historia ni la bitácora (MK-138) ([MK-138](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ## [3.11.0] - 2026-11-03

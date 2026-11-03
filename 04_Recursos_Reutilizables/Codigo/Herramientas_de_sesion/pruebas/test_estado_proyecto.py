@@ -324,5 +324,26 @@ class PruebasCierreEnCurso(Base):
         self.assertEqual(sorted(p.name for p in self.proyecto.rglob("*") if ".git" not in p.parts), antes)
 
 
+class PruebasLecturaDeInicio(Base):
+    def test_retomar_lista_lo_que_la_seccion_de_inicio_manda_leer(self) -> None:
+        self.proyecto_con_git()
+        self.escribir("AGENTS.md", ESTADO + "\n## Inicio de cada sesión\n\n- Leer `Documentos/MEMORIA_PERSISTENTE.md` y `ROADMAP.md`.\n- Ver `NO_EXISTE.md`.\n\n## Otra sección\n\n- No `OTRO.md`.\n")
+        self.escribir("ROADMAP.md", "x" * 25000)
+        lectura = ep.lectura_de_inicio(self.proyecto)
+        self.assertEqual(len(lectura), 2)
+        self.assertIn("`Documentos/MEMORIA_PERSISTENTE.md`", lectura[0])
+        self.assertIn("`ROADMAP.md`", lectura[1])
+        self.assertIn("por secciones", lectura[1])
+        informe = "\n".join(ep.informe_retomar(self.proyecto, self.registro, HOY))
+        self.assertIn("Lectura obligatoria al retomar", informe)
+        self.assertIn("«No leído»", informe)
+
+    def test_sin_agents_o_sin_seccion_de_inicio_no_hay_lista(self) -> None:
+        self.proyecto_con_git()
+        self.assertEqual(ep.lectura_de_inicio(self.proyecto), [])
+        (self.proyecto / "AGENTS.md").unlink()
+        self.assertEqual(ep.lectura_de_inicio(self.proyecto), [])
+
+
 if __name__ == "__main__":
     unittest.main()
