@@ -73,17 +73,13 @@ Explicar los factores que más pesan en el costo y el efecto de cambiar componen
 
 Al cerrar, conciliar el conjunto de entrega vigente y registrar las verificaciones realmente realizadas. Convertir las correcciones recurrentes en controles preventivos neutrales, evitando trasladar detalles del proyecto al kit.
 
-La continuidad de este módulo usa la MP única del proyecto según el [protocolo 04](../../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md): establecerla en primera persistencia autorizada, actualizar cambios materiales y comprobar recorrido afectado antes de transitar. No generar otra MP ni declarar continuidad comprobada solo por producir entregables.
-
 ## Conducción entre unidades
 
-Aplicar el [acuerdo común de continuidad](../README.md) en todas las transiciones pertinentes. Al entregar investigación, comparación o recomendación, indicar qué decisión permite y cuál es la siguiente comprobación pertinente; evaluación no habilita compra, contratación ni montaje. Comunicar el siguiente paso en la entrega, no solo guardarlo en archivos; proceder dentro del permiso vigente o pedir la decisión mínima antes de lo dependiente. No imponer todas las fases ni nuevas aprobaciones por rutina.
+Además de la [conducción común](../README.md#continuidad-entre-unidades-y-fases): Al entregar investigación, comparación o recomendación, indicar qué decisión permite y cuál es la siguiente comprobación pertinente; evaluación no habilita compra, contratación ni montaje.
 
 ## Organización documental del módulo
 
-Aplicar primero el [recorrido común de organización](../../01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md) y sus ejemplos por naturaleza: funciones, ubicaciones/nombres, estados/transiciones, publicación y revisión de crecimiento. Las rutas siguientes son candidatas y se integran en el esquema único existente, no habilitan otro expediente ni publicación.
-
-Antes de crear carpetas, aplicar la [estructura base e integración de módulos](../../01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md). Este árbol muestra ubicaciones candidatas dentro de un único proyecto, no otro expediente completo. Reutilizar rutas existentes mediante un mapa de equivalencias; crear solo espacios que recibirán resultados del trabajo autorizado.
+Rutas candidatas, que se integran en el esquema único del proyecto según «[Organización al combinar módulos](../README.md#organización-al-combinar-módulos)»; no son una instrucción de creación.
 
 ```text
 Documentos/
@@ -108,12 +104,10 @@ Entregables/                           informes y presupuestos aprobados
 
 La planilla fuente y una exportación final tienen funciones distintas. No mantener dos presupuestos editables independientes. Investigación y cotizaciones se conservan con fecha y tratamiento apropiado; la evaluación no crea por sí misma carpetas de instalación ni activa compras.
 
-Fuentes, memoria, decisiones, preguntas, roadmap y evidencias compartidas tienen una ubicación vigente por materia. No crear registros de gobierno por cada módulo. Un trabajo pequeño puede usar secciones en archivos existentes, conservando separación de estados y trazabilidad.
-
 ## Representaciones para comprender alternativas
 
 El orquestador evalúa si componentes, conexiones, operación o recuperación necesitan diagramas y propone su propósito y factibilidad según [diagramas y modelos](../../02_Metodos_Transversales/DIAGRAMAS_Y_MODELOS.md). Una comparación simple puede resolverse mediante tabla. Si se acuerdan diagramas, cubrir las diferencias relevantes entre alternativas y comprobar correspondencia con configuración, operación y cantidades presupuestadas. No exigirlos a toda evaluación ni ampliar el alcance automáticamente.
 
 ## Alcance y aceptación adaptados
 
-Aplicar el [acuerdo común de trabajo por módulo](../README.md). Una investigación acotada no exige presupuesto, plan de instalación ni pruebas reales. Acordar profundidad, alternativas y decisión que se necesita apoyar. Los árboles y tablas de resultados son orientativos: reutilizar ubicaciones y registros comunes, sin producir todo por defecto. Verificar el entregable acordado y declarar límites; si surge otra necesidad, revisar únicamente sus efectos dentro de la autorización vigente.
+Además del [acuerdo de trabajo por módulo](../README.md#acuerdo-de-trabajo-por-módulo): Una investigación acotada no exige presupuesto, plan de instalación ni pruebas reales. Acordar profundidad, alternativas y decisión que se necesita apoyar.

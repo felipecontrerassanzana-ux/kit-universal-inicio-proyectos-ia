@@ -13,17 +13,13 @@ Relacionar decisiones de agrupación, etiquetas y recorridos con necesidades/evi
 
 Complementar con investigación, análisis de fuentes, diagramas y contenidos de los métodos transversales. Elegir plataforma y funcionalidades después de definir necesidades, operación y límites. Este módulo no establece CMS, hosting, colores, áreas ni servicios de una organización.
 
-La continuidad de este módulo usa la MP única del proyecto según el [protocolo 04](../../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md): establecerla en primera persistencia autorizada, actualizar cambios materiales y comprobar recorrido afectado antes de transitar. No generar otra MP ni declarar continuidad comprobada solo por producir entregables.
-
 ## Conducción entre unidades
 
-Aplicar el [acuerdo común de continuidad](../README.md) en todas las transiciones pertinentes. Al entregar levantamiento, arquitectura o prototipo, explicar qué permite decidir y recomendar la siguiente unidad pertinente; no activar HTML, instalación o publicación sin alcance autorizado. Comunicar el siguiente paso en la entrega, no solo guardarlo en archivos; proceder dentro del permiso vigente o pedir la decisión mínima antes de lo dependiente. No imponer todas las fases ni nuevas aprobaciones por rutina.
+Además de la [conducción común](../README.md#continuidad-entre-unidades-y-fases): Al entregar levantamiento, arquitectura o prototipo, explicar qué permite decidir y recomendar la siguiente unidad pertinente; no activar HTML, instalación o publicación sin alcance autorizado.
 
 ## Organización documental del módulo
 
-Aplicar primero el [recorrido común de organización](../../01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md) y sus ejemplos por naturaleza: funciones, ubicaciones/nombres, estados/transiciones, publicación y revisión de crecimiento. Las rutas siguientes son candidatas y se integran en el esquema único existente, no habilitan otro expediente ni publicación.
-
-Antes de crear carpetas, aplicar la [estructura base e integración de módulos](../../01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md). Este árbol muestra ubicaciones candidatas dentro de un único proyecto, no otro expediente completo. Reutilizar rutas existentes mediante un mapa de equivalencias; crear solo espacios que recibirán resultados del trabajo autorizado.
+Rutas candidatas, que se integran en el esquema único del proyecto según «[Organización al combinar módulos](../README.md#organización-al-combinar-módulos)»; no son una instrucción de creación.
 
 ```text
 Documentos/
@@ -48,11 +44,9 @@ Entregables/                            briefs y propuestas aprobados
 
 No ubicar la maqueta auxiliar como producto de producción en `src/`. Si se autoriza desarrollo, definir `src/`, configuración y pruebas según la tecnología elegida. Los originales gráficos tienen ubicación única; los derivados usados por el prototipo deben indicar origen y versión.
 
-Fuentes, memoria, decisiones, preguntas, roadmap y evidencias compartidas tienen una ubicación vigente por materia. No crear registros de gobierno por cada módulo. Un trabajo pequeño puede usar secciones en archivos existentes, conservando separación de estados y trazabilidad.
-
 ## Alcance y aceptación adaptados
 
-Aplicar el [acuerdo común de trabajo por módulo](../README.md). Levantamiento, arquitectura, contenidos, prototipo y desarrollo son alcances distinguibles; seleccionar solo los necesarios. No activar diseño final, programación, formularios reales, servicios ni publicación por seleccionar este módulo. Los árboles y tablas de resultados son orientativos: reutilizar ubicaciones y registros comunes, sin producir todo por defecto. Verificar el entregable acordado y declarar límites; si surge otra necesidad, revisar únicamente sus efectos dentro de la autorización vigente.
+Además del [acuerdo de trabajo por módulo](../README.md#acuerdo-de-trabajo-por-módulo): Levantamiento, arquitectura, contenidos, prototipo y desarrollo son alcances distinguibles; seleccionar solo los necesarios. No activar diseño final, programación, formularios reales, servicios ni publicación por seleccionar este módulo.
 
 ## Correspondencia de maqueta y especificación
 

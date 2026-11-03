@@ -20,6 +20,7 @@ Responsable humano: [RESPONSABLE HUMANO DEL PROYECTO].
 - Leer el corte vigente de la memoria persistente y compararlo con los archivos reales antes de escribir.
 - Leer la línea de estado de este archivo. Si el proyecto está PAUSADO, no retomar: hacer solo la revisión o el ajuste que el responsable autorice expresamente.
 - Contrastar el encargo de hoy con planes y selecciones anteriores antes de reutilizarlos.
+- Identificar primero si se pide conversar, revisar o trabajar. Si no se conoce el propósito del proyecto, preguntar qué es, para quién y qué se quiere lograr primero, sin proponer estructura; una recepción va en solo lectura hasta presentar el diagnóstico.
 
 ## Fuentes de verdad
 

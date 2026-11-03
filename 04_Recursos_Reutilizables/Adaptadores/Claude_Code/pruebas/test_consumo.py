@@ -135,6 +135,23 @@ class PruebasConsumo(unittest.TestCase):
         self.assertEqual(filas[1][2], "kit-retomar")
         self.assertEqual(filas[1][7], "248000")
 
+    def test_actual_toma_la_sesion_mas_reciente_del_proyecto(self) -> None:
+        self.sesion([respuesta("a", 40_000)], nombre="vieja")
+        self.sesion([comando("kit-retomar"), respuesta("b", 48_000), respuesta("c", 200_000), comando("clear"),
+                     respuesta("d", 45_000), respuesta("e", 60_000)], nombre="nueva")
+        sesiones = cp.reunir(self.registros, CARPETA, [], None, None)
+        lineas = cp.informar_actual(sesiones, CARPETA, 150)
+        self.assertEqual(lineas[0], "CONSUMO: EN_RANGO")
+        self.assertIn("contexto ahora: 60k", lineas[2])
+        self.assertIn("máximo 200k", lineas[2])
+        self.assertIn("/kit-retomar", "\n".join(lineas))
+
+    def test_actual_larga_y_sin_datos(self) -> None:
+        self.sesion([respuesta("a", 40_000), respuesta("b", 300_000)])
+        sesiones = cp.reunir(self.registros, CARPETA, [], None, None)
+        self.assertEqual(cp.informar_actual(sesiones, CARPETA, 150)[0], "CONSUMO: LARGA")
+        self.assertEqual(cp.informar_actual(sesiones, "C:/otro", 150)[0], "CONSUMO: SIN_DATOS")
+
     def test_sin_carpeta_de_registros(self) -> None:
         with contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(cp.main(["--registros", str(self.registros / "no")]), 2)

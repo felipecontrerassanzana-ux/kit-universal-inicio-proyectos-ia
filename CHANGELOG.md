@@ -8,8 +8,13 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+## [3.11.0] - 2026-11-03
+
+Por qué MENOR: el bloque de reglas del componente 05 queda completo y sin secciones que lo repitan, y el arranque de un proyecto queda en un solo lugar, el iniciador, con una lectura más corta.
+
 ### Agregado
 
+- `leer_seccion.py`, que entrega solo la sección pedida de un documento; `comparar_reglas.py`, que al adoptar dice qué reglas del proyecto están al día con la plantilla breve y trae solo los cambios del kit entre versiones; y `consumo_por_proyecto.py --actual`, que mide la conversación en curso ([MK-135](Mantenimiento/REGISTRO_MEJORAS_KIT.md)) ([MK-135](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `sesion.py estado`, que reemplaza el estado vigente de la memoria y pasa el anterior a su historia sin que la IA la lea, y `sesion.py bloqueo`, que coloca la regla de escritura de la pausa ([MK-134](Mantenimiento/REGISTRO_MEJORAS_KIT.md)) ([MK-134](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `consumo_por_proyecto.py`, en el adaptador de Claude Code: tokens por proyecto, por sesión y por comando del kit, leídos de los registros de la aplicación; es el instrumento para medir un comando antes y después de cambiarlo ([MK-134](Mantenimiento/REGISTRO_MEJORAS_KIT.md)) ([MK-134](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `unidad.py`, herramienta del mantenimiento que registra una unidad de trabajo en todos sus lugares y publica una versión, comprobando el resultado y restaurando todo si algo queda mal ([MK-132](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
@@ -18,6 +23,9 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Cambiado
 
+- `/kit-adoptar`, `/kit-iniciar` y `/kit-recibir` leen por secciones y `/kit-adoptar` usa el comparador de reglas; `/kit-cierre` informa el consumo de la sesión ([MK-135](Mantenimiento/REGISTRO_MEJORAS_KIT.md)) ([MK-135](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- Un solo arranque: el iniciador 00 recibe lo que solo traía el prompt 01, que ahora remite a él, y una recepción nueva lee los componentes 02 a 06 y 08 y tres secciones del 07, sin el README; métodos, módulos y comandos remiten a su lugar único en vez de repetir reglas ([MK-135](Mantenimiento/REGISTRO_MEJORAS_KIT.md)) ([MK-135](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- El bloque de reglas del componente 05 queda completo: recibe las reglas que solo estaban en sus secciones previas, que salen, y una regla de primera respuesta que también entra a la plantilla breve ([MK-135](Mantenimiento/REGISTRO_MEJORAS_KIT.md)) ([MK-135](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `/kit-cierre`, `/kit-pausar` y `/kit-reactivar` escriben el estado y el bloqueo con esas órdenes; `/kit-adoptar` y `/kit-recibir` comprueban la carpeta con la primera línea del reconocimiento, que ahora dice si es la de un solo proyecto ([MK-134](Mantenimiento/REGISTRO_MEJORAS_KIT.md)) ([MK-134](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `/kit-retomar` ejecuta primero la lectura mecánica y avisa si el proyecto cambió de carpeta; `/kit-cierre` verifica el cierre con una herramienta en vez de a mano ([MK-131](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
@@ -25,6 +33,14 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 - `sesion.py retomar` y `cierre` buscan la memoria en la que nombra la línea de estado; antes solo reconocían `MEMORIA_PERSISTENTE.md` y no hallaban una con otro nombre ([MK-134](Mantenimiento/REGISTRO_MEJORAS_KIT.md)) ([MK-134](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - El índice de la historia del kit recoge las entradas de la sesión, que no estaban, y el comprobador de coherencia verifica ahora que cada entrada del tramo reciente tenga su línea; el CHANGELOG llama «PARCHE» al nivel de versión, como el kit ([MK-132](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Para adoptarla
+
+Un proyecto que ya sigue el kit puede sumar a su AGENTS.md la línea nueva de «Inicio de cada sesión» de la plantilla breve, sobre la primera respuesta; /kit-adoptar la propone con el comparador de reglas. Para recibir los comandos modificados, ejecuta de nuevo el instalador del kit o instalar.py.
+
+### Comprobación
+
+pruebas automáticas de todas las herramientas en verde con Python 3.14, comprobador de coherencia sin problemas y comandos reinstalados para Claude Code, Codex y OpenCode; la lectura más corta se midió por tamaño en disco, no en una sesión real
 
 ## [3.10.2] - 2026-11-03
 

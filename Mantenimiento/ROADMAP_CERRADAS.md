@@ -4,6 +4,10 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-86 | Hecho en MK-135, versión 3.11.0: las repeticiones literales salieron y el bloque del 05 quedó completo; el checklist 07 conserva su contenido y deja de leerse entero |
+| RK-82 | Hecho en MK-135: `comparar_reglas.py` con el extracto de los CHANGELOG entre versiones; las etiquetas de Git al publicar no se hicieron, porque el extracto ya resuelve la necesidad |
+| RK-81 | Hecho en MK-135: `leer_seccion.py` y comandos que citan secciones; la medición en una sesión real queda pendiente |
+| RK-80 | Hecho en MK-135: `consumo_por_proyecto.py --actual` y el paso 7 de `kit-cierre`; en Codex y OpenCode el instalador lo quita |
 | RK-79 | Hecho en MK-134: análisis del kit completo con mediciones reales de consumo y de repeticiones; el plan y sus candidatos quedaron como RK-80 a RK-85 y las repeticiones para la decisión de Felipe ([borrador](BORRADOR_EVALUACION_PROCESOS_MECANICOS.md#análisis-profundo-del-kit-rk-79-2026-11-03)) |
 | RK-76 | Hecho en MK-134: `sesion.py bloqueo --colocar` copia o fusiona la regla y comprueba el JSON; no la retira, porque eso es de la persona |
 | RK-78 | Aplicada en MK-132 el 2026-11-03 como `Mantenimiento/Herramientas/unidad.py` (`ids`, `registrar`, `publicar`, `indices`), sin compartirse con el kit. Queda sin medir cuántos tokens ahorra: se verá en la próxima unidad registrada con ella |

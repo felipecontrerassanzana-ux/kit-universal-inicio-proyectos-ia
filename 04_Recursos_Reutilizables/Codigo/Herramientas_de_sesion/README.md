@@ -1,6 +1,6 @@
 # Herramientas de sesión
 
-Recurso opcional. Hace en código lo mecánico del cierre de una sesión y del mantenimiento de los registros, para que la IA no gaste tokens en ello y no se equivoque. Tiene `sesion.py` (con las órdenes `bitacora`, `ubicacion`, `retomar`, `cierre`, `estado` y `bloqueo`) y `dividir_registro.py`; el [roadmap](../../../Mantenimiento/ROADMAP_KIT.md) (RK-68) anota las que siguen. El comando `/kit-cierre` la usa en su paso de bitácora.
+Recurso opcional. Hace en código lo mecánico del cierre de una sesión y del mantenimiento de los registros, para que la IA no gaste tokens en ello y no se equivoque. Tiene `sesion.py` (con las órdenes `bitacora`, `ubicacion`, `retomar`, `cierre`, `estado` y `bloqueo`), `leer_seccion.py` y `dividir_registro.py`; el [roadmap](../../../Mantenimiento/ROADMAP_KIT.md) (RK-68) anota las que siguen. El comando `/kit-cierre` la usa en su paso de bitácora.
 
 Requiere Python 3.9 o posterior, sin dependencias externas. Funciona en Windows, macOS y Linux.
 
@@ -69,6 +69,20 @@ Se niega, sin tocar nada, si el estado nuevo no empieza con su encabezado, si pa
 
 **`bloqueo`** dice si el proyecto tiene la regla de escritura de la pausa (`BLOQUEO: PUESTO` o `BLOQUEO: SIN_BLOQUEO`). Con `--colocar`, copia la regla de [`pausa.settings.json`](../../Adaptadores/Claude_Code/pausa.settings.json) como `.claude/settings.json` o la agrega a la lista `deny` del que exista, conservando todo lo demás, y comprueba que el JSON escrito sea el esperado. Un `.claude/settings.json` con JSON dañado no se toca. **No hay orden para retirarla**: la regla existe para que la IA no escriba durante la pausa, y la retira la persona al reactivar.
 
+## `leer_seccion.py`
+
+Entrega solo las secciones pedidas de un documento Markdown, por su encabezado, para no leerlo entero. Los comandos la usan donde necesitan una parte de un documento grande, como el perfil P-02 de los perfiles de aplicación.
+
+```text
+python leer_seccion.py ARCHIVO.md "título" ["otro título" ...]
+python leer_seccion.py ARCHIVO.md --listar
+```
+
+- El título se busca sin distinguir mayúsculas ni tildes: primero el encabezado que coincide entero, después el único que empieza con él y, por último, el único que lo contiene. Si hay más de uno o ninguno, no supone: sale con 2 y lista los encabezados.
+- La sección va desde su encabezado hasta el siguiente de igual o mayor nivel, con sus subsecciones. Los encabezados dentro de bloques de código no cuentan.
+- `--listar` muestra los encabezados con el peso de cada sección.
+- Solo lee.
+
 ## `dividir_registro.py`
 
 La regla 8 de [`AHORRO_DE_CONTEXTO.md`](../../Adaptadores/AHORRO_DE_CONTEXTO.md) hecha en código: un registro histórico que pasó de unos 60 KB queda como **índice** y su texto pasa a **tramos** de unos 40 KB, sin cambiar el texto de ninguna entrada.
@@ -93,7 +107,7 @@ Límites: reconoce enlaces en línea (`[texto](ruta)`), no los de referencia ni 
 python -I -m unittest discover -s pruebas
 ```
 
-`test_estado_proyecto.py` tiene veintidós casos sobre carpetas y repositorios temporales (los tres estados de ubicación y su registro, la identidad que sobrevive a nuevos commits, la raíz desde una subcarpeta, el registro dañado, que la ruta no se escribe en el proyecto, la lectura para retomar con pausa, discrepancias, commits por subir y documentos grandes, que no escribe nada, y los cierres completos e incompletos). `test_sesion.py` tiene doce casos sobre carpetas temporales: creación junto a la memoria y en la raíz, elección de la bitácora más cercana, agregar sin tocar lo anterior, saltos de línea CRLF, archivo sin salto final, texto en una línea con barras escapadas, texto vacío, archivo que no es una tabla, `--simular`, que la orden toma la hora del reloj y rechaza `--hora`, y carpeta inexistente. `test_dividir_registro.py` tiene diecinueve: nombres de tramo en los dos órdenes, entradas íntegras y una sola vez, índice con una línea por entrada, enlaces relativos y de ancla, bloques de código, saltos de línea CRLF, verificación fallida que deja el original intacto y borra lo creado, un tramo alterado que la verificación detecta, encabezados repetidos, límites de tamaño, carpeta, BOM e identificadores repetidos, `--simular` y enlaces entrantes (informar, ajustar y excluir). `test_escribir_estado.py` tiene dieciocho: cómo se ubica la memoria (por la línea de estado, con enlace Markdown y ruta con espacios, por nombre, sin confundirla con una plantilla), el estado con historia en archivo en los dos órdenes, en índice y tramo con los enlaces ajustados, en la misma memoria y sin historia previa, saltos CRLF, los rechazos sin tocar nada, `--simular`, una comprobación fallida que deja todo como estaba y la orden; y el bloqueo copiado, fusionado conservando lo que había, sin repetir la regla, con JSON dañado y por la orden.
+`test_estado_proyecto.py` tiene veintidós casos sobre carpetas y repositorios temporales (los tres estados de ubicación y su registro, la identidad que sobrevive a nuevos commits, la raíz desde una subcarpeta, el registro dañado, que la ruta no se escribe en el proyecto, la lectura para retomar con pausa, discrepancias, commits por subir y documentos grandes, que no escribe nada, y los cierres completos e incompletos). `test_sesion.py` tiene doce casos sobre carpetas temporales: creación junto a la memoria y en la raíz, elección de la bitácora más cercana, agregar sin tocar lo anterior, saltos de línea CRLF, archivo sin salto final, texto en una línea con barras escapadas, texto vacío, archivo que no es una tabla, `--simular`, que la orden toma la hora del reloj y rechaza `--hora`, y carpeta inexistente. `test_dividir_registro.py` tiene diecinueve: nombres de tramo en los dos órdenes, entradas íntegras y una sola vez, índice con una línea por entrada, enlaces relativos y de ancla, bloques de código, saltos de línea CRLF, verificación fallida que deja el original intacto y borra lo creado, un tramo alterado que la verificación detecta, encabezados repetidos, límites de tamaño, carpeta, BOM e identificadores repetidos, `--simular` y enlaces entrantes (informar, ajustar y excluir). `test_leer_seccion.py` tiene cinco: una sección con sus subsecciones y un bloque de código, la búsqueda sin tildes ni mayúsculas y por inicio, varias secciones, títulos ambiguos y ausentes, y la orden con `--listar`. `test_escribir_estado.py` tiene dieciocho: cómo se ubica la memoria (por la línea de estado, con enlace Markdown y ruta con espacios, por nombre, sin confundirla con una plantilla), el estado con historia en archivo en los dos órdenes, en índice y tramo con los enlaces ajustados, en la misma memoria y sin historia previa, saltos CRLF, los rechazos sin tocar nada, `--simular`, una comprobación fallida que deja todo como estaba y la orden; y el bloqueo copiado, fusionado conservando lo que había, sin repetir la regla, con JSON dañado y por la orden.
 
 El 2026-11-03 se simuló `estado` sobre el propio kit: halló su memoria por la línea de estado y su historia dividida en índice y tramo, y ajustó los enlaces del texto movido. `bloqueo` se ejecutó sobre el kit (`SIN_BLOQUEO`). No se han usado en un cierre ni en una pausa reales.
 
