@@ -12,6 +12,15 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 - Pestaña «Mover carpeta» en el instalador, que comprueba qué carpetas están en uso y mueve todo lo que hay dentro de una carpeta a otra con las rutas de los proyectos al día (MK-157, RK-102) ([MK-157](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
+### Cambiado
+
+- La mudanza de carpetas copia, verifica archivo por archivo (SHA-256) y deja el original intacto; borrarlo es un paso aparte y solo si no cambió, y todo queda en un registro por mudanza (MK-158, DK-044) ([MK-158](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Corregido
+
+- El recorrido de proyectos sin Git del reparador de rutas ya no entra en enlaces ni uniones (MK-158)
+- El borrado de árboles de la mudanza deja a las carpetas el permiso de entrar al quitar la protección de escritura; lo destapó Linux en el flujo de GitHub (MK-158) ([MK-158](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ## [3.13.1] - 2026-11-04
 
 Por qué PARCHE: Corrige el valor de una regla publicada horas antes: el umbral para dividir un registro histórico queda en unos 200 KB y no en 150, sin agregar obligaciones (DK-043).

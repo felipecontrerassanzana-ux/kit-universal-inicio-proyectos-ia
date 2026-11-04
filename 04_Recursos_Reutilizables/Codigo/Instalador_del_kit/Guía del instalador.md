@@ -39,7 +39,7 @@ Lo abres tú, con doble clic en `Instalador del kit.cmd`, que está en la carpet
 | Resumen | Ver qué quedó hecho, qué se omitió por estar ya hecho y qué falló, y guardarlo |
 | Guías | Consultar los documentos del kit con formato, buscar en todos y abrirlos en VS Code |
 | Mantenimiento | Cuidar lo instalado; se explica abajo |
-| Mover carpeta | Mover todo lo que hay dentro de una carpeta a otra, con las rutas de los proyectos al día; se explica abajo |
+| Mover carpeta | Llevar todo lo que hay dentro de una carpeta a otra copiando y verificando, con las rutas de los proyectos al día y el original intacto; se explica abajo |
 
 ## Qué pide tu confirmación
 
@@ -75,17 +75,23 @@ En Mantenimiento, lo que toca comandos se aplica a las aplicaciones instaladas y
 
 ## Mover una carpeta con los proyectos
 
-Sirve para subir, bajar o renombrar la carpeta que contiene tus proyectos, por ejemplo de `Documentos\Proyectos IA\ChatGPT` a `Documentos\Proyectos IA`. La hace el instalador, que es código y no una conversación con una IA: no depende de que haya una sesión abierta.
+Sirve para subir, bajar o renombrar la carpeta que contiene tus proyectos, por ejemplo de `Documentos\Proyectos IA\ChatGPT` a `Documentos\Proyectos IA`. La hace el instalador, que es código y no una conversación con una IA. **Copia, comprueba y deja el original intacto**: borrarlo es un paso aparte, que tú decides cuando hayas evaluado el resultado.
 
-1. En **Mover carpeta**, escribe o elige con Examinar la carpeta **Desde** (la que tiene los proyectos dentro) y la carpeta **Hasta** (a donde van). Se mueve todo lo que hay dentro de la primera.
-2. Pulsa **Comprobar**. No mueve nada. Te dice qué se movería, qué rutas escritas en los proyectos se reescribirían, qué proyectos tienen cambios sin guardar en Git y **qué carpetas están en uso**.
-3. Si dice que hay carpetas en uso, **cierra las ventanas de VS Code y de Claude Code** que las usen, y los programas que tengan alguna de esas carpetas abierta, y vuelve a pulsar Comprobar. Windows no deja mover una carpeta en uso: el instalador es un programa aparte, pero eso no cambia. Lo que hace es comprobarlo antes de tocar nada y negarse a empezar, para no dejar una mudanza a medias.
-4. Si hay proyectos con cambios sin guardar, lo mejor es guardarlos antes con un commit, para que la diferencia de la mudanza sea fácil de revisar. Si decides seguir igual, marca la casilla de aceptación.
-5. **Mover** se habilita solo cuando la comprobación salió bien con esas mismas carpetas. Te pide confirmar y mueve. Al terminar deja al día las rutas de los proyectos movidos y de los que ya estaban en el destino, el registro de ubicaciones y la ruta del kit de `.kit-universal`, el historial y la memoria automática de Claude Code (que se guardan por ruta) y los comandos instalados.
+1. En **Mover carpeta**, escribe o elige con Examinar la carpeta **Desde** (la que tiene los proyectos dentro) y la carpeta **Hasta** (a donde van). Se lleva todo lo que hay dentro de la primera, sin juzgar qué sirve: lo que haya que borrar o ignorar se decide después.
+2. Pulsa **Comprobar**. No copia nada. Te dice qué se copiaría y cuánto pesa, si hay espacio en el disco, qué rutas escritas en los proyectos se reescribirían, qué proyectos tienen cambios sin guardar en Git y **qué carpetas están en uso**.
+3. Si dice que hay carpetas en uso, **cierra las ventanas de VS Code y de Claude Code** que las usen, y los programas que tengan alguna de esas carpetas abierta, y vuelve a pulsar Comprobar. Si no se cierran, la copia podría quedar a medias porque sus archivos cambian, y no se podría borrar el original después. El instalador es un programa aparte, pero eso no cambia: Windows no deja tocar una carpeta en uso. Lo que hace es comprobarlo antes y negarse a empezar.
+4. Si hay proyectos con cambios sin guardar, lo mejor es guardarlos antes con un commit. Si decides seguir igual, marca la casilla de aceptación: se copian tal cual están.
+5. **Copiar y verificar** se habilita solo cuando la comprobación salió bien con esas mismas carpetas, y pide confirmar. Entonces:
+   - copia cada carpeta y archivo;
+   - comprueba que la copia es **idéntica al original, archivo por archivo**, con el tamaño, la fecha, los atributos y el SHA-256 del contenido de cada uno; una sola diferencia detiene todo, quita la copia y deja el original como estaba;
+   - reescribe las rutas absolutas **solo en la copia**, y vuelve a comprobar que lo único distinto sea lo reescrito, con el contenido exacto esperado;
+   - recién entonces deja al día el registro de ubicaciones y la ruta del kit de `.kit-universal`, copia el historial y la memoria de Claude Code (que se guardan por ruta) y reinstala los comandos.
+6. Todo queda en una carpeta de **registro** de esa mudanza, en `%LOCALAPPDATA%\KitUniversal\mudanzas\`: el informe con la hora de cada paso, la lista de cada archivo con su SHA-256, cada archivo reescrito y el resultado. Sirve para evaluar la mudanza después.
+7. Evalúa la copia: abre los proyectos en su ubicación nueva y comprueba que todo está. El original sigue donde estaba. Cuando estés conforme, pulsa **Borrar el original…**: antes vuelve a comprobar que el original no cambió desde la copia y que todo está en la ubicación nueva; si algo no coincide, no borra nada, y si coincide, el borrado es definitivo.
 
-Si el kit estaba dentro de lo que se movió, cierra el instalador y ábrelo desde la nueva ubicación. Para deshacer un renombrado, vuelve a usar la pestaña con las dos carpetas intercambiadas.
+Si el kit estaba dentro de lo que se copió, cierra el instalador y ábrelo desde la nueva ubicación. Los historiales de Claude Code de la ubicación antigua se dejan: puedes borrarlos tú cuando quieras.
 
-Lo que esta pestaña no toca y te avisa si hace falta: los archivos `~/.claude/CLAUDE.md` y `~/.claude.json` (permisos de confianza por carpeta), que se corrigen a mano, el acceso directo del escritorio, que se regenera con «Actualizar accesos.cmd», y las ventanas recientes de VS Code, que se vuelven a abrir.
+Lo que esta pestaña no copia ni compara: los permisos de acceso, los flujos de datos alternativos, la fecha de creación y los propietarios. Lo que no toca y te avisa si hace falta: los archivos `~/.claude/CLAUDE.md` y `~/.claude.json` (permisos de confianza por carpeta), que se corrigen a mano; el acceso directo del escritorio, que se regenera con «Actualizar accesos.cmd»; y las ventanas recientes de VS Code, que se vuelven a abrir.
 
 ## Qué no hace
 

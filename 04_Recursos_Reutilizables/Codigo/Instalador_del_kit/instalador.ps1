@@ -52,7 +52,7 @@ $controlesEsperados = @(
     "BtnInstalar", "BtnDiagnosticar", "ListaPasos", "BtnDetener", "TextoConsola", "TextoResumen", "BtnGuardarResumen",
     "ListaGuias", "VisorGuia", "TextoGuiaActual", "BtnAbrirGuia", "TxtBuscarGuia", "BtnBuscarGuia", "TextoResultados", "ListaResultados", "TextoAcuerdos", "TextoAvisos", "TextoAvisoMant", "BtnVersiones", "BtnReinstalar", "BtnRetirar", "BtnDesinstalar",
     "BtnVerCambios", "BtnActualizarKit", "BtnExportar", "BtnCarpetaKit", "BtnCarpetaComandos", "BtnCarpetaRegistros", "TextoRegistro", "TextoSalidaMant",
-    "TabMover", "TxtMoverDesde", "BtnMoverDesde", "TxtMoverHasta", "BtnMoverHasta", "ChkMoverForzar", "BtnMoverComprobar", "BtnMoverAplicar", "TextoEstadoMover", "TextoSalidaMover",
+    "TabMover", "TxtMoverDesde", "BtnMoverDesde", "TxtMoverHasta", "BtnMoverHasta", "ChkMoverForzar", "BtnMoverComprobar", "BtnMoverAplicar", "BtnMoverBorrar", "TextoUltimaMudanza", "TextoEstadoMover", "TextoSalidaMover",
     "ChkInstClaude", "ChkInstCodex", "ChkInstVscode", "TextoManual", "ChkAccesos", "TxtRaices", "TxtExcluir",
     "TextoAppClaude", "TextoAppCodex", "TextoAppOpencode", "TextoPython", "ChkPython", "TextoGit", "ChkGit", "ChkQuotepath", "TextoVscode", "TextoBloqueo",
     "PanelEquipo", "ExpAvisos", "EstadoClaude", "EstadoCodex", "EstadoOpencode", "ComandosEstadoClaude", "ComandosEstadoCodex", "ComandosEstadoOpencode",
@@ -86,6 +86,8 @@ $script:bloqueos = @()
 $script:appsMantenimiento = @()
 # La última comprobación de la mudanza que salió bien: Mover solo se habilita mientras las carpetas y la casilla sigan siendo esas.
 $script:moverComprobado = $null
+# La última mudanza completa cuyo original sigue sin borrar (se descubre leyendo la carpeta de registros de las mudanzas).
+$script:ultimaMudanza = $null
 $script:ultimoResumen = @()
 
 $coloresInsignia = @{
@@ -124,6 +126,28 @@ function Agregar-Consola {
 
 function Probar-EnCurso { return ($null -ne $script:ejecucion -and -not $script:ejecucion.Terminada) }
 
+function Buscar-UltimaMudanza {
+    # La mudanza más reciente que terminó COMPLETA y cuyo original no se ha borrado; la deja en $script:ultimaMudanza.
+    $script:ultimaMudanza = $null
+    $base = Join-Path $CarpetaDatos "mudanzas"
+    if (Test-Path -LiteralPath $base -PathType Container) {
+        foreach ($carpeta in @(Get-ChildItem -LiteralPath $base -Directory | Sort-Object Name -Descending)) {
+            $archivo = Join-Path $carpeta.FullName "resultado.json"
+            if (-not (Test-Path -LiteralPath $archivo -PathType Leaf)) { continue }
+            try { $datos = Get-Content -LiteralPath $archivo -Raw -Encoding UTF8 | ConvertFrom-Json } catch { continue }
+            if ($datos.estado -eq "COMPLETA" -and $datos.modo -eq "copiar" -and -not $datos.original_borrado) {
+                $script:ultimaMudanza = [PSCustomObject]@{ Carpeta = $carpeta.FullName; Antes = [string]$datos.antes; Despues = [string]$datos.despues; Inicio = [string]$datos.inicio }
+                break
+            }
+        }
+    }
+    if ($script:ultimaMudanza) {
+        $c.TextoUltimaMudanza.Text = ("Mudanza completa y verificada del {0}: el original sigue en {1}. Cuando lo haya evaluado, «Borrar el original» lo quita después de comprobar de nuevo que no cambió. Registro: {2}" -f $script:ultimaMudanza.Inicio.Replace("T", " "), $script:ultimaMudanza.Antes, $script:ultimaMudanza.Carpeta)
+    } else {
+        $c.TextoUltimaMudanza.Text = "No hay una mudanza completa con el original pendiente de borrar."
+    }
+}
+
 function Obtener-FirmaMudanza {
     return ("{0}|{1}|{2}" -f $c.TxtMoverDesde.Text.Trim(), $c.TxtMoverHasta.Text.Trim(), ($c.ChkMoverForzar.IsChecked -eq $true))
 }
@@ -144,6 +168,7 @@ function Actualizar-Controles {
     $hayCarpetas = ($c.TxtMoverDesde.Text.Trim().Length -gt 0) -and ($c.TxtMoverHasta.Text.Trim().Length -gt 0)
     $c.BtnMoverComprobar.IsEnabled = (-not $enCurso) -and $hayCarpetas
     $c.BtnMoverAplicar.IsEnabled = (-not $enCurso) -and $hayCarpetas -and (Probar-MudanzaComprobada)
+    $c.BtnMoverBorrar.IsEnabled = (-not $enCurso) -and ($null -ne $script:ultimaMudanza)
     foreach ($control in @($c.TxtMoverDesde, $c.TxtMoverHasta, $c.BtnMoverDesde, $c.BtnMoverHasta, $c.ChkMoverForzar)) { $control.IsEnabled = -not $enCurso }
     foreach ($casilla in $casillas.Values) { $casilla.IsEnabled = -not $enCurso }
     $c.CmbServicio.IsEnabled = -not $enCurso
@@ -417,9 +442,13 @@ function Terminar-Mudanza {
             $script:moverComprobado = $null
             $c.TextoEstadoMover.Text = "No está listo. Lea el resultado: lo más probable es una carpeta en uso (cierre VS Code y Claude Code) o proyectos con cambios sin guardar."
         }
+    } elseif ($script:ejecucion.Tipo -eq "mover-borrar") {
+        $c.TextoEstadoMover.Text = if ($correcta) { "El original se borró después de comprobar que no había cambiado. Lo copiado quedó en la ubicación nueva." } else { "El original NO se borró (o no del todo). Lea el resultado: dice por qué. Nada de lo copiado se perdió." }
+        Buscar-UltimaMudanza
     } else {
         $script:moverComprobado = $null
-        $c.TextoEstadoMover.Text = if ($correcta) { "Mudanza terminada. Si el kit estaba dentro de lo movido, cierre este instalador y ábralo desde la ubicación nueva." } else { "La mudanza no terminó bien. Lea el resultado; nada se mueve a medias si una carpeta estaba en uso." }
+        $c.TextoEstadoMover.Text = if ($correcta) { "Mudanza completa y verificada: todo se copió y se comprobó archivo por archivo. El original sigue donde estaba; bórrelo con «Borrar el original» cuando lo haya evaluado. Si el kit estaba dentro de lo movido, cierre este instalador y ábralo desde la ubicación nueva." } else { "La mudanza NO terminó bien. Lea el resultado y el registro: el original no se tocó." }
+        Buscar-UltimaMudanza
     }
     Escribir-Estado ("Mudanza de carpetas: {0}." -f $Resumen.resultado)
 }
@@ -436,6 +465,16 @@ function Iniciar-Mudanza {
     Iniciar-Motor -Tipo $(if ($Aplicar) { "mover-aplicar" } else { "mover-comprobar" }) -Plan $plan -Carpeta $carpeta
     $script:ejecucion.FirmaMudanza = $firma
     $script:ejecucion.ListoParaMover = $false
+}
+
+function Iniciar-BorradoOriginal {
+    $plan = Nuevo-PlanMantenimiento -Accion "mover-borrar" -CarpetaPasos (Join-Path $aqui "pasos") -KitRaiz $kit -CarpetaDatos $CarpetaDatos -MoverRegistro $script:ultimaMudanza.Carpeta
+    $carpeta = Join-Path $CarpetaDatos ("ejecuciones\{0}-mover-borrar" -f (Get-Date -Format "yyyyMMdd-HHmmss"))
+    $c.TextoSalidaMover.Text = ""
+    $c.TextoEstadoMover.Text = "Comprobando y borrando el original…"
+    Agregar-Consola "=== Mudanza de carpetas (borrar el original) ==="
+    Escribir-Estado "Borrando el original de la mudanza."
+    Iniciar-Motor -Tipo "mover-borrar" -Plan $plan -Carpeta $carpeta
 }
 
 function Elegir-Carpeta {
@@ -493,7 +532,11 @@ $c.ChkMoverForzar.Add_Click({ Actualizar-Controles })
 $c.BtnMoverComprobar.Add_Click({ Iniciar-Mudanza -Aplicar $false })
 $c.BtnMoverAplicar.Add_Click({
     if (-not (Probar-MudanzaComprobada)) { $c.TextoEstadoMover.Text = "Las carpetas cambiaron desde la comprobación: vuelva a pulsar Comprobar."; Actualizar-Controles; return }
-    if (Confirmar-Accion ("Se moverá todo lo que hay en`r`n{0}`r`na`r`n{1}`r`ny se reescribirán las rutas de los proyectos, el registro del kit, la memoria de Claude Code y los comandos instalados.`r`n`r`n¿Continuar?" -f $c.TxtMoverDesde.Text.Trim(), $c.TxtMoverHasta.Text.Trim())) { Iniciar-Mudanza -Aplicar $true }
+    if (Confirmar-Accion ("Se copiará todo lo que hay en`r`n{0}`r`na`r`n{1}`r`nse comprobará la copia archivo por archivo y se reescribirán las rutas de las copias, el registro del kit, la memoria de Claude Code y los comandos instalados. El original no se toca.`r`n`r`n¿Continuar?" -f $c.TxtMoverDesde.Text.Trim(), $c.TxtMoverHasta.Text.Trim())) { Iniciar-Mudanza -Aplicar $true }
+})
+$c.BtnMoverBorrar.Add_Click({
+    if (-not $script:ultimaMudanza) { Buscar-UltimaMudanza; Actualizar-Controles; return }
+    if (Confirmar-Accion ("Se va a BORRAR el original:`r`n{0}`r`n`r`nAntes se vuelve a comprobar que no cambió desde la copia y que todo está en`r`n{1}`r`ny, si algo no coincide, no se borra nada. Si coincide, el borrado es definitivo.`r`n`r`n¿Borrar el original?" -f $script:ultimaMudanza.Antes, $script:ultimaMudanza.Despues)) { Iniciar-BorradoOriginal }
 })
 $c.BtnVerCambios.Add_Click({ Iniciar-Mantenimiento -Accion "ver-cambios" })
 $c.BtnActualizarKit.Add_Click({
@@ -654,7 +697,7 @@ function Aplicar-BarraOscura {
     catch { Write-Verbose "Barra de título sin cambiar: $($_.Exception.Message)" }
 }
 $ventana.Add_SourceInitialized({ Aplicar-BarraOscura -Ventana $ventana })
-$ventana.Add_Loaded({ Mostrar-Registro; Iniciar-Diagnostico })
+$ventana.Add_Loaded({ Mostrar-Registro; Buscar-UltimaMudanza; Iniciar-Diagnostico })
 $ventana.Add_Closing({
     $evento = $args[1]
     # El diagnóstico y las consultas de mantenimiento solo leen: cerrar mientras corren no deja nada a medias.
