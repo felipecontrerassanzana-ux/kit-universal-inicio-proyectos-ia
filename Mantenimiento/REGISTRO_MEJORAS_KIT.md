@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-160 — la mudanza de carpetas reescribe la ruta del kit de `~/.claude/CLAUDE.md` y las claves de proyecto de `~/.claude.json` · 2026-11-04 · RK-106
 - MK-159 — la mudanza de carpetas copia aunque la carpeta de origen esté en uso, deja al día los archivos de ayuda del escritorio y la ventana dice si está lista · 2026-11-04 · RK-104
 - MK-158 — la mudanza de carpetas copia, verifica archivo por archivo y deja el original intacto; borrar el original es un paso aparte (DK-044) · 2026-11-04 · RK-102
 - MK-157 — pestaña «Mover carpeta» en el instalador y comprobación de carpetas en uso en mover_carpeta.py · 2026-11-04 · RK-102

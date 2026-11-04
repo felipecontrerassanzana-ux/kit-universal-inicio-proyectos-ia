@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-160 — la mudanza de carpetas reescribe la ruta del kit de `~/.claude/CLAUDE.md` y las claves de proyecto de `~/.claude.json` · 2026-11-04 · RK-106
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| En la primera mudanza real (C-34) la herramienta solo avisó de que `~/.claude/CLAUDE.md` y `~/.claude.json` seguían con la ruta vieja: la línea 39 de `CLAUDE.md` la corrigió Felipe a mano y quedaron dos claves de proyecto sin actualizar en `.claude.json`, que guarda los permisos y la confianza por carpeta | DK-044: la mudanza lleva todo lo que depende de la ruta y registra qué hizo; la herramienta no debe dejar trabajo manual que pueda hacer con respaldo | La herramienta trataba esos dos archivos como «solo se informa» porque Claude Code reescribe `.claude.json` mientras corre y una escritura ciega podía perder cambios o dejar el archivo inválido | `reescribir_equipo_de_claude`: reescribe la ruta del kit en `CLAUDE.md`, con respaldo en `equipo/claude/` del registro, y renombra en `.claude.json` solo las claves de `projects` que estaban bajo la carpeta movida (conserva la unidad en minúscula y las barras, no pisa una clave de destino que ya exista, valida que el resultado sea un JSON con los mismos proyectos, escribe de forma atómica y, si el archivo cambió desde que se leyó, no lo escribe y avisa). Lo que quede sin reescribir se sigue informando. Funciona en el modo copiar y en el de mover, y la simulación lo cuenta sin escribir | `Codigo/Mover_proyecto/mover_carpeta.py`, `mudanza_verificada.py`, su README y `Guía del instalador.md`; pruebas `test_mudanza_verificada.py` (5 nuevas) y `test_mover_carpeta.py` (una cambiada) |
+
+Por el pedido de Felipe del 2026-11-04 («continúa con las 3»). Comprobado: 100 pruebas de Python de la herramienta (cinco nuevas: reescritura con respaldo y unidad en minúscula, clave de destino que ya existe, archivo que cambia en medio, archivo ilegible y simulación sin escribir); `probar-mover.ps1` en Windows PowerShell 5.1 y en PowerShell 7 (9 de 9); `comprobar_kit.py` sin problemas; y una simulación sobre el `~/.claude.json` real de Felipe, que contó las dos claves viejas sin escribir. No se aplicó al `~/.claude.json` real, porque Claude Code lo reescribe mientras corre; sus dos claves viejas no tienen permisos y no hacen daño.
+
 ## MK-159 — la mudanza de carpetas copia aunque la carpeta de origen esté en uso, deja al día los archivos de ayuda del escritorio y la ventana dice si está lista · 2026-11-04 · RK-104
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

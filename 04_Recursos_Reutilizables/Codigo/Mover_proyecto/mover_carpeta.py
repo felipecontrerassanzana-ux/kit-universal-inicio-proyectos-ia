@@ -43,8 +43,9 @@ la copia y que todo está en el destino, y solo entonces borra; los historiales 
 
 Lo que no se copia ni se compara: los permisos de acceso (ACL), los flujos de datos alternativos, la fecha de creación y los propietarios.
 Reescribe, con respaldo, las rutas de `Actualizar accesos.cmd` y `Horas por proyecto.cmd` de la carpeta `Proyectos IA` del escritorio.
-Lo que solo informa, sin tocarlo: si `~/.claude/CLAUDE.md` o `~/.claude.json` mencionan la ruta antigua, y los accesos directos (.lnk)
-y las ventanas recientes de VS Code. Sale con 0 si terminó, con 1 si la mudanza falló o quedó incompleta y con 2 si no pudo empezar.
+Reescribe también, con respaldo, la ruta del kit de `~/.claude/CLAUDE.md` y las claves de proyecto de `~/.claude.json` (permisos y
+confianza por carpeta; si Claude Code lo cambia mientras tanto, no lo escribe y avisa). Lo que solo informa, sin tocarlo: lo que de
+esos archivos quedara sin reescribir, los accesos directos (.lnk) y las ventanas recientes de VS Code. Sale con 0 si terminó, con 1 si la mudanza falló o quedó incompleta y con 2 si no pudo empezar.
 """
 
 from __future__ import annotations
@@ -391,10 +392,93 @@ def reescribir_accesos(home: Path, antes: str, despues: str, aplicar: bool, modo
     return (["Archivos de ayuda del escritorio (con respaldo del original en el registro):"] + informe) if informe else []
 
 
-def lo_que_solo_se_informa(home: Path, antes: str) -> list[str]:
+def escribir_atomico(ruta: Path, datos: bytes) -> None:
+    temporal = ruta.with_name(ruta.name + ".kit-nuevo")
+    temporal.write_bytes(datos)
+    os.replace(temporal, ruta)
+
+
+def reescribir_equipo_de_claude(home: Path, antes: str, despues: str, aplicar: bool, respaldo: Path) -> list[str]:
+    """Reescribe, con respaldo, la ruta del kit de `~/.claude/CLAUDE.md` y las claves de proyecto de `~/.claude.json`.
+
+    `.claude.json` lo reescribe Claude Code mientras corre: se cambian solo las claves de `projects` que estaban bajo la carpeta
+    movida y, si el archivo cambió mientras tanto, no se escribe y se avisa. Una clave cuyo destino ya existe no se pisa.
+    """
+    informe: list[str] = []
+    claude_md = home / ".claude" / "CLAUDE.md"
+    texto = mp.leer_texto(claude_md) if claude_md.is_file() else None
+    if texto is not None:
+        nuevo, total = texto, 0
+        for patron, reemplazo, _ in mp.transformaciones(antes, despues):
+            nuevo, n = patron.subn(lambda _m, r=reemplazo: r, nuevo)
+            total += n
+        if total:
+            informe.append(f"- ~/.claude/CLAUDE.md: {total} rutas reescritas.")
+            if aplicar:
+                respaldo.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(claude_md, respaldo / "CLAUDE.md")
+                escribir_atomico(claude_md, nuevo.encode("utf-8"))
+    claude_json = home / ".claude.json"
+    if claude_json.is_file():
+        informe += _reescribir_claude_json(claude_json, antes, despues, aplicar, respaldo)
+    return (["Archivos de Claude Code en este equipo (con respaldo del original):"] + informe) if informe else informe
+
+
+def _reescribir_claude_json(claude_json: Path, antes: str, despues: str, aplicar: bool, respaldo: Path) -> list[str]:
+    bruto = claude_json.read_bytes()
+    estado = claude_json.stat()
+    try:
+        texto_json = bruto.decode("utf-8")
+        proyectos = json.loads(texto_json)["projects"]
+        if not isinstance(proyectos, dict):
+            return []
+    except (ValueError, KeyError, UnicodeDecodeError):
+        return []
+    informe: list[str] = []
+    nuevo_json, renombradas, choques, sin_ubicar = texto_json, 0, [], []
+    for clave_vieja in list(proyectos):
+        destino = reubicar(clave_vieja, antes, despues)
+        if not destino:
+            continue
+        destino = con_el_estilo_de(clave_vieja, destino)
+        if clave_vieja[1:2] == ":" and clave_vieja[0].islower():
+            destino = destino[0].lower() + destino[1:]
+        if destino in proyectos:
+            choques.append(clave_vieja)
+            continue
+        for ascii_ in (False, True):
+            viejo_token, nuevo_token = json.dumps(clave_vieja, ensure_ascii=ascii_), json.dumps(destino, ensure_ascii=ascii_)
+            if nuevo_json.count(viejo_token + ":") == 1:
+                nuevo_json = nuevo_json.replace(viejo_token + ":", nuevo_token + ":")
+                renombradas += 1
+                break
+        else:
+            sin_ubicar.append(clave_vieja)
+    if renombradas or choques or sin_ubicar:
+        informe.append(f"- ~/.claude.json: {renombradas} claves de proyecto pasan a la ruta nueva" + (" (permisos y confianza por carpeta)." if renombradas else "."))
+        informe += [f"  Ya existía la clave de destino y no se pisó: {c}" for c in choques]
+        informe += [f"  No se pudo ubicar la clave en el texto; se corrige a mano: {c}" for c in sin_ubicar]
+    if aplicar and renombradas:
+        try:
+            valido = len(json.loads(nuevo_json)["projects"]) == len(proyectos)
+        except (ValueError, KeyError):
+            valido = False
+        actual = claude_json.stat()
+        if not valido:
+            informe.append("  El resultado no era un JSON válido o perdía proyectos: no se escribió nada en ~/.claude.json.")
+        elif (actual.st_mtime_ns, actual.st_size) != (estado.st_mtime_ns, estado.st_size):
+            informe.append("  ~/.claude.json cambió mientras se reescribía (¿Claude Code abierto?): no se escribió; repetir con Claude Code cerrado.")
+        else:
+            respaldo.mkdir(parents=True, exist_ok=True)
+            (respaldo / ".claude.json").write_bytes(bruto)
+            escribir_atomico(claude_json, nuevo_json.encode("utf-8"))
+    return informe
+
+
+def lo_que_solo_se_informa(home: Path, antes: str, omitir_equipo: bool = False) -> list[str]:
     patron = re.compile("|".join(re.escape(f) for f in dict.fromkeys(mp.variantes(os.path.normpath(antes)))), re.IGNORECASE)
     informe = ["Lo que esta herramienta solo informa y no toca:"]
-    for relativo in ARCHIVOS_DEL_EQUIPO:
+    for relativo in (() if omitir_equipo else ARCHIVOS_DEL_EQUIPO):
         ruta = home / relativo
         if ruta.is_file():
             try:
@@ -402,7 +486,7 @@ def lo_que_solo_se_informa(home: Path, antes: str) -> list[str]:
             except OSError:
                 continue
             if n:
-                informe.append(f"- ~/{relativo} menciona la ruta antigua {n} veces: se corrige a mano (en `.claude.json` van los permisos y la confianza por carpeta).")
+                informe.append(f"- ~/{relativo} sigue mencionando la ruta antigua {n} veces tras reescribirlo: se corrige a mano.")
     informe.append("- Accesos directos (.lnk) del escritorio: ejecutar `Actualizar accesos.cmd` en la carpeta `Proyectos IA` del escritorio, si se usa. "
                    "Esta herramienta ya reescribe las rutas de ese archivo y de `Horas por proyecto.cmd`; si están en otra carpeta, se corrigen a mano.")
     informe.append("- Ventanas recientes de VS Code: se vuelve a abrir cada carpeta.")
@@ -466,13 +550,14 @@ def ejecutar(antes: str, despues: str, aplicar: bool, forzar: bool, vecinos: boo
     informe += kit_informe
     respaldo_escritorio = home / ".kit-universal" / "respaldos" / datetime.now().strftime("%Y%m%d-%H%M%S") / "escritorio"
     informe += reescribir_accesos(home, antes, despues, aplicar, plan.modo, respaldo_escritorio)
+    informe += reescribir_equipo_de_claude(home, antes, despues, aplicar, respaldo_escritorio.parent / "claude")
     informe += mover_historial_de_claude(home, antes, despues, aplicar)
     if kit_nuevo:
         if aplicar and reinstalar:
             informe += reinstalador(kit_nuevo)
         else:
             informe.append(f"Comandos del kit: se reinstalarían con `instalar.py --kit {kit_nuevo}`" + ("." if not aplicar else " (omitido por --no-reinstalar)."))
-    informe += lo_que_solo_se_informa(home, antes)
+    informe += lo_que_solo_se_informa(home, antes, omitir_equipo=not aplicar)
     if comprobar_uso and not aplicar:
         motivos = (["hay carpetas en uso"] if bloqueados and modo == "mover" else []) + (["hay proyectos con cambios sin guardar y no se pidió --forzar"] if plan.sucios and not forzar else []) \
             + (["no hay espacio en el disco para la copia"] if sin_espacio else [])
