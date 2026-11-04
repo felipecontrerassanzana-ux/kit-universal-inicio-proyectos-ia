@@ -43,6 +43,8 @@ import sys
 from pathlib import Path
 from urllib.parse import quote
 
+import enlaces_relativos as er
+
 EXCLUIDAS = {".git", "node_modules", ".venv", "venv", "__pycache__"}
 SUFIJOS = {".md", ".txt", ".json", ".yml", ".yaml", ".toml", ".ini", ".cfg", ".env", ".csv", ".py", ".ps1", ".psm1", ".psd1",
            ".cmd", ".bat", ".sh", ".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx", ".html", ".css", ".xml", ".code-workspace",
@@ -167,8 +169,12 @@ def ambiguas_de(antes: str, pares: list[tuple[str, str]] | None = None) -> re.Pa
     return re.compile(r"(?:" + formas + r")(?= \w)", re.IGNORECASE)
 
 
-def planear(raiz: Path, antes: str, despues: str, incluir_historicas: bool, pares: list[tuple[str, str]] | None = None) -> Plan:
+def planear(raiz: Path, antes: str, despues: str, incluir_historicas: bool, pares: list[tuple[str, str]] | None = None,
+            donde: str = "fija") -> Plan:
+    """Lo que hay que reescribir en `raiz`. `donde`: «antes» si sus archivos siguen en su ubicación vieja, «despues» si ya están
+    en la nueva, «fija» si no se mueven (un proyecto vecino): de eso depende cómo se recalculan los enlaces relativos."""
     plan = Plan()
+    pares_efectivos = pares or [(antes, despues)]
     reglas = reglas_de(antes, despues, pares)
     dudosa = ambiguas_de(antes, pares)
     for ruta in archivos_del_proyecto(raiz):
@@ -190,6 +196,11 @@ def planear(raiz: Path, antes: str, despues: str, incluir_historicas: bool, pare
             if n:
                 total += n
                 formas_del_archivo[nombre] = n
+        nuevo, enlaces = er.reescribir(nuevo, *er.ubicaciones(ruta, donde, pares_efectivos), pares_efectivos,
+                                       ruta.suffix.lower() in er.SUFIJOS_CON_RUTAS_SUELTAS)
+        if enlaces:
+            total += len(enlaces)
+            formas_del_archivo["enlace relativo"] = len(enlaces)
         dudas = len(dudosa.findall(texto))
         if dudas:
             plan.ambiguas[ruta] = dudas
@@ -276,7 +287,8 @@ def ejecutar(antes: str, despues: str, hacer_mover: bool, aplicar: bool, incluir
         raise ErrorDeUso(f"no existe ninguna de las dos carpetas ({antes}, {despues}); use --proyecto")
     if aplicar and not forzar and (git(raiz, "status", "--porcelain") or "").strip():
         raise ErrorDeUso("el proyecto tiene cambios sin guardar en Git; guárdelos antes (o use --forzar)")
-    plan = planear(raiz, antes, despues, incluir_historicas)
+    donde = "despues" if er.clave(str(raiz)).startswith(er.clave(despues)) else "antes" if er.clave(str(raiz)).startswith(er.clave(antes)) else "fija"
+    plan = planear(raiz, antes, despues, incluir_historicas, None, donde)
     informe = [("Simulación: no se escribió nada. " if not aplicar else "") + f"Proyecto revisado: {raiz}"]
     total = sum(n for _, n in plan.cambios.values())
     informe.append(f"{total} apariciones de la ruta antigua en {len(plan.cambios)} archivos"

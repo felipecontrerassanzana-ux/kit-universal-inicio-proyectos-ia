@@ -8,6 +8,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+### Corregido
+
+- La mudanza de carpetas recalcula los enlaces relativos que rompe y no se da por completa con restos de la ruta antigua; orden `restos_de_ruta.py` para auditar o reparar una mudanza ya hecha ([MK-168](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ## [3.15.0] - 2026-11-04
 
 Por qué MENOR: Con un registro histórico dividido, si lo encontrado no basta se abre el tramo que falta o se dice qué no se leyó (MK-165, RK-63), cambio de una regla del núcleo; con él salen la lectura comprobada en recibir y revisar (MK-163), el aviso de versiones del verificador (MK-164) y el registro de proyectos para probar (MK-166).

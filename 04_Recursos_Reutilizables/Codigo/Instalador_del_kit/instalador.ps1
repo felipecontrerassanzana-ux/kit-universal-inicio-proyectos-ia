@@ -480,7 +480,7 @@ function Terminar-Mudanza {
         Buscar-UltimaMudanza
     } else {
         $script:moverComprobado = $null
-        $c.TextoEstadoMover.Text = if ($correcta) { "Mudanza completa y verificada: todo se copió y se comprobó archivo por archivo. El original sigue donde estaba; bórrelo con «Borrar el original» cuando lo haya evaluado. Si el kit estaba dentro de lo movido, cierre este instalador y ábralo desde la ubicación nueva." } else { "La mudanza NO terminó bien. Lea el resultado y el registro: el original no se tocó." }
+        $c.TextoEstadoMover.Text = if ($correcta) { "Mudanza completa y verificada: todo se copió y se comprobó archivo por archivo. El original sigue donde estaba; bórrelo con «Borrar el original» cuando lo haya evaluado. Si el kit estaba dentro de lo movido, cierre este instalador y ábralo desde la ubicación nueva." } else { "La mudanza NO terminó bien. Lea el resultado y el registro. Si dice INCOMPLETA, la copia está hecha y verificada, pero quedan referencias a la ruta antigua sin resolver (están en restos.json, en el registro): corríjalas y compruébelas con restos_de_ruta.py; hasta entonces «Borrar el original» sigue desactivado. En ningún caso se tocó el original." }
         Buscar-UltimaMudanza
     }
     if ($script:ejecucion.Tipo -eq "mover-comprobar") {

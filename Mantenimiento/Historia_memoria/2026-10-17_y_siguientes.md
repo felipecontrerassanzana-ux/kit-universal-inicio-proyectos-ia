@@ -2,6 +2,12 @@
 
 Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). La entrada más reciente va primero.
 
+## 2026-11-04 · Mudanza de carpetas: enlaces relativos y barrido final de restos (MK-168)
+
+Al retomar se halló que la mudanza de ChatGPT a Proyectos IA dejó enlaces relativos rotos en Migración IA. Felipe pidió que el mantenedor lo resolviera por código y se anticipara a los fallos, no que se fueran hallando de a uno. Se invirtió el criterio: en vez de listar formas de la ruta, se busca todo lo que apunta a la ruta antigua y se clasifica. Dos defectos propios aparecieron al probar: confundir la ruta nueva con la antigua cuando una contiene a la otra, y dar por sano un enlace que aún llegaba al original en modo copiar. La auditoría real dio primero 1315 hallazgos con falsos positivos y 124 después de corregirlos.
+
+Estado que dejó de ser vigente: La mudanza solo reescribía rutas absolutas y se daba por completa sin comprobar lo que quedaba apuntando a la ruta antigua.
+
 ## 2026-11-04 · Publicada la 3.15.0: regla del registro dividido, aviso de versiones, registro de proyectos para probar
 
 Este apartado se reemplaza en cada cambio y no pasa de unos 4 KB. Lo fechado está en la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md), que no se reescribe.

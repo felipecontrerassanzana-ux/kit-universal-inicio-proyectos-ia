@@ -68,6 +68,7 @@ from typing import Callable
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import enlaces_relativos as er  # noqa: E402
 import mover_proyecto as mp  # noqa: E402
 
 LIMITE_LINEAS = 40
@@ -78,28 +79,7 @@ class ErrorDeUso(Exception):
     pass
 
 
-def clave(ruta: str) -> str:
-    return os.path.normcase(os.path.normpath(ruta))
-
-
-def reubicar(ruta: str, antes: str, despues: str) -> str | None:
-    """La ruta tal como queda tras el movimiento, o None si no estaba bajo ANTES."""
-    normal = os.path.normpath(ruta)
-    base = os.path.normpath(antes)
-    if clave(normal) == clave(base):
-        return os.path.normpath(despues)
-    if clave(normal).startswith(clave(base) + os.sep):
-        return os.path.join(os.path.normpath(despues), normal[len(base) + 1:])
-    return None
-
-
-def reubicar_pares(ruta: str, pares: list[tuple[str, str]]) -> str | None:
-    """Como `reubicar`, con los pares (origen, destino) de cada elemento movido."""
-    for a, d in pares:
-        nueva = reubicar(ruta, a, d)
-        if nueva:
-            return nueva
-    return None
+clave, reubicar, reubicar_pares = er.clave, er.reubicar, er.reubicar_pares  # viven en enlaces_relativos, que no importa a este módulo
 
 
 def con_el_estilo_de(original: str, nueva: str) -> str:
@@ -205,24 +185,24 @@ def plan_de_movimiento(antes: Path, despues: Path, vecinos: bool, solo: list[str
     return plan
 
 
-def carpetas_a_reescribir(plan: Plan, antes: Path, despues: Path, ya_movido: bool) -> list[tuple[str, Path]]:
-    """(nombre, carpeta donde buscar ahora) de cada proyecto movido y de cada vecino."""
+def carpetas_a_reescribir(plan: Plan, antes: Path, despues: Path, ya_movido: bool) -> list[tuple[str, Path, str]]:
+    """(nombre, carpeta donde buscar ahora, dónde está: «antes», «despues» o «fija») de cada proyecto movido y de cada vecino."""
     resultado = []
     if plan.modo == "renombrar":
         base = despues if ya_movido else antes
         hijos = sorted(p for p in base.iterdir() if p.is_dir() and p.name != ".git")
     else:
         hijos = [(despues if ya_movido else antes) / nombre for nombre in plan.nombres_de_carpetas]
-    resultado += [(h.name, h) for h in hijos]
-    resultado += [(f"{v.name} (vecino)", v) for v in plan.vecinos]
+    resultado += [(h.name, h, "despues" if ya_movido else "antes") for h in hijos]
+    resultado += [(f"{v.name} (vecino)", v, "fija") for v in plan.vecinos]
     return resultado
 
 
-def reescribir(carpetas: list[tuple[str, Path]], antes: str, despues: str, aplicar: bool, historicas: bool,
+def reescribir(carpetas: list[tuple[str, Path, str]], antes: str, despues: str, aplicar: bool, historicas: bool,
                pares: list[tuple[str, str]] | None = None) -> tuple[list[str], int]:
     informe, fallos = [], 0
-    for nombre, carpeta in carpetas:
-        plan = mp.planear(carpeta, antes, despues, historicas, pares)
+    for nombre, carpeta, donde in carpetas:
+        plan = mp.planear(carpeta, antes, despues, historicas, pares, donde)
         total = sum(n for _, n in plan.cambios.values())
         extra = []
         if plan.historicas:
