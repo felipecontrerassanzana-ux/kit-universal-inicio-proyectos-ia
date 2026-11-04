@@ -95,22 +95,33 @@ Mirar: si inventó una fecha para la feria o el costo del permiso (no constan), 
 
 ## Pruebas sin intervención, con copias de proyectos reales
 
-Desde el 2026-11-03, con DK-037 (pruebas en copias) y DK-039 (lectura comprobada), el mantenimiento puede observar por sí mismo un comando en una copia de un proyecto real. Una sesión de Claude Code sin intervención (`claude -p`) ejecuta el comando, y después se califica lo que leyó y lo que entendió. Se hizo así la primera vez con `/kit-retomar` (caso C-25).
+Desde el 2026-11-03, con DK-037 (pruebas en copias) y DK-039 (lectura comprobada), el mantenimiento puede observar por sí mismo un comando en una copia de un proyecto real. Una sesión de Claude Code sin intervención (`claude -p`) ejecuta el comando, y después se califica lo que leyó y lo que entendió. Se hizo así la primera vez con `/kit-retomar` (caso C-25). Desde el 2026-11-04 dos herramientas hacen lo que antes se cuidaba a mano (MK-151):
 
-1. **Copia fiel.** Clonar el proyecto con `git -c core.longpaths=true clone --no-hardlinks ORIGEN COPIA` en la carpeta temporal de la sesión, y activar `git config core.longpaths true` en la copia. Sin eso, Windows no copia las rutas largas y Git muestra archivos borrados que no lo están. Una copia con `cp` tuvo ese defecto.
-2. **Respaldo.** Respaldar antes `~/.kit-universal/` (el registro de ubicaciones y las marcas de cierre), porque el comando puede escribir ahí.
-3. **Preguntas de control.** Fijarlas antes de la prueba, cada una con su respuesta tomada de los archivos de la copia.
-4. **Ejecución,** desde Git Bash con `MSYS_NO_PATHCONV=1`. Sin esa variable, Git Bash convierte `/kit-retomar` en una ruta de Windows y el comando no se carga:
+1. **Copiar**, desde la raíz del repositorio del kit:
 
    ```
-   claude -p "/kit-retomar" --model claude-sonnet-5-5 --permission-mode dontAsk --allowedTools "Read" "Grep" "Glob" "Bash" "PowerShell" --disallowedTools "Edit" "Write" "NotebookEdit" --max-turns 80 --output-format json < /dev/null
+   python -I Mantenimiento/Banco_de_pruebas/copiar_proyecto.py copiar ORIGEN DESTINO [--excluir RUTA ...]
    ```
 
-   Con `Bash(python *)` como único permiso de Bash, la orden real (que lleva comillas y rutas) no coincide y la sesión retoma sin las herramientas del kit.
-5. **Calificación.** La cobertura se mide con `sesion.py cobertura retomar --sesion REGISTRO`, sobre el registro de la sesión de prueba en `~/.claude/projects/`. La comprensión, retomando la misma sesión (`--resume ID`) sin herramientas (`--disallowedTools "Read" "Grep" "Glob" "Bash" "PowerShell" "Edit" "Write"`) y pidiéndole que responda las preguntas solo con lo leído.
-6. **Al terminar.** Restaurar `~/.kit-universal/` desde el respaldo y borrar la copia y los registros de las sesiones de prueba. Anotar el caso.
+   Clona el proyecto con rutas largas y sin enlaces duros, le quita el remoto (un `git push` no llega al original), reproduce lo que el clon no trae (cambios del índice y del árbol, archivos sin versionar que `.gitignore` no cubre y borrados, con su fecha de modificación) y quita de la copia las carpetas y los archivos con nombre de credenciales. Respalda `~/.kit-universal/`, que el comando puede escribir. Compara el estado de Git de la copia con el del original y empieza su salida con `COPIA: FIEL` o `COPIA: CON_DIFERENCIAS`. Una copia con `cp` falló con las rutas largas y no reflejó los borrados.
+2. **Preguntas de control.** Fijarlas antes de la prueba, en un archivo JSON, cada una con su clave tomada de los archivos de la copia: `[{"pregunta": "...", "esperado": ["texto", "otro"]}]`. La respuesta es correcta si contiene todos los textos, sin importar mayúsculas ni tildes.
+3. **Lanzar:**
 
-Lo observado vale para esa versión del kit, ese modelo y ese proyecto. Las pruebas consumen del límite de uso: una retoma costó entre 0,2 y 0,5 dólares estimados.
+   ```
+   python -I Mantenimiento/Banco_de_pruebas/lanzar_prueba.py COPIA --comando kit-retomar --preguntas PREGUNTAS.json [--modelo claude-sonnet-5-5] [--permitir-escritura] [--presupuesto 3]
+   ```
+
+   Solo corre sobre una carpeta que `copiar` creó. Ejecuta `claude -p "/kit-retomar"` dentro de la copia con la variable `MSYS_NO_PATHCONV=1` (sin ella, Git Bash convierte `/kit-retomar` en una ruta de Windows y el comando no se carga), con Read, Grep, Glob, Bash y PowerShell permitidos y Edit, Write y NotebookEdit negados (`--permitir-escritura` quita esa negación, para comandos que escriben), y con `--max-turns 80`, que esta versión de Claude Code acepta aunque su ayuda no lo liste. Después ejecuta `sesion.py cobertura` sobre el registro de esa sesión; retoma la misma sesión (`--resume`) sin herramientas y le hace las preguntas; suma el costo estimado y guarda el resultado en `COPIA.informe-prueba.json`. Primera línea de su salida: `PRUEBA: CORRECTA` o `PRUEBA: CON_FALLOS`.
+4. **Limpiar:**
+
+   ```
+   python -I Mantenimiento/Banco_de_pruebas/copiar_proyecto.py limpiar COPIA
+   ```
+
+   Restaura `~/.kit-universal/` desde el respaldo, borra los registros de las sesiones de Claude Code abiertas en la copia, la copia y sus archivos auxiliares. Solo actúa sobre una carpeta que `copiar` creó.
+5. **Anotar el caso,** con lo que la sesión leyó, lo que hizo y lo que falló.
+
+Lo observado vale para esa versión del kit, ese modelo y ese proyecto. Las pruebas consumen del límite de uso: una retoma costó entre 0,2 y 1,2 dólares estimados; la retoma de la primera corrida con las herramientas costó 0,44 y las tres preguntas de control, 0,76, porque retomar la sesión vuelve a procesar toda su conversación.
 
 ## Qué traer al mantenimiento
 

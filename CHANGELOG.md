@@ -10,6 +10,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Agregado
 
+- Herramientas del banco de pruebas para copiar un proyecto con fidelidad y lanzar una prueba sin intervención, con su limpieza (MK-151) ([MK-151](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - El verificador de proyecto avisa de carpetas y archivos con nombre de credenciales que Git versiona o no ignora, y `sesion.py retomar` dice hace cuántos días hay cambios sin guardar (MK-150) ([MK-150](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ### Cambiado

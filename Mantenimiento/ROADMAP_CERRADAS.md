@@ -4,6 +4,8 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-93 | Hecho en MK-151: `lanzar_prueba.py` |
+| RK-92 | Hecho en MK-151: `copiar_proyecto.py copiar` y `limpiar` |
 | RK-91 | Hecho en MK-150: la retoma dice hace cuántos días es el cambio sin guardar más antiguo |
 | RK-90 | Hecho en MK-150: comprobación `credenciales` del verificador de proyecto, como AVISO |
 | RK-13 | Observado en C-29: el bloqueo de la pausa rechazó una edición en una copia de Web Tu Punto de Inicio, aunque la línea de comandos permitía editar |
