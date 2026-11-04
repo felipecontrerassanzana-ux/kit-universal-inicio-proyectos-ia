@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -206,8 +207,16 @@ class PruebasLaOrdenSueltaSobreUnaMudanzaYaHecha(BaseArbol):
     def test_cuando_la_ruta_nueva_contiene_a_la_antigua_no_cuenta_la_nueva_como_resto(self) -> None:
         patron_antiguo = rr.patron_de_la_ruta([(str(self.raiz), str(self.raiz / "Proyectos"))])
         patron_nuevo = rr.patron_de_la_ruta([(str(self.raiz), str(self.raiz / "Proyectos"))], True)
-        self.assertTrue(rr.menciona_la_antigua(f"en {self.raiz}\\Otro", patron_antiguo, patron_nuevo))
-        self.assertFalse(rr.menciona_la_antigua(f"en {self.raiz}\\Proyectos\\Kit", patron_antiguo, patron_nuevo))
+        s = os.sep
+        self.assertTrue(rr.menciona_la_antigua(f"en {self.raiz}{s}Otro", patron_antiguo, patron_nuevo))
+        self.assertFalse(rr.menciona_la_antigua(f"en {self.raiz}{s}Proyectos{s}Kit", patron_antiguo, patron_nuevo))
+
+    def test_cuando_la_ruta_nueva_es_la_madre_de_la_antigua_la_antigua_si_cuenta(self) -> None:
+        s = os.sep
+        pares = [(str(self.contenedora), str(self.raiz))]  # el caso real: ChatGPT sube a Proyectos IA
+        antigua, nueva = rr.patron_de_la_ruta(pares), rr.patron_de_la_ruta(pares, True)
+        self.assertTrue(rr.menciona_la_antigua(f"en {self.contenedora}{s}Kit nuevo", antigua, nueva))
+        self.assertFalse(rr.menciona_la_antigua(f"en {self.raiz}{s}Kit", antigua, nueva))
 
 
 if __name__ == "__main__":
