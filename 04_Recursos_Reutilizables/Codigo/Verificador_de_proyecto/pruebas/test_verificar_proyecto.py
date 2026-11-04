@@ -112,7 +112,7 @@ class PruebasVerificador(unittest.TestCase):
 
     def test_estado_vigente_demasiado_grande(self) -> None:
         escribir(self.raiz, "Documentos/MEMORIA_PERSISTENTE.md",
-                 "## Estado vigente\n\n" + "linea\n" * 1000 + "\n## Historia\n\nAntes.\n")
+                 "## Estado vigente\n\n" + "linea\n" * 2000 + "\n## Historia\n\nAntes.\n")
         self.assertEqual(categorias(vp.verificar(self.raiz)), ["AVISO:memoria"])
 
     def test_estado_vigente_grande_pero_historia_fuera_del_apartado(self) -> None:

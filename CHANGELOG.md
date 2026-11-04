@@ -8,9 +8,25 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+## [3.16.0] - 2026-11-04
+
+Por qué MENOR: El tope del estado vigente de la memoria sube de unos 4 KB a unos 8 KB y el reemplazo avisa de lo que sale sin lugar en otro documento (MK-169, DK-046), cambio de una regla del núcleo; con él salen la mudanza que recalcula los enlaces relativos y no se da por completa con restos de la ruta antigua (MK-168).
+
+### Cambiado
+
+- El tope del estado vigente de la memoria sube de unos 4 KB a unos 8 KB, y `sesion.py estado` avisa de los identificadores y las marcas de pendiente que salen del estado sin tener lugar en otro documento (DK-046) ([MK-169](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ### Corregido
 
 - La mudanza de carpetas recalcula los enlaces relativos que rompe y no se da por completa con restos de la ruta antigua; orden `restos_de_ruta.py` para auditar o reparar una mudanza ya hecha ([MK-168](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Para adoptarla
+
+Los proyectos que ya siguen el kit no necesitan cambiar nada. Para recibir los comandos modificados, ejecuta de nuevo el instalador del kit (pestaña Mantenimiento, «Reinstalar los comandos») o `instalar.py`.
+
+### Comprobación
+
+137 pruebas de las herramientas de sesión, 56 del verificador de proyecto y 141 del módulo de mudanza; comprobar_kit.py sin problemas; probar-mover.ps1 11 de 11 en PowerShell 7 y en Windows PowerShell 5.1; CI en verde en Ubuntu y Windows.
 
 ## [3.15.0] - 2026-11-04
 

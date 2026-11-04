@@ -4,6 +4,7 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-114 | Hecho en MK-169 (versión 3.16.0): el tope del estado vigente es de 8 KB en las herramientas de sesión y en el verificador, y `sesion.py estado` avisa de los identificadores y marcas de pendiente que salen sin lugar en otro documento. Falta verlo en un cierre real con un estado grande |
 | RK-63 | Hecho en MK-165, por decisión de Felipe: la regla 8, el bloque 05 y la plantilla 11 piden abrir el tramo que falta o decir qué no se leyó; marcar sustituciones en el índice queda opcional. Falta verla seguida por una IA con un registro dividido |
 | RK-94 | Hecho en parte en MK-164: el verificador compara la versión declarada en la raíz con la de la memoria. Quedan en RK-108 los identificadores de decisión, las fechas de corte y las cifras |
 | RK-100 | Hecho en MK-163: `cobertura recibir` y `cobertura revisar` con el mínimo de arrancar en el proyecto; `/kit-redactar` y `/kit-informe` quedan sin cobertura por código, a propósito; falta verlo en una recepción y una revisión reales (RK-107) |

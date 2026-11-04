@@ -25,7 +25,7 @@ estado     pone en la memoria el estado vigente que la IA redactó en NUEVO.md y
            anterior, sin cambiar su texto, a la historia de la memoria con la fecha de hoy:
            al principio del tramo más reciente y del índice si la historia está dividida,
            en su orden si es un archivo, o en la sección «Historia» si va en la misma memoria.
-           Rechaza un estado de más de unos 4 KB. Comprueba lo escrito y, si algo no
+           Rechaza un estado de más de unos 8 KB. Comprueba lo escrito y, si algo no
            coincide, deja los archivos como estaban. Ver escribir_estado.py.
 bloqueo    dice si el proyecto tiene la regla de escritura de la pausa; con --colocar la copia
            como .claude/settings.json o la fusiona en el existente, conservando lo que tenga.
@@ -169,7 +169,7 @@ def main(argumentos: list[str] | None = None) -> int:
     e.add_argument("nuevo", type=Path, help="archivo con el estado vigente nuevo, encabezado incluido")
     e.add_argument("--titulo", help="título de la entrada de historia (por defecto, «Estado vigente anterior (fecha)»)")
     e.add_argument("--historia", type=Path, help="archivo de historia, si no es el que la memoria enlaza")
-    e.add_argument("--forzar", action="store_true", help="aceptar un estado de más de unos 4 KB")
+    e.add_argument("--forzar", action="store_true", help="aceptar un estado de más de unos 8 KB")
     k = sub.add_parser("bloqueo", help="dice si está el bloqueo de escritura de la pausa y, con --colocar, lo coloca")
     k.add_argument("--colocar", action="store_true", help="copiar o fusionar la regla en .claude/settings.json")
     for o in (e, k):

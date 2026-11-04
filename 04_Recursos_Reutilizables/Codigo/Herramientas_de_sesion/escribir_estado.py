@@ -26,8 +26,64 @@ ENLACE_MD = re.compile(r"\]\(<?([^()<>]+?\.md)>?(?:#[^)]*)?\)")
 REGLA_DE_PAUSA = Path(__file__).resolve().parents[2] / "Adaptadores" / "Claude_Code" / "pausa.settings.json"
 
 
+IDENTIFICADOR = re.compile(r"\b[A-Z]{1,6}-\d{1,4}\b")
+MARCA_DE_PENDIENTE = re.compile(r"\[(?:PREVISTO|INCOMPLETO|INFERIDO|vence \d{4}-\d{2}-\d{2})\]")
+EXCLUIDAS = {".git", "node_modules", ".venv", "venv", "__pycache__"}
+TOPE_DOCUMENTO_BUSCADO = 2 * 1024 * 1024
+LIMITE_LISTADO = 12
+
+
 class ErrorDeEscritura(Exception):
     pass
+
+
+def lo_que_sale(raiz: Path, memoria: Path, anterior: str, nuevo: str) -> list[str]:
+    """Avisos sobre lo que sale del estado vigente al reemplazarlo, para que nada pendiente quede sin lugar.
+
+    Un identificador (RK-30, DK-046, C-34…) que estaba en el estado anterior y ya no está en el nuevo, y que no aparece en
+    ningún otro documento del proyecto (sin contar la memoria, su historia ni la bitácora, que solo dicen qué pasó), se
+    avisa: si era un pendiente, se pierde de vista. Lo mismo para las líneas con una marca de pendiente (`[PREVISTO]`,
+    `[INCOMPLETO]`, `[INFERIDO]`, `[vence …]`) cuyo comienzo ya no figura. Son avisos: no impiden escribir.
+    """
+    salen = sorted(set(IDENTIFICADOR.findall(anterior)) - set(IDENTIFICADOR.findall(nuevo)))
+    sin_lugar = set(salen)
+    if sin_lugar:
+        memoria = memoria.resolve()
+        for carpeta, subcarpetas, nombres in os.walk(raiz):
+            subcarpetas[:] = [d for d in subcarpetas if d not in EXCLUIDAS and "histor" not in d.lower()]
+            for nombre in nombres:
+                ruta = Path(carpeta) / nombre
+                minuscula = nombre.lower()
+                if (not minuscula.endswith(".md") or ruta.resolve() == memoria or "histor" in minuscula
+                        or "bitacora" in minuscula or "bitácora" in minuscula):
+                    continue
+                try:
+                    if ruta.stat().st_size > TOPE_DOCUMENTO_BUSCADO:
+                        continue
+                    sin_lugar -= set(IDENTIFICADOR.findall(ruta.read_text(encoding="utf-8", errors="ignore")))
+                except OSError:
+                    continue
+                if not sin_lugar:
+                    break
+            if not sin_lugar:
+                break
+    pendientes = []
+    for linea in anterior.split("\n"):
+        if MARCA_DE_PENDIENTE.search(linea):
+            comienzo = linea.lstrip("- ").strip()[:50]
+            if comienzo and comienzo not in nuevo:
+                pendientes.append(comienzo)
+    avisos = []
+    if sin_lugar:
+        avisos.append("Aviso: salen del estado vigente y no están en ningún otro documento del proyecto: " + ", ".join(sorted(sin_lugar)[:LIMITE_LISTADO])
+                      + (f" (+{len(sin_lugar) - LIMITE_LISTADO} más)" if len(sin_lugar) > LIMITE_LISTADO else "")
+                      + ". Si alguno es un pendiente o una decisión, anótelo en el roadmap, los casos o las decisiones antes de seguir.")
+    if pendientes:
+        avisos.append("Aviso: líneas con marca de pendiente del estado anterior que ya no figuran: "
+                      + "; ".join(f"«{c}…»" for c in pendientes[:LIMITE_LISTADO]) + ". Confirme que ya se hicieron o vuelva a ponerlas.")
+    if not avisos:
+        avisos.append(f"Lo que sale del estado vigente ({len(salen)} identificadores) tiene lugar en otros documentos, y no se perdió ninguna marca de pendiente.")
+    return avisos
 
 
 def leer_con_saltos(ruta: Path) -> tuple[str, str]:
@@ -239,6 +295,7 @@ def reemplazar_estado(raiz: Path, nuevo: Path, titulo: str | None, hoy: date, hi
     destino = ubicar_historia(memoria, texto, historia)
     cambios: list[tuple[Path, str, str]] = []  # (archivo, texto nuevo, salto)
     informe = [f"Memoria: `{memoria.relative_to(raiz).as_posix()}`: estado vigente reemplazado ({ep.kb(tamano)})."]
+    informe += lo_que_sale(raiz, memoria, anterior, nuevo_texto)
     if destino is None and any(ep.ENCABEZADO.match(l) and ep.ENCABEZADO.match(l).group(2).lower().startswith("historia")
                                for l in memoria_nueva.split("\n")):
         entrada = entrada_para(memoria.parent, encabezado_de_entrada(memoria_nueva.replace("\n### ", "\n## "), hoy, titulo))

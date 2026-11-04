@@ -291,7 +291,7 @@ class PruebasCierre(Base):
         self.assertIn("falta: hay 1 cambios sin guardar en Git", ep.informe_cierre(self.proyecto, HOY)[0])
 
     def test_estado_vigente_demasiado_grande(self) -> None:
-        self.proyecto_con_git(memoria("2026-11-03", "linea\n" * 1000))
+        self.proyecto_con_git(memoria("2026-11-03", "linea\n" * 2000))
         lineas, completo = ep.informe_cierre(self.proyecto, HOY)
         self.assertFalse(completo)
         self.assertTrue(any("debería caber" in l for l in lineas))
@@ -380,7 +380,7 @@ class PruebasCierreEnCurso(Base):
         self.assertIn("falta: el estado vigente de la memoria no lleva la fecha de hoy", informe)
 
     def test_sin_cambios_no_exige_la_fecha_y_el_tamano_previo_es_aviso(self) -> None:
-        self.proyecto_con_git(memoria("2026-11-01", extra="x" * 5000))
+        self.proyecto_con_git(memoria("2026-11-01", extra="x" * 9000))
         lineas, completo = ep.informe_cierre(self.proyecto, HOY)
         self.assertFalse(completo)
         lineas, completo = ep.informe_cierre(self.proyecto, HOY, sin_cambios=True)
