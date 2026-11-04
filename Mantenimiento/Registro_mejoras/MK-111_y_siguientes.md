@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-152 — el lanzador de pruebas pasa argumentos al comando y permite escribir de verdad; caso C-33 con los cuatro comandos que faltaban · 2026-11-04 · RK-99
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| `lanzar_prueba.py` (MK-151) no podía probar `/kit-informe` ni `/kit-redactar`, que reciben un encargo como argumento, y su opción `--permitir-escritura` solo quitaba la negación de Edit y Write sin agregarlos a los permitidos, de modo que en modo `dontAsk` una sesión no habría podido escribir. Además `/kit-informe`, `/kit-redactar`, `/kit-recibir` y `/kit-revisar` seguían sin observar | DK-037: las pruebas de los comandos se hacen en copias; DK-038: toda verificación posible se hace antes de informar | Sin argumentos y sin permiso real de escritura, el lanzador solo servía para comandos de lectura; los cuatro comandos que faltaban no tenían ninguna observación | `lanzar_prueba.py` suma `--argumentos` (el texto que sigue al comando) y, con `--permitir-escritura`, agrega Edit y Write a los permitidos; el informe de la prueba guarda los argumentos. `copiar_proyecto.py` acorta la lista de lo quitado en su resumen y deja la completa en la marca. Se observaron `/kit-recibir`, `/kit-revisar`, `/kit-redactar` y `/kit-informe` con Opus sobre copias de cuatro proyectos (caso C-33). El README del banco describe las dos opciones | `Banco_de_pruebas/lanzar_prueba.py`, `Banco_de_pruebas/copiar_proyecto.py`, sus pruebas, `Banco_de_pruebas/README.md` y `CASOS_DE_TRASPASO.md` |
+
+Por el pedido de Felipe del 2026-11-04 de observar los cuatro comandos y buscar posibles problemas. Comprobado: pruebas automáticas del banco (35) en verde; las cuatro pruebas reales, con 10 de 10 preguntas de control y el registro de cada sesión leído herramienta por herramienta; cifras del README y del informe contrastadas con las fuentes; los originales sin cambios y `~/.kit-universal/` restaurado. Costo estimado de las cuatro: 12,15 dólares. No comprobado: `/kit-informe` con PDF, los commits que proponen estos comandos, el modo Manual ni otros modelos; las observaciones del caso (recomendaciones con la voz de quien firma en el informe, falta de cobertura por código) quedan como mejoras propuestas, sin cambiar los comandos
+
 ## MK-151 — herramientas del banco de pruebas para copiar un proyecto con fidelidad y lanzar una prueba sin intervención · 2026-11-04 · RK-92
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

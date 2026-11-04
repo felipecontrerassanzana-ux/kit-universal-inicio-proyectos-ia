@@ -108,10 +108,10 @@ Desde el 2026-11-03, con DK-037 (pruebas en copias) y DK-039 (lectura comprobada
 3. **Lanzar:**
 
    ```
-   python -I Mantenimiento/Banco_de_pruebas/lanzar_prueba.py COPIA --comando kit-retomar --preguntas PREGUNTAS.json [--modelo claude-sonnet-5-5] [--permitir-escritura] [--presupuesto 3]
+   python -I Mantenimiento/Banco_de_pruebas/lanzar_prueba.py COPIA --comando kit-retomar --preguntas PREGUNTAS.json [--argumentos TEXTO] [--modelo claude-sonnet-5-5] [--permitir-escritura] [--presupuesto 3]
    ```
 
-   Solo corre sobre una carpeta que `copiar` creó. Ejecuta `claude -p "/kit-retomar"` dentro de la copia con la variable `MSYS_NO_PATHCONV=1` (sin ella, Git Bash convierte `/kit-retomar` en una ruta de Windows y el comando no se carga), con Read, Grep, Glob, Bash y PowerShell permitidos y Edit, Write y NotebookEdit negados (`--permitir-escritura` quita esa negación, para comandos que escriben), y con `--max-turns 80`, que esta versión de Claude Code acepta aunque su ayuda no lo liste. Después ejecuta `sesion.py cobertura` sobre el registro de esa sesión; retoma la misma sesión (`--resume`) sin herramientas y le hace las preguntas; suma el costo estimado y guarda el resultado en `COPIA.informe-prueba.json`. Primera línea de su salida: `PRUEBA: CORRECTA` o `PRUEBA: CON_FALLOS`.
+   Solo corre sobre una carpeta que `copiar` creó. Ejecuta `claude -p "/kit-retomar"` dentro de la copia con la variable `MSYS_NO_PATHCONV=1` (sin ella, Git Bash convierte `/kit-retomar` en una ruta de Windows y el comando no se carga), con Read, Grep, Glob, Bash y PowerShell permitidos y Edit, Write y NotebookEdit negados (`--permitir-escritura` los agrega a los permitidos, para comandos que escriben: en modo `dontAsk` lo que no está permitido se niega), y con `--max-turns 80`, que esta versión de Claude Code acepta aunque su ayuda no lo liste. Después ejecuta `sesion.py cobertura` sobre el registro de esa sesión; retoma la misma sesión (`--resume`) sin herramientas y le hace las preguntas; suma el costo estimado y guarda el resultado en `COPIA.informe-prueba.json`. `--argumentos` es el texto que sigue al comando, como en `/kit-informe DESTINATARIO Y PROPÓSITO`; los comandos que preguntan (`/kit-informe`, `/kit-redactar`) necesitan el encargo completo ahí, porque en `claude -p` no hay nadie que responda. La cobertura por código existe solo para retomar, adoptar e iniciar; con los demás comandos se califica leyendo el registro de la sesión, en `~/.claude/projects/`, herramienta por herramienta, además de las preguntas de control. Primera línea de su salida: `PRUEBA: CORRECTA` o `PRUEBA: CON_FALLOS`.
 4. **Limpiar:**
 
    ```
@@ -121,7 +121,7 @@ Desde el 2026-11-03, con DK-037 (pruebas en copias) y DK-039 (lectura comprobada
    Restaura `~/.kit-universal/` desde el respaldo, borra los registros de las sesiones de Claude Code abiertas en la copia, la copia y sus archivos auxiliares. Solo actúa sobre una carpeta que `copiar` creó.
 5. **Anotar el caso,** con lo que la sesión leyó, lo que hizo y lo que falló.
 
-Lo observado vale para esa versión del kit, ese modelo y ese proyecto. Las pruebas consumen del límite de uso: una retoma costó entre 0,2 y 1,2 dólares estimados; la retoma de la primera corrida con las herramientas costó 0,44 y las tres preguntas de control, 0,76, porque retomar la sesión vuelve a procesar toda su conversación.
+Lo observado vale para esa versión del kit, ese modelo y ese proyecto. Las pruebas consumen del límite de uso: una retoma costó entre 0,2 y 1,2 dólares estimados, y los cuatro comandos de nivel más capaz, entre 2,3 y 4,3 (caso C-33); la retoma de la primera corrida con las herramientas costó 0,44 y las tres preguntas de control, 0,76, porque retomar la sesión vuelve a procesar toda su conversación.
 
 ## Qué traer al mantenimiento
 

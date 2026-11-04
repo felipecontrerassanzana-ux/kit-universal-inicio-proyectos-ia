@@ -80,7 +80,13 @@ class PruebasCalificar(unittest.TestCase):
         self.assertEqual(lectura[:3], ["claude", "-p", "/kit-retomar"])
         self.assertIn("Edit,Write,NotebookEdit", lectura)
         self.assertIn("dontAsk", lectura)
-        self.assertNotIn("--disallowedTools", lp.orden_de_lectura(["claude"], "kit-cierre", "m", True, 80, 3.0))
+        escribe = lp.orden_de_lectura(["claude"], "kit-cierre", "m", True, 80, 3.0)
+        self.assertNotIn("--disallowedTools", escribe)
+        permitidas = escribe[escribe.index("--allowedTools") + 1]
+        self.assertTrue("Edit" in permitidas and "Write" in permitidas)  # en dontAsk, sin permitirlas se negarían
+        self.assertNotIn("Write", lectura[lectura.index("--allowedTools") + 1])
+        con_texto = lp.orden_de_lectura(["claude"], "kit-informe", "m", True, 80, 3.0, "para la gerencia")
+        self.assertEqual(con_texto[2], "/kit-informe para la gerencia")
         preguntas = lp.orden_de_preguntas(["claude"], "abc", "texto", "m", 3.0)
         self.assertEqual(preguntas[preguntas.index("--resume") + 1], "abc")
         self.assertTrue(all(h in preguntas[preguntas.index("--disallowedTools") + 1] for h in ("Read", "Bash", "Write")))

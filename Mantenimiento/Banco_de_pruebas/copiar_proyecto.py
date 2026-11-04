@@ -182,6 +182,12 @@ def diferencias(origen: Path, destino: Path, quitados: list[str]) -> list[str]:
     return [f"solo en el original: {l}" for l in sorted(a - b)] + [f"solo en la copia: {l}" for l in sorted(b - a)]
 
 
+def resumen_de_quitados(quitados: list[str], maximo: int = 5) -> str:
+    if not quitados:
+        return "nada"
+    return ", ".join(quitados[:maximo]) + (f" (+{len(quitados) - maximo} más; la lista completa está en la marca)" if len(quitados) > maximo else "")
+
+
 def respaldar(home: Path, respaldo: Path) -> bool:
     """Copia `~/.kit-universal/` al respaldo; devuelve si existía."""
     if not home.is_dir():
@@ -213,7 +219,7 @@ def copiar(origen: Path, destino: Path, excluir: list[str], home: Path = HOME_DE
               f"origen: {origen}", f"destino: {destino}",
               f"reproducido: {cuenta['indice']} del índice, {cuenta['modificados']} modificados, "
               f"{cuenta['sin_versionar']} sin versionar, {cuenta['borrados']} borrados",
-              f"quitado por nombre de credenciales o por --excluir: {', '.join(quitados) if quitados else 'nada'}",
+              f"quitado por nombre de credenciales o por --excluir: {resumen_de_quitados(quitados)}",
               "remoto: ninguno (un git push no llega al original)",
               f"respaldo de ~/.kit-universal: {respaldo if existia else 'no existía; limpiar lo borrará si el comando lo crea'}"]
     salida += [f"diferencia: {d}" for d in dif[:20]] + ([f"(+{len(dif) - 20} más)"] if len(dif) > 20 else [])
