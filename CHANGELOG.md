@@ -21,7 +21,8 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Corregido
 
-- El reparador de rutas reescribe los scripts de módulos de JavaScript y avisa de los textos con una extensión que no reconoce (MK-153) ([MK-153](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- El reparador de rutas reescribe los scripts de módulos de JavaScript y avisa de los textos con una extensión que no reconoce (MK-153)
+- `dividir_registro.py` compara rutas resueltas y `mover_proyecto.py` rotula bien las rutas de macOS y Linux; los dos fallos los destapó la primera corrida del flujo de GitHub (MK-153) ([MK-153](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `--permitir-escritura` del lanzador de pruebas ahora permite Edit y Write; antes solo quitaba su negación y en modo `dontAsk` no escribían (MK-152) ([MK-152](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `/kit-retomar` no ejecuta scripts ni pruebas del proyecto sin preguntar, y la cobertura reconoce las lecturas condicionadas a la tarea (MK-149) ([MK-149](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - La cobertura toma la lectura que manda un AGENTS.md sin sección de inicio y describe mejor una memoria con otro nombre (MK-148) ([MK-148](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).

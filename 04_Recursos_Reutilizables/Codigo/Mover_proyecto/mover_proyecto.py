@@ -84,6 +84,8 @@ def transformaciones(antes: str, despues: str) -> list[tuple[re.Pattern[str], st
         if forma_antes in vistas:
             continue
         vistas.add(forma_antes)
+        if nombre.startswith("con \\") and "\\" not in forma_antes:
+            nombre = "con /"  # una ruta de macOS o Linux no lleva barras invertidas: la primera forma es la de `/`
         resultado.append((re.compile(re.escape(forma_antes) + SEGUIDA_DE, re.IGNORECASE | re.MULTILINE), forma_despues, nombre))
     return resultado
 

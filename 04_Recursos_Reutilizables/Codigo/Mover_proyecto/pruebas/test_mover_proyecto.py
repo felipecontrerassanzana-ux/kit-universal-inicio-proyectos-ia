@@ -73,7 +73,7 @@ class PruebasReescritura(Base):
         self.assertEqual(codigo, 0)
         self.assertIn("Simulación: no se escribió nada", informe[0])
         self.assertIn("1 apariciones", "\n".join(informe))
-        self.assertIn("(1 con \\)", "\n".join(informe))
+        self.assertIn("(1 con \\)" if os.sep == "\\" else "(1 con /)", "\n".join(informe))
         self.assertIn(self.antes, archivo.read_text(encoding="utf-8"))
 
     def test_no_toca_otra_carpeta_cuyo_nombre_empieza_igual(self) -> None:
