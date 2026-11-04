@@ -151,29 +151,36 @@ try {
         Exigir ((Get-Content -LiteralPath (Join-Path $e.a "AGENTS.md") -Raw) -match [regex]::Escape($e.contenedora)) "los archivos debían seguir con la ruta antigua"
     }
 
-    Probar-Caso "Una carpeta en uso por un programa se detecta y la comprobación dice que no está lista" {
+    Probar-Caso "Con carpetas en uso se puede comprobar y copiar, pero no borrar el original" {
         $e = Nuevo-Escenario "enuso"
         Usar-UsuarioFalso $e.casa
-        # Un programa con la carpeta como carpeta de trabajo, como una ventana de VS Code o una sesión de Claude Code.
-        $programa = Start-Process -FilePath $interprete -ArgumentList @("-NoProfile", "-Command", "Start-Sleep -Seconds 120") -WorkingDirectory $e.b -WindowStyle Hidden -PassThru
-        $procesos.Add($programa)
+        # Programas con una carpeta como carpeta de trabajo, como una ventana de VS Code, una sesión de Claude Code o el propio
+        # instalador: uno en un proyecto y otro en la carpeta de origen misma (lo observado el 2026-11-04).
+        $enProyecto = Start-Process -FilePath $interprete -ArgumentList @("-NoProfile", "-Command", "Start-Sleep -Seconds 120") -WorkingDirectory $e.b -WindowStyle Hidden -PassThru
+        $procesos.Add($enProyecto)
+        $enOrigen = Start-Process -FilePath $interprete -ArgumentList @("-NoProfile", "-Command", "Start-Sleep -Seconds 120") -WorkingDirectory $e.contenedora -WindowStyle Hidden -PassThru
+        $procesos.Add($enOrigen)
         try {
             Start-Sleep -Milliseconds 800
             $r = Ejecutar-Paso @("-KitRaiz", $kit, "-Desde", $e.contenedora, "-Hasta", $e.raiz)
-            Exigir ($r.texto -match "En uso \(Windows no las deja mover\): .*Proyecto B") "debía nombrar la carpeta en uso: $($r.texto)"
-            Exigir ($r.texto -match "LISTO_PARA_MOVER: NO \(hay carpetas en uso\)") "debía decir que no está lista: $($r.texto)"
-            $aplicar = Ejecutar-Paso @("-KitRaiz", $kit, "-Desde", $e.contenedora, "-Hasta", $e.raiz, "-Aplicar")
-            Exigir ($aplicar.codigo -ne 0 -and $aplicar.texto -match "no se movi.{1,3} nada") "mover con algo en uso debía negarse: $($aplicar.texto)"
-            Exigir ((Test-Path -LiteralPath $e.a) -and (Test-Path -LiteralPath $e.b)) "no debía haberse movido nada"
+            Exigir ($r.texto -match "En uso \(se puede copiar igual.*\): .*Proyecto B") "debía nombrar el proyecto en uso: $($r.texto)"
+            Exigir ($r.texto -match "LISTO_PARA_MOVER: SI") "copiar no depende de lo que esté en uso: $($r.texto)"
+            $copiar = Ejecutar-Paso @("-KitRaiz", $kit, "-Desde", $e.contenedora, "-Hasta", $e.raiz, "-Aplicar")
+            Exigir ($copiar.codigo -eq 0 -and $copiar.texto -match "MUDANZA COMPLETA Y VERIFICADA") "copiar con algo en uso debía salir bien: $($copiar.texto)"
+            $registro = (Get-ChildItem -LiteralPath (Join-Path $e.casa ".kit-universal\mudanzas") -Directory | Sort-Object Name -Descending | Select-Object -First 1).FullName
+            $comprobar = Ejecutar-Paso @("-KitRaiz", $kit, "-BorrarOriginal", $registro)
+            Exigir ($comprobar.codigo -ne 0 -and $comprobar.texto -match "BORRADO_VERIFICADO: NO" -and $comprobar.texto -match "est.{1,3}n en uso") "con algo en uso no debía dar el borrado por verificado: $($comprobar.texto)"
+            $negado = Ejecutar-Paso @("-KitRaiz", $kit, "-BorrarOriginal", $registro, "-Aplicar")
+            Exigir ($negado.codigo -ne 0 -and (Test-Path -LiteralPath $e.a) -and (Test-Path -LiteralPath $e.b)) "borrar con algo en uso debía negarse sin borrar nada: $($negado.texto)"
         } finally {
             Restaurar-Usuario
-            try { $programa.Kill() } catch { $null = $_ }
-            $programa.WaitForExit(5000) | Out-Null
+            foreach ($programa in @($enProyecto, $enOrigen)) { try { $programa.Kill() } catch { $null = $_ } }
+            foreach ($programa in @($enProyecto, $enOrigen)) { $programa.WaitForExit(5000) | Out-Null }
         }
-        # Cerrado el programa, la misma comprobación pasa.
+        # Cerrados los programas, el mismo borrado pasa.
         Usar-UsuarioFalso $e.casa
-        try { $de_nuevo = Ejecutar-Paso @("-KitRaiz", $kit, "-Desde", $e.contenedora, "-Hasta", $e.raiz) } finally { Restaurar-Usuario }
-        Exigir ($de_nuevo.texto -match "LISTO_PARA_MOVER: SI") "con el programa cerrado debía estar listo: $($de_nuevo.texto)"
+        try { $borrado = Ejecutar-Paso @("-KitRaiz", $kit, "-BorrarOriginal", $registro, "-Aplicar") } finally { Restaurar-Usuario }
+        Exigir ($borrado.codigo -eq 0 -and $borrado.texto -match "ORIGINAL BORRADO") "con los programas cerrados el borrado debía salir bien: $($borrado.texto)"
     }
 
     Probar-Caso "Un proyecto con cambios sin guardar exige -Forzar para estar listo" {

@@ -79,7 +79,7 @@ Sirve para subir, bajar o renombrar la carpeta que contiene tus proyectos, por e
 
 1. En **Mover carpeta**, escribe o elige con Examinar la carpeta **Desde** (la que tiene los proyectos dentro) y la carpeta **Hasta** (a donde van). Se lleva todo lo que hay dentro de la primera, sin juzgar qué sirve: lo que haya que borrar o ignorar se decide después.
 2. Pulsa **Comprobar**. No copia nada. Te dice qué se copiaría y cuánto pesa, si hay espacio en el disco, qué rutas escritas en los proyectos se reescribirían, qué proyectos tienen cambios sin guardar en Git y **qué carpetas están en uso**.
-3. Si dice que hay carpetas en uso, **cierra las ventanas de VS Code y de Claude Code** que las usen, y los programas que tengan alguna de esas carpetas abierta, y vuelve a pulsar Comprobar. Si no se cierran, la copia podría quedar a medias porque sus archivos cambian, y no se podría borrar el original después. El instalador es un programa aparte, pero eso no cambia: Windows no deja tocar una carpeta en uso. Lo que hace es comprobarlo antes y negarse a empezar.
+3. Debajo de los botones, la ventana dice **LISTA** o **NO LISTA** y, si no lo está, por qué. Si dice que hay carpetas en uso, es un aviso y **no impide copiar**: copiar no toca el original, y si un archivo cambiara mientras se copia, la verificación lo detecta y quita la copia. Conviene cerrar las ventanas de VS Code y de Claude Code que las usen para que nada cambie, y sí o sí antes de **Borrar el original…**: Windows no deja borrar una carpeta en uso, y esa orden se niega, sin borrar nada, mientras alguna lo esté. La carpeta **Desde** misma no se comprueba: el propio instalador, VS Code o una sesión de Claude pueden tenerla como carpeta de trabajo sin que eso importe.
 4. Si hay proyectos con cambios sin guardar, lo mejor es guardarlos antes con un commit. Si decides seguir igual, marca la casilla de aceptación: se copian tal cual están.
 5. **Copiar y verificar** se habilita solo cuando la comprobación salió bien con esas mismas carpetas, y pide confirmar. Entonces:
    - copia cada carpeta y archivo;
@@ -91,7 +91,7 @@ Sirve para subir, bajar o renombrar la carpeta que contiene tus proyectos, por e
 
 Si el kit estaba dentro de lo que se copió, cierra el instalador y ábrelo desde la nueva ubicación. Los historiales de Claude Code de la ubicación antigua se dejan: puedes borrarlos tú cuando quieras.
 
-Lo que esta pestaña no copia ni compara: los permisos de acceso, los flujos de datos alternativos, la fecha de creación y los propietarios. Lo que no toca y te avisa si hace falta: los archivos `~/.claude/CLAUDE.md` y `~/.claude.json` (permisos de confianza por carpeta), que se corrigen a mano; el acceso directo del escritorio, que se regenera con «Actualizar accesos.cmd»; y las ventanas recientes de VS Code, que se vuelven a abrir.
+Lo que esta pestaña no copia ni compara: los permisos de acceso, los flujos de datos alternativos, la fecha de creación y los propietarios. Lo que no toca y te avisa si hace falta: los archivos `~/.claude/CLAUDE.md` y `~/.claude.json` (permisos de confianza por carpeta), que se corrigen a mano; los accesos directos del escritorio, que se regeneran con «Actualizar accesos.cmd» (las rutas escritas en ese archivo y en «Horas por proyecto.cmd» sí las reescribe la mudanza, con respaldo de cada original en el registro y quitando de «Actualizar accesos.cmd» las carpetas repetidas y la exclusión de la carpeta que ya no existe); y las ventanas recientes de VS Code, que se vuelven a abrir.
 
 ## Qué no hace
 
