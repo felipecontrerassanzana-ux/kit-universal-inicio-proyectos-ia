@@ -44,7 +44,7 @@ Estado: EN_EJECUCION desde 2026-10-12 · decisión: DK-015, delegación del mant
 - El README es la presentación del kit en GitHub y debe leerse bien por sí solo: qué es, para quién es, cómo se empieza, qué incluye y qué falta probar. Al cerrar una unidad que cambie algo que ve una persona (versión, comandos, instalador, requisitos o módulos), revisar el README y ajustarlo en esa misma pasada.
 - Antes de escribir algo que dependa del comportamiento de una aplicación, consultar su documentación oficial vigente y, si se puede, observarlo en una prueba.
 - Toda revisión o verificación que se pueda hacer se hace antes de informar; solo queda pendiente con una justificación válida, que se dice con su efecto (DK-038). Un «no verifiqué» sin razón es un fallo.
-- Probar lo ejecutable antes de darlo por hecho: pruebas automáticas para Python; analizador estático y ejecución en Windows PowerShell 5.1 y PowerShell 7 para scripts de PowerShell. Antes de integrar, ejecutar `python -I Mantenimiento/Herramientas/comprobar_kit.py`. Decir qué se observó y qué no.
+- Probar lo ejecutable antes de darlo por hecho: pruebas automáticas para Python; analizador estático y ejecución en Windows PowerShell 5.1 y PowerShell 7 para scripts de PowerShell. Antes de integrar, ejecutar `python -I Mantenimiento/Herramientas/comprobar_kit.py`; GitHub lo ejecuta además, con las pruebas de Python, en cada solicitud de revisión (DK-040), y no se integra con el flujo en rojo. Decir qué se observó y qué no.
 - Después de cambiar un comando en `04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills/`, ejecutar `instalar.py` para actualizar la copia instalada.
 
 ## Registro en la misma pasada

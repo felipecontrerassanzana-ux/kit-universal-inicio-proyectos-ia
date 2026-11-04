@@ -10,6 +10,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Agregado
 
+- El comprobador de coherencia y las pruebas de Python corren en GitHub Actions en cada solicitud de revisión (DK-040, MK-153) ([MK-153](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - El lanzador de pruebas pasa argumentos al comando, y los cuatro comandos que faltaban se observaron sobre copias de proyectos (caso C-33) (MK-152) ([MK-152](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Herramientas del banco de pruebas para copiar un proyecto con fidelidad y lanzar una prueba sin intervención, con su limpieza (MK-151) ([MK-151](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - El verificador de proyecto avisa de carpetas y archivos con nombre de credenciales que Git versiona o no ignora, y `sesion.py retomar` dice hace cuántos días hay cambios sin guardar (MK-150) ([MK-150](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
@@ -20,6 +21,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Corregido
 
+- El reparador de rutas reescribe los scripts de módulos de JavaScript y avisa de los textos con una extensión que no reconoce (MK-153) ([MK-153](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `--permitir-escritura` del lanzador de pruebas ahora permite Edit y Write; antes solo quitaba su negación y en modo `dontAsk` no escribían (MK-152) ([MK-152](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `/kit-retomar` no ejecuta scripts ni pruebas del proyecto sin preguntar, y la cobertura reconoce las lecturas condicionadas a la tarea (MK-149) ([MK-149](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - La cobertura toma la lectura que manda un AGENTS.md sin sección de inicio y describe mejor una memoria con otro nombre (MK-148) ([MK-148](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).

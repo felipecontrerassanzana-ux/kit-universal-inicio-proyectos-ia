@@ -1,0 +1,42 @@
+name: Comprobar el kit
+
+# Ejecuta, en cada solicitud de revisión y en cada integración en main, lo que AGENTS.md manda correr antes de
+# integrar: el comprobador de coherencia y las pruebas automáticas de Python. No usa secretos y solo lee el repositorio.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar:
+    name: Comprobar (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Comprobador de coherencia
+        shell: bash
+        run: python -I Mantenimiento/Herramientas/comprobar_kit.py
+      - name: Pruebas automáticas de Python
+        shell: bash
+        run: |
+          fallos=0
+          for carpeta in 04_Recursos_Reutilizables/Codigo/*/pruebas Mantenimiento/Herramientas/pruebas Mantenimiento/Banco_de_pruebas/pruebas; do
+            if ls "$carpeta"/test_*.py > /dev/null 2>&1; then
+              echo "::group::$carpeta"
+              (cd "$carpeta" && python -I -m unittest discover -s . -v) || { echo "::error::fallaron las pruebas de $carpeta"; fallos=1; }
+              echo "::endgroup::"
+            fi
+          done
+          exit $fallos
