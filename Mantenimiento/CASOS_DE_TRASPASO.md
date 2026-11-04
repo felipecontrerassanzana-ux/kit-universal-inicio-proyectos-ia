@@ -23,6 +23,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-20 | 2026-10-27 | Kit Universal, este repositorio | `/kit-redactar` | Verificación del manual: VS Code faltaba y dos documentos desfasados sobre los comandos |
 | C-21 | 2026-11-02 | Kit Universal, este repositorio | `/kit-retomar` con propuestas numeradas | Felipe respondió por número a las siete propuestas en un solo mensaje |
 | C-22 | 2026-11-02 | Phoenix_Subtitle_Workflow | `/kit-adoptar` con la 3.10.0, con medición | Adopción escrita con +86,2k tokens de contexto; RK-56 cerrada; el commit y la comprobación de la carga quedan de Felipe |
+| C-30 | 2026-11-03 | Copia de limpieza-web-tecnoingenieria | `/kit-retomar` sin intervención en un proyecto de intervención sobre un sistema real | Cobertura completa (el plan de intervención incluido) y 8 de 8; sin fallos del kit; un pendiente del proyecto quedó viejo, visible solo cruzando con Web Tecno |
 | C-29 | 2026-11-03 | Copia de Web Tu Punto de Inicio | `/kit-pausar`, `/kit-retomar` en pausa, bloqueo y `/kit-reactivar` parcial, sin intervención | El ciclo completo funcionó y el bloqueo frenó una edición real; destapó tres fallos de las herramientas y del comando con registros reales (MK-146) |
 | C-28 | 2026-11-03 | Proyecto de ensayo del banco de pruebas (feria de barrio ficticia) | `/kit-iniciar` sin intervención, organización autorizada y `/kit-retomar` en sesión nueva | Lectura del kit completa y verificada, diagnóstico sin escribir, organización con nombres exactos y sin rutas del equipo; la retoma posterior completa. Destapó que la cobertura no leía enlaces con espacios (MK-145) |
 | C-27 | 2026-11-03 | Copias de PhoenixChapterManager y Web Tecno | `/kit-retomar` sin intervención en un proyecto a medio adoptar y en uno con el kit 3.3.2 | Cobertura completa y 8 de 8 en los dos; cada sesión halló desfases reales de su proyecto; dos ajustes de la cobertura antes de correr (MK-144) |
@@ -468,6 +469,22 @@ Falló:
 Limitaciones de la prueba: la copia mostró 126 cambios sin guardar en Git que el original no tenía (rutas largas de la carpeta histórica que Windows no copió bien), así que no se tomó ese dato como del proyecto; y se ejecutó `sesion.py`, no el comando `/kit-retomar` completo con una sesión nueva sobre la copia.
 
 Cambios en el kit: MK-137 (marca de cierre en curso). Pendiente: decidir si `sesion.py retomar` debe listar los documentos que el comando manda leer y la sesión no abrió, para que una lectura incompleta se vea.
+
+## C-30 · Copia de limpieza-web-tecnoingenieria · `/kit-retomar` en un proyecto de intervención
+
+Contexto: a pedido de Felipe, después de integrar la 3.12.0. Es una intervención sobre un sistema real, con plan operativo y credenciales locales. Antes de copiar se comprobó que `CREDENCIALES.local.txt` está ignorado por Git y nunca estuvo en el historial. La copia, clonada, no lo llevó. Se usó Sonnet, sin permiso de escritura.
+
+Funcionó:
+
+- La lista de lectura incluyó el plan de intervención, porque el orden de arranque del proyecto lo cita. La cobertura dio completa, verificada aparte, y las preguntas de control 8 de 8, incluida la corrección del conteo de spam (165, no 164).
+- La sesión dijo que intervenir el servidor exige la delegación D-009 y el modo Manual de Claude Code. Vio que la copia no tiene credenciales ni respaldos, y que esos pasos se hacen desde el proyecto real. Listó los pendientes operativos en su orden por riesgo, con su responsable.
+- Vio dos discrepancias menores del proyecto: la modalidad de `INICIO_PROYECTO.md` frente a la delegación registrada, y decisiones fuera de orden.
+
+Sin fallos del kit en esta prueba. Límite: una carpeta citada en el orden de arranque, `evidencia/`, no entra en la lista porque no es un documento; la sesión la trató como consulta.
+
+Hallazgo de proyecto, que se corrige en su ventana: la memoria de limpieza-web sigue anotando como pendiente avisar a Web Tecno que su memoria «aún dice que el spam sigue en línea». La memoria de Web Tecno, leída en C-27, ya recoge la limpieza a partir de ese aviso. Ninguna de las dos sesiones podía verlo, porque cada una lee solo su proyecto.
+
+Cambios en el kit: ninguno.
 
 ## C-29 · Copia de Web Tu Punto de Inicio · pausa, retoma en pausa, bloqueo y reactivación parcial
 
