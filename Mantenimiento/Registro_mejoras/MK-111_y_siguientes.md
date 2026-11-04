@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-145 — La cobertura lee los enlaces con espacios entre ángulos · 2026-11-03
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| En la prueba de `/kit-iniciar` (C-28), el proyecto recién creado escribe su orden de lectura con enlaces como `[Decisiones](<Documentos/05 Decisiones/DECISIONES.md>)`, el formato que el kit manda para rutas con espacios; la lista de lectura obligatoria los omitía, así que la cobertura no exigía las decisiones, las preguntas abiertas ni el registro de aportes de cualquier proyecto nuevo. | Ninguna regla del núcleo cambia; cambia la herramienta de cobertura. | La expresión de los enlaces Markdown no admitía espacios dentro de los ángulos. | `cobertura.py` reconoce `[texto](<ruta con espacios>)` además de `[texto](ruta)`; prueba nueva con rutas con espacios, obligatorias y de consulta. | `04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/cobertura.py`, `pruebas/test_cobertura.py` |
+
+Probado: 120 pruebas de las herramientas de sesión. Sobre el registro de la retoma del proyecto de ensayo, la lista corregida sigue dando COBERTURA: COMPLETA, porque la sesión había leído esos documentos por el orden de arranque.
+
 ## MK-144 — Cobertura para memorias anteriores al formato del kit y lecturas «cuando sean pertinentes» · 2026-11-03
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

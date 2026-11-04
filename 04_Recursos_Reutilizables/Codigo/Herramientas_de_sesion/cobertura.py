@@ -72,7 +72,8 @@ def nombre_relativo(archivo: Path, raiz: Path, kit: Path) -> str:
     return archivo.as_posix()
 
 
-ENLACE_MD = re.compile(r"\[([^\]]*)\]\(<?([^)>\s]+)>?\)")
+# Enlace Markdown; una ruta con espacios va entre ángulos, como manda el kit: [texto](<carpeta con espacios/X.md>).
+ENLACE_MD = re.compile(r"\[([^\]]*)\]\((?:<([^>\n]+)>|([^)\s]+))\)")
 # Dónde declara un proyecto su orden de arranque: archivo y encabezados que lo contienen.
 FUENTES_DE_ARRANQUE = (("AGENTS.md", r"inicio|comienz|retom"), ("INICIO_PROYECTO.md", r"inicio|arranque|orden|retom|reanud"))
 CARGADOS_POR_LA_APLICACION = ("agents.md", "claude.md")
@@ -101,7 +102,7 @@ def de_la_seccion_de_inicio(raiz: Path) -> list[Requisito]:
         if not fuente.is_file():
             continue
         for linea in lineas_de_arranque(ep.leer(fuente), patron):
-            linea = ENLACE_MD.sub(lambda m: f"{m.group(1)} `{m.group(2)}`", linea)
+            linea = ENLACE_MD.sub(lambda m: f"{m.group(1)} `{m.group(2) or m.group(3)}`", linea)
             previo: Path | None = None
             de_la_clausula_anterior: list[Requisito] = []
             for clausula in re.split(r"(?<=[.;])\s+", linea):

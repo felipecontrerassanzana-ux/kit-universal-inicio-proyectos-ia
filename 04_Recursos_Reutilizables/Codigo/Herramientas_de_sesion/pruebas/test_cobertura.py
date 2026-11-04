@@ -112,6 +112,19 @@ class Requisitos(Base):
         self.assertNotIn("docs/CASOS.md", lista)
         self.assertNotIn("CLAUDE.md", lista)
 
+    def test_enlaces_con_espacios_entre_angulos(self) -> None:
+        (self.raiz / "Documentos/05 Decisiones").mkdir(parents=True)
+        (self.raiz / "Documentos/05 Decisiones/DECISIONES.md").write_text("# D\n", encoding="utf-8")
+        (self.raiz / "Documentos/05 Decisiones/HISTORIA.md").write_text("# H\n", encoding="utf-8")
+        (self.raiz / "INICIO_PROYECTO.md").write_text(
+            "# Inicio\n\n## Orden de lectura\n\n"
+            "1. [Decisiones](<Documentos/05 Decisiones/DECISIONES.md>) y [roadmap](docs/ROADMAP.md).\n\n"
+            "Consulta, no en cada sesión: [historia](<Documentos/05 Decisiones/HISTORIA.md>).\n", encoding="utf-8")
+        lista = {r.nombre: r for r in cb.requisitos(self.raiz, "retomar")}
+        self.assertTrue(lista["Documentos/05 Decisiones/DECISIONES.md"].obligatorio)
+        self.assertTrue(lista["docs/ROADMAP.md"].obligatorio)
+        self.assertFalse(lista["Documentos/05 Decisiones/HISTORIA.md"].obligatorio)
+
     def test_comando_desconocido(self) -> None:
         with self.assertRaises(cb.ErrorDeUso):
             cb.requisitos(self.raiz, "pausar")

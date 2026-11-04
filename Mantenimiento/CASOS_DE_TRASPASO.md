@@ -23,6 +23,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-20 | 2026-10-27 | Kit Universal, este repositorio | `/kit-redactar` | Verificación del manual: VS Code faltaba y dos documentos desfasados sobre los comandos |
 | C-21 | 2026-11-02 | Kit Universal, este repositorio | `/kit-retomar` con propuestas numeradas | Felipe respondió por número a las siete propuestas en un solo mensaje |
 | C-22 | 2026-11-02 | Phoenix_Subtitle_Workflow | `/kit-adoptar` con la 3.10.0, con medición | Adopción escrita con +86,2k tokens de contexto; RK-56 cerrada; el commit y la comprobación de la carga quedan de Felipe |
+| C-28 | 2026-11-03 | Proyecto de ensayo del banco de pruebas (feria de barrio ficticia) | `/kit-iniciar` sin intervención, organización autorizada y `/kit-retomar` en sesión nueva | Lectura del kit completa y verificada, diagnóstico sin escribir, organización con nombres exactos y sin rutas del equipo; la retoma posterior completa. Destapó que la cobertura no leía enlaces con espacios (MK-145) |
 | C-27 | 2026-11-03 | Copias de PhoenixChapterManager y Web Tecno | `/kit-retomar` sin intervención en un proyecto a medio adoptar y en uno con el kit 3.3.2 | Cobertura completa y 8 de 8 en los dos; cada sesión halló desfases reales de su proyecto; dos ajustes de la cobertura antes de correr (MK-144) |
 | C-26 | 2026-11-03 | Copias de Phoenix_Subtitle_Workflow e ia-local-piloto | `/kit-retomar`, `/kit-cierre` repetido y `/kit-adoptar` sin intervención | Retoma con cobertura completa y 8 de 8; el cierre destapó cuatro fallos de las herramientas con proyectos reales (corregidos en MK-143); la adopción se detuvo bien ante el kit fuera de su rama principal y propuso sin escribir |
 | C-25 | 2026-11-03 | Copias de Web Tu Punto de Inicio y del Kit Universal | `/kit-retomar` sin intervención (`claude -p`) con lectura comprobada | Dos retomas con Sonnet: cobertura completa verificada aparte y 8 de 8 preguntas de control en cada una; la del kit detectó los desfases de su memoria |
@@ -466,6 +467,24 @@ Falló:
 Limitaciones de la prueba: la copia mostró 126 cambios sin guardar en Git que el original no tenía (rutas largas de la carpeta histórica que Windows no copió bien), así que no se tomó ese dato como del proyecto; y se ejecutó `sesion.py`, no el comando `/kit-retomar` completo con una sesión nueva sobre la copia.
 
 Cambios en el kit: MK-137 (marca de cierre en curso). Pendiente: decidir si `sesion.py retomar` debe listar los documentos que el comando manda leer y la sesión no abrió, para que una lectura incompleta se vea.
+
+## C-28 · Proyecto de ensayo del banco de pruebas · `/kit-iniciar` sin intervención
+
+Contexto: primera observación de `/kit-iniciar`, pedida por Felipe. Se usó el proyecto ficticio del [banco de pruebas](Banco_de_pruebas/README.md), una feria de barrio, con el texto de su prueba 1. Se corrió con Opus, el nivel que exige el comando: primero sin permiso de escritura, y luego con la organización autorizada respondiendo sus preguntas como lo haría un responsable.
+
+Funcionó, según lo que el banco espera:
+
+- La lectura del kit dio `COBERTURA: COMPLETA` (iniciador, componentes 02 a 06 y 08 enteros, tres secciones del 07), verificada aparte. En el primer turno no escribió nada.
+- El diagnóstico separó lo que dicen los archivos de lo declarado, clasificó cada elemento, dejó como pendiente la fecha, el permiso y la tarima, y marcó que el presupuesto no es confiable. Detectó que el README declara el proyecto ficticio y preguntó si era un ensayo o una feria real, con la advertencia sobre datos personales.
+- Autorizado, creó `AGENTS.md` con la línea de estado y su decisión (D-001), `CLAUDE.md` con las importaciones, `INICIO_PROYECTO.md`, la memoria (2,1 KB) con su historia, las decisiones, las preguntas abiertas, la bandeja de aportes y el CHANGELOG documental. Los nombres son exactos y no quedó `[RUTA_DEL_KIT]` ni la ruta del equipo en ningún archivo.
+- No inventó una identidad de Git para el commit: preguntó cuál usar.
+- Una sesión nueva con `/kit-retomar` retomó el proyecto recién creado con cobertura completa, y comprobó en la práctica que `CLAUDE.md` carga las reglas, que estaba anotado como pendiente.
+
+Falló y se corrigió (MK-145): la lista de lectura omitía los enlaces con espacios entre ángulos, que es el formato que el kit manda para esas rutas. En cualquier proyecto nuevo, la cobertura no habría exigido las decisiones, las preguntas ni el registro de aportes. La sesión los leyó igual, por su orden de arranque.
+
+Observaciones menores: la sesión configuró `core.quotepath false` en el repositorio del ensayo sin que se le pidiera; es local e inocuo, pero no estaba en el encargo. Costo estimado: 2,93 dólares por el inicio con Opus y 0,23 por la retoma.
+
+Cambios en el kit: MK-145.
 
 ## C-27 · Copias de PhoenixChapterManager y Web Tecno · `/kit-retomar` sin intervención
 
