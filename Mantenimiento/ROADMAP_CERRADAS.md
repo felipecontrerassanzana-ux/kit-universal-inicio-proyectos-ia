@@ -4,6 +4,7 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-105 | Hecho en MK-161: `--solo`, `--listar-json` y el botón «Elegir qué se lleva…», con reescritura por elemento; falta verlo con una persona delante y en una mudanza parcial real |
 | RK-106 | Hecho en MK-160: la mudanza reescribe `~/.claude/CLAUDE.md` y las claves de `~/.claude.json` con respaldo; falta verlo en una mudanza real |
 | RK-104 | Hecho el 2026-11-04: la primera mudanza real de `ChatGPT` a `Proyectos IA` se hizo desde la pestaña «Mover carpeta», con Felipe delante, y salió completa y verificada, con el original borrado; destapó el bloqueo de «en uso» al copiar y los dos archivos del escritorio, corregidos en MK-159 (C-34) |
 | RK-102 | Hecho en MK-157; falta probar la pestaña con una persona delante y usarla de verdad cuando Felipe decida mover `ChatGPT` (DK-001) |

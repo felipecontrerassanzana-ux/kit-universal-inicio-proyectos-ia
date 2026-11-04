@@ -194,7 +194,7 @@ def _copiar_y_verificar(b: Bitacora, carpeta: Path, antes: str, despues: str, pl
                 carpetas_a_revisar = [(nombre, destino_dir)]
                 prefijo_de = lambda p, _d=destino_dir, _n=nombre: f"{_n}/{p.relative_to(_d).as_posix()}"  # noqa: E731
             for proyecto, raiz in carpetas_a_revisar:
-                p = mp.planear(raiz, antes, despues, historicas)
+                p = mp.planear(raiz, antes, despues, historicas, plan.pares)
                 for ruta, (nuevo, apariciones) in p.cambios.items():
                     datos = nuevo.encode("utf-8")
                     clave_manifiesto = prefijo_de(ruta)
@@ -243,7 +243,7 @@ def _copiar_y_verificar(b: Bitacora, carpeta: Path, antes: str, despues: str, pl
     registro_vecinos = open(carpeta / "reescrituras-vecinos.jsonl", "w", encoding="utf-8", newline="\n")
     try:
         for v in plan.vecinos:
-            p = mp.planear(v, antes, despues, historicas)
+            p = mp.planear(v, antes, despues, historicas, plan.pares)
             for ruta, (nuevo, apariciones) in p.cambios.items():
                 original = ruta.read_bytes()
                 destino_respaldo = respaldo / v.name / ruta.relative_to(v)
@@ -261,14 +261,14 @@ def _copiar_y_verificar(b: Bitacora, carpeta: Path, antes: str, despues: str, pl
 
     # 8. El equipo
     b("Fase 8, el equipo (historial de Claude Code, ruta del kit, registro de ubicaciones y comandos)…")
-    avisos = copiar_historial_de_claude(home, antes, despues, resultado, carpeta, b)
+    avisos = copiar_historial_de_claude(home, antes, despues, resultado, carpeta, b, plan.pares)
     equipo = carpeta / "equipo"
     equipo.mkdir(exist_ok=True)
     for nombre in ("ruta.txt", "proyectos.json"):
         origen = home / ".kit-universal" / nombre
         if origen.is_file():
             shutil.copy2(origen, equipo / f"{nombre}.antes")
-    kit_informe, kit_nuevo = mc.actualizar_kit_universal(home, antes, despues, True)
+    kit_informe, kit_nuevo = mc.actualizar_kit_universal(home, antes, despues, True, plan.pares)
     for linea in kit_informe:
         b(f"  {linea}")
     if kit_nuevo and reinstalar:
@@ -276,11 +276,11 @@ def _copiar_y_verificar(b: Bitacora, carpeta: Path, antes: str, despues: str, pl
             b(f"  {linea}")
     elif kit_nuevo:
         b(f"  Comandos del kit: no se reinstalaron (--no-reinstalar); se reinstalan con `instalar.py --kit {kit_nuevo}`.")
-    for linea in mc.reescribir_accesos(home, antes, despues, True, plan.modo, equipo / "escritorio"):
+    for linea in mc.reescribir_accesos(home, antes, despues, True, plan.modo, equipo / "escritorio", plan.pares, plan.parcial):
         b(f"  {linea}")
-    for linea in mc.reescribir_equipo_de_claude(home, antes, despues, True, equipo / "claude"):
+    for linea in mc.reescribir_equipo_de_claude(home, antes, despues, True, equipo / "claude", plan.pares):
         b(f"  {linea}")
-    for linea in mc.lo_que_solo_se_informa(home, antes):
+    for linea in mc.lo_que_solo_se_informa(home, antes, pares=plan.pares):
         b(linea)
 
     estado = "COMPLETA" if not avisos else "INCOMPLETA"
@@ -298,20 +298,17 @@ def _copiar_y_verificar(b: Bitacora, carpeta: Path, antes: str, despues: str, pl
     return b.lineas, 0 if estado == "COMPLETA" else 1
 
 
-def copiar_historial_de_claude(home: Path, antes: str, despues: str, resultado: dict, carpeta: Path, b: Bitacora) -> list[str]:
+def copiar_historial_de_claude(home: Path, antes: str, despues: str, resultado: dict, carpeta: Path, b: Bitacora,
+                               pares: list[tuple[str, str]] | None = None) -> list[str]:
     """Copia (no renombra) el historial y la memoria de Claude Code de cada carpeta movida y los verifica. Devuelve los avisos."""
     proyectos = home / ".claude" / "projects"
     if not proyectos.is_dir():
         b("  Historial de Claude Code: no se encontró ~/.claude/projects/.")
         return []
-    viejo, nuevo = mc.codificar_claude(os.path.normpath(antes)), mc.codificar_claude(os.path.normpath(despues))
     avisos = []
     copiadas = 0
-    for origen in sorted(p for p in proyectos.iterdir() if p.is_dir()):
+    for origen, destino in mc.historiales_de_claude(proyectos, antes, despues, pares):
         nombre = origen.name
-        if not (nombre.lower() == viejo.lower() or nombre.lower().startswith(viejo.lower() + "-")):
-            continue
-        destino = proyectos / (nuevo + nombre[len(viejo):])
         if destino.exists():
             avisos.append(f"ya existía el destino del historial de Claude {destino.name}; no se copió {nombre}")
             continue

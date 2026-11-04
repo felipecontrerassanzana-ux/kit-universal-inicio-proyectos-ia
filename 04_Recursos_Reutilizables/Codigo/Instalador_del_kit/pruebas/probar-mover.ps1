@@ -271,6 +271,39 @@ try {
         Exigir ($borrado.codigo -eq 0 -and $borrado.resumen.resultado -eq "completo") "el borrado por el motor debía salir bien: $($borrado.resumen.resultado) / $($borrado.salida -join ' | ')"
         Exigir (-not (Test-Path -LiteralPath $e.contenedora) -and (Test-Path -LiteralPath (Join-Path $e.raiz "Proyecto A"))) "el original debía borrarse y la copia quedar"
     }
+
+    Probar-Caso "Elegir qué se lleva: el plan lleva los nombres, la lista dice peso y estado de Git, y solo se copia lo elegido" {
+        $e = Nuevo-Escenario "solo"
+        $plan = { param($solo) (Nuevo-PlanMantenimiento -Accion "mover-aplicar" -CarpetaPasos (Join-Path $instalador "pasos") -KitRaiz $kit -MoverDesde "C:\origen" -MoverHasta "C:\destino" -MoverSolo $solo)[0] }
+        Exigir ((& $plan "Kit|Proyecto A").parametros.Solo -eq "Kit|Proyecto A") "el plan debía llevar los nombres elegidos"
+        Exigir ($null -eq (& $plan "").parametros.PSObject.Properties["Solo"]) "sin elección no debía llevar -Solo (un parámetro vacío no se pasa)"
+        Usar-UsuarioFalso $e.casa
+        try {
+            $lista = Obtener-ElementosDeMudanza -Python (Obtener-RutaPython) -KitRaiz $kit -Desde $e.contenedora -Hasta $e.raiz
+            Exigir ($lista.Codigo -eq 0) "listar debía salir bien: $($lista.Texto)"
+            $porNombre = @{}; foreach ($el in $lista.Elementos) { $porNombre[[string]$el.nombre] = $el }
+            Exigir (($porNombre.Keys | Sort-Object) -join "," -eq "Kit,Proyecto A,Proyecto B") "debía listar los tres elementos: $($lista.Texto)"
+            Exigir ($porNombre["Proyecto A"].git -eq "al dia" -or $porNombre["Proyecto A"].git -like "al d*a") "Proyecto A tiene Git y nada sin guardar: $($porNombre['Proyecto A'].git)"
+            Exigir ($porNombre["Proyecto B"].git -eq "sin Git") "Proyecto B no tiene Git: $($porNombre['Proyecto B'].git)"
+            Exigir ([double]$porNombre["Proyecto A"].bytes -gt 0) "debía decir cuánto pesa"
+            $r = Ejecutar-Paso @("-KitRaiz", $kit, "-Desde", $e.contenedora, "-Hasta", $e.raiz, "-Solo", "Kit|Proyecto A", "-Aplicar")
+        } finally { Restaurar-Usuario }
+        Exigir ($r.codigo -eq 0 -and $r.texto -match "MUDANZA COMPLETA Y VERIFICADA") "copiar solo lo elegido debía salir bien: $($r.texto)"
+        Exigir ((Test-Path -LiteralPath (Join-Path $e.raiz "Kit")) -and (Test-Path -LiteralPath (Join-Path $e.raiz "Proyecto A"))) "lo elegido debía estar en el destino"
+        Exigir (-not (Test-Path -LiteralPath (Join-Path $e.raiz "Proyecto B"))) "lo que no se eligió no debía copiarse"
+        Exigir (Test-Path -LiteralPath (Join-Path $e.contenedora "Proyecto B")) "lo que no se eligió debía seguir donde estaba"
+        $notasDeB = [IO.File]::ReadAllText((Join-Path $e.b "notas.md"))
+        Exigir ($notasDeB -eq ("Kit: {0}`n" -f (Join-Path $e.raiz "Kit"))) "lo que se queda debía apuntar al Kit en su lugar nuevo: $notasDeB"
+    }
+
+    Probar-Caso "El motor real copia solo lo elegido, con nombres con espacios" {
+        $e = Nuevo-Escenario "motorsolo"
+        $plan = @(Nuevo-PlanMantenimiento -Accion "mover-aplicar" -CarpetaPasos (Join-Path $instalador "pasos") -KitRaiz $kit -MoverDesde $e.contenedora -MoverHasta $e.raiz -MoverSolo "Proyecto A|Kit" -CarpetaDatos (Join-Path $e.base "datos"))
+        Usar-UsuarioFalso $e.casa
+        try { $mudanza = Ejecutar-PlanComoLaVentana -Plan $plan -Carpeta (Join-Path $e.base "ejecucion-solo") } finally { Restaurar-Usuario }
+        Exigir ($mudanza.codigo -eq 0 -and $mudanza.resumen.resultado -eq "completo") "la mudanza por el motor debía salir bien: $($mudanza.resumen.resultado) / $($mudanza.salida -join ' | ')"
+        Exigir ((Test-Path -LiteralPath (Join-Path $e.raiz "Proyecto A")) -and -not (Test-Path -LiteralPath (Join-Path $e.raiz "Proyecto B"))) "debía copiar Proyecto A y no Proyecto B"
+    }
 } finally {
     Restaurar-Usuario
     foreach ($p in $procesos) { try { if (-not $p.HasExited) { $p.Kill() } } catch { $null = $_ } }

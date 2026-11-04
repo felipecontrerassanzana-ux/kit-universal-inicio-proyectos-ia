@@ -10,6 +10,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Agregado
 
+- La mudanza de carpetas puede llevar solo algunos proyectos (`--solo`, `--listar-json`) y la pestaña «Mover carpeta» deja elegir cuáles, con las rutas reescritas proyecto por proyecto y no por prefijo (MK-161, RK-105) ([MK-161](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Pestaña «Mover carpeta» en el instalador, que comprueba qué carpetas están en uso y mueve todo lo que hay dentro de una carpeta a otra con las rutas de los proyectos al día (MK-157, RK-102) ([MK-157](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ### Cambiado

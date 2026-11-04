@@ -154,10 +154,23 @@ class Plan:
         self.no_reconocidas: dict[Path, int] = {}  # texto con la ruta antigua y una extensión que no está en SUFIJOS
 
 
-def planear(raiz: Path, antes: str, despues: str, incluir_historicas: bool) -> Plan:
+def reglas_de(antes: str, despues: str, pares: list[tuple[str, str]] | None = None) -> list[tuple[re.Pattern[str], str, str]]:
+    """Las transformaciones de ANTES a DESPUES o, si se mueven solo algunos elementos de una carpeta, las de cada par (origen, destino)."""
+    resultado = []
+    for a, d in pares or [(antes, despues)]:
+        resultado += transformaciones(a, d)
+    return resultado
+
+
+def ambiguas_de(antes: str, pares: list[tuple[str, str]] | None = None) -> re.Pattern[str]:
+    formas = "|".join(re.escape(f) for a, _ in (pares or [(antes, "")]) for f in dict.fromkeys(variantes(a)))
+    return re.compile(r"(?:" + formas + r")(?= \w)", re.IGNORECASE)
+
+
+def planear(raiz: Path, antes: str, despues: str, incluir_historicas: bool, pares: list[tuple[str, str]] | None = None) -> Plan:
     plan = Plan()
-    reglas = transformaciones(antes, despues)
-    dudosa = ambiguas(antes)
+    reglas = reglas_de(antes, despues, pares)
+    dudosa = ambiguas_de(antes, pares)
     for ruta in archivos_del_proyecto(raiz):
         if not es_candidato(ruta):
             texto = leer_texto(ruta)
