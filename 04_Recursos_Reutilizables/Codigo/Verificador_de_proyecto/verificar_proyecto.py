@@ -10,6 +10,8 @@ Comprobaciones (cada hallazgo es ERROR o AVISO):
              importa AGENTS.md
   marcadores las reglas no dejan sin resolver el marcador de la ruta del kit
   memoria    existe MEMORIA_PERSISTENTE.md y su estado vigente cabe en unos 4 KB
+  vigencia   un dato del estado vigente marcado `[vence AAAA-MM-DD]` con una fecha ya pasada, o
+             con una fecha mal escrita, se avisa: hay que volver a comprobarlo
   registros  ningún registro histórico (historia, decisiones, changelog,
              bitácora) pasa de unos 200 KB sin dividirse (regla 8 del ahorro de
              contexto)
@@ -32,6 +34,7 @@ import os
 import re
 import subprocess
 import sys
+from datetime import date
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -190,6 +193,32 @@ def comprobar_memoria(raiz: Path, todos: list[Path]) -> list[Hallazgo]:
     return []
 
 
+VENCE = re.compile(r"\[vence ([^\]]*)\]")
+
+
+def comprobar_vigencia(raiz: Path, todos: list[Path], hoy: date | None = None) -> list[Hallazgo]:
+    """Los datos del estado vigente que dicen cuándo caducan (`[vence AAAA-MM-DD]`): avisa los vencidos y los mal escritos."""
+    memorias = sorted((p for p in todos if p.name == "MEMORIA_PERSISTENTE.md"), key=lambda p: len(p.parts))
+    apartado = estado_vigente(leer(memorias[0])) if memorias else None
+    if not apartado:
+        return []
+    hoy = hoy or date.today()
+    donde = rel(raiz, memorias[0])
+    hallazgos = []
+    for linea in apartado.split("\n"):
+        for m in VENCE.finditer(linea):
+            texto = m.group(1).strip()
+            try:
+                fecha = date.fromisoformat(texto)
+            except ValueError:
+                hallazgos.append(Hallazgo("AVISO", "vigencia", donde, f"«[vence {texto}]» no es una fecha AAAA-MM-DD"))
+                continue
+            if fecha < hoy:
+                hallazgos.append(Hallazgo("AVISO", "vigencia", donde, f"un dato venció el {fecha.isoformat()} y sigue en el estado vigente: "
+                                          "vuelve a comprobarlo y actualiza o quita la marca"))
+    return hallazgos
+
+
 def comprobar_registros(raiz: Path, todos: list[Path]) -> list[Hallazgo]:
     hallazgos = []
     for ruta in todos:
@@ -301,10 +330,10 @@ def comprobar_enlaces(raiz: Path, todos: list[Path]) -> list[Hallazgo]:
     return hallazgos
 
 
-def verificar(raiz: Path) -> list[Hallazgo]:
+def verificar(raiz: Path, hoy: date | None = None) -> list[Hallazgo]:
     todos = archivos(raiz)
     return (comprobar_reglas(raiz) + comprobar_marcadores(raiz) + comprobar_memoria(raiz, todos)
-            + comprobar_registros(raiz, todos) + comprobar_secretos(raiz, todos)
+            + comprobar_vigencia(raiz, todos, hoy) + comprobar_registros(raiz, todos) + comprobar_secretos(raiz, todos)
             + comprobar_credenciales(raiz) + comprobar_enlaces(raiz, todos))
 
 

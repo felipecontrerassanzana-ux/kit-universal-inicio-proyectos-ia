@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -71,6 +72,21 @@ class PruebasVerificador(unittest.TestCase):
         hallazgos = vp.verificar(self.raiz)
         self.assertEqual(categorias(hallazgos), ["ERROR:marcadores"])
         self.assertIn("AGENTS.md:2", hallazgos[0].donde)
+
+    def test_un_dato_vencido_o_con_fecha_mal_escrita_se_avisa(self) -> None:
+        hoy = date(2026, 11, 3)
+        escribir(self.raiz, "Documentos/MEMORIA_PERSISTENTE.md",
+                 "# Memoria\n\n## Estado vigente\n\n- Precio [vence 2026-11-01]\n- Plazo [vence 2026-12-01]\n- Cifra [vence mañana]\n- Algo [INFERIDO]\n\n## Historia\n\n- Viejo [vence 2020-01-01]\n")
+        hallazgos = vp.verificar(self.raiz, hoy)
+        self.assertEqual(categorias(hallazgos), ["AVISO:vigencia", "AVISO:vigencia"])
+        mensajes = " | ".join(h.mensaje for h in hallazgos)
+        self.assertIn("venció el 2026-11-01", mensajes)
+        self.assertIn("«[vence mañana]» no es una fecha", mensajes)
+        self.assertNotIn("2020", mensajes)  # la historia no cuenta
+        self.assertNotIn("2026-12-01", mensajes)
+
+    def test_sin_marcas_de_vencimiento_no_hay_hallazgos_de_vigencia(self) -> None:
+        self.assertEqual(vp.comprobar_vigencia(self.raiz, vp.archivos(self.raiz)), [])
 
     def test_memoria_ausente_y_sin_estado_vigente(self) -> None:
         (self.raiz / "Documentos/MEMORIA_PERSISTENTE.md").unlink()

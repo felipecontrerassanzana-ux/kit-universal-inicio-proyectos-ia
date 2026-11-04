@@ -8,8 +8,13 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+## [3.14.0] - 2026-11-04
+
+Por qué MENOR: El estado vigente de la memoria distingue lo comprobado de lo que no (marcas de certeza y de vencimiento), y la mudanza de carpetas lleva solo lo elegido, reescribe lo del equipo y ya no se bloquea por la carpeta de origen (MK-159 a MK-162).
+
 ### Agregado
 
+- Marcas en el estado vigente de la memoria: `[INFERIDO]`, `[INCOMPLETO]`, `[PREVISTO]` y `[vence AAAA-MM-DD]`; `sesion.py retomar` las lista y el verificador de proyecto avisa los datos vencidos (MK-162, RK-69) ([MK-162](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - La mudanza de carpetas puede llevar solo algunos proyectos (`--solo`, `--listar-json`) y la pestaña «Mover carpeta» deja elegir cuáles, con las rutas reescritas proyecto por proyecto y no por prefijo (MK-161, RK-105) ([MK-161](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Pestaña «Mover carpeta» en el instalador, que comprueba qué carpetas están en uso y mueve todo lo que hay dentro de una carpeta a otra con las rutas de los proyectos al día (MK-157, RK-102) ([MK-157](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
@@ -23,6 +28,14 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 - La mudanza de carpetas ya no se bloquea porque la carpeta de origen esté en uso al copiar (solo avisa; al borrar el original sí lo exige antes de borrar nada), reescribe las rutas de «Actualizar accesos.cmd» y «Horas por proyecto.cmd» del escritorio y la ventana dice si está lista y por qué (MK-159, C-34) ([MK-159](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - El recorrido de proyectos sin Git del reparador de rutas ya no entra en enlaces ni uniones (MK-158)
 - El borrado de árboles de la mudanza deja a las carpetas el permiso de entrar al quitar la protección de escritura; lo destapó Linux en el flujo de GitHub (MK-158) ([MK-158](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Para adoptarla
+
+/kit-adoptar actualiza la línea de reglas del proyecto sobre las marcas del estado vigente; para recibir los comandos modificados, ejecuta de nuevo el instalador del kit (pestaña Mantenimiento, «Reinstalar los comandos») o instalar.py. Sin marcas, el proyecto sigue como está: son opcionales y nada falla por no usarlas.
+
+### Comprobación
+
+Pruebas de Python de todas las carpetas y las siete suites del instalador en Windows PowerShell 5.1 y en PowerShell 7, sin fallos; comprobar_kit.py sin problemas. No se observó el uso de las marcas por una IA en un proyecto real.
 
 ## [3.13.1] - 2026-11-04
 

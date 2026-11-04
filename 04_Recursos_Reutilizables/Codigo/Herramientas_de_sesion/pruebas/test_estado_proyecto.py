@@ -138,6 +138,29 @@ class PruebasUbicacion(Base):
 
 
 class PruebasRetomar(Base):
+    def test_lista_las_marcas_de_lo_no_comprobado_y_los_datos_vencidos(self) -> None:
+        extra = ("- Precio del plan: 100 [vence 2026-11-01]\n- Plazo del proveedor: 30 días [vence 2026-12-01]\n- La API acepta lotes [INFERIDO]\n"
+                 "- Migración de datos [INCOMPLETO] [PREVISTO]\n- Fecha rara [vence pronto]\n- Línea sin marcas\n")
+        self.proyecto_con_git(memoria(extra=extra))
+        texto = "\n".join(ep.informe_retomar(self.proyecto, self.registro, HOY))
+        self.assertIn("## Marcas de lo no comprobado en el estado vigente", texto)
+        self.assertIn("- VENCIDO el 2026-11-01: Precio del plan: 100", texto)
+        self.assertIn("- vence el 2026-12-01: Plazo del proveedor: 30 días", texto)
+        self.assertIn("- INFERIDO: La API acepta lotes", texto)
+        self.assertIn("- INCOMPLETO, PREVISTO: Migración de datos", texto)
+        self.assertIn("FECHA MAL ESCRITA («pronto»)", texto)
+        self.assertNotIn("Línea sin marcas", texto.split("## Marcas de lo no comprobado")[1].split("## Git")[0])
+
+    def test_sin_marcas_no_agrega_la_seccion(self) -> None:
+        self.proyecto_con_git()
+        texto = "\n".join(ep.informe_retomar(self.proyecto, self.registro, HOY))
+        self.assertNotIn("Marcas de lo no comprobado", texto)
+
+    def test_las_marcas_de_la_historia_no_cuentan_solo_las_del_estado_vigente(self) -> None:
+        self.proyecto_con_git("# Memoria\n\n## Estado vigente — 2026-11-03\n\nTodo en orden.\n\n## Historia\n\nAntes [INFERIDO].\n")
+        texto = "\n".join(ep.informe_retomar(self.proyecto, self.registro, HOY))
+        self.assertNotIn("Marcas de lo no comprobado", texto)
+
     def test_trae_ubicacion_estado_git_y_tamanos(self) -> None:
         self.proyecto_con_git()
         texto = "\n".join(ep.informe_retomar(self.proyecto, self.registro, HOY))
