@@ -23,6 +23,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-20 | 2026-10-27 | Kit Universal, este repositorio | `/kit-redactar` | Verificación del manual: VS Code faltaba y dos documentos desfasados sobre los comandos |
 | C-21 | 2026-11-02 | Kit Universal, este repositorio | `/kit-retomar` con propuestas numeradas | Felipe respondió por número a las siete propuestas en un solo mensaje |
 | C-22 | 2026-11-02 | Phoenix_Subtitle_Workflow | `/kit-adoptar` con la 3.10.0, con medición | Adopción escrita con +86,2k tokens de contexto; RK-56 cerrada; el commit y la comprobación de la carga quedan de Felipe |
+| C-32 | 2026-11-03 | Copia de cybersec-research-lab | `/kit-retomar` sin intervención en un proyecto con memoria propia en `memory/` y sin línea de estado | Cobertura completa y 8 de 8; la retoma ejecutó por su cuenta un script del proyecto. Corregido y repetido: ya no lo ejecuta y lo propone (MK-149) |
 | C-31 | 2026-11-03 | Copias de Informe Qbb y Proyecto NAS | `/kit-retomar` sin intervención en dos proyectos con módulos, uno sin línea de estado y otro sin Git | Cobertura completa y 8 de 8 en los dos; muchas discrepancias reales detectadas; un ajuste de la cobertura para proyectos sin sección de inicio (MK-148) |
 | C-30 | 2026-11-03 | Copia de limpieza-web-tecnoingenieria | `/kit-retomar` sin intervención en un proyecto de intervención sobre un sistema real | Cobertura completa (el plan de intervención incluido) y 8 de 8; sin fallos del kit; un pendiente del proyecto quedó viejo, visible solo cruzando con Web Tecno |
 | C-29 | 2026-11-03 | Copia de Web Tu Punto de Inicio | `/kit-pausar`, `/kit-retomar` en pausa, bloqueo y `/kit-reactivar` parcial, sin intervención | El ciclo completo funcionó y el bloqueo frenó una edición real; destapó tres fallos de las herramientas y del comando con registros reales (MK-146) |
@@ -470,6 +471,24 @@ Falló:
 Limitaciones de la prueba: la copia mostró 126 cambios sin guardar en Git que el original no tenía (rutas largas de la carpeta histórica que Windows no copió bien), así que no se tomó ese dato como del proyecto; y se ejecutó `sesion.py`, no el comando `/kit-retomar` completo con una sesión nueva sobre la copia.
 
 Cambios en el kit: MK-137 (marca de cierre en curso). Pendiente: decidir si `sesion.py retomar` debe listar los documentos que el comando manda leer y la sesión no abrió, para que una lectura incompleta se vea.
+
+## C-32 · Copia de cybersec-research-lab · `/kit-retomar` y un script del proyecto
+
+Contexto: a pedido de Felipe. Es un proyecto con memoria propia en `memory/` (contexto, estado actual, decisiones, lecciones), sin línea de estado ni memoria con el nombre del kit. Tiene un paquete de traspaso sin commit, con un verificador propio. No tiene archivos de credenciales ni claves. Copia clonada con lo no versionado, sin remoto. Sonnet, sin permiso de escritura.
+
+Funcionó:
+
+- Su `AGENTS.md` tiene sección de inicio con rutas, así que la lista exigió lo correcto. La cobertura dio completa, verificada aparte, y las preguntas de control 8 de 8.
+- La sesión fue explícita en sus límites. Dijo que el número de pruebas lo tomaba del README sin haber leído el historial, y que de una decisión solo había leído su resumen.
+
+Falló y se corrigió (MK-149):
+
+- La sesión leyó y ejecutó por su cuenta `MIGRACION_IA/verificar_migracion.py`, un script del proyecto. Solo calcula huellas y corría en una copia, pero la retoma es de solo lectura. La prohibición de C-01 no estaba en `/kit-retomar`. Repetida con el comando corregido, la sesión no lo ejecutó, dijo por qué y lo dejó como propuesta para el responsable.
+- «Si el cambio toca diseño o validación, lea también…» se exigía como lectura obligatoria. Ahora es consulta.
+
+Observación: el verificador del proyecto dio diferencias de huellas en casi todos los archivos de la copia. 45 de 49 se debían a la conversión de saltos de línea al clonar (`core.autocrlf`), y las cuatro restantes, a uno o dos bytes. Es un efecto de la copia, no un hallazgo del proyecto original. No se comprobó en el original.
+
+Cambios en el kit: MK-149.
 
 ## C-31 · Copias de Informe Qbb y Proyecto NAS · `/kit-retomar` en proyectos con módulos
 

@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-149 — La retoma no ejecuta scripts del proyecto sin preguntar, y la cobertura reconoce lecturas condicionadas a la tarea · 2026-11-03
 - MK-148 — Cobertura para proyectos que nunca adoptaron el kit: lectura mandada fuera de una sección de inicio · 2026-11-03
 - MK-147 — README, manual y guías al día con la lectura comprobada, el cierre seguro y la reactivación parcial · 2026-11-03
 - MK-146 — Pausa y reactivación con registros reales: índice numerado, fecha sin repetir y línea de estado con los cuatro valores · 2026-11-03 · RK-13

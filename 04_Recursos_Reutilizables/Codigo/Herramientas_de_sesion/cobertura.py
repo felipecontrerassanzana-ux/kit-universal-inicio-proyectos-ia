@@ -29,7 +29,8 @@ MANIFIESTO = Path(__file__).resolve().with_name("lecturas.json")
 REGISTROS = Path.home() / ".claude" / "projects"
 LIMITE_READ = 2000  # líneas que entrega Read sin límite explícito
 OPCIONAL = re.compile(r"consult|no hace falta|no en cada sesi[oó]n|solo si|si hace falta|seg[uú]n la tarea|cuando (la tarea|el encargo)"
-                      r"|cuando sean? pertinentes?|si es pertinente|cuando corresponda|si corresponde", re.IGNORECASE)
+                      r"|cuando sean? pertinentes?|si es pertinente|cuando corresponda|si corresponde"
+                      r"|\bsi (el cambio|la tarea|el trabajo|el encargo) (toca|lo requiere|lo pide)", re.IGNORECASE)
 RUTA_MD = re.compile(r"`([^`\n]+?\.md)`|(?<![\w/.`\\-])([\w][\w./\\-]*\.md)(?![\w`])")
 REGISTRO_HISTORICO = re.compile(r"DECISIONES|BITACORA|CHANGELOG|HISTORIA", re.IGNORECASE)
 COMANDOS = ("retomar", "adoptar", "iniciar")

@@ -135,6 +135,14 @@ class Requisitos(Base):
         self.assertIn("docs/ROADMAP.md", nombres)
         self.assertNotIn("docs/OTRO.md", nombres)
 
+    def test_lectura_condicionada_a_la_tarea_es_consulta(self) -> None:
+        texto = AGENTS.replace("- Para el porqué, consultar `docs/HISTORIA.md`; no hace falta leerlo en cada sesión.",
+                               "Lea `docs/ROADMAP.md`. Si el cambio toca diseño, lea también `docs/HISTORIA.md`.")
+        (self.raiz / "AGENTS.md").write_text(texto, encoding="utf-8")
+        lista = {r.nombre: r for r in cb.requisitos(self.raiz, "retomar")}
+        self.assertTrue(lista["docs/ROADMAP.md"].obligatorio)
+        self.assertFalse(lista["docs/HISTORIA.md"].obligatorio)
+
     def test_comando_desconocido(self) -> None:
         with self.assertRaises(cb.ErrorDeUso):
             cb.requisitos(self.raiz, "pausar")

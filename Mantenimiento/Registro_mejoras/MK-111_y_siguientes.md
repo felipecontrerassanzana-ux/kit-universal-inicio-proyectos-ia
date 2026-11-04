@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-149 — La retoma no ejecuta scripts del proyecto sin preguntar, y la cobertura reconoce lecturas condicionadas a la tarea · 2026-11-03
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| En la prueba de cybersec-research-lab (C-32), `/kit-retomar` leyó y ejecutó por su cuenta un verificador del proyecto (`MIGRACION_IA/verificar_migracion.py`). Solo calculaba huellas y estaba en una copia, pero la retoma es de solo lectura, y la prohibición de ejecutar scripts del proyecto sin preguntar, nacida en C-01, solo estaba en `/kit-adoptar` y `/kit-recibir`. Además, «Si el cambio toca diseño o validación, lea también…» se exigía como lectura obligatoria. | Ninguna regla del núcleo cambia: durante el trabajo normal ejecutar las pruebas del proyecto es parte del encargo. Cambian el comando `/kit-retomar` y la herramienta de cobertura. | `/kit-retomar` decía «no escribas en el proyecto», pero no impedía ejecutar sus scripts. | `/kit-retomar`: hasta terminar el informe solo se lee; se pueden ejecutar las herramientas del kit que nombra el comando y consultas de Git de solo lectura, no scripts ni pruebas del proyecto sin preguntar. La cobertura marca como consulta «si el cambio, la tarea, el trabajo o el encargo toca, lo requiere o lo pide». Comandos reinstalados en las tres aplicaciones. | comando `kit-retomar`; `04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/cobertura.py`, `pruebas/test_cobertura.py` |
+
+Probado: pruebas de las herramientas de sesión y del instalador en verde. Repetida la retoma con el comando corregido sobre la misma copia: solo ejecutó `sesion.py retomar` y `cobertura`, dijo que no corría el verificador del proyecto sin preguntar y lo dejó como propuesta.
+
 ## MK-148 — Cobertura para proyectos que nunca adoptaron el kit: lectura mandada fuera de una sección de inicio · 2026-11-03
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
