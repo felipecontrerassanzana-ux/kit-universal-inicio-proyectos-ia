@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-150 — el verificador avisa de credenciales no ignoradas por Git y la retoma dice hace cuántos días hay cambios sin guardar · 2026-11-04 · RK-90
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| En las pruebas sobre copias de diez proyectos, una carpeta con nombre de credenciales estaba versionada y el verificador, que solo revisa el contenido con patrones, no avisó (C-31); y tres proyectos tenían cambios sin commit desde hacía semanas, uno con 117 cambios desde septiembre, sin que la retoma lo dijera (C-26, C-27 y C-31) | Verificador de proyecto: comprobaciones mecánicas sin IA; `sesion.py retomar` entrega el estado de Git | El nombre de una carpeta de credenciales no se miraba, y la retoma contaba los cambios sin guardar pero no su antigüedad, de modo que el trabajo sin commit se perdía de vista | `verificar_proyecto.py` suma la comprobación `credenciales`: una carpeta o un archivo con nombre de credenciales (credencial, secreto, contraseña, token, clave, `.env`, llaves) que Git versiona o no ignora da un AVISO; no cuentan el código y la documentación ni `.env.example`, y sin Git no dice nada. `sesion.py retomar` dice hace cuántos días es el cambio sin guardar más antiguo, por la fecha de modificación de los archivos (una pista; los borrados se cuentan aparte), y desde 7 días aconseja guardarlo. Además, una prueba de cierre que dependía de la fecha fija del 2026-11-03 ahora usa la real | `Verificador_de_proyecto/verificar_proyecto.py` y su README, `Herramientas_de_sesion/estado_proyecto.py` y su README, y las pruebas de ambos |
+
+Por el roadmap (RK-90 y RK-91, prioridad alta) y dentro de DK-015. Comprobado: pruebas automáticas, con las cinco nuevas del verificador (fallan con el código anterior) y las tres nuevas de la retoma (dos de ellas fallan con el código anterior; la tercera confirma que sin cambios no habla de antigüedad); el verificador sobre el propio kit sin avisos nuevos; comprobador de coherencia en 0 problemas. Lo de la fecha: la prueba que fallaba el 2026-11-04 ya fallaba antes de este cambio, porque el comando de cierre usa la fecha real. No comprobado: el aviso de credenciales con proyectos reales (solo con repositorios sintéticos) ni la retoma con cambios viejos en una sesión real; el nombre de la carpeta puede dar falsos positivos, por eso es AVISO y no ERROR.
+
 ## MK-149 — La retoma no ejecuta scripts del proyecto sin preguntar, y la cobertura reconoce lecturas condicionadas a la tarea · 2026-11-03
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import hashlib
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -146,6 +148,58 @@ class PruebasVerificador(unittest.TestCase):
         valor = "ghp_" + "a1B2c3D4" * 4 + "e5F6"
         escribir(self.raiz, "Historico/nota.md", f"token {valor}\n")
         self.assertEqual(categorias(vp.verificar(self.raiz)), ["ERROR:secretos"])
+
+    def git(self, *args: str) -> None:
+        subprocess.run(["git", "-C", str(self.raiz), "-c", "user.name=t", "-c", "user.email=t@t", *args],
+                       check=True, capture_output=True)
+
+    @unittest.skipUnless(shutil.which("git"), "requiere Git")
+    def test_una_carpeta_de_credenciales_versionada_se_avisa(self) -> None:
+        escribir(self.raiz, "99_Credenciales_Privadas/accesos.txt", "usuario y notas\n")
+        escribir(self.raiz, "99_Credenciales_Privadas/otro.txt", "más\n")
+        self.git("init", "-q")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "base")
+        hallazgos = vp.verificar(self.raiz)
+        self.assertEqual(categorias(hallazgos), ["AVISO:credenciales"])
+        self.assertEqual(hallazgos[0].donde, "99_Credenciales_Privadas")
+        self.assertIn("versionado en Git (2 archivos)", hallazgos[0].mensaje)
+
+    @unittest.skipUnless(shutil.which("git"), "requiere Git")
+    def test_credenciales_ni_ignoradas_ni_versionadas_se_avisan(self) -> None:
+        escribir(self.raiz, "secretos/notas.txt", "x\n")
+        escribir(self.raiz, ".env", "A=1\n")
+        self.git("init", "-q")
+        hallazgos = vp.verificar(self.raiz)
+        self.assertEqual(sorted(h.donde for h in hallazgos), [".env", "secretos"])
+        self.assertTrue(all("no lo ignora" in h.mensaje for h in hallazgos))
+
+    @unittest.skipUnless(shutil.which("git"), "requiere Git")
+    def test_lo_ignorado_no_da_aviso_aunque_este_versionado_antes(self) -> None:
+        escribir(self.raiz, ".gitignore", "99_Credenciales_Privadas/\n.env\n*.pem\n")
+        escribir(self.raiz, "99_Credenciales_Privadas/accesos.txt", "x\n")
+        escribir(self.raiz, ".env", "A=1\n")
+        escribir(self.raiz, "claves/servidor.pem", "x\n")
+        self.git("init", "-q")
+        self.git("add", "-A")
+        self.git("add", "-f", ".env")
+        self.git("commit", "-q", "-m", "base")
+        donde = sorted(h.donde for h in vp.comprobar_credenciales(self.raiz))
+        # .env está ignorado pero versionado a la fuerza: se avisa; la carpeta ignorada y el .pem ignorado, no
+        self.assertEqual(donde, [".env"])
+
+    @unittest.skipUnless(shutil.which("git"), "requiere Git")
+    def test_nombres_que_no_son_credenciales_ni_ejemplos_no_dan_aviso(self) -> None:
+        escribir(self.raiz, "secretaria/acta.txt", "x\n")  # «secretaria» no es «secreto»
+        escribir(self.raiz, ".env.example", "A=\n")
+        escribir(self.raiz, "docs/guia_de_tokens.md", "x\n")  # documentación
+        escribir(self.raiz, "herramientas/escanear_secretos.py", "x\n")  # código
+        self.git("init", "-q")
+        self.assertEqual(vp.comprobar_credenciales(self.raiz), [])
+
+    def test_sin_git_no_comprueba_credenciales(self) -> None:
+        escribir(self.raiz, "99_Credenciales_Privadas/accesos.txt", "x\n")
+        self.assertEqual(vp.comprobar_credenciales(self.raiz), [])
 
 
 if __name__ == "__main__":

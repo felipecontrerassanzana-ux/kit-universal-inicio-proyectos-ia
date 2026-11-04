@@ -8,6 +8,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+### Agregado
+
+- El verificador de proyecto avisa de carpetas y archivos con nombre de credenciales que Git versiona o no ignora, y `sesion.py retomar` dice hace cuántos días hay cambios sin guardar (MK-150) ([MK-150](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ### Cambiado
 
 - README, manual y guías describen la lectura comprobada, el cierre seguro y la reactivación parcial, y separan lo probado sobre copias del uso real (MK-147) ([MK-147](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
