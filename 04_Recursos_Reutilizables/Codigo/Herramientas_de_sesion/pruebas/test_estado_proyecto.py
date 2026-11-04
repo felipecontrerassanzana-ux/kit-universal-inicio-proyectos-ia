@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -178,6 +179,34 @@ class PruebasRetomar(Base):
         self.assertIn("1 commits por subir", texto)
         self.assertIn("sin hacer `git fetch`", texto)
 
+    def fechar(self, ruta: str, dias_antes: int) -> None:
+        marca = datetime(HOY.year, HOY.month, HOY.day, 12).timestamp() - dias_antes * 86400
+        os.utime(self.proyecto / ruta, (marca, marca))
+
+    def test_la_retoma_dice_hace_cuantos_dias_hay_cambios_sin_guardar(self) -> None:
+        self.proyecto_con_git()
+        self.escribir("Documentos/MEMORIA_PERSISTENTE.md", memoria(extra="cambio\n"))  # modificado: primera línea de status con espacio inicial
+        self.escribir("nuevo.md", "x\n")
+        self.fechar("Documentos/MEMORIA_PERSISTENTE.md", 40)
+        self.fechar("nuevo.md", 2)
+        texto = "\n".join(ep.informe_retomar(self.proyecto, self.registro, HOY))
+        self.assertIn("el más antiguo es de hace 40 días", texto)
+        self.assertIn("Conviene guardarlos", texto)
+
+    def test_cambios_recientes_no_llevan_el_consejo_y_los_borrados_se_cuentan_aparte(self) -> None:
+        self.proyecto_con_git()
+        self.escribir("nuevo.md", "x\n")
+        self.fechar("nuevo.md", 1)
+        (self.proyecto / "Documentos" / "BITACORA_SESIONES.md").unlink()
+        texto = "\n".join(ep.informe_retomar(self.proyecto, self.registro, HOY))
+        self.assertIn("el más antiguo es de hace 1 días; 1 borrados no tienen fecha.", texto)
+        self.assertNotIn("Conviene guardarlos", texto)
+
+    def test_sin_cambios_no_habla_de_antiguedad(self) -> None:
+        self.proyecto_con_git()
+        texto = "\n".join(ep.informe_retomar(self.proyecto, self.registro, HOY))
+        self.assertNotIn("Antigüedad", texto)
+
     def test_sin_memoria_ni_git_lo_dice(self) -> None:
         self.escribir("AGENTS.md", ESTADO)
         texto = "\n".join(ep.informe_retomar(self.proyecto, self.registro, HOY))
@@ -293,7 +322,13 @@ class PruebasCierreEnCurso(Base):
         self.assertIn("falta: el estado vigente de la memoria no lleva la fecha de hoy", informe)
 
     def test_un_cierre_completo_retira_la_marca_y_retomar_no_avisa(self) -> None:
-        self.proyecto_con_git()
+        # `sesion.py cierre` usa la fecha real: el proyecto tiene que llevar la de hoy, no la fija HOY de las demás pruebas
+        hoy = date.today().isoformat()
+        self.proyecto_con_git(memoria(hoy))
+        self.escribir("Documentos/BITACORA_SESIONES.md",
+                      f"| Fecha | Cierre | Qué se hizo |\n|---|---|---|\n| {hoy} | 10:00 | Trabajo. |\n")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "con la fecha de hoy")
         self.correr("cierre", "--iniciar", "--proyecto", str(self.proyecto), "--marcas", str(self.marcas))
         self.assertEqual(len(list(self.marcas.glob("*.json"))), 1)
         codigo, texto = self.correr("cierre", "--proyecto", str(self.proyecto), "--marcas", str(self.marcas))

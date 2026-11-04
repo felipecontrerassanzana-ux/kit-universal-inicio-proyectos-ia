@@ -40,12 +40,38 @@ class ErrorDeUso(Exception):
     pass
 
 
-def git(raiz: Path, *args: str) -> str | None:
+def git(raiz: Path, *args: str, crudo: bool = False) -> str | None:
     try:
         salida = subprocess.run(["git", "-C", str(raiz), *args], capture_output=True, check=True, timeout=30).stdout
     except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired):
         return None
-    return salida.decode("utf-8", errors="replace").strip()
+    texto = salida.decode("utf-8", errors="replace")
+    return texto if crudo else texto.strip()
+
+
+def antiguedad_de_cambios(raiz: Path, hoy: date) -> tuple[int, int] | None:
+    """(días del cambio sin guardar más antiguo, cambios sin fecha por estar borrados) o None si no hay cambios.
+    La edad sale de la fecha de modificación del archivo, no de Git: es una pista, no un dato exacto."""
+    salida = git(raiz, "status", "--porcelain", "-z", crudo=True)
+    if not salida:
+        return None
+    campos = salida.split("\0")
+    fechas, borrados, i = [], 0, 0
+    while i < len(campos):
+        campo = campos[i]
+        i += 1
+        if len(campo) < 4:
+            continue
+        estado, ruta = campo[:2], campo[3:]
+        if "R" in estado or "C" in estado:
+            i += 1  # el nombre de origen de un renombrado viene en el campo siguiente
+        try:
+            fechas.append(date.fromtimestamp((raiz / ruta).stat().st_mtime))
+        except OSError:
+            borrados += 1
+    if not fechas:
+        return (0, borrados) if borrados else None
+    return max(0, (hoy - min(fechas)).days), borrados
 
 
 def raiz_del_proyecto(carpeta: Path) -> tuple[Path, bool]:
@@ -350,6 +376,12 @@ def informe_retomar(carpeta: Path, archivo_registro: Path, hoy: date, marcas: Pa
         cambios = [l for l in (git(raiz, "status", "--porcelain") or "").split("\n") if l]
         salida += [f"- Rama: `{rama}`. Cambios sin guardar: {len(cambios)}."]
         salida += [f"  {l}" for l in cambios[:10]] + ([f"  (+{len(cambios) - 10} más)"] if len(cambios) > 10 else [])
+        edad = antiguedad_de_cambios(raiz, hoy) if cambios else None
+        if edad:
+            dias, borrados = edad
+            sin_fecha = f"; {borrados} borrados no tienen fecha" if borrados else ""
+            aviso = " Conviene guardarlos en un commit o decidir qué se descarta: el trabajo sin commit se pierde con facilidad." if dias >= 7 else ""
+            salida.append(f"- Antigüedad de los cambios sin guardar (heurística, por la fecha de modificación de los archivos): el más antiguo es de hace {dias} días{sin_fecha}.{aviso}")
         contador = git(raiz, "rev-list", "--left-right", "--count", "@{u}...HEAD")
         if contador:
             detras, adelante = contador.split()

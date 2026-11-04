@@ -15,6 +15,9 @@ Comprobaciones (cada hallazgo es ERROR o AVISO):
              contexto)
   secretos   no hay claves, tokens ni contraseñas escritas en archivos de texto;
              el hallazgo dice archivo y línea, nunca el valor
+  credenciales  una carpeta o un archivo con nombre de credenciales (credencial,
+             secreto, contraseña, token, clave, .env, llaves) debe estar ignorado
+             por Git; avisa si está versionado o si Git lo subiría con `git add`
   enlaces    los enlaces relativos de los .md apuntan a archivos que existen
              (no comprueba anclas)
 
@@ -27,6 +30,7 @@ from __future__ import annotations
 import argparse
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 from urllib.parse import unquote
@@ -34,6 +38,7 @@ from urllib.parse import unquote
 TOPE_AGENTS = 32 * 1024  # bytes que Codex lee de las reglas del proyecto
 TOPE_ESTADO = 4 * 1024  # «unos 4 KB», componente 04
 TOPE_REGISTRO = 60 * 1024  # «unos 60 KB», regla 8 de AHORRO_DE_CONTEXTO.md
+SEPARADOR_NUL = chr(0)  # separador de las salidas de git con -z
 TOPE_ESCANEO = 1024 * 1024  # no se leen archivos de texto de más de 1 MB
 LINEAS_DE_ESTADO = 10  # la línea de estado va «al comienzo»
 
@@ -56,6 +61,13 @@ SECRETOS = (
     ("clave de API", re.compile(r"\bsk-(?:ant-)?[A-Za-z0-9_-]{20,}")),
     ("token de Slack", re.compile(r"\bxox[abprs]-[A-Za-z0-9-]{10,}")),
 )
+# Nombre de credenciales: la palabra completa (sin letras pegadas, para no tomar «secretaría»), con guiones bajos,
+# números o puntos alrededor. Los archivos de código y documentación que hablan de credenciales no cuentan.
+NOMBRE_DE_CREDENCIALES = re.compile(
+    r"(?i)(?<![a-zñ])(?:credenciales?|credentials?|secretos?|secrets?|contraseñas?|passwords?|tokens?|claves?)(?![a-zñ])")
+LLAVE_PRIVADA = re.compile(r"(?i)(?:\.(?:pem|key|pfx|p12)|^id_(?:rsa|dsa|ecdsa|ed25519))$")
+ENV_DE_EJEMPLO = re.compile(r"(?i)\.(?:example|sample|template|dist)$")
+SUFIJOS_DE_CODIGO_Y_DOCUMENTACION = {".md", ".py", ".ps1", ".psm1", ".sh", ".js", ".ts", ".cmd", ".bat"}
 ASIGNACION = re.compile(
     r"(?i)\b(?:password|passwd|contraseña|clave|token|secret|api[_-]?key)\b[\"']?\s*[:=]\s*[\"']?([^\s\"',;]{8,})"
 )
@@ -213,6 +225,57 @@ def comprobar_secretos(raiz: Path, todos: list[Path]) -> list[Hallazgo]:
     return hallazgos
 
 
+def es_nombre_de_credenciales(nombre: str, es_carpeta: bool) -> bool:
+    if es_carpeta:
+        return bool(NOMBRE_DE_CREDENCIALES.search(nombre))
+    if nombre.lower().startswith(".env"):
+        return not ENV_DE_EJEMPLO.search(nombre)
+    if Path(nombre).suffix.lower() in SUFIJOS_DE_CODIGO_Y_DOCUMENTACION:
+        return False
+    return bool(LLAVE_PRIVADA.search(nombre) or NOMBRE_DE_CREDENCIALES.search(nombre))
+
+
+def git_en(raiz: Path, *args: str, entrada: bytes | None = None) -> bytes | None:
+    try:
+        return subprocess.run(["git", "-C", str(raiz), *args], input=entrada, capture_output=True, timeout=60).stdout
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+
+
+def comprobar_credenciales(raiz: Path) -> list[Hallazgo]:
+    """Carpetas y archivos con nombre de credenciales que Git versiona o no ignora. Sin Git, no hay qué decir."""
+    if (git_en(raiz, "rev-parse", "--is-inside-work-tree") or b"").strip() != b"true":
+        return []
+    candidatos = []  # (ruta relativa, es carpeta)
+    for carpeta, subcarpetas, nombres in os.walk(raiz):
+        subcarpetas[:] = sorted(d for d in subcarpetas if d not in EXCLUIDAS)
+        for d in list(subcarpetas):
+            if es_nombre_de_credenciales(d, True):
+                candidatos.append(((Path(carpeta) / d).relative_to(raiz).as_posix(), True))
+                subcarpetas.remove(d)  # un hallazgo por carpeta, no uno por cada archivo de su interior
+        for nombre in sorted(nombres):
+            ruta = Path(carpeta) / nombre
+            if es_nombre_de_credenciales(nombre, False) and ruta.is_file() and not ruta.is_symlink():
+                candidatos.append((ruta.relative_to(raiz).as_posix(), False))
+    if not candidatos:
+        return []
+    versionados = [r for r in (git_en(raiz, "ls-files", "-z") or b"").decode("utf-8", "replace").split(SEPARADOR_NUL) if r]
+    hallazgos = []
+    for ruta, es_carpeta in candidatos:
+        dentro = [v for v in versionados if v == ruta or v.startswith(ruta + "/")]
+        tipo = "la carpeta" if es_carpeta else "el archivo"
+        if dentro:
+            cuantos = f" ({len(dentro)} archivos)" if es_carpeta else ""
+            hallazgos.append(Hallazgo("AVISO", "credenciales", ruta,
+                                      f"{tipo} lleva nombre de credenciales y está versionado en Git{cuantos}; si guarda secretos, hay que sacarlo de Git y rotarlos"))
+        elif (git_en(raiz, "ls-files", "--others", "--exclude-standard", "-z", "--", ruta) or b"").strip(SEPARADOR_NUL.encode()):
+            # hay archivos sin versionar que `.gitignore` no cubre: el próximo `git add -A` los subiría
+            hallazgos.append(Hallazgo("AVISO", "credenciales", ruta,
+                                      f"{tipo} lleva nombre de credenciales y `.gitignore` no lo ignora: un `git add -A` lo subiría"))
+    return hallazgos
+
+
+
 def comprobar_enlaces(raiz: Path, todos: list[Path]) -> list[Hallazgo]:
     """Un hallazgo por documento con enlaces rotos; AVISO si está en una carpeta histórica."""
     hallazgos = []
@@ -242,7 +305,7 @@ def verificar(raiz: Path) -> list[Hallazgo]:
     todos = archivos(raiz)
     return (comprobar_reglas(raiz) + comprobar_marcadores(raiz) + comprobar_memoria(raiz, todos)
             + comprobar_registros(raiz, todos) + comprobar_secretos(raiz, todos)
-            + comprobar_enlaces(raiz, todos))
+            + comprobar_credenciales(raiz) + comprobar_enlaces(raiz, todos))
 
 
 def main() -> int:
