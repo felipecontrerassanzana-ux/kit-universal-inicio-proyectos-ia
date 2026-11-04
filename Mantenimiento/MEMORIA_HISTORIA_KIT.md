@@ -15,6 +15,7 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
+- 2026-11-04 · Mudanza real de ChatGPT a Proyectos IA y corrección de la mudanza (MK-159)
 - 2026-11-04 · Octava sesión: versión 3.13.1, banco de pruebas, reparador de rutas, flujo de GitHub y mudanza de carpetas copiando y verificando
 - 2026-11-03 · Cierre de la sexta sesión, antes de la 3.12.0
 - 2026-11-03 · Estado vigente previo al cierre de la sexta sesión

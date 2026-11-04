@@ -396,6 +396,7 @@ function Procesar-Eventos {
                 if ($script:ejecucion.Tipo -like "mover-*") {
                     $c.TextoSalidaMover.AppendText([string]$evento.mensaje + "`r`n"); $c.TextoSalidaMover.ScrollToEnd()
                     if ([string]$evento.mensaje -like "LISTO_PARA_MOVER: SI*") { $script:ejecucion.ListoParaMover = $true }
+                    if ([string]$evento.mensaje -like "LISTO_PARA_MOVER: NO*") { $script:ejecucion.MotivoNoListo = ([string]$evento.mensaje).Substring("LISTO_PARA_MOVER: NO".Length).Trim().Trim("(", ")") }
                 }
             }
             "paso_iniciado" {
@@ -437,10 +438,11 @@ function Terminar-Mudanza {
     if ($script:ejecucion.Tipo -eq "mover-comprobar") {
         if ($correcta -and $script:ejecucion.ListoParaMover) {
             $script:moverComprobado = $script:ejecucion.FirmaMudanza
-            $c.TextoEstadoMover.Text = "Comprobación correcta: nada está en uso y se puede mover. Pulse «Mover»."
+            $c.TextoEstadoMover.Text = "LISTA: la comprobación salió bien. Pulse «Copiar y verificar». Si el resultado avisa de carpetas en uso, se pueden copiar igual; solo habrá que cerrarlas para borrar el original después."
         } else {
             $script:moverComprobado = $null
-            $c.TextoEstadoMover.Text = "No está listo. Lea el resultado: lo más probable es una carpeta en uso (cierre VS Code y Claude Code) o proyectos con cambios sin guardar."
+            $motivo = if ($script:ejecucion.MotivoNoListo) { $script:ejecucion.MotivoNoListo } else { "la comprobación no pudo terminar; lea el resultado" }
+            $c.TextoEstadoMover.Text = "NO LISTA: $motivo. «Copiar y verificar» sigue desactivado hasta que la comprobación salga bien."
         }
     } elseif ($script:ejecucion.Tipo -eq "mover-borrar") {
         $c.TextoEstadoMover.Text = if ($correcta) { "El original se borró después de comprobar que no había cambiado. Lo copiado quedó en la ubicación nueva." } else { "El original NO se borró (o no del todo). Lea el resultado: dice por qué. Nada de lo copiado se perdió." }
@@ -450,7 +452,12 @@ function Terminar-Mudanza {
         $c.TextoEstadoMover.Text = if ($correcta) { "Mudanza completa y verificada: todo se copió y se comprobó archivo por archivo. El original sigue donde estaba; bórrelo con «Borrar el original» cuando lo haya evaluado. Si el kit estaba dentro de lo movido, cierre este instalador y ábralo desde la ubicación nueva." } else { "La mudanza NO terminó bien. Lea el resultado y el registro: el original no se tocó." }
         Buscar-UltimaMudanza
     }
-    Escribir-Estado ("Mudanza de carpetas: {0}." -f $Resumen.resultado)
+    if ($script:ejecucion.Tipo -eq "mover-comprobar") {
+        # «completo» solo dice que la comprobación terminó sin errores, no que la mudanza esté lista.
+        Escribir-Estado ("Comprobación terminada: {0}." -f $(if ($correcta -and $script:ejecucion.ListoParaMover) { "lista para copiar" } else { "NO está lista" }))
+    } else {
+        Escribir-Estado ("Mudanza de carpetas: {0}." -f $Resumen.resultado)
+    }
 }
 
 function Iniciar-Mudanza {
@@ -465,6 +472,7 @@ function Iniciar-Mudanza {
     Iniciar-Motor -Tipo $(if ($Aplicar) { "mover-aplicar" } else { "mover-comprobar" }) -Plan $plan -Carpeta $carpeta
     $script:ejecucion.FirmaMudanza = $firma
     $script:ejecucion.ListoParaMover = $false
+    $script:ejecucion.MotivoNoListo = ""
 }
 
 function Iniciar-BorradoOriginal {

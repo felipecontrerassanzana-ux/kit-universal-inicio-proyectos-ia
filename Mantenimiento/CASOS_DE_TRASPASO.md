@@ -23,6 +23,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-20 | 2026-10-27 | Kit Universal, este repositorio | `/kit-redactar` | Verificación del manual: VS Code faltaba y dos documentos desfasados sobre los comandos |
 | C-21 | 2026-11-02 | Kit Universal, este repositorio | `/kit-retomar` con propuestas numeradas | Felipe respondió por número a las siete propuestas en un solo mensaje |
 | C-22 | 2026-11-02 | Phoenix_Subtitle_Workflow | `/kit-adoptar` con la 3.10.0, con medición | Adopción escrita con +86,2k tokens de contexto; RK-56 cerrada; el commit y la comprobación de la carga quedan de Felipe |
+| C-34 | 2026-11-04 | Carpeta `ChatGPT` de Felipe, con 17 elementos y 0,97 GB | La primera mudanza real, desde la pestaña «Mover carpeta» del instalador, con Felipe delante | Quedó completa, verificada y con el original borrado, pero solo tras sortear un defecto: la comprobación decía NO porque la carpeta de origen estaba en uso, aunque copiar no la toca. Dejó además dos archivos del escritorio con la ruta vieja (MK-159) |
 | C-33 | 2026-11-04 | Copias de LLM Personality Engineering, cumplimiento-tecnoingenieria, ia-tecnoingenieria y Web Tecno | `/kit-recibir`, `/kit-revisar`, `/kit-redactar` y `/kit-informe` sin intervención, con Opus | Los cuatro siguieron su procedimiento y respondieron 10 de 10 preguntas de control; sin fallos graves del kit. Observaciones: el informe puso recomendaciones propias con la voz de quien firma (RK-99) y estos comandos no tienen cobertura por código (RK-100). Destapó un defecto de `--permitir-escritura` de la herramienta de pruebas (MK-152) |
 | C-32 | 2026-11-03 | Copia de cybersec-research-lab | `/kit-retomar` sin intervención en un proyecto con memoria propia en `memory/` y sin línea de estado | Cobertura completa y 8 de 8; la retoma ejecutó por su cuenta un script del proyecto. Corregido y repetido: ya no lo ejecuta y lo propone (MK-149) |
 | C-31 | 2026-11-03 | Copias de Informe Qbb y Proyecto NAS | `/kit-retomar` sin intervención en dos proyectos con módulos, uno sin línea de estado y otro sin Git | Cobertura completa y 8 de 8 en los dos; muchas discrepancias reales detectadas; un ajuste de la cobertura para proyectos sin sección de inicio (MK-148) |
@@ -472,6 +473,27 @@ Falló:
 Limitaciones de la prueba: la copia mostró 126 cambios sin guardar en Git que el original no tenía (rutas largas de la carpeta histórica que Windows no copió bien), así que no se tomó ese dato como del proyecto; y se ejecutó `sesion.py`, no el comando `/kit-retomar` completo con una sesión nueva sobre la copia.
 
 Cambios en el kit: MK-137 (marca de cierre en curso). Pendiente: decidir si `sesion.py retomar` debe listar los documentos que el comando manda leer y la sesión no abrió, para que una lectura incompleta se vea.
+
+## C-34 · Carpeta `ChatGPT` de Felipe · mudanza real a `Proyectos IA` desde la pestaña «Mover carpeta»
+
+Contexto: el 2026-11-04, tras integrar la mudanza que copia y verifica (MK-158), Felipe ejecutó el instalador del kit desde su propia carpeta para mover los 17 elementos de `Documentos\Proyectos IA\ChatGPT` a `Documentos\Proyectos IA`. Es la observación pendiente de RK-104. Lo que sigue sale de los registros de la mudanza y de los del instalador, y de lo que Felipe contó.
+
+Funcionó:
+
+- La copia: 6.370 archivos y 1.798 carpetas (0,97 GB) en 70 segundos, con la verificación SHA-256 sin ninguna diferencia, 63 archivos reescritos y la segunda verificación correcta. Estado `COMPLETA`.
+- El borrado verificado del original: 8.173 elementos comprobados y borrados sin fallos, a las 12:58, y la carpeta `ChatGPT` quitada.
+- El equipo: `ruta.txt`, `proyectos.json`, los historiales de Claude Code (cuatro carpetas copiadas) y los comandos del kit, que quedaron en la 3.13.1 apuntando a la ruta nueva. Los 21 accesos directos (`.lnk`) se regeneraron con «Actualizar accesos.cmd».
+
+Falló o quedó por corregir:
+
+- La comprobación terminaba con `LISTO_PARA_MOVER: NO (hay carpetas en uso)` por la carpeta `ChatGPT` misma, también con «Forzar», así que «Copiar y verificar» quedaba desactivado. Copiar no toca el original, pero la comprobación aplicaba la regla de mover: renombra cada carpeta un instante y la de origen estaba en uso por el propio instalador, que corría desde dentro de ella, y por la aplicación y la sesión de Claude Code abiertas allí. Felipe lo sorteó cerrando la aplicación y copiando el kit fuera de `ChatGPT` para abrir el instalador desde allí. Nunca se había probado el instalador corriendo desde dentro de la carpeta que se muda.
+- El estado de la ventana decía «hecho» al terminar la comprobación, que solo significa que terminó sin errores y no que estuviera lista; Felipe lo leyó como éxito y no entendía por qué no podía copiar.
+- «Actualizar accesos.cmd» y «Horas por proyecto.cmd» llevan rutas absolutas escritas por el paso 06 del instalador, y la mudanza solo avisaba de ellos. El primero siguió buscando en `ChatGPT` y dio error, y Felipe lo editó a mano (dejó la misma carpeta como raíz dos veces, que da a cada acceso el sufijo « (Proyectos IA)»); el segundo quedó apuntando a un kit que ya no existía.
+- `~/.claude/CLAUDE.md`, línea 39, y dos entradas de `~/.claude.json` siguieron con la ruta vieja, como la herramienta avisa que ocurre. La línea 39 se corrigió a mano después.
+
+Límites: una sola mudanza, con una persona y un equipo; no se observó la reanudación de una mudanza interrumpida ni su deshacer (RK-103).
+
+Cambios en el kit: MK-159.
 
 ## C-33 · Copias de cuatro proyectos · `/kit-recibir`, `/kit-revisar`, `/kit-redactar` y `/kit-informe` sin intervención
 

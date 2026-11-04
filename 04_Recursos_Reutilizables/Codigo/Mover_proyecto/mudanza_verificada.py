@@ -111,10 +111,12 @@ def fallar(b: Bitacora, resultado: dict, estado: str, motivo: str, ruta_resultad
 
 
 def copiar_y_verificar(antes: str, despues: str, plan: mc.Plan, historicas: bool, reinstalar: bool, home: Path,
-                       reinstalador: Callable[[str], list[str]], base_registro: Path) -> tuple[list[str], int]:
+                       reinstalador: Callable[[str], list[str]], base_registro: Path, en_uso: list[str] | None = None) -> tuple[list[str], int]:
     carpeta = base_registro / nuevo_id()
     b = Bitacora(carpeta)
     try:
+        if en_uso:
+            b("En uso (no impide copiar, pero borrar el original después exigirá cerrarlas): " + ", ".join(en_uso))
         return _copiar_y_verificar(b, carpeta, antes, despues, plan, historicas, reinstalar, home, reinstalador)
     finally:
         b.cerrar()  # también si algo inesperado lanza un error: el registro queda cerrado y completo hasta ahí
@@ -274,6 +276,8 @@ def _copiar_y_verificar(b: Bitacora, carpeta: Path, antes: str, despues: str, pl
             b(f"  {linea}")
     elif kit_nuevo:
         b(f"  Comandos del kit: no se reinstalaron (--no-reinstalar); se reinstalan con `instalar.py --kit {kit_nuevo}`.")
+    for linea in mc.reescribir_accesos(home, antes, despues, True, plan.modo, equipo / "escritorio"):
+        b(f"  {linea}")
     for linea in mc.lo_que_solo_se_informa(home, antes):
         b(linea)
 
@@ -373,6 +377,11 @@ def _borrar_original(b: Bitacora, carpeta_registro: Path, resultado: dict, ruta_
             continue
         total += len(guardado)
         b(f"  {origen.name}: sin cambios desde la copia y todo está en {destino} ({len(guardado)} elementos).")
+    # Borrar sí exige las carpetas libres, a diferencia de copiar: se comprueba antes de borrar nada, para no dejar el original a medias.
+    if not problemas:
+        en_uso = mc.en_uso([Path(e["origen"]) for e in resultado["elementos"]])
+        if en_uso:
+            problemas.append("estas carpetas están en uso (cerrar las ventanas de VS Code y de Claude Code, y los programas que las usen, y volver a intentarlo): " + ", ".join(en_uso))
     if problemas:
         for p in problemas:
             b(f"  NO SE BORRA: {p}")
@@ -395,8 +404,11 @@ def _borrar_original(b: Bitacora, carpeta_registro: Path, resultado: dict, ruta_
         with os.scandir(cv.larga(antes)) as it:
             vacia = not any(True for _ in it)
         if vacia:
-            os.rmdir(cv.larga(antes))
-            b(f"  Carpeta vacía quitada: {antes}")
+            try:
+                os.rmdir(cv.larga(antes))
+                b(f"  Carpeta vacía quitada: {antes}")
+            except OSError as error:
+                b(f"  La carpeta vacía {antes} no se pudo quitar (algo la usa como carpeta de trabajo: {error}); quitarla a mano después.")
     resultado["original_borrado"] = not fallos
     resultado["borrado"] = {"fecha": datetime.now().isoformat(timespec="seconds"), "elementos": borrados, "fallos": fallos}
     guardar_json(ruta_resultado, resultado)

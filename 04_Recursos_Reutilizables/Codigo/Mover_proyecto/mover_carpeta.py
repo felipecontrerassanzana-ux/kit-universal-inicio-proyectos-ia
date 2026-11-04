@@ -18,7 +18,8 @@ a `Documentos\Proyectos IA`. Con un solo proyecto, use `mover_proyecto.py`. Uso:
   --incluir-historicas  reescribe también las carpetas históricas (por defecto son cortes congelados).
   --no-reinstalar no vuelve a instalar los comandos del kit.
   --comprobar-uso en la comprobación, mira además qué carpetas están en uso (las renombra un instante y las devuelve) y si hay
-                  espacio, y termina con una línea `LISTO_PARA_MOVER: SI` o `NO (motivo)`. Con --aplicar se comprueba siempre.
+                  espacio, y termina con una línea `LISTO_PARA_MOVER: SI` o `NO (motivo)`. Con --aplicar se comprueba siempre. Al copiar, que algo esté
+                  en uso se avisa y no impide copiar.
   --borrar-original REGISTRO   borra el original de una mudanza completa, tras volver a comprobar que no cambió.
 
 Qué hace con --aplicar en modo copiar, en este orden (si una fase falla, lo que ya estaba queda como estaba y el original no se toca):
@@ -31,16 +32,19 @@ Qué hace con --aplicar en modo copiar, en este orden (si una fase falla, lo que
   7. Reescribe en su sitio las rutas de los proyectos vecinos (los que ya estaban en el destino), con respaldo de cada original.
   8. El equipo: copia y verifica el historial y la memoria de Claude Code, y actualiza `ruta.txt`, el registro de ubicaciones
      y los comandos instalados, con respaldo de lo anterior.
-Antes de empezar comprueba que nada esté en uso: en Windows, una carpeta con una ventana de VS Code, una sesión de Claude Code
-o un programa con ella como carpeta de trabajo se copia mal (sus archivos cambian) y no se puede borrar después.
+En Windows, una carpeta con una ventana de VS Code, una sesión de Claude Code o un programa con ella como carpeta de trabajo está
+«en uso». Al mover (renombrar) se comprueba antes de empezar y, si algo lo está, no se mueve nada. Al copiar solo se avisa, porque el
+original no se toca (y la carpeta de origen misma ni se prueba); si un archivo cambia mientras se copia, la verificación lo detecta.
+Borrar el original sí las necesita libres, y lo comprueba antes de borrar nada.
 
 Todo queda en una carpeta de registro por mudanza: informe con la hora de cada línea, manifiestos de cada archivo, verificaciones,
 archivos reescritos, respaldos y resultado. Borrar el original es otra orden: vuelve a comprobar que el original no cambió desde
 la copia y que todo está en el destino, y solo entonces borra; los historiales de Claude Code del origen se dejan.
 
 Lo que no se copia ni se compara: los permisos de acceso (ACL), los flujos de datos alternativos, la fecha de creación y los propietarios.
-Lo que solo informa, sin tocarlo: si `~/.claude/CLAUDE.md` o `~/.claude.json` mencionan la ruta antigua, y los accesos directos y las
-ventanas recientes de VS Code. Sale con 0 si terminó, con 1 si la mudanza falló o quedó incompleta y con 2 si no pudo empezar.
+Reescribe, con respaldo, las rutas de `Actualizar accesos.cmd` y `Horas por proyecto.cmd` de la carpeta `Proyectos IA` del escritorio.
+Lo que solo informa, sin tocarlo: si `~/.claude/CLAUDE.md` o `~/.claude.json` mencionan la ruta antigua, y los accesos directos (.lnk)
+y las ventanas recientes de VS Code. Sale con 0 si terminó, con 1 si la mudanza falló o quedó incompleta y con 2 si no pudo empezar.
 """
 
 from __future__ import annotations
@@ -52,6 +56,7 @@ import re
 import shutil
 import subprocess
 import sys
+from datetime import datetime
 from pathlib import Path
 from typing import Callable
 
@@ -321,6 +326,71 @@ def reinstalar_comandos(kit: str) -> list[str]:
     return informe
 
 
+AYUDAS_DEL_ESCRITORIO = ("Actualizar accesos.cmd", "Horas por proyecto.cmd")
+RAICES = re.compile(r"(-Raices\s+)((?:'(?:[^']|'')*'(?:\s*,\s*)?)+)")
+EXCLUIR = re.compile(r"(\s+-Excluir\s+)((?:'(?:[^']|'')*'(?:\s*,\s*)?)+)")
+ELEMENTO = re.compile(r"'(?:[^']|'')*'")
+
+
+def carpetas_de_accesos(home: Path) -> list[Path]:
+    """Las carpetas «Proyectos IA» del escritorio donde el instalador deja sus archivos de ayuda."""
+    candidatas = (home / "Desktop" / "Proyectos IA", home / "OneDrive" / "Desktop" / "Proyectos IA")
+    return [c for c in candidatas if c.is_dir()]
+
+
+def ordenar_listas_de_accesos(texto: str, antes: str, despues: str, modo: str) -> str:
+    """Tras mover, las raíces de «Actualizar accesos.cmd» pueden quedar repetidas (la carpeta movida y la de destino son ahora
+    la misma) y la exclusión del nombre de la carpeta movida sobra: se quita la repetición y la exclusión."""
+    def sin_repetidas(m: re.Match[str]) -> str:
+        vistas: set[str] = set()
+        elementos = []
+        for e in ELEMENTO.findall(m.group(2)):
+            k = clave(e[1:-1].replace("''", "'").rstrip("\\/"))
+            if k not in vistas:
+                vistas.add(k)
+                elementos.append(e)
+        return m.group(1) + ",".join(elementos)
+
+    def sin_la_movida(m: re.Match[str]) -> str:
+        movida = os.path.basename(os.path.normpath(antes)).lower()
+        nombre_nuevo = os.path.basename(os.path.normpath(despues))
+        elementos = []
+        for e in ELEMENTO.findall(m.group(2)):
+            if e[1:-1].lower() != movida:
+                elementos.append(e)
+            elif modo == "renombrar":
+                elementos.append("'" + nombre_nuevo.replace("'", "''") + "'")
+        return (m.group(1) + ",".join(elementos)) if elementos else ""
+
+    return EXCLUIR.sub(sin_la_movida, RAICES.sub(sin_repetidas, texto))
+
+
+def reescribir_accesos(home: Path, antes: str, despues: str, aplicar: bool, modo: str, respaldo: Path) -> list[str]:
+    """Reescribe las rutas de «Actualizar accesos.cmd» y «Horas por proyecto.cmd» del escritorio. Con respaldo del original."""
+    informe = []
+    for carpeta in carpetas_de_accesos(home):
+        for nombre in AYUDAS_DEL_ESCRITORIO:
+            ruta = carpeta / nombre
+            texto = mp.leer_texto(ruta) if ruta.is_file() else None
+            if texto is None:
+                continue
+            nuevo, total = texto, 0
+            for patron, reemplazo, _ in mp.transformaciones(antes, despues):
+                nuevo, n = patron.subn(lambda _m, r=reemplazo: r, nuevo)
+                total += n
+            ordenado = ordenar_listas_de_accesos(nuevo, antes, despues, modo)
+            if ordenado == texto:
+                continue
+            informe.append(f"- {ruta}: {total} rutas reescritas" + (" y las carpetas de proyectos ordenadas" if ordenado != nuevo else "") + ".")
+            nuevo = ordenado
+            if aplicar:
+                destino = respaldo / ruta.name
+                destino.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(ruta, destino)
+                ruta.write_bytes(nuevo.encode("utf-8"))
+    return (["Archivos de ayuda del escritorio (con respaldo del original en el registro):"] + informe) if informe else []
+
+
 def lo_que_solo_se_informa(home: Path, antes: str) -> list[str]:
     patron = re.compile("|".join(re.escape(f) for f in dict.fromkeys(mp.variantes(os.path.normpath(antes)))), re.IGNORECASE)
     informe = ["Lo que esta herramienta solo informa y no toca:"]
@@ -333,7 +403,8 @@ def lo_que_solo_se_informa(home: Path, antes: str) -> list[str]:
                 continue
             if n:
                 informe.append(f"- ~/{relativo} menciona la ruta antigua {n} veces: se corrige a mano (en `.claude.json` van los permisos y la confianza por carpeta).")
-    informe.append("- Accesos directos del escritorio: ejecutar `Actualizar accesos.cmd` en la carpeta `Proyectos IA` del escritorio, si se usa.")
+    informe.append("- Accesos directos (.lnk) del escritorio: ejecutar `Actualizar accesos.cmd` en la carpeta `Proyectos IA` del escritorio, si se usa. "
+                   "Esta herramienta ya reescribe las rutas de ese archivo y de `Horas por proyecto.cmd`; si están en otra carpeta, se corrigen a mano.")
     informe.append("- Ventanas recientes de VS Code: se vuelve a abrir cada carpeta.")
     return informe
 
@@ -350,15 +421,18 @@ def ejecutar(antes: str, despues: str, aplicar: bool, forzar: bool, vecinos: boo
     plan = plan_de_movimiento(Path(antes), Path(despues), vecinos)
     if aplicar and plan.sucios and not forzar:
         raise ErrorDeUso("estos proyectos tienen cambios sin guardar en Git; guárdelos antes o use --forzar: " + ", ".join(plan.sucios))
-    # Antes de empezar a mover se comprueba que nada esté en uso: una mudanza a medias es peor que ninguna.
-    bloqueados = en_uso(plan.movidos + ([Path(antes)] if plan.modo == "fusionar" else [])) if (aplicar or comprobar_uso) else []
-    if aplicar and bloqueados:
+    # Mover renombra: antes de empezar se comprueba que nada esté en uso, porque una mudanza a medias es peor que ninguna.
+    # Copiar no toca el original, así que «en uso» solo avisa (la carpeta de origen misma ni se prueba: una ventana, una sesión o
+    # este instalador pueden tenerla de carpeta de trabajo y eso no impide copiar). Borrar el original, que sí las necesita
+    # libres, lo comprueba antes de borrar.
+    bloqueados = en_uso(plan.movidos + ([Path(antes)] if plan.modo == "fusionar" and modo == "mover" else [])) if (aplicar or comprobar_uso) else []
+    if aplicar and bloqueados and modo == "mover":
         raise ErrorDeUso("no se movió nada porque estas carpetas están en uso (cerrar las ventanas de VS Code y de Claude Code, y los programas que las usen): "
                          + ", ".join(bloqueados))
     if modo == "copiar" and aplicar:
         import mudanza_verificada
         return mudanza_verificada.copiar_y_verificar(antes, despues, plan, historicas, reinstalar, home, reinstalador,
-                                                     registro or home / ".kit-universal" / "mudanzas")
+                                                     registro or home / ".kit-universal" / "mudanzas", en_uso=bloqueados)
     cabecera = "" if aplicar else ("Simulación: no se movió ni se reescribió nada (la comprobación de uso renombra cada carpeta un instante y la devuelve). "
                                    if comprobar_uso else "Simulación: no se escribió nada. ")
     informe = [cabecera + f"{plan.modo.capitalize()} {antes} -> {despues} ({len(plan.movidos)} elementos)."]
@@ -374,7 +448,12 @@ def ejecutar(antes: str, despues: str, aplicar: bool, forzar: bool, vecinos: boo
                        f"(SHA-256) y el original no se toca; borrarlo es un paso aparte. Espacio libre: {libre / 1024 ** 3:.1f} GB"
                        + (" (NO alcanza)." if sin_espacio else " (alcanza)."))
     if comprobar_uso and not aplicar:
-        informe.append(("En uso (Windows no las deja mover): " + ", ".join(bloqueados)) if bloqueados else "En uso: ninguna de las carpetas a mover.")
+        if not bloqueados:
+            informe.append("En uso: ninguna de las carpetas a mover.")
+        elif modo == "copiar":
+            informe.append("En uso (se puede copiar igual; para borrar el original después habrá que cerrarlas): " + ", ".join(bloqueados))
+        else:
+            informe.append("En uso (Windows no las deja mover): " + ", ".join(bloqueados))
     if plan.sucios:
         informe.append(f"Con cambios sin guardar en Git ({len(plan.sucios)}): {', '.join(plan.sucios[:LIMITE_LINEAS])}")
     fallos = 0
@@ -385,6 +464,8 @@ def ejecutar(antes: str, despues: str, aplicar: bool, forzar: bool, vecinos: boo
     informe += texto[:LIMITE_LINEAS] + ([f"  (+{len(texto) - LIMITE_LINEAS} líneas más)"] if len(texto) > LIMITE_LINEAS else [])
     kit_informe, kit_nuevo = actualizar_kit_universal(home, antes, despues, aplicar)
     informe += kit_informe
+    respaldo_escritorio = home / ".kit-universal" / "respaldos" / datetime.now().strftime("%Y%m%d-%H%M%S") / "escritorio"
+    informe += reescribir_accesos(home, antes, despues, aplicar, plan.modo, respaldo_escritorio)
     informe += mover_historial_de_claude(home, antes, despues, aplicar)
     if kit_nuevo:
         if aplicar and reinstalar:
@@ -393,7 +474,7 @@ def ejecutar(antes: str, despues: str, aplicar: bool, forzar: bool, vecinos: boo
             informe.append(f"Comandos del kit: se reinstalarían con `instalar.py --kit {kit_nuevo}`" + ("." if not aplicar else " (omitido por --no-reinstalar)."))
     informe += lo_que_solo_se_informa(home, antes)
     if comprobar_uso and not aplicar:
-        motivos = (["hay carpetas en uso"] if bloqueados else []) + (["hay proyectos con cambios sin guardar y no se pidió --forzar"] if plan.sucios and not forzar else []) \
+        motivos = (["hay carpetas en uso"] if bloqueados and modo == "mover" else []) + (["hay proyectos con cambios sin guardar y no se pidió --forzar"] if plan.sucios and not forzar else []) \
             + (["no hay espacio en el disco para la copia"] if sin_espacio else [])
         informe.append("LISTO_PARA_MOVER: SI" if not motivos else "LISTO_PARA_MOVER: NO (" + "; ".join(motivos) + ")")
     return informe, 1 if fallos else 0

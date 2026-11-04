@@ -269,5 +269,156 @@ class PruebasBorrarOriginal(BaseCopia):
         self.assertFalse(self.contenedora.exists())
 
 
+class PruebasUsoAlCopiar(BaseCopia):
+    """Copiar no toca el original: la carpeta de origen o un proyecto «en uso» no impide copiar; borrar el original sí lo exige libre."""
+
+    def bloquear(self, *nombres: str):
+        original = os.rename
+
+        def rename(origen, destino, *a, **k):
+            if Path(origen).name in nombres:
+                raise PermissionError(13, "Acceso denegado", str(origen))
+            return original(origen, destino, *a, **k)
+        return mock.patch.object(mc.os, "rename", side_effect=rename)
+
+    def test_la_carpeta_de_origen_en_uso_no_impide_comprobar_ni_copiar(self) -> None:
+        # el caso real: el instalador, VS Code o una sesión de Claude tienen la carpeta de origen como carpeta de trabajo
+        with self.bloquear("ChatGPT"):
+            informe, _ = self.correr(modo="copiar", comprobar_uso=True)
+            self.assertEqual(informe[-1], "LISTO_PARA_MOVER: SI", informe)
+            informe, codigo = self.copiar()
+        self.assertEqual(codigo, 0, informe)
+        self.assertTrue((self.raiz / "Proyecto A").is_dir())
+
+    @unittest.skipUnless(os.name == "nt", "el bloqueo por carpeta en uso es de Windows")
+    def test_en_windows_un_programa_con_la_carpeta_de_origen_de_trabajo_no_impide_copiar_pero_si_borrar(self) -> None:
+        # lo observado el 2026-11-04: el instalador corría desde dentro de la carpeta de origen y la comprobación decía NO
+        proceso = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(120)"], cwd=self.contenedora)
+        try:
+            informe, _ = self.correr(modo="copiar", comprobar_uso=True)
+            self.assertEqual(informe[-1], "LISTO_PARA_MOVER: SI", informe)
+            informe, codigo = self.copiar()
+            self.assertEqual(codigo, 0, informe)
+            r = self.ultimo_registro()
+            informe, codigo = mv.borrar_original(r, aplicar=False)
+            self.assertEqual(codigo, 0, informe)  # la carpeta de origen misma no cuenta: solo importan los elementos que se borran
+        finally:
+            proceso.kill()
+            proceso.wait()
+
+    def test_un_proyecto_en_uso_se_avisa_pero_se_puede_copiar(self) -> None:
+        with self.bloquear("Proyecto A"):
+            informe, _ = self.correr(modo="copiar", comprobar_uso=True)
+            self.assertIn("En uso (se puede copiar igual; para borrar el original después habrá que cerrarlas): Proyecto A", "\n".join(informe))
+            self.assertEqual(informe[-1], "LISTO_PARA_MOVER: SI")
+            informe, codigo = self.copiar()
+        self.assertEqual(codigo, 0, informe)
+        self.assertIn("En uso (no impide copiar", (self.ultimo_registro() / "informe.txt").read_text(encoding="utf-8"))
+
+    def test_mover_sigue_exigiendo_todo_libre_incluida_la_carpeta_de_origen(self) -> None:
+        with self.bloquear("ChatGPT"):
+            informe, _ = self.correr(modo="mover", comprobar_uso=True)
+        self.assertEqual(informe[-1], "LISTO_PARA_MOVER: NO (hay carpetas en uso)")
+
+    def test_borrar_el_original_con_algo_en_uso_no_borra_nada_y_lo_dice(self) -> None:
+        informe, codigo = self.copiar()
+        self.assertEqual(codigo, 0, informe)
+        r = self.ultimo_registro()
+        with self.bloquear("Proyecto B"):
+            informe, codigo = mv.borrar_original(r, aplicar=True)
+            self.assertEqual(codigo, 1)
+            texto = "\n".join(informe)
+            self.assertIn("NO SE BORRA: estas carpetas están en uso", texto)
+            self.assertIn("Proyecto B", texto)
+            self.assertIn("BORRADO_VERIFICADO: NO", texto)
+            for nombre in ("Kit", "Proyecto A", "Proyecto B"):
+                self.assertTrue((self.contenedora / nombre).is_dir(), f"{nombre} no debía borrarse")
+            informe, codigo = mv.borrar_original(r, aplicar=False)
+            self.assertEqual(codigo, 1)
+        informe, codigo = mv.borrar_original(r, aplicar=True)
+        self.assertEqual(codigo, 0, informe)
+        self.assertFalse(self.contenedora.exists())
+
+    def test_si_la_carpeta_vacia_de_origen_no_se_puede_quitar_se_avisa_y_el_borrado_cuenta_como_hecho(self) -> None:
+        informe, codigo = self.copiar()
+        self.assertEqual(codigo, 0, informe)
+        r = self.ultimo_registro()
+        rmdir = os.rmdir
+
+        def rmdir_selectivo(ruta, *a, **k):
+            if str(ruta).rstrip("\\/").endswith("ChatGPT"):
+                raise PermissionError(13, "Acceso denegado", str(ruta))
+            return rmdir(ruta, *a, **k)
+        with mock.patch.object(mv.os, "rmdir", side_effect=rmdir_selectivo):
+            informe, codigo = mv.borrar_original(r, aplicar=True)
+        self.assertEqual(codigo, 0, informe)
+        self.assertIn("no se pudo quitar", "\n".join(informe))
+        self.assertTrue(self.resultado()["original_borrado"])
+
+
+class PruebasArchivosDeAyudaDelEscritorio(BaseCopia):
+    def preparar_escritorio(self, excluir: str = "'ChatGPT','Claude'") -> Path:
+        escritorio = self.home / "Desktop" / "Proyectos IA"
+        escritorio.mkdir(parents=True)
+        accesos = (f"@echo off\r\npowershell.exe -Command \"& '{self.kit}\\04\\accesos_directos.ps1' "
+                   f"-Raices '{self.contenedora}','{self.raiz}{os.sep}' -Destino '%~dp0.' -Excluir {excluir}\"\r\npause\r\n")
+        horas = f"@echo off\r\npython \"{self.kit}\\04\\tiempo_por_proyecto.py\" --dias 30 %*\r\npause\r\n"
+        (escritorio / "Actualizar accesos.cmd").write_bytes(accesos.encode("utf-8"))
+        (escritorio / "Horas por proyecto.cmd").write_bytes(horas.encode("utf-8"))
+        return escritorio
+
+    def test_la_mudanza_reescribe_los_dos_archivos_y_deja_respaldo(self) -> None:
+        escritorio = self.preparar_escritorio()
+        original = (escritorio / "Actualizar accesos.cmd").read_bytes()
+        informe, codigo = self.copiar()
+        self.assertEqual(codigo, 0, informe)
+        nuevo_kit = str(self.raiz / "Kit")
+        accesos = (escritorio / "Actualizar accesos.cmd").read_bytes().decode("utf-8")  # en bytes: read_text convertiría los saltos de línea
+        self.assertIn(f"'{nuevo_kit}\\04\\accesos_directos.ps1'", accesos)
+        self.assertEqual(accesos.count("-Raices"), 1)
+        self.assertIn(f"-Raices '{self.raiz}' -Destino", accesos)  # la raíz repetida se quitó
+        self.assertIn("-Excluir 'Claude'", accesos)  # la carpeta que ya no existe dejó de excluirse
+        self.assertNotIn("ChatGPT", accesos)
+        self.assertIn("\r\n", accesos)  # se conservan los saltos de línea
+        self.assertIn(f"python \"{nuevo_kit}\\04\\tiempo_por_proyecto.py\"", (escritorio / "Horas por proyecto.cmd").read_text(encoding="utf-8"))
+        self.assertEqual((self.ultimo_registro() / "equipo" / "escritorio" / "Actualizar accesos.cmd").read_bytes(), original)
+        self.assertIn("Archivos de ayuda del escritorio", "\n".join(informe))
+
+    def test_si_solo_se_excluia_la_carpeta_movida_se_quita_toda_la_exclusion(self) -> None:
+        escritorio = self.preparar_escritorio(excluir="'ChatGPT'")
+        self.copiar()
+        accesos = (escritorio / "Actualizar accesos.cmd").read_text(encoding="utf-8")
+        self.assertNotIn("-Excluir", accesos)
+        self.assertIn("-Destino '%~dp0.'\"", accesos)
+
+    def test_la_simulacion_los_menciona_y_no_los_toca(self) -> None:
+        escritorio = self.preparar_escritorio()
+        antes = {p.name: p.read_bytes() for p in escritorio.iterdir()}
+        informe, _ = self.correr(modo="copiar", comprobar_uso=True)
+        self.assertIn("Actualizar accesos.cmd", "\n".join(informe))
+        self.assertEqual({p.name: p.read_bytes() for p in escritorio.iterdir()}, antes)
+
+    def test_mover_tambien_los_reescribe(self) -> None:
+        escritorio = self.preparar_escritorio()
+        informe, codigo = self.correr(aplicar=True, modo="mover")
+        self.assertEqual(codigo, 0, informe)
+        accesos = (escritorio / "Actualizar accesos.cmd").read_text(encoding="utf-8")
+        self.assertEqual(accesos.count("-Raices"), 1)
+        self.assertNotIn("ChatGPT", accesos)
+        self.assertTrue(any((self.home / ".kit-universal" / "respaldos").rglob("Actualizar accesos.cmd")))
+
+    def test_sin_carpeta_de_accesos_no_hace_nada(self) -> None:
+        informe, codigo = self.copiar()
+        self.assertEqual(codigo, 0, informe)
+        self.assertNotIn("Archivos de ayuda del escritorio", "\n".join(informe))
+
+    def test_un_archivo_que_no_menciona_la_ruta_no_se_toca(self) -> None:
+        escritorio = self.home / "Desktop" / "Proyectos IA"
+        escritorio.mkdir(parents=True)
+        (escritorio / "Horas por proyecto.cmd").write_bytes(b"@echo off\r\npython \"C:\\otro\\lugar.py\"\r\n")
+        self.copiar()
+        self.assertEqual((escritorio / "Horas por proyecto.cmd").read_bytes(), b"@echo off\r\npython \"C:\\otro\\lugar.py\"\r\n")
+
+
 if __name__ == "__main__":
     unittest.main()

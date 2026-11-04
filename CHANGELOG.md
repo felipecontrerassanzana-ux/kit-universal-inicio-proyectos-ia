@@ -18,6 +18,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Corregido
 
+- La mudanza de carpetas ya no se bloquea porque la carpeta de origen esté en uso al copiar (solo avisa; al borrar el original sí lo exige antes de borrar nada), reescribe las rutas de «Actualizar accesos.cmd» y «Horas por proyecto.cmd» del escritorio y la ventana dice si está lista y por qué (MK-159, C-34) ([MK-159](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - El recorrido de proyectos sin Git del reparador de rutas ya no entra en enlaces ni uniones (MK-158)
 - El borrado de árboles de la mudanza deja a las carpetas el permiso de entrar al quitar la protección de escritura; lo destapó Linux en el flujo de GitHub (MK-158) ([MK-158](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 

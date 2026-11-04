@@ -7,7 +7,7 @@
 Continuar la revisión y reparación fundamentada del kit, sin depender de este chat o de la disponibilidad de Codex. Felipe acordó invertir responsabilidades por su declaración de próximo vencimiento de acceso y autorizó preparar este relevo mediante «hagamoslo». Después recordó la participación de OpenCode con Big Pickle. La fecha real de vencimiento no fue comprobada.
 
 Ruta del kit y ámbito de escritura de mantenimiento:
-`C:/Users/Felipe/Documents/Proyectos IA/ChatGPT/KitUniversalInicioProyectosIA`
+`C:/Users/Felipe/Documents/Proyectos IA/KitUniversalInicioProyectosIA`
 
 Esta indicación habilita conducción, contraste y correcciones fundamentadas dentro del mantenimiento del kit; no aprueba en bloque P1–P6, anonimización de historia ni todas las propuestas del informe. Las decisiones materiales nuevas se presentan al orquestador con problema, opciones, efecto y recomendación. La autorización persistente de publicar e integrar main corresponde a este mismo kit; no se traslada a repositorios consumidores. Exige capacidades, derechos y acceso efectivo, sin instalar, autenticar o cambiar seguridad por inferencia.
 
@@ -35,7 +35,7 @@ Un solo escritor por unidad del kit. Revisores entregan observaciones en su espa
 Fuentes externas de lectura, no escritura autorizada por este relevo:
 
 - Revisión: `C:/Users/Felipe/Documents/Proyectos IA/Claude/Revision Kit Universal IA/00_LEEME_REVISION.md`, `INFORME_REVISION_KIT_2_5_24.md` y `MEMORIA_REVISION.md`.
-- PMAM: `C:/Users/Felipe/Documents/Proyectos IA/ChatGPT/PhoenixMultiAgentMethodology`.
+- PMAM: `C:/Users/Felipe/Documents/Proyectos IA/PhoenixMultiAgentMethodology`.
 
 Si una fuente esencial no es accesible, precisar archivo, efecto y alternativa autorizada; no reemplazarla con el chat ni declarar completada su lectura. La revisión de Claude usó copias, dejó materiales sin leer y no reprodujo todas las comprobaciones locales. No acreditó una prueba real de migración.
 
