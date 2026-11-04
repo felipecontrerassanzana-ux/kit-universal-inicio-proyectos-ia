@@ -8,6 +8,22 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+## [3.13.1] - 2026-11-04
+
+Por qué PARCHE: Corrige el valor de una regla publicada horas antes: el umbral para dividir un registro histórico queda en unos 200 KB y no en 150, sin agregar obligaciones (DK-043).
+
+### Corregido
+
+- El umbral para dividir un registro histórico queda en unos 200 KB y no en 150: hay registros de 190 KB en uso y no hay evidencia de que dividirlos ahorre contexto (MK-156, DK-043) ([MK-156](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Para adoptarla
+
+Los proyectos que ya siguen el kit no necesitan cambiar nada. Para recibir los comandos modificados, ejecuta de nuevo el instalador del kit (pestaña Mantenimiento, «Reinstalar los comandos») o `instalar.py`.
+
+### Comprobación
+
+Pruebas automáticas de todas las herramientas en verde, comprobador de coherencia en 0 problemas y flujo de GitHub en Windows y Linux; el ahorro de dividir un registro de 190 KB sigue sin medirse.
+
 ## [3.13.0] - 2026-11-04
 
 Por qué MENOR: Cambia una regla del núcleo: un registro histórico solo se divide a partir de unos 150 KB, porque a 66 KB dividir no ahorró contexto (DK-041).

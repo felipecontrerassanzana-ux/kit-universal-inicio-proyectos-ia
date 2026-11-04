@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-156 — el umbral de división de registros queda en 200 KB y no en 150 (DK-043) · 2026-11-04 · RK-102
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| MK-154 fijó el umbral de división en 150 KB, pero Felipe tiene registros de 190 KB en uso (`MEMORIA.md` de ia-local-piloto) y, de haberlo sabido, lo habría dejado en 200. Con 150 KB esos archivos se habrían dividido sin evidencia de que ahorre contexto: la única medición real (66 KB) mostró que no | Regla 8 de `AHORRO_DE_CONTEXTO.md` y DK-041 | El valor de 150 KB se eligió para que los dos registros más grandes conocidos sí se dividieran, sin medir que dividirlos conviniera; la prioridad de Felipe es no perder contexto ni dividir sin ahorro | El umbral pasa de unos 150 a unos 200 KB en los mismos lugares que MK-154 (regla 8, componentes 04 y 05, plantillas 11 y 13, comando `/kit-adoptar`, manual, divisor y verificador). Una prueba nueva del verificador comprueba que un registro de unos 188 KiB, como los de 190 KB en uso, no se avisa, y la de 216 KB sí. La decisión DK-043 sustituye solo el valor de DK-041. Las notas dejadas en las bandejas de aportes de ia-local-piloto y de Web Tu Punto de Inicio se actualizaron: con 200 KB ningún registro de ia-local-piloto se divide | Los mismos de MK-154, `test_verificar_proyecto.py` y `DECISIONES_KIT.md` |
+
+Por la decisión de Felipe del 2026-11-04 (DK-043). Es una corrección de una regla publicada horas antes, que además reduce obligaciones: sube la versión como PARCHE (3.13.1). Comprobado: pruebas del verificador y del divisor en verde y comprobador de coherencia en 0 problemas. No comprobado: que 200 KB sea el punto justo; sigue sin medirse cuánto ahorra dividir un registro de 190 KB, y la corrección de MK-154 que decía que esa medición se haría al adoptar el kit en ia-local-piloto ya no aplica salvo que Felipe la pida. La entrada RK-102 que se agrega es una propuesta de Felipe (una pestaña del mantenedor del instalador para mover carpetas) que espera su visto bueno al diseño
+
 ## MK-155 — herramienta para mover una carpeta que agrupa proyectos, y notas de hallazgos en las bandejas de aportes (DK-042) · 2026-11-04 · RK-101
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
