@@ -16,7 +16,7 @@ como índice y su texto pasa a tramos de unos 40 KB. Uso:
                      que apuntaban a una entrada del archivo, para que apunten a su
                      tramo. Sin esta opción solo se informan.
   --simular          muestra qué haría, sin escribir nada.
-  --forzar           divide aunque el archivo pese menos de 150 KB o tenga cambios sin
+  --forzar           divide aunque el archivo pese menos de 200 KB o tenga cambios sin
                      guardar en Git.
 
 Antes de reemplazar el original, vuelve a leer del disco cada tramo y comprueba que
@@ -39,7 +39,7 @@ from pathlib import Path
 from urllib.parse import quote, unquote
 
 EXCLUIDAS = {".git", "node_modules", ".venv", "venv", "__pycache__"}
-MINIMO_KB = 150  # DK-041: por debajo, dividir no ahorra contexto y arriesga perderlo
+MINIMO_KB = 200  # DK-041: por debajo, dividir no ahorra contexto y arriesga perderlo
 ENCABEZADO = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 IDENTIFICADOR = re.compile(r"\b(?:[A-Z]{1,4}-\d{1,4}|\d{4}-\d{2}-\d{2})\b")
 ENLACE = re.compile(r"(?<!\!)(\[[^\]]*\]\()([^)\s]+)((?:\s+\"[^\"]*\")?\))")

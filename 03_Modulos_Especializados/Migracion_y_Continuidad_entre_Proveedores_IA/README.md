@@ -1,6 +1,6 @@
 # Migración y continuidad entre proveedores de IA
 
-Módulo opcional · v1.3.0 · 2026-10-13 · referencia kit 3.13.0; publicación en el [README del kit](../../README.md). Preparación no acredita recepción, transferencia o trabajo posterior.
+Módulo opcional · v1.3.0 · 2026-10-13 · referencia kit 3.13.1; publicación en el [README del kit](../../README.md). Preparación no acredita recepción, transferencia o trabajo posterior.
 
 ## Cómo leer este módulo
 
