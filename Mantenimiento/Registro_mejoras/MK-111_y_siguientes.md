@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-163 — lectura comprobada en /kit-recibir y /kit-revisar · 2026-11-04 · RK-100
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| `/kit-recibir` y `/kit-revisar` solo se calificaban leyendo a mano el registro de la sesión: nada comprobaba por código que la IA hubiera abierto lo que el proyecto manda leer al arrancar (C-33) | DK-039: la lectura comprobada se hizo para retomar, adoptar e iniciar; lo demás quedó para después | Recibir y revisar leen el proyecto de otra aplicación y una sesión podía informar sin haber abierto `AGENTS.md`, `INICIO_PROYECTO.md` ni la memoria; `/kit-redactar` y `/kit-informe` dependen de lo que el usuario indique y no se prestan a una lista fija | `lecturas.json` y `sesion.py cobertura` aceptan `recibir` y `revisar`, con el mínimo de arrancar en el proyecto (reglas, `INICIO_PROYECTO.md`, estado vigente de la memoria y lo que cita la sección de inicio). Los dos comandos lo ejecutan antes del informe o de la primera parte de la revisión; lo demás que leen se sigue declarando a mano en el informe o en la sección «Cobertura» del documento. Una prueba nueva | `lecturas.json`, `cobertura.py`, `sesion.py`, README de las herramientas de sesión, `kit-recibir`, `kit-revisar`, `pruebas/test_cobertura.py` |
+
+Comprobado: 133 pruebas de las herramientas de sesión, el comprobador de coherencia sin problemas y `instalar.py` ejecutado; `cobertura recibir` observada en esta misma sesión (COMPLETA, con lo leído en la retoma). Observado después en C-35 con Opus sobre copias: `/kit-recibir` y `/kit-revisar` ejecutaron la comprobación antes de informar, 3 de 3 preguntas cada uno, y la de recibir cazó un documento sin abrir. La prueba destapó que `AGENTS.md` se exigía aunque el proyecto no lo tuviera, y se corrigió (`si_existe` en el manifiesto) con una prueba. No comprobado: un uso real, no de prueba, y otra aplicación (RK-88). `/kit-redactar` y `/kit-informe` quedan sin cobertura por código, a propósito.
+
 ## MK-162 — marcas de lo no comprobado y de vencimiento en el estado vigente de la memoria, con aviso del verificador y lista al retomar · 2026-11-04 · RK-69
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

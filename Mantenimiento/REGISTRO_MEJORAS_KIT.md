@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-163 — lectura comprobada en /kit-recibir y /kit-revisar · 2026-11-04 · RK-100
 - MK-162 — marcas de lo no comprobado y de vencimiento en el estado vigente de la memoria, con aviso del verificador y lista al retomar · 2026-11-04 · RK-69
 - MK-161 — la mudanza de carpetas puede llevar solo algunos proyectos, y la pestaña «Mover carpeta» deja elegir cuáles · 2026-11-04 · RK-105
 - MK-160 — la mudanza de carpetas reescribe la ruta del kit de `~/.claude/CLAUDE.md` y las claves de proyecto de `~/.claude.json` · 2026-11-04 · RK-106

@@ -8,6 +8,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+### Agregado
+
+- `sesion.py cobertura` comprueba también `recibir` y `revisar`, con el mínimo de arrancar en el proyecto; los dos comandos lo ejecutan antes de informar (MK-163, RK-100) ([MK-163](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ## [3.14.0] - 2026-11-04
 
 Por qué MENOR: El estado vigente de la memoria distingue lo comprobado de lo que no (marcas de certeza y de vencimiento), y la mudanza de carpetas lleva solo lo elegido, reescribe lo del equipo y ya no se bloquea por la carpeta de origen (MK-159 a MK-162).

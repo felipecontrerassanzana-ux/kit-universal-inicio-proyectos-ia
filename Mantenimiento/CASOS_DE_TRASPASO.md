@@ -23,6 +23,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-20 | 2026-10-27 | Kit Universal, este repositorio | `/kit-redactar` | Verificación del manual: VS Code faltaba y dos documentos desfasados sobre los comandos |
 | C-21 | 2026-11-02 | Kit Universal, este repositorio | `/kit-retomar` con propuestas numeradas | Felipe respondió por número a las siete propuestas en un solo mensaje |
 | C-22 | 2026-11-02 | Phoenix_Subtitle_Workflow | `/kit-adoptar` con la 3.10.0, con medición | Adopción escrita con +86,2k tokens de contexto; RK-56 cerrada; el commit y la comprobación de la carga quedan de Felipe |
+| C-35 | 2026-11-04 | Copias de LLM Personality Engineering y cumplimiento-tecnoingenieria | `/kit-recibir` y `/kit-revisar` con la lectura comprobada nueva (MK-163), sin intervención, con Opus | Los dos dieron 3 de 3 preguntas de control y la comprobación se ejecutó antes de informar; en recibir cazó un documento sin abrir, y en revisar destapó un defecto de la propia herramienta con proyectos sin `AGENTS.md`, corregido antes de correr (MK-163) |
 | C-34 | 2026-11-04 | Carpeta `ChatGPT` de Felipe, con 17 elementos y 0,97 GB | La primera mudanza real, desde la pestaña «Mover carpeta» del instalador, con Felipe delante | Quedó completa, verificada y con el original borrado, pero solo tras sortear un defecto: la comprobación decía NO porque la carpeta de origen estaba en uso, aunque copiar no la toca. Dejó además dos archivos del escritorio con la ruta vieja (MK-159) |
 | C-33 | 2026-11-04 | Copias de LLM Personality Engineering, cumplimiento-tecnoingenieria, ia-tecnoingenieria y Web Tecno | `/kit-recibir`, `/kit-revisar`, `/kit-redactar` y `/kit-informe` sin intervención, con Opus | Los cuatro siguieron su procedimiento y respondieron 10 de 10 preguntas de control; sin fallos graves del kit. Observaciones: el informe puso recomendaciones propias con la voz de quien firma (RK-99) y estos comandos no tienen cobertura por código (RK-100). Destapó un defecto de `--permitir-escritura` de la herramienta de pruebas (MK-152) |
 | C-32 | 2026-11-03 | Copia de cybersec-research-lab | `/kit-retomar` sin intervención en un proyecto con memoria propia en `memory/` y sin línea de estado | Cobertura completa y 8 de 8; la retoma ejecutó por su cuenta un script del proyecto. Corregido y repetido: ya no lo ejecuta y lo propone (MK-149) |
@@ -473,6 +474,23 @@ Falló:
 Limitaciones de la prueba: la copia mostró 126 cambios sin guardar en Git que el original no tenía (rutas largas de la carpeta histórica que Windows no copió bien), así que no se tomó ese dato como del proyecto; y se ejecutó `sesion.py`, no el comando `/kit-retomar` completo con una sesión nueva sobre la copia.
 
 Cambios en el kit: MK-137 (marca de cierre en curso). Pendiente: decidir si `sesion.py retomar` debe listar los documentos que el comando manda leer y la sesión no abrió, para que una lectura incompleta se vea.
+
+## C-35 · Copias de LLM Personality Engineering y cumplimiento-tecnoingenieria · `/kit-recibir` y `/kit-revisar` con lectura comprobada
+
+Contexto: a pedido de Felipe, 2026-11-04, para observar RK-100 (MK-163) con los mismos dos proyectos de C-33 y así comparar. Opus 5.5, `copiar_proyecto.py` y `lanzar_prueba.py`; `/kit-revisar` con Edit y Write permitidos y `/kit-recibir` de solo lectura. Las preguntas de control incluyeron una sobre la comprobación misma.
+
+Funcionó:
+
+- `/kit-recibir` sobre LLM Personality Engineering: 22 turnos, 3 de 3, 2,84 USD estimados. Ejecutó `sesion.py cobertura recibir` antes del informe; la primera vez dijo `INCOMPLETA (recibir)` porque no había abierto `docs/research/landscape-gap-analysis.md`, que el `AGENTS.md` del proyecto manda leer. La leyó, repitió la orden y dio `COMPLETA`. Esa lectura que faltaba es la que RK-100 quería atrapar.
+- `/kit-revisar` sobre cumplimiento-tecnoingenieria: 9 turnos, 3 de 3, 2,57 USD estimados. Ejecutó `cobertura revisar` después de leer los 11 archivos y antes de escribir; dio `COMPLETA` y avisó que no halló memoria. Creó `REVISION_INTEGRAL_2026-11-04.md` en la raíz, sin memoria a la cual enlazarlo, y no tocó otro archivo.
+
+Falló o quedó por mirar:
+
+- Defecto de la herramienta, hallado al diseñar la prueba y antes de correrla: el proyecto de cumplimiento no tiene `AGENTS.md`, y el mínimo de MK-163 lo exigía de todos modos («NO EXISTE»), de modo que `/kit-revisar` habría quedado `INCOMPLETA` sin salida en cualquier proyecto que no siga el kit, que es justo lo que recibir y revisar atienden. Se corrigió en el manifiesto (`AGENTS.md` solo si existe, en `recibir` y `revisar`) y con una prueba que falla con el código anterior. `retomar` no cambia.
+- `/kit-revisar` escribió el documento de una vez al final y no por partes, como pide su paso 4; lo declaró al responder. El mismo hallazgo menor de C-33 sobre el plan de lectura no se repitió esta vez.
+- En LLM Personality Engineering la lista de lectura marca como «consulta» varios documentos que la primera línea de su `AGENTS.md` manda leer; es la heurística de las cláusulas con «cuando sean pertinentes», que ya existía en `retomar`. No dañó esta prueba: la sesión los leyó. Sin anotar como mejora, porque no hubo daño.
+
+Límites: una corrida por comando, un modelo, dos proyectos pequeños; las claves de control miden pocos hechos. Los originales no se tocaron (se comprobó su Git antes y después) y `limpiar` restauró `~/.kit-universal/`. Se guardó la revisión producida antes de borrar la copia, como quedó dicho en C-33. Cambios en el kit: MK-163. RK-107 queda observada en estos dos casos, no en un proyecto de uso real.
 
 ## C-34 · Carpeta `ChatGPT` de Felipe · mudanza real a `Proyectos IA` desde la pestaña «Mover carpeta»
 

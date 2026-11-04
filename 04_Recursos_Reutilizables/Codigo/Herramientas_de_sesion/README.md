@@ -52,7 +52,7 @@ Las tres buscan la memoria persistente primero en la que nombra la línea de est
 ## `cobertura`: lectura comprobada
 
 ```text
-python sesion.py cobertura {retomar,adoptar,iniciar} [--proyecto RUTA] [--sesion REGISTRO.jsonl] [--kit RUTA]
+python sesion.py cobertura {retomar,recibir,revisar,adoptar,iniciar} [--proyecto RUTA] [--sesion REGISTRO.jsonl] [--kit RUTA]
 ```
 
 Dice si la sesión leyó lo que el comando exige leer. **El código reúne y verifica; nunca reemplaza la lectura.** Existe porque una sesión retomó con la salida de `retomar` y búsquedas sueltas, sin abrir el roadmap ni el resumen de los casos, y propuso cómo seguir a ciegas.
@@ -138,7 +138,7 @@ python -I -m unittest discover -s pruebas
 Las pruebas usan carpetas, repositorios y registros de sesión temporales, y se organizan así:
 
 - **`test_estado_proyecto.py` (33 ejecuciones).** La ubicación y su registro, la lectura para retomar (pausa, discrepancias, línea de estado con un valor que no es del kit, lista de lectura obligatoria), la verificación del cierre (completa, incompleta, sin cambios, bitácora en lista) y la marca de cierre (interrumpido, pendiente, ilegible, fuera del proyecto).
-- **`test_cobertura.py` (17).** Arma la lista desde el manifiesto y el orden de arranque, con enlaces, enlaces con espacios, cláusulas de consulta, búsquedas, la memoria sin apartado y la memoria con otro nombre. Reconoce lo leído con Read y por Bash, y descarta las búsquedas, las lecturas fallidas y lo leído antes del comando. También cubre `AGENTS.md` importado por `CLAUDE.md`, la falta de registro y la orden.
+- **`test_cobertura.py` (19).** Arma la lista desde el manifiesto y el orden de arranque, con enlaces, enlaces con espacios, cláusulas de consulta, búsquedas, la memoria sin apartado y la memoria con otro nombre. Reconoce lo leído con Read y por Bash, y descarta las búsquedas, las lecturas fallidas y lo leído antes del comando. También cubre `AGENTS.md` importado por `CLAUDE.md`, la falta de registro y la orden.
 - **`test_sesion.py` (14).** La bitácora: dónde se crea, agregar sin tocar lo anterior, saltos de línea, texto vacío, hora del reloj, una línea repetida que no se duplica y el formato de lista.
 - **`test_escribir_estado.py` (35 ejecuciones, porque una clase hereda las de otra).** Cómo se ubica la memoria; el estado con historia en archivo, en índice y tramo (también un índice numerado con tramos de nivel 3), en la misma memoria o sin historia previa; un estado repetido que no duplica la historia, el título que ya trae la fecha, los rechazos sin tocar nada y el bloqueo.
 - **`test_dividir_registro.py` (19)** y **`test_leer_seccion.py` (5),** sin cambios.
