@@ -33,6 +33,7 @@ from typing import Callable
 import copia_verificada as cv
 import mover_carpeta as mc
 import mover_proyecto as mp
+import restos_de_ruta as rr
 
 RESERVA_BYTES = 200 * 1024 * 1024
 
@@ -180,6 +181,7 @@ def _copiar_y_verificar(b: Bitacora, carpeta: Path, antes: str, despues: str, pl
     # 5. Reescritura en la copia
     b("Fase 5, rutas absolutas escritas en los proyectos copiados…")
     reescritos: dict[str, str] = {}
+    copiadas: list[tuple[Path, str]] = []  # las carpetas de proyecto de la copia, para el barrido final
     registro_reescrituras = open(carpeta / "reescrituras.jsonl", "w", encoding="utf-8", newline="\n")
     destinos = {o.name: d for o, d in pares}
     try:
@@ -194,7 +196,8 @@ def _copiar_y_verificar(b: Bitacora, carpeta: Path, antes: str, despues: str, pl
                 carpetas_a_revisar = [(nombre, destino_dir)]
                 prefijo_de = lambda p, _d=destino_dir, _n=nombre: f"{_n}/{p.relative_to(_d).as_posix()}"  # noqa: E731
             for proyecto, raiz in carpetas_a_revisar:
-                p = mp.planear(raiz, antes, despues, historicas, plan.pares)
+                copiadas.append((raiz, "despues"))
+                p = mp.planear(raiz, antes, despues, historicas, plan.pares, "despues")
                 for ruta, (nuevo, apariciones) in p.cambios.items():
                     datos = nuevo.encode("utf-8")
                     clave_manifiesto = prefijo_de(ruta)
@@ -243,7 +246,7 @@ def _copiar_y_verificar(b: Bitacora, carpeta: Path, antes: str, despues: str, pl
     registro_vecinos = open(carpeta / "reescrituras-vecinos.jsonl", "w", encoding="utf-8", newline="\n")
     try:
         for v in plan.vecinos:
-            p = mp.planear(v, antes, despues, historicas, plan.pares)
+            p = mp.planear(v, antes, despues, historicas, plan.pares, "fija")
             for ruta, (nuevo, apariciones) in p.cambios.items():
                 original = ruta.read_bytes()
                 destino_respaldo = respaldo / v.name / ruta.relative_to(v)
@@ -258,6 +261,14 @@ def _copiar_y_verificar(b: Bitacora, carpeta: Path, antes: str, despues: str, pl
                 b(f"  {v.name}: {sum(n for _, n in p.cambios.values())} apariciones en {len(p.cambios)} archivos")
     finally:
         registro_vecinos.close()
+
+    # 7b. Barrido final: nada puede quedar apuntando a la ruta antigua sin que esté resuelto o clasificado
+    b("Fase 7b, barrido final de lo que aún apunta a la ruta antigua (todos los archivos, también los que Git ignora)…")
+    restos = rr.buscar(copiadas + [(v, "fija") for v in plan.vecinos], plan.pares, historicas)
+    guardar_json(carpeta / "restos.json", restos)
+    for linea in rr.resumen(restos):
+        b(f"  {linea}" if not linea.startswith("  ") else linea)
+    sin_resolver = rr.bloqueantes(restos)
 
     # 8. El equipo
     b("Fase 8, el equipo (historial de Claude Code, ruta del kit, registro de ubicaciones y comandos)…")
@@ -283,6 +294,8 @@ def _copiar_y_verificar(b: Bitacora, carpeta: Path, antes: str, despues: str, pl
     for linea in mc.lo_que_solo_se_informa(home, antes, pares=plan.pares):
         b(linea)
 
+    if sin_resolver:
+        avisos.append(f"{len(sin_resolver)} referencias a la ruta antigua sin resolver (están en restos.json; corregirlas y comprobar con `restos_de_ruta.py`)")
     estado = "COMPLETA" if not avisos else "INCOMPLETA"
     resultado.update({"estado": estado, "fin": datetime.now().isoformat(timespec="seconds"), "segundos": round(time.monotonic() - inicio),
                       "archivos": archivos, "carpetas": carpetas, "bytes": total, "reescritos": len(reescritos), "avisos": avisos})
