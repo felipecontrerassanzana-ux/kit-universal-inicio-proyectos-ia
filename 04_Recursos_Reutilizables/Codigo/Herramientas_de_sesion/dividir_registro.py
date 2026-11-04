@@ -247,8 +247,10 @@ def enlaces_entrantes(raiz: Path, original: Path, excluir: set[Path], anclas: di
                       carpeta: Path) -> list[tuple[Path, str, str]]:
     """(archivo, enlace actual, enlace nuevo) de los enlaces con ancla que apuntan a una entrada del original."""
     encontrados = []
+    # Se comparan rutas resueltas: una carpeta temporal de Windows puede llegar con su nombre corto (RUNNER~1) por un lado y largo por el otro.
+    excluidos = {p.resolve() for p in excluir} | {original.resolve()}
     for archivo in archivos_md(raiz):
-        if archivo == original or archivo in excluir:
+        if archivo.resolve() in excluidos:
             continue
         for linea in archivo.read_text(encoding="utf-8", errors="replace").split("\n"):
             for m in ENLACE.finditer(linea):

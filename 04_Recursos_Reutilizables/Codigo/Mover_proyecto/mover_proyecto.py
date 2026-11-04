@@ -45,7 +45,8 @@ from urllib.parse import quote
 
 EXCLUIDAS = {".git", "node_modules", ".venv", "venv", "__pycache__"}
 SUFIJOS = {".md", ".txt", ".json", ".yml", ".yaml", ".toml", ".ini", ".cfg", ".env", ".csv", ".py", ".ps1", ".psm1", ".psd1",
-           ".cmd", ".bat", ".sh", ".js", ".ts", ".html", ".css", ".xml", ".code-workspace"}
+           ".cmd", ".bat", ".sh", ".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx", ".html", ".css", ".xml", ".code-workspace",
+           ".svg", ".rst", ".tex", ".sql", ".php", ".rb", ".go", ".java", ".c", ".h", ".cpp", ".rs", ".vue", ".properties", ".conf"}
 TOPE_ARCHIVO = 5 * 1024 * 1024
 LIMITE_LINEAS = 30
 CARPETA_HISTORICA = re.compile(r"(?i)hist[oó]ric|historial|archiv|congelad|obsolet|_old\b|^old$|preconsolid")
@@ -83,6 +84,8 @@ def transformaciones(antes: str, despues: str) -> list[tuple[re.Pattern[str], st
         if forma_antes in vistas:
             continue
         vistas.add(forma_antes)
+        if nombre.startswith("con \\") and "\\" not in forma_antes:
+            nombre = "con /"  # una ruta de macOS o Linux no lleva barras invertidas: la primera forma es la de `/`
         resultado.append((re.compile(re.escape(forma_antes) + SEGUIDA_DE, re.IGNORECASE | re.MULTILINE), forma_despues, nombre))
     return resultado
 
@@ -139,6 +142,7 @@ class Plan:
         self.ambiguas: dict[Path, int] = {}
         self.historicas: dict[Path, int] = {}
         self.no_texto = 0
+        self.no_reconocidas: dict[Path, int] = {}  # texto con la ruta antigua y una extensión que no está en SUFIJOS
 
 
 def planear(raiz: Path, antes: str, despues: str, incluir_historicas: bool) -> Plan:
@@ -147,6 +151,11 @@ def planear(raiz: Path, antes: str, despues: str, incluir_historicas: bool) -> P
     dudosa = ambiguas(antes)
     for ruta in archivos_del_proyecto(raiz):
         if not es_candidato(ruta):
+            texto = leer_texto(ruta)
+            if texto and "\0" not in texto[:4096]:
+                menciones = len(dudosa.findall(texto)) + sum(len(patron.findall(texto)) for patron, _, _ in reglas)
+                if menciones:
+                    plan.no_reconocidas[ruta] = menciones
             continue
         texto = leer_texto(ruta)
         if texto is None:
@@ -259,6 +268,9 @@ def ejecutar(antes: str, despues: str, hacer_mover: bool, aplicar: bool, incluir
     if plan.ambiguas:
         informe.append(f"{sum(plan.ambiguas.values())} apariciones seguidas de un espacio y una palabra son ambiguas y no se reescriben; revíselas a mano:")
         informe += [f"  {r.relative_to(raiz).as_posix()}: {n}" for r, n in list(plan.ambiguas.items())[:LIMITE_LINEAS]]
+    if plan.no_reconocidas:
+        informe.append(f"{sum(plan.no_reconocidas.values())} apariciones en {len(plan.no_reconocidas)} archivos de texto con una extensión que la herramienta no reconoce no se reescriben; revíselos a mano:")
+        informe += [f"  {r.relative_to(raiz).as_posix()}: {n}" for r, n in list(plan.no_reconocidas.items())[:LIMITE_LINEAS]]
     if plan.no_texto:
         informe.append(f"{plan.no_texto} archivos de texto no se pudieron leer como UTF-8 o pesan más de 5 MB y no se revisaron.")
     fallos = 0

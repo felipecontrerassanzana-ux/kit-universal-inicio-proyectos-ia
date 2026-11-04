@@ -73,7 +73,7 @@ class PruebasReescritura(Base):
         self.assertEqual(codigo, 0)
         self.assertIn("Simulación: no se escribió nada", informe[0])
         self.assertIn("1 apariciones", "\n".join(informe))
-        self.assertIn("(1 con \\)", "\n".join(informe))
+        self.assertIn("(1 con \\)" if os.sep == "\\" else "(1 con /)", "\n".join(informe))
         self.assertIn(self.antes, archivo.read_text(encoding="utf-8"))
 
     def test_no_toca_otra_carpeta_cuyo_nombre_empieza_igual(self) -> None:
@@ -123,6 +123,24 @@ class PruebasReescritura(Base):
         self.assertIn(self.antes.encode("utf-8"), (self.proyecto / "datos.bin").read_bytes())
         self.assertIn(self.antes.encode("utf-8"), invalido.read_bytes())
         self.assertTrue(any("no se pudieron leer como UTF-8" in linea for linea in informe))
+
+    def test_reescribe_scripts_de_modulos_de_javascript(self) -> None:
+        # una prueba sobre un proyecto real dejó sin reescribir tres .mjs: faltaban en la lista de extensiones
+        for nombre in ("a.mjs", "b.cjs", "c.tsx"):
+            (self.proyecto / nombre).write_text(f'const raiz = "{self.antes}";\n', encoding="utf-8")
+        self.correr(aplicar=True)
+        for nombre in ("a.mjs", "b.cjs", "c.tsx"):
+            self.assertEqual((self.proyecto / nombre).read_text(encoding="utf-8"), f'const raiz = "{self.despues}";\n')
+
+    def test_avisa_de_un_texto_con_extension_desconocida_que_menciona_la_ruta_y_no_lo_toca(self) -> None:
+        (self.proyecto / "datos.xyz").write_text(f"ruta: {self.antes}\n", encoding="utf-8")
+        (self.proyecto / "foto.png").write_bytes(b"\x89PNG\x00\xff" + self.antes.encode("utf-8"))
+        informe, _ = self.correr(aplicar=True)
+        self.assertEqual((self.proyecto / "datos.xyz").read_text(encoding="utf-8"), f"ruta: {self.antes}\n")
+        texto = "\n".join(informe)
+        self.assertIn("extensión que la herramienta no reconoce", texto)
+        self.assertIn("datos.xyz", texto)
+        self.assertNotIn("foto.png", texto)  # un binario no es texto
 
 
 class PruebasGitYMover(Base):

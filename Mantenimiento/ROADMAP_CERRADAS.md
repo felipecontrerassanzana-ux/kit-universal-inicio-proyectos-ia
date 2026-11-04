@@ -4,6 +4,7 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-65 | Hecho en MK-153 por la decisión DK-040: flujo `comprobar.yml` de GitHub Actions |
 | RK-93 | Hecho en MK-151: `lanzar_prueba.py` |
 | RK-92 | Hecho en MK-151: `copiar_proyecto.py copiar` y `limpiar` |
 | RK-91 | Hecho en MK-150: la retoma dice hace cuántos días es el cambio sin guardar más antiguo |

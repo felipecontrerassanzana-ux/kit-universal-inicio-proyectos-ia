@@ -39,7 +39,7 @@ Hay tres formas. Como referencia local, el kit queda separado y en solo lectura,
 
 ## Registros del mantenimiento
 
-Son de quienes mantienen el kit y se leen desde `AGENTS.md`; un proyecto que usa el kit no los necesita. El repositorio es privado, usa la rama `main`, trae plantillas de incidencias y de solicitudes de revisión, y no ejecuta automáticamente el código técnico.
+Son de quienes mantienen el kit y se leen desde `AGENTS.md`; un proyecto que usa el kit no los necesita. El repositorio es privado, usa la rama `main`, trae plantillas de incidencias y de solicitudes de revisión, y ejecuta en GitHub Actions, en cada solicitud de revisión y en cada integración en `main`, el comprobador de coherencia y las pruebas automáticas de Python ([DK-040](Mantenimiento/DECISIONES_KIT.md)); los scripts de PowerShell se siguen comprobando a mano.
 
 - [Memoria persistente](Mantenimiento/MEMORIA_PERSISTENTE_KIT.md), con su [historia](Mantenimiento/MEMORIA_HISTORIA_KIT.md), un índice cuyo detalle está en sus tramos, en `Mantenimiento/Historia_memoria/`: estado vigente, alcance autorizado y pendientes.
 - [Decisiones](Mantenimiento/DECISIONES_KIT.md) del responsable, con la delegación del mantenimiento y lo reservado.

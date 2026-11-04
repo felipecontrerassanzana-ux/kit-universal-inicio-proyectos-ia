@@ -12,6 +12,7 @@
 
 - [ ] Contenido neutral y sin secretos o datos particulares.
 - [ ] Rutas y dependencias comprobadas.
+- [ ] El flujo «Comprobar el kit» de GitHub pasó, o se explica por qué no.
 - [ ] Bloques copiables y permisos coherentes.
 - [ ] Historial, versión y changelog actualizados cuando corresponde.
 
