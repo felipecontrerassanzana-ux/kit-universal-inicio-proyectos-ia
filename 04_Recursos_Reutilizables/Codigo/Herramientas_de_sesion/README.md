@@ -113,7 +113,7 @@ python leer_seccion.py ARCHIVO.md --listar
 
 ## `dividir_registro.py`
 
-La regla 8 de [`AHORRO_DE_CONTEXTO.md`](../../Adaptadores/AHORRO_DE_CONTEXTO.md) hecha en código: un registro histórico que pasó de unos 60 KB queda como **índice** y su texto pasa a **tramos** de unos 40 KB, sin cambiar el texto de ninguna entrada.
+La regla 8 de [`AHORRO_DE_CONTEXTO.md`](../../Adaptadores/AHORRO_DE_CONTEXTO.md) hecha en código: un registro histórico que pasó de unos 150 KB queda como **índice** y su texto pasa a **tramos** de unos 40 KB, sin cambiar el texto de ninguna entrada.
 
 ```text
 python dividir_registro.py ARCHIVO.md --orden reciente-primero [--carpeta NOMBRE] [--simular] [--ajustar-enlaces]
@@ -123,7 +123,7 @@ python dividir_registro.py ARCHIVO.md --orden reciente-primero [--carpeta NOMBRE
 - Cada encabezado de nivel 2 (`## `, cambiable con `--nivel`) abre una entrada. El texto anterior a la primera queda en el índice, que suma un apartado «Cómo se usa» y una lista de títulos por tramo con su enlace. Quien lo use puede editar ese apartado después.
 - Las entradas quedan separadas por una línea en blanco. Los enlaces relativos que llevan suman un `../` por cada nivel de la carpeta, y los enlaces con ancla a otra entrada pasan a su tramo. Es lo único que cambia, y lo que se hace se dice.
 - **Antes de reemplazar el original, vuelve a leer del disco cada tramo** y comprueba que cada entrada está, una sola vez y completa, con el texto esperado. Si algo no coincide, borra lo que creó y deja el original intacto.
-- Se niega a dividir un archivo de menos de 60 KB, uno con cambios sin guardar en Git, uno con BOM, una carpeta de destino con contenido o entradas con identificadores repetidos que darían el mismo nombre de tramo; `--forzar` salta los dos primeros.
+- Se niega a dividir un archivo de menos de 150 KB, uno con cambios sin guardar en Git, uno con BOM, una carpeta de destino con contenido o entradas con identificadores repetidos que darían el mismo nombre de tramo; `--forzar` salta los dos primeros.
 - Informa los enlaces con ancla de otros documentos que apuntaban a una entrada. Con `--ajustar-enlaces` los reescribe; `--excluir DOCUMENTO` deja uno fuera, por ejemplo un corte congelado con su manifiesto de huellas, que no se toca. Sin la opción, solo informa.
 - `--simular` muestra el resultado sin escribir nada.
 

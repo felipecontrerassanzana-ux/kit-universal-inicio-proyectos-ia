@@ -9,7 +9,7 @@ Plantilla vacía para el `CHANGELOG.md` de un proyecto que tiene versiones o ent
 - Los cambios van agrupados por tipo y se omiten los tipos vacíos. Lo que aún no se entrega va en **Sin publicar** y pasa a la entrada nueva cuando se entrega.
 - No se escriben identificadores de commit en el texto: se desactualizan. Las decisiones y su fundamento viven en el registro de decisiones y en la memoria; el CHANGELOG enumera qué cambió y dónde, no por qué.
 - Lo ya escrito no se reescribe ni se borra. Una corrección se añade con su fecha.
-- Un CHANGELOG que pasa de unos 60 KB se divide en un índice y tramos sin cambiar su texto, como dice la regla 8 de `AHORRO_DE_CONTEXTO.md`.
+- Un CHANGELOG que pasa de unos 150 KB se divide en un índice y tramos sin cambiar su texto, como dice la regla 8 de `AHORRO_DE_CONTEXTO.md`.
 
 ## Elegir la variante
 

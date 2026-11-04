@@ -8,8 +8,13 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+## [3.13.0] - 2026-11-04
+
+Por qué MENOR: Cambia una regla del núcleo: un registro histórico solo se divide a partir de unos 150 KB, porque a 66 KB dividir no ahorró contexto (DK-041).
+
 ### Agregado
 
+- Herramienta para mover una carpeta que agrupa proyectos y rehacer todo lo que dependía de su ruta, con simulación previa (MK-155, RK-101) ([MK-155](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - El comprobador de coherencia y las pruebas de Python corren en GitHub Actions en cada solicitud de revisión (DK-040, MK-153) ([MK-153](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - El lanzador de pruebas pasa argumentos al comando, y los cuatro comandos que faltaban se observaron sobre copias de proyectos (caso C-33) (MK-152) ([MK-152](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Herramientas del banco de pruebas para copiar un proyecto con fidelidad y lanzar una prueba sin intervención, con su limpieza (MK-151) ([MK-151](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
@@ -17,6 +22,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Cambiado
 
+- El umbral para dividir un registro histórico sube de unos 60 a unos 150 KB: por debajo, dividir no ahorró contexto y arriesgaba perderlo (MK-154, DK-041) ([MK-154](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - README, manual y guías describen la lectura comprobada, el cierre seguro y la reactivación parcial, y separan lo probado sobre copias del uso real (MK-147) ([MK-147](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ### Corregido
@@ -30,6 +36,14 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 - La cobertura lee los enlaces con espacios entre ángulos, el formato del kit para esas rutas (MK-145) ([MK-145](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - La cobertura reconoce lecturas «cuando sean pertinentes» y exige entera una memoria sin apartado «Estado vigente» (MK-144) ([MK-144](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Bitácora en lista, sesión sin cambios (`cierre --sin-cambios`), cierre con pendientes (`CIERRE_PENDIENTE`) y memoria con otro nombre en la cobertura (MK-143) ([MK-143](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Para adoptarla
+
+Los proyectos que ya siguen el kit no necesitan cambiar nada. Para recibir los comandos modificados, ejecuta de nuevo el instalador del kit (pestaña Mantenimiento, «Reinstalar los comandos») o `instalar.py`.
+
+### Comprobación
+
+Pruebas automáticas de todas las herramientas en verde y en Windows y Linux en GitHub Actions, comprobador de coherencia en 0 problemas, reparador de rutas probado sobre copias de nueve proyectos reales y simulación de la mudanza real de la carpeta de proyectos; el ahorro de dividir registros de 176 y 190 KB sigue sin medirse.
 
 ## [3.12.0] - 2026-11-03
 

@@ -1,0 +1,355 @@
+"""Mueve una carpeta que agrupa proyectos y rehace todo lo que dependía de su ruta, en este equipo.
+
+Sirve para cualquier ruta de origen y de destino, por ejemplo subir los proyectos de `Documentos\\Proyectos IA\\ChatGPT`
+a `Documentos\\Proyectos IA`. Con un solo proyecto, use `mover_proyecto.py`. Uso:
+
+    python mover_carpeta.py ANTES DESPUES                 # simulación: no escribe nada
+    python mover_carpeta.py ANTES DESPUES --aplicar       # mueve y reescribe
+    python mover_carpeta.py ANTES DESPUES --aplicar --forzar --sin-vecinos --incluir-historicas --no-reinstalar
+
+  ANTES, DESPUES  rutas absolutas actual y nueva. Cada ruta que estaba bajo ANTES pasa a estar bajo DESPUES.
+  --aplicar       escribe. Sin ella no se escribe nada, nunca.
+  --forzar        aplica aunque algún proyecto tenga cambios sin guardar en Git (la simulación los lista).
+  --sin-vecinos   no revisa los proyectos que ya estaban en la carpeta de destino.
+  --incluir-historicas  reescribe también las carpetas históricas (por defecto son cortes congelados).
+  --no-reinstalar no vuelve a instalar los comandos del kit.
+
+Qué hace, en este orden:
+  1. Revisa antes de tocar nada: que ANTES exista, que el destino no quede dentro del origen, que ningún nombre
+     choque con uno que ya esté en el destino y qué proyectos tienen cambios sin guardar.
+  2. Mueve. Si DESPUES no existe, renombra ANTES. Si existe, mueve cada elemento de ANTES dentro de DESPUES y quita
+     ANTES cuando queda vacía. Cerrar antes las ventanas y los programas que usen esas carpetas: Windows no
+     mueve una carpeta en uso, y la herramienta lo dice.
+  3. Reescribe las rutas absolutas escritas en los archivos de cada proyecto movido y de sus vecinos con la lógica de
+     `mover_proyecto.py` (las cuatro formas de la ruta, saltos de línea y BOM conservados, carpetas históricas fuera).
+  4. Actualiza `~/.kit-universal/`: la ruta del kit (`ruta.txt`) y el registro de ubicaciones de los proyectos.
+  5. Mueve en `~/.claude/projects/` el historial y la memoria automática de cada carpeta movida, que Claude Code
+     guarda por ruta: sin esto, las preferencias guardadas se perderían.
+  6. Vuelve a instalar los comandos del kit apuntando a su nueva ubicación (Claude Code y Codex/OpenCode).
+
+Lo que solo informa, sin tocarlo: si `~/.claude/CLAUDE.md` o `~/.claude.json` mencionan la ruta antigua, y los
+accesos directos y las ventanas recientes de VS Code. Para deshacer, se ejecuta de nuevo con ANTES y DESPUES
+intercambiados. Sale con 0 si terminó, con 1 si algo falló después de empezar a escribir y con 2 si no pudo empezar.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+from typing import Callable
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import mover_proyecto as mp  # noqa: E402
+
+LIMITE_LINEAS = 40
+ARCHIVOS_DEL_EQUIPO = (".claude/CLAUDE.md", ".claude.json")
+
+
+class ErrorDeUso(Exception):
+    pass
+
+
+def clave(ruta: str) -> str:
+    return os.path.normcase(os.path.normpath(ruta))
+
+
+def reubicar(ruta: str, antes: str, despues: str) -> str | None:
+    """La ruta tal como queda tras el movimiento, o None si no estaba bajo ANTES."""
+    normal = os.path.normpath(ruta)
+    base = os.path.normpath(antes)
+    if clave(normal) == clave(base):
+        return os.path.normpath(despues)
+    if clave(normal).startswith(clave(base) + os.sep):
+        return os.path.join(os.path.normpath(despues), normal[len(base) + 1:])
+    return None
+
+
+def con_el_estilo_de(original: str, nueva: str) -> str:
+    """Conserva las barras que usaba la ruta original."""
+    return nueva.replace("\\", "/") if "/" in original and "\\" not in original else nueva
+
+
+def codificar_claude(ruta: str) -> str:
+    return re.sub(r"[^A-Za-z0-9]", "-", ruta)
+
+
+def tiene_git(carpeta: Path) -> bool:
+    return (carpeta / ".git").exists()
+
+
+def repositorios_dentro(carpeta: Path, profundidad: int = 2) -> list[Path]:
+    """La carpeta si es un repositorio de Git; si no, los repositorios que contiene hasta `profundidad` niveles
+    (una carpeta que agrupa proyectos no tiene Git propio, pero los proyectos de dentro sí)."""
+    if tiene_git(carpeta):
+        return [carpeta]
+    if profundidad == 0:
+        return []
+    hallados = []
+    for hijo in sorted(p for p in carpeta.iterdir() if p.is_dir() and p.name not in mp.EXCLUIDAS):
+        hallados += repositorios_dentro(hijo, profundidad - 1)
+    return hallados
+
+
+def sin_guardar(carpeta: Path) -> bool:
+    return bool((mp.git(carpeta, "status", "--porcelain") or "").strip())
+
+
+class Plan:
+    def __init__(self) -> None:
+        self.modo = ""
+        self.movidos: list[Path] = []  # elementos de ANTES (o ANTES entera si se renombra)
+        self.vecinos: list[Path] = []
+        self.sucios: list[str] = []
+        self.nombres_de_carpetas: list[str] = []  # los hijos que son carpetas, anotados antes de mover
+
+
+def plan_de_movimiento(antes: Path, despues: Path, vecinos: bool) -> Plan:
+    if not antes.is_dir():
+        raise ErrorDeUso(f"{antes} no existe o no es una carpeta")
+    if clave(str(antes)) == clave(str(despues)):
+        raise ErrorDeUso("ANTES y DESPUES son la misma ruta")
+    if clave(str(despues)).startswith(clave(str(antes)) + os.sep):
+        raise ErrorDeUso("el destino no puede estar dentro del origen")
+    plan = Plan()
+    if not despues.exists():
+        if not despues.parent.is_dir():
+            raise ErrorDeUso(f"la carpeta {despues.parent} no existe")
+        plan.modo = "renombrar"
+        plan.movidos = [antes]
+        hijos = sorted(p for p in antes.iterdir() if p.is_dir())
+        carpeta_de_vecinos = despues.parent
+    else:
+        if not despues.is_dir():
+            raise ErrorDeUso(f"{despues} existe y no es una carpeta")
+        plan.modo = "fusionar"
+        elementos = sorted(antes.iterdir())
+        plan.movidos = elementos
+        choques = [e.name for e in elementos if os.path.lexists(despues / e.name)]
+        if choques:
+            raise ErrorDeUso("ya existen en el destino, no se sobrescribe: " + ", ".join(choques[:10]) + (" ..." if len(choques) > 10 else ""))
+        hijos = [e for e in elementos if e.is_dir()]
+        carpeta_de_vecinos = despues
+    hijos = [h for h in hijos if h.name != ".git"]
+    plan.nombres_de_carpetas = [h.name for h in hijos]
+    plan.sucios = [str(r.relative_to(antes)).replace("\\", "/") for h in hijos for r in repositorios_dentro(h) if sin_guardar(r)]
+    if vecinos and carpeta_de_vecinos.is_dir():
+        nombres = {h.name for h in hijos}
+        plan.vecinos = sorted(p for p in carpeta_de_vecinos.iterdir()
+                              if p.is_dir() and p.name not in mp.EXCLUIDAS and clave(str(p)) != clave(str(antes))
+                              and not (plan.modo == "fusionar" and p.name in nombres))
+        plan.sucios += [f"{r.relative_to(carpeta_de_vecinos).as_posix()} (vecino)" for v in plan.vecinos for r in repositorios_dentro(v) if sin_guardar(r)]
+    return plan
+
+
+def carpetas_a_reescribir(plan: Plan, antes: Path, despues: Path, ya_movido: bool) -> list[tuple[str, Path]]:
+    """(nombre, carpeta donde buscar ahora) de cada proyecto movido y de cada vecino."""
+    resultado = []
+    if plan.modo == "renombrar":
+        base = despues if ya_movido else antes
+        hijos = sorted(p for p in base.iterdir() if p.is_dir() and p.name != ".git")
+    else:
+        hijos = [(despues if ya_movido else antes) / nombre for nombre in plan.nombres_de_carpetas]
+    resultado += [(h.name, h) for h in hijos]
+    resultado += [(f"{v.name} (vecino)", v) for v in plan.vecinos]
+    return resultado
+
+
+def reescribir(carpetas: list[tuple[str, Path]], antes: str, despues: str, aplicar: bool, historicas: bool) -> tuple[list[str], int]:
+    informe, fallos = [], 0
+    for nombre, carpeta in carpetas:
+        plan = mp.planear(carpeta, antes, despues, historicas)
+        total = sum(n for _, n in plan.cambios.values())
+        extra = []
+        if plan.historicas:
+            extra.append(f"{sum(plan.historicas.values())} en carpetas históricas sin tocar")
+        if plan.ambiguas:
+            extra.append(f"{sum(plan.ambiguas.values())} ambiguas, a revisar a mano")
+        if plan.no_reconocidas:
+            extra.append(f"{sum(plan.no_reconocidas.values())} en textos de extensión desconocida, a revisar a mano")
+        if not total and not extra:
+            continue
+        informe.append(f"  {nombre}: {total} apariciones en {len(plan.cambios)} archivos" + (f" ({'; '.join(extra)})" if extra else ""))
+        if aplicar:
+            for ruta, (nuevo, _) in plan.cambios.items():
+                try:
+                    ruta.write_bytes(nuevo.encode("utf-8"))
+                except OSError as error:
+                    fallos += 1
+                    informe.append(f"    No se pudo escribir {ruta}: {error}")
+    return informe or ["  Ningún archivo menciona la ruta antigua."], fallos
+
+
+def mover(plan: Plan, antes: Path, despues: Path) -> list[str]:
+    informe = []
+    try:
+        if plan.modo == "renombrar":
+            shutil.move(str(antes), str(despues))
+            informe.append(f"Carpeta renombrada: {antes} -> {despues}")
+        else:
+            for elemento in plan.movidos:
+                shutil.move(str(elemento), str(despues / elemento.name))
+            informe.append(f"Movidos {len(plan.movidos)} elementos de {antes} a {despues}")
+            if not any(antes.iterdir()):
+                antes.rmdir()
+                informe.append(f"Carpeta vacía quitada: {antes}")
+            else:
+                informe.append(f"{antes} no quedó vacía y se dejó")
+    except OSError as error:
+        raise ErrorDeUso(f"no se pudo mover (¿una ventana o un programa usa la carpeta?): {error}. Lo ya movido queda movido; "
+                         "intercambiar ANTES y DESPUES deshace.") from error
+    return informe
+
+
+def actualizar_kit_universal(home: Path, antes: str, despues: str, aplicar: bool) -> tuple[list[str], str | None]:
+    """Reescribe `ruta.txt` y el registro de ubicaciones. Devuelve el informe y la nueva ruta del kit, si se movió."""
+    informe, nueva_ruta_del_kit = [], None
+    base = home / ".kit-universal"
+    ruta_txt = base / "ruta.txt"
+    if ruta_txt.is_file():
+        actual = ruta_txt.read_text(encoding="utf-8").strip()
+        nueva = reubicar(actual, antes, despues)
+        if nueva:
+            nueva = con_el_estilo_de(actual, nueva)
+            nueva_ruta_del_kit = nueva
+            informe.append(f"~/.kit-universal/ruta.txt: {actual} -> {nueva}")
+            if aplicar:
+                ruta_txt.write_text(nueva + "\n", encoding="utf-8", newline="\n")
+        else:
+            informe.append("~/.kit-universal/ruta.txt: la ruta del kit no estaba bajo la carpeta movida; no cambia.")
+    registro = base / "proyectos.json"
+    if registro.is_file():
+        try:
+            datos = json.loads(registro.read_text(encoding="utf-8"))
+            proyectos = datos["proyectos"]
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            informe.append(f"~/.kit-universal/proyectos.json no se puede leer ({error}); no se modificó.")
+            return informe, nueva_ruta_del_kit
+        cambiadas = 0
+        for entrada in proyectos.values():
+            nuevas = []
+            for r in entrada.get("rutas", []):
+                n = reubicar(r, antes, despues)
+                cambiadas += 1 if n else 0
+                nuevas.append(con_el_estilo_de(r, n) if n else r)
+            entrada["rutas"] = nuevas
+        informe.append(f"~/.kit-universal/proyectos.json: {cambiadas} rutas de proyectos actualizadas.")
+        if aplicar and cambiadas:
+            registro.write_text(json.dumps(datos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    return informe, nueva_ruta_del_kit
+
+
+def mover_historial_de_claude(home: Path, antes: str, despues: str, aplicar: bool) -> list[str]:
+    """Renombra en `~/.claude/projects/` el historial y la memoria automática de cada carpeta movida."""
+    proyectos = home / ".claude" / "projects"
+    if not proyectos.is_dir():
+        return ["Historial de Claude Code: no se encontró ~/.claude/projects/."]
+    viejo, nuevo = codificar_claude(os.path.normpath(antes)), codificar_claude(os.path.normpath(despues))
+    informe, movidos, choques = [], 0, []
+    for carpeta in sorted(p for p in proyectos.iterdir() if p.is_dir()):
+        nombre = carpeta.name
+        if nombre.lower() == viejo.lower() or nombre.lower().startswith(viejo.lower() + "-"):
+            destino = proyectos / (nuevo + nombre[len(viejo):])
+            if destino.exists():
+                choques.append(nombre)
+                continue
+            movidos += 1
+            if aplicar:
+                carpeta.rename(destino)
+    informe.append(f"Historial y memoria automática de Claude Code: {movidos} carpetas de `~/.claude/projects/` pasan a la ruta nueva.")
+    if choques:
+        informe.append(f"  Ya existía el destino y no se movieron (se revisan a mano): {', '.join(choques[:10])}")
+    return informe
+
+
+def reinstalar_comandos(kit: str) -> list[str]:
+    """Vuelve a instalar los comandos del kit desde su nueva ubicación."""
+    instalador = Path(kit) / "04_Recursos_Reutilizables" / "Adaptadores" / "Comandos_del_kit" / "instalar.py"
+    if not instalador.is_file():
+        return [f"No se reinstalaron los comandos: no existe {instalador}."]
+    informe = []
+    for aplicacion in ("claude-code", "codex"):
+        r = subprocess.run([sys.executable, "-I", str(instalador), "--aplicacion", aplicacion, "--kit", kit], capture_output=True)
+        informe.append(f"Comandos de {aplicacion}: " + ("reinstalados." if r.returncode == 0 else
+                       f"falló la reinstalación (código {r.returncode}): {r.stderr.decode('utf-8', 'replace').strip()[:200]}"))
+    return informe
+
+
+def lo_que_solo_se_informa(home: Path, antes: str) -> list[str]:
+    patron = re.compile("|".join(re.escape(f) for f in dict.fromkeys(mp.variantes(os.path.normpath(antes)))), re.IGNORECASE)
+    informe = ["Lo que esta herramienta solo informa y no toca:"]
+    for relativo in ARCHIVOS_DEL_EQUIPO:
+        ruta = home / relativo
+        if ruta.is_file():
+            try:
+                n = len(patron.findall(ruta.read_text(encoding="utf-8", errors="replace")))
+            except OSError:
+                continue
+            if n:
+                informe.append(f"- ~/{relativo} menciona la ruta antigua {n} veces: se corrige a mano (en `.claude.json` van los permisos y la confianza por carpeta).")
+    informe.append("- Accesos directos del escritorio: ejecutar `Actualizar accesos.cmd` en la carpeta `Proyectos IA` del escritorio, si se usa.")
+    informe.append("- Ventanas recientes de VS Code: se vuelve a abrir cada carpeta.")
+    return informe
+
+
+def ejecutar(antes: str, despues: str, aplicar: bool, forzar: bool, vecinos: bool, historicas: bool, reinstalar: bool, home: Path,
+             reinstalador: Callable[[str], list[str]] = reinstalar_comandos) -> tuple[list[str], int]:
+    antes, despues = os.path.normpath(antes), os.path.normpath(despues)
+    if not (os.path.isabs(antes) and os.path.isabs(despues)):
+        raise ErrorDeUso("ANTES y DESPUES deben ser rutas absolutas")
+    plan = plan_de_movimiento(Path(antes), Path(despues), vecinos)
+    if aplicar and plan.sucios and not forzar:
+        raise ErrorDeUso("estos proyectos tienen cambios sin guardar en Git; guárdelos antes o use --forzar: " + ", ".join(plan.sucios))
+    informe = [("Simulación: no se escribió nada. " if not aplicar else "")
+               + f"{plan.modo.capitalize()} {antes} -> {despues} ({len(plan.movidos)} elementos)."]
+    if plan.sucios:
+        informe.append(f"Con cambios sin guardar en Git ({len(plan.sucios)}): {', '.join(plan.sucios[:LIMITE_LINEAS])}")
+    fallos = 0
+    if aplicar:
+        informe += mover(plan, Path(antes), Path(despues))
+    informe.append("Rutas absolutas escritas en los archivos de los proyectos:")
+    texto, fallos = reescribir(carpetas_a_reescribir(plan, Path(antes), Path(despues), aplicar), antes, despues, aplicar, historicas)
+    informe += texto[:LIMITE_LINEAS] + ([f"  (+{len(texto) - LIMITE_LINEAS} líneas más)"] if len(texto) > LIMITE_LINEAS else [])
+    kit_informe, kit_nuevo = actualizar_kit_universal(home, antes, despues, aplicar)
+    informe += kit_informe
+    informe += mover_historial_de_claude(home, antes, despues, aplicar)
+    if kit_nuevo:
+        if aplicar and reinstalar:
+            informe += reinstalador(kit_nuevo)
+        else:
+            informe.append(f"Comandos del kit: se reinstalarían con `instalar.py --kit {kit_nuevo}`" + ("." if not aplicar else " (omitido por --no-reinstalar)."))
+    informe += lo_que_solo_se_informa(home, antes)
+    return informe, 1 if fallos else 0
+
+
+def main(argumentos: list[str] | None = None) -> int:
+    for flujo in (sys.stdout, sys.stderr):
+        if hasattr(flujo, "reconfigure"):
+            flujo.reconfigure(encoding="utf-8")
+    a = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    a.add_argument("antes")
+    a.add_argument("despues")
+    a.add_argument("--aplicar", action="store_true")
+    a.add_argument("--forzar", action="store_true")
+    a.add_argument("--sin-vecinos", action="store_true")
+    a.add_argument("--incluir-historicas", action="store_true")
+    a.add_argument("--no-reinstalar", action="store_true")
+    args = a.parse_args(argumentos)
+    try:
+        informe, codigo = ejecutar(args.antes, args.despues, args.aplicar, args.forzar, not args.sin_vecinos, args.incluir_historicas,
+                                   not args.no_reinstalar, Path.home())
+    except (ErrorDeUso, mp.ErrorDeUso) as error:
+        print(f"Error: {error}", file=sys.stderr)
+        return 2
+    print("\n".join(informe))
+    return codigo
+
+
+if __name__ == "__main__":
+    sys.exit(main())

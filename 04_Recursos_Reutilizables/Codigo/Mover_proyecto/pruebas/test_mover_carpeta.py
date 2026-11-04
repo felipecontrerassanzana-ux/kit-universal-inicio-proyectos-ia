@@ -1,0 +1,201 @@
+"""Pruebas de la herramienta para mover una carpeta que agrupa proyectos, con árboles y un equipo falso temporales."""
+
+from __future__ import annotations
+
+import io
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+import mover_carpeta as mc  # noqa: E402
+
+
+@unittest.skipUnless(shutil.which("git"), "requiere Git")
+class Base(unittest.TestCase):
+    def setUp(self) -> None:
+        self.base = Path(tempfile.mkdtemp()).resolve()
+        self.raiz = self.base / "Proyectos IA"
+        self.contenedora = self.raiz / "ChatGPT"
+        self.contenedora.mkdir(parents=True)
+        self.home = self.base / "home"
+        (self.home / ".kit-universal").mkdir(parents=True)
+        (self.home / ".claude" / "projects").mkdir(parents=True)
+        self.antes, self.despues = str(self.contenedora), str(self.raiz)
+        self.kit = self.contenedora / "Kit"
+        self.git_proyecto(self.kit, f"Kit en {self.kit}\n")
+        self.a = self.git_proyecto(self.contenedora / "Proyecto A", f"Ruta: {self.contenedora / 'Proyecto A'}\nKit: {self.kit}\n")
+        self.b = self.contenedora / "Proyecto B"  # sin Git
+        self.b.mkdir()
+        (self.b / "notas.md").write_text(f"Kit: {str(self.kit).replace(chr(92), '/')}\n", encoding="utf-8")
+        self.vecino = self.git_proyecto(self.raiz / "Vecino", f"Usa el kit en {self.kit}\n")
+        (self.home / ".kit-universal" / "ruta.txt").write_text(str(self.kit).replace("\\", "/") + "\n", encoding="utf-8")
+        (self.home / ".kit-universal" / "proyectos.json").write_text(json.dumps(
+            {"version": 1, "proyectos": {"abc": {"nombre": "Proyecto A", "rutas": [str(self.a)], "visto": "2026-11-03"}}}), encoding="utf-8")
+        self.claude = self.home / ".claude" / "projects" / mc.codificar_claude(str(self.a))
+        (self.claude / "memory").mkdir(parents=True)
+        (self.claude / "memory" / "feedback.md").write_text("preferencia\n", encoding="utf-8")
+        self.reinstalaciones: list[str] = []
+
+    def tearDown(self) -> None:
+        def quitar(funcion, camino, *_):
+            os.chmod(camino, 0o700)
+            funcion(camino)
+        shutil.rmtree(self.base, onexc=quitar)
+
+    def git_proyecto(self, carpeta: Path, texto: str) -> Path:
+        carpeta.mkdir(parents=True)
+        (carpeta / "AGENTS.md").write_text(texto, encoding="utf-8", newline="")
+        for orden in (["init", "-q"], ["add", "-A"], ["commit", "-q", "-m", "base"]):
+            subprocess.run(["git", "-C", str(carpeta), "-c", "user.name=t", "-c", "user.email=t@t", *orden], check=True, capture_output=True)
+        return carpeta
+
+    def correr(self, antes=None, despues=None, aplicar=False, **opciones):
+        argumentos = dict(forzar=False, vecinos=True, historicas=False, reinstalar=True)
+        argumentos.update(opciones)
+        return mc.ejecutar(antes or self.antes, despues or self.despues, aplicar, argumentos["forzar"], argumentos["vecinos"],
+                           argumentos["historicas"], argumentos["reinstalar"], self.home,
+                           lambda kit: self.reinstalaciones.append(kit) or [f"reinstalado desde {kit}"])
+
+
+class PruebasFusionar(Base):
+    def test_la_simulacion_no_escribe_nada_y_dice_que_haria(self) -> None:
+        antes_del_arbol = sorted(str(p.relative_to(self.base)) for p in self.base.rglob("*") if ".git" not in p.parts)
+        informe, codigo = self.correr()
+        self.assertEqual(codigo, 0)
+        self.assertEqual(sorted(str(p.relative_to(self.base)) for p in self.base.rglob("*") if ".git" not in p.parts), antes_del_arbol)
+        texto = "\n".join(informe)
+        self.assertIn("Simulación: no se escribió nada", texto)
+        self.assertIn("Proyecto A:", texto)
+        self.assertIn("Vecino (vecino):", texto)
+        self.assertIn("1 carpetas de `~/.claude/projects/` pasan", texto)
+        self.assertEqual(self.reinstalaciones, [])
+        self.assertIn(str(self.kit), (self.a / "AGENTS.md").read_text(encoding="utf-8"))
+
+    def test_aplicar_mueve_reescribe_y_actualiza_el_equipo(self) -> None:
+        informe, codigo = self.correr(aplicar=True)
+        self.assertEqual(codigo, 0, informe)
+        for nombre in ("Kit", "Proyecto A", "Proyecto B"):
+            self.assertTrue((self.raiz / nombre).is_dir(), nombre)
+        self.assertFalse(self.contenedora.exists())
+        nuevo_kit = str(self.raiz / "Kit")
+        self.assertEqual((self.raiz / "Proyecto A" / "AGENTS.md").read_text(encoding="utf-8"),
+                         f"Ruta: {self.raiz / 'Proyecto A'}\nKit: {nuevo_kit}\n")
+        self.assertEqual((self.raiz / "Proyecto B" / "notas.md").read_text(encoding="utf-8"), f"Kit: {nuevo_kit.replace(chr(92), '/')}\n")
+        self.assertEqual(self.vecino.joinpath("AGENTS.md").read_text(encoding="utf-8"), f"Usa el kit en {nuevo_kit}\n")
+        self.assertEqual((self.home / ".kit-universal" / "ruta.txt").read_text(encoding="utf-8").strip(), nuevo_kit.replace("\\", "/"))
+        registro = json.loads((self.home / ".kit-universal" / "proyectos.json").read_text(encoding="utf-8"))
+        self.assertEqual(registro["proyectos"]["abc"]["rutas"], [str(self.raiz / "Proyecto A")])
+        self.assertEqual(self.reinstalaciones, [nuevo_kit.replace("\\", "/")])
+
+    def test_mueve_la_memoria_automatica_de_claude_a_la_ruta_nueva(self) -> None:
+        self.correr(aplicar=True)
+        nueva = self.home / ".claude" / "projects" / mc.codificar_claude(str(self.raiz / "Proyecto A"))
+        self.assertEqual((nueva / "memory" / "feedback.md").read_text(encoding="utf-8"), "preferencia\n")
+        self.assertFalse(self.claude.exists())
+
+    def test_choque_de_nombres_no_toca_nada(self) -> None:
+        (self.raiz / "Kit").mkdir()
+        with self.assertRaises(mc.ErrorDeUso) as e:
+            self.correr(aplicar=True)
+        self.assertIn("Kit", str(e.exception))
+        self.assertTrue((self.contenedora / "Proyecto A").is_dir())
+        self.assertIn(str(self.kit), (self.a / "AGENTS.md").read_text(encoding="utf-8"))
+
+    def test_cambios_sin_guardar_exigen_forzar_y_la_simulacion_los_lista(self) -> None:
+        (self.a / "pendiente.md").write_text("x\n", encoding="utf-8")
+        informe, _ = self.correr()
+        self.assertIn("Con cambios sin guardar en Git (1): Proyecto A", "\n".join(informe))
+        with self.assertRaises(mc.ErrorDeUso):
+            self.correr(aplicar=True)
+        self.assertTrue(self.contenedora.exists())
+        self.correr(aplicar=True, forzar=True)
+        self.assertTrue((self.raiz / "Proyecto A" / "pendiente.md").exists())
+
+    def test_un_repositorio_con_cambios_dentro_de_una_carpeta_que_agrupa_tambien_se_avisa(self) -> None:
+        interno = self.git_proyecto(self.raiz / "Agrupa" / "Interno", f"Kit: {self.kit}\n")  # la carpeta Agrupa no tiene Git
+        (interno / "pendiente.md").write_text("x\n", encoding="utf-8")
+        informe, _ = self.correr()
+        self.assertIn("Agrupa/Interno (vecino)", "\n".join(informe))
+        with self.assertRaises(mc.ErrorDeUso):
+            self.correr(aplicar=True)
+
+    def test_sin_vecinos_no_los_revisa(self) -> None:
+        self.correr(aplicar=True, vecinos=False)
+        self.assertIn(str(self.kit), self.vecino.joinpath("AGENTS.md").read_text(encoding="utf-8"))
+
+    def test_no_reinstalar_lo_omite(self) -> None:
+        informe, _ = self.correr(aplicar=True, reinstalar=False)
+        self.assertEqual(self.reinstalaciones, [])
+        self.assertIn("omitido por --no-reinstalar", "\n".join(informe))
+
+    def test_los_archivos_del_equipo_que_mencionan_la_ruta_solo_se_informan(self) -> None:
+        archivo = self.home / ".claude" / "CLAUDE.md"
+        archivo.write_text(f"Kit: {self.kit}\n", encoding="utf-8")
+        informe, _ = self.correr(aplicar=True)
+        self.assertIn("~/.claude/CLAUDE.md menciona la ruta antigua 1 veces", "\n".join(informe))
+        self.assertEqual(archivo.read_text(encoding="utf-8"), f"Kit: {self.kit}\n")
+
+
+class PruebasRenombrar(Base):
+    def test_si_el_destino_no_existe_renombra_la_carpeta(self) -> None:
+        nuevo = self.raiz / "Proyectos"
+        informe, codigo = self.correr(despues=str(nuevo), aplicar=True)
+        self.assertEqual(codigo, 0, informe)
+        self.assertTrue((nuevo / "Proyecto A").is_dir())
+        self.assertFalse(self.contenedora.exists())
+        self.assertEqual((nuevo / "Proyecto A" / "AGENTS.md").read_text(encoding="utf-8"),
+                         f"Ruta: {nuevo / 'Proyecto A'}\nKit: {nuevo / 'Kit'}\n")
+        self.assertEqual(self.vecino.joinpath("AGENTS.md").read_text(encoding="utf-8"), f"Usa el kit en {nuevo / 'Kit'}\n")
+
+    def test_intercambiar_antes_y_despues_deshace_un_renombrado(self) -> None:
+        nuevo = self.raiz / "Proyectos"
+        originales = {p: p.read_bytes() for p in (self.a / "AGENTS.md", self.kit / "AGENTS.md", self.b / "notas.md", self.vecino / "AGENTS.md")}
+        self.correr(despues=str(nuevo), aplicar=True)
+        # tras aplicar, los proyectos quedan con cambios sin guardar (las rutas reescritas): para deshacer hace falta --forzar
+        with self.assertRaises(mc.ErrorDeUso):
+            self.correr(antes=str(nuevo), despues=self.antes, aplicar=True)
+        self.correr(antes=str(nuevo), despues=self.antes, aplicar=True, forzar=True)
+        self.assertTrue(self.contenedora.is_dir())
+        for ruta, bytes_originales in originales.items():
+            self.assertEqual(ruta.read_bytes(), bytes_originales, ruta)
+        registro = json.loads((self.home / ".kit-universal" / "proyectos.json").read_text(encoding="utf-8"))
+        self.assertEqual(registro["proyectos"]["abc"]["rutas"], [str(self.a)])
+        self.assertTrue(self.claude.is_dir())
+
+
+class PruebasRechazos(Base):
+    def test_rechaza_lo_que_no_se_puede_hacer(self) -> None:
+        for antes, despues in ((str(self.base / "no_existe"), str(self.raiz)), (self.antes, self.antes),
+                               (self.antes, str(self.contenedora / "dentro")), ("relativa", self.despues)):
+            with self.assertRaises(mc.ErrorDeUso, msg=(antes, despues)):
+                self.correr(antes=antes, despues=despues)
+
+    def test_el_destino_que_es_un_archivo_se_rechaza(self) -> None:
+        archivo = self.base / "archivo.txt"
+        archivo.write_text("x", encoding="utf-8")
+        with self.assertRaises(mc.ErrorDeUso):
+            self.correr(despues=str(archivo))
+
+    def test_la_orden_sale_con_2_si_no_puede_y_con_0_en_simulacion(self) -> None:
+        for argumentos, esperado in (([str(self.base / "no_existe"), self.despues], 2), ([self.antes, self.despues], 0)):
+            with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+                codigo = mc.main(argumentos) if esperado == 2 else mc.ejecutar(self.antes, self.despues, False, False, True, False, True, self.home)[1]
+            self.assertEqual(codigo, esperado)
+
+    def test_reubicar_conserva_el_estilo_de_las_barras_y_distingue_prefijos(self) -> None:
+        self.assertEqual(mc.reubicar(self.antes + os.sep + "X", self.antes, self.despues), os.path.join(self.despues, "X"))
+        self.assertIsNone(mc.reubicar(self.antes + "2" + os.sep + "X", self.antes, self.despues))
+        self.assertEqual(mc.con_el_estilo_de("C:/a/b", "C:\\a\\c"), "C:/a/c")
+        self.assertEqual(mc.con_el_estilo_de("C:\\a\\b", "C:\\a\\c"), "C:\\a\\c")
+
+
+if __name__ == "__main__":
+    unittest.main()

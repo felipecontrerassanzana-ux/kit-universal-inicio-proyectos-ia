@@ -185,7 +185,7 @@ Lo que deja de ser vigente pasa al archivo de historia, fechado, con qué afirma
 - Archivo de historia de la memoria y dónde están los fundamentos: [ ].
 - Qué cortes anteriores quedan como históricos: [ ].
 
-Conservar contexto sustantivo: motivo de decisiones, alternativas evaluadas, límites, cambios de alcance, evidencias y pendientes. No sustituirlo por un resumen al comprimir el chat. Usar capas e índices cuando crezca; no acumular prioridades antiguas como si fueran simultáneamente vigentes. Un registro histórico que pasa de unos 60 KB se divide en un índice de una línea por entrada y tramos con el texto sin cambios, según `AHORRO_DE_CONTEXTO.md` de los adaptadores del kit; dividirlo no autoriza resumirlo ni quitarle entradas. CHANGELOG enumera cambios; no reemplaza su análisis o fundamento.
+Conservar contexto sustantivo: motivo de decisiones, alternativas evaluadas, límites, cambios de alcance, evidencias y pendientes. No sustituirlo por un resumen al comprimir el chat. Usar capas e índices cuando crezca; no acumular prioridades antiguas como si fueran simultáneamente vigentes. Un registro histórico que pasa de unos 150 KB se divide en un índice de una línea por entrada y tramos con el texto sin cambios, según `AHORRO_DE_CONTEXTO.md` de los adaptadores del kit; dividirlo no autoriza resumirlo ni quitarle entradas. CHANGELOG enumera cambios; no reemplaza su análisis o fundamento.
 
 ## Criterios comunes de estado del proyecto
 

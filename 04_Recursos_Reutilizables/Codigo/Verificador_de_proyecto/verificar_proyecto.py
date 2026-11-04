@@ -11,7 +11,7 @@ Comprobaciones (cada hallazgo es ERROR o AVISO):
   marcadores las reglas no dejan sin resolver el marcador de la ruta del kit
   memoria    existe MEMORIA_PERSISTENTE.md y su estado vigente cabe en unos 4 KB
   registros  ningún registro histórico (historia, decisiones, changelog,
-             bitácora) pasa de unos 60 KB sin dividirse (regla 8 del ahorro de
+             bitácora) pasa de unos 150 KB sin dividirse (regla 8 del ahorro de
              contexto)
   secretos   no hay claves, tokens ni contraseñas escritas en archivos de texto;
              el hallazgo dice archivo y línea, nunca el valor
@@ -37,7 +37,7 @@ from urllib.parse import unquote
 
 TOPE_AGENTS = 32 * 1024  # bytes que Codex lee de las reglas del proyecto
 TOPE_ESTADO = 4 * 1024  # «unos 4 KB», componente 04
-TOPE_REGISTRO = 60 * 1024  # «unos 60 KB», regla 8 de AHORRO_DE_CONTEXTO.md
+TOPE_REGISTRO = 150 * 1024  # «unos 150 KB» (DK-041), regla 8 de AHORRO_DE_CONTEXTO.md
 SEPARADOR_NUL = chr(0)  # separador de las salidas de git con -z
 TOPE_ESCANEO = 1024 * 1024  # no se leen archivos de texto de más de 1 MB
 LINEAS_DE_ESTADO = 10  # la línea de estado va «al comienzo»
@@ -198,7 +198,7 @@ def comprobar_registros(raiz: Path, todos: list[Path]) -> list[Hallazgo]:
             tamano = ruta.stat().st_size
             if tamano > TOPE_REGISTRO:
                 hallazgos.append(Hallazgo("AVISO", "registros", rel(raiz, ruta),
-                                          f"pesa {tamano // 1024} KB; pasa de unos 60 KB y conviene dividirlo en índice y tramos (regla 8)"))
+                                          f"pesa {tamano // 1024} KB; pasa de unos 150 KB y conviene dividirlo en índice y tramos (regla 8)"))
     return hallazgos
 
 
