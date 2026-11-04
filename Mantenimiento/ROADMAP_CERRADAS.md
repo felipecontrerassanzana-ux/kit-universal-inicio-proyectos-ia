@@ -4,6 +4,7 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-94 | Hecho en parte en MK-164: el verificador compara la versión declarada en la raíz con la de la memoria. Quedan en RK-108 los identificadores de decisión, las fechas de corte y las cifras |
 | RK-100 | Hecho en MK-163: `cobertura recibir` y `cobertura revisar` con el mínimo de arrancar en el proyecto; `/kit-redactar` y `/kit-informe` quedan sin cobertura por código, a propósito; falta verlo en una recepción y una revisión reales (RK-107) |
 | RK-105 | Hecho en MK-161: `--solo`, `--listar-json` y el botón «Elegir qué se lleva…», con reescritura por elemento; falta verlo con una persona delante y en una mudanza parcial real |
 | RK-106 | Hecho en MK-160: la mudanza reescribe `~/.claude/CLAUDE.md` y las claves de `~/.claude.json` con respaldo; falta verlo en una mudanza real |

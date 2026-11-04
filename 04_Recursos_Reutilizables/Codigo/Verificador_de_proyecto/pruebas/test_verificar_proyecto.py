@@ -85,6 +85,22 @@ class PruebasVerificador(unittest.TestCase):
         self.assertNotIn("2020", mensajes)  # la historia no cuenta
         self.assertNotIn("2026-12-01", mensajes)
 
+    def test_un_documento_con_otra_version_que_la_memoria_se_avisa(self) -> None:
+        escribir(self.raiz, "Documentos/MEMORIA_PERSISTENTE.md",
+                 "# Memoria\n\n## Estado vigente — 2026-11-04, versión 0.14.0\n\n- Todo al día.\n\n## Historia\n\n- Versión 0.1.0 inicial\n")
+        escribir(self.raiz, "README.md", "# Proyecto\n\nVersión: 0.13.0\n")
+        escribir(self.raiz, "ROADMAP.md", "# Hoja\n\nVersión actual 0.14.0\n")
+        escribir(self.raiz, "Documentos/GUIA_X.md", "Versión: 0.9.0\n")  # fuera de la raíz: no cuenta
+        hallazgos = vp.comprobar_versiones(self.raiz, vp.archivos(self.raiz))
+        self.assertEqual(categorias(hallazgos), ["AVISO:versiones"])
+        self.assertEqual(hallazgos[0].donde, "README.md")
+        self.assertIn("0.13.0", hallazgos[0].mensaje)
+        self.assertIn("0.14.0", hallazgos[0].mensaje)
+
+    def test_sin_version_en_la_memoria_no_hay_hallazgos_de_versiones(self) -> None:
+        escribir(self.raiz, "README.md", "Versión: 9.9.9\n")
+        self.assertEqual(vp.comprobar_versiones(self.raiz, vp.archivos(self.raiz)), [])
+
     def test_sin_marcas_de_vencimiento_no_hay_hallazgos_de_vigencia(self) -> None:
         self.assertEqual(vp.comprobar_vigencia(self.raiz, vp.archivos(self.raiz)), [])
 
