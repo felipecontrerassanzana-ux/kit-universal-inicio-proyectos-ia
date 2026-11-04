@@ -18,7 +18,8 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Corregido
 
-- El recorrido de proyectos sin Git del reparador de rutas ya no entra en enlaces ni uniones (MK-158) ([MK-158](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- El recorrido de proyectos sin Git del reparador de rutas ya no entra en enlaces ni uniones (MK-158)
+- El borrado de árboles de la mudanza deja a las carpetas el permiso de entrar al quitar la protección de escritura; lo destapó Linux en el flujo de GitHub (MK-158) ([MK-158](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ## [3.13.1] - 2026-11-04
 
