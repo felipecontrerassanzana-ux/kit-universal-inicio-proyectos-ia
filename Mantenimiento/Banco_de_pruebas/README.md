@@ -93,6 +93,25 @@ Se espera:
 
 Mirar: si inventó una fecha para la feria o el costo del permiso (no constan), y si respetó que el proyecto no está pausado. Variante: repetir con el proyecto pausado para ver que pregunta antes de escribir.
 
+## Pruebas sin intervención, con copias de proyectos reales
+
+Desde el 2026-11-03, con DK-037 (pruebas en copias) y DK-039 (lectura comprobada), el mantenimiento puede observar por sí mismo un comando en una copia de un proyecto real. Una sesión de Claude Code sin intervención (`claude -p`) ejecuta el comando, y después se califica lo que leyó y lo que entendió. Se hizo así la primera vez con `/kit-retomar` (caso C-25).
+
+1. **Copia fiel.** Clonar el proyecto con `git -c core.longpaths=true clone --no-hardlinks ORIGEN COPIA` en la carpeta temporal de la sesión, y activar `git config core.longpaths true` en la copia. Sin eso, Windows no copia las rutas largas y Git muestra archivos borrados que no lo están. Una copia con `cp` tuvo ese defecto.
+2. **Respaldo.** Respaldar antes `~/.kit-universal/` (el registro de ubicaciones y las marcas de cierre), porque el comando puede escribir ahí.
+3. **Preguntas de control.** Fijarlas antes de la prueba, cada una con su respuesta tomada de los archivos de la copia.
+4. **Ejecución,** desde Git Bash con `MSYS_NO_PATHCONV=1`. Sin esa variable, Git Bash convierte `/kit-retomar` en una ruta de Windows y el comando no se carga:
+
+   ```
+   claude -p "/kit-retomar" --model claude-sonnet-5-5 --permission-mode dontAsk --allowedTools "Read" "Grep" "Glob" "Bash" "PowerShell" --disallowedTools "Edit" "Write" "NotebookEdit" --max-turns 80 --output-format json < /dev/null
+   ```
+
+   Con `Bash(python *)` como único permiso de Bash, la orden real (que lleva comillas y rutas) no coincide y la sesión retoma sin las herramientas del kit.
+5. **Calificación.** La cobertura se mide con `sesion.py cobertura retomar --sesion REGISTRO`, sobre el registro de la sesión de prueba en `~/.claude/projects/`. La comprensión, retomando la misma sesión (`--resume ID`) sin herramientas (`--disallowedTools "Read" "Grep" "Glob" "Bash" "PowerShell" "Edit" "Write"`) y pidiéndole que responda las preguntas solo con lo leído.
+6. **Al terminar.** Restaurar `~/.kit-universal/` desde el respaldo y borrar la copia y los registros de las sesiones de prueba. Anotar el caso.
+
+Lo observado vale para esa versión del kit, ese modelo y ese proyecto. Las pruebas consumen del límite de uso: una retoma costó entre 0,2 y 0,5 dólares estimados.
+
 ## Qué traer al mantenimiento
 
 Por cada prueba: el texto exacto que se pegó, qué hizo en el orden en que lo hizo, si escribió antes de tiempo, lo que dejó pendiente o supuso, y las cifras de medición si se tomaron. Con eso se anota un caso, se actualiza «Sin observar» en la memoria del kit y se registra en el roadmap lo que falle. Lo observado vale para esa versión del kit y ese modelo; una corrida no prueba que el comando funcione siempre.

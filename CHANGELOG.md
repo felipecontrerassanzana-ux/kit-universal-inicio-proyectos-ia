@@ -8,6 +8,46 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+### Cambiado
+
+- README, manual y guías describen la lectura comprobada, el cierre seguro y la reactivación parcial, y separan lo probado sobre copias del uso real (MK-147) ([MK-147](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Corregido
+
+- `estado` sigue el formato de la historia del proyecto (índice numerado, encabezados de nivel 3, título y fecha) y `/kit-reactivar` escribe la línea de estado con los cuatro valores del kit (MK-146) ([MK-146](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- La cobertura lee los enlaces con espacios entre ángulos, el formato del kit para esas rutas (MK-145) ([MK-145](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- La cobertura reconoce lecturas «cuando sean pertinentes» y exige entera una memoria sin apartado «Estado vigente» (MK-144) ([MK-144](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- Bitácora en lista, sesión sin cambios (`cierre --sin-cambios`), cierre con pendientes (`CIERRE_PENDIENTE`) y memoria con otro nombre en la cobertura (MK-143) ([MK-143](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+## [3.12.0] - 2026-11-03
+
+Por qué MENOR: Retomar sin el contexto completo fue un fallo crítico observado (C-24): la lectura que decide cómo seguir se lee entera, se declara y se comprueba por código, y la plantilla breve recibe las reglas del bloque que le faltaban.
+
+### Agregado
+
+- La plantilla breve trae las catorce reglas del bloque del componente 05 que le faltaban (MK-141) ([MK-141](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- Lectura comprobada: manifiesto `lecturas.json` y `sesion.py cobertura`, que compara lo que un comando exige leer con lo que la sesión abrió (MK-141) ([MK-141](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- Marca de cierre en curso: `sesion.py cierre --iniciar`, y `retomar` avisa de un cierre interrumpido (MK-137) ([MK-137](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- Detector de repeticiones en el comprobador del kit (`--repeticiones`), como aviso (MK-136) ([MK-136](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Cambiado
+
+- Al iniciar, retomar o adoptar se lee entero lo que decide cómo seguir, se declara y se comprueba; una herramienta no reemplaza una lectura y una comprobación posible se hace (MK-141, DK-038) ([MK-141](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Corregido
+
+- `/kit-adoptar` lee completo el bloque de reglas y avisa que el comparador no ve lo que la plantilla breve no trae (MK-140) ([MK-140](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- `/kit-retomar` exige leer los documentos de la sección de inicio y declarar «Leído» y «No leído»; `sesion.py retomar` los lista (MK-139) ([MK-139](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- Repetir el cierre ya no duplica la historia ni la bitácora (MK-138) ([MK-138](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Para adoptarla
+
+Los proyectos que siguen el kit adoptan la 3.12.0 con /kit-adoptar: suma a su AGENTS.md la lectura entera de lo que decide cómo seguir, la regla de comprobar lo que se puede comprobar y las reglas de la plantilla breve que faltaban. Para recibir los comandos, ejecuta de nuevo el instalador del kit o instalar.py.
+
+### Comprobación
+
+111 pruebas de las herramientas de sesión, pruebas del instalador, del verificador y del mantenimiento, comprobador en 0 problemas, y dos /kit-retomar sin intervención sobre copias con cobertura completa y 8 de 8 preguntas de control (C-25).
+
 ## [3.11.0] - 2026-11-03
 
 Por qué MENOR: el bloque de reglas del componente 05 queda completo y sin secciones que lo repitan, y el arranque de un proyecto queda en un solo lugar, el iniciador, con una lectura más corta.

@@ -5,9 +5,10 @@ Uso:
     python sesion.py bitacora "Lo que se hizo en la sesión." [--proyecto RUTA] [--simular]
     python sesion.py ubicacion [--proyecto RUTA] [--registrar]
     python sesion.py retomar   [--proyecto RUTA]
-    python sesion.py cierre    [--proyecto RUTA]
+    python sesion.py cierre    [--proyecto RUTA] [--iniciar] [--sin-cambios]
     python sesion.py estado NUEVO.md [--titulo "frase"] [--historia RUTA] [--proyecto RUTA] [--simular] [--forzar]
     python sesion.py bloqueo   [--colocar] [--proyecto RUTA] [--simular]
+    python sesion.py cobertura {retomar,adoptar,iniciar} [--proyecto RUTA] [--sesion REGISTRO.jsonl] [--kit RUTA]
 
 ubicacion  dice si el proyecto cambió de lugar desde la última vez que este equipo lo vio
            (NUEVA, IGUAL, COPIA, MOVIDA o SIN_IDENTIDAD) y, con --registrar, guarda su
@@ -15,7 +16,10 @@ ubicacion  dice si el proyecto cambió de lugar desde la última vez que este eq
 retomar    lectura mecánica para abrir una sesión, en solo lectura: ubicación, línea de
            estado, estado vigente, Git y tamaños de los documentos.
 cierre     verifica el cierre: estado vigente con la fecha de hoy, línea de bitácora de hoy,
-           Git sin cambios y sin commits por subir. Sale con 1 si falta algo.
+           Git sin cambios y sin commits por subir. Sale con 1 si falta algo. Con --iniciar
+           no verifica: pone la marca de cierre en curso (fuera del proyecto, en
+           ~/.kit-universal/cierres/); un cierre completo la retira, y si la sesión muere a
+           medias, `retomar` la ve y avisa CIERRE_INTERRUMPIDO con lo que falta.
 
 estado     pone en la memoria el estado vigente que la IA redactó en NUEVO.md y pasa el
            anterior, sin cambiar su texto, a la historia de la memoria con la fecha de hoy:
@@ -26,6 +30,10 @@ estado     pone en la memoria el estado vigente que la IA redactó en NUEVO.md y
 bloqueo    dice si el proyecto tiene la regla de escritura de la pausa; con --colocar la copia
            como .claude/settings.json o la fusiona en el existente, conservando lo que tenga.
            No la retira: eso lo hace la persona al reactivar.
+
+cobertura  compara lo que el comando exige leer (manifiesto `lecturas.json` y sección de inicio de
+           AGENTS.md) con lo que la sesión abrió según el registro de Claude Code. COMPLETA sale con 0,
+           INCOMPLETA con 1 y la lista de lo que falta, SIN_REGISTRO con 3. Ver cobertura.py.
 
 bitacora   agrega una línea a BITACORA_SESIONES.md con la fecha y la hora de cierre
            leídas del reloj del equipo; nunca se escriben a mano ni se reciben por
@@ -48,6 +56,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import cobertura  # noqa: E402
 import escribir_estado  # noqa: E402
 import estado_proyecto  # noqa: E402
 
@@ -93,8 +102,22 @@ def limpiar(texto: str) -> str:
     return una_linea.replace("|", "\\|")
 
 
+def ya_registrada(archivo: Path, texto: str, ahora: datetime) -> bool:
+    """Si la bitácora ya tiene hoy una línea con este mismo texto (un cierre repetido no la duplica)."""
+    if not archivo.exists():
+        return False
+    hoy, limpio = f"{ahora:%Y-%m-%d}", limpiar(texto)
+    for l in archivo.read_text(encoding="utf-8").splitlines():
+        if l.startswith(f"| {hoy} |") and l.rstrip().endswith(f" | {limpio} |"):
+            return True
+        m = estado_proyecto.LINEA_DE_BITACORA_EN_LISTA.match(l)
+        if m and m.group(1) == hoy and l.rstrip().endswith(" ".join(texto.split())):
+            return True
+    return False
+
+
 def agregar(archivo: Path, texto: str, ahora: datetime, simular: bool = False) -> str:
-    """Agrega la línea de esta sesión y devuelve la línea escrita."""
+    """Agrega la línea de esta sesión, en el formato que ya usa el archivo (tabla o lista), y devuelve la línea."""
     texto = limpiar(texto)
     linea = f"| {ahora:%Y-%m-%d} | {ahora:%H:%M} | {texto} |"
     if archivo.exists():
@@ -102,8 +125,11 @@ def agregar(archivo: Path, texto: str, ahora: datetime, simular: bool = False) -
         salto = "\r\n" if b"\r\n" in crudo else "\n"
         contenido = crudo.decode("utf-8")
         ultimas = [l for l in contenido.splitlines() if l.strip()]
-        if not ultimas or not ultimas[-1].lstrip().startswith("|"):
-            raise ErrorDeUso(f"{archivo.name} no termina en una tabla de bitácora; no se tocó")
+        if ultimas and estado_proyecto.LINEA_DE_BITACORA_EN_LISTA.match(ultimas[-1]):
+            # Bitácora escrita como lista («- AAAA-MM-DD HH:MM — texto»): se sigue su formato, sin escapar barras.
+            linea = f"- {ahora:%Y-%m-%d} {ahora:%H:%M} — {texto.replace(chr(92) + '|', '|')}"
+        elif not ultimas or not ultimas[-1].lstrip().startswith("|"):
+            raise ErrorDeUso(f"{archivo.name} no termina en una tabla ni en una lista de bitácora; no se tocó")
         if not contenido.endswith(("\n", "\r")):
             contenido += salto
         nuevo = contenido + linea + salto
@@ -132,6 +158,11 @@ def main(argumentos: list[str] | None = None) -> int:
         o = sub.add_parser(nombre, help=ayuda)
         o.add_argument("--proyecto", type=Path, default=Path.cwd(), help="carpeta del proyecto")
         o.add_argument("--registro", type=Path, default=estado_proyecto.REGISTRO, help="archivo del registro de ubicaciones del equipo")
+        o.add_argument("--marcas", type=Path, default=estado_proyecto.MARCAS, help="carpeta de las marcas de cierre en curso del equipo")
+        if nombre == "cierre":
+            o.add_argument("--iniciar", action="store_true", help="poner la marca de cierre en curso en vez de verificar")
+            o.add_argument("--sin-cambios", action="store_true",
+                           help="la sesión no tuvo cambios materiales: no exige que el estado vigente lleve la fecha de hoy")
         if nombre == "ubicacion":
             o.add_argument("--registrar", action="store_true", help="guardar la ubicación actual en el registro del equipo")
     e = sub.add_parser("estado", help="reemplaza el estado vigente de la memoria y pasa el anterior a su historia")
@@ -144,8 +175,25 @@ def main(argumentos: list[str] | None = None) -> int:
     for o in (e, k):
         o.add_argument("--proyecto", type=Path, default=Path.cwd(), help="carpeta del proyecto")
         o.add_argument("--simular", action="store_true", help="mostrar el resultado sin escribir")
+    c = sub.add_parser("cobertura", help="dice si la sesión leyó lo que el comando exige leer")
+    c.add_argument("comando", choices=cobertura.COMANDOS, help="comando del kit cuya lectura se comprueba")
+    c.add_argument("--proyecto", type=Path, default=Path.cwd(), help="carpeta del proyecto")
+    c.add_argument("--sesion", type=Path, help="registro de la sesión (por defecto, el más reciente de esta carpeta)")
+    c.add_argument("--kit", type=Path, default=cobertura.KIT, help="carpeta del kit")
     args = analizador.parse_args(argumentos)
     raiz = args.proyecto.resolve()
+    if args.orden == "cobertura":
+        try:
+            if not raiz.is_dir():
+                raise ErrorDeUso(f"{raiz} no es una carpeta")
+            raiz, _ = estado_proyecto.raiz_del_proyecto(raiz)
+            registro = args.sesion.resolve() if args.sesion else cobertura.ubicar_registro(raiz)
+            lineas, codigo = cobertura.evaluar(raiz, args.comando, registro, args.kit.resolve())
+        except (ErrorDeUso, cobertura.ErrorDeUso, OSError, ValueError) as error:
+            print(f"Error: {error}", file=sys.stderr)
+            return 2
+        print("\n".join(lineas))
+        return codigo
     if args.orden in ("estado", "bloqueo"):
         try:
             if not raiz.is_dir():
@@ -175,9 +223,19 @@ def main(argumentos: list[str] | None = None) -> int:
             if args.orden == "ubicacion":
                 lineas = estado_proyecto.informe_ubicacion(raiz, args.registro, args.registrar, hoy)
             elif args.orden == "retomar":
-                lineas = estado_proyecto.informe_retomar(raiz, args.registro, hoy)
+                lineas = estado_proyecto.informe_retomar(raiz, args.registro, hoy, args.marcas)
+            elif args.iniciar:
+                raiz_marca, _ = estado_proyecto.raiz_del_proyecto(raiz)
+                inicio = estado_proyecto.poner_marca(raiz_marca, args.marcas, datetime.now())
+                lineas, completo = [f"CIERRE: EN_CURSO desde {inicio.replace('T', ' ')}", "La marca se retira sola cuando `cierre` da COMPLETO."], True
             else:
-                lineas, completo = estado_proyecto.informe_cierre(raiz, hoy)
+                lineas, completo = estado_proyecto.informe_cierre(raiz, hoy, args.sin_cambios)
+                raiz_marca, _ = estado_proyecto.raiz_del_proyecto(raiz)
+                if completo and estado_proyecto.retirar_marca(raiz_marca, args.marcas):
+                    lineas.append("ok: se retiró la marca de cierre en curso")
+                elif not completo and estado_proyecto.anotar_pendientes(
+                        raiz_marca, args.marcas, datetime.now(), [l[len("falta: "):] for l in lineas if l.startswith("falta: ")]):
+                    lineas.append("La marca queda con estos pendientes: la próxima retoma dirá CIERRE_PENDIENTE, no interrumpido.")
         except (ErrorDeUso, estado_proyecto.ErrorDeUso) as error:
             print(f"Error: {error}", file=sys.stderr)
             return 2
@@ -187,7 +245,11 @@ def main(argumentos: list[str] | None = None) -> int:
         if not raiz.is_dir():
             raise ErrorDeUso(f"{raiz} no es una carpeta")
         archivo = ubicar_bitacora(raiz)
-        linea = agregar(archivo, args.texto, datetime.now(), args.simular)
+        ahora = datetime.now()
+        if ya_registrada(archivo, args.texto, ahora):
+            print(f"La bitácora ya tiene hoy una línea con ese texto en {archivo.relative_to(raiz).as_posix()}; no se agregó otra.")
+            return 0
+        linea = agregar(archivo, args.texto, ahora, args.simular)
     except ErrorDeUso as error:
         print(f"Error: {error}", file=sys.stderr)
         return 2

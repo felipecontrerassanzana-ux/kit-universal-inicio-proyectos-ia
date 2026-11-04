@@ -4,6 +4,12 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-13 | Observado en C-29: el bloqueo de la pausa rechazó una edición en una copia de Web Tu Punto de Inicio, aunque la línea de comandos permitía editar |
+| RK-89 | En parte en C-26: `cobertura adoptar` observada en ia-local-piloto; falta `iniciar`, que sigue en RK-07 |
+| RK-21 | Observado en C-25: `/kit-retomar` con el modelo intermedio y lectura comprobada, dos pruebas con cobertura completa y 8 de 8 preguntas |
+| RK-72 | Leído el 2026-11-03 (repositorio MIT de hikari716) y reimplementada su idea del cierre interrumpido en MK-137 |
+| RK-87 | Aplicada en MK-141: las catorce reglas que faltaban entraron a la plantilla breve |
+| RK-83 | Hecho en MK-136: aviso de frases idénticas a pedido; los párrafos parecidos no se detectan |
 | RK-86 | Hecho en MK-135, versión 3.11.0: las repeticiones literales salieron y el bloque del 05 quedó completo; el checklist 07 conserva su contenido y deja de leerse entero |
 | RK-82 | Hecho en MK-135: `comparar_reglas.py` con el extracto de los CHANGELOG entre versiones; las etiquetas de Git al publicar no se hicieron, porque el extracto ya resuelve la necesidad |
 | RK-81 | Hecho en MK-135: `leer_seccion.py` y comandos que citan secciones; la medición en una sesión real queda pendiente |

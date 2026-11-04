@@ -102,6 +102,25 @@ class PruebasBitacora(unittest.TestCase):
         with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
             sesion.main(["bitacora", "Hecho.", "--hora", "09:00"])
 
+    def test_repetir_la_misma_linea_el_mismo_dia_no_la_duplica(self) -> None:
+        for _ in range(2):
+            with redirect_stdout(io.StringIO()) as salida, redirect_stderr(io.StringIO()):
+                self.assertEqual(sesion.main(["bitacora", "Hecho.", "--proyecto", str(self.raiz)]), 0)
+        self.assertIn("ya tiene hoy", salida.getvalue())
+        self.assertEqual((self.raiz / sesion.NOMBRE).read_text(encoding="utf-8").count("| Hecho. |"), 1)
+        with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            sesion.main(["bitacora", "Otra cosa.", "--proyecto", str(self.raiz)])
+        self.assertEqual((self.raiz / sesion.NOMBRE).read_text(encoding="utf-8").count("| Otra cosa. |"), 1)
+
+    def test_una_bitacora_en_lista_sigue_su_formato_y_no_se_duplica(self) -> None:
+        archivo = self.raiz / sesion.NOMBRE
+        archivo.write_text("# Bitácora\n\n- 2026-11-02 13:14 — Antes.\n", encoding="utf-8")
+        linea = sesion.agregar(archivo, "Se hizo | algo.", AHORA)
+        self.assertEqual(linea, f"- {AHORA:%Y-%m-%d} {AHORA:%H:%M} — Se hizo | algo.")
+        self.assertTrue(archivo.read_text(encoding="utf-8").endswith(linea + "\n"))
+        self.assertTrue(sesion.ya_registrada(archivo, "Se hizo | algo.", AHORA))
+        self.assertFalse(sesion.ya_registrada(archivo, "Otra cosa.", AHORA))
+
     def test_carpeta_inexistente_sale_con_2(self) -> None:
         with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
             self.assertEqual(sesion.main(["bitacora", "x", "--proyecto", str(self.raiz / "no_existe")]), 2)

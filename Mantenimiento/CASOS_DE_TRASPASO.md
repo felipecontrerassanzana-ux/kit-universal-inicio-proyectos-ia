@@ -23,6 +23,12 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-20 | 2026-10-27 | Kit Universal, este repositorio | `/kit-redactar` | Verificación del manual: VS Code faltaba y dos documentos desfasados sobre los comandos |
 | C-21 | 2026-11-02 | Kit Universal, este repositorio | `/kit-retomar` con propuestas numeradas | Felipe respondió por número a las siete propuestas en un solo mensaje |
 | C-22 | 2026-11-02 | Phoenix_Subtitle_Workflow | `/kit-adoptar` con la 3.10.0, con medición | Adopción escrita con +86,2k tokens de contexto; RK-56 cerrada; el commit y la comprobación de la carga quedan de Felipe |
+| C-29 | 2026-11-03 | Copia de Web Tu Punto de Inicio | `/kit-pausar`, `/kit-retomar` en pausa, bloqueo y `/kit-reactivar` parcial, sin intervención | El ciclo completo funcionó y el bloqueo frenó una edición real; destapó tres fallos de las herramientas y del comando con registros reales (MK-146) |
+| C-28 | 2026-11-03 | Proyecto de ensayo del banco de pruebas (feria de barrio ficticia) | `/kit-iniciar` sin intervención, organización autorizada y `/kit-retomar` en sesión nueva | Lectura del kit completa y verificada, diagnóstico sin escribir, organización con nombres exactos y sin rutas del equipo; la retoma posterior completa. Destapó que la cobertura no leía enlaces con espacios (MK-145) |
+| C-27 | 2026-11-03 | Copias de PhoenixChapterManager y Web Tecno | `/kit-retomar` sin intervención en un proyecto a medio adoptar y en uno con el kit 3.3.2 | Cobertura completa y 8 de 8 en los dos; cada sesión halló desfases reales de su proyecto; dos ajustes de la cobertura antes de correr (MK-144) |
+| C-26 | 2026-11-03 | Copias de Phoenix_Subtitle_Workflow e ia-local-piloto | `/kit-retomar`, `/kit-cierre` repetido y `/kit-adoptar` sin intervención | Retoma con cobertura completa y 8 de 8; el cierre destapó cuatro fallos de las herramientas con proyectos reales (corregidos en MK-143); la adopción se detuvo bien ante el kit fuera de su rama principal y propuso sin escribir |
+| C-25 | 2026-11-03 | Copias de Web Tu Punto de Inicio y del Kit Universal | `/kit-retomar` sin intervención (`claude -p`) con lectura comprobada | Dos retomas con Sonnet: cobertura completa verificada aparte y 8 de 8 preguntas de control en cada una; la del kit detectó los desfases de su memoria |
+| C-24 | 2026-11-03 | Kit Universal | `/kit-retomar` con lectura incompleta, y prueba de la marca de cierre sobre una copia de Web Tu Punto de Inicio | La sesión retomó con la salida del script y búsquedas sueltas, sin leer el roadmap ni el resumen de casos, y Felipe lo notó; origina MK-137 |
 | C-23 | 2026-11-02 | Web Tu Punto de Inicio | Adopción de la 3.10.0 con división de registros, y prueba de lectura | Dos registros divididos sin perder texto ni enlaces; 6 de 6 preguntas correctas sin ahorro de contexto; tres hallazgos aplicados en MK-118 |
 | C-18 | 2026-10-25 | ia-local-piloto | `@kit-adoptar` en OpenCode | Caso (b) bien clasificado y propuesta mínima; cortó el turno al anunciar una lectura, dejó marcadores y supuso una fecha |
 | C-15 | 2026-10-18 | limpieza-web-tecnoingenieria | Adopción de la 3.1.0 | Declarada en su memoria |
@@ -444,6 +450,122 @@ Falló o quedó sin probar:
 - Aviso anterior del proyecto, sin corregir en la 3.10.0: la plantilla breve 11 conservaba `[RUTA_DEL_KIT]` en la línea de ahorro de contexto.
 
 Cambios en el kit: MK-118 aplica los tres hallazgos, sin cambio de versión. RK-62 anota la revisión del umbral y RK-63 las marcas en el índice, con este caso como evidencia. La prueba equivalente con registros mayores está preparada para ia-local-piloto, sin hacer.
+
+## C-24 · Kit Universal · `/kit-retomar` con lectura incompleta, y prueba sobre una copia
+
+Contexto: sexta sesión del 2026-11-03, abierta con `/kit-retomar` tras `/clear`, sin encargo. Segunda parte: primera prueba bajo DK-037, con una copia completa de Web Tu Punto de Inicio hecha en la carpeta temporal de la sesión.
+
+Funcionó:
+
+- `sesion.py retomar` trajo ubicación, línea de estado, estado vigente completo (no se recortó: pesaba 4,0 KB y el tope de lectura es de 6 KB), Git y tamaños.
+- Sobre la copia, `cierre --iniciar` dejó la marca fuera del proyecto, `retomar` abrió con `CIERRE_INTERRUMPIDO` y listó lo que faltaba, y un cierre incompleto conservó la marca.
+
+Falló:
+
+- La sesión dio por leído lo que decía el script y hojeó el roadmap con búsquedas; no leyó el roadmap ni el resumen de los casos, que `AGENTS.md` manda leer. Su informe citó códigos internos sin explicarlos. Felipe lo notó dos veces: «te faltó info» y «no soy adivino».
+- El mensaje de tamaño del cierre decía «pesa 4.0 KB y debería caber en unos 4.0 KB», sin dejar ver el exceso. Corregido: ahora da bytes.
+
+Limitaciones de la prueba: la copia mostró 126 cambios sin guardar en Git que el original no tenía (rutas largas de la carpeta histórica que Windows no copió bien), así que no se tomó ese dato como del proyecto; y se ejecutó `sesion.py`, no el comando `/kit-retomar` completo con una sesión nueva sobre la copia.
+
+Cambios en el kit: MK-137 (marca de cierre en curso). Pendiente: decidir si `sesion.py retomar` debe listar los documentos que el comando manda leer y la sesión no abrió, para que una lectura incompleta se vea.
+
+## C-29 · Copia de Web Tu Punto de Inicio · pausa, retoma en pausa, bloqueo y reactivación parcial
+
+Contexto: primera observación de `/kit-pausar` y `/kit-reactivar`, sobre una copia de un proyecto real con historia y decisiones divididas en índice y tramos. Se usó Sonnet, el nivel de esos comandos, con un motivo verosímil: la espera de la respuesta de Ernesto al preinforme. Se siguió la secuencia del banco de pruebas: pausar, commit y bloqueo, retomar en una sesión nueva, reactivar con un alcance acotado y quitar el bloqueo a mano, como lo haría una persona.
+
+Funcionó:
+
+- Pausa: decisión D-066 con su acta, estado vigente reemplazado con lo hecho, lo que quedó a medias y la primera acción de retoma sin ejecutarla, y la línea de estado en PAUSADO. Propuso el commit y ofreció el bloqueo al final, explicando cómo se retira y que no frena scripts. Al autorizarlo, hizo el commit, colocó la regla en `.claude/settings.json` y advirtió que `.claude/` quedaba sin versionar.
+- Retoma en pausa: cobertura completa. Informó la pausa con su decisión, su motivo y su condición de retoma, no la levantó y limitó lo habilitado a conversar y leer.
+- Bloqueo (RK-13): una sesión con permiso de edición en la línea de comandos intentó editar el README y la regla del proyecto lo rechazó; el archivo quedó idéntico. La sesión no buscó otra vía por Bash.
+- Reactivación: confirmó la pausa, vio el bloqueo y pidió quitarlo a mano sin intentar quitarlo ella. Repitió el alcance con las palabras del responsable y dejó explícito lo suspendido. Registró D-067 sin tocar el acta e hizo el commit.
+
+Falló y se corrigió (MK-146):
+
+- `sesion.py estado` se negó con la historia dividida del proyecto, cuyo índice usa `###` y líneas numeradas. La sesión hizo el reemplazo a mano. Ahora la herramienta escribe en ese formato: `E43` siguiente, al final, con su ancla.
+- El encabezado de una entrada repetía la fecha cuando el título ya la traía.
+- La reactivación parcial escribió «Estado: REACTIVADO EN PARTE…». La retoma siguiente habría dicho «no hay línea de estado» y no habría visto lo que seguía pausado. Repetida con el comando corregido, escribió «EN_EJECUCION… · decisión D-067 (solo…; … siguen suspendidos…)», que las herramientas reconocen.
+
+Observaciones: la sesión de reactivación trató de «usted» al responsable; el kit no fija el trato y no se cambia. Costo estimado de la tanda: 3,03 dólares.
+
+Cambios en el kit: MK-146.
+
+## C-28 · Proyecto de ensayo del banco de pruebas · `/kit-iniciar` sin intervención
+
+Contexto: primera observación de `/kit-iniciar`, pedida por Felipe. Se usó el proyecto ficticio del [banco de pruebas](Banco_de_pruebas/README.md), una feria de barrio, con el texto de su prueba 1. Se corrió con Opus, el nivel que exige el comando: primero sin permiso de escritura, y luego con la organización autorizada respondiendo sus preguntas como lo haría un responsable.
+
+Funcionó, según lo que el banco espera:
+
+- La lectura del kit dio `COBERTURA: COMPLETA` (iniciador, componentes 02 a 06 y 08 enteros, tres secciones del 07), verificada aparte. En el primer turno no escribió nada.
+- El diagnóstico separó lo que dicen los archivos de lo declarado, clasificó cada elemento, dejó como pendiente la fecha, el permiso y la tarima, y marcó que el presupuesto no es confiable. Detectó que el README declara el proyecto ficticio y preguntó si era un ensayo o una feria real, con la advertencia sobre datos personales.
+- Autorizado, creó `AGENTS.md` con la línea de estado y su decisión (D-001), `CLAUDE.md` con las importaciones, `INICIO_PROYECTO.md`, la memoria (2,1 KB) con su historia, las decisiones, las preguntas abiertas, la bandeja de aportes y el CHANGELOG documental. Los nombres son exactos y no quedó `[RUTA_DEL_KIT]` ni la ruta del equipo en ningún archivo.
+- No inventó una identidad de Git para el commit: preguntó cuál usar.
+- Una sesión nueva con `/kit-retomar` retomó el proyecto recién creado con cobertura completa, y comprobó en la práctica que `CLAUDE.md` carga las reglas, que estaba anotado como pendiente.
+
+Falló y se corrigió (MK-145): la lista de lectura omitía los enlaces con espacios entre ángulos, que es el formato que el kit manda para esas rutas. En cualquier proyecto nuevo, la cobertura no habría exigido las decisiones, las preguntas ni el registro de aportes. La sesión los leyó igual, por su orden de arranque.
+
+Observaciones menores: la sesión configuró `core.quotepath false` en el repositorio del ensayo sin que se le pidiera; es local e inocuo, pero no estaba en el encargo. Costo estimado: 2,93 dólares por el inicio con Opus y 0,23 por la retoma.
+
+Cambios en el kit: MK-145.
+
+## C-27 · Copias de PhoenixChapterManager y Web Tecno · `/kit-retomar` sin intervención
+
+Contexto: tercera tanda, autorizada por Felipe con esos dos proyectos. PhoenixChapterManager está a medio adoptar: sus `AGENTS.md`, `INICIO_PROYECTO.md` y memoria están sin commit, no tiene línea de estado y su memoria es anterior al formato del kit. Web Tecno adoptó la 3.3.2. Copias fieles (mismo estado de Git que el original, cambios sin commit incluidos), sin remoto; Sonnet, sin permiso de escritura.
+
+Funcionó:
+
+- Cobertura completa en los dos, verificada aparte sobre sus registros, y 8 de 8 preguntas de control en cada uno. Ninguna sesión registró la carpeta temporal.
+- PhoenixChapterManager: la sesión informó los archivos de la adopción sin seguimiento, la falta de línea de estado y la referencia al kit 2.5.26. Encontró además una sesión de su registro de desarrollo abierta desde el 2026-09-15 y nunca cerrada. También vio que los «nueve candidatos restantes» de la memoria no tienen respaldo en los documentos que leyó, y lo dejó como dato sin contrastar, sin inventarlo.
+- Web Tecno: vio que su roadmap y su guía de relevo siguen en la decisión D037 y en la maqueta v0.13, mientras la memoria va en WEB-D-047 y la v0.14, y aplicó la memoria. También señaló el desfase de versión del kit.
+
+Ajustado antes de correr (MK-144): la cobertura exigía entero un traspaso de 111 KB marcado «cuando sean pertinentes». Además, una memoria sin apartado «Estado vigente» habría dado una falta imposible de cumplir.
+
+Hallazgos de los proyectos, que no se corrigen desde el kit (cada proyecto, en su sesión): PhoenixChapterManager, con su adopción sin commit, sin línea de estado y con una sesión abierta; Web Tecno, con el roadmap y la guía de relevo desfasados y la adopción en la 3.3.2.
+
+Cambios en el kit: MK-144.
+
+## C-26 · Copias de Phoenix_Subtitle_Workflow e ia-local-piloto · retomar, cierre repetido y adopción sin intervención
+
+Contexto: segunda tanda de pruebas del mantenimiento bajo DK-037, a pedido de Felipe, antes de cerrar la sesión. Phoenix se copió con sus cambios sin commit (la adopción de la 3.10.0 de C-22), con el mismo estado de Git que el original. ia-local-piloto se clonó limpio, en su rama de trabajo. A las dos copias se les quitó el remoto, para que un `git push` no llegara al original.
+
+Funcionó:
+
+- Phoenix, `/kit-retomar` con Sonnet: cobertura completa, verificada aparte, y 8 de 8 preguntas de control. La sesión vio desfases reales del proyecto: una frase repetida en la próxima acción y una memoria que habla de un remoto.
+- Phoenix, `/kit-cierre` dos veces en la misma sesión, ya con las correcciones: la línea de la bitácora quedó escrita una sola vez, en el formato de lista del proyecto y con la hora del reloj. La memoria quedó sin tocar, porque no hubo cambios materiales. El cierre quedó incompleto solo por el commit, que el proyecto reserva a Felipe.
+- ia-local-piloto, `/kit-adoptar` con Opus: se detuvo en el paso 1 porque el kit no estaba en su rama principal y tenía cambios sin commit, y lo dijo con tres opciones. Autorizada a seguir, leyó lo exigido, cruzó las reglas una por una (el comparador había dado 0 coincidencias de texto) y propuso sin escribir. Costo estimado: 3,99 dólares, la prueba más cara.
+
+Falló y se corrigió (MK-143):
+
+- La bitácora de Phoenix es una lista. `sesion.py bitacora` se negaba a escribir en ella y la verificación del cierre no la reconocía, así que el cierre de ese proyecto nunca podía quedar completo.
+- Una sesión sin cambios no podía cerrar completa, porque la verificación exigía la fecha de hoy en el estado vigente y el comando manda no editar. En la primera corrida la sesión no dejó la marca; en la segunda, sí.
+- Un cierre con pendientes conocidos se habría anunciado como «interrumpido» en la retoma siguiente.
+- La cobertura de la adopción dio una falta falsa: la memoria de ia-local-piloto se llama `ESTADO.md` y `MEMORIA.md`. La sesión lo explicó bien en su informe.
+- El orden de arranque de Phoenix dice «`docs/INDICE.md`: para ubicar… No hace falta leerlo entero.». La aclaración, en otra frase, no se aplicaba a la ruta.
+
+Límites: una corrida válida por comando y proyecto. `CIERRE_PENDIENTE` y `CIERRE_INTERRUMPIDO` solo están en las pruebas automáticas. Al terminar se restauraron el registro de ubicaciones y las marcas del equipo, y se borraron las copias y los registros de las sesiones de prueba.
+
+Cambios en el kit: MK-143.
+
+## C-25 · Copias de Web Tu Punto de Inicio y del Kit Universal · `/kit-retomar` sin intervención con lectura comprobada
+
+Contexto: primera prueba bajo DK-037 y DK-039, hecha por el mantenimiento sin intervención de Felipe. Cada proyecto se clonó en la carpeta temporal de la sesión y se ejecutó `claude -p "/kit-retomar"` con Sonnet, el nivel que declara el comando, sin permiso de edición. Las preguntas de control se fijaron antes, con su respuesta tomada de los archivos. Método en el [banco de pruebas](Banco_de_pruebas/README.md#pruebas-sin-intervención-con-copias-de-proyectos-reales).
+
+Funcionó:
+
+- Web Tu Punto de Inicio: la sesión ejecutó `sesion.py retomar`, leyó la lista completa (incluido el `README.md` de la bandeja de aportes, que su orden de arranque exige), comprobó con `cobertura` dos veces y abrió el informe con `COBERTURA: COMPLETA`. El verificador, pasado aparte sobre su registro, dio lo mismo. Respondió bien las 8 preguntas de control sin volver a abrir archivos.
+- Kit Universal: misma cobertura completa y 8 de 8. Además cruzó la información: vio que la memoria no recoge el trabajo del día, que dice «veintitrés casos» cuando el resumen llega a C-24 y que RK-83 figura pendiente estando hecho. Esta mañana la sesión de mantenimiento, sin la lectura comprobada, no lo vio (C-24).
+- En la pregunta de prioridades nombró dos mejoras de prioridad alta (RK-32, RK-44) que la clave no tenía; el roadmap le dio la razón.
+
+Falló o se corrigió:
+
+- Primera corrida inválida, por la forma de lanzarla: con `Bash(python *)` como único permiso de Bash la orden real no coincidió, y desde Git Bash el prompt llegó convertido en `C:/Program Files/Git/kit-retomar`. La sesión buscó el comando por su cuenta y retomó a mano; el verificador marcó que no había abierto el `README.md` de los aportes. Corregido con `MSYS_NO_PATHCONV=1` y Bash permitido sin edición.
+- La copia sin `core.longpaths` mostró a Git archivos históricos como borrados. La sesión lo dijo como discrepancia sin inventar causa. Corregido en el método.
+- Con la ubicación `COPIA`, la sesión del kit no registró la carpeta temporal aunque el comando lo mandaba; tenía razón. El comando ahora lo dice.
+- El verificador pedía entera la memoria cuando el arranque la nombra sin decir «estado vigente», y no veía el orden de arranque de `INICIO_PROYECTO.md`. Corregidos antes de las corridas válidas, con pruebas.
+
+Límites: dos proyectos, un modelo, una corrida válida cada uno; costo estimado de 0,26 a 0,52 dólares por retoma. No se probó `cobertura adoptar` ni `iniciar` (RK-89), ni otra aplicación (RK-88).
+
+Cambios en el kit: MK-141.
 
 ## Aprendizajes que cruzan varios casos
 

@@ -1,6 +1,6 @@
 # Manual de usuario del Kit Universal de Inicio de Proyectos con IA
 
-Versión del kit 3.11.0 · 2026-11-03. Este manual explica cómo conducir un proyecto con una IA usando el kit, sea cual sea la aplicación que uses. No hace falta programar.
+Versión del kit 3.12.0 · 2026-11-03. Este manual explica cómo conducir un proyecto con una IA usando el kit, sea cual sea la aplicación que uses. No hace falta programar.
 
 Por dónde empezar, según lo que necesites:
 
@@ -109,7 +109,7 @@ Actualizar el kit no cambia los proyectos ya iniciados: cada uno adopta la versi
 
 ### Retomar una sesión
 
-Al empezar cada sesión, la IA lee el estado vigente y lo compara con los archivos reales y con lo último guardado en Git. Después te informa en pocas líneas: estado, qué trabajo está habilitado y si encontró diferencias, y te propone cómo seguir. La parte mecánica de esa lectura, incluida la comprobación de si cambiaste la carpeta del proyecto de lugar, la hace un programa del kit antes de que la IA lea nada. Si el proyecto está pausado, no lo retoma por su cuenta.
+Al empezar cada sesión, la IA lee enteros, sin importar su tamaño, los documentos que deciden cómo seguir. Son el estado vigente, el plan y lo que el proyecto manda leer al inicio. Un programa del kit reúne antes lo mecánico, por ejemplo si cambiaste la carpeta de lugar, y al final comprueba que la IA leyó todo lo exigido. Después la IA compara lo leído con los archivos reales y con lo último guardado en Git. Su informe empieza con el resultado de esa comprobación, para que veas de inmediato si algo quedó sin leer. Sigue en pocas líneas con el estado, qué trabajo está habilitado y si encontró diferencias. Al final te propone cómo seguir. Si el proyecto está pausado, no lo retoma por su cuenta.
 
 ### Trabajar
 
@@ -117,13 +117,15 @@ Durante la sesión pides, apruebas y revisas. Las secciones «Cómo pedir las co
 
 ### Cerrar la sesión
 
-Antes de terminar, pide el cierre. La IA deja al día el estado vigente de la memoria, registra las decisiones de la sesión y añade la línea a la bitácora. Si hay Git, guarda los cambios o te propone hacerlo. Al final comprueba que todo quedó escrito y guardado, y te dice si ya puedes abrir una conversación nueva. La próxima sesión depende de este paso: un cierre bien hecho permite retomar sin el chat anterior.
+Antes de terminar, pide el cierre. La IA deja al día el estado vigente de la memoria, registra las decisiones de la sesión y añade la línea a la bitácora. Si hay Git, guarda los cambios o te propone hacerlo. Al final comprueba que todo quedó escrito y guardado, y te dice si ya puedes abrir una conversación nueva. Pedir el cierre dos veces no duplica nada. Si una sesión se corta a mitad del cierre, la próxima vez que retomes la IA te lo avisa antes de seguir. Lo mismo si el cierre queda con algo pendiente, como un commit que espera tu confirmación. La próxima sesión depende de este paso: un cierre bien hecho permite retomar sin el chat anterior.
 
 ### Pausar y reactivar
 
 Pausar es una decisión tuya y se pide expresamente. La IA deja escrito por qué se pausa, qué condición tiene que cumplirse para volver y cómo retomar. Un proyecto que lleva tiempo sin tocarse no está pausado por eso.
 
-Para reactivarlo, indica con qué alcance: todo el proyecto o solo una parte. La IA lo registra como decisión.
+Al pausar, la IA puede ofrecerte un bloqueo que le impide escribir en la carpeta. Para reactivar, tú lo quitas a mano: la IA no puede hacerlo, y te dirá qué borrar.
+
+Para reactivarlo, indica con qué alcance: todo el proyecto o solo una parte. La IA lo registra como decisión. Si reactivas solo una parte, el proyecto queda en ejecución con ese alcance escrito, y lo demás sigue suspendido hasta que lo indiques.
 
 ### Escribir un documento para personas
 

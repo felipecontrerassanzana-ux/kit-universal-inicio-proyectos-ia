@@ -1,6 +1,6 @@
 # Herramientas de sesión
 
-Recurso opcional. Hace en código lo mecánico del cierre de una sesión y del mantenimiento de los registros, para que la IA no gaste tokens en ello y no se equivoque. Tiene `sesion.py` (con las órdenes `bitacora`, `ubicacion`, `retomar`, `cierre`, `estado` y `bloqueo`), `leer_seccion.py` y `dividir_registro.py`; el [roadmap](../../../Mantenimiento/ROADMAP_KIT.md) (RK-68) anota las que siguen. El comando `/kit-cierre` la usa en su paso de bitácora.
+Recurso opcional. Hace en código lo mecánico del cierre de una sesión y del mantenimiento de los registros, para que la IA no gaste tokens en ello y no se equivoque. Tiene `sesion.py` (con las órdenes `bitacora`, `ubicacion`, `retomar`, `cierre`, `estado`, `bloqueo` y `cobertura`), `leer_seccion.py` y `dividir_registro.py`; el [roadmap](../../../Mantenimiento/ROADMAP_KIT.md) (RK-68) anota las que siguen. El comando `/kit-cierre` la usa en su paso de bitácora.
 
 Requiere Python 3.9 o posterior, sin dependencias externas. Funciona en Windows, macOS y Linux.
 
@@ -43,11 +43,39 @@ Un registro ilegible no se sobrescribe. Con `--registro ARCHIVO` se usa otro arc
 
 **`retomar`** entrega, en una sola salida de unos pocos KB, lo que `/kit-retomar` leía con varias consultas: la ubicación, la línea de estado de `AGENTS.md`, si el proyecto está pausado o tiene el bloqueo de escritura, el estado vigente de la memoria tal como está escrito, Git (rama, cambios sin guardar, commits por subir y por traer sin `git fetch`, últimos commits), el tamaño de los documentos con la advertencia de los que se leen por secciones y de los registros que no se leen enteros, y las últimas líneas de la bitácora. Marca como heurística la posible discrepancia entre la línea de estado y la memoria.
 
-**`cierre`** verifica el cierre de la sesión: que el estado vigente de la memoria lleve la fecha de hoy y quepa en unos 4 KB, que la bitácora tenga la línea de hoy, que Git no tenga cambios sin guardar y que no queden commits sin subir. Primera línea: `CIERRE: COMPLETO` o `CIERRE: INCOMPLETO`, seguida de lo que está y lo que falta. Sale con 1 si falta algo.
+**`cierre`** verifica el cierre de la sesión: que el estado vigente de la memoria lleve la fecha de hoy y quepa en unos 4 KB, que la bitácora tenga la línea de hoy, que Git no tenga cambios sin guardar y que no queden commits sin subir. Primera línea: `CIERRE: COMPLETO` o `CIERRE: INCOMPLETO`, seguida de lo que está y lo que falta. Sale con 1 si falta algo. Con `--iniciar` no verifica: pone la marca de cierre en curso en `~/.kit-universal/cierres/` (fuera del proyecto, una por proyecto); un cierre que da COMPLETO la retira y, si la sesión muere a medias, `retomar` abre su informe con `CIERRE_INTERRUMPIDO` y lo que falta, sin que la sesión siguiente tenga que adivinarlo. Si el cierre se verifica y queda con pendientes conocidos, la marca los guarda y `retomar` dice `CIERRE_PENDIENTE` con ellos, en vez de `CIERRE_INTERRUMPIDO`, que queda para un cierre que nunca se verificó. `cierre --sin-cambios` es para una sesión sin cambios materiales: no exige que el estado vigente lleve la fecha de hoy y su tamaño previo pasa a aviso. La bitácora puede ser una tabla o una lista (`- AAAA-MM-DD HH:MM — texto`): `bitacora` escribe en el formato que ya tiene y `cierre` y `retomar` reconocen los dos. Repetir el cierre es seguro: `estado` no vuelve a pasar a la historia un estado idéntico al vigente y `bitacora` no agrega una línea idéntica a una de hoy; un estado o un texto distinto sí se escribe. Idea tomada de `agent-handover` (MIT, hikari716), reimplementada sin traer su código: allí cada paso se marca en un archivo de progreso; aquí los pasos se verifican con la misma comprobación del cierre.
 
 Ninguna de las tres comprende el contenido: la IA lee el resultado y decide.
 
 Las tres buscan la memoria persistente primero en la que nombra la línea de estado de `AGENTS.md` («Detalle en `ruta`»), después en `MEMORIA_PERSISTENTE.md` y, si no hay, en otro `MEMORIA_PERSISTENTE…md` que no sea una plantilla. Antes solo buscaban el nombre exacto, y en un proyecto con otro nombre decían que no había memoria.
+
+## `cobertura`: lectura comprobada
+
+```text
+python sesion.py cobertura {retomar,adoptar,iniciar} [--proyecto RUTA] [--sesion REGISTRO.jsonl] [--kit RUTA]
+```
+
+Dice si la sesión leyó lo que el comando exige leer. **El código reúne y verifica; nunca reemplaza la lectura.** Existe porque una sesión retomó con la salida de `retomar` y búsquedas sueltas, sin abrir el roadmap ni el resumen de los casos, y propuso cómo seguir a ciegas.
+
+- **Qué hay que leer** sale de dos fuentes. Una es el manifiesto [`lecturas.json`](lecturas.json), la única lista de lo que exige cada comando. La otra es la sección de inicio del `AGENTS.md` del proyecto.
+  - En esa sección, una línea que diga «consulta» o «no hace falta… en cada sesión» queda como consulta, no obligatoria.
+  - «El resumen de X» pide solo esa sección, y «el estado vigente de X», ese apartado.
+  - De la memoria se exige su estado vigente.
+  - Un registro histórico de más de unos 60 KB no se exige entero: basta buscar en él.
+  - Lo obligatorio se lee entero, sin importar su tamaño.
+- **Qué se leyó** sale del registro que Claude Code guarda de cada sesión, desde la última invocación del comando.
+  - Las lecturas con Read son exactas: archivo, desde qué línea y cuántas.
+  - `cat`, `sed -n 'a,bp'`, `head` y `leer_seccion.py` por Bash cuentan como pista.
+  - Una búsqueda (`grep`, Grep) no cuenta, y una lectura que terminó en error tampoco.
+  - El estado vigente que muestra `sesion.py retomar` cuenta como leído si no lo recortó.
+  - `AGENTS.md` cuenta como cargado si el `CLAUDE.md` de la raíz lo importa con `@AGENTS.md`, porque Claude Code lo carga al abrir la sesión.
+- **Salida.** La primera línea es `COBERTURA: COMPLETA`, `INCOMPLETA` o `SIN_REGISTRO`. Le sigue `ok:` y `falta:` por documento, con las líneas que faltan. Código de salida: 0, 1 o 3, en ese orden; 2 si hay un error de uso.
+
+Límites:
+
+- Solo ve el registro de Claude Code, cuyo formato es interno y puede cambiar entre versiones. Si cambia, lo dirá como faltas, no como lecturas inventadas.
+- En otras aplicaciones responde `SIN_REGISTRO` y la cobertura se declara a mano. Si puede servir para ellas está por investigar (RK-88).
+- Las lecturas por Bash se reconocen por el texto de la orden.
 
 ## `estado` y `bloqueo`
 
@@ -107,9 +135,15 @@ Límites: reconoce enlaces en línea (`[texto](ruta)`), no los de referencia ni 
 python -I -m unittest discover -s pruebas
 ```
 
-`test_estado_proyecto.py` tiene veintidós casos sobre carpetas y repositorios temporales (los tres estados de ubicación y su registro, la identidad que sobrevive a nuevos commits, la raíz desde una subcarpeta, el registro dañado, que la ruta no se escribe en el proyecto, la lectura para retomar con pausa, discrepancias, commits por subir y documentos grandes, que no escribe nada, y los cierres completos e incompletos). `test_sesion.py` tiene doce casos sobre carpetas temporales: creación junto a la memoria y en la raíz, elección de la bitácora más cercana, agregar sin tocar lo anterior, saltos de línea CRLF, archivo sin salto final, texto en una línea con barras escapadas, texto vacío, archivo que no es una tabla, `--simular`, que la orden toma la hora del reloj y rechaza `--hora`, y carpeta inexistente. `test_dividir_registro.py` tiene diecinueve: nombres de tramo en los dos órdenes, entradas íntegras y una sola vez, índice con una línea por entrada, enlaces relativos y de ancla, bloques de código, saltos de línea CRLF, verificación fallida que deja el original intacto y borra lo creado, un tramo alterado que la verificación detecta, encabezados repetidos, límites de tamaño, carpeta, BOM e identificadores repetidos, `--simular` y enlaces entrantes (informar, ajustar y excluir). `test_leer_seccion.py` tiene cinco: una sección con sus subsecciones y un bloque de código, la búsqueda sin tildes ni mayúsculas y por inicio, varias secciones, títulos ambiguos y ausentes, y la orden con `--listar`. `test_escribir_estado.py` tiene dieciocho: cómo se ubica la memoria (por la línea de estado, con enlace Markdown y ruta con espacios, por nombre, sin confundirla con una plantilla), el estado con historia en archivo en los dos órdenes, en índice y tramo con los enlaces ajustados, en la misma memoria y sin historia previa, saltos CRLF, los rechazos sin tocar nada, `--simular`, una comprobación fallida que deja todo como estaba y la orden; y el bloqueo copiado, fusionado conservando lo que había, sin repetir la regla, con JSON dañado y por la orden.
+Las pruebas usan carpetas, repositorios y registros de sesión temporales, y se organizan así:
 
-El 2026-11-03 se simuló `estado` sobre el propio kit: halló su memoria por la línea de estado y su historia dividida en índice y tramo, y ajustó los enlaces del texto movido. `bloqueo` se ejecutó sobre el kit (`SIN_BLOQUEO`). No se han usado en un cierre ni en una pausa reales.
+- **`test_estado_proyecto.py` (33 ejecuciones).** La ubicación y su registro, la lectura para retomar (pausa, discrepancias, línea de estado con un valor que no es del kit, lista de lectura obligatoria), la verificación del cierre (completa, incompleta, sin cambios, bitácora en lista) y la marca de cierre (interrumpido, pendiente, ilegible, fuera del proyecto).
+- **`test_cobertura.py` (17).** Arma la lista desde el manifiesto y el orden de arranque, con enlaces, enlaces con espacios, cláusulas de consulta, búsquedas, la memoria sin apartado y la memoria con otro nombre. Reconoce lo leído con Read y por Bash, y descarta las búsquedas, las lecturas fallidas y lo leído antes del comando. También cubre `AGENTS.md` importado por `CLAUDE.md`, la falta de registro y la orden.
+- **`test_sesion.py` (14).** La bitácora: dónde se crea, agregar sin tocar lo anterior, saltos de línea, texto vacío, hora del reloj, una línea repetida que no se duplica y el formato de lista.
+- **`test_escribir_estado.py` (35 ejecuciones, porque una clase hereda las de otra).** Cómo se ubica la memoria; el estado con historia en archivo, en índice y tramo (también un índice numerado con tramos de nivel 3), en la misma memoria o sin historia previa; un estado repetido que no duplica la historia, el título que ya trae la fecha, los rechazos sin tocar nada y el bloqueo.
+- **`test_dividir_registro.py` (19)** y **`test_leer_seccion.py` (5),** sin cambios.
+
+El 2026-11-03 se simuló `estado` sobre el propio kit: halló su memoria por la línea de estado y su historia dividida en índice y tramo, y ajustó los enlaces del texto movido. `bloqueo` se ejecutó sobre el kit (`SIN_BLOQUEO`). Desde la tarde del mismo día, todas las órdenes se observaron en sesiones de Claude Code sin intervención, sobre copias de proyectos reales: retomar, cierre repetido, adopción, inicio, pausa con bloqueo y reactivación (casos C-25 a C-29 del mantenimiento). Cada fallo hallado se corrigió con su prueba. Falta su uso en un proyecto real.
 
 El 2026-11-03 se ejecutó la orden instalada en `/kit-cierre` desde bash, Windows PowerShell 5.1 y PowerShell 7 (en simulación sobre el propio kit). No se ha probado en un cierre real de un proyecto.
 

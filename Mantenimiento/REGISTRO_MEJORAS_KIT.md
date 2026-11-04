@@ -150,6 +150,18 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-147 — README, manual y guías al día con la lectura comprobada, el cierre seguro y la reactivación parcial · 2026-11-03
+- MK-146 — Pausa y reactivación con registros reales: índice numerado, fecha sin repetir y línea de estado con los cuatro valores · 2026-11-03 · RK-13
+- MK-145 — La cobertura lee los enlaces con espacios entre ángulos · 2026-11-03
+- MK-144 — Cobertura para memorias anteriores al formato del kit y lecturas «cuando sean pertinentes» · 2026-11-03
+- MK-143 — Cierre y cobertura ajustados a proyectos reales: bitácora en lista, sesión sin cambios, cierre pendiente y memoria con otro nombre · 2026-11-03
+- MK-142 — Publicación de la versión 3.12.0 · 2026-11-03
+- MK-141 — Lectura comprobada al retomar, adoptar e iniciar, y reglas que la plantilla breve no traía · 2026-11-03
+- MK-140 — Adopción: el bloque de reglas se lee completo y se contrasta regla por regla · 2026-11-03
+- MK-139 — Retomar no puede quedarse con la salida del script: lectura obligatoria declarada · 2026-11-03 · RK-21
+- MK-138 — Un cierre repetido no duplica la historia ni la bitácora · 2026-11-03
+- MK-137 — Marca de cierre en curso: un cierre interrumpido se ve al retomar · 2026-11-03
+- MK-136 — Detector de repeticiones en el comprobador del kit · 2026-11-03 · RK-83
 - MK-135 — Menos lectura y sin reglas repetidas: arranque único, bloque de reglas completo, comandos que leen por secciones, comparador de reglas y consumo al cerrar · 2026-11-03 · RK-86
 - MK-134 — Análisis profundo del kit: contador de consumo, `sesion.py estado` y `bloqueo`, memoria por la línea de estado y carpeta en el reconocimiento · 2026-11-03 · RK-79
 - MK-133 — cierre de la quinta sesión: decisión sobre la 3.10.2 y plan del análisis profundo del kit · 2026-11-03 · RK-79

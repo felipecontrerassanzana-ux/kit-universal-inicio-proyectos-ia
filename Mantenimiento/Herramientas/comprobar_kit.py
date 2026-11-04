@@ -20,6 +20,10 @@ Comprobaciones:
               un SKILL.md: name igual a su carpeta y bien formado, description
               de 1 a 1024 caracteres y menos de 500 líneas
 
+Aviso (no cambia la salida): repeticiones. Lista los pares de documentos que
+comparten frases idénticas de al menos 80 caracteres, sin contar los registros
+históricos, que repiten por diseño. Se pide con --repeticiones.
+
 Sale con 0 si no hay problemas y con 1 si encuentra alguno.
 """
 
@@ -49,6 +53,14 @@ INDICES = (
     ("Mantenimiento/REGISTRO_MEJORAS_KIT.md", "Mantenimiento/Registro_mejoras"),
     ("Mantenimiento/MEMORIA_HISTORIA_KIT.md", "Mantenimiento/Historia_memoria"),
 )
+
+# Documentos que repiten por diseño: registros fechados y changelogs.
+SIN_REPETICIONES = (
+    "Mantenimiento/Registro_mejoras/", "Mantenimiento/Historia_memoria/",
+    "Mantenimiento/CASOS_DE_TRASPASO.md", "Mantenimiento/BITACORA_SESIONES.md",
+    "CHANGELOG.md", "CHANGELOG_ANTERIOR.md",
+)
+LARGO_MINIMO_FRASE = 80
 
 
 def archivos_md(raiz: Path) -> list[Path]:
@@ -223,6 +235,39 @@ def comprobar_skills(raiz: Path) -> list[str]:
     return problemas
 
 
+def frases_de(texto: str) -> set[str]:
+    """Frases largas normalizadas (sin viñetas, énfasis ni espacios dobles)."""
+    frases = set()
+    for _, linea in sin_bloques(texto):
+        linea = re.sub(r"[*_`>#|-]+", " ", linea)
+        for frase in re.split(r"(?<=[.;:])\s+", " ".join(linea.split())):
+            if len(frase) >= LARGO_MINIMO_FRASE:
+                frases.add(frase.lower())
+    return frases
+
+
+def avisar_repeticiones(raiz: Path) -> list[str]:
+    """Pares de documentos con frases idénticas, del que más comparte al que menos."""
+    dueños: dict[str, list[Path]] = {}
+    for archivo in archivos_md(raiz):
+        relativa = archivo.relative_to(raiz).as_posix()
+        if relativa.startswith(SIN_REPETICIONES):
+            continue
+        for frase in frases_de(archivo.read_text(encoding="utf-8")):
+            dueños.setdefault(frase, []).append(archivo)
+    pares: dict[tuple[str, str], list[int]] = {}
+    for frase, archivos in dueños.items():
+        for i, a in enumerate(archivos):
+            for b in archivos[i + 1:]:
+                clave = (a.relative_to(raiz).as_posix(), b.relative_to(raiz).as_posix())
+                cuenta = pares.setdefault(clave, [0, 0])
+                cuenta[0] += 1
+                cuenta[1] += len(frase.encode("utf-8"))
+    ordenados = sorted(pares.items(), key=lambda par: -par[1][1])
+    return [f"repetición: {a} y {b} comparten {n} frase(s), {t / 1024:.1f} KB"
+            for (a, b), (n, t) in ordenados]
+
+
 def comprobar(raiz: Path) -> list[str]:
     return (comprobar_enlaces(raiz) + comprobar_version(raiz)
             + comprobar_marcadores(raiz) + comprobar_indices(raiz)
@@ -234,11 +279,18 @@ def main() -> int:
         flujo.reconfigure(encoding="utf-8")
     analizador = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     analizador.add_argument("--raiz", type=Path, default=Path.cwd(), help="raíz del repositorio del kit")
+    analizador.add_argument("--repeticiones", action="store_true",
+                            help="avisa de frases idénticas entre documentos (no cambia la salida)")
     args = analizador.parse_args()
     raiz = args.raiz.resolve()
     problemas = comprobar(raiz)
     for problema in problemas:
         print(problema)
+    if args.repeticiones:
+        avisos = avisar_repeticiones(raiz)
+        for aviso in avisos[:15]:
+            print(aviso)
+        print(f"{len(avisos)} par(es) de documentos con frases repetidas (aviso, no es un problema).")
     print(f"{len(problemas)} problema(s) en {len(archivos_md(raiz))} documentos.")
     return 1 if problemas else 0
 

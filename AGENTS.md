@@ -30,7 +30,7 @@ Estado: EN_EJECUCION desde 2026-10-12 · decisión: DK-015, delegación del mant
 - Las reglas de trabajo del bloque de reglas del componente 05 valen también en este mantenimiento; las de este archivo las complementan.
 - La autoridad es el responsable humano. Lo delegado y lo reservado están en `Mantenimiento/DECISIONES_KIT.md`, DK-015; no se amplía por inferencia. Una decisión nueva se registra ahí, en el estado vigente de la memoria y en el documento que cambia.
 - Una opinión o una pregunta se responde en el chat, sin crear ni modificar archivos.
-- Desde este repositorio no se escribe en proyectos usuarios. Se pueden leer para contrastar lo que el responsable informa de ellos; cada proyecto se modifica en su propia sesión y con sus reglas.
+- Desde este repositorio no se escribe en proyectos usuarios. Se pueden leer para contrastar lo que el responsable informa de ellos; cada proyecto se modifica en su propia sesión y con sus reglas. Excepción, DK-037: durante las mejoras del kit se pueden probar comandos y herramientas en copias completas de proyectos hechas en la carpeta temporal de la sesión, nunca en los originales; el resultado se anota como caso y las copias se borran.
 - No reescribir el historial de Git ni los registros históricos. Una corrección se añade con su fecha.
 
 ## Cómo se cambia el kit
@@ -43,6 +43,7 @@ Estado: EN_EJECUCION desde 2026-10-12 · decisión: DK-015, delegación del mant
 - Lo que se extrae de otro proyecto para robustecer el kit no se fusiona tal cual: entra adaptado, neutral y con su procedencia registrada (qué se tomó, de dónde y quién es su autor). Una idea de otro proyecto se reimplementa en el kit; el código se trae solo si su autoría está verificada. Los casos de aprendizaje mejoran el kit y no se exponen en lo que se comparte (DK-030).
 - El README es la presentación del kit en GitHub y debe leerse bien por sí solo: qué es, para quién es, cómo se empieza, qué incluye y qué falta probar. Al cerrar una unidad que cambie algo que ve una persona (versión, comandos, instalador, requisitos o módulos), revisar el README y ajustarlo en esa misma pasada.
 - Antes de escribir algo que dependa del comportamiento de una aplicación, consultar su documentación oficial vigente y, si se puede, observarlo en una prueba.
+- Toda revisión o verificación que se pueda hacer se hace antes de informar; solo queda pendiente con una justificación válida, que se dice con su efecto (DK-038). Un «no verifiqué» sin razón es un fallo.
 - Probar lo ejecutable antes de darlo por hecho: pruebas automáticas para Python; analizador estático y ejecución en Windows PowerShell 5.1 y PowerShell 7 para scripts de PowerShell. Antes de integrar, ejecutar `python -I Mantenimiento/Herramientas/comprobar_kit.py`. Decir qué se observó y qué no.
 - Después de cambiar un comando en `04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills/`, ejecutar `instalar.py` para actualizar la copia instalada.
 

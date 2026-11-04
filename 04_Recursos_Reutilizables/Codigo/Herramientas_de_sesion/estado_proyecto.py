@@ -1,7 +1,8 @@
 """Lo mecánico de abrir y cerrar una sesión: dónde está el proyecto, en qué estado quedó y si el cierre está completo.
 
 Lo usa `sesion.py` (órdenes `ubicacion`, `retomar` y `cierre`). Solo lee el proyecto; lo único que escribe es
-el registro de ubicaciones del equipo, `~/.kit-universal/proyectos.json`, y solo con `--registrar`.
+el registro de ubicaciones del equipo, `~/.kit-universal/proyectos.json`, y solo con `--registrar`, y la marca
+de cierre en curso, `~/.kit-universal/cierres/`, que `cierre --iniciar` pone y un cierre completo retira.
 
 Cómo sabe que un proyecto cambió de lugar: la identidad de un proyecto es la huella de su primer commit de
 Git, que no cambia al mover ni al clonar la carpeta. El equipo guarda, por identidad, las carpetas donde
@@ -12,14 +13,16 @@ viajaría con él por GitHub y avisaría de un movimiento falso en cada equipo.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
 import subprocess
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 REGISTRO = Path.home() / ".kit-universal" / "proyectos.json"
+MARCAS = Path.home() / ".kit-universal" / "cierres"
 LINEA_DE_ESTADO = re.compile(r"^Estado:\s*(EN_EJECUCION|PAUSADO|TERMINADO|POR_CONFIRMAR)\b")
 ENCABEZADO = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 LINEAS_DE_ESTADO = 10
@@ -27,6 +30,8 @@ TOPE_ESTADO = 4 * 1024
 TOPE_DOCUMENTO = 20 * 1024
 TOPE_REGISTRO = 60 * 1024
 MOSTRAR_ESTADO = 6 * 1024
+# Una bitácora puede ser una tabla («| fecha | hora | qué |») o una lista («- AAAA-MM-DD HH:MM — qué»).
+LINEA_DE_BITACORA_EN_LISTA = re.compile(r"^\s*[-*] (\d{4}-\d{2}-\d{2}) \d{2}:\d{2} [—–-] ")
 NOMBRES_DE_REGISTRO = (("Decisiones", "DECISIONES"), ("Bitácora", "BITACORA"), ("CHANGELOG", "CHANGELOG"), ("Historia", "HISTORIA"))
 EXCLUIDAS = {".git", "node_modules", ".venv", "venv", "__pycache__"}
 
@@ -162,8 +167,14 @@ def linea_de_estado(raiz: Path) -> str | None:
     reglas = raiz / "AGENTS.md"
     if not reglas.is_file():
         return None
-    for linea in [l for l in leer(reglas).split("\n") if l.strip()][:LINEAS_DE_ESTADO]:
+    primeras = [l for l in leer(reglas).split("\n") if l.strip()][:LINEAS_DE_ESTADO]
+    for linea in primeras:
         if LINEA_DE_ESTADO.match(linea):
+            return linea.strip()
+    # Una línea «Estado:» con un valor que no es de los cuatro del kit no se da por inexistente: se devuelve y
+    # `retomar` avisa, para que un estado inventado («REACTIVADO EN PARTE») no oculte una pausa.
+    for linea in primeras:
+        if re.match(r"^Estado:\s*\S", linea):
             return linea.strip()
     return None
 
@@ -206,9 +217,63 @@ def kb(n: int) -> str:
     return f"{n / 1024:.1f} KB" if n >= 1024 else f"{n} B"
 
 
+# ---------------------------------------------------------------- marca de cierre en curso
+
+def archivo_de_marca(raiz: Path, carpeta: Path) -> Path:
+    """Una marca por proyecto, fuera de él: dentro ensuciaría Git y viajaría por GitHub."""
+    clave = identidad(raiz) or hashlib.sha1(os.path.normcase(str(raiz)).encode("utf-8")).hexdigest()
+    return carpeta / f"{clave}.json"
+
+
+def poner_marca(raiz: Path, carpeta: Path, ahora: datetime) -> str:
+    """Anota que un cierre empezó; se conserva la hora del primer intento si ya había una."""
+    archivo = archivo_de_marca(raiz, carpeta)
+    inicio = (leer_marca(raiz, carpeta) or {}).get("inicio") or ahora.isoformat(timespec="seconds")
+    carpeta.mkdir(parents=True, exist_ok=True)
+    temporal = archivo.with_suffix(".tmp")
+    temporal.write_text(json.dumps({"ruta": str(raiz), "inicio": inicio}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    os.replace(temporal, archivo)
+    return inicio
+
+
+def leer_marca(raiz: Path, carpeta: Path) -> dict | None:
+    """La marca de cierre en curso; None si no hay; con «error» si no se puede leer (no se ignora)."""
+    archivo = archivo_de_marca(raiz, carpeta)
+    if not archivo.exists():
+        return None
+    try:
+        datos = json.loads(archivo.read_text(encoding="utf-8"))
+        if not isinstance(datos, dict) or not isinstance(datos.get("inicio"), str):
+            raise ValueError("estructura inesperada")
+        return datos
+    except (OSError, ValueError) as error:
+        return {"error": f"{archivo} no se puede leer ({error})"}
+
+
+def anotar_pendientes(raiz: Path, carpeta: Path, ahora: datetime, faltan: list[str]) -> bool:
+    """Si hay marca, anota que el cierre se verificó y quedó con pendientes conocidos: la sesión no murió a medias."""
+    datos = leer_marca(raiz, carpeta)
+    if not datos or "error" in datos:
+        return False
+    datos.update({"verificado": ahora.isoformat(timespec="seconds"), "faltan": faltan})
+    archivo = archivo_de_marca(raiz, carpeta)
+    temporal = archivo.with_suffix(".tmp")
+    temporal.write_text(json.dumps(datos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    os.replace(temporal, archivo)
+    return True
+
+
+def retirar_marca(raiz: Path, carpeta: Path) -> bool:
+    archivo = archivo_de_marca(raiz, carpeta)
+    if not archivo.exists():
+        return False
+    archivo.unlink()
+    return True
+
+
 # ---------------------------------------------------------------- retomar
 
-def informe_retomar(carpeta: Path, archivo_registro: Path, hoy: date) -> list[str]:
+def informe_retomar(carpeta: Path, archivo_registro: Path, hoy: date, marcas: Path = MARCAS) -> list[str]:
     raiz, _ = raiz_del_proyecto(carpeta)
     salida = ["# Lectura mecánica para retomar", "", "Generada por código y en solo lectura. No comprende el contenido: la IA lee y decide.", ""]
     try:
@@ -217,10 +282,42 @@ def informe_retomar(carpeta: Path, archivo_registro: Path, hoy: date) -> list[st
         ubicacion = [f"UBICACION: ERROR", f"nota: {error}"]
     salida += ["## Ubicación", ""] + [f"- {l}" for l in ubicacion] + [""]
 
+    marca = leer_marca(raiz, marcas)
+    if marca:
+        if "error" in marca:
+            salida += ["## Cierre en curso", "", f"- CIERRE_INTERRUMPIDO: la marca del cierre no se puede leer; revisa a mano que la memoria, la bitácora y Git estén al día. {marca['error']}", ""]
+        elif marca.get("verificado"):
+            salida += ["## Cierre con pendientes", "",
+                       f"- CIERRE_PENDIENTE: el cierre del {marca['verificado'].replace('T', ' a las ')} se verificó y quedó con pendientes conocidos "
+                       "(no se interrumpió). Dilo en el informe y propón resolverlos según su dueño:",
+                       *[f"  falta: {f}" for f in marca.get("faltan", [])], ""]
+        else:
+            pendientes, _ = informe_cierre(carpeta, hoy)
+            salida += ["## Cierre en curso", "",
+                       f"- CIERRE_INTERRUMPIDO: un cierre empezó el {marca['inicio'].replace('T', ' a las ')} y nunca llegó a verificarse: la sesión se cortó a medias. Dilo antes de actuar y termina lo que falte.",
+                       *[f"  {l}" for l in pendientes], ""]
+
+    import cobertura  # aquí y no arriba: cobertura importa este módulo
+    try:
+        lista = cobertura.requisitos(raiz, "retomar")
+    except (cobertura.ErrorDeUso, OSError, ValueError) as error:
+        lista, aviso = [], f"- No se pudo armar la lista: {error}. Léela del archivo de reglas y del componente 06 del kit."
+    else:
+        aviso = None
+    salida += ["## Lectura obligatoria al retomar", "",
+               "Sale del manifiesto del kit (`lecturas.json`) y de la sección de inicio de AGENTS.md. Esta salida NO sustituye "
+               "la lectura: abre cada documento obligatorio en el modo que se indica y, antes de informar, ejecuta "
+               "`sesion.py cobertura retomar`; solo con COBERTURA: COMPLETA se informa.", ""]
+    salida += [f"- {cobertura.describir(r)}" for r in lista] + ([aviso] if aviso else []) + [""]
+
     estado = linea_de_estado(raiz)
     memoria = ubicar_memoria(raiz)
     salida += ["## Estado", "", f"- Línea de estado: {estado or 'no hay (AGENTS.md ausente o sin la línea)'}"]
     pausado = bool(estado and re.match(r"^Estado:\s*PAUSADO\b", estado))
+    if estado and not LINEA_DE_ESTADO.match(estado):
+        salida.append("- AVISO: la línea de estado usa un valor que no es de los cuatro del kit (EN_EJECUCION, PAUSADO, TERMINADO, "
+                      "POR_CONFIRMAR). Léela entera: " + ("menciona una PAUSA vigente; " if "PAUSAD" in estado.upper() else "")
+                      + "propón corregirla al valor del kit, con el alcance después de la decisión.")
     if pausado:
         salida.append("- **El proyecto está PAUSADO: no se retoma; `/kit-reactivar` lo levanta.**")
     ajustes = raiz / ".claude" / "settings.json"
@@ -275,17 +372,20 @@ def informe_retomar(carpeta: Path, archivo_registro: Path, hoy: date) -> list[st
             salida.append(f"- {etiqueta}: `{ruta.relative_to(raiz).as_posix()}` {kb(tamano)}{nota}")
     bitacora = mas_cercano(raiz, r"BITACORA_SESIONES\.md")
     if bitacora:
-        ultimas = [l for l in leer(bitacora).split("\n") if l.startswith("|") and not l.startswith(("| Fecha", "|---"))][-3:]
+        ultimas = [l for l in leer(bitacora).split("\n") if (l.startswith("|") and not l.startswith(("| Fecha", "|---")))
+                   or LINEA_DE_BITACORA_EN_LISTA.match(l)][-3:]
         salida += ["", "## Últimas líneas de la bitácora", ""] + [f"- {l[:200]}" for l in ultimas]
     return salida
 
 
 # ---------------------------------------------------------------- cierre
 
-def informe_cierre(carpeta: Path, hoy: date) -> tuple[list[str], bool]:
-    """Verifica el cierre de la sesión y dice qué falta. Solo lee."""
+def informe_cierre(carpeta: Path, hoy: date, sin_cambios: bool = False) -> tuple[list[str], bool]:
+    """Verifica el cierre de la sesión y dice qué falta. Solo lee. Con `sin_cambios` (la sesión no tuvo cambios
+    materiales y el comando manda no editar), el estado vigente no tiene que llevar la fecha de hoy y su tamaño
+    previo es un aviso, no una falta de esta sesión."""
     raiz, _ = raiz_del_proyecto(carpeta)
-    faltan, hechos = [], []
+    faltan, hechos, avisos = [], [], []
     memoria = ubicar_memoria(raiz)
     if not memoria:
         faltan.append("no se encontró la memoria persistente (ni la que nombra la línea de estado ni `MEMORIA_PERSISTENTE.md`)")
@@ -293,16 +393,20 @@ def informe_cierre(carpeta: Path, hoy: date) -> tuple[list[str], bool]:
         texto_estado = estado_vigente(leer(memoria))
         if texto_estado is None:
             faltan.append("la memoria no tiene un apartado «Estado vigente»")
+        elif sin_cambios:
+            hechos.append("sesión sin cambios materiales: el estado vigente no se reescribe")
         elif hoy.isoformat() not in texto_estado:
             faltan.append(f"el estado vigente de la memoria no lleva la fecha de hoy ({hoy.isoformat()})")
         else:
             hechos.append("el estado vigente de la memoria lleva la fecha de hoy")
         if texto_estado is not None and len(texto_estado.encode("utf-8")) > TOPE_ESTADO:
-            faltan.append(f"el estado vigente pesa {kb(len(texto_estado.encode('utf-8')))} y debería caber en unos {kb(TOPE_ESTADO)}")
+            (avisos if sin_cambios else faltan).append(
+                f"el estado vigente pesa {len(texto_estado.encode('utf-8'))} bytes y debería caber en unos {TOPE_ESTADO}")
     bitacora = mas_cercano(raiz, r"BITACORA_SESIONES\.md")
     if not bitacora:
         faltan.append("no hay `BITACORA_SESIONES.md`")
-    elif not any(l.startswith(f"| {hoy.isoformat()} |") for l in leer(bitacora).split("\n")):
+    elif not any(l.startswith(f"| {hoy.isoformat()} |") or ((m := LINEA_DE_BITACORA_EN_LISTA.match(l)) and m.group(1) == hoy.isoformat())
+                 for l in leer(bitacora).split("\n")):
         faltan.append("la bitácora no tiene la línea de esta sesión (hoy)")
     else:
         hechos.append("la bitácora tiene la línea de hoy")
@@ -322,5 +426,5 @@ def informe_cierre(carpeta: Path, hoy: date) -> tuple[list[str], bool]:
             (faltan if adelante else hechos).append(f"hay {adelante} commits sin subir al remoto" if adelante else "no hay commits sin subir al remoto")
     completo = not faltan
     lineas = [f"CIERRE: {'COMPLETO' if completo else 'INCOMPLETO'}"]
-    lineas += [f"ok: {h}" for h in hechos] + [f"falta: {f}" for f in faltan]
+    lineas += [f"ok: {h}" for h in hechos] + [f"falta: {f}" for f in faltan] + [f"aviso: {a}" for a in avisos]
     return lineas, completo
