@@ -202,9 +202,10 @@ def copiar_elemento(origen: Path, destino: Path, registro: Path | None = None) -
     return "copytree"
 
 
-def _quitar_escritura_prohibida(ruta: str) -> None:
+def _quitar_escritura_prohibida(ruta: str, es_carpeta: bool = False) -> None:
+    """Permite borrar algo de solo lectura. Una carpeta conserva el permiso de entrar (en macOS y Linux, 0600 se lo quitaría)."""
     try:
-        os.chmod(ruta, stat.S_IWRITE | stat.S_IREAD)
+        os.chmod(ruta, stat.S_IRWXU if es_carpeta else stat.S_IWRITE | stat.S_IREAD)
     except OSError:
         pass
 
@@ -242,7 +243,7 @@ def borrar_arbol(raiz: Path, fallos: list[str] | None = None) -> int:
             for hijo in hijos:
                 borrar(hijo)
             try:
-                _quitar_escritura_prohibida(ruta)
+                _quitar_escritura_prohibida(ruta, es_carpeta=True)
                 os.rmdir(ruta)
                 borrados += 1
             except OSError as error:

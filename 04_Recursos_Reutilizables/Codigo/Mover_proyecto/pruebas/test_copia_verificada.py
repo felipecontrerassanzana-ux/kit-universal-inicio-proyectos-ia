@@ -243,6 +243,7 @@ class PruebasBorrado(Base):
             cv.borrar_arbol(self.origen, fallos)
         self.assertTrue(any("binario.bin" in f for f in fallos))
         self.assertTrue((self.origen / "binario.bin").exists())
+        self.assertTrue(os.access(self.origen, os.X_OK))  # una carpeta que no se pudo vaciar no queda sin permiso de entrada (en Linux, 0600 se lo quitaba)
 
 
 if __name__ == "__main__":
