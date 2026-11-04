@@ -486,17 +486,18 @@ class PruebasArchivosDeClaudeDelEquipo(BaseCopia):
     def test_la_mudanza_reescribe_el_claude_md_y_las_claves_de_claude_json_con_respaldo(self) -> None:
         (self.home / ".claude" / "CLAUDE.md").write_text(f"- Kit en `{str(self.kit).replace(chr(92), '/')}`.\n", encoding="utf-8")
         a = str(self.a).replace("\\", "/")
-        ruta = self.escribir_claude_json(["c" + a[1:], "d:/otro/proyecto"])  # clave con la unidad en minúscula, como la escribe VS Code
+        minuscula = lambda r: r[0].lower() + r[1:] if r[1:2] == ":" else r  # la unidad en minúscula, como la escribe VS Code en Windows
+        ruta = self.escribir_claude_json([minuscula(a), "d:/otro/proyecto"])
         original = ruta.read_bytes()
         informe, codigo = self.copiar()
         self.assertEqual(codigo, 0, informe)
         nuevo = json.loads(ruta.read_text(encoding="utf-8"))
         self.assertEqual(nuevo["numStartups"], 3)
         esperada = str(self.raiz / "Proyecto A").replace("\\", "/")
-        self.assertIn("c" + esperada[1:], nuevo["projects"])
+        self.assertIn(minuscula(esperada), nuevo["projects"])
         self.assertIn("d:/otro/proyecto", nuevo["projects"])
         self.assertEqual(len(nuevo["projects"]), 2)
-        self.assertTrue(nuevo["projects"]["c" + esperada[1:]]["hasTrustDialogAccepted"])
+        self.assertTrue(nuevo["projects"][minuscula(esperada)]["hasTrustDialogAccepted"])
         self.assertIn(str(self.raiz / "Kit").replace("\\", "/"), (self.home / ".claude" / "CLAUDE.md").read_text(encoding="utf-8"))
         respaldo = self.ultimo_registro() / "equipo" / "claude"
         self.assertEqual((respaldo / ".claude.json").read_bytes(), original)
