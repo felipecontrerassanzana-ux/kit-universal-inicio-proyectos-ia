@@ -239,6 +239,29 @@ def estado_vigente(texto: str) -> str | None:
     return None
 
 
+MARCAS_DE_CERTEZA = re.compile(r"\[(INFERIDO|INCOMPLETO|PREVISTO)\]|\[vence ([^\]]*)\]")
+
+
+def marcas_de_certeza(texto_estado: str, hoy: date) -> list[str]:
+    """Las líneas del estado vigente con marcas de lo no comprobado (`[INFERIDO]`, `[INCOMPLETO]`, `[PREVISTO]`) o de un dato que
+    caduca (`[vence AAAA-MM-DD]`), para comprobarlas al retomar. Un dato vencido, o con la fecha mal escrita, se dice."""
+    resultado = []
+    for linea in texto_estado.split("\n"):
+        etiquetas = []
+        for m in MARCAS_DE_CERTEZA.finditer(linea):
+            if m.group(1):
+                etiquetas.append(m.group(1))
+                continue
+            try:
+                fecha = date.fromisoformat(m.group(2).strip())
+                etiquetas.append("VENCIDO el " + fecha.isoformat() if fecha < hoy else "vence el " + fecha.isoformat())
+            except ValueError:
+                etiquetas.append(f"FECHA MAL ESCRITA («{m.group(2).strip()}»)")
+        if etiquetas:
+            resultado.append(f"- {', '.join(etiquetas)}: {linea.strip().lstrip('-* ').strip()[:200]}")
+    return resultado
+
+
 def kb(n: int) -> str:
     return f"{n / 1024:.1f} KB" if n >= 1024 else f"{n} B"
 
@@ -368,6 +391,11 @@ def informe_retomar(carpeta: Path, archivo_registro: Path, hoy: date, marcas: Pa
         recortado = texto_estado.encode("utf-8")[:MOSTRAR_ESTADO].decode("utf-8", errors="ignore")
         salida += ["## Estado vigente (tal como está escrito)", "", recortado] + (["", f"(recortado a {kb(MOSTRAR_ESTADO)}; el resto está en el archivo)"] if len(texto_estado.encode("utf-8")) > MOSTRAR_ESTADO else []) + [""]
 
+    marcadas = marcas_de_certeza(texto_estado, hoy) if texto_estado else []
+    if marcadas:
+        salida += ["## Marcas de lo no comprobado en el estado vigente", "",
+                   "Lo marcado lo dejó escrito una sesión anterior sin haberlo comprobado, a medias, sin hacer o con fecha de vencimiento. "
+                   "Compruébalo antes de apoyarte en ello y dilo en el informe; si ya se comprobó, quita la marca al cerrar.", ""] + marcadas + [""]
     salida += ["## Git", ""]
     if (git(raiz, "rev-parse", "--is-inside-work-tree") or "") != "true":
         salida += ["- No es un repositorio Git: es requisito del kit; hay que resolverlo.", ""]
