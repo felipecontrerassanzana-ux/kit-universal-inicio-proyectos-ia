@@ -8,6 +8,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+### Cambiado
+
+- README, manual y guías describen la lectura comprobada, el cierre seguro y la reactivación parcial, y separan lo probado sobre copias del uso real (MK-147) ([MK-147](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ### Corregido
 
 - `estado` sigue el formato de la historia del proyecto (índice numerado, encabezados de nivel 3, título y fecha) y `/kit-reactivar` escribe la línea de estado con los cuatro valores del kit (MK-146) ([MK-146](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).

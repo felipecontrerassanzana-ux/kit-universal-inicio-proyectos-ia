@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-147 — README, manual y guías al día con la lectura comprobada, el cierre seguro y la reactivación parcial · 2026-11-03
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Antes de integrar la 3.12.0, el README seguía diciendo que `/kit-iniciar`, `/kit-pausar` y `/kit-reactivar` no se habían usado nunca, y el manual describía la retoma como una lectura que hace un programa. Ninguno de los dos mencionaba lo observado en las pruebas (C-25 a C-29). La guía de los comandos y el README de las herramientas tampoco lo recogían, y los comandos de Codex y OpenCode estaban instalados con el texto anterior. | Ninguna regla del núcleo cambia: se ajusta lo que ve una persona a lo que el kit hace (AGENTS.md: revisar el README al cerrar una unidad que cambie lo visible). | Los documentos para personas iban por detrás de los cambios de la sesión. | README: «Qué está probado» separa lo observado en uso real de lo probado sobre copias en sesiones sin intervención, y dice qué sigue sin usarse. Manual: la retoma lee entero lo que decide cómo seguir, comprueba la lectura y empieza el informe con ese resultado; el cierre se puede repetir y avisa en la retoma siguiente si se cortó o quedó con pendientes; el bloqueo de la pausa lo quita la persona; la reactivación parcial deja el proyecto en ejecución con su alcance. Guía de los comandos: `/kit-retomar`, `/kit-cierre` y `/kit-reactivar` al día. README de las herramientas: pruebas por archivo y lo observado. Comandos reinstalados en Claude Code, Codex y OpenCode. | `README.md`, `MANUAL_USUARIO.md`, `04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/README.md`, `04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/README.md` |
+
+Revisión de redacción del kit sobre los párrafos cambiados: sin hallazgos, salvo una repetición deliberada de «real» que contrasta las pruebas sobre copias con el uso real. Comprobado que las copias instaladas de los comandos traen el texto nuevo y la versión 3.12.0. No probado: la lectura del manual por una persona.
+
 ## MK-146 — Pausa y reactivación con registros reales: índice numerado, fecha sin repetir y línea de estado con los cuatro valores · 2026-11-03 · RK-13
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
