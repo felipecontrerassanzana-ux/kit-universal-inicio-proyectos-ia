@@ -356,6 +356,77 @@ class PruebasUsoAlCopiar(BaseCopia):
         self.assertTrue(self.resultado()["original_borrado"])
 
 
+class PruebasArchivosDeClaudeDelEquipo(BaseCopia):
+    def escribir_claude_json(self, claves: list[str], extra: dict | None = None) -> Path:
+        datos = {"numStartups": 3, "projects": {c: {"allowedTools": [], "hasTrustDialogAccepted": True} for c in claves}}
+        datos.update(extra or {})
+        ruta = self.home / ".claude.json"
+        ruta.write_text(json.dumps(datos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+        return ruta
+
+    def test_la_mudanza_reescribe_el_claude_md_y_las_claves_de_claude_json_con_respaldo(self) -> None:
+        (self.home / ".claude" / "CLAUDE.md").write_text(f"- Kit en `{str(self.kit).replace(chr(92), '/')}`.\n", encoding="utf-8")
+        a = str(self.a).replace("\\", "/")
+        minuscula = lambda r: r[0].lower() + r[1:] if r[1:2] == ":" else r  # la unidad en minúscula, como la escribe VS Code en Windows
+        ruta = self.escribir_claude_json([minuscula(a), "d:/otro/proyecto"])
+        original = ruta.read_bytes()
+        informe, codigo = self.copiar()
+        self.assertEqual(codigo, 0, informe)
+        nuevo = json.loads(ruta.read_text(encoding="utf-8"))
+        self.assertEqual(nuevo["numStartups"], 3)
+        esperada = str(self.raiz / "Proyecto A").replace("\\", "/")
+        self.assertIn(minuscula(esperada), nuevo["projects"])
+        self.assertIn("d:/otro/proyecto", nuevo["projects"])
+        self.assertEqual(len(nuevo["projects"]), 2)
+        self.assertTrue(nuevo["projects"][minuscula(esperada)]["hasTrustDialogAccepted"])
+        self.assertIn(str(self.raiz / "Kit").replace("\\", "/"), (self.home / ".claude" / "CLAUDE.md").read_text(encoding="utf-8"))
+        respaldo = self.ultimo_registro() / "equipo" / "claude"
+        self.assertEqual((respaldo / ".claude.json").read_bytes(), original)
+        self.assertTrue((respaldo / "CLAUDE.md").is_file())
+        self.assertIn("1 claves de proyecto pasan a la ruta nueva", "\n".join(informe))
+        self.assertFalse(list(self.home.glob("*.kit-nuevo")))
+
+    def test_una_clave_de_destino_que_ya_existe_no_se_pisa(self) -> None:
+        a = str(self.a).replace("\\", "/")
+        destino = str(self.raiz / "Proyecto A").replace("\\", "/")
+        ruta = self.escribir_claude_json([a, destino])
+        informe, _ = self.copiar()
+        self.assertIn("Ya existía la clave de destino y no se pisó", "\n".join(informe))
+        self.assertEqual(sorted(json.loads(ruta.read_text(encoding="utf-8"))["projects"]), sorted([a, destino]))
+
+    def test_si_claude_json_cambia_mientras_se_reescribe_no_se_escribe(self) -> None:
+        a = str(self.a).replace("\\", "/")
+        ruta = self.escribir_claude_json([a])
+        # Claude Code lo reescribe después de que la herramienta lo leyó y antes de que escriba: se simula en la validación del resultado
+        cargar = json.loads
+        llamadas: list[int] = []
+
+        def cargar_y_cambiar(texto, *a_, **k_):
+            llamadas.append(1)
+            if len(llamadas) == 2:
+                ruta.write_bytes(ruta.read_bytes() + b" ")
+            return cargar(texto, *a_, **k_)
+        with mock.patch.object(mc.json, "loads", side_effect=cargar_y_cambiar):
+            informe, _ = self.copiar()
+        self.assertIn("cambió mientras se reescribía", "\n".join(informe))
+        self.assertIn(a, json.loads(ruta.read_text(encoding="utf-8"))["projects"])
+        self.assertFalse(list(self.home.glob("*.kit-nuevo")))
+
+    def test_un_claude_json_ilegible_no_rompe_la_mudanza(self) -> None:
+        (self.home / ".claude.json").write_text("{ no es json", encoding="utf-8")
+        informe, codigo = self.copiar()
+        self.assertEqual(codigo, 0, informe)
+        self.assertEqual((self.home / ".claude.json").read_text(encoding="utf-8"), "{ no es json")
+
+    def test_la_simulacion_lo_menciona_y_no_lo_toca(self) -> None:
+        a = str(self.a).replace("\\", "/")
+        ruta = self.escribir_claude_json([a])
+        antes = ruta.read_bytes()
+        informe, _ = self.correr(modo="copiar", comprobar_uso=True)
+        self.assertIn("1 claves de proyecto pasan a la ruta nueva", "\n".join(informe))
+        self.assertEqual(ruta.read_bytes(), antes)
+
+
 class PruebasArchivosDeAyudaDelEscritorio(BaseCopia):
     def preparar_escritorio(self, excluir: str = "'ChatGPT','Claude'") -> Path:
         escritorio = self.home / "Desktop" / "Proyectos IA"

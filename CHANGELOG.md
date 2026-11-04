@@ -14,6 +14,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Cambiado
 
+- La mudanza de carpetas reescribe la ruta del kit de `~/.claude/CLAUDE.md` y las claves de proyecto de `~/.claude.json`, con respaldo, en vez de solo avisar (MK-160, RK-106) ([MK-160](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - La mudanza de carpetas copia, verifica archivo por archivo (SHA-256) y deja el original intacto; borrarlo es un paso aparte y solo si no cambió, y todo queda en un registro por mudanza (MK-158, DK-044) ([MK-158](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ### Corregido

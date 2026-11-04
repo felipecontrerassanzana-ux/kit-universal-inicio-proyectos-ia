@@ -278,6 +278,8 @@ def _copiar_y_verificar(b: Bitacora, carpeta: Path, antes: str, despues: str, pl
         b(f"  Comandos del kit: no se reinstalaron (--no-reinstalar); se reinstalan con `instalar.py --kit {kit_nuevo}`.")
     for linea in mc.reescribir_accesos(home, antes, despues, True, plan.modo, equipo / "escritorio"):
         b(f"  {linea}")
+    for linea in mc.reescribir_equipo_de_claude(home, antes, despues, True, equipo / "claude"):
+        b(f"  {linea}")
     for linea in mc.lo_que_solo_se_informa(home, antes):
         b(linea)
 

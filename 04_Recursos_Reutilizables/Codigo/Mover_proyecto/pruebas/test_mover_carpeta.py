@@ -137,12 +137,14 @@ class PruebasFusionar(Base):
         self.assertEqual(self.reinstalaciones, [])
         self.assertIn("omitido por --no-reinstalar", "\n".join(informe))
 
-    def test_los_archivos_del_equipo_que_mencionan_la_ruta_solo_se_informan(self) -> None:
+    def test_el_claude_md_global_se_reescribe_y_lo_que_queda_se_informa(self) -> None:
         archivo = self.home / ".claude" / "CLAUDE.md"
-        archivo.write_text(f"Kit: {self.kit}\n", encoding="utf-8")
+        archivo.write_text(f"Kit: {self.kit}\nOtro: {self.contenedora} Proyectos\n", encoding="utf-8")  # la segunda es ambigua: no se reescribe
         informe, _ = self.correr(aplicar=True)
-        self.assertIn("~/.claude/CLAUDE.md menciona la ruta antigua 1 veces", "\n".join(informe))
-        self.assertEqual(archivo.read_text(encoding="utf-8"), f"Kit: {self.kit}\n")
+        texto = "\n".join(informe)
+        self.assertIn("~/.claude/CLAUDE.md: 1 rutas reescritas", texto)
+        self.assertIn("~/.claude/CLAUDE.md sigue mencionando la ruta antigua 1 veces", texto)
+        self.assertEqual(archivo.read_text(encoding="utf-8"), f"Kit: {self.raiz / 'Kit'}\nOtro: {self.contenedora} Proyectos\n")
 
 
 class PruebasRenombrar(Base):
