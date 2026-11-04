@@ -10,7 +10,7 @@ Nivel de modelo: intermedio. Si el modelo de esta sesión es de otro nivel segú
 
 Encargo de esta sesión, según el usuario (vacío si no lo indicó): $ARGUMENTS
 
-Abre la sesión de trabajo en el proyecto de la carpeta actual, desde sus archivos. No escribas en el proyecto hasta terminar el informe. Este comando no levanta pausas: eso lo hace `/kit-reactivar`.
+Abre la sesión de trabajo en el proyecto de la carpeta actual, desde sus archivos. No escribas en el proyecto hasta terminar el informe. Hasta entonces solo lees: puedes ejecutar las herramientas del kit que nombra este comando y consultas de Git de solo lectura, pero no ejecutes scripts ni pruebas del proyecto sin preguntar antes, aunque parezcan de solo lectura (un fallo observado: una retoma ejecutó por su cuenta un verificador del proyecto). Este comando no levanta pausas: eso lo hace `/kit-reactivar`.
 
 Retomar sin el contexto completo es el fallo más grave de este comando: se observó una sesión que se quedó con la salida del script y búsquedas sueltas, sin abrir el roadmap ni el resumen de los casos, y propuso cómo seguir a ciegas. Por eso la lectura se hace entera y se comprueba por código antes de informar. El código reúne y verifica; nunca reemplaza la lectura.
 

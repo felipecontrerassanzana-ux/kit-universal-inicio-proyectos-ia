@@ -14,6 +14,8 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Corregido
 
+- `/kit-retomar` no ejecuta scripts ni pruebas del proyecto sin preguntar, y la cobertura reconoce las lecturas condicionadas a la tarea (MK-149) ([MK-149](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- La cobertura toma la lectura que manda un AGENTS.md sin sección de inicio y describe mejor una memoria con otro nombre (MK-148) ([MK-148](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `estado` sigue el formato de la historia del proyecto (índice numerado, encabezados de nivel 3, título y fecha) y `/kit-reactivar` escribe la línea de estado con los cuatro valores del kit (MK-146) ([MK-146](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - La cobertura lee los enlaces con espacios entre ángulos, el formato del kit para esas rutas (MK-145) ([MK-145](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - La cobertura reconoce lecturas «cuando sean pertinentes» y exige entera una memoria sin apartado «Estado vigente» (MK-144) ([MK-144](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).

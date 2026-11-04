@@ -2,6 +2,22 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-149 — La retoma no ejecuta scripts del proyecto sin preguntar, y la cobertura reconoce lecturas condicionadas a la tarea · 2026-11-03
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| En la prueba de cybersec-research-lab (C-32), `/kit-retomar` leyó y ejecutó por su cuenta un verificador del proyecto (`MIGRACION_IA/verificar_migracion.py`). Solo calculaba huellas y estaba en una copia, pero la retoma es de solo lectura, y la prohibición de ejecutar scripts del proyecto sin preguntar, nacida en C-01, solo estaba en `/kit-adoptar` y `/kit-recibir`. Además, «Si el cambio toca diseño o validación, lea también…» se exigía como lectura obligatoria. | Ninguna regla del núcleo cambia: durante el trabajo normal ejecutar las pruebas del proyecto es parte del encargo. Cambian el comando `/kit-retomar` y la herramienta de cobertura. | `/kit-retomar` decía «no escribas en el proyecto», pero no impedía ejecutar sus scripts. | `/kit-retomar`: hasta terminar el informe solo se lee; se pueden ejecutar las herramientas del kit que nombra el comando y consultas de Git de solo lectura, no scripts ni pruebas del proyecto sin preguntar. La cobertura marca como consulta «si el cambio, la tarea, el trabajo o el encargo toca, lo requiere o lo pide». Comandos reinstalados en las tres aplicaciones. | comando `kit-retomar`; `04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/cobertura.py`, `pruebas/test_cobertura.py` |
+
+Probado: pruebas de las herramientas de sesión y del instalador en verde. Repetida la retoma con el comando corregido sobre la misma copia: solo ejecutó `sesion.py retomar` y `cobertura`, dijo que no corría el verificador del proyecto sin preguntar y lo dejó como propuesta.
+
+## MK-148 — Cobertura para proyectos que nunca adoptaron el kit: lectura mandada fuera de una sección de inicio · 2026-11-03
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| En la prueba de Proyecto NAS (C-31), su `AGENTS.md`, anterior al kit, manda «Leer README.md, fuentes, comparación, propuesta, presupuesto y memoria» en una línea suelta, sin sección de inicio: la lista de lectura obligatoria solo traía `AGENTS.md`, y la memoria, que existe con otro nombre, aparecía como «NO EXISTE». | Ninguna regla del núcleo cambia; cambia la herramienta de cobertura. | La lista solo leía las secciones cuyo encabezado declara el arranque. | Si `AGENTS.md` no tiene sección de inicio, cuentan sus líneas que mandan leer («Lee…», «Leer…»), de donde salen las rutas reconocibles (en NAS, el README). Una memoria que no se ubica por código se describe como «no se ubicó por su nombre…; identifícala y lee su corte vigente», en vez de «NO EXISTE». | `04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/cobertura.py`, `pruebas/test_cobertura.py` |
+
+Probado: pruebas de las herramientas de sesión en verde, con un caso nuevo. Límite: lo nombrado sin ruta («fuentes», «comparación») no se puede exigir por código; la sesión de NAS lo leyó igual y lo declaró. Para un proyecto así, lo que corresponde es adoptar el kit.
+
 ## MK-147 — README, manual y guías al día con la lectura comprobada, el cierre seguro y la reactivación parcial · 2026-11-03
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

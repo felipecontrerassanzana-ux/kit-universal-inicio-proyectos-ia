@@ -29,7 +29,8 @@ MANIFIESTO = Path(__file__).resolve().with_name("lecturas.json")
 REGISTROS = Path.home() / ".claude" / "projects"
 LIMITE_READ = 2000  # líneas que entrega Read sin límite explícito
 OPCIONAL = re.compile(r"consult|no hace falta|no en cada sesi[oó]n|solo si|si hace falta|seg[uú]n la tarea|cuando (la tarea|el encargo)"
-                      r"|cuando sean? pertinentes?|si es pertinente|cuando corresponda|si corresponde", re.IGNORECASE)
+                      r"|cuando sean? pertinentes?|si es pertinente|cuando corresponda|si corresponde"
+                      r"|\bsi (el cambio|la tarea|el trabajo|el encargo) (toca|lo requiere|lo pide)", re.IGNORECASE)
 RUTA_MD = re.compile(r"`([^`\n]+?\.md)`|(?<![\w/.`\\-])([\w][\w./\\-]*\.md)(?![\w`])")
 REGISTRO_HISTORICO = re.compile(r"DECISIONES|BITACORA|CHANGELOG|HISTORIA", re.IGNORECASE)
 COMANDOS = ("retomar", "adoptar", "iniciar")
@@ -80,15 +81,19 @@ CARGADOS_POR_LA_APLICACION = ("agents.md", "claude.md")
 
 
 def lineas_de_arranque(texto: str, patron: str) -> list[str]:
-    """Las líneas bajo los encabezados que declaran el arranque; si ninguno lo declara, ninguna."""
-    salida, en_seccion = [], False
+    """Las líneas bajo los encabezados que declaran el arranque. Si ningún encabezado lo declara, las líneas
+    que mandan leer («Lee…», «Leer…»), como en un AGENTS.md anterior al kit sin sección de inicio."""
+    salida, en_seccion, hubo_seccion = [], False, False
     for linea in texto.split("\n"):
         m = ep.ENCABEZADO.match(linea)
         if m:
             en_seccion = bool(re.search(patron, m.group(2), re.IGNORECASE))
+            hubo_seccion = hubo_seccion or en_seccion
             continue
         if en_seccion:
             salida.append(linea)
+    if not hubo_seccion:
+        salida = [l for l in texto.split("\n") if re.match(r"^\s*(?:[-*]\s+|\d+\.\s+)?Lee(r)?\b", l)]
     return salida
 
 
@@ -183,6 +188,8 @@ def requisitos(raiz: Path, comando: str, kit: Path = KIT) -> list[Requisito]:
 
 
 def describir(r: Requisito) -> str:
+    if r.origen == "sin_ubicar":
+        return "memoria persistente: no se ubicó por su nombre ni por la línea de estado; identifícala y lee su corte vigente"
     sin_apartado = r.modo == "estado_vigente" and r.archivo.is_file() and ep.estado_vigente(ep.leer(r.archivo)) is None
     modo = {"entero": "entero", "seccion": f"sección «{r.seccion}»",
             "estado_vigente": "entera: no tiene apartado «Estado vigente»" if sin_apartado else "estado vigente",

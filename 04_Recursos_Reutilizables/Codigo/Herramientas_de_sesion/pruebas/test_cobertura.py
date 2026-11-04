@@ -125,6 +125,24 @@ class Requisitos(Base):
         self.assertTrue(lista["docs/ROADMAP.md"].obligatorio)
         self.assertFalse(lista["Documentos/05 Decisiones/HISTORIA.md"].obligatorio)
 
+    def test_agents_sin_seccion_de_inicio_toma_las_lineas_que_mandan_leer(self) -> None:
+        (self.raiz / "AGENTS.md").write_text(
+            "# Instrucciones\n\nLeer README.md, fuentes y `docs/ROADMAP.md` antes de modificar.\n\nAlcance: no comprar. Ver `docs/OTRO.md`.\n",
+            encoding="utf-8")
+        (self.raiz / "README.md").write_text("# R\n", encoding="utf-8")
+        nombres = {r.nombre for r in cb.requisitos(self.raiz, "retomar")}
+        self.assertIn("README.md", nombres)
+        self.assertIn("docs/ROADMAP.md", nombres)
+        self.assertNotIn("docs/OTRO.md", nombres)
+
+    def test_lectura_condicionada_a_la_tarea_es_consulta(self) -> None:
+        texto = AGENTS.replace("- Para el porqué, consultar `docs/HISTORIA.md`; no hace falta leerlo en cada sesión.",
+                               "Lea `docs/ROADMAP.md`. Si el cambio toca diseño, lea también `docs/HISTORIA.md`.")
+        (self.raiz / "AGENTS.md").write_text(texto, encoding="utf-8")
+        lista = {r.nombre: r for r in cb.requisitos(self.raiz, "retomar")}
+        self.assertTrue(lista["docs/ROADMAP.md"].obligatorio)
+        self.assertFalse(lista["docs/HISTORIA.md"].obligatorio)
+
     def test_comando_desconocido(self) -> None:
         with self.assertRaises(cb.ErrorDeUso):
             cb.requisitos(self.raiz, "pausar")
