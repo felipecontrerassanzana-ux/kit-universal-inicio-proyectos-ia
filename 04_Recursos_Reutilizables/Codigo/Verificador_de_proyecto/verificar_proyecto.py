@@ -12,6 +12,9 @@ Comprobaciones (cada hallazgo es ERROR o AVISO):
   memoria    existe MEMORIA_PERSISTENTE.md y su estado vigente cabe en unos 4 KB
   vigencia   un dato del estado vigente marcado `[vence AAAA-MM-DD]` con una fecha ya pasada, o
              con una fecha mal escrita, se avisa: hay que volver a comprobarlo
+  versiones  el README, el roadmap y las guías de la raíz no declaran una versión
+             («Versión: 1.2.3», «versión actual 1.2.3») distinta de la que dice
+             el estado vigente de la memoria; se avisa, y la memoria vale
   registros  ningún registro histórico (historia, decisiones, changelog,
              bitácora) pasa de unos 200 KB sin dividirse (regla 8 del ahorro de
              contexto)
@@ -219,6 +222,40 @@ def comprobar_vigencia(raiz: Path, todos: list[Path], hoy: date | None = None) -
     return hallazgos
 
 
+VERSION_DECLARADA = re.compile(r"(?i)\bversi[oó]n(?:\s+actual)?\s*[:=]?\s*\**\s*v?(\d+\.\d+(?:\.\d+)?)\b")
+DOCUMENTOS_CON_VERSION = ("README", "ROADMAP", "GUIA", "GUÍA", "RELEVO")
+
+
+def versiones_en(texto: str) -> list[str]:
+    return [m.group(1) for _, linea in sin_bloques(texto) for m in VERSION_DECLARADA.finditer(linea)]
+
+
+def comprobar_versiones(raiz: Path, todos: list[Path]) -> list[Hallazgo]:
+    """Documentos vigentes que declaran una versión distinta de la del estado vigente de la memoria.
+
+    Solo mira el apartado «Estado vigente» (su primera declaración de versión) y
+    los documentos de la raíz cuyo nombre empieza por README, ROADMAP, GUIA o RELEVO.
+    Una frase como «desde la versión 1.0» en un historial de cambios también es una
+    declaración: por eso es un aviso, no un error. Es una pista que se confirma leyendo.
+    """
+    memorias = sorted((p for p in todos if p.name == "MEMORIA_PERSISTENTE.md"), key=lambda p: len(p.parts))
+    apartado = estado_vigente(leer(memorias[0])) if memorias else None
+    declaradas = versiones_en(apartado) if apartado else []
+    if not declaradas:
+        return []
+    vigente = declaradas[0]
+    hallazgos = []
+    for ruta in todos:
+        if ruta.parent != raiz or ruta.suffix.lower() != ".md" or not ruta.name.upper().startswith(DOCUMENTOS_CON_VERSION):
+            continue
+        distintas = sorted({v for v in versiones_en(leer(ruta)) if v != vigente})
+        if distintas:
+            hallazgos.append(Hallazgo("AVISO", "versiones", rel(raiz, ruta),
+                                      f"declara la versión {', '.join(distintas)} y el estado vigente de la memoria dice {vigente}: "
+                                      "confirma cuál vale y actualiza el documento atrasado"))
+    return hallazgos
+
+
 def comprobar_registros(raiz: Path, todos: list[Path]) -> list[Hallazgo]:
     hallazgos = []
     for ruta in todos:
@@ -333,7 +370,7 @@ def comprobar_enlaces(raiz: Path, todos: list[Path]) -> list[Hallazgo]:
 def verificar(raiz: Path, hoy: date | None = None) -> list[Hallazgo]:
     todos = archivos(raiz)
     return (comprobar_reglas(raiz) + comprobar_marcadores(raiz) + comprobar_memoria(raiz, todos)
-            + comprobar_vigencia(raiz, todos, hoy) + comprobar_registros(raiz, todos) + comprobar_secretos(raiz, todos)
+            + comprobar_vigencia(raiz, todos, hoy) + comprobar_versiones(raiz, todos) + comprobar_registros(raiz, todos) + comprobar_secretos(raiz, todos)
             + comprobar_credenciales(raiz) + comprobar_enlaces(raiz, todos))
 
 

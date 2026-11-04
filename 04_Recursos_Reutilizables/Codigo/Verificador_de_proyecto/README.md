@@ -1,6 +1,6 @@
 # Verificador de proyecto
 
-Recurso opcional con dos herramientas, `verificar_proyecto.py` y `reconocer_proyecto.py`. La primera comprueba, sin IA y sin gastar tokens, lo mecánico que el kit pide de un proyecto: que `AGENTS.md` lleve la línea de estado y quepa donde las aplicaciones lo leen, que la memoria tenga un estado vigente breve, que ningún registro histórico crezca sin dividirse, que no haya claves escritas y que los enlaces no estén rotos. Lo que exige juicio, como si una decisión está bien registrada o si el resumen es fiel, sigue siendo de la IA y de ti.
+Recurso opcional con dos herramientas, `verificar_proyecto.py` y `reconocer_proyecto.py`. La primera comprueba, sin IA y sin gastar tokens, lo mecánico que el kit pide de un proyecto: que `AGENTS.md` lleve la línea de estado y quepa donde las aplicaciones lo leen, que la memoria tenga un estado vigente breve y no la contradigan los documentos de la raíz, que ningún registro histórico crezca sin dividirse, que no haya claves escritas y que los enlaces no estén rotos. Lo que exige juicio, como si una decisión está bien registrada o si el resumen es fiel, sigue siendo de la IA y de ti.
 
 Requiere Python 3.9 o posterior, sin dependencias externas. Funciona en Windows, macOS y Linux.
 
@@ -24,6 +24,7 @@ Cada hallazgo es un **ERROR** o un **AVISO**. El programa termina con código 0 
 | `marcadores` | `AGENTS.md`, `CLAUDE.md` e `INICIO_PROYECTO.md` no dejan escrito el marcador sin resolver de la ruta del kit | ERROR |
 | `memoria` | Existe `MEMORIA_PERSISTENTE.md`, tiene un apartado «Estado vigente» y este cabe en unos 4 KB | AVISO |
 | `vigencia` | Un dato del estado vigente marcado `[vence AAAA-MM-DD]` con una fecha ya pasada, o con la fecha mal escrita: hay que volver a comprobarlo | AVISO |
+| `versiones` | El `README`, el `ROADMAP`, las guías y los relevos de la raíz no declaran una versión («Versión: 1.2.3») distinta de la del estado vigente de la memoria. Es una pista: un historial de cambios también nombra versiones viejas; vale la memoria | AVISO |
 | `registros` | Ningún archivo `.md` de historia, decisiones, changelog o bitácora pasa de unos 200 KB (regla 8 de `AHORRO_DE_CONTEXTO.md`) | AVISO |
 | `secretos` | Ningún archivo de texto trae una clave privada, un token conocido o un valor asignado a «clave», «token» o «contraseña». El hallazgo dice el archivo y la línea, nunca el valor | ERROR |
 | `credenciales` | Una carpeta o un archivo con nombre de credenciales (credencial, secreto, contraseña, token, clave, `.env`, llaves `.pem`) o está versionado en Git o no está ignorado y un `git add -A` lo subiría. Es por el nombre: el contenido lo revisa `secretos`. No cuentan los archivos de código y de documentación, ni `.env.example`. Sin Git no dice nada | AVISO |

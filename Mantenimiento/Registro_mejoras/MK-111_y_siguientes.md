@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-164 — el verificador de proyecto avisa cuando un documento de la raíz declara una versión distinta de la de la memoria · 2026-11-04 · RK-94
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Las sesiones de retoma encontraron documentos atrasados respecto de la memoria: en Web Tecno el roadmap y la guía de relevo seguían en una decisión y una versión de maqueta anteriores (C-27); en Informe Qbb, documentos de relevo con fecha vieja (C-31). Nada lo detectaba por código y cada sesión lo descubría leyendo, o no lo descubría | El verificador de proyecto comprueba lo mecánico del kit (reglas, memoria, vigencia, registros, secretos, enlaces); la coherencia entre documentos la juzgaba solo la IA al leer | Un número de versión declarado de forma explícita («Versión: 1.2.3») es lo único de esa incoherencia que se puede comparar sin juicio. Los identificadores de decisión, las fechas de corte y las cifras no tienen un formato común entre proyectos y siguen siendo lectura | `comprobar_versiones` en `verificar_proyecto.py`: toma la primera versión declarada en el apartado «Estado vigente» de la memoria y avisa (AVISO, nunca ERROR) si el README, el roadmap, una guía o un relevo de la raíz declaran otra, diciendo que vale la memoria. Solo mira la raíz y esos nombres, para no confundir un historial de cambios con una declaración; es una pista que se confirma leyendo. Sin versión en la memoria no dice nada. Documentado en el README del verificador | `04_Recursos_Reutilizables/Codigo/Verificador_de_proyecto/verificar_proyecto.py`, `README.md` y `pruebas/test_verificar_proyecto.py` |
+
+Por la decisión de Felipe del 2026-11-04 («4 excelente»), con la indicación de que si hay cambios se actualicen los documentos, que leen personas y IA, y de evaluar cuáles pasan al README o al manual: ninguno, porque cambia una herramienta opcional y no lo que ve una persona al empezar. Comprobado: 56 pruebas del verificador (2 nuevas: un documento con otra versión que la memoria, y la memoria sin versión) y el comprobador de coherencia sin problemas. El verificador se corrió en solo lectura sobre los proyectos de la carpeta de proyectos y no dio ningún aviso de versiones, es decir, ni falsos positivos ni aciertos: la comprobación solo se observó con casos sintéticos. No comprobado: su utilidad con un proyecto que de verdad tenga el desfase.
+
 ## MK-163 — lectura comprobada en /kit-recibir y /kit-revisar · 2026-11-04 · RK-100
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
