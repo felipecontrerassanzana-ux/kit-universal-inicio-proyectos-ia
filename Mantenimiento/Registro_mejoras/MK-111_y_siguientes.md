@@ -2,6 +2,22 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-170 — Versión 3.16.0 publicada: tope de 8 KB del estado vigente y mudanza sin restos · 2026-11-04
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| MK-168 y MK-169 estaban en «Sin publicar»: la mudanza que recalcula los enlaces relativos y el tope del estado vigente de la memoria subido a 8 KB con el aviso de lo que sale. | Una versión se publica al cerrar la unidad o la sesión; MK-169 cambia una regla del núcleo (el tamaño del estado vigente), así que sube la versión menor. | Ninguna conocida: los proyectos que ya siguen el kit no necesitan cambiar nada; el tope nuevo solo acepta estados más grandes. | CHANGELOG, README, manual, perfiles de aplicación y el README del módulo de migración pasan a la 3.16.0; los comandos instalados se actualizan con instalar.py. | CHANGELOG.md, README.md, MANUAL_USUARIO.md, 04_Recursos_Reutilizables/Adaptadores/PERFILES_DE_APLICACION.md, 03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md |
+
+Comprobado antes de publicar: pruebas de las herramientas de sesión, del verificador y del módulo de mudanza, comprobar_kit.py, probar-mover.ps1 en PowerShell 7 y 5.1, y CI en verde en la solicitud de revisión.
+
+## MK-169 — El tope del estado vigente sube a 8 KB y el reemplazo avisa de lo que sale sin lugar en otro documento · 2026-11-04
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Al recortar el estado vigente a unos 4 KB al cerrar la sesión del 2026-11-04, quedaron sin lugar vigente una comprobación pendiente y una decisión de Felipe. Nada se perdía de verdad, porque el estado anterior pasa a la historia sin cambiar su texto, pero lo que sale del estado deja de verse al retomar, que solo lee el estado vigente, el roadmap y el resumen de los casos. | El estado vigente de la memoria persistente cabe en unos 8 KB (DK-046) y, al reemplazarlo, se avisa de cada identificador y de cada línea con marca de pendiente que sale del estado y no está en ningún otro documento del proyecto. | El tope de 4 KB obligaba a recortar y nada comprobaba qué se perdía de vista. El costo de subirlo es de unos 1.200 tokens por sesión, cerca del 2,5 % de los 47k con que abre una sesión. | TOPE_ESTADO pasa de 4 a 8 KB en estado_proyecto.py y en verificar_proyecto.py; el texto de la plantilla 04 (unos 8 KB, del orden de 80 líneas), de sesion.py, de los README de las herramientas de sesión y del verificador, y de la memoria del kit. escribir_estado.py gana lo_que_sale: compara los identificadores (RK-30, DK-046, C-34…) y las líneas con marca de pendiente del estado anterior con el nuevo, busca los identificadores en los demás .md del proyecto (sin contar la memoria, su historia ni la bitácora) y avisa de los que no tienen lugar; es un aviso y no impide escribir. kit-cierre pide anotar lo que avise antes de seguir. | 04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/estado_proyecto.py, escribir_estado.py, sesion.py, README.md y pruebas/test_escribir_estado.py y test_estado_proyecto.py; Codigo/Verificador_de_proyecto/verificar_proyecto.py, README.md y pruebas/test_verificar_proyecto.py; 01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md; Adaptadores/Comandos_del_kit/skills/kit-cierre/SKILL.md; Mantenimiento/MEMORIA_PERSISTENTE_KIT.md y ROADMAP_KIT.md |
+
+Probado: 137 pruebas de las herramientas de sesión (4 nuevas de lo que sale, y las que tenían el tope viejo escrito a mano se actualizaron), 56 del verificador de proyecto, comprobar_kit.py sin problemas. Sin observar: el aviso en un cierre real con un estado grande; la heurística compara el comienzo de cada línea con marca, así que una línea reformulada se avisa aunque siga vigente (el aviso pide confirmar, no bloquea).
+
 ## MK-168 — La mudanza de carpetas recalcula los enlaces relativos y no se da por completa con restos de la ruta antigua · 2026-11-04
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

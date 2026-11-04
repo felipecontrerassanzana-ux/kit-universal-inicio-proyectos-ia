@@ -150,7 +150,7 @@ class Estado(Base):
     def test_rechazos_sin_tocar_nada(self) -> None:
         original = self.memoria().read_bytes()
         grande = Path(self._tmp.name) / "grande.md"
-        grande.write_text("## Estado vigente\n\n" + "x" * 5000 + "\n", encoding="utf-8")
+        grande.write_text("## Estado vigente\n\n" + "x" * 9000 + "\n", encoding="utf-8")
         sin_encabezado = Path(self._tmp.name) / "sin.md"
         sin_encabezado.write_text("Solo texto.\n", encoding="utf-8")
         for archivo in (grande, sin_encabezado):
@@ -192,6 +192,48 @@ class Estado(Base):
         self.assertEqual(codigo, 0, salida.getvalue())
         with redirect_stderr(io.StringIO()):
             self.assertEqual(sesion.main(["estado", str(self.raiz / "no.md"), "--proyecto", str(self.raiz)]), 2)
+
+
+class LoQueSale(Base):
+    """Al reemplazar el estado vigente se avisa de lo que sale y no tiene lugar en otro documento (DK-046)."""
+
+    def memoria(self, estado: str) -> None:
+        self.escribir("MEMORIA_PERSISTENTE.md", "# Memoria\n\n## Estado vigente — 2026-11-03\n\n" + estado + "\n\n## Fuentes\n\nUna.\n")
+
+    def nuevo_con(self, texto: str) -> Path:
+        self.nuevo.write_text("## Estado vigente — 2026-11-04\n\n" + texto + "\n", encoding="utf-8")
+        return self.nuevo
+
+    def test_un_identificador_que_sale_sin_lugar_en_otro_documento_se_avisa_y_el_que_lo_tiene_no(self) -> None:
+        self.memoria("- Sigue RK-30 y la decisión DK-9.\n- Pedido `[PREVISTO]` revisar el archivo de horas del proyecto.")
+        self.escribir("ROADMAP.md", "| RK-30 | evaluar el tamaño |\n")
+        informe = ee.reemplazar_estado(self.raiz, self.nuevo_con("- Todo nuevo."), "x", HOY)
+        texto = "\n".join(informe)
+        self.assertIn("DK-9", texto)
+        self.assertNotIn("RK-30", texto)  # está en el roadmap
+        self.assertIn("revisar el archivo de horas", texto)  # la marca de pendiente que ya no figura
+        self.assertIn("Todo nuevo.", self.leer("MEMORIA_PERSISTENTE.md"))  # es un aviso: igual se escribe
+
+    def test_la_historia_y_la_bitacora_no_cuentan_como_lugar(self) -> None:
+        self.memoria("- Pendiente RK-77.")
+        self.escribir("MEMORIA_HISTORIA.md", "# Historia\n\n## 2026-11-01 · A\n\nRK-77 estaba aquí.\n")
+        self.escribir("BITACORA_SESIONES.md", "| 2026-11-01 | 10:00 | RK-77 |\n")
+        texto = "\n".join(ee.reemplazar_estado(self.raiz, self.nuevo_con("- Todo nuevo."), "x", HOY))
+        self.assertIn("RK-77", texto)
+
+    def test_si_todo_tiene_lugar_lo_dice_y_no_avisa(self) -> None:
+        self.memoria("- Sigue RK-30 `[INFERIDO]` comprobar la versión.")
+        self.escribir("ROADMAP.md", "| RK-30 | evaluar |\n")
+        informe = ee.reemplazar_estado(self.raiz, self.nuevo_con("- Sigue RK-30 `[INFERIDO]` comprobar la versión. Y algo más."), "x", HOY)
+        self.assertFalse(any(l.startswith("Aviso: salen") or l.startswith("Aviso: líneas") for l in informe), informe)
+        self.assertTrue(any("tiene lugar en otros documentos" in l for l in informe), informe)
+
+    def test_el_tope_es_de_8_kb(self) -> None:
+        self.assertEqual(ep.TOPE_ESTADO, 8 * 1024)
+        self.memoria("- Antes.")
+        medio = Path(self._tmp.name) / "medio.md"
+        medio.write_text("## Estado vigente — 2026-11-04\n\n" + "x" * 7000 + "\n", encoding="utf-8")
+        ee.reemplazar_estado(self.raiz, medio, "x", HOY)  # 7 KB cabe
 
 
 class CierreRepetido(Estado):

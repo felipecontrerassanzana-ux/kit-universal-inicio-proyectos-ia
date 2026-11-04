@@ -2,6 +2,28 @@
 
 Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). La entrada más reciente va primero.
 
+## 2026-11-04 · Versión 3.16.0: tope de 8 KB del estado vigente y mudanza sin restos (MK-168 a MK-170)
+
+Este apartado se reemplaza en cada cambio y no pasa de unos 8 KB. Lo fechado está en la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md), que no se reescribe.
+
+- Versión: kit **3.15.0** publicada el 2026-11-04 (MK-148 a MK-167). Núcleo: marcas en el estado vigente (`[INFERIDO]`, `[INCOMPLETO]`, `[PREVISTO]`, `[vence AAAA-MM-DD]`, MK-162) y regla del registro dividido (MK-165, RK-63). Los comandos están instalados en 3.15.0.
+- Sin publicar (MK-168, PR #182, integrada en `main`): la mudanza de carpetas recalcula los enlaces relativos que rompe y hace un barrido final (fase 7b) que la deja `INCOMPLETA`, sin permitir borrar el original, si queda algo sin resolver; orden suelta `restos_de_ruta.py` para auditar o reparar (`--registro`, `--solo`, `--reparar` con respaldo). Reparados los 124 enlaces rotos de Migración IA (sin Git; respaldo en `~/.kit-universal/respaldos/20261104-194833/restos`). Probado: 141 pruebas del módulo, `probar-mover.ps1` 11/11 en pwsh 7 y PowerShell 5.1, CI en verde. Sin observar: la ventana del instalador con una mudanza `INCOMPLETA` y la mudanza nueva sobre una carpeta real; la auditoría de la carpeta real tarda unos 3,5 minutos.
+- Conducción: Claude, desde Claude Code. Felipe es la autoridad humana. Delegación en [DK-015](../DECISIONES_KIT.md#dk-015--delegación-del-mantenimiento); decisiones DK-001 a DK-046. DK-045: los proyectos pasan de `ChatGPT` a `Proyectos IA`. DK-042: excepción para dejar notas de hallazgos en las bandejas de aportes de los proyectos de Felipe.
+- Vigente: el kit se comparte solo con personas específicas (DK-030); Git es requisito (DK-031, DK-032, DK-035); lo que queda de RK-49 es de Felipe (DK-033). Trato a Felipe: de tú.
+- Mudanza `ChatGPT` a `Proyectos IA` hecha el 2026-11-04 (C-34). Quedan dos claves viejas en `~/.claude.json`, sin permisos: no se aplicó MK-160 al archivo real porque Claude Code lo reescribe mientras corre.
+- Sin observar: la ventana de la mudanza con una persona delante y una mudanza parcial real (MK-159, MK-161); el uso de las marcas de MK-162 por una IA en un proyecto real; `CIERRE_PENDIENTE` e `CIERRE_INTERRUMPIDO` (RK-98); `cobertura recibir` y `revisar` en un uso real (RK-107); el verificador en Codex y OpenCode (RK-88); deshacer o reanudar una mudanza (RK-103).
+- Fuera del repositorio: notas de hallazgos en las bandejas de aportes de 12 proyectos; `ia-local` y `OpenCode/Informe Qbb` con cambios sin guardar a propósito; registros de mudanza en `%LOCALAPPDATA%\KitUniversal\mudanzas`.
+- Hallazgo para contrastar (sin hacer): el reconocimiento dice que Web Tu Punto de Inicio declara la 3.5.0 y C-23 anotó una adopción de la 3.10.0 `[INFERIDO]`.
+- Pedido de Felipe, 2026-11-04, para la próxima retoma `[PREVISTO]`: revisar `Horas por proyecto.cmd` (en `Desktop\Proyectos IA`; lo corre `tiempo_por_proyecto.py`) y comprobar si calcula bien; y ver si conviene una línea con el total de tokens del proyecto en `/kit-cierre` (RK-80), sin las horas.
+- Qué sigue, en orden: (1) RK-114, que aplica DK-046 (tope de la memoria a 8 KB y comprobación de lo que sale al recortar; Felipe lo decidió el 2026-11-04) y RK-115 (aviso de largo de conversación con un gancho); (2) RK-109, que «Comprobar» de la mudanza prediga los restos antes de copiar (alta); después RK-112 (sección del instalador para revisar y reparar rutas), RK-110 (aviso al retomar un proyecto movido), RK-113 (`unidad.py` falla al escribir la memoria) y RK-111 (velocidad). (3) RK-107, sobre una copia: por ejemplo `/kit-recibir` con PhoenixMultiAgentMethodology. (4) De Felipe: RK-69, cuya utilidad no le quedó clara. (5) RK-99 espera un segundo caso (Web Tu Punto de Inicio, Web Tecno o Proyecto NAS). (6) Sin prioridad: RK-103 y RK-61.
+- Lectura para retomar: este estado, el roadmap y el resumen de los casos. Las sesiones se anotan en la [bitácora](../BITACORA_SESIONES.md). Para el porqué: la [historia](../MEMORIA_HISTORIA_KIT.md), la [continuidad](../CONTINUIDAD_2026-10-13.md) y la [revisión integral](../REVISION_INTEGRAL_2026-10-13.md).
+
+## 2026-11-04 · Tope del estado vigente a 8 KB y aviso de lo que sale (MK-169)
+
+Felipe preguntó si recortar siempre el estado vigente a unos 4 KB podía perder contexto. Se comprobó que sí, en la práctica: el cierre del mismo día dejó sin lugar vigente una comprobación pendiente y una decisión. Con el costo estimado (unos 1.200 tokens más por sesión, cerca del 2,5 % de la apertura) Felipe decidió subir el tope a 8 KB (DK-046) y que el reemplazo avise de lo que sale. Se aplicó el mismo día como RK-114.
+
+Estado que dejó de ser vigente: El estado vigente debía caber en unos 4 KB y nada comprobaba qué se perdía de vista al recortarlo.
+
 ## 2026-11-04 · Mudanza: enlaces relativos y barrido final de restos (MK-168), Migración IA reparada
 
 Este apartado se reemplaza en cada cambio y no pasa de unos 4 KB. Lo fechado está en la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md), que no se reescribe.

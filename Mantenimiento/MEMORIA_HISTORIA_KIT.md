@@ -15,6 +15,8 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
+- 2026-11-04 · Versión 3.16.0: tope de 8 KB del estado vigente y mudanza sin restos (MK-168 a MK-170)
+- 2026-11-04 · Tope del estado vigente a 8 KB y aviso de lo que sale (MK-169)
 - 2026-11-04 · Mudanza: enlaces relativos y barrido final de restos (MK-168), Migración IA reparada
 - 2026-11-04 · Mudanza de carpetas: enlaces relativos y barrido final de restos (MK-168)
 - 2026-11-04 · Publicada la 3.15.0: regla del registro dividido, aviso de versiones, registro de proyectos para probar
