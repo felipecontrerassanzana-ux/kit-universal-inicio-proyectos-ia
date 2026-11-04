@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-148 — Cobertura para proyectos que nunca adoptaron el kit: lectura mandada fuera de una sección de inicio · 2026-11-03
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| En la prueba de Proyecto NAS (C-31), su `AGENTS.md`, anterior al kit, manda «Leer README.md, fuentes, comparación, propuesta, presupuesto y memoria» en una línea suelta, sin sección de inicio: la lista de lectura obligatoria solo traía `AGENTS.md`, y la memoria, que existe con otro nombre, aparecía como «NO EXISTE». | Ninguna regla del núcleo cambia; cambia la herramienta de cobertura. | La lista solo leía las secciones cuyo encabezado declara el arranque. | Si `AGENTS.md` no tiene sección de inicio, cuentan sus líneas que mandan leer («Lee…», «Leer…»), de donde salen las rutas reconocibles (en NAS, el README). Una memoria que no se ubica por código se describe como «no se ubicó por su nombre…; identifícala y lee su corte vigente», en vez de «NO EXISTE». | `04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/cobertura.py`, `pruebas/test_cobertura.py` |
+
+Probado: pruebas de las herramientas de sesión en verde, con un caso nuevo. Límite: lo nombrado sin ruta («fuentes», «comparación») no se puede exigir por código; la sesión de NAS lo leyó igual y lo declaró. Para un proyecto así, lo que corresponde es adoptar el kit.
+
 ## MK-147 — README, manual y guías al día con la lectura comprobada, el cierre seguro y la reactivación parcial · 2026-11-03
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

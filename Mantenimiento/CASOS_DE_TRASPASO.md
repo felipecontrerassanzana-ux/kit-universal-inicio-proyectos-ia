@@ -23,6 +23,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-20 | 2026-10-27 | Kit Universal, este repositorio | `/kit-redactar` | Verificación del manual: VS Code faltaba y dos documentos desfasados sobre los comandos |
 | C-21 | 2026-11-02 | Kit Universal, este repositorio | `/kit-retomar` con propuestas numeradas | Felipe respondió por número a las siete propuestas en un solo mensaje |
 | C-22 | 2026-11-02 | Phoenix_Subtitle_Workflow | `/kit-adoptar` con la 3.10.0, con medición | Adopción escrita con +86,2k tokens de contexto; RK-56 cerrada; el commit y la comprobación de la carga quedan de Felipe |
+| C-31 | 2026-11-03 | Copias de Informe Qbb y Proyecto NAS | `/kit-retomar` sin intervención en dos proyectos con módulos, uno sin línea de estado y otro sin Git | Cobertura completa y 8 de 8 en los dos; muchas discrepancias reales detectadas; un ajuste de la cobertura para proyectos sin sección de inicio (MK-148) |
 | C-30 | 2026-11-03 | Copia de limpieza-web-tecnoingenieria | `/kit-retomar` sin intervención en un proyecto de intervención sobre un sistema real | Cobertura completa (el plan de intervención incluido) y 8 de 8; sin fallos del kit; un pendiente del proyecto quedó viejo, visible solo cruzando con Web Tecno |
 | C-29 | 2026-11-03 | Copia de Web Tu Punto de Inicio | `/kit-pausar`, `/kit-retomar` en pausa, bloqueo y `/kit-reactivar` parcial, sin intervención | El ciclo completo funcionó y el bloqueo frenó una edición real; destapó tres fallos de las herramientas y del comando con registros reales (MK-146) |
 | C-28 | 2026-11-03 | Proyecto de ensayo del banco de pruebas (feria de barrio ficticia) | `/kit-iniciar` sin intervención, organización autorizada y `/kit-retomar` en sesión nueva | Lectura del kit completa y verificada, diagnóstico sin escribir, organización con nombres exactos y sin rutas del equipo; la retoma posterior completa. Destapó que la cobertura no leía enlaces con espacios (MK-145) |
@@ -469,6 +470,25 @@ Falló:
 Limitaciones de la prueba: la copia mostró 126 cambios sin guardar en Git que el original no tenía (rutas largas de la carpeta histórica que Windows no copió bien), así que no se tomó ese dato como del proyecto; y se ejecutó `sesion.py`, no el comando `/kit-retomar` completo con una sesión nueva sobre la copia.
 
 Cambios en el kit: MK-137 (marca de cierre en curso). Pendiente: decidir si `sesion.py retomar` debe listar los documentos que el comando manda leer y la sesión no abrió, para que una lectura incompleta se vea.
+
+## C-31 · Copias de Informe Qbb y Proyecto NAS · `/kit-retomar` en proyectos con módulos
+
+Contexto: a pedido de Felipe, dos proyectos que usan módulos especializados. Informe Qbb adoptó los componentes 04 y 05 sin línea de estado y tiene una memoria sin apartado «Estado vigente». Proyecto NAS no tiene Git, ni memoria con el nombre del kit, ni línea de estado. Informe Qbb guarda una carpeta `99_Credenciales_Privadas` que Git no ignora, con un archivo versionado. El escáner de secretos del kit no halló claves, tokens ni contraseñas reconocibles; la carpeta se excluyó de la copia para que la sesión de prueba no la leyera. NAS se copió con `cp`. Sonnet, sin permiso de escritura.
+
+Funcionó:
+
+- Cobertura completa en los dos, verificada aparte, y 8 de 8 preguntas de control en cada uno.
+- Informe Qbb: la sesión contó los 33 archivos de la entrega y resolvió la discrepancia con la política, que dice 25. Vio que el trabajo de cierre y entrega está sin commit (117 cambios, con 47 borrados), que los documentos de relevo tienen fecha vieja y que la fecha de cierre difiere entre documentos. No corrigió nada.
+- Proyecto NAS: la sesión informó la falta de Git, de memoria con el formato del kit y de línea de estado. Usó `05_Gobierno/MEMORIA_Y_DECISIONES.md` como memoria y lo dijo. Leyó lo que su `AGENTS.md` manda leer. Vio documentos con contenido mezclado, un README desordenado, preguntas obsoletas y precios con 31 días que su propio `AGENTS.md` manda verificar.
+
+Ajustado (MK-148): sin sección de inicio, la lista de NAS solo exigía `AGENTS.md` y mostraba la memoria como «NO EXISTE». Lo nombrado sin ruta sigue sin poder exigirse por código.
+
+Hallazgos de los proyectos, para sus ventanas:
+
+- Informe Qbb: decidir si `99_Credenciales_Privadas/REGISTRO_ACCESOS_PRIVADO.md` debe salir de Git y quedar ignorado. Guardar en Git el cierre y la entrega, hoy sin commit. Actualizar la política y el estado operativo al conteo real de 33 archivos.
+- Proyecto NAS: inicializar Git y adoptar el kit.
+
+Cambios en el kit: MK-148.
 
 ## C-30 · Copia de limpieza-web-tecnoingenieria · `/kit-retomar` en un proyecto de intervención
 
