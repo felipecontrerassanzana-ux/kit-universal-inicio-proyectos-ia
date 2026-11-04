@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-167 — publicación de la versión 3.15.0 · 2026-11-04
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| MK-163 a MK-166 estaban acumuladas en «Sin publicar» y MK-165 cambia una regla del núcleo, que según AGENTS.md pide una versión | AGENTS.md: se sube la versión cuando cambia una regla del núcleo y se publica al cerrar la unidad o la sesión, con lo acumulado en «Sin publicar» | Las cuatro unidades estaban integradas en la rama principal pero sin versión, y los documentos que citan la versión seguían en la 3.14.0 | Versión 3.15.0 (MENOR) con `unidad.py publicar`: el CHANGELOG, el README, el manual, los perfiles de aplicación y el README del módulo de migración citan la 3.15.0; los comandos instalados se actualizaron con `instalar.py` y llevan la 3.15.0 | `CHANGELOG.md`, `README.md`, `MANUAL_USUARIO.md`, `04_Recursos_Reutilizables/Adaptadores/PERFILES_DE_APLICACION.md` y el README de `03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/` |
+
+Por la indicación de Felipe del 2026-11-04 («publica e integra»). Comprobado: el comprobador de coherencia sin problemas, `instalar.py` ejecutado con la versión 3.15.0 en la copia instalada de `kit-retomar`. Las pruebas de Python se corrieron en las unidades que se publican y el flujo de GitHub corre de nuevo en la solicitud de revisión. No comprobado: que una IA siga la regla nueva del registro dividido.
+
 ## MK-166 — registro interno de los proyectos para probar los comandos · 2026-11-04
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

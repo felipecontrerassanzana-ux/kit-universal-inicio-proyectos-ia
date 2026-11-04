@@ -8,6 +8,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+## [3.15.0] - 2026-11-04
+
+Por qué MENOR: Con un registro histórico dividido, si lo encontrado no basta se abre el tramo que falta o se dice qué no se leyó (MK-165, RK-63), cambio de una regla del núcleo; con él salen la lectura comprobada en recibir y revisar (MK-163), el aviso de versiones del verificador (MK-164) y el registro de proyectos para probar (MK-166).
+
 ### Agregado
 
 - Registro interno de los proyectos para probar los comandos (MK-166) ([MK-166](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
@@ -17,6 +21,14 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 ### Cambiado
 
 - Con un registro histórico dividido, si lo encontrado no basta se abre el tramo que falta o se dice qué no se leyó, en vez de responder como si estuviera completo (MK-165, RK-63; núcleo, va en una versión MENOR) ([MK-165](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Para adoptarla
+
+Los proyectos que ya siguen el kit pueden seguir como están. Para recibir la regla nueva del registro dividido, ejecutar /kit-adoptar; para los comandos modificados, volver a ejecutar el instalador del kit (pestaña Mantenimiento, «Reinstalar los comandos») o instalar.py.
+
+### Comprobación
+
+Comprobador de coherencia y pruebas de Python de todas las carpetas, como el flujo de GitHub, en Windows y Ubuntu. No comprobado: que una IA siga la regla nueva del registro dividido ni el aviso de versiones con un proyecto real.
 
 ## [3.14.0] - 2026-11-04
 
