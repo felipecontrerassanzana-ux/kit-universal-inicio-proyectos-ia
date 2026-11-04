@@ -387,11 +387,13 @@
             </DockPanel>
             <CheckBox x:Name="ChkMoverForzar" Margin="0,0,0,8" Content="Acepto mover aunque haya proyectos con cambios sin guardar en Git (conviene guardarlos antes)"/>
             <WrapPanel Margin="0,0,0,8">
+              <Button x:Name="BtnMoverListar" Content="Elegir qué se lleva…"/>
               <Button x:Name="BtnMoverComprobar" Content="Comprobar"/>
               <Button x:Name="BtnMoverAplicar" Style="{StaticResource BotonPrincipal}" Content="Copiar y verificar"/>
               <Button x:Name="BtnMoverBorrar" Content="Borrar el original…"/>
             </WrapPanel>
-            <TextBlock x:Name="TextoEstadoMover" Foreground="{StaticResource TextoSuave}" Margin="0,0,0,8" TextWrapping="Wrap" Text="Indique las dos carpetas y pulse Comprobar. «Copiar y verificar» se habilita cuando la comprobación sale bien."/>
+            <ListBox x:Name="LstMoverElementos" Visibility="Collapsed" Height="150" Margin="0,0,0,8" Background="{StaticResource Superficie}" Foreground="{StaticResource Texto}" BorderBrush="{StaticResource Borde}" ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
+            <TextBlock x:Name="TextoEstadoMover" Foreground="{StaticResource TextoSuave}" Margin="0,0,0,8" TextWrapping="Wrap" Text="Indique las dos carpetas y pulse Comprobar. «Copiar y verificar» se habilita cuando la comprobación sale bien. Si no quiere llevar todo, pulse «Elegir qué se lleva…» y desmarque lo que se queda."/>
             <TextBlock x:Name="TextoUltimaMudanza" Foreground="{StaticResource TextoSuave}" Margin="0,0,0,8" TextWrapping="Wrap" Text=""/>
             <TextBlock FontWeight="SemiBold" Text="Resultado"/>
           </StackPanel>

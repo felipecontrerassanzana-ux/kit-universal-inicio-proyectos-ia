@@ -260,6 +260,44 @@ function Ejecutar-InstaladorComandos {
 
 $script:CarpetaMoverKit = "04_Recursos_Reutilizables\Codigo\Mover_proyecto"
 
+function Obtener-ElementosDeMudanza {
+    # Lo que hay en el primer nivel de la carpeta de origen, con su peso y su estado de Git, para elegir qué se lleva. Solo lee. Lo hace la
+    # misma herramienta de la mudanza (desde una copia en la carpeta temporal) y devuelve Codigo, Elementos y Texto (el error, si lo hubo).
+    param(
+        [Parameter(Mandatory = $true)][string]$Python,
+        [Parameter(Mandatory = $true)][string]$KitRaiz,
+        [Parameter(Mandatory = $true)][string]$Desde,
+        [string]$Hasta = ""
+    )
+    $temporal = Join-Path ([System.IO.Path]::GetTempPath()) ("KitUniversal-mover-" + [guid]::NewGuid().ToString("N"))
+    New-Item -ItemType Directory -Path $temporal -Force | Out-Null
+    Get-ChildItem -LiteralPath (Join-Path $KitRaiz $script:CarpetaMoverKit) -Filter "*.py" -File | Copy-Item -Destination $temporal
+    $argumentos = @("-I", (Join-Path $temporal "mover_carpeta.py"), $Desde.TrimEnd("\", "/"))
+    if ($Hasta) { $argumentos += $Hasta.TrimEnd("\", "/") }
+    $argumentos += "--listar-json"
+    $codificacionAnterior = $null
+    try { $codificacionAnterior = [Console]::OutputEncoding; [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch { $codificacionAnterior = $null }
+    $lineas = @()
+    $codigo = 1
+    $interprete = $Python
+    Push-Location -LiteralPath $temporal
+    try {
+        $lineas = @(Usar-StderrTolerante { & $interprete @argumentos 2>&1 | ForEach-Object { "{0}" -f $_ } })
+        $codigo = $LASTEXITCODE
+    } finally {
+        Pop-Location
+        if ($codificacionAnterior) { try { [Console]::OutputEncoding = $codificacionAnterior } catch { $null = $_ } }
+        Remove-Item -LiteralPath $temporal -Recurse -Force -ErrorAction SilentlyContinue
+    }
+    $texto = ($lineas -join "`n")
+    $elementos = @()
+    if ($codigo -eq 0) {
+        # Windows PowerShell 5.1 entrega un arreglo JSON como un solo objeto: se vuelve a enumerar.
+        try { $analizado = $texto | ConvertFrom-Json; $elementos = @($analizado | ForEach-Object { $_ }) } catch { $codigo = 1; $texto = "No se pudo leer la lista: $($_.Exception.Message)" }
+    }
+    return [PSCustomObject]@{ Codigo = $codigo; Elementos = $elementos; Texto = $texto }
+}
+
 function Ejecutar-MoverCarpeta {
     # La mudanza copia y verifica (el original no se toca hasta que se pide borrarlo). Llama a mover_carpeta.py desde una copia en la carpeta temporal, para que ni la herramienta ni este proceso usen
     # archivos del árbol que se va a mover (el kit puede estar dentro de él). Sin -Aplicar solo comprueba: simula y mira
@@ -272,7 +310,8 @@ function Ejecutar-MoverCarpeta {
         [bool]$Aplicar = $false,
         [bool]$Forzar = $false,
         [string]$Registro = "",
-        [string]$BorrarOriginal = ""
+        [string]$BorrarOriginal = "",
+        [string[]]$Solo = @()
     )
     $herramienta = Join-Path $KitRaiz $script:CarpetaMoverKit
     $temporal = Join-Path ([System.IO.Path]::GetTempPath()) ("KitUniversal-mover-" + [guid]::NewGuid().ToString("N"))
@@ -289,6 +328,8 @@ function Ejecutar-MoverCarpeta {
         if ($Aplicar) { $argumentos += "--aplicar" } else { $argumentos += "--comprobar-uso" }
         if ($Forzar) { $argumentos += "--forzar" }
         if ($Registro) { $argumentos += @("--registro", $Registro.TrimEnd("\", "/")) }
+        # Al final: --solo toma todos los nombres que siguen.
+        if (@($Solo).Count -gt 0) { $argumentos += "--solo"; $argumentos += @($Solo) }
     }
     # Como con instalar.py: la herramienta escribe en UTF-8 y PowerShell 5.1 lee con la página de códigos de la consola.
     $codificacionAnterior = $null

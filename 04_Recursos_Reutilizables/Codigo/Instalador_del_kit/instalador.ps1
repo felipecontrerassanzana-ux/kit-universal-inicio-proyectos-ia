@@ -52,7 +52,7 @@ $controlesEsperados = @(
     "BtnInstalar", "BtnDiagnosticar", "ListaPasos", "BtnDetener", "TextoConsola", "TextoResumen", "BtnGuardarResumen",
     "ListaGuias", "VisorGuia", "TextoGuiaActual", "BtnAbrirGuia", "TxtBuscarGuia", "BtnBuscarGuia", "TextoResultados", "ListaResultados", "TextoAcuerdos", "TextoAvisos", "TextoAvisoMant", "BtnVersiones", "BtnReinstalar", "BtnRetirar", "BtnDesinstalar",
     "BtnVerCambios", "BtnActualizarKit", "BtnExportar", "BtnCarpetaKit", "BtnCarpetaComandos", "BtnCarpetaRegistros", "TextoRegistro", "TextoSalidaMant",
-    "TabMover", "TxtMoverDesde", "BtnMoverDesde", "TxtMoverHasta", "BtnMoverHasta", "ChkMoverForzar", "BtnMoverComprobar", "BtnMoverAplicar", "BtnMoverBorrar", "TextoUltimaMudanza", "TextoEstadoMover", "TextoSalidaMover",
+    "TabMover", "TxtMoverDesde", "BtnMoverDesde", "TxtMoverHasta", "BtnMoverHasta", "ChkMoverForzar", "BtnMoverListar", "LstMoverElementos", "BtnMoverComprobar", "BtnMoverAplicar", "BtnMoverBorrar", "TextoUltimaMudanza", "TextoEstadoMover", "TextoSalidaMover",
     "ChkInstClaude", "ChkInstCodex", "ChkInstVscode", "TextoManual", "ChkAccesos", "TxtRaices", "TxtExcluir",
     "TextoAppClaude", "TextoAppCodex", "TextoAppOpencode", "TextoPython", "ChkPython", "TextoGit", "ChkGit", "ChkQuotepath", "TextoVscode", "TextoBloqueo",
     "PanelEquipo", "ExpAvisos", "EstadoClaude", "EstadoCodex", "EstadoOpencode", "ComandosEstadoClaude", "ComandosEstadoCodex", "ComandosEstadoOpencode",
@@ -148,8 +148,37 @@ function Buscar-UltimaMudanza {
     }
 }
 
+function Obtener-SeleccionMover {
+    # Qué se lleva: "*" si todo (la lista no se mostró o todo está marcado); si no, los nombres marcados separados por «|», o "" si no hay ninguno.
+    if ($c.LstMoverElementos.Visibility -ne "Visible" -or $c.LstMoverElementos.Items.Count -eq 0) { return "*" }
+    $marcados = @($c.LstMoverElementos.Items | Where-Object { $_.IsChecked -eq $true } | ForEach-Object { [string]$_.Tag })
+    if ($marcados.Count -eq $c.LstMoverElementos.Items.Count) { return "*" }
+    return ($marcados -join "|")
+}
+
+function Limpiar-ListaMover {
+    $c.LstMoverElementos.Items.Clear()
+    $c.LstMoverElementos.Visibility = "Collapsed"
+}
+
+function Llenar-ListaMover {
+    param([object[]]$Elementos)
+    $c.LstMoverElementos.Items.Clear()
+    foreach ($e in $Elementos) {
+        $peso = if ([double]$e.bytes -ge 1GB) { "{0:N2} GB" -f ([double]$e.bytes / 1GB) } elseif ([double]$e.bytes -ge 1MB) { "{0:N0} MB" -f ([double]$e.bytes / 1MB) } else { "{0:N0} KB" -f ([double]$e.bytes / 1KB) }
+        $casilla = New-Object System.Windows.Controls.CheckBox
+        $casilla.Content = ("{0}   ·   {1}   ·   {2}{3}" -f $e.nombre, $peso, $e.git, $(if ($e.choca) { "   ·   YA EXISTE en el destino: no se sobrescribe" } else { "" }))
+        $casilla.Tag = [string]$e.nombre
+        $casilla.IsChecked = $true
+        $casilla.Foreground = Obtener-Pincel "#E6E6E6"
+        $casilla.Add_Click({ Actualizar-Controles })
+        [void]$c.LstMoverElementos.Items.Add($casilla)
+    }
+    $c.LstMoverElementos.Visibility = "Visible"
+}
+
 function Obtener-FirmaMudanza {
-    return ("{0}|{1}|{2}" -f $c.TxtMoverDesde.Text.Trim(), $c.TxtMoverHasta.Text.Trim(), ($c.ChkMoverForzar.IsChecked -eq $true))
+    return ("{0}|{1}|{2}|{3}" -f $c.TxtMoverDesde.Text.Trim(), $c.TxtMoverHasta.Text.Trim(), ($c.ChkMoverForzar.IsChecked -eq $true), (Obtener-SeleccionMover))
 }
 
 function Probar-MudanzaComprobada {
@@ -166,10 +195,12 @@ function Actualizar-Controles {
     foreach ($boton in @($c.BtnVersiones, $c.BtnReinstalar, $c.BtnRetirar, $c.BtnDesinstalar)) { $boton.IsEnabled = (-not $enCurso) -and $hayApps }
     foreach ($boton in @($c.BtnVerCambios, $c.BtnActualizarKit, $c.BtnExportar)) { $boton.IsEnabled = -not $enCurso }
     $hayCarpetas = ($c.TxtMoverDesde.Text.Trim().Length -gt 0) -and ($c.TxtMoverHasta.Text.Trim().Length -gt 0)
-    $c.BtnMoverComprobar.IsEnabled = (-not $enCurso) -and $hayCarpetas
-    $c.BtnMoverAplicar.IsEnabled = (-not $enCurso) -and $hayCarpetas -and (Probar-MudanzaComprobada)
+    $haySeleccion = (Obtener-SeleccionMover) -ne ""
+    $c.BtnMoverListar.IsEnabled = (-not $enCurso) -and ($c.TxtMoverDesde.Text.Trim().Length -gt 0)
+    $c.BtnMoverComprobar.IsEnabled = (-not $enCurso) -and $hayCarpetas -and $haySeleccion
+    $c.BtnMoverAplicar.IsEnabled = (-not $enCurso) -and $hayCarpetas -and $haySeleccion -and (Probar-MudanzaComprobada)
     $c.BtnMoverBorrar.IsEnabled = (-not $enCurso) -and ($null -ne $script:ultimaMudanza)
-    foreach ($control in @($c.TxtMoverDesde, $c.TxtMoverHasta, $c.BtnMoverDesde, $c.BtnMoverHasta, $c.ChkMoverForzar)) { $control.IsEnabled = -not $enCurso }
+    foreach ($control in @($c.TxtMoverDesde, $c.TxtMoverHasta, $c.BtnMoverDesde, $c.BtnMoverHasta, $c.ChkMoverForzar, $c.LstMoverElementos)) { $control.IsEnabled = -not $enCurso }
     foreach ($casilla in $casillas.Values) { $casilla.IsEnabled = -not $enCurso }
     $c.CmbServicio.IsEnabled = -not $enCurso
     $c.ChkAcepto.IsEnabled = -not $enCurso
@@ -462,7 +493,9 @@ function Terminar-Mudanza {
 
 function Iniciar-Mudanza {
     param([bool]$Aplicar)
-    $plan = Nuevo-PlanMantenimiento -Accion $(if ($Aplicar) { "mover-aplicar" } else { "mover-comprobar" }) -CarpetaPasos (Join-Path $aqui "pasos") -KitRaiz $kit -CarpetaDatos $CarpetaDatos -MoverDesde $c.TxtMoverDesde.Text.Trim() -MoverHasta $c.TxtMoverHasta.Text.Trim() -Forzar ($c.ChkMoverForzar.IsChecked -eq $true)
+    $seleccion = Obtener-SeleccionMover
+    $solo = if ($seleccion -eq "*") { "" } else { $seleccion }
+    $plan = Nuevo-PlanMantenimiento -Accion $(if ($Aplicar) { "mover-aplicar" } else { "mover-comprobar" }) -CarpetaPasos (Join-Path $aqui "pasos") -KitRaiz $kit -CarpetaDatos $CarpetaDatos -MoverDesde $c.TxtMoverDesde.Text.Trim() -MoverHasta $c.TxtMoverHasta.Text.Trim() -MoverSolo $solo -Forzar ($c.ChkMoverForzar.IsChecked -eq $true)
     $carpeta = Join-Path $CarpetaDatos ("ejecuciones\{0}-{1}" -f (Get-Date -Format "yyyyMMdd-HHmmss"), $(if ($Aplicar) { "mover" } else { "mover-comprobar" }))
     $firma = Obtener-FirmaMudanza
     $c.TextoSalidaMover.Text = ""
@@ -535,12 +568,24 @@ $c.BtnDesinstalar.Add_Click({
 })
 $c.BtnMoverDesde.Add_Click({ $r = Elegir-Carpeta "Carpeta cuyo contenido se mueve" $c.TxtMoverDesde.Text; if ($r) { $c.TxtMoverDesde.Text = $r } })
 $c.BtnMoverHasta.Add_Click({ $r = Elegir-Carpeta "Carpeta de destino" $c.TxtMoverHasta.Text; if ($r) { $c.TxtMoverHasta.Text = $r } })
-foreach ($campo in @($c.TxtMoverDesde, $c.TxtMoverHasta)) { $campo.Add_TextChanged({ Actualizar-Controles }) }
+# Si cambian las carpetas, la lista de lo que se lleva ya no corresponde: se vuelve a pedir.
+foreach ($campo in @($c.TxtMoverDesde, $c.TxtMoverHasta)) { $campo.Add_TextChanged({ Limpiar-ListaMover; Actualizar-Controles }) }
+$c.BtnMoverListar.Add_Click({
+    $python = Obtener-RutaPython
+    if (-not $python) { $c.TextoEstadoMover.Text = "No hay un Python para leer la carpeta. Instálelo desde Inicio."; return }
+    $c.TextoEstadoMover.Text = "Leyendo la carpeta…"
+    $lectura = Obtener-ElementosDeMudanza -Python $python -KitRaiz $kit -Desde $c.TxtMoverDesde.Text.Trim() -Hasta $c.TxtMoverHasta.Text.Trim()
+    if ($lectura.Codigo -ne 0) { Limpiar-ListaMover; $c.TextoEstadoMover.Text = "No se pudo leer la carpeta: $($lectura.Texto)"; Actualizar-Controles; return }
+    Llenar-ListaMover -Elementos $lectura.Elementos
+    $c.TextoEstadoMover.Text = "{0} elementos, todos marcados. Desmarque lo que NO quiera llevar (se queda donde está y sus referencias a lo que se va se corrigen) y pulse Comprobar." -f $lectura.Elementos.Count
+    Actualizar-Controles
+})
 $c.ChkMoverForzar.Add_Click({ Actualizar-Controles })
 $c.BtnMoverComprobar.Add_Click({ Iniciar-Mudanza -Aplicar $false })
 $c.BtnMoverAplicar.Add_Click({
     if (-not (Probar-MudanzaComprobada)) { $c.TextoEstadoMover.Text = "Las carpetas cambiaron desde la comprobación: vuelva a pulsar Comprobar."; Actualizar-Controles; return }
-    if (Confirmar-Accion ("Se copiará todo lo que hay en`r`n{0}`r`na`r`n{1}`r`nse comprobará la copia archivo por archivo y se reescribirán las rutas de las copias, el registro del kit, la memoria de Claude Code y los comandos instalados. El original no se toca.`r`n`r`n¿Continuar?" -f $c.TxtMoverDesde.Text.Trim(), $c.TxtMoverHasta.Text.Trim())) { Iniciar-Mudanza -Aplicar $true }
+    $queSeLleva = if ((Obtener-SeleccionMover) -eq "*") { "todo lo que hay" } else { "SOLO estos elementos (el resto se queda: " + ((Obtener-SeleccionMover) -replace "\|", ", ") + ")" }
+    if (Confirmar-Accion ("Se copiará {2} en`r`n{0}`r`na`r`n{1}`r`nse comprobará la copia archivo por archivo y se reescribirán las rutas de las copias, el registro del kit, la memoria de Claude Code y los comandos instalados. El original no se toca.`r`n`r`n¿Continuar?" -f $c.TxtMoverDesde.Text.Trim(), $c.TxtMoverHasta.Text.Trim(), $queSeLleva)) { Iniciar-Mudanza -Aplicar $true }
 })
 $c.BtnMoverBorrar.Add_Click({
     if (-not $script:ultimaMudanza) { Buscar-UltimaMudanza; Actualizar-Controles; return }
@@ -731,6 +776,23 @@ $ventana.Dispatcher.Add_UnhandledException({
 
 if ($SoloCargar) {
     Write-Host "Ventana cargada: $($c.Count) controles y $(@($guias).Count) guías."
+    # La lista de lo que se lleva en la mudanza: todo marcado = "*"; desmarcar uno deja los nombres marcados; ninguno = ""; sin lista = "*".
+    $elementosDePrueba = @(
+        [PSCustomObject]@{ nombre = "Kit"; bytes = 2048; git = "al día"; choca = $false },
+        [PSCustomObject]@{ nombre = "Proyecto A"; bytes = 5MB; git = "sin Git"; choca = $false },
+        [PSCustomObject]@{ nombre = "Proyecto B"; bytes = 2GB; git = "cambios sin guardar"; choca = $true })
+    $seleccionA = Obtener-SeleccionMover
+    Llenar-ListaMover -Elementos $elementosDePrueba
+    $seleccionB = Obtener-SeleccionMover
+    $c.LstMoverElementos.Items[1].IsChecked = $false
+    $seleccionC = Obtener-SeleccionMover
+    foreach ($casilla in $c.LstMoverElementos.Items) { $casilla.IsChecked = $false }
+    $seleccionD = Obtener-SeleccionMover
+    $firmaD = Obtener-FirmaMudanza
+    Limpiar-ListaMover
+    $seleccionE = Obtener-SeleccionMover
+    if (($seleccionA, $seleccionB, $seleccionC, $seleccionD, $seleccionE) -join "~" -eq "*~*~Kit|Proyecto B~~*" -and $firmaD.EndsWith("|")) { Write-Host "Selección de la mudanza: correcta." }
+    else { Write-Host ("Selección de la mudanza: INCORRECTA ({0})." -f (($seleccionA, $seleccionB, $seleccionC, $seleccionD, $seleccionE) -join " ~ ")); exit 1 }
     exit 0
 }
 $null = $ventana.ShowDialog()

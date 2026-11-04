@@ -15,9 +15,10 @@
 
 .NOTAS
   -Forzar acepta mudar aunque haya proyectos con cambios sin guardar en Git. -Python indica un Python; sin él se busca uno.
+  -Solo lleva solo los elementos nombrados (separados por «|») del primer nivel de Desde; los demás se quedan donde están.
 #>
 [CmdletBinding()]
-param([string]$KitRaiz = "", [string]$Desde = "", [string]$Hasta = "", [switch]$Aplicar, [switch]$Forzar, [string]$Registro = "", [string]$BorrarOriginal = "", [string]$Python = "")
+param([string]$KitRaiz = "", [string]$Desde = "", [string]$Hasta = "", [switch]$Aplicar, [switch]$Forzar, [string]$Registro = "", [string]$BorrarOriginal = "", [string]$Python = "", [string]$Solo = "")
 $ErrorActionPreference = "Stop"
 . (Join-Path $PSScriptRoot "..\modulos\comun.ps1")
 . (Join-Path $PSScriptRoot "..\modulos\deteccion.ps1")
@@ -46,8 +47,9 @@ $Python = Obtener-RutaPython -Indicada $Python
 if (-not $Python) { Write-Host "ERROR: no hay un Python 3.9 o posterior que responda. Instálelo con el paso 02."; Terminar-Paso 1 "falta Python" }
 
 if ($BorrarOriginal) { Write-Host ("{0} del original de la mudanza registrada en {1}." -f $(if ($Aplicar) { "Borrado" } else { "Comprobación previa al borrado" }), $BorrarOriginal) }
-else { Write-Host ("{0}: de {1} a {2}." -f $(if ($Aplicar) { "Mudanza" } else { "Comprobación" }), $Desde, $Hasta) }
-$codigo = Ejecutar-MoverCarpeta -Python $Python -KitRaiz $KitRaiz -Desde $Desde -Hasta $Hasta -Aplicar ([bool]$Aplicar) -Forzar ([bool]$Forzar) -Registro $Registro -BorrarOriginal $BorrarOriginal
+else { Write-Host ("{0}: de {1} a {2}{3}." -f $(if ($Aplicar) { "Mudanza" } else { "Comprobación" }), $Desde, $Hasta, $(if ($Solo) { ", solo: " + ($Solo -replace "\|", ", ") } else { "" })) }
+$elegidos = @($Solo -split "\|" | Where-Object { $_ })
+$codigo = Ejecutar-MoverCarpeta -Python $Python -KitRaiz $KitRaiz -Desde $Desde -Hasta $Hasta -Aplicar ([bool]$Aplicar) -Forzar ([bool]$Forzar) -Registro $Registro -BorrarOriginal $BorrarOriginal -Solo $elegidos
 if ($codigo -ne 0) {
     Write-Host "La herramienta terminó con código $codigo."
     Terminar-Paso $codigo "la herramienta no pudo terminar"

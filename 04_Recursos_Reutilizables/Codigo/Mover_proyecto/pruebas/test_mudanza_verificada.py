@@ -356,6 +356,125 @@ class PruebasUsoAlCopiar(BaseCopia):
         self.assertTrue(self.resultado()["original_borrado"])
 
 
+class PruebasSeleccion(BaseCopia):
+    """RK-105: llevar solo algunos elementos de la carpeta; los demás se quedan y sus referencias a lo que se fue se reescriben."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        # B se queda y menciona al Kit (que se va) y a sí mismo (que no); A se va y menciona a B (que se queda)
+        (self.b / "notas.md").write_text(f"Kit: {self.kit}\nYo: {self.b}\n", encoding="utf-8", newline="")
+        (self.a / "AGENTS.md").write_text(f"Ruta: {self.a}\nKit: {self.kit}\nOtro: {self.b}\n", encoding="utf-8", newline="")
+        for orden in (["add", "-A"], ["commit", "-q", "-m", "refs"]):
+            subprocess.run(["git", "-C", str(self.a), "-c", "user.name=t", "-c", "user.email=t@t", *orden], check=True, capture_output=True)
+        self.hermano = self.home / ".claude" / "projects" / (mc.codificar_claude(str(self.a)) + "-2")  # «Proyecto A 2» se codifica casi igual
+        self.hermano.mkdir(parents=True)
+        (self.hermano / "x.jsonl").write_text("otro proyecto\n", encoding="utf-8")
+
+    def solo(self, *nombres: str, **opciones):
+        return self.correr(aplicar=True, modo="copiar", solo=list(nombres), **opciones)
+
+    def test_copia_solo_lo_elegido_y_reescribe_por_elemento(self) -> None:
+        informe, codigo = self.solo("Kit", "Proyecto A")
+        self.assertEqual(codigo, 0, informe)
+        self.assertTrue((self.raiz / "Kit").is_dir() and (self.raiz / "Proyecto A").is_dir())
+        self.assertFalse((self.raiz / "Proyecto B").exists(), "lo que no se eligió no se copia")
+        nuevo_kit = str(self.raiz / "Kit")
+        # lo copiado: lo que se fue se reescribe; la referencia a lo que se queda sigue donde está
+        self.assertEqual((self.raiz / "Proyecto A" / "AGENTS.md").read_text(encoding="utf-8"),
+                         f"Ruta: {self.raiz / 'Proyecto A'}\nKit: {nuevo_kit}\nOtro: {self.b}\n")
+        # lo que se queda: se reescribe en su sitio solo lo que apunta a lo que se fue, con respaldo
+        self.assertEqual((self.b / "notas.md").read_text(encoding="utf-8"), f"Kit: {nuevo_kit}\nYo: {self.b}\n")
+        self.assertTrue((self.ultimo_registro() / "vecinos-antes" / "Proyecto B" / "notas.md").is_file())
+        self.assertIn("Proyecto B: 1 apariciones", "\n".join(informe))
+        self.assertEqual((self.home / ".kit-universal" / "ruta.txt").read_text(encoding="utf-8").strip(), nuevo_kit.replace("\\", "/"))
+        registro = json.loads((self.home / ".kit-universal" / "proyectos.json").read_text(encoding="utf-8"))
+        self.assertEqual(registro["proyectos"]["abc"]["rutas"], [str(self.raiz / "Proyecto A")])
+        self.assertEqual(self.vecino.joinpath("AGENTS.md").read_text(encoding="utf-8"), f"Usa el kit en {nuevo_kit}\n")
+
+    def test_el_historial_de_claude_es_solo_el_del_elemento_y_no_el_de_un_nombre_parecido(self) -> None:
+        self.solo("Proyecto A")
+        nueva = self.home / ".claude" / "projects" / mc.codificar_claude(str(self.raiz / "Proyecto A"))
+        self.assertTrue((nueva / "memory" / "feedback.md").is_file())
+        self.assertFalse((self.home / ".claude" / "projects" / (mc.codificar_claude(str(self.raiz / "Proyecto A")) + "-2")).exists(),
+                         "el historial de «Proyecto A 2» no era de lo que se movió")
+        self.assertEqual(len(self.resultado()["claude"]), 1)
+
+    def test_borrar_el_original_borra_solo_lo_copiado_y_deja_la_carpeta_con_lo_que_se_queda(self) -> None:
+        informe, codigo = self.solo("Kit", "Proyecto A")
+        self.assertEqual(codigo, 0, informe)
+        informe, codigo = mv.borrar_original(self.ultimo_registro(), aplicar=True)
+        self.assertEqual(codigo, 0, informe)
+        self.assertFalse((self.contenedora / "Kit").exists() or (self.contenedora / "Proyecto A").exists())
+        self.assertTrue((self.b / "notas.md").is_file(), "lo que se queda no se toca")
+        self.assertTrue(self.contenedora.is_dir(), "la carpeta de origen sigue: no quedó vacía")
+        self.assertIn("ORIGINAL BORRADO", "\n".join(informe))
+
+    def test_el_destino_se_crea_si_no_existe_y_la_carpeta_de_origen_en_uso_no_importa(self) -> None:
+        nuevo = self.raiz / "Seleccion"
+        informe, codigo = self.correr(despues=str(nuevo), aplicar=True, modo="copiar", solo=["Proyecto B"])
+        self.assertEqual(codigo, 0, informe)
+        self.assertTrue((nuevo / "Proyecto B" / "notas.md").is_file())
+        self.assertTrue((self.b / "notas.md").is_file())
+
+    def test_mover_solo_lo_elegido_deja_lo_demas_y_no_quita_la_carpeta(self) -> None:
+        informe, codigo = self.correr(aplicar=True, modo="mover", solo=["Kit"])
+        self.assertEqual(codigo, 0, informe)
+        self.assertTrue((self.raiz / "Kit").is_dir())
+        self.assertFalse((self.contenedora / "Kit").exists())
+        self.assertTrue((self.a / "AGENTS.md").is_file() and (self.b / "notas.md").is_file())
+        self.assertIn(str(self.raiz / "Kit"), (self.a / "AGENTS.md").read_text(encoding="utf-8"))
+        self.assertEqual(self.reinstalaciones, [str(self.raiz / "Kit").replace("\\", "/")])
+
+    def test_un_nombre_que_no_existe_o_que_ya_esta_en_el_destino_se_rechaza_sin_tocar_nada(self) -> None:
+        with self.assertRaises(mc.ErrorDeUso) as e:
+            self.solo("Kit", "NoExiste")
+        self.assertIn("NoExiste", str(e.exception))
+        (self.raiz / "Kit").mkdir()
+        with self.assertRaises(mc.ErrorDeUso) as e:
+            self.solo("Kit")
+        self.assertIn("ya existen en el destino", str(e.exception))
+        self.assertTrue((self.contenedora / "Kit").is_dir())
+        self.assertFalse((self.base / "registros").exists())
+
+    def test_la_simulacion_dice_que_se_lleva_y_que_se_queda_y_no_escribe(self) -> None:
+        informe, _ = self.correr(modo="copiar", comprobar_uso=True, solo=["Proyecto A"])
+        texto = "\n".join(informe)
+        self.assertIn("Solo estos elementos: Proyecto A. Se quedan en el origen, como vecinos: Kit, Proyecto B.", texto)
+        self.assertEqual(informe[-1], "LISTO_PARA_MOVER: SI")
+        self.assertFalse((self.raiz / "Proyecto A").exists())
+
+    def test_los_cmd_del_escritorio_siguen_la_ruta_del_kit_pero_la_carpeta_de_origen_sigue_siendo_raiz_y_exclusion(self) -> None:
+        escritorio = self.home / "Desktop" / "Proyectos IA"
+        escritorio.mkdir(parents=True)
+        (escritorio / "Actualizar accesos.cmd").write_text(
+            f"x -Raices '{self.contenedora}','{self.raiz}' -Destino '.' -Excluir 'ChatGPT','Claude'\n", encoding="utf-8", newline="")
+        self.solo("Kit")
+        texto = (escritorio / "Actualizar accesos.cmd").read_text(encoding="utf-8")
+        self.assertIn(f"-Raices '{self.contenedora}','{self.raiz}'", texto)  # la carpeta de origen sigue existiendo
+        self.assertIn("-Excluir 'ChatGPT','Claude'", texto)
+
+    def test_listar_dice_nombre_peso_estado_de_git_y_choques(self) -> None:
+        (self.contenedora / "suelto.txt").write_text("hola\n", encoding="utf-8")
+        (self.a / "pendiente.md").write_text("sin guardar\n", encoding="utf-8")
+        (self.raiz / "Kit").mkdir()
+        elementos = {e["nombre"]: e for e in mc.listar_elementos(self.contenedora, self.raiz)}
+        self.assertEqual(sorted(elementos), ["Kit", "Proyecto A", "Proyecto B", "suelto.txt"])
+        self.assertEqual(elementos["Proyecto A"]["git"], "cambios sin guardar")
+        self.assertEqual(elementos["Kit"]["git"], "al día")
+        self.assertEqual(elementos["Proyecto B"]["git"], "sin Git")
+        self.assertEqual((elementos["suelto.txt"]["tipo"], elementos["suelto.txt"]["git"]), ("archivo", "archivo"))
+        self.assertTrue(elementos["Kit"]["choca"] and not elementos["Proyecto B"]["choca"])
+        self.assertGreater(elementos["Proyecto A"]["bytes"], 0)
+
+    def test_la_orden_lista_en_json(self) -> None:
+        import io
+        from contextlib import redirect_stdout
+        salida = io.StringIO()
+        with redirect_stdout(salida):
+            self.assertEqual(mc.main([str(self.contenedora), "--listar-json"]), 0)
+        self.assertEqual([e["nombre"] for e in json.loads(salida.getvalue())], ["Kit", "Proyecto A", "Proyecto B"])
+
+
 class PruebasArchivosDeClaudeDelEquipo(BaseCopia):
     def escribir_claude_json(self, claves: list[str], extra: dict | None = None) -> Path:
         datos = {"numStartups": 3, "projects": {c: {"allowedTools": [], "hasTrustDialogAccepted": True} for c in claves}}
