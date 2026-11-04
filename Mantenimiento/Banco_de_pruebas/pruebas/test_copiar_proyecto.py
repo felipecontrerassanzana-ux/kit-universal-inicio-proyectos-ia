@@ -96,6 +96,12 @@ class PruebasCopiar(Base):
         self.assertIn("99_Credenciales_Privadas", salida)
         self.assertTrue((self.origen / "99_Credenciales_Privadas" / "accesos.txt").is_file())  # el original, intacto
 
+    def test_el_resumen_de_lo_quitado_se_acorta_si_son_muchos(self) -> None:
+        self.assertEqual(cp.resumen_de_quitados([]), "nada")
+        self.assertEqual(cp.resumen_de_quitados(["a", "b"]), "a, b")
+        largo = cp.resumen_de_quitados([f"x{i}" for i in range(8)])
+        self.assertTrue(largo.startswith("x0, x1, x2, x3, x4 (+3 más"))
+
     def test_excluir_quita_rutas_a_pedido(self) -> None:
         self.proyecto_con_cambios()
         self.copiar(["Documentos"])

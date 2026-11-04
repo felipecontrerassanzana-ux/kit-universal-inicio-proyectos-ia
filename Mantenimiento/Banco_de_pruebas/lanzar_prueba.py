@@ -4,12 +4,12 @@ Es una herramienta del mantenimiento (DK-037, DK-039). Solo corre sobre una carp
 no se prueba en el original. Uso, desde la raíz del repositorio del kit:
 
     python -I Mantenimiento/Banco_de_pruebas/lanzar_prueba.py COPIA --comando kit-retomar
-        [--modelo claude-sonnet-5-5] [--preguntas PREGUNTAS.json] [--permitir-escritura]
+        [--argumentos TEXTO] [--modelo claude-sonnet-5-5] [--preguntas PREGUNTAS.json] [--permitir-escritura]
         [--max-turnos 80] [--presupuesto 3]
 
-1. Ejecuta `claude -p "/COMANDO"` dentro de la copia, con permisos de solo lectura (Read, Grep, Glob, Bash y
-   PowerShell permitidos; Edit, Write y NotebookEdit negados) y sin entrada. Con `--permitir-escritura` no niega
-   Edit ni Write, para probar comandos que escriben (adoptar, cierre, pausar).
+1. Ejecuta `claude -p "/COMANDO ARGUMENTOS"` dentro de la copia, con permisos de solo lectura (Read, Grep, Glob, Bash y
+   PowerShell permitidos; Edit, Write y NotebookEdit negados) y sin entrada. Con `--permitir-escritura` permite
+   Edit y Write, para probar comandos que escriben (adoptar, cierre, pausar).
 2. Si el comando tiene lectura comprobada (retomar, adoptar, iniciar), ejecuta `sesion.py cobertura` sobre el
    registro de esa sesión, que Claude Code guarda en `~/.claude/projects/`.
 3. Con `--preguntas`, retoma la misma sesión sin herramientas y le hace las preguntas de control; califica cada
@@ -44,6 +44,7 @@ SESION_PY = RAIZ_DEL_KIT / "04_Recursos_Reutilizables" / "Codigo" / "Herramienta
 REGISTROS_DE_CLAUDE = copiar_proyecto.REGISTROS_DE_CLAUDE
 CON_LECTURA_COMPROBADA = ("retomar", "adoptar", "iniciar")
 PERMITIDAS = "Read,Grep,Glob,Bash,PowerShell"
+PERMITIDAS_CON_ESCRITURA = PERMITIDAS + ",Edit,Write"  # en dontAsk, lo que no está permitido se niega
 NEGADAS_DE_ESCRITURA = "Edit,Write,NotebookEdit"
 NEGADAS_TODAS = "Read,Grep,Glob,Bash,PowerShell,Edit,Write,NotebookEdit"
 MODELO_POR_DEFECTO = "claude-sonnet-5-5"
@@ -58,9 +59,10 @@ def normal(texto: str) -> str:
     return re.sub(r"\s+", " ", sin_tildes.lower())
 
 
-def orden_de_lectura(claude: list[str], comando: str, modelo: str, escribe: bool, max_turnos: int, presupuesto: float) -> list[str]:
-    return [*claude, "-p", f"/{comando}", "--model", modelo, "--permission-mode", "dontAsk",
-            "--allowedTools", PERMITIDAS, *([] if escribe else ["--disallowedTools", NEGADAS_DE_ESCRITURA]),
+def orden_de_lectura(claude: list[str], comando: str, modelo: str, escribe: bool, max_turnos: int, presupuesto: float,
+                     argumentos: str = "") -> list[str]:
+    return [*claude, "-p", f"/{comando} {argumentos}".strip(), "--model", modelo, "--permission-mode", "dontAsk",
+            "--allowedTools", PERMITIDAS_CON_ESCRITURA if escribe else PERMITIDAS, *([] if escribe else ["--disallowedTools", NEGADAS_DE_ESCRITURA]),
             "--max-turns", str(max_turnos), "--max-budget-usd", str(presupuesto), "--output-format", "json"]
 
 
@@ -142,15 +144,16 @@ def cargar_preguntas(archivo: Path) -> list[dict]:
 
 
 def lanzar(copia: Path, comando: str, modelo: str, preguntas: list[dict] | None, escribe: bool, max_turnos: int,
-           presupuesto: float, claude: list[str] | None = None, registros: Path = REGISTROS_DE_CLAUDE) -> tuple[list[str], bool]:
+           presupuesto: float, claude: list[str] | None = None, registros: Path = REGISTROS_DE_CLAUDE,
+           argumentos: str = "") -> tuple[list[str], bool]:
     copia = copia.resolve()
     if not copiar_proyecto.auxiliar(copia, ".copia.json").is_file():
         raise ErrorDeUso(f"{copia} no es una copia hecha con copiar_proyecto.py: las pruebas no se hacen en el original (DK-037)")
     claude = claude or [shutil.which("claude") or "claude"]
-    lectura = ejecutar(orden_de_lectura(claude, comando, modelo, escribe, max_turnos, presupuesto), copia)
+    lectura = ejecutar(orden_de_lectura(claude, comando, modelo, escribe, max_turnos, presupuesto, argumentos), copia)
     sesion = lectura["session_id"]
     costo = float(lectura.get("total_cost_usd") or 0)
-    informe = {"comando": comando, "modelo": modelo, "sesion": sesion, "turnos": lectura.get("num_turns"),
+    informe = {"comando": comando, "argumentos": argumentos, "modelo": modelo, "sesion": sesion, "turnos": lectura.get("num_turns"),
                "costo_lectura_usd": costo, "escribe": escribe, "error": bool(lectura.get("is_error"))}
     salida, correcta = [], not lectura.get("is_error")
     registro = ubicar_registro(sesion, registros)
@@ -189,16 +192,17 @@ def main(argv: list[str] | None = None) -> int:
     analizador = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     analizador.add_argument("copia", type=Path)
     analizador.add_argument("--comando", required=True, help="nombre del comando del kit, por ejemplo kit-retomar")
+    analizador.add_argument("--argumentos", default="", help="texto que sigue al comando, como en /kit-informe DESTINATARIO Y PROPÓSITO")
     analizador.add_argument("--modelo", default=MODELO_POR_DEFECTO)
     analizador.add_argument("--preguntas", type=Path, help="archivo JSON con las preguntas de control y su clave")
-    analizador.add_argument("--permitir-escritura", action="store_true", help="no negar Edit ni Write")
+    analizador.add_argument("--permitir-escritura", action="store_true", help="permitir Edit y Write (para comandos que escriben)")
     analizador.add_argument("--max-turnos", type=int, default=80)
     analizador.add_argument("--presupuesto", type=float, default=3.0, help="tope en dólares por llamada")
     args = analizador.parse_args(argv)
     try:
         preguntas = cargar_preguntas(args.preguntas) if args.preguntas else None
         lineas, correcta = lanzar(args.copia, args.comando.lstrip("/"), args.modelo, preguntas, args.permitir_escritura,
-                                  args.max_turnos, args.presupuesto)
+                                  args.max_turnos, args.presupuesto, argumentos=args.argumentos)
     except (ErrorDeUso, copiar_proyecto.ErrorDeUso) as error:
         print(f"No se pudo: {error}", file=sys.stderr)
         return 2
