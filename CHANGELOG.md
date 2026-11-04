@@ -10,8 +10,13 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Agregado
 
-- El verificador de proyecto avisa si un documento de la raíz declara una versión distinta de la del estado vigente de la memoria (MK-164, RK-94 en parte) ([MK-164](Mantenimiento/REGISTRO_MEJORAS_KIT.md)) ([MK-164](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- Registro interno de los proyectos para probar los comandos (MK-166) ([MK-166](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- El verificador de proyecto avisa si un documento de la raíz declara una versión distinta de la del estado vigente de la memoria (MK-164, RK-94 en parte) ([MK-164](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `sesion.py cobertura` comprueba también `recibir` y `revisar`, con el mínimo de arrancar en el proyecto; los dos comandos lo ejecutan antes de informar (MK-163, RK-100) ([MK-163](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Cambiado
+
+- Con un registro histórico dividido, si lo encontrado no basta se abre el tramo que falta o se dice qué no se leyó, en vez de responder como si estuviera completo (MK-165, RK-63; núcleo, va en una versión MENOR) ([MK-165](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ## [3.14.0] - 2026-11-04
 
