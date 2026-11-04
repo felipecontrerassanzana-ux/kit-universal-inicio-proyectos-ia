@@ -1,6 +1,6 @@
 # Manual de usuario del Kit Universal de Inicio de Proyectos con IA
 
-Versión del kit 3.12.0 · 2026-11-03. Este manual explica cómo conducir un proyecto con una IA usando el kit, sea cual sea la aplicación que uses. No hace falta programar.
+Versión del kit 3.13.0 · 2026-11-04. Este manual explica cómo conducir un proyecto con una IA usando el kit, sea cual sea la aplicación que uses. No hace falta programar.
 
 Por dónde empezar, según lo que necesites:
 
@@ -77,7 +77,7 @@ Al iniciar un proyecto con el kit, la IA te propone una organización y, cuando 
 | Bitácora de sesiones | Una línea por sesión: cuándo y qué se hizo |
 | Bandeja de aportes | La carpeta donde dejas tus documentos, por ejemplo `Documentos/00 Aportes del usuario/` |
 
-Los registros que solo crecen (la historia de la memoria, las decisiones, el registro de cambios y la bitácora) no se resumen ni se recortan. Cuando uno pasa de unos 60 KB, la IA te propone dividirlo en un índice y tramos, sin cambiar una palabra de su texto, para no tener que leerlo entero en cada sesión. Solo lo hace si lo autorizas.
+Los registros que solo crecen (la historia de la memoria, las decisiones, el registro de cambios y la bitácora) no se resumen ni se recortan. Cuando uno pasa de unos 150 KB, la IA te propone dividirlo en un índice y tramos, sin cambiar una palabra de su texto, para no tener que leerlo entero en cada sesión. Solo lo hace si lo autorizas.
 
 Además, el proyecto lleva su historial en Git, aunque no sea de programación: cada trabajo terminado y cada cierre quedan como una versión de los archivos, y se puede volver atrás. Si el proyecto lleva un registro de cambios (`CHANGELOG.md`), cada entrega queda anotada con los documentos que cambió; la IA te propone una etiqueta de Git para esa entrega, y con ella se puede recuperar un documento tal como estaba. Si falta Git, la IA lo resuelve en el momento, con tu permiso: si Git no está instalado, puedes usar el instalador del kit o pedirle que lo instale ella; si la carpeta todavía no tiene repositorio, lo inicia.
 

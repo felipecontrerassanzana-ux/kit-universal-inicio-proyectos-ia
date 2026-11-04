@@ -23,6 +23,26 @@ Opciones:
 - `--forzar`: aplica aunque el proyecto tenga cambios sin guardar en Git. Sin ella, se niega, para que la diferencia que deja sea solo esta y se pueda revisar o deshacer con Git.
 - `--proyecto RUTA`: carpeta donde buscar, si no es ninguna de las dos.
 
+## Mover una carpeta que agrupa proyectos (`mover_carpeta.py`)
+
+Para subir, bajar o renombrar la carpeta que contiene a varios proyectos, desde cualquier ruta a cualquier otra, por ejemplo de `Documentos\Proyectos IA\ChatGPT` a `Documentos\Proyectos IA`:
+
+```text
+python mover_carpeta.py ANTES DESPUES                 # simulación: no escribe nada
+python mover_carpeta.py ANTES DESPUES --aplicar       # mueve y reescribe
+```
+
+Con un solo proyecto se usa `mover_proyecto.py`. Esta herramienta hace además, para todos los proyectos a la vez, lo que rodea a una mudanza:
+
+1. **Revisa antes de tocar nada:** que `ANTES` exista, que el destino no quede dentro del origen, que ningún nombre choque con uno que ya esté en el destino (no se sobrescribe nada) y qué repositorios tienen cambios sin guardar, incluidos los que están dentro de carpetas que agrupan proyectos. Con cambios sin guardar se niega, salvo con `--forzar`; lo recomendable es guardarlos antes, para que la diferencia de la mudanza sea revisable.
+2. **Mueve.** Si `DESPUES` no existe, renombra `ANTES`; si existe, mueve cada elemento de `ANTES` dentro de `DESPUES` y quita `ANTES` cuando queda vacía. Hay que cerrar antes las ventanas y los programas que usen esas carpetas.
+3. **Reescribe las rutas absolutas** de los archivos de cada proyecto movido y de sus vecinos (los proyectos que ya estaban en el destino, que también pueden mencionar la ruta antigua, sobre todo la del kit), con la lógica de `mover_proyecto.py`. `--sin-vecinos` los omite.
+4. **Actualiza `~/.kit-universal/`:** la ruta del kit (`ruta.txt`) y el registro de ubicaciones, para que ningún proyecto aparezca como movido.
+5. **Mueve el historial y la memoria automática de Claude Code** de cada carpeta movida en `~/.claude/projects/`, que se guardan por ruta; sin esto, las preferencias guardadas quedarían asociadas a la ruta antigua.
+6. **Vuelve a instalar los comandos del kit** (Claude Code y Codex/OpenCode) apuntando a su nueva ubicación; `--no-reinstalar` lo omite.
+
+Solo informa, sin tocarlo, si `~/.claude/CLAUDE.md` o `~/.claude.json` (permisos y confianza por carpeta) mencionan la ruta antigua, y recuerda los accesos directos del escritorio y las ventanas recientes de VS Code. Para deshacer, se ejecuta de nuevo con `ANTES` y `DESPUES` intercambiados cuando la mudanza fue un renombrado; con `--forzar`, porque tras aplicar los proyectos quedan con cambios sin guardar (las rutas reescritas). Subir los proyectos a la carpeta madre no se deshace así: habría que volver a crear la carpeta y moverlos a mano.
+
 ## Cómo se sabe que un proyecto se movió
 
 Sin que nadie lo diga: `/kit-retomar` ejecuta `sesion.py ubicacion` (ver [herramientas de sesión](../Herramientas_de_sesion/README.md)), que compara la carpeta actual con la que este equipo tenía registrada para ese proyecto, identificado por la huella de su primer commit de Git. Si la registrada ya no existe, el proyecto se movió: la IA lo dice con la carpeta anterior y la actual, simula esta herramienta y, con la autorización del usuario, la aplica. Si el usuario avisa («la cambié y está aquí») o el equipo no tenía registro, basta pasar las dos rutas a mano. Si el proyecto no tiene Git, no hay identidad y hay que decir la ruta anterior.

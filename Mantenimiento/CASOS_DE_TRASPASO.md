@@ -497,6 +497,11 @@ Límites: una corrida por comando, un modelo, cuatro proyectos de tamaño peque�
 
 Cambios en el kit: MK-152.
 
+Correcciones del 2026-11-04, sin reescribir lo anterior:
+
+- La ausencia de remoto que la recepción de LLM Personality Engineering señaló como discrepancia (sus documentos registraban un `origin` en GitHub y la copia no lo tenía) **era un efecto de la copia**: `copiar_proyecto.py` quita los remotos a propósito. El proyecto original sí tiene remoto y está al día con él. Lo mismo vale para la «memoria que habla de un remoto» que la retoma de Phoenix_Subtitle_Workflow señaló en C-26. Al calificar una prueba sobre una copia, el remoto ausente no cuenta como hallazgo.
+- Antes de borrar las copias de esta tanda no se guardó la salida completa de las cuatro sesiones, y se perdieron los archivos que produjeron (la revisión integral de cumplimiento-tecnoingenieria, el README reordenado de ia-tecnoingenieria y el borrador del informe de Web Tecno). Los hallazgos se verificaron después contra los proyectos originales y se llevaron a la bandeja de aportes de cada uno el 2026-11-04 (DK-042). Queda como práctica: guardar lo que una prueba produce antes de limpiar.
+
 ## C-32 · Copia de cybersec-research-lab · `/kit-retomar` y un script del proyecto
 
 Contexto: a pedido de Felipe. Es un proyecto con memoria propia en `memory/` (contexto, estado actual, decisiones, lecciones), sin línea de estado ni memoria con el nombre del kit. Tiene un paquete de traspaso sin commit, con un verificador propio. No tiene archivos de credenciales ni claves. Copia clonada con lo no versionado, sin remoto. Sonnet, sin permiso de escritura.

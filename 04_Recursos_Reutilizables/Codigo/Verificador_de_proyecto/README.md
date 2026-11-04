@@ -23,7 +23,7 @@ Cada hallazgo es un **ERROR** o un **AVISO**. El programa termina con código 0 
 | `reglas` | `CLAUDE.md`, si existe, importa `AGENTS.md` con `@AGENTS.md` | AVISO |
 | `marcadores` | `AGENTS.md`, `CLAUDE.md` e `INICIO_PROYECTO.md` no dejan escrito el marcador sin resolver de la ruta del kit | ERROR |
 | `memoria` | Existe `MEMORIA_PERSISTENTE.md`, tiene un apartado «Estado vigente» y este cabe en unos 4 KB | AVISO |
-| `registros` | Ningún archivo `.md` de historia, decisiones, changelog o bitácora pasa de unos 60 KB (regla 8 de `AHORRO_DE_CONTEXTO.md`) | AVISO |
+| `registros` | Ningún archivo `.md` de historia, decisiones, changelog o bitácora pasa de unos 150 KB (regla 8 de `AHORRO_DE_CONTEXTO.md`) | AVISO |
 | `secretos` | Ningún archivo de texto trae una clave privada, un token conocido o un valor asignado a «clave», «token» o «contraseña». El hallazgo dice el archivo y la línea, nunca el valor | ERROR |
 | `credenciales` | Una carpeta o un archivo con nombre de credenciales (credencial, secreto, contraseña, token, clave, `.env`, llaves `.pem`) o está versionado en Git o no está ignorado y un `git add -A` lo subiría. Es por el nombre: el contenido lo revisa `secretos`. No cuentan los archivos de código y de documentación, ni `.env.example`. Sin Git no dice nada | AVISO |
 | `enlaces` | Los enlaces relativos de los `.md` apuntan a archivos que existen. No comprueba anclas. Se informa un hallazgo por documento, con cuántos enlaces rotos tiene; si el documento está en una carpeta cuyo nombre indica historia o copias (`historico`, `archivo`, `congelado`…), es un corte congelado y el hallazgo es un AVISO | ERROR o AVISO |

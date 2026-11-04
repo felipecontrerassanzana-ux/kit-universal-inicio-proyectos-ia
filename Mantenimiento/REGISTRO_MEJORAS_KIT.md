@@ -150,6 +150,8 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-155 — herramienta para mover una carpeta que agrupa proyectos, y notas de hallazgos en las bandejas de aportes (DK-042) · 2026-11-04 · RK-101
+- MK-154 — el umbral para dividir un registro histórico sube de 60 a 150 KB (DK-041) · 2026-11-04 · RK-62
 - MK-153 — el reparador de rutas probado sobre nueve proyectos reales y corregido, y el comprobador del kit en GitHub Actions (DK-040) · 2026-11-04 · RK-65
 - MK-152 — el lanzador de pruebas pasa argumentos al comando y permite escribir de verdad; caso C-33 con los cuatro comandos que faltaban · 2026-11-04 · RK-99
 - MK-151 — herramientas del banco de pruebas para copiar un proyecto con fidelidad y lanzar una prueba sin intervención · 2026-11-04 · RK-92

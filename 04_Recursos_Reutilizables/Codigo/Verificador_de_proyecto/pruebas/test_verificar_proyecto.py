@@ -89,10 +89,14 @@ class PruebasVerificador(unittest.TestCase):
         self.assertEqual(vp.verificar(self.raiz), [])
 
     def test_registro_historico_grande(self) -> None:
-        escribir(self.raiz, "Documentos/MEMORIA_HISTORIA.md", "linea\n" * 12000)
+        escribir(self.raiz, "Documentos/MEMORIA_HISTORIA.md", "linea\n" * 30000)  # 180 KB, sobre el umbral de 150 KB
         hallazgos = vp.verificar(self.raiz)
         self.assertEqual(categorias(hallazgos), ["AVISO:registros"])
         self.assertIn("MEMORIA_HISTORIA.md", hallazgos[0].donde)
+
+    def test_un_registro_de_100_kb_no_se_avisa_porque_dividirlo_no_ahorra(self) -> None:
+        escribir(self.raiz, "Documentos/MEMORIA_HISTORIA.md", "linea\n" * 17000)  # unos 100 KB
+        self.assertEqual(vp.verificar(self.raiz), [])
 
     def test_secreto_se_informa_sin_mostrar_el_valor(self) -> None:
         valor = "ghp_" + "a1B2c3D4" * 4 + "e5F6"
