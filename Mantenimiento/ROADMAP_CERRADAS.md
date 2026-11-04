@@ -4,6 +4,7 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-102 | Hecho en MK-157; falta probar la pestaña con una persona delante y usarla de verdad cuando Felipe decida mover `ChatGPT` (DK-001) |
 | RK-101 | Hecho en MK-155: `mover_carpeta.py`; falta usarla de verdad, cuando Felipe decida mover `ChatGPT` (DK-001) |
 | RK-62 | Hecho en MK-154 por la decisión DK-041: el umbral de división sube a 150 KB; falta medir el ahorro con los registros de ia-local-piloto al adoptar el kit allí |
 | RK-65 | Hecho en MK-153 por la decisión DK-040: flujo `comprobar.yml` de GitHub Actions |

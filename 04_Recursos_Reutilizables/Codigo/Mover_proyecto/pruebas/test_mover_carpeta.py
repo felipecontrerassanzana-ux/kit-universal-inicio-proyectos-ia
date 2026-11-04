@@ -12,6 +12,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -58,11 +59,11 @@ class Base(unittest.TestCase):
         return carpeta
 
     def correr(self, antes=None, despues=None, aplicar=False, **opciones):
-        argumentos = dict(forzar=False, vecinos=True, historicas=False, reinstalar=True)
+        argumentos = dict(forzar=False, vecinos=True, historicas=False, reinstalar=True, comprobar_uso=False)
         argumentos.update(opciones)
         return mc.ejecutar(antes or self.antes, despues or self.despues, aplicar, argumentos["forzar"], argumentos["vecinos"],
                            argumentos["historicas"], argumentos["reinstalar"], self.home,
-                           lambda kit: self.reinstalaciones.append(kit) or [f"reinstalado desde {kit}"])
+                           lambda kit: self.reinstalaciones.append(kit) or [f"reinstalado desde {kit}"], comprobar_uso=argumentos["comprobar_uso"])
 
 
 class PruebasFusionar(Base):
@@ -169,6 +170,90 @@ class PruebasRenombrar(Base):
         registro = json.loads((self.home / ".kit-universal" / "proyectos.json").read_text(encoding="utf-8"))
         self.assertEqual(registro["proyectos"]["abc"]["rutas"], [str(self.a)])
         self.assertTrue(self.claude.is_dir())
+
+
+class PruebasUso(Base):
+    def bloquear(self, *nombres: str):
+        """Hace que el sistema «no deje» renombrar esas carpetas, como hace Windows con una carpeta en uso."""
+        original = os.rename
+
+        def rename(origen, destino, *a, **k):
+            if Path(origen).name in nombres:
+                raise PermissionError(13, "Acceso denegado", str(origen))
+            return original(origen, destino, *a, **k)
+        return mock.patch.object(mc.os, "rename", side_effect=rename)
+
+    def test_sin_nada_en_uso_dice_listo_y_no_deja_rastro(self) -> None:
+        antes_del_arbol = sorted(str(p.relative_to(self.base)) for p in self.base.rglob("*") if ".git" not in p.parts)
+        informe, codigo = self.correr(comprobar_uso=True)
+        texto = chr(10).join(informe)
+        self.assertEqual(codigo, 0)
+        self.assertIn("En uso: ninguna de las carpetas a mover.", texto)
+        self.assertEqual(informe[-1], "LISTO_PARA_MOVER: SI")
+        self.assertEqual(sorted(str(p.relative_to(self.base)) for p in self.base.rglob("*") if ".git" not in p.parts), antes_del_arbol)
+        self.assertNotIn(mc.SONDA, texto.replace("la comprobación de uso renombra", ""))
+
+    def test_una_carpeta_en_uso_se_nombra_y_la_simulacion_dice_que_no_esta_lista(self) -> None:
+        with self.bloquear("Proyecto A"):
+            informe, _ = self.correr(comprobar_uso=True)
+        texto = chr(10).join(informe)
+        self.assertIn("En uso (Windows no las deja mover): Proyecto A", texto)
+        self.assertEqual(informe[-1], "LISTO_PARA_MOVER: NO (hay carpetas en uso)")
+        self.assertTrue((self.contenedora / "Proyecto A").is_dir())  # nada quedó con el nombre de la sonda
+        self.assertFalse(any(p.name.endswith(mc.SONDA) for p in self.base.rglob("*")))
+
+    def test_aplicar_con_algo_en_uso_se_niega_antes_de_mover_nada(self) -> None:
+        with self.bloquear("Proyecto B"):
+            with self.assertRaises(mc.ErrorDeUso) as e:
+                self.correr(aplicar=True)
+        self.assertIn("Proyecto B", str(e.exception))
+        self.assertIn("no se movió nada", str(e.exception))
+        for nombre in ("Kit", "Proyecto A", "Proyecto B"):
+            self.assertTrue((self.contenedora / nombre).is_dir(), nombre)
+        self.assertIn(str(self.kit), (self.a / "AGENTS.md").read_text(encoding="utf-8"))
+        self.assertEqual(self.reinstalaciones, [])
+
+    def test_la_carpeta_contenedora_en_uso_tambien_se_detecta_al_fusionar(self) -> None:
+        with self.bloquear("ChatGPT"):
+            informe, _ = self.correr(comprobar_uso=True)
+        self.assertIn("En uso (Windows no las deja mover): ChatGPT", chr(10).join(informe))
+
+    def test_cambios_sin_guardar_sin_forzar_tampoco_es_listo(self) -> None:
+        (self.a / "pendiente.md").write_text("x" + chr(10), encoding="utf-8")
+        informe, _ = self.correr(comprobar_uso=True)
+        self.assertEqual(informe[-1], "LISTO_PARA_MOVER: NO (hay proyectos con cambios sin guardar y no se pidió --forzar)")
+        informe, _ = self.correr(comprobar_uso=True, forzar=True)
+        self.assertEqual(informe[-1], "LISTO_PARA_MOVER: SI")
+
+    def test_un_resto_de_una_sonda_anterior_se_avisa_y_no_se_pisa(self) -> None:
+        (self.contenedora / ("Kit" + mc.SONDA)).mkdir()
+        informe, _ = self.correr(comprobar_uso=True)
+        self.assertIn("ya existe Kit" + mc.SONDA, chr(10).join(informe))
+
+    @unittest.skipUnless(os.name == "nt", "el bloqueo por carpeta en uso es de Windows")
+    def test_en_windows_una_carpeta_con_un_archivo_abierto_adentro_esta_en_uso(self) -> None:
+        with open(self.a / "AGENTS.md", "r", encoding="utf-8"):
+            informe, _ = self.correr(comprobar_uso=True)
+        self.assertIn("Proyecto A", chr(10).join(l for l in informe if l.startswith("En uso (")))
+        self.assertTrue(informe[-1].startswith("LISTO_PARA_MOVER: NO"))
+        self.assertTrue((self.contenedora / "Proyecto A" / "AGENTS.md").is_file())
+
+
+    @unittest.skipUnless(os.name == "nt", "el bloqueo por carpeta en uso es de Windows")
+    def test_en_windows_un_programa_con_la_carpeta_como_carpeta_de_trabajo_la_bloquea(self) -> None:
+        # lo que hace una ventana de VS Code o una sesión de Claude Code abierta en un proyecto
+        proceso = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"], cwd=self.b)
+        try:
+            informe, _ = self.correr(comprobar_uso=True)
+            self.assertIn("Proyecto B", chr(10).join(l for l in informe if l.startswith("En uso (")))
+            with self.assertRaises(mc.ErrorDeUso):
+                self.correr(aplicar=True)
+            self.assertTrue(self.b.is_dir())
+        finally:
+            proceso.kill()
+            proceso.wait()
+        informe, _ = self.correr(comprobar_uso=True)  # al cerrar el programa, ya no hay bloqueo
+        self.assertEqual(informe[-1], "LISTO_PARA_MOVER: SI")
 
 
 class PruebasRechazos(Base):

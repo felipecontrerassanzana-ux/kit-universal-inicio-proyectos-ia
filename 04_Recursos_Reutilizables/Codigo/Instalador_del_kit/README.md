@@ -34,6 +34,7 @@ Al abrir revisa el equipo y detecta las aplicaciones; muestra qué se instalarí
 | `pruebas/probar-seleccion.ps1` | Prueba la lógica de Inicio con equipos simulados, uno vacío entre ellos: propuesta, lo que se hará, bloqueos y plan; y el estado de los comandos de cada aplicación y el PATH de cada paso |
 | `pruebas/probar-guias.ps1` | Prueba la conversión de Markdown con una muestra y con todos los `.md` del kit, el dibujo de cada guía, la búsqueda y los enlaces |
 | `pruebas/probar-aplicaciones.ps1` | Prueba el catálogo, la instalación de aplicaciones sin instalar nada, los accesos en una carpeta temporal (incluido que el «Actualizar accesos.cmd» generado funcione) y los planes que los incluyen |
+| `pruebas/probar-mover.ps1` | Prueba las acciones del plan y el paso 15 con árboles de carpetas temporales, un repositorio Git propio y un usuario falso: comprobar sin cambiar nada, una carpeta en uso por un programa (se detecta y se niega), proyectos con cambios sin guardar, mover de verdad y la mudanza completa por el motor real, con rutas con espacios |
 | `pruebas/probar-mantenimiento.ps1` | Prueba el mantenimiento con repositorios Git y carpetas temporales, una configuración global de Git propia y una carpeta de datos propia: no toca nada del usuario |
 | `pruebas/probar-ventana.ps1` | Carga la ventana, prueba el lanzador, planes, eventos y resumen, y ejecuta con el motor un diagnóstico y una instalación sin confirmación, con los comandos en una carpeta temporal |
 | `PSScriptAnalyzerSettings.psd1` | Reglas excluidas a propósito, con su razón |
@@ -64,6 +65,7 @@ Cada ejecución crea una carpeta en `%LOCALAPPDATA%\KitUniversal\ejecuciones\<fe
 | `11-retirar-obsoletos` | Retira los comandos con la marca del kit que el kit ya no tiene; no borra sin `-Confirmado` |
 | `12-desinstalar-comandos` | Retira los comandos que instaló este kit; no borra sin `-Confirmado` y deja las skills ajenas |
 | `13-actualizar-kit` | Muestra qué traería actualizar el kit y, con `-Confirmado`, lo actualiza con `git pull --ff-only`, solo en la rama principal y sin cambios sin confirmar |
+| `15-mover-carpeta` | Mueve todo lo que hay dentro de una carpeta a otra y rehace lo que dependía de su ruta, llamando a `mover_carpeta.py` desde una copia en la carpeta temporal. Sin `-Aplicar` solo comprueba y termina con `LISTO_PARA_MOVER: SI` o `NO` para la ventana; con `-Aplicar` vuelve a comprobar qué carpetas están en uso y se niega si alguna lo está |
 | `14-exportar-diagnostico` | Reúne el estado del equipo y del kit en un archivo de texto, con los secretos ocultos y sin nombre ni correo |
 
 Falta la revisión final con la prueba real (etapa 6). No se instalan desde aquí OpenCode ni PSScriptAnalyzer.
@@ -79,7 +81,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File probar-ventana.ps1
 pwsh -NoProfile -File probar-ventana.ps1
 ```
 
-Las suites de mantenimiento, de aplicaciones, de guías y de la lógica de Inicio se corren igual, con `probar-mantenimiento.ps1`, `probar-aplicaciones.ps1`, `probar-guias.ps1` y `probar-seleccion.ps1`. Para un equipo realmente limpio, la guía explica cómo usar Windows Sandbox.
+Las suites de mantenimiento, de la mudanza de carpetas, de aplicaciones, de guías y de la lógica de Inicio se corren igual, con `probar-mantenimiento.ps1`, `probar-mover.ps1`, `probar-aplicaciones.ps1`, `probar-guias.ps1` y `probar-seleccion.ps1`. Para un equipo realmente limpio, la guía explica cómo usar Windows Sandbox.
 
 El analizador estático, con la configuración de esta carpeta:
 

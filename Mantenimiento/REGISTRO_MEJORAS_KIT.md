@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-157 — pestaña «Mover carpeta» en el instalador y comprobación de carpetas en uso en mover_carpeta.py · 2026-11-04 · RK-102
 - MK-156 — el umbral de división de registros queda en 200 KB y no en 150 (DK-043) · 2026-11-04 · RK-102
 - MK-155 — herramienta para mover una carpeta que agrupa proyectos, y notas de hallazgos en las bandejas de aportes (DK-042) · 2026-11-04 · RK-101
 - MK-154 — el umbral para dividir un registro histórico sube de 60 a 150 KB (DK-041) · 2026-11-04 · RK-62

@@ -39,6 +39,7 @@ Lo abres tú, con doble clic en `Instalador del kit.cmd`, que está en la carpet
 | Resumen | Ver qué quedó hecho, qué se omitió por estar ya hecho y qué falló, y guardarlo |
 | Guías | Consultar los documentos del kit con formato, buscar en todos y abrirlos en VS Code |
 | Mantenimiento | Cuidar lo instalado; se explica abajo |
+| Mover carpeta | Mover todo lo que hay dentro de una carpeta a otra, con las rutas de los proyectos al día; se explica abajo |
 
 ## Qué pide tu confirmación
 
@@ -71,6 +72,20 @@ Revisar el equipo, ver versiones, ver los cambios del kit, exportar el diagnóst
 - **Algo falló y quieres pedir ayuda.** Abre Consola para ver qué pasó y usa Exportar diagnóstico. El archivo queda en la carpeta de registros, con las claves ocultas y sin tu nombre ni tu correo. Léelo antes de compartirlo.
 
 En Mantenimiento, lo que toca comandos se aplica a las aplicaciones instaladas y a las que ya los tienen.
+
+## Mover una carpeta con los proyectos
+
+Sirve para subir, bajar o renombrar la carpeta que contiene tus proyectos, por ejemplo de `Documentos\Proyectos IA\ChatGPT` a `Documentos\Proyectos IA`. La hace el instalador, que es código y no una conversación con una IA: no depende de que haya una sesión abierta.
+
+1. En **Mover carpeta**, escribe o elige con Examinar la carpeta **Desde** (la que tiene los proyectos dentro) y la carpeta **Hasta** (a donde van). Se mueve todo lo que hay dentro de la primera.
+2. Pulsa **Comprobar**. No mueve nada. Te dice qué se movería, qué rutas escritas en los proyectos se reescribirían, qué proyectos tienen cambios sin guardar en Git y **qué carpetas están en uso**.
+3. Si dice que hay carpetas en uso, **cierra las ventanas de VS Code y de Claude Code** que las usen, y los programas que tengan alguna de esas carpetas abierta, y vuelve a pulsar Comprobar. Windows no deja mover una carpeta en uso: el instalador es un programa aparte, pero eso no cambia. Lo que hace es comprobarlo antes de tocar nada y negarse a empezar, para no dejar una mudanza a medias.
+4. Si hay proyectos con cambios sin guardar, lo mejor es guardarlos antes con un commit, para que la diferencia de la mudanza sea fácil de revisar. Si decides seguir igual, marca la casilla de aceptación.
+5. **Mover** se habilita solo cuando la comprobación salió bien con esas mismas carpetas. Te pide confirmar y mueve. Al terminar deja al día las rutas de los proyectos movidos y de los que ya estaban en el destino, el registro de ubicaciones y la ruta del kit de `.kit-universal`, el historial y la memoria automática de Claude Code (que se guardan por ruta) y los comandos instalados.
+
+Si el kit estaba dentro de lo que se movió, cierra el instalador y ábrelo desde la nueva ubicación. Para deshacer un renombrado, vuelve a usar la pestaña con las dos carpetas intercambiadas.
+
+Lo que esta pestaña no toca y te avisa si hace falta: los archivos `~/.claude/CLAUDE.md` y `~/.claude.json` (permisos de confianza por carpeta), que se corrigen a mano, el acceso directo del escritorio, que se regenera con «Actualizar accesos.cmd», y las ventanas recientes de VS Code, que se vuelven a abrir.
 
 ## Qué no hace
 

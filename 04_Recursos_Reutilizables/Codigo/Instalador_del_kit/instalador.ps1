@@ -52,6 +52,7 @@ $controlesEsperados = @(
     "BtnInstalar", "BtnDiagnosticar", "ListaPasos", "BtnDetener", "TextoConsola", "TextoResumen", "BtnGuardarResumen",
     "ListaGuias", "VisorGuia", "TextoGuiaActual", "BtnAbrirGuia", "TxtBuscarGuia", "BtnBuscarGuia", "TextoResultados", "ListaResultados", "TextoAcuerdos", "TextoAvisos", "TextoAvisoMant", "BtnVersiones", "BtnReinstalar", "BtnRetirar", "BtnDesinstalar",
     "BtnVerCambios", "BtnActualizarKit", "BtnExportar", "BtnCarpetaKit", "BtnCarpetaComandos", "BtnCarpetaRegistros", "TextoRegistro", "TextoSalidaMant",
+    "TabMover", "TxtMoverDesde", "BtnMoverDesde", "TxtMoverHasta", "BtnMoverHasta", "ChkMoverForzar", "BtnMoverComprobar", "BtnMoverAplicar", "TextoEstadoMover", "TextoSalidaMover",
     "ChkInstClaude", "ChkInstCodex", "ChkInstVscode", "TextoManual", "ChkAccesos", "TxtRaices", "TxtExcluir",
     "TextoAppClaude", "TextoAppCodex", "TextoAppOpencode", "TextoPython", "ChkPython", "TextoGit", "ChkGit", "ChkQuotepath", "TextoVscode", "TextoBloqueo",
     "PanelEquipo", "ExpAvisos", "EstadoClaude", "EstadoCodex", "EstadoOpencode", "ComandosEstadoClaude", "ComandosEstadoCodex", "ComandosEstadoOpencode",
@@ -83,6 +84,8 @@ $script:pendientes = @()
 $script:bloqueos = @()
 # Las acciones de Mantenimiento sobre comandos van a las aplicaciones instaladas y a las que ya tienen comandos.
 $script:appsMantenimiento = @()
+# La última comprobación de la mudanza que salió bien: Mover solo se habilita mientras las carpetas y la casilla sigan siendo esas.
+$script:moverComprobado = $null
 $script:ultimoResumen = @()
 
 $coloresInsignia = @{
@@ -121,6 +124,14 @@ function Agregar-Consola {
 
 function Probar-EnCurso { return ($null -ne $script:ejecucion -and -not $script:ejecucion.Terminada) }
 
+function Obtener-FirmaMudanza {
+    return ("{0}|{1}|{2}" -f $c.TxtMoverDesde.Text.Trim(), $c.TxtMoverHasta.Text.Trim(), ($c.ChkMoverForzar.IsChecked -eq $true))
+}
+
+function Probar-MudanzaComprobada {
+    return ($null -ne $script:moverComprobado) -and ($script:moverComprobado -eq (Obtener-FirmaMudanza))
+}
+
 function Actualizar-Controles {
     $enCurso = Probar-EnCurso
     $hayApps = $script:appsMantenimiento.Count -gt 0
@@ -130,6 +141,10 @@ function Actualizar-Controles {
     $c.BtnDetener.IsEnabled = $enCurso -and ($script:ejecucion.Tipo -eq "instalacion") -and -not $script:ejecucion.DetencionPedida
     foreach ($boton in @($c.BtnVersiones, $c.BtnReinstalar, $c.BtnRetirar, $c.BtnDesinstalar)) { $boton.IsEnabled = (-not $enCurso) -and $hayApps }
     foreach ($boton in @($c.BtnVerCambios, $c.BtnActualizarKit, $c.BtnExportar)) { $boton.IsEnabled = -not $enCurso }
+    $hayCarpetas = ($c.TxtMoverDesde.Text.Trim().Length -gt 0) -and ($c.TxtMoverHasta.Text.Trim().Length -gt 0)
+    $c.BtnMoverComprobar.IsEnabled = (-not $enCurso) -and $hayCarpetas
+    $c.BtnMoverAplicar.IsEnabled = (-not $enCurso) -and $hayCarpetas -and (Probar-MudanzaComprobada)
+    foreach ($control in @($c.TxtMoverDesde, $c.TxtMoverHasta, $c.BtnMoverDesde, $c.BtnMoverHasta, $c.ChkMoverForzar)) { $control.IsEnabled = -not $enCurso }
     foreach ($casilla in $casillas.Values) { $casilla.IsEnabled = -not $enCurso }
     $c.CmbServicio.IsEnabled = -not $enCurso
     $c.ChkAcepto.IsEnabled = -not $enCurso
@@ -327,6 +342,8 @@ function Terminar-Ejecucion {
         Mostrar-Registro
         $c.TextoSalidaMant.AppendText("`r`n")
         Escribir-Estado "Mantenimiento terminado: $($resumen.resultado)."
+    } elseif ($script:ejecucion.Tipo -like "mover-*") {
+        Terminar-Mudanza -Resumen $resumen
     } else {
         Refrescar-Pasos
         $script:ultimoResumen = @(Formatear-Resumen $resumen)
@@ -351,6 +368,10 @@ function Procesar-Eventos {
             "salida" {
                 Agregar-Consola ("[{0}] {1}" -f $evento.id, $evento.mensaje)
                 if ($script:ejecucion.Tipo -like "mantenimiento-*") { $c.TextoSalidaMant.AppendText([string]$evento.mensaje + "`r`n"); $c.TextoSalidaMant.ScrollToEnd() }
+                if ($script:ejecucion.Tipo -like "mover-*") {
+                    $c.TextoSalidaMover.AppendText([string]$evento.mensaje + "`r`n"); $c.TextoSalidaMover.ScrollToEnd()
+                    if ([string]$evento.mensaje -like "LISTO_PARA_MOVER: SI*") { $script:ejecucion.ListoParaMover = $true }
+                }
             }
             "paso_iniciado" {
                 Agregar-Consola ("--- Paso {0}: {1}" -f $evento.id, $evento.mensaje)
@@ -382,6 +403,51 @@ function Iniciar-Mantenimiento {
     Agregar-Consola "=== Mantenimiento: $Accion ==="
     Escribir-Estado "Mantenimiento en curso: $Accion."
     Iniciar-Motor -Tipo $tipo -Plan $plan -Carpeta $carpeta
+}
+
+function Terminar-Mudanza {
+    param([object]$Resumen)
+    # El motor llama «completo» al plan que terminó sin fallos ni bloqueos.
+    $correcta = ($Resumen.resultado -eq "completo")
+    if ($script:ejecucion.Tipo -eq "mover-comprobar") {
+        if ($correcta -and $script:ejecucion.ListoParaMover) {
+            $script:moverComprobado = $script:ejecucion.FirmaMudanza
+            $c.TextoEstadoMover.Text = "Comprobación correcta: nada está en uso y se puede mover. Pulse «Mover»."
+        } else {
+            $script:moverComprobado = $null
+            $c.TextoEstadoMover.Text = "No está listo. Lea el resultado: lo más probable es una carpeta en uso (cierre VS Code y Claude Code) o proyectos con cambios sin guardar."
+        }
+    } else {
+        $script:moverComprobado = $null
+        $c.TextoEstadoMover.Text = if ($correcta) { "Mudanza terminada. Si el kit estaba dentro de lo movido, cierre este instalador y ábralo desde la ubicación nueva." } else { "La mudanza no terminó bien. Lea el resultado; nada se mueve a medias si una carpeta estaba en uso." }
+    }
+    Escribir-Estado ("Mudanza de carpetas: {0}." -f $Resumen.resultado)
+}
+
+function Iniciar-Mudanza {
+    param([bool]$Aplicar)
+    $plan = Nuevo-PlanMantenimiento -Accion $(if ($Aplicar) { "mover-aplicar" } else { "mover-comprobar" }) -CarpetaPasos (Join-Path $aqui "pasos") -KitRaiz $kit -CarpetaDatos $CarpetaDatos -MoverDesde $c.TxtMoverDesde.Text.Trim() -MoverHasta $c.TxtMoverHasta.Text.Trim() -Forzar ($c.ChkMoverForzar.IsChecked -eq $true)
+    $carpeta = Join-Path $CarpetaDatos ("ejecuciones\{0}-{1}" -f (Get-Date -Format "yyyyMMdd-HHmmss"), $(if ($Aplicar) { "mover" } else { "mover-comprobar" }))
+    $firma = Obtener-FirmaMudanza
+    $c.TextoSalidaMover.Text = ""
+    $c.TextoEstadoMover.Text = $(if ($Aplicar) { "Moviendo… no cierre el instalador." } else { "Comprobando…" })
+    Agregar-Consola ("=== Mudanza de carpetas ({0}) ===" -f $(if ($Aplicar) { "mover" } else { "comprobar" }))
+    Escribir-Estado "Mudanza de carpetas en curso."
+    Iniciar-Motor -Tipo $(if ($Aplicar) { "mover-aplicar" } else { "mover-comprobar" }) -Plan $plan -Carpeta $carpeta
+    $script:ejecucion.FirmaMudanza = $firma
+    $script:ejecucion.ListoParaMover = $false
+}
+
+function Elegir-Carpeta {
+    param([string]$Titulo, [string]$Actual)
+    try {
+        Add-Type -AssemblyName System.Windows.Forms
+        $dialogo = New-Object System.Windows.Forms.FolderBrowserDialog
+        $dialogo.Description = $Titulo
+        if ($Actual -and (Test-Path -LiteralPath $Actual -PathType Container)) { $dialogo.SelectedPath = $Actual }
+        if ($dialogo.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK) { return $dialogo.SelectedPath }
+    } catch { Escribir-Estado "No se pudo abrir el selector de carpetas: escriba la ruta a mano." }
+    return $null
 }
 
 function Confirmar-Accion {
@@ -419,6 +485,15 @@ $c.BtnRetirar.Add_Click({
 })
 $c.BtnDesinstalar.Add_Click({
     if (Confirmar-Accion "Se borrarán de ($(Obtener-NombresMarcados)) todos los comandos que instaló este kit. No se toca nada que no lleve la marca del kit. ¿Continuar?") { Iniciar-Mantenimiento -Accion "desinstalar" -Confirmado $true }
+})
+$c.BtnMoverDesde.Add_Click({ $r = Elegir-Carpeta "Carpeta cuyo contenido se mueve" $c.TxtMoverDesde.Text; if ($r) { $c.TxtMoverDesde.Text = $r } })
+$c.BtnMoverHasta.Add_Click({ $r = Elegir-Carpeta "Carpeta de destino" $c.TxtMoverHasta.Text; if ($r) { $c.TxtMoverHasta.Text = $r } })
+foreach ($campo in @($c.TxtMoverDesde, $c.TxtMoverHasta)) { $campo.Add_TextChanged({ Actualizar-Controles }) }
+$c.ChkMoverForzar.Add_Click({ Actualizar-Controles })
+$c.BtnMoverComprobar.Add_Click({ Iniciar-Mudanza -Aplicar $false })
+$c.BtnMoverAplicar.Add_Click({
+    if (-not (Probar-MudanzaComprobada)) { $c.TextoEstadoMover.Text = "Las carpetas cambiaron desde la comprobación: vuelva a pulsar Comprobar."; Actualizar-Controles; return }
+    if (Confirmar-Accion ("Se moverá todo lo que hay en`r`n{0}`r`na`r`n{1}`r`ny se reescribirán las rutas de los proyectos, el registro del kit, la memoria de Claude Code y los comandos instalados.`r`n`r`n¿Continuar?" -f $c.TxtMoverDesde.Text.Trim(), $c.TxtMoverHasta.Text.Trim())) { Iniciar-Mudanza -Aplicar $true }
 })
 $c.BtnVerCambios.Add_Click({ Iniciar-Mantenimiento -Accion "ver-cambios" })
 $c.BtnActualizarKit.Add_Click({
