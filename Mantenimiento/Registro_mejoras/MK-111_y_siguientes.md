@@ -2,6 +2,22 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-166 — registro interno de los proyectos para probar los comandos · 2026-11-04
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Cada vez que se quería probar un comando sobre un proyecto real había que reconocer de nuevo la carpeta de proyectos para elegir cuál servía; los casos C-25 a C-35 se eligieron así, uno por uno | DK-037: los comandos y las herramientas se prueban en copias completas de proyectos, hechas en la carpeta temporal de la sesión, y lo observado se anota como caso | Nada decía qué trata cada proyecto, en qué estado está frente al kit ni qué comando conviene probar en cuál, y por eso se repetían proyectos ya usados mientras otros, como los recibidos de otra aplicación, no tenían ningún caso | `Mantenimiento/PROYECTOS_PARA_PRUEBAS.md`: una tabla por proyecto con de qué trata, estado frente al kit, casos ya hechos y qué probar, con lo no leído marcado `[INFERIDO]`, los que no son proyectos y tres sugerencias para empezar (RK-107 con PhoenixMultiAgentMethodology o PhoenixDocumentManager; RK-99 con un proyecto con informes; una prueba real del aviso de versiones). Es un corte con fecha, no una fuente de verdad: se mide de nuevo antes de elegir | `Mantenimiento/PROYECTOS_PARA_PRUEBAS.md` y `AGENTS.md` (la lista de fuentes) |
+
+Por la propuesta de Felipe del 2026-11-04. Estado medido con `reconocer_proyecto.py` en solo lectura, sin escribir en ningún proyecto. No comprobado: de qué trata cada proyecto más allá de lo que dicen los casos y el reconocimiento mecánico; las descripciones marcadas `[INFERIDO]` salieron del nombre de la carpeta. Hallazgo menor: `Migración IA/docs/entradas/WEB_TECNO.md` enlaza todavía la ruta `ChatGPT/`, anterior a la mudanza.
+
+## MK-165 — con un registro dividido, si lo encontrado no basta se abre el tramo que falta o se dice qué no se leyó · 2026-11-04 · RK-63
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Al dividir un registro histórico en índice y tramos (regla 8 de `AHORRO_DE_CONTEXTO.md`), una IA que busca una entrada y encuentra solo la antigua, o una que remite a otra, podría responder con lo que ve como si fuera todo. C-23 mostró que la sesión buscó por palabra y no usó el índice; la regla no decía qué hacer cuando lo hallado no alcanza | Regla 8 de `AHORRO_DE_CONTEXTO.md`: se lee el índice y se busca la entrada en su tramo; el bloque de reglas del componente 05 y la plantilla breve 11 repiten lo mismo en una frase | Ninguna regla pedía abrir el tramo que falta ni decir qué no se leyó cuando lo encontrado no basta. Felipe lo pidió el 2026-11-04: no quiere pérdida de contexto, y si hay división la IA debería poder decir «me faltó información» y seguir más a fondo en el histórico. No hay un fallo observado: AGENTS.md pide uno para agregar una regla, y aquí la justifica la decisión expresa del responsable | Regla 8, bloque 05 y plantilla 11: si lo que se encuentra en un registro dividido no basta (la entrada remite a otra, sustituye o amplía a una anterior, o no aparece), se abre el tramo que corresponde, aunque sea histórico; si no se abre, se dice qué se leyó y qué no y la respuesta no se presenta como completa. Marcar en el índice qué entradas sustituyen o amplían a otras queda como opción, no como requisito. Cambia una regla del núcleo: va en la próxima versión MENOR | `04_Recursos_Reutilizables/Adaptadores/AHORRO_DE_CONTEXTO.md`, `01_Inicio_Universal/05_AGENTS_PLANTILLA.md` y `04_Recursos_Reutilizables/Plantillas/11_AGENTS_BREVE.md` |
+
+Por la decisión de Felipe del 2026-11-04 («prepara la RK-63»). Comprobado: el comprobador de coherencia y las pruebas de Python, sin problemas. No comprobado: que una IA con un registro dividido la siga; se vería con un proyecto que tenga un registro dividido, como Web Tu Punto de Inicio. Queda sin publicar: los proyectos con el bloque anterior lo reciben con `/kit-adoptar` cuando salga la versión. Se anota también un enlace duplicado que el registro de MK-164 dejó en el CHANGELOG, ya corregido.
+
 ## MK-164 — el verificador de proyecto avisa cuando un documento de la raíz declara una versión distinta de la de la memoria · 2026-11-04 · RK-94
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

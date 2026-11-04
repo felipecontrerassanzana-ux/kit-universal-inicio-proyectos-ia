@@ -20,6 +20,7 @@ Estado: EN_EJECUCION desde 2026-10-12 · decisión: DK-015, delegación del mant
 - Mejoras pendientes: `Mantenimiento/ROADMAP_KIT.md`.
 - Qué pasó en cada uso real: `Mantenimiento/CASOS_DE_TRASPASO.md`.
 - Cómo se observan los comandos sin un proyecto real: `Mantenimiento/Banco_de_pruebas/README.md`. Lo que se observa se anota como caso.
+- Con qué proyecto probar cada comando, según de qué trata y en qué estado está: `Mantenimiento/PROYECTOS_PARA_PRUEBAS.md`, un corte con fecha que se mide de nuevo antes de elegir.
 - Mejoras aplicadas y su fundamento: `Mantenimiento/REGISTRO_MEJORAS_KIT.md`, un índice; el detalle de cada entrada está en `Mantenimiento/Registro_mejoras/` y se busca, no se lee entero.
 - Evolución de versiones: `CHANGELOG.md`, según Keep a Changelog; lo anterior a la 2.6.0, en `CHANGELOG_ANTERIOR.md`.
 - Cómo se cambia el kit: `CONTRIBUTING.md`.

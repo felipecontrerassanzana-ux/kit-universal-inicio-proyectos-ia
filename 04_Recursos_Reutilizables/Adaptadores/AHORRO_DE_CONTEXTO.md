@@ -39,6 +39,7 @@ La causa es la longitud de la conversación: cada mensaje reenvía todo lo anter
    - Un corte congelado, con su manifiesto de huellas, no se toca al ajustar enlaces; se dice cuáles se dejaron.
    - Hay una herramienta que hace la división y la comprobación en código, sin gastar tokens: [`dividir_registro.py`](../Codigo/Herramientas_de_sesion/README.md). Siempre con `--simular` primero, para ver tramos y enlaces afectados antes de escribir.
    - Desde entonces se lee el índice y se busca la entrada en su tramo.
+   - Si lo que se encuentra no basta para responder (la entrada remite a otra, dice que sustituye o amplía a una anterior, o la que se buscaba no aparece), se abre el tramo que corresponde, aunque sea uno histórico, antes de contestar. Si no se abre, se dice qué se leyó y qué no: la respuesta no se presenta como completa. Dividir ahorra leer, no autoriza a completar con lo que se supone. Marcar en el índice qué entradas sustituyen o amplían a otras es opcional.
    Se observó con el registro de mejoras del propio kit (249 KB, dividido en un índice de 11 KB y seis tramos el 2026-11-02) y con la memoria de un proyecto que llegó a 188 KB.
 
 ## Qué no se adopta, y por qué
