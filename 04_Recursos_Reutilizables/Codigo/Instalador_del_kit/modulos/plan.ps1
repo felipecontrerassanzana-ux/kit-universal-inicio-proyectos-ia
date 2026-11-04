@@ -95,13 +95,16 @@ function Nuevo-PlanMantenimiento {
       lo aceptó en la ventana. -Destino y -CarpetaDatos se usan en pruebas.
     #>
     param(
-        [Parameter(Mandatory = $true)][ValidateSet("versiones", "reinstalar", "retirar-obsoletos", "desinstalar", "ver-cambios", "actualizar-kit", "exportar-diagnostico")][string]$Accion,
+        [Parameter(Mandatory = $true)][ValidateSet("versiones", "reinstalar", "retirar-obsoletos", "desinstalar", "ver-cambios", "actualizar-kit", "exportar-diagnostico", "mover-comprobar", "mover-aplicar")][string]$Accion,
         [Parameter(Mandatory = $true)][string]$CarpetaPasos,
         [string[]]$Aplicaciones = @(),
         [bool]$Confirmado = $false,
         [string]$KitRaiz = "",
         [string]$Destino = "",
-        [string]$CarpetaDatos = ""
+        [string]$CarpetaDatos = "",
+        [string]$MoverDesde = "",
+        [string]$MoverHasta = "",
+        [bool]$Forzar = $false
     )
     $lista = (@($Aplicaciones | Where-Object { $_ }) -join ",")
     $comunes = @{ Aplicaciones = $lista; KitRaiz = $KitRaiz; Destino = $Destino }
@@ -116,6 +119,8 @@ function Nuevo-PlanMantenimiento {
         "desinstalar" { return @(Nuevo-PasoPlan -Id "12" -Nombre "Desinstalar los comandos" -Script (Join-Path $CarpetaPasos "12-desinstalar-comandos.ps1") -Parametros ($comunes + @{ Confirmado = $Confirmado })) }
         "ver-cambios" { return @(Nuevo-PasoPlan -Id "13" -Nombre "Ver qué cambiaría el kit" -Script (Join-Path $CarpetaPasos "13-actualizar-kit.ps1") -Parametros @{ KitRaiz = $KitRaiz }) }
         "actualizar-kit" { return @(Nuevo-PasoPlan -Id "13" -Nombre "Actualizar el kit" -Script (Join-Path $CarpetaPasos "13-actualizar-kit.ps1") -Parametros @{ KitRaiz = $KitRaiz; Confirmado = $Confirmado }) }
+        "mover-comprobar" { return @(Nuevo-PasoPlan -Id "15" -Nombre "Comprobar la mudanza de carpetas" -Script (Join-Path $CarpetaPasos "15-mover-carpeta.ps1") -Parametros @{ KitRaiz = $KitRaiz; Desde = $MoverDesde; Hasta = $MoverHasta; Forzar = $Forzar }) }
+        "mover-aplicar" { return @(Nuevo-PasoPlan -Id "15" -Nombre "Mover las carpetas" -Script (Join-Path $CarpetaPasos "15-mover-carpeta.ps1") -Parametros @{ KitRaiz = $KitRaiz; Desde = $MoverDesde; Hasta = $MoverHasta; Aplicar = $true; Forzar = $Forzar }) }
         "exportar-diagnostico" { return @(Nuevo-PasoPlan -Id "14" -Nombre "Exportar el diagnóstico" -Script (Join-Path $CarpetaPasos "14-exportar-diagnostico.ps1") -Parametros @{ KitRaiz = $KitRaiz; CarpetaDatos = $CarpetaDatos }) }
     }
 }

@@ -13,19 +13,22 @@ a `Documentos\\Proyectos IA`. Con un solo proyecto, use `mover_proyecto.py`. Uso
   --sin-vecinos   no revisa los proyectos que ya estaban en la carpeta de destino.
   --incluir-historicas  reescribe también las carpetas históricas (por defecto son cortes congelados).
   --no-reinstalar no vuelve a instalar los comandos del kit.
+  --comprobar-uso en la simulación, comprueba además qué carpetas están en uso (las renombra un instante y las devuelve)
+                  y termina con una línea `LISTO_PARA_MOVER: SI` o `NO (motivo)`. Con --aplicar se comprueba siempre.
 
 Qué hace, en este orden:
   1. Revisa antes de tocar nada: que ANTES exista, que el destino no quede dentro del origen, que ningún nombre
      choque con uno que ya esté en el destino y qué proyectos tienen cambios sin guardar.
-  2. Mueve. Si DESPUES no existe, renombra ANTES. Si existe, mueve cada elemento de ANTES dentro de DESPUES y quita
+  2. Comprueba que nada esté en uso (renombra cada elemento un instante y lo devuelve) y se niega si algo lo está.
+  3. Mueve. Si DESPUES no existe, renombra ANTES. Si existe, mueve cada elemento de ANTES dentro de DESPUES y quita
      ANTES cuando queda vacía. Cerrar antes las ventanas y los programas que usen esas carpetas: Windows no
      mueve una carpeta en uso, y la herramienta lo dice.
-  3. Reescribe las rutas absolutas escritas en los archivos de cada proyecto movido y de sus vecinos con la lógica de
+  4. Reescribe las rutas absolutas escritas en los archivos de cada proyecto movido y de sus vecinos con la lógica de
      `mover_proyecto.py` (las cuatro formas de la ruta, saltos de línea y BOM conservados, carpetas históricas fuera).
-  4. Actualiza `~/.kit-universal/`: la ruta del kit (`ruta.txt`) y el registro de ubicaciones de los proyectos.
-  5. Mueve en `~/.claude/projects/` el historial y la memoria automática de cada carpeta movida, que Claude Code
+  5. Actualiza `~/.kit-universal/`: la ruta del kit (`ruta.txt`) y el registro de ubicaciones de los proyectos.
+  6. Mueve en `~/.claude/projects/` el historial y la memoria automática de cada carpeta movida, que Claude Code
      guarda por ruta: sin esto, las preferencias guardadas se perderían.
-  6. Vuelve a instalar los comandos del kit apuntando a su nueva ubicación (Claude Code y Codex/OpenCode).
+  7. Vuelve a instalar los comandos del kit apuntando a su nueva ubicación (Claude Code y Codex/OpenCode).
 
 Lo que solo informa, sin tocarlo: si `~/.claude/CLAUDE.md` o `~/.claude.json` mencionan la ruta antigua, y los
 accesos directos y las ventanas recientes de VS Code. Para deshacer, se ejecuta de nuevo con ANTES y DESPUES
@@ -186,6 +189,35 @@ def reescribir(carpetas: list[tuple[str, Path]], antes: str, despues: str, aplic
     return informe or ["  Ningún archivo menciona la ruta antigua."], fallos
 
 
+SONDA = ".kit-sonda"
+
+
+def en_uso(elementos: list[Path]) -> list[str]:
+    """Los elementos que el sistema no deja renombrar ahora, señal de que una ventana o un programa los usa.
+
+    Cada uno se renombra un instante a un nombre temporal y se devuelve a su nombre. En Windows, una carpeta que tiene
+    abierta una ventana de VS Code, una sesión de Claude Code o cualquier programa con ella (o con algo de su interior)
+    como carpeta de trabajo no se puede renombrar ni mover. Si un elemento no se pudiera devolver a su nombre, falla con
+    el aviso de qué renombrar a mano.
+    """
+    bloqueados = []
+    for elemento in elementos:
+        temporal = elemento.with_name(elemento.name + SONDA)
+        if os.path.lexists(temporal):
+            bloqueados.append(f"{elemento.name} (ya existe {temporal.name}; quitarlo a mano)")
+            continue
+        try:
+            os.rename(elemento, temporal)
+        except OSError:
+            bloqueados.append(elemento.name)
+            continue
+        try:
+            os.rename(temporal, elemento)
+        except OSError as error:
+            raise ErrorDeUso(f"{elemento} quedó con el nombre {temporal.name} y no se pudo devolver ({error}). Renombrarla a mano a {elemento.name}.") from error
+    return bloqueados
+
+
 def mover(plan: Plan, antes: Path, despues: Path) -> list[str]:
     informe = []
     try:
@@ -299,15 +331,23 @@ def lo_que_solo_se_informa(home: Path, antes: str) -> list[str]:
 
 
 def ejecutar(antes: str, despues: str, aplicar: bool, forzar: bool, vecinos: bool, historicas: bool, reinstalar: bool, home: Path,
-             reinstalador: Callable[[str], list[str]] = reinstalar_comandos) -> tuple[list[str], int]:
+             reinstalador: Callable[[str], list[str]] = reinstalar_comandos, comprobar_uso: bool = False) -> tuple[list[str], int]:
     antes, despues = os.path.normpath(antes), os.path.normpath(despues)
     if not (os.path.isabs(antes) and os.path.isabs(despues)):
         raise ErrorDeUso("ANTES y DESPUES deben ser rutas absolutas")
     plan = plan_de_movimiento(Path(antes), Path(despues), vecinos)
     if aplicar and plan.sucios and not forzar:
         raise ErrorDeUso("estos proyectos tienen cambios sin guardar en Git; guárdelos antes o use --forzar: " + ", ".join(plan.sucios))
-    informe = [("Simulación: no se escribió nada. " if not aplicar else "")
-               + f"{plan.modo.capitalize()} {antes} -> {despues} ({len(plan.movidos)} elementos)."]
+    # Antes de empezar a mover se comprueba que nada esté en uso: una mudanza a medias es peor que ninguna.
+    bloqueados = en_uso(plan.movidos + ([Path(antes)] if plan.modo == "fusionar" else [])) if (aplicar or comprobar_uso) else []
+    if aplicar and bloqueados:
+        raise ErrorDeUso("no se movió nada porque estas carpetas están en uso (cerrar las ventanas de VS Code y de Claude Code, y los programas que las usen): "
+                         + ", ".join(bloqueados))
+    cabecera = "" if aplicar else ("Simulación: no se movió ni se reescribió nada (la comprobación de uso renombra cada carpeta un instante y la devuelve). "
+                                   if comprobar_uso else "Simulación: no se escribió nada. ")
+    informe = [cabecera + f"{plan.modo.capitalize()} {antes} -> {despues} ({len(plan.movidos)} elementos)."]
+    if comprobar_uso and not aplicar:
+        informe.append(("En uso (Windows no las deja mover): " + ", ".join(bloqueados)) if bloqueados else "En uso: ninguna de las carpetas a mover.")
     if plan.sucios:
         informe.append(f"Con cambios sin guardar en Git ({len(plan.sucios)}): {', '.join(plan.sucios[:LIMITE_LINEAS])}")
     fallos = 0
@@ -325,6 +365,9 @@ def ejecutar(antes: str, despues: str, aplicar: bool, forzar: bool, vecinos: boo
         else:
             informe.append(f"Comandos del kit: se reinstalarían con `instalar.py --kit {kit_nuevo}`" + ("." if not aplicar else " (omitido por --no-reinstalar)."))
     informe += lo_que_solo_se_informa(home, antes)
+    if comprobar_uso and not aplicar:
+        motivos = (["hay carpetas en uso"] if bloqueados else []) + (["hay proyectos con cambios sin guardar y no se pidió --forzar"] if plan.sucios and not forzar else [])
+        informe.append("LISTO_PARA_MOVER: SI" if not motivos else "LISTO_PARA_MOVER: NO (" + "; ".join(motivos) + ")")
     return informe, 1 if fallos else 0
 
 
@@ -340,10 +383,11 @@ def main(argumentos: list[str] | None = None) -> int:
     a.add_argument("--sin-vecinos", action="store_true")
     a.add_argument("--incluir-historicas", action="store_true")
     a.add_argument("--no-reinstalar", action="store_true")
+    a.add_argument("--comprobar-uso", action="store_true")
     args = a.parse_args(argumentos)
     try:
         informe, codigo = ejecutar(args.antes, args.despues, args.aplicar, args.forzar, not args.sin_vecinos, args.incluir_historicas,
-                                   not args.no_reinstalar, Path.home())
+                                   not args.no_reinstalar, Path.home(), comprobar_uso=args.comprobar_uso)
     except (ErrorDeUso, mp.ErrorDeUso) as error:
         print(f"Error: {error}", file=sys.stderr)
         return 2

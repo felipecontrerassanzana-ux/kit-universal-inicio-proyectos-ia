@@ -257,3 +257,44 @@ function Ejecutar-InstaladorComandos {
     foreach ($linea in $lineas) { Write-Host $linea }
     return $codigo
 }
+
+$script:CarpetaMoverKit = "04_Recursos_Reutilizables\Codigo\Mover_proyecto"
+
+function Ejecutar-MoverCarpeta {
+    # Llama a mover_carpeta.py desde una copia en la carpeta temporal, para que ni la herramienta ni este proceso usen
+    # archivos del árbol que se va a mover (el kit puede estar dentro de él). Sin -Aplicar solo comprueba: simula y mira
+    # qué carpetas están en uso. Devuelve su código de salida y deja su texto en la salida del paso.
+    param(
+        [Parameter(Mandatory = $true)][string]$Python,
+        [Parameter(Mandatory = $true)][string]$KitRaiz,
+        [Parameter(Mandatory = $true)][string]$Desde,
+        [Parameter(Mandatory = $true)][string]$Hasta,
+        [bool]$Aplicar = $false,
+        [bool]$Forzar = $false
+    )
+    $herramienta = Join-Path $KitRaiz $script:CarpetaMoverKit
+    $temporal = Join-Path ([System.IO.Path]::GetTempPath()) ("KitUniversal-mover-" + [guid]::NewGuid().ToString("N"))
+    New-Item -ItemType Directory -Path $temporal -Force | Out-Null
+    Get-ChildItem -LiteralPath $herramienta -Filter "*.py" -File | Copy-Item -Destination $temporal
+    # Una barra final dentro de unas comillas se leería como comilla escapada.
+    $argumentos = @("-I", (Join-Path $temporal "mover_carpeta.py"), $Desde.TrimEnd("\", "/"), $Hasta.TrimEnd("\", "/"))
+    if ($Aplicar) { $argumentos += "--aplicar" } else { $argumentos += "--comprobar-uso" }
+    if ($Forzar) { $argumentos += "--forzar" }
+    # Como con instalar.py: la herramienta escribe en UTF-8 y PowerShell 5.1 lee con la página de códigos de la consola.
+    $codificacionAnterior = $null
+    try { $codificacionAnterior = [Console]::OutputEncoding; [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch { $codificacionAnterior = $null }
+    $lineas = @()
+    $codigo = 1
+    $interprete = $Python
+    Push-Location -LiteralPath $temporal
+    try {
+        $lineas = @(Usar-StderrTolerante { & $interprete @argumentos 2>&1 | ForEach-Object { "{0}" -f $_ } })
+        $codigo = $LASTEXITCODE
+    } finally {
+        Pop-Location
+        if ($codificacionAnterior) { try { [Console]::OutputEncoding = $codificacionAnterior } catch { $null = $_ } }
+        Remove-Item -LiteralPath $temporal -Recurse -Force -ErrorAction SilentlyContinue
+    }
+    foreach ($linea in $lineas) { Write-Host $linea }
+    return $codigo
+}
