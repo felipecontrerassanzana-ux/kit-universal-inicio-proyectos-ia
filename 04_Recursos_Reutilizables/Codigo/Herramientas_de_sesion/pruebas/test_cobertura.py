@@ -258,6 +258,39 @@ class Evaluacion(Base):
                 if r.modo == "seccion":
                     self.assertIsNotNone(cb.rango_requerido(r), r.seccion)
 
+    def test_recibir_y_revisar_exigen_el_minimo_de_arrancar_en_el_proyecto(self) -> None:
+        for comando in ("recibir", "revisar"):
+            lista = {r.nombre: r for r in cb.requisitos(self.raiz, comando)}
+            self.assertEqual(lista["AGENTS.md"].modo, "entero", comando)
+            self.assertEqual(lista["docs/MEMORIA_PERSISTENTE.md"].modo, "estado_vigente", comando)
+            self.assertTrue(lista["docs/ROADMAP.md"].obligatorio, comando)
+            self.assertFalse(lista["docs/HISTORIA.md"].obligatorio, comando)
+            self.usuario(f"<command-name>/kit-{comando}</command-name>")
+            self.leer("AGENTS.md")
+            self.leer("docs/MEMORIA_PERSISTENTE.md")
+            self.leer("docs/CASOS.md")
+            lineas, codigo = self.evaluar(comando)
+            self.assertEqual(codigo, 1, comando)
+            self.assertEqual(lineas[0], f"COBERTURA: INCOMPLETA ({comando})")
+            self.assertTrue(any(l.startswith("falta:") and "ROADMAP" in l for l in lineas), comando)
+            self.leer("docs/ROADMAP.md")
+            lineas, codigo = self.evaluar(comando)
+            self.assertEqual(codigo, 0, lineas)
+            self.assertEqual(lineas[0], f"COBERTURA: COMPLETA ({comando})")
+            self.eventos.clear()
+
+    def test_recibir_y_revisar_no_exigen_un_agents_que_el_proyecto_no_tiene(self) -> None:
+        (self.raiz / "AGENTS.md").unlink()
+        for comando in ("recibir", "revisar"):
+            nombres = [r.nombre for r in cb.requisitos(self.raiz, comando)]
+            self.assertNotIn("AGENTS.md", nombres, comando)
+            self.usuario(f"<command-name>/kit-{comando}</command-name>")
+            self.leer("docs/MEMORIA_PERSISTENTE.md")
+            lineas, codigo = self.evaluar(comando)
+            self.assertEqual(codigo, 0, lineas)
+            self.eventos.clear()
+        self.assertIn("AGENTS.md", [r.nombre for r in cb.requisitos(self.raiz, "retomar")])
+
     def test_la_orden(self) -> None:
         self.usuario("<command-name>/kit-retomar</command-name>")
         self.registro.write_text("\n".join(json.dumps(e) for e in self.eventos), encoding="utf-8")

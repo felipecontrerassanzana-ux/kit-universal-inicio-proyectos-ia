@@ -1,8 +1,24 @@
 {
-  "_nota": "Manifiesto de lectura de los comandos del kit: lo que cada uno exige leer antes de informar o proponer. Es la única fuente de esa lista; los comandos y `sesion.py cobertura` la usan. Modos: «entero» (todas las líneas), «seccion» (la sección nombrada, con sus subsecciones) y «estado_vigente» (el apartado «Estado vigente» de la memoria). «seccion_de_inicio» suma lo que cita la sección de inicio del AGENTS.md del proyecto; ahí, una línea que dice «consulta» o «no hace falta… en cada sesión» queda como consulta, no obligatoria, y «el resumen de X» o «el estado vigente de X» piden solo esa parte. Un registro histórico de más de unos 60 KB no se exige entero: basta buscar en él.",
+  "_nota": "Manifiesto de lectura de los comandos del kit: lo que cada uno exige leer antes de informar o proponer. Es la única fuente de esa lista; los comandos y `sesion.py cobertura` la usan. Modos: «entero» (todas las líneas), «seccion» (la sección nombrada, con sus subsecciones) y «estado_vigente» (el apartado «Estado vigente» de la memoria). «seccion_de_inicio» suma lo que cita la sección de inicio del AGENTS.md del proyecto; ahí, una línea que dice «consulta» o «no hace falta… en cada sesión» queda como consulta, no obligatoria, y «el resumen de X» o «el estado vigente de X» piden solo esa parte. Un registro histórico de más de unos 60 KB no se exige entero: basta buscar en él. «recibir» y «revisar» exigen solo este mínimo, el de arrancar en el proyecto; un proyecto que aún no sigue el kit puede no tener `AGENTS.md`, y entonces no se exige; lo demás que leen (los entregables, el resto de lo vigente) depende de cada proyecto y se declara a mano.",
   "retomar": {
     "proyecto": [
       {"ruta": "AGENTS.md", "modo": "entero"},
+      {"ruta": "INICIO_PROYECTO.md", "modo": "entero", "si_existe": true},
+      {"memoria": true, "modo": "estado_vigente"}
+    ],
+    "seccion_de_inicio": true
+  },
+  "recibir": {
+    "proyecto": [
+      {"ruta": "AGENTS.md", "modo": "entero", "si_existe": true},
+      {"ruta": "INICIO_PROYECTO.md", "modo": "entero", "si_existe": true},
+      {"memoria": true, "modo": "estado_vigente"}
+    ],
+    "seccion_de_inicio": true
+  },
+  "revisar": {
+    "proyecto": [
+      {"ruta": "AGENTS.md", "modo": "entero", "si_existe": true},
       {"ruta": "INICIO_PROYECTO.md", "modo": "entero", "si_existe": true},
       {"memoria": true, "modo": "estado_vigente"}
     ],
