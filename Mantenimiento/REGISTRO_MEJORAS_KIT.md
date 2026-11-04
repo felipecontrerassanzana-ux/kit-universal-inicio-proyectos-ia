@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-167 — publicación de la versión 3.15.0 · 2026-11-04
 - MK-166 — registro interno de los proyectos para probar los comandos · 2026-11-04
 - MK-165 — con un registro dividido, si lo encontrado no basta se abre el tramo que falta o se dice qué no se leyó · 2026-11-04 · RK-63
 - MK-164 — el verificador de proyecto avisa cuando un documento de la raíz declara una versión distinta de la de la memoria · 2026-11-04 · RK-94
