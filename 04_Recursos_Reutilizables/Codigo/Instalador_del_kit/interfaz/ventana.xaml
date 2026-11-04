@@ -374,7 +374,7 @@
       <TabItem x:Name="TabMover" Header="Mover carpeta">
         <DockPanel Margin="12">
           <StackPanel DockPanel.Dock="Top">
-            <TextBlock TextWrapping="Wrap" Foreground="{StaticResource TextoSuave}" Margin="0,0,0,10" Text="Mueve todo lo que hay dentro de una carpeta a otra y rehace lo que dependía de su ruta: las rutas escritas en los proyectos, el registro y la ruta del kit, la memoria de Claude Code y los comandos instalados. Primero se comprueba sin mover nada. Cierre antes las ventanas de VS Code y de Claude Code que usen esas carpetas: Windows no deja mover una carpeta en uso, y la comprobación se lo dirá."/>
+            <TextBlock TextWrapping="Wrap" Foreground="{StaticResource TextoSuave}" Margin="0,0,0,10" Text="Lleva todo lo que hay dentro de una carpeta a otra y rehace lo que dependía de su ruta: las rutas escritas en los proyectos, el registro y la ruta del kit, la memoria de Claude Code y los comandos instalados. No mueve: COPIA, comprueba que la copia es idéntica archivo por archivo (con el SHA-256 de cada uno) y deja el original intacto. Borrar el original es un paso aparte, y solo se permite si el original no cambió. Todo queda registrado. Cierre antes las ventanas de VS Code y de Claude Code que usen esas carpetas, y pulse Comprobar."/>
             <TextBlock Foreground="{StaticResource TextoSuave}" FontSize="12" Text="Desde: la carpeta cuyo contenido se mueve"/>
             <DockPanel Margin="0,2,0,8">
               <Button x:Name="BtnMoverDesde" DockPanel.Dock="Right" Margin="8,0,0,0" Content="Examinar…"/>
@@ -388,9 +388,11 @@
             <CheckBox x:Name="ChkMoverForzar" Margin="0,0,0,8" Content="Acepto mover aunque haya proyectos con cambios sin guardar en Git (conviene guardarlos antes)"/>
             <WrapPanel Margin="0,0,0,8">
               <Button x:Name="BtnMoverComprobar" Content="Comprobar"/>
-              <Button x:Name="BtnMoverAplicar" Style="{StaticResource BotonPrincipal}" Content="Mover"/>
+              <Button x:Name="BtnMoverAplicar" Style="{StaticResource BotonPrincipal}" Content="Copiar y verificar"/>
+              <Button x:Name="BtnMoverBorrar" Content="Borrar el original…"/>
             </WrapPanel>
-            <TextBlock x:Name="TextoEstadoMover" Foreground="{StaticResource TextoSuave}" Margin="0,0,0,8" TextWrapping="Wrap" Text="Indique las dos carpetas y pulse Comprobar. «Mover» se habilita cuando la comprobación sale bien."/>
+            <TextBlock x:Name="TextoEstadoMover" Foreground="{StaticResource TextoSuave}" Margin="0,0,0,8" TextWrapping="Wrap" Text="Indique las dos carpetas y pulse Comprobar. «Copiar y verificar» se habilita cuando la comprobación sale bien."/>
+            <TextBlock x:Name="TextoUltimaMudanza" Foreground="{StaticResource TextoSuave}" Margin="0,0,0,8" TextWrapping="Wrap" Text=""/>
             <TextBlock FontWeight="SemiBold" Text="Resultado"/>
           </StackPanel>
           <TextBox x:Name="TextoSalidaMover" Margin="0,4,0,0" FontFamily="Consolas" FontSize="12" TextWrapping="NoWrap" HorizontalScrollBarVisibility="Auto"/>

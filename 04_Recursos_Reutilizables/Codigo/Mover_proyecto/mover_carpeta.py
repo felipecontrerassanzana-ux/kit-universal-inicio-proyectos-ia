@@ -1,38 +1,46 @@
-"""Mueve una carpeta que agrupa proyectos y rehace todo lo que dependía de su ruta, en este equipo.
+r"""Mueve una carpeta que agrupa proyectos copiando y verificando, y rehace todo lo que dependía de su ruta, en este equipo.
 
-Sirve para cualquier ruta de origen y de destino, por ejemplo subir los proyectos de `Documentos\\Proyectos IA\\ChatGPT`
-a `Documentos\\Proyectos IA`. Con un solo proyecto, use `mover_proyecto.py`. Uso:
+Sirve para cualquier ruta de origen y de destino, por ejemplo subir los proyectos de `Documentos\Proyectos IA\ChatGPT`
+a `Documentos\Proyectos IA`. Con un solo proyecto, use `mover_proyecto.py`. Uso:
 
-    python mover_carpeta.py ANTES DESPUES                 # simulación: no escribe nada
-    python mover_carpeta.py ANTES DESPUES --aplicar       # mueve y reescribe
-    python mover_carpeta.py ANTES DESPUES --aplicar --forzar --sin-vecinos --incluir-historicas --no-reinstalar
+    python mover_carpeta.py ANTES DESPUES                      # comprobación: no escribe nada
+    python mover_carpeta.py ANTES DESPUES --comprobar-uso      # además, qué carpetas están en uso y si hay espacio
+    python mover_carpeta.py ANTES DESPUES --aplicar [--forzar] # copia, verifica y reescribe; el original no se toca
+    python mover_carpeta.py --borrar-original REGISTRO [--aplicar]   # paso aparte: sin --aplicar solo comprueba
 
   ANTES, DESPUES  rutas absolutas actual y nueva. Cada ruta que estaba bajo ANTES pasa a estar bajo DESPUES.
   --aplicar       escribe. Sin ella no se escribe nada, nunca.
-  --forzar        aplica aunque algún proyecto tenga cambios sin guardar en Git (la simulación los lista).
+  --modo          «copiar» (el predeterminado) o «mover». Copiar duplica, prueba que la copia es idéntica y deja el original
+                  intacto; mover lo renombra (rápido, sin copia ni prueba, solo en el mismo disco).
+  --registro      carpeta donde se deja el registro de cada mudanza (por defecto ~/.kit-universal/mudanzas).
+  --forzar        aplica aunque algún proyecto tenga cambios sin guardar en Git (la comprobación los lista).
   --sin-vecinos   no revisa los proyectos que ya estaban en la carpeta de destino.
   --incluir-historicas  reescribe también las carpetas históricas (por defecto son cortes congelados).
   --no-reinstalar no vuelve a instalar los comandos del kit.
-  --comprobar-uso en la simulación, comprueba además qué carpetas están en uso (las renombra un instante y las devuelve)
-                  y termina con una línea `LISTO_PARA_MOVER: SI` o `NO (motivo)`. Con --aplicar se comprueba siempre.
+  --comprobar-uso en la comprobación, mira además qué carpetas están en uso (las renombra un instante y las devuelve) y si hay
+                  espacio, y termina con una línea `LISTO_PARA_MOVER: SI` o `NO (motivo)`. Con --aplicar se comprueba siempre.
+  --borrar-original REGISTRO   borra el original de una mudanza completa, tras volver a comprobar que no cambió.
 
-Qué hace, en este orden:
-  1. Revisa antes de tocar nada: que ANTES exista, que el destino no quede dentro del origen, que ningún nombre
-     choque con uno que ya esté en el destino y qué proyectos tienen cambios sin guardar.
-  2. Comprueba que nada esté en uso (renombra cada elemento un instante y lo devuelve) y se niega si algo lo está.
-  3. Mueve. Si DESPUES no existe, renombra ANTES. Si existe, mueve cada elemento de ANTES dentro de DESPUES y quita
-     ANTES cuando queda vacía. Cerrar antes las ventanas y los programas que usen esas carpetas: Windows no
-     mueve una carpeta en uso, y la herramienta lo dice.
-  4. Reescribe las rutas absolutas escritas en los archivos de cada proyecto movido y de sus vecinos con la lógica de
-     `mover_proyecto.py` (las cuatro formas de la ruta, saltos de línea y BOM conservados, carpetas históricas fuera).
-  5. Actualiza `~/.kit-universal/`: la ruta del kit (`ruta.txt`) y el registro de ubicaciones de los proyectos.
-  6. Mueve en `~/.claude/projects/` el historial y la memoria automática de cada carpeta movida, que Claude Code
-     guarda por ruta: sin esto, las preferencias guardadas se perderían.
-  7. Vuelve a instalar los comandos del kit apuntando a su nueva ubicación (Claude Code y Codex/OpenCode).
+Qué hace con --aplicar en modo copiar, en este orden (si una fase falla, lo que ya estaba queda como estaba y el original no se toca):
+  1. Espacio: comprueba que el disco tenga lugar para la copia.
+  2. Manifiesto del origen: tipo, tamaño, fecha, atributos y SHA-256 de cada elemento; si algo no se puede leer, se detiene.
+  3. Copia de cada elemento (robocopy en Windows; los enlaces y las uniones se copian como enlaces, sin seguirlos).
+  4. Verificación: manifiesto de la copia comparado con el del origen; cualquier diferencia detiene todo y quita la copia.
+  5. Reescribe las rutas absolutas solo en la copia (la lógica de `mover_proyecto.py`), con el hash de cada archivo antes y después.
+  6. Segunda verificación: la copia solo difiere del origen en lo reescrito, y lo reescrito tiene el hash esperado.
+  7. Reescribe en su sitio las rutas de los proyectos vecinos (los que ya estaban en el destino), con respaldo de cada original.
+  8. El equipo: copia y verifica el historial y la memoria de Claude Code, y actualiza `ruta.txt`, el registro de ubicaciones
+     y los comandos instalados, con respaldo de lo anterior.
+Antes de empezar comprueba que nada esté en uso: en Windows, una carpeta con una ventana de VS Code, una sesión de Claude Code
+o un programa con ella como carpeta de trabajo se copia mal (sus archivos cambian) y no se puede borrar después.
 
-Lo que solo informa, sin tocarlo: si `~/.claude/CLAUDE.md` o `~/.claude.json` mencionan la ruta antigua, y los
-accesos directos y las ventanas recientes de VS Code. Para deshacer, se ejecuta de nuevo con ANTES y DESPUES
-intercambiados. Sale con 0 si terminó, con 1 si algo falló después de empezar a escribir y con 2 si no pudo empezar.
+Todo queda en una carpeta de registro por mudanza: informe con la hora de cada línea, manifiestos de cada archivo, verificaciones,
+archivos reescritos, respaldos y resultado. Borrar el original es otra orden: vuelve a comprobar que el original no cambió desde
+la copia y que todo está en el destino, y solo entonces borra; los historiales de Claude Code del origen se dejan.
+
+Lo que no se copia ni se compara: los permisos de acceso (ACL), los flujos de datos alternativos, la fecha de creación y los propietarios.
+Lo que solo informa, sin tocarlo: si `~/.claude/CLAUDE.md` o `~/.claude.json` mencionan la ruta antigua, y los accesos directos y las
+ventanas recientes de VS Code. Sale con 0 si terminó, con 1 si la mudanza falló o quedó incompleta y con 2 si no pudo empezar.
 """
 
 from __future__ import annotations
@@ -331,7 +339,11 @@ def lo_que_solo_se_informa(home: Path, antes: str) -> list[str]:
 
 
 def ejecutar(antes: str, despues: str, aplicar: bool, forzar: bool, vecinos: bool, historicas: bool, reinstalar: bool, home: Path,
-             reinstalador: Callable[[str], list[str]] = reinstalar_comandos, comprobar_uso: bool = False) -> tuple[list[str], int]:
+             reinstalador: Callable[[str], list[str]] = reinstalar_comandos, comprobar_uso: bool = False, modo: str = "copiar",
+             registro: Path | None = None) -> tuple[list[str], int]:
+    """`modo` «copiar» (el predeterminado): copia, verifica archivo por archivo y deja el original intacto; «mover»: lo renombra."""
+    if modo not in ("copiar", "mover"):
+        raise ErrorDeUso(f"modo desconocido: {modo}")
     antes, despues = os.path.normpath(antes), os.path.normpath(despues)
     if not (os.path.isabs(antes) and os.path.isabs(despues)):
         raise ErrorDeUso("ANTES y DESPUES deben ser rutas absolutas")
@@ -343,9 +355,24 @@ def ejecutar(antes: str, despues: str, aplicar: bool, forzar: bool, vecinos: boo
     if aplicar and bloqueados:
         raise ErrorDeUso("no se movió nada porque estas carpetas están en uso (cerrar las ventanas de VS Code y de Claude Code, y los programas que las usen): "
                          + ", ".join(bloqueados))
+    if modo == "copiar" and aplicar:
+        import mudanza_verificada
+        return mudanza_verificada.copiar_y_verificar(antes, despues, plan, historicas, reinstalar, home, reinstalador,
+                                                     registro or home / ".kit-universal" / "mudanzas")
     cabecera = "" if aplicar else ("Simulación: no se movió ni se reescribió nada (la comprobación de uso renombra cada carpeta un instante y la devuelve). "
                                    if comprobar_uso else "Simulación: no se escribió nada. ")
     informe = [cabecera + f"{plan.modo.capitalize()} {antes} -> {despues} ({len(plan.movidos)} elementos)."]
+    sin_espacio = False
+    if modo == "copiar":
+        import copia_verificada
+        archivos, carpetas, total = copia_verificada.tamano_y_cuenta([o for o in plan.movidos])
+        destino_para_espacio = Path(despues) if Path(despues).exists() else Path(despues).parent
+        libre = shutil.disk_usage(str(destino_para_espacio)).free
+        necesario = int(total * 1.05) + 200 * 1024 * 1024
+        sin_espacio = libre < necesario
+        informe.append(f"Modo copiar: se copian {archivos} archivos y {carpetas} carpetas ({total / 1024 ** 3:.2f} GB), se verifica la copia archivo por archivo "
+                       f"(SHA-256) y el original no se toca; borrarlo es un paso aparte. Espacio libre: {libre / 1024 ** 3:.1f} GB"
+                       + (" (NO alcanza)." if sin_espacio else " (alcanza)."))
     if comprobar_uso and not aplicar:
         informe.append(("En uso (Windows no las deja mover): " + ", ".join(bloqueados)) if bloqueados else "En uso: ninguna de las carpetas a mover.")
     if plan.sucios:
@@ -366,7 +393,8 @@ def ejecutar(antes: str, despues: str, aplicar: bool, forzar: bool, vecinos: boo
             informe.append(f"Comandos del kit: se reinstalarían con `instalar.py --kit {kit_nuevo}`" + ("." if not aplicar else " (omitido por --no-reinstalar)."))
     informe += lo_que_solo_se_informa(home, antes)
     if comprobar_uso and not aplicar:
-        motivos = (["hay carpetas en uso"] if bloqueados else []) + (["hay proyectos con cambios sin guardar y no se pidió --forzar"] if plan.sucios and not forzar else [])
+        motivos = (["hay carpetas en uso"] if bloqueados else []) + (["hay proyectos con cambios sin guardar y no se pidió --forzar"] if plan.sucios and not forzar else []) \
+            + (["no hay espacio en el disco para la copia"] if sin_espacio else [])
         informe.append("LISTO_PARA_MOVER: SI" if not motivos else "LISTO_PARA_MOVER: NO (" + "; ".join(motivos) + ")")
     return informe, 1 if fallos else 0
 
@@ -376,8 +404,12 @@ def main(argumentos: list[str] | None = None) -> int:
         if hasattr(flujo, "reconfigure"):
             flujo.reconfigure(encoding="utf-8")
     a = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    a.add_argument("antes")
-    a.add_argument("despues")
+    a.add_argument("antes", nargs="?")
+    a.add_argument("despues", nargs="?")
+    a.add_argument("--modo", choices=("copiar", "mover"), default="copiar")
+    a.add_argument("--registro", type=Path, help="carpeta donde se deja el registro de cada mudanza (por defecto ~/.kit-universal/mudanzas)")
+    a.add_argument("--borrar-original", type=Path, metavar="REGISTRO",
+                   help="borra el original de la mudanza cuyo registro es esta carpeta, tras comprobar que no cambió; sin --aplicar solo comprueba")
     a.add_argument("--aplicar", action="store_true")
     a.add_argument("--forzar", action="store_true")
     a.add_argument("--sin-vecinos", action="store_true")
@@ -386,8 +418,15 @@ def main(argumentos: list[str] | None = None) -> int:
     a.add_argument("--comprobar-uso", action="store_true")
     args = a.parse_args(argumentos)
     try:
+        if args.borrar_original:
+            import mudanza_verificada
+            informe, codigo = mudanza_verificada.borrar_original(args.borrar_original, args.aplicar)
+            print("\n".join(informe))
+            return codigo
+        if not (args.antes and args.despues):
+            raise ErrorDeUso("faltan ANTES y DESPUES")
         informe, codigo = ejecutar(args.antes, args.despues, args.aplicar, args.forzar, not args.sin_vecinos, args.incluir_historicas,
-                                   not args.no_reinstalar, Path.home(), comprobar_uso=args.comprobar_uso)
+                                   not args.no_reinstalar, Path.home(), comprobar_uso=args.comprobar_uso, modo=args.modo, registro=args.registro)
     except (ErrorDeUso, mp.ErrorDeUso) as error:
         print(f"Error: {error}", file=sys.stderr)
         return 2
@@ -396,4 +435,6 @@ def main(argumentos: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    # Se vuelve a importar con su nombre para que haya una sola copia del módulo: lo que importa mudanza_verificada comparte sus clases.
+    import mover_carpeta
+    sys.exit(mover_carpeta.main())

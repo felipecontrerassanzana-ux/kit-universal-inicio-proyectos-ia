@@ -28,21 +28,34 @@ Opciones:
 Para subir, bajar o renombrar la carpeta que contiene a varios proyectos, desde cualquier ruta a cualquier otra, por ejemplo de `Documentos\Proyectos IA\ChatGPT` a `Documentos\Proyectos IA`:
 
 ```text
-python mover_carpeta.py ANTES DESPUES                 # simulación: no escribe nada
-python mover_carpeta.py ANTES DESPUES --aplicar       # mueve y reescribe
+python mover_carpeta.py ANTES DESPUES                          # comprobación: no escribe nada
+python mover_carpeta.py ANTES DESPUES --comprobar-uso          # además, qué está en uso y si hay espacio
+python mover_carpeta.py ANTES DESPUES --aplicar                # copia, verifica y reescribe; el original no se toca
+python mover_carpeta.py --borrar-original REGISTRO --aplicar   # paso aparte, tras evaluar la copia
 ```
 
-Con un solo proyecto se usa `mover_proyecto.py`. Esta herramienta hace además, para todos los proyectos a la vez, lo que rodea a una mudanza:
+Con un solo proyecto se usa `mover_proyecto.py`. **La mudanza copia, y no mueve**: un renombrado en el mismo disco no puede perder un byte, pero tampoco prueba nada y no deja el original intacto mientras se comprueba. Aquí el original no se toca hasta que la copia está probada idéntica, archivo por archivo, y borrarlo es una orden aparte. `--modo mover` conserva el renombrado, para quien lo prefiera.
 
-1. **Revisa antes de tocar nada:** que `ANTES` exista, que el destino no quede dentro del origen, que ningún nombre choque con uno que ya esté en el destino (no se sobrescribe nada) y qué repositorios tienen cambios sin guardar, incluidos los que están dentro de carpetas que agrupan proyectos. Con cambios sin guardar se niega, salvo con `--forzar`; lo recomendable es guardarlos antes, para que la diferencia de la mudanza sea revisable.
-2. **Comprueba qué está en uso.** Renombra cada carpeta a mover a un nombre temporal y la devuelve; si el sistema no se lo permite, hay una ventana de VS Code, una sesión de Claude Code o un programa usándola. Con `--aplicar` lo hace siempre antes de empezar y se niega si algo está en uso, para no dejar una mudanza a medias; en la simulación se pide con `--comprobar-uso`, que además termina con `LISTO_PARA_MOVER: SI` o `NO (motivo)`. La renombra un instante, así que las fechas de modificación de la carpeta madre cambian.
-3. **Mueve.** Si `DESPUES` no existe, renombra `ANTES`; si existe, mueve cada elemento de `ANTES` dentro de `DESPUES` y quita `ANTES` cuando queda vacía. Hay que cerrar antes las ventanas y los programas que usen esas carpetas.
-4. **Reescribe las rutas absolutas** de los archivos de cada proyecto movido y de sus vecinos (los proyectos que ya estaban en el destino, que también pueden mencionar la ruta antigua, sobre todo la del kit), con la lógica de `mover_proyecto.py`. `--sin-vecinos` los omite.
-5. **Actualiza `~/.kit-universal/`:** la ruta del kit (`ruta.txt`) y el registro de ubicaciones, para que ningún proyecto aparezca como movido.
-6. **Mueve el historial y la memoria automática de Claude Code** de cada carpeta movida en `~/.claude/projects/`, que se guardan por ruta; sin esto, las preferencias guardadas quedarían asociadas a la ruta antigua.
-7. **Vuelve a instalar los comandos del kit** (Claude Code y Codex/OpenCode) apuntando a su nueva ubicación; `--no-reinstalar` lo omite.
+Con `--aplicar`, en este orden; si una fase falla, lo que ya estaba queda como estaba:
 
-Desde el instalador del kit esto mismo se hace sin línea de comandos, en la pestaña «Mover carpeta» (ver su [guía](../Instalador_del_kit/Guía%20del%20instalador.md)). Solo informa, sin tocarlo, si `~/.claude/CLAUDE.md` o `~/.claude.json` (permisos y confianza por carpeta) mencionan la ruta antigua, y recuerda los accesos directos del escritorio y las ventanas recientes de VS Code. Para deshacer, se ejecuta de nuevo con `ANTES` y `DESPUES` intercambiados cuando la mudanza fue un renombrado; con `--forzar`, porque tras aplicar los proyectos quedan con cambios sin guardar (las rutas reescritas). Subir los proyectos a la carpeta madre no se deshace así: habría que volver a crear la carpeta y moverlos a mano.
+1. **Espacio y estado:** que `ANTES` exista, que el destino no quede dentro del origen, que ningún nombre choque con uno que ya esté en el destino (no se sobrescribe nada), que haya lugar en el disco para la copia y qué repositorios tienen cambios sin guardar, incluidos los de carpetas que agrupan proyectos. Con cambios sin guardar se niega, salvo con `--forzar`.
+2. **Qué está en uso:** renombra cada carpeta a mover a un nombre temporal y la devuelve; si el sistema no se lo permite, hay una ventana de VS Code, una sesión de Claude Code o un programa usándola. Se niega a empezar si algo está en uso: se copiaría mientras cambia y no se podría borrar después. La renombra un instante, así que las fechas de modificación de la carpeta madre cambian. En la comprobación se pide con `--comprobar-uso`.
+3. **Manifiesto del origen:** de cada elemento, su tipo, tamaño, fecha de modificación, atributos y el SHA-256 de su contenido. Un enlace o una unión (como los `node_modules` que apuntan a un caché de otro programa) se registra por su destino y no se sigue. Si algo no se puede leer, se detiene.
+4. **Copia** de cada elemento, con `robocopy` en Windows (datos, atributos y fechas de archivos y carpetas, enlaces y uniones como enlaces, rutas de más de 260 caracteres).
+5. **Verificación**, con código independiente del copiador: manifiesto de la copia comparado con el del origen. Cualquier diferencia, o cualquier elemento que no se pueda leer, detiene todo y quita la copia (es seguro: ningún destino existía). No hay «casi igual».
+6. **Reescritura de las rutas absolutas solo en la copia**, con la lógica de `mover_proyecto.py` y el hash de cada archivo antes y después. Después, una **segunda verificación**: la copia solo difiere del origen en lo reescrito, y cada archivo reescrito tiene exactamente el contenido esperado.
+7. **Vecinos:** los proyectos que ya estaban en el destino, que no se copian, se reescriben en su sitio, con respaldo de cada original en el registro. `--sin-vecinos` los omite.
+8. **El equipo:** copia y verifica el historial y la memoria automática de Claude Code (se guardan por ruta; el original queda), actualiza `~/.kit-universal/` (la ruta del kit y el registro de ubicaciones) con respaldo de lo anterior, y vuelve a instalar los comandos del kit (`--no-reinstalar` lo omite).
+
+**Registro.** Cada mudanza deja una carpeta (por defecto en `~/.kit-universal/mudanzas/AAAAMMDD-HHMMSS`; el instalador usa `%LOCALAPPDATA%\KitUniversal\mudanzas`) con: `informe.txt` (lo mismo que se ve, con la hora de cada línea, escrito mientras ocurre), `manifiestos/` (de cada archivo del origen y de la copia, antes y después de reescribir), `verificacion.json` y `verificacion-final.json`, `reescrituras.jsonl` (cada archivo reescrito con su número de apariciones y el hash antes y después), `reescrituras-vecinos.jsonl` y `vecinos-antes/` (el respaldo de cada original), `equipo/` (`ruta.txt` y `proyectos.json` anteriores), el log de `robocopy` de cada elemento y `resultado.json` con el estado: `COMPLETA`, `INCOMPLETA` (algo del equipo no se pudo, con sus avisos) o `FALLIDA`.
+
+**Borrar el original** (`--borrar-original REGISTRO`): solo de una mudanza `COMPLETA`. Vuelve a calcular el manifiesto del original y lo compara con el de antes de copiar: si cambió algo, **no borra** y lo dice (borrarlo perdería ese cambio). Comprueba que cada elemento está en la nueva ubicación (lo que se editó allí desde la copia no impide borrar). Solo entonces borra, sin seguir enlaces (un enlace se quita, no se entra en él) y con archivos de solo lectura, y quita la carpeta contenedora si queda vacía. Los historiales de Claude Code del origen se dejan. Sin `--aplicar` solo comprueba.
+
+**Si algo sale mal** antes de tocar el equipo, el original sigue intacto y la copia se quita; el registro dice qué fase falló y por qué. Una mudanza `INCOMPLETA` o interrumpida no se reanuda sola: para repetirla, hay que quitar las copias que dejó (están listadas en `resultado.json`) y restaurar `ruta.txt` y `proyectos.json` desde `equipo/`.
+
+**Lo que no se copia ni se compara:** los permisos de acceso (ACL), los flujos de datos alternativos, la fecha de creación y los propietarios. **Lo que solo se informa, sin tocarlo:** si `~/.claude/CLAUDE.md` o `~/.claude.json` (permisos y confianza por carpeta) mencionan la ruta antigua, los accesos directos del escritorio y las ventanas recientes de VS Code. Los archivos sueltos de la carpeta contenedora se copian y verifican, pero no se les reescriben rutas.
+
+Desde el instalador del kit esto mismo se hace sin línea de comandos, en la pestaña «Mover carpeta» (ver su [guía](../Instalador_del_kit/Guía%20del%20instalador.md)).
 
 ## Cómo se sabe que un proyecto se movió
 

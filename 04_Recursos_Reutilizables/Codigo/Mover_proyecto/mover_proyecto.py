@@ -108,6 +108,15 @@ def git(raiz: Path, *args: str) -> str | None:
     return salida.decode("utf-8", errors="replace")
 
 
+def es_enlace_o_union(ruta: str) -> bool:
+    """Un enlace simbólico o una unión de Windows: apunta a otra parte y nunca se entra en él (podría estar fuera del proyecto)."""
+    try:
+        st = os.lstat(ruta)
+    except OSError:
+        return False
+    return os.path.islink(ruta) or bool(getattr(st, "st_file_attributes", 0) & 0x400)
+
+
 def archivos_del_proyecto(raiz: Path) -> list[Path]:
     """Los archivos del proyecto: según Git si lo hay (registrados y nuevos no ignorados), o todos."""
     if (git(raiz, "rev-parse", "--is-inside-work-tree") or "").strip() == "true":
@@ -116,8 +125,8 @@ def archivos_del_proyecto(raiz: Path) -> list[Path]:
             return sorted(p for p in (raiz / r for r in listado.split("\0") if r) if p.is_file() and not p.is_symlink())
     resultado = []
     for carpeta, subcarpetas, nombres in os.walk(raiz):
-        subcarpetas[:] = sorted(d for d in subcarpetas if d not in EXCLUIDAS)
-        resultado += [Path(carpeta) / n for n in sorted(nombres) if not (Path(carpeta) / n).is_symlink()]
+        subcarpetas[:] = sorted(d for d in subcarpetas if d not in EXCLUIDAS and not es_enlace_o_union(os.path.join(carpeta, d)))
+        resultado += [Path(carpeta) / n for n in sorted(nombres) if not es_enlace_o_union(os.path.join(carpeta, n))]
     return resultado
 
 

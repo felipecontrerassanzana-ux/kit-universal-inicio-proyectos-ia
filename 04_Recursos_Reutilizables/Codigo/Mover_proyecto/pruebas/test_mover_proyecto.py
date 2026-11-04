@@ -124,6 +124,24 @@ class PruebasReescritura(Base):
         self.assertIn(self.antes.encode("utf-8"), invalido.read_bytes())
         self.assertTrue(any("no se pudieron leer como UTF-8" in linea for linea in informe))
 
+    @unittest.skipUnless(os.name == "nt", "las uniones son de Windows")
+    def test_un_proyecto_sin_git_no_entra_en_una_union_que_apunta_afuera(self) -> None:
+        # En un proyecto sin Git el recorrido era os.walk, que sigue las uniones: podía reescribir archivos de fuera del proyecto
+        afuera = self.base / "cache_de_otro_programa"
+        afuera.mkdir()
+        ajeno = afuera / "config.json"
+        ajeno.write_text(f'{{"ruta": "{self.antes.replace(chr(92), "/")}"}}', encoding="utf-8")
+        propio = self.escribir("AGENTS.md", f"Ruta: {self.antes}\n")
+        subprocess.run(["cmd", "/c", "mklink", "/J", str(self.proyecto / "node_modules"), str(afuera)], check=True, capture_output=True)
+        try:
+            antes_del_ajeno = ajeno.read_bytes()
+            informe, _ = self.correr(aplicar=True)
+        finally:
+            os.rmdir(self.proyecto / "node_modules")
+        self.assertEqual(ajeno.read_bytes(), antes_del_ajeno)  # lo de afuera, intacto
+        self.assertIn(self.despues, propio.read_text(encoding="utf-8"))  # lo propio, reescrito
+        self.assertNotIn("config.json", "\n".join(informe))
+
     def test_reescribe_scripts_de_modulos_de_javascript(self) -> None:
         # una prueba sobre un proyecto real dejó sin reescribir tres .mjs: faltaban en la lista de extensiones
         for nombre in ("a.mjs", "b.cjs", "c.tsx"):

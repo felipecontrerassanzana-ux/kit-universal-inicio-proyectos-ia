@@ -115,6 +115,15 @@ try {
         Exigir (Test-Path -LiteralPath $comprobar.script) "el script del paso debe existir"
     }
 
+    Probar-Caso "El plan de borrar el original lleva el registro y -Aplicar, y los de mudanza llevan la carpeta de registros si se conoce" {
+        $borrar = (Nuevo-PlanMantenimiento -Accion "mover-borrar" -CarpetaPasos (Join-Path $instalador "pasos") -KitRaiz $kit -MoverRegistro "C:\datos\mudanzas\20261104-120000")[0]
+        Exigir ($borrar.id -eq "15" -and $borrar.parametros.BorrarOriginal -eq "C:\datos\mudanzas\20261104-120000" -and $borrar.parametros.Aplicar -eq $true) "borrar debía llevar el registro y -Aplicar"
+        $conDatos = (Nuevo-PlanMantenimiento -Accion "mover-aplicar" -CarpetaPasos (Join-Path $instalador "pasos") -KitRaiz $kit -MoverDesde "C:\origen" -MoverHasta "C:\destino" -CarpetaDatos "C:\datos")[0]
+        Exigir ($conDatos.parametros.Registro -eq "C:\datos\mudanzas") "la mudanza debía llevar la carpeta de registros dentro de los datos del instalador"
+        $sinDatos = (Nuevo-PlanMantenimiento -Accion "mover-comprobar" -CarpetaPasos (Join-Path $instalador "pasos") -KitRaiz $kit -MoverDesde "C:\origen" -MoverHasta "C:\destino")[0]
+        Exigir ($null -eq $sinDatos.parametros.PSObject.Properties["Registro"]) "sin carpeta de datos no debía llevar Registro"
+    }
+
     Probar-Caso "Sin carpetas, con una ruta relativa o con un origen que no existe, el paso se niega y no dice que esté listo" {
         $sin = Ejecutar-Paso @("-KitRaiz", $kit)
         Exigir ($sin.codigo -eq 1 -and $sin.texto -match "LISTO_PARA_MOVER: NO") "sin carpetas debía salir con 1 y decir NO: $($sin.texto)"
@@ -122,6 +131,8 @@ try {
         Exigir ($relativa.codigo -eq 1 -and $relativa.texto -match "no es una ruta absoluta") "una ruta relativa se rechaza: $($relativa.texto)"
         $inexistente = Ejecutar-Paso @("-KitRaiz", $kit, "-Desde", (Join-Path $temporal "no existe"), "-Hasta", (Join-Path $temporal "destino"))
         Exigir ($inexistente.codigo -eq 1 -and $inexistente.texto -match "no existe") "un origen inexistente se rechaza: $($inexistente.texto)"
+        $noEsRegistro = Ejecutar-Paso @("-KitRaiz", $kit, "-BorrarOriginal", $temporal)
+        Exigir ($noEsRegistro.codigo -eq 1 -and $noEsRegistro.texto -match "BORRADO_VERIFICADO: NO") "borrar con una carpeta que no es un registro se rechaza: $($noEsRegistro.texto)"
     }
 
     Probar-Caso "Comprobar una mudanza real simulada dice que está listo, no cambia nada y no deja copias temporales" {
@@ -178,32 +189,80 @@ try {
         Exigir ($con.texto -match "LISTO_PARA_MOVER: SI") "con -Forzar debía estar listo: $($con.texto)"
     }
 
-    Probar-Caso "Mover de verdad sube los proyectos, reescribe las rutas y deja el usuario falso al día" {
-        $e = Nuevo-Escenario "mover"
+    Probar-Caso "Copiar y verificar deja el original intacto, reescribe solo las copias y registra todo" {
+        $e = Nuevo-Escenario "copiar"
         Usar-UsuarioFalso $e.casa
         try { $r = Ejecutar-Paso @("-KitRaiz", $kit, "-Desde", $e.contenedora, "-Hasta", $e.raiz, "-Aplicar") } finally { Restaurar-Usuario }
-        Exigir ($r.codigo -eq 0) "mover debía terminar con 0: $($r.texto)"
+        Exigir ($r.codigo -eq 0) "copiar debía terminar con 0: $($r.texto)"
+        Exigir ($r.texto -match "MUDANZA COMPLETA Y VERIFICADA") "debía decir que quedó verificada: $($r.texto)"
         Exigir ($r.texto -match "Correcto: la mudanza termin") "debía informar el final: $($r.texto)"
-        foreach ($nombre in @("Kit", "Proyecto A", "Proyecto B")) { Exigir (Test-Path -LiteralPath (Join-Path $e.raiz $nombre) -PathType Container) "$nombre debía quedar en la carpeta de destino" }
-        Exigir (-not (Test-Path -LiteralPath $e.contenedora)) "la carpeta de origen debía quedar vacía y quitada"
-        $texto = [IO.File]::ReadAllText((Join-Path $e.raiz "Proyecto A\AGENTS.md"))
-        Exigir ($texto -eq ("Ruta: {0}`nKit: {1}`n" -f (Join-Path $e.raiz "Proyecto A"), (Join-Path $e.raiz "Kit"))) "las rutas del proyecto movido debían reescribirse: $texto"
+        Exigir ($r.texto -match "REGISTRO: ") "debía decir dónde queda el registro: $($r.texto)"
+        foreach ($nombre in @("Kit", "Proyecto A", "Proyecto B")) {
+            Exigir (Test-Path -LiteralPath (Join-Path $e.raiz $nombre) -PathType Container) "$nombre debía existir en el destino"
+            Exigir (Test-Path -LiteralPath (Join-Path $e.contenedora $nombre) -PathType Container) "$nombre debía seguir en el origen: el original no se toca"
+        }
+        $copia = [IO.File]::ReadAllText((Join-Path $e.raiz "Proyecto A\AGENTS.md"))
+        Exigir ($copia -eq ("Ruta: {0}`nKit: {1}`n" -f (Join-Path $e.raiz "Proyecto A"), (Join-Path $e.raiz "Kit"))) "las rutas de la copia debían reescribirse: $copia"
+        $original = [IO.File]::ReadAllText((Join-Path $e.a "AGENTS.md"))
+        Exigir ($original -match [regex]::Escape($e.contenedora)) "el original debía conservar la ruta antigua: $original"
         Exigir (([IO.File]::ReadAllText((Join-Path $e.vecino "AGENTS.md"))) -eq ("Usa el kit en {0}`n" -f (Join-Path $e.raiz "Kit"))) "las rutas del vecino debían reescribirse"
+        $registro = Get-ChildItem -LiteralPath (Join-Path $e.casa ".kit-universal\mudanzas") -Directory | Sort-Object Name -Descending | Select-Object -First 1
+        Exigir ($null -ne $registro) "debía quedar una carpeta de registro de la mudanza"
+        foreach ($archivo in @("informe.txt", "resultado.json", "verificacion.json", "verificacion-final.json", "reescrituras.jsonl", "reescrituras-vecinos.jsonl")) {
+            Exigir (Test-Path -LiteralPath (Join-Path $registro.FullName $archivo) -PathType Leaf) "el registro debía tener $archivo"
+        }
+        $datos = Get-Content -LiteralPath (Join-Path $registro.FullName "resultado.json") -Raw -Encoding UTF8 | ConvertFrom-Json
+        Exigir ($datos.estado -eq "COMPLETA" -and -not $datos.original_borrado) "el resultado debía ser COMPLETA con el original sin borrar"
+        Exigir (@(Get-ChildItem -LiteralPath (Join-Path $registro.FullName "manifiestos") -Filter "origen-*.jsonl").Count -eq 3) "debía haber un manifiesto del origen por elemento"
         Exigir (-not (Get-ChildItem -LiteralPath $e.raiz -Recurse -Force -Filter "*.kit-sonda" -ErrorAction SilentlyContinue)) "no debía quedar ninguna carpeta de sonda"
     }
-    Probar-Caso "El motor real comprueba y mueve con carpetas con espacios, como lo hace la ventana" {
-        $e = Nuevo-Escenario "motor"
-        $nuevoPlan = { param($accion, $forzar) @(Nuevo-PlanMantenimiento -Accion $accion -CarpetaPasos (Join-Path $instalador "pasos") -KitRaiz $kit -MoverDesde $e.contenedora -MoverHasta $e.raiz -Forzar $forzar) }
+
+    Probar-Caso "Borrar el original: comprueba sin borrar, borra solo después de verificar y se niega si el original cambió" {
+        $e = Nuevo-Escenario "borrar"
         Usar-UsuarioFalso $e.casa
         try {
-            $comprobacion = Ejecutar-PlanComoLaVentana -Plan (& $nuevoPlan "mover-comprobar" $false) -Carpeta (Join-Path $e.base "ejecucion-1")
+            $copiar = Ejecutar-Paso @("-KitRaiz", $kit, "-Desde", $e.contenedora, "-Hasta", $e.raiz, "-Aplicar")
+            Exigir ($copiar.codigo -eq 0) "la copia previa debía salir bien: $($copiar.texto)"
+            $registro = (Get-ChildItem -LiteralPath (Join-Path $e.casa ".kit-universal\mudanzas") -Directory | Sort-Object Name -Descending | Select-Object -First 1).FullName
+            $comprobar = Ejecutar-Paso @("-KitRaiz", $kit, "-BorrarOriginal", $registro)
+            Exigir ($comprobar.codigo -eq 0 -and $comprobar.texto -match "BORRADO_VERIFICADO: SI") "la comprobación previa debía decir SI: $($comprobar.texto)"
+            Exigir (Test-Path -LiteralPath $e.contenedora) "comprobar no debía borrar nada"
+            # El original cambia después de copiar: borrarlo perdería ese cambio.
+            $fechaDelOriginal = (Get-Item -LiteralPath (Join-Path $e.b "notas.md")).LastWriteTimeUtc
+            Escribir-Archivo (Join-Path $e.b "notas.md") "cambio en el original después de copiar`n"
+            $negado = Ejecutar-Paso @("-KitRaiz", $kit, "-BorrarOriginal", $registro, "-Aplicar")
+            Exigir ($negado.codigo -ne 0 -and $negado.texto -match "NO SE BORRA") "con el original cambiado debía negarse: $($negado.texto)"
+            Exigir (Test-Path -LiteralPath (Join-Path $e.b "notas.md")) "no debía haberse borrado nada"
+            # Se deshace el cambio y ahora sí.
+            Escribir-Archivo (Join-Path $e.b "notas.md") ("Kit: {0}`n" -f (Join-Path $e.contenedora "Kit"))
+            # También la fecha: la verificación compara tamaño, fecha, atributos y contenido.
+            (Get-Item -LiteralPath (Join-Path $e.b "notas.md")).LastWriteTimeUtc = $fechaDelOriginal
+            $borrado = Ejecutar-Paso @("-KitRaiz", $kit, "-BorrarOriginal", $registro, "-Aplicar")
+        } finally { Restaurar-Usuario }
+        Exigir ($borrado.codigo -eq 0 -and $borrado.texto -match "ORIGINAL BORRADO") "el borrado verificado debía terminar bien: $($borrado.texto)"
+        Exigir (-not (Test-Path -LiteralPath $e.contenedora)) "el original debía haberse borrado"
+        foreach ($nombre in @("Kit", "Proyecto A", "Proyecto B")) { Exigir (Test-Path -LiteralPath (Join-Path $e.raiz $nombre) -PathType Container) "$nombre debía quedar en el destino" }
+    }
+
+    Probar-Caso "El motor real copia, verifica y borra el original con carpetas con espacios, como lo hace la ventana" {
+        $e = Nuevo-Escenario "motor"
+        $nuevoPlan = { param($accion, $registro) @(Nuevo-PlanMantenimiento -Accion $accion -CarpetaPasos (Join-Path $instalador "pasos") -KitRaiz $kit -MoverDesde $e.contenedora -MoverHasta $e.raiz -MoverRegistro $registro -CarpetaDatos (Join-Path $e.base "datos")) }
+        Usar-UsuarioFalso $e.casa
+        try {
+            $comprobacion = Ejecutar-PlanComoLaVentana -Plan (& $nuevoPlan "mover-comprobar" "") -Carpeta (Join-Path $e.base "ejecucion-1")
             Exigir ($comprobacion.codigo -eq 0 -and $comprobacion.resumen.resultado -eq "completo") "la comprobación por el motor debía salir bien: $($comprobacion.resumen.resultado) / $($comprobacion.salida -join ' | ')"
             Exigir (@($comprobacion.salida | Where-Object { $_ -like "LISTO_PARA_MOVER: SI*" }).Count -eq 1) "la ventana debía ver LISTO_PARA_MOVER: SI en los eventos: $($comprobacion.salida -join ' | ')"
-            Exigir (Test-Path -LiteralPath $e.contenedora) "comprobar no debía mover nada"
-            $mudanza = Ejecutar-PlanComoLaVentana -Plan (& $nuevoPlan "mover-aplicar" $false) -Carpeta (Join-Path $e.base "ejecucion-2")
+            Exigir (@($comprobacion.salida | Where-Object { $_ -like "Modo copiar:*" }).Count -eq 1) "debía decir que copia: $($comprobacion.salida -join ' | ')"
+            $mudanza = Ejecutar-PlanComoLaVentana -Plan (& $nuevoPlan "mover-aplicar" "") -Carpeta (Join-Path $e.base "ejecucion-2")
+            Exigir ($mudanza.codigo -eq 0 -and $mudanza.resumen.resultado -eq "completo") "la mudanza por el motor debía salir bien: $($mudanza.resumen.resultado) / $($mudanza.salida -join ' | ')"
+            Exigir (@($mudanza.salida | Where-Object { $_ -like "REGISTRO: *" }).Count -eq 1) "la ventana debía ver dónde queda el registro: $($mudanza.salida -join ' | ')"
+            # La ventana descubre la mudanza leyendo su carpeta de registros: con -CarpetaDatos van en datos\mudanzas.
+            $registro = (Get-ChildItem -LiteralPath (Join-Path $e.base "datos\mudanzas") -Directory | Sort-Object Name -Descending | Select-Object -First 1).FullName
+            Exigir ((Test-Path -LiteralPath $e.contenedora) -and (Test-Path -LiteralPath (Join-Path $e.raiz "Proyecto A"))) "tras copiar debían existir el original y la copia"
+            $borrado = Ejecutar-PlanComoLaVentana -Plan (& $nuevoPlan "mover-borrar" $registro) -Carpeta (Join-Path $e.base "ejecucion-3")
         } finally { Restaurar-Usuario }
-        Exigir ($mudanza.codigo -eq 0 -and $mudanza.resumen.resultado -eq "completo") "la mudanza por el motor debía salir bien: $($mudanza.resumen.resultado) / $($mudanza.salida -join ' | ')"
-        Exigir ((Test-Path -LiteralPath (Join-Path $e.raiz "Proyecto A")) -and -not (Test-Path -LiteralPath $e.contenedora)) "los proyectos debían quedar en el destino"
+        Exigir ($borrado.codigo -eq 0 -and $borrado.resumen.resultado -eq "completo") "el borrado por el motor debía salir bien: $($borrado.resumen.resultado) / $($borrado.salida -join ' | ')"
+        Exigir (-not (Test-Path -LiteralPath $e.contenedora) -and (Test-Path -LiteralPath (Join-Path $e.raiz "Proyecto A"))) "el original debía borrarse y la copia quedar"
     }
 } finally {
     Restaurar-Usuario
