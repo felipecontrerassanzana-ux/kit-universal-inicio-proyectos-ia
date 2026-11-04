@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-146 — Pausa y reactivación con registros reales: índice numerado, fecha sin repetir y línea de estado con los cuatro valores · 2026-11-03 · RK-13
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La prueba de `/kit-pausar` y `/kit-reactivar` sobre una copia de Web Tu Punto de Inicio (C-29) mostró tres fallos: (1) `sesion.py estado` se negó con su historia dividida, porque el índice nombra los tramos con `###` y numera sus líneas (`- E42 — [título](<tramo#ancla>)`), y la herramienta solo buscaba `##` y escribía `- fecha · título` al principio; la sesión hizo el reemplazo a mano; (2) cuando el título ya traía la fecha, el encabezado la repetía; (3) la reactivación parcial escribió «Estado: REACTIVADO EN PARTE…», que no es de los cuatro valores del kit: la retoma siguiente decía «no hay línea de estado» y no veía lo que seguía pausado. | Ninguna regla del núcleo cambia: el componente 08 ya dice que la retoma se registra como EN_EJECUCION. Cambian las herramientas de sesión y el comando `/kit-reactivar`. | Las herramientas suponían el formato de historia que crea el kit, y el comando no fijaba el valor de la línea de estado en una reactivación parcial. | `escribir_estado.py`: la sección del tramo se reconoce con un encabezado de cualquier nivel; si sus líneas van numeradas, la nueva sigue la numeración y enlaza la entrada con su ancla; va al final o al principio según el orden de la lista; el encabezado de la entrada sigue el formato del tramo («título · fecha» o «fecha · título») y no repite la fecha si el título ya la trae. `estado_proyecto.py`: una línea «Estado:» con un valor fuera de los cuatro se muestra con un aviso, que dice si menciona una pausa, en vez de darla por inexistente. `/kit-reactivar`: la línea usa uno de los cuatro valores; una reactivación parcial es EN_EJECUCION con el alcance y lo suspendido después de la decisión. Comandos reinstalados. | `04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/escribir_estado.py`, `estado_proyecto.py`, `pruebas/test_escribir_estado.py`, `pruebas/test_estado_proyecto.py`; comando `kit-reactivar` |
+
+Probado: las pruebas de las herramientas de sesión en verde, con casos nuevos para el índice numerado de nivel 3, la fecha sin repetir y la línea no estándar; `estado` simulado y aplicado sobre una copia limpia del proyecto escribió E43 en su formato. Repetida la reactivación con el comando corregido: línea EN_EJECUCION con alcance, reconocida sin aviso, y E44 con una sola fecha. Observado además RK-13: el bloqueo de la pausa rechazó una edición en una copia de un proyecto real aunque la línea de comandos la permitía.
+
 ## MK-145 — La cobertura lee los enlaces con espacios entre ángulos · 2026-11-03
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

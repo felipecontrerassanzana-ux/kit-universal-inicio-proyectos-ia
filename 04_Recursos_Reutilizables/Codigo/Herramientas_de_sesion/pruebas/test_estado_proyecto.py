@@ -373,5 +373,15 @@ class PruebasLecturaDeInicio(Base):
         self.assertIn("(estado vigente", informe)
 
 
+class PruebasLineaNoEstandar(Base):
+    def test_un_valor_inventado_se_muestra_con_aviso_y_no_oculta_la_pausa(self) -> None:
+        self.proyecto_con_git()
+        self.escribir("AGENTS.md", "Estado: REACTIVADO EN PARTE desde 2026-11-03 · decisión D-2: solo X; el resto sigue PAUSADO por D-1.\n\nReglas.\n")
+        informe = "\n".join(ep.informe_retomar(self.proyecto, self.registro, HOY))
+        self.assertIn("Línea de estado: Estado: REACTIVADO EN PARTE", informe)
+        self.assertIn("AVISO: la línea de estado usa un valor que no es de los cuatro del kit", informe)
+        self.assertIn("menciona una PAUSA vigente", informe)
+
+
 if __name__ == "__main__":
     unittest.main()

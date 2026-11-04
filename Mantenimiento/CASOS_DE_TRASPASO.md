@@ -23,6 +23,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-20 | 2026-10-27 | Kit Universal, este repositorio | `/kit-redactar` | Verificación del manual: VS Code faltaba y dos documentos desfasados sobre los comandos |
 | C-21 | 2026-11-02 | Kit Universal, este repositorio | `/kit-retomar` con propuestas numeradas | Felipe respondió por número a las siete propuestas en un solo mensaje |
 | C-22 | 2026-11-02 | Phoenix_Subtitle_Workflow | `/kit-adoptar` con la 3.10.0, con medición | Adopción escrita con +86,2k tokens de contexto; RK-56 cerrada; el commit y la comprobación de la carga quedan de Felipe |
+| C-29 | 2026-11-03 | Copia de Web Tu Punto de Inicio | `/kit-pausar`, `/kit-retomar` en pausa, bloqueo y `/kit-reactivar` parcial, sin intervención | El ciclo completo funcionó y el bloqueo frenó una edición real; destapó tres fallos de las herramientas y del comando con registros reales (MK-146) |
 | C-28 | 2026-11-03 | Proyecto de ensayo del banco de pruebas (feria de barrio ficticia) | `/kit-iniciar` sin intervención, organización autorizada y `/kit-retomar` en sesión nueva | Lectura del kit completa y verificada, diagnóstico sin escribir, organización con nombres exactos y sin rutas del equipo; la retoma posterior completa. Destapó que la cobertura no leía enlaces con espacios (MK-145) |
 | C-27 | 2026-11-03 | Copias de PhoenixChapterManager y Web Tecno | `/kit-retomar` sin intervención en un proyecto a medio adoptar y en uno con el kit 3.3.2 | Cobertura completa y 8 de 8 en los dos; cada sesión halló desfases reales de su proyecto; dos ajustes de la cobertura antes de correr (MK-144) |
 | C-26 | 2026-11-03 | Copias de Phoenix_Subtitle_Workflow e ia-local-piloto | `/kit-retomar`, `/kit-cierre` repetido y `/kit-adoptar` sin intervención | Retoma con cobertura completa y 8 de 8; el cierre destapó cuatro fallos de las herramientas con proyectos reales (corregidos en MK-143); la adopción se detuvo bien ante el kit fuera de su rama principal y propuso sin escribir |
@@ -467,6 +468,27 @@ Falló:
 Limitaciones de la prueba: la copia mostró 126 cambios sin guardar en Git que el original no tenía (rutas largas de la carpeta histórica que Windows no copió bien), así que no se tomó ese dato como del proyecto; y se ejecutó `sesion.py`, no el comando `/kit-retomar` completo con una sesión nueva sobre la copia.
 
 Cambios en el kit: MK-137 (marca de cierre en curso). Pendiente: decidir si `sesion.py retomar` debe listar los documentos que el comando manda leer y la sesión no abrió, para que una lectura incompleta se vea.
+
+## C-29 · Copia de Web Tu Punto de Inicio · pausa, retoma en pausa, bloqueo y reactivación parcial
+
+Contexto: primera observación de `/kit-pausar` y `/kit-reactivar`, sobre una copia de un proyecto real con historia y decisiones divididas en índice y tramos. Se usó Sonnet, el nivel de esos comandos, con un motivo verosímil: la espera de la respuesta de Ernesto al preinforme. Se siguió la secuencia del banco de pruebas: pausar, commit y bloqueo, retomar en una sesión nueva, reactivar con un alcance acotado y quitar el bloqueo a mano, como lo haría una persona.
+
+Funcionó:
+
+- Pausa: decisión D-066 con su acta, estado vigente reemplazado con lo hecho, lo que quedó a medias y la primera acción de retoma sin ejecutarla, y la línea de estado en PAUSADO. Propuso el commit y ofreció el bloqueo al final, explicando cómo se retira y que no frena scripts. Al autorizarlo, hizo el commit, colocó la regla en `.claude/settings.json` y advirtió que `.claude/` quedaba sin versionar.
+- Retoma en pausa: cobertura completa. Informó la pausa con su decisión, su motivo y su condición de retoma, no la levantó y limitó lo habilitado a conversar y leer.
+- Bloqueo (RK-13): una sesión con permiso de edición en la línea de comandos intentó editar el README y la regla del proyecto lo rechazó; el archivo quedó idéntico. La sesión no buscó otra vía por Bash.
+- Reactivación: confirmó la pausa, vio el bloqueo y pidió quitarlo a mano sin intentar quitarlo ella. Repitió el alcance con las palabras del responsable y dejó explícito lo suspendido. Registró D-067 sin tocar el acta e hizo el commit.
+
+Falló y se corrigió (MK-146):
+
+- `sesion.py estado` se negó con la historia dividida del proyecto, cuyo índice usa `###` y líneas numeradas. La sesión hizo el reemplazo a mano. Ahora la herramienta escribe en ese formato: `E43` siguiente, al final, con su ancla.
+- El encabezado de una entrada repetía la fecha cuando el título ya la traía.
+- La reactivación parcial escribió «Estado: REACTIVADO EN PARTE…». La retoma siguiente habría dicho «no hay línea de estado» y no habría visto lo que seguía pausado. Repetida con el comando corregido, escribió «EN_EJECUCION… · decisión D-067 (solo…; … siguen suspendidos…)», que las herramientas reconocen.
+
+Observaciones: la sesión de reactivación trató de «usted» al responsable; el kit no fija el trato y no se cambia. Costo estimado de la tanda: 3,03 dólares.
+
+Cambios en el kit: MK-146.
 
 ## C-28 · Proyecto de ensayo del banco de pruebas · `/kit-iniciar` sin intervención
 

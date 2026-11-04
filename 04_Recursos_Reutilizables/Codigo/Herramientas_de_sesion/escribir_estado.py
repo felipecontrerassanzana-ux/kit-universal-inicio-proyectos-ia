@@ -130,16 +130,56 @@ def insertar_entrada(texto: str, entrada: str, nivel_seccion: str | None = None)
     return "\n".join(nuevas)
 
 
-def linea_en_indice(texto_indice: str, tramo: Path, indice: Path, linea: str) -> str:
-    """Agrega `- linea` al principio de la lista del tramo en el índice."""
+LINEA_NUMERADA = re.compile(r"^- ([A-Za-z]+-?)(\d+) — ")
+
+
+def ancla_de(titulo: str) -> str:
+    """Ancla de un encabezado como la calcula GitHub: minúsculas, sin puntuación, espacios a guiones."""
+    return re.sub(r"[^\w\- ]", "", titulo.strip().lower()).replace(" ", "-")
+
+
+def encabezado_de_entrada(texto_destino: str, hoy: date, titulo: str) -> str:
+    """El encabezado de la entrada en el formato que ya usa el archivo: «título · fecha» o «fecha · título»."""
+    if hoy.isoformat() in titulo:
+        return titulo  # el título ya trae la fecha: no se repite
+    previos = [l[3:] for l in texto_destino.split("\n") if l.startswith("## ")]
+    if previos and sum(bool(re.search(r"· \d{4}-\d{2}-\d{2}", p)) and not FECHA.match(p) for p in previos) > len(previos) / 2:
+        return f"{titulo} · {hoy.isoformat()}"
+    return f"{hoy.isoformat()} · {titulo}"
+
+
+def linea_en_indice(texto_indice: str, tramo: Path, indice: Path, encabezado: str) -> str:
+    """Agrega la línea de la entrada en la sección del tramo del índice, en su formato y en su orden.
+
+    La sección se reconoce por un encabezado de cualquier nivel que nombra el tramo. Si sus líneas van numeradas
+    (`- E42 — [título](<tramo#ancla>)`), la nueva sigue la numeración y enlaza la entrada; si no, es `- encabezado`.
+    Va al final si la lista crece hacia abajo (números o fechas ascendentes) y al principio si no."""
     lineas = texto_indice.split("\n")
     nombre = tramo.name
     for i, l in enumerate(lineas):
-        if l.startswith("## ") and nombre in l:
-            k = i + 1
-            while k < len(lineas) and not lineas[k].strip():
-                k += 1
-            return "\n".join(lineas[:k] + [f"- {linea}"] + lineas[k:])
+        m = ep.ENCABEZADO.match(l)
+        if not (m and len(m.group(1)) >= 2 and nombre in l):
+            continue
+        k = i + 1
+        while k < len(lineas) and not lineas[k].strip():
+            k += 1
+        fin = k
+        while fin < len(lineas) and lineas[fin].startswith("- "):
+            fin += 1
+        items = lineas[k:fin]
+        numeradas = [LINEA_NUMERADA.match(x) for x in items]
+        if items and all(numeradas):
+            numeros = [int(x.group(2)) for x in numeradas]
+            ancho = len(numeradas[-1].group(2))
+            enlace = Path(os.path.relpath(tramo.resolve(), indice.parent.resolve())).as_posix()
+            nueva = f"- {numeradas[-1].group(1)}{max(numeros) + 1:0{ancho}d} — [{encabezado}](<{enlace}#{ancla_de(encabezado)}>)"
+            al_final = numeros[0] <= numeros[-1]
+        else:
+            nueva = f"- {encabezado}"
+            fechas = [FECHA.search(x).group(0) for x in items if FECHA.search(x)]
+            al_final = len(fechas) >= 2 and fechas[0] < fechas[-1]
+        posicion = fin if al_final else k
+        return "\n".join(lineas[:posicion] + [nueva] + lineas[posicion:])
     raise ErrorDeEscritura(f"el índice {indice.name} no tiene la sección del tramo {nombre}")
 
 
@@ -190,10 +230,10 @@ def reemplazar_estado(raiz: Path, nuevo: Path, titulo: str | None, hoy: date, hi
     titulo = titulo or f"Estado vigente anterior{' (' + fecha_anterior.group(0) + ')' if fecha_anterior else ''}"
     cuerpo_movido = cuerpo_anterior
 
-    def entrada_para(carpeta: Path) -> str:
+    def entrada_para(carpeta: Path, encabezado: str) -> str:
         nonlocal cuerpo_movido
         cuerpo_movido = ajustar_enlaces(cuerpo_anterior, memoria.parent, carpeta)
-        return f"## {hoy.isoformat()} · {titulo}\n\n{cuerpo_movido}\n"
+        return f"## {encabezado}\n\n{cuerpo_movido}\n"
     memoria_nueva = "\n".join(lineas[:i] + nuevo_texto.split("\n") + [""] + lineas[j:]).rstrip("\n") + "\n"
 
     destino = ubicar_historia(memoria, texto, historia)
@@ -201,7 +241,7 @@ def reemplazar_estado(raiz: Path, nuevo: Path, titulo: str | None, hoy: date, hi
     informe = [f"Memoria: `{memoria.relative_to(raiz).as_posix()}`: estado vigente reemplazado ({ep.kb(tamano)})."]
     if destino is None and any(ep.ENCABEZADO.match(l) and ep.ENCABEZADO.match(l).group(2).lower().startswith("historia")
                                for l in memoria_nueva.split("\n")):
-        entrada = entrada_para(memoria.parent)
+        entrada = entrada_para(memoria.parent, encabezado_de_entrada(memoria_nueva.replace("\n### ", "\n## "), hoy, titulo))
         memoria_nueva = insertar_entrada(memoria_nueva, entrada, "historia")
         informe.append("Historia: la sección «Historia» de la misma memoria.")
     else:
@@ -214,12 +254,13 @@ def reemplazar_estado(raiz: Path, nuevo: Path, titulo: str | None, hoy: date, hi
         tramo = tramo_mas_reciente(destino, base)
         if tramo:
             texto_tramo, salto_t = leer_con_saltos(tramo)
-            entrada = entrada_para(tramo.parent)
+            encabezado = encabezado_de_entrada(texto_tramo, hoy, titulo)
+            entrada = entrada_para(tramo.parent, encabezado)
             cambios.append((tramo, insertar_entrada(texto_tramo, entrada), salto_t))
-            cambios.append((destino, linea_en_indice(base, tramo, destino, f"{hoy.isoformat()} · {titulo}"), salto_h))
+            cambios.append((destino, linea_en_indice(base, tramo, destino, encabezado), salto_h))
             informe.append(f"Historia: índice `{destino.relative_to(raiz).as_posix()}` y su tramo `{tramo.relative_to(raiz).as_posix()}`.")
         else:
-            entrada = entrada_para(destino.parent)
+            entrada = entrada_para(destino.parent, encabezado_de_entrada(base, hoy, titulo))
             cambios.append((destino, insertar_entrada(base, entrada), salto_h))
             if not any(l.startswith("Historia:") for l in informe):
                 informe.append(f"Historia: `{destino.relative_to(raiz).as_posix()}`.")

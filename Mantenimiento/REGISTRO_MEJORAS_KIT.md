@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-146 — Pausa y reactivación con registros reales: índice numerado, fecha sin repetir y línea de estado con los cuatro valores · 2026-11-03 · RK-13
 - MK-145 — La cobertura lee los enlaces con espacios entre ángulos · 2026-11-03
 - MK-144 — Cobertura para memorias anteriores al formato del kit y lecturas «cuando sean pertinentes» · 2026-11-03
 - MK-143 — Cierre y cobertura ajustados a proyectos reales: bitácora en lista, sesión sin cambios, cierre pendiente y memoria con otro nombre · 2026-11-03

@@ -167,8 +167,14 @@ def linea_de_estado(raiz: Path) -> str | None:
     reglas = raiz / "AGENTS.md"
     if not reglas.is_file():
         return None
-    for linea in [l for l in leer(reglas).split("\n") if l.strip()][:LINEAS_DE_ESTADO]:
+    primeras = [l for l in leer(reglas).split("\n") if l.strip()][:LINEAS_DE_ESTADO]
+    for linea in primeras:
         if LINEA_DE_ESTADO.match(linea):
+            return linea.strip()
+    # Una línea «Estado:» con un valor que no es de los cuatro del kit no se da por inexistente: se devuelve y
+    # `retomar` avisa, para que un estado inventado («REACTIVADO EN PARTE») no oculte una pausa.
+    for linea in primeras:
+        if re.match(r"^Estado:\s*\S", linea):
             return linea.strip()
     return None
 
@@ -308,6 +314,10 @@ def informe_retomar(carpeta: Path, archivo_registro: Path, hoy: date, marcas: Pa
     memoria = ubicar_memoria(raiz)
     salida += ["## Estado", "", f"- Línea de estado: {estado or 'no hay (AGENTS.md ausente o sin la línea)'}"]
     pausado = bool(estado and re.match(r"^Estado:\s*PAUSADO\b", estado))
+    if estado and not LINEA_DE_ESTADO.match(estado):
+        salida.append("- AVISO: la línea de estado usa un valor que no es de los cuatro del kit (EN_EJECUCION, PAUSADO, TERMINADO, "
+                      "POR_CONFIRMAR). Léela entera: " + ("menciona una PAUSA vigente; " if "PAUSAD" in estado.upper() else "")
+                      + "propón corregirla al valor del kit, con el alcance después de la decisión.")
     if pausado:
         salida.append("- **El proyecto está PAUSADO: no se retoma; `/kit-reactivar` lo levanta.**")
     ajustes = raiz / ".claude" / "settings.json"

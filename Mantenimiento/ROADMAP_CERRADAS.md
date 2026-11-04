@@ -4,6 +4,7 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-13 | Observado en C-29: el bloqueo de la pausa rechazó una edición en una copia de Web Tu Punto de Inicio, aunque la línea de comandos permitía editar |
 | RK-89 | En parte en C-26: `cobertura adoptar` observada en ia-local-piloto; falta `iniciar`, que sigue en RK-07 |
 | RK-21 | Observado en C-25: `/kit-retomar` con el modelo intermedio y lectura comprobada, dos pruebas con cobertura completa y 8 de 8 preguntas |
 | RK-72 | Leído el 2026-11-03 (repositorio MIT de hikari716) y reimplementada su idea del cierre interrumpido en MK-137 |

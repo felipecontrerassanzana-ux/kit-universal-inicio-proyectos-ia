@@ -103,6 +103,29 @@ class Estado(Base):
         indice = self.leer("Documentos/MEMORIA_HISTORIA.md")
         self.assertLess(indice.index("- 2026-11-04 · C"), indice.index("- 2026-11-02 · B"))
 
+    def test_indice_numerado_con_tramos_de_nivel_3_y_titulo_antes_de_la_fecha(self) -> None:
+        self.memoria()
+        self.escribir("Documentos/MEMORIA_HISTORIA.md",
+                      "# Historia\n\n## Tramos\n\n### [E01 a E09](<historia/E01_a_E09.md>)\n\n- E01 — [A · 2026-10-01](<historia/E01_a_E09.md#a--2026-10-01>)\n\n"
+                      "### [E10 y siguientes](<historia/E10_y_siguientes.md>)\n\n"
+                      "- E10 — [Salió del estado vigente · 2026-11-01](<historia/E10_y_siguientes.md#salió-del-estado-vigente--2026-11-01>)\n"
+                      "- E11 — [Salió del estado vigente · 2026-11-02](<historia/E10_y_siguientes.md#salió-del-estado-vigente--2026-11-02>)\n")
+        self.escribir("Documentos/historia/E01_a_E09.md", "# Tramo\n\n## A · 2026-10-01\n\na\n")
+        self.escribir("Documentos/historia/E10_y_siguientes.md",
+                      "# Tramo\n\n## Salió del estado vigente · 2026-11-01\n\nx\n\n## Salió del estado vigente · 2026-11-02\n\ny\n")
+        ee.reemplazar_estado(self.raiz, self.nuevo, "Salió del estado vigente", HOY)
+        tramo = self.leer("Documentos/historia/E10_y_siguientes.md")
+        self.assertTrue(tramo.rstrip().endswith("Lo de ayer. Ver [decisiones](../DECISIONES.md)."))
+        self.assertIn("## Salió del estado vigente · 2026-11-04", tramo)
+        indice = self.leer("Documentos/MEMORIA_HISTORIA.md")
+        self.assertTrue(indice.rstrip().endswith(
+            "- E12 — [Salió del estado vigente · 2026-11-04](<historia/E10_y_siguientes.md#salió-del-estado-vigente--2026-11-04>)"))
+
+    def test_un_titulo_con_la_fecha_de_hoy_no_la_repite(self) -> None:
+        self.assertEqual(ee.encabezado_de_entrada("## A · 2026-11-01\n", HOY, "Salió · 2026-11-04 (pausa)"), "Salió · 2026-11-04 (pausa)")
+        self.assertEqual(ee.encabezado_de_entrada("## A · 2026-11-01\n", HOY, "Salió"), "Salió · 2026-11-04")
+        self.assertEqual(ee.encabezado_de_entrada("## 2026-11-01 · A\n", HOY, "Salió"), "2026-11-04 · Salió")
+
     def test_historia_en_la_misma_memoria(self) -> None:
         self.memoria("\n## Historia\n\n### 2026-11-01 · A\n\na\n")
         ee.reemplazar_estado(self.raiz, self.nuevo, "Ayer", HOY)
