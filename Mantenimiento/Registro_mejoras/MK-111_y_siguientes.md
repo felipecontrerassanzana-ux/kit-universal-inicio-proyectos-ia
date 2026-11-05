@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-173 — Horas y tokens por proyecto sin doble conteo tras la mudanza de carpetas (RK-119) y RK-116 descartada (DK-047) · 2026-11-04 · RK-119
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La mudanza de carpetas copió el historial de Claude Code a la carpeta nueva con los mismos nombres de sesión, y `tiempo_por_proyecto.py` y `consumo_por_proyecto.py` recorren `*/*.jsonl`: contaban dos veces 36 de las 57 sesiones y dejaban un mismo proyecto en dos filas, porque el `cwd` interno de las sesiones anteriores conserva la ruta vieja. Medido el 2026-11-04: 124:19 h contra 75:51 reales; el kit, con 48 + 7 sesiones y 1866 M + 77 M de entrada procesada, pasó a 31 sesiones y 1044 M. | Sin regla del núcleo. DK-047: se descarta RK-116 y se mantienen la lectura entera de la retoma y el tope de 8 KB del estado vigente. | Las dos herramientas no reconocían que una misma sesión puede estar en dos carpetas de historial. Quedan sin hacer la capa común de lectura de registros (repetida en seis herramientas) y el alias de las mudanzas de un solo proyecto. | Ambas herramientas: `elegir_copias` deja una sola copia por sesión (la más grande, porque una sesión seguida tras la mudanza solo crece en la nueva); `leer_alias` lee `resultado.json` del registro de mudanzas del equipo (solo mudanzas COMPLETA con el original borrado) y `aplicar_alias` cuenta bajo la carpeta nueva las sesiones cuyo `cwd` es de la vieja; opción `--mudanzas`. Siete pruebas nuevas (cuatro en tiempo, tres en consumo). README del adaptador al día. DK-047 en las decisiones. | `04_Recursos_Reutilizables/Adaptadores/Claude_Code/tiempo_por_proyecto.py`, `consumo_por_proyecto.py`, `pruebas/test_tiempo.py`, `pruebas/test_consumo.py`, `README.md`; `Mantenimiento/DECISIONES_KIT.md` |
+
+Observado sobre los registros reales: horas de 124:19 a 75:51, Web Tu Punto de Inicio de 25:09 a 12:35 y el kit de dos filas a una. Las copias comparadas eran idénticas salvo una sesión (739 KB contra 4,8 MB), seguida tras la mudanza. Pruebas de Python en verde (36) y `comprobar_kit.py` sin problemas. `Horas por proyecto.cmd` llama al script por ruta, así que toma la corrección sin cambios. Sin observar: sesiones de una mudanza hecha con `mover_proyecto.py` (su registro tiene otro formato) y el efecto en un equipo ajeno. Aparte: la fila «Felipe» (6:37) son sesiones abiertas en la carpeta personal del usuario, no en un proyecto; no es un error de cálculo.
+
 ## MK-172 — Siete correcciones de herramientas y documentos de una revisión externa (RK-118, RK-113) · 2026-11-04 · RK-121
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

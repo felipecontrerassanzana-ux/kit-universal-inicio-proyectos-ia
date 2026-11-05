@@ -68,6 +68,7 @@ python tiempo_por_proyecto.py --raiz RUTA_CONTENEDORA --csv horas.csv
 
 - Cuenta solo los tramos con actividad: un silencio de más de 15 minutos no suma. `--umbral` cambia ese límite.
 - Agrupa por la carpeta en que se abrió cada conversación, así que depende de trabajar cada proyecto en su propia ventana.
+- Si se movió la carpeta de los proyectos con la mudanza del kit, cuenta una sola vez las sesiones que la mudanza copió a la carpeta de historial nueva (queda la copia más grande) y suma bajo la carpeta nueva las sesiones anteriores, según el registro de mudanzas del equipo (`--mudanzas CARPETA` indica otro). Sin ese registro, las sesiones anteriores a una mudanza quedan en una fila aparte. `consumo_por_proyecto.py` hace lo mismo.
 - `--desde`, `--hasta` y `--dias` acotan el período; `--por` desglosa por día, semana o mes; `--raiz` y `--excluir` filtran carpetas; `--csv` guarda el detalle por día.
 - Solo lee las horas y la carpeta de cada evento. No lee ni muestra el contenido de las conversaciones.
 
@@ -104,8 +105,8 @@ En un proyecto real abierto con la extensión de VS Code 2.1.296, las reglas de 
 
 `accesos_directos.ps1`: analizador estático sin hallazgos y ejecución en Windows PowerShell 5.1 y PowerShell 7 sobre carpetas sintéticas, incluidos nombres con acentos, nombres repetidos, retiro de accesos obsoletos y conservación de accesos ajenos. La primera ejecución real mostró un fallo, ya corregido: con un destino escrito como `carpeta\.` los accesos se creaban y se retiraban en la misma pasada. No se probó abrir VS Code haciendo doble clic en un acceso.
 
-`tiempo_por_proyecto.py`: siete pruebas automáticas con registros sintéticos y una ejecución sobre los registros reales del equipo, cuyo resultado coincidió con las horas de inicio y fin conocidas de las conversaciones.
+`tiempo_por_proyecto.py`: once pruebas automáticas (cuatro de ellas, de la mudanza de carpetas) con registros sintéticos y una ejecución sobre los registros reales del equipo, cuyo resultado coincidió con las horas de inicio y fin conocidas de las conversaciones.
 
-`consumo_por_proyecto.py`: once pruebas automáticas con registros sintéticos (respuestas repetidas, comandos frente a salidas de herramientas, `/model` y `/clear`, primera respuesta, subagentes, líneas dañadas, filtros, informe, CSV y la sesión en curso) y una ejecución el 2026-11-03 sobre los 55 registros reales del equipo (Claude Code de la extensión de VS Code). Los campos de consumo se comprobaron en ese registro; no se comprobó si versiones anteriores de la aplicación los guardaban igual.
+`consumo_por_proyecto.py`: catorce pruebas automáticas (tres de ellas, de la mudanza de carpetas) con registros sintéticos (respuestas repetidas, comandos frente a salidas de herramientas, `/model` y `/clear`, primera respuesta, subagentes, líneas dañadas, filtros, informe, CSV, la sesión en curso y las sesiones copiadas por una mudanza) y una ejecución el 2026-11-03 sobre los 55 registros reales del equipo (Claude Code de la extensión de VS Code). Los campos de consumo se comprobaron en ese registro; no se comprobó si versiones anteriores de la aplicación los guardaban igual.
 
 Qué comandos se observaron y cuáles no, y las pruebas del instalador, están en [Comandos del kit](../Comandos_del_kit/README.md#comprobado-y-no-comprobado).

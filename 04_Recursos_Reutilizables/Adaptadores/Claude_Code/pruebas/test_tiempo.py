@@ -39,11 +39,18 @@ class PruebasTiempo(unittest.TestCase):
         destino.mkdir(parents=True, exist_ok=True)
         (destino / f"{nombre}.jsonl").write_text("\n".join(lineas) + "\n", encoding="utf-8")
 
-    def reunir(self, **opciones):
+    def registrar_mudanza(self, antes: str, despues: str, estado: str = "COMPLETA", borrado: bool = True) -> Path:
+        carpeta = Path(self._tmp.name) / "mudanzas"
+        (carpeta / "20261104-120000").mkdir(parents=True, exist_ok=True)
+        (carpeta / "20261104-120000" / "resultado.json").write_text(json.dumps(
+            {"estado": estado, "original_borrado": borrado, "antes": antes, "despues": despues}), encoding="utf-8")
+        return carpeta
+
+    def reunir(self, alias=None, **opciones):
         base = {"umbral": timedelta(minutes=15), "zona": UTC, "desde": None, "hasta": None, "filtro": "", "excluir": []}
         base.update(opciones)
         return tp.reunir(self.registros, base["umbral"], base["zona"], base["desde"], base["hasta"],
-                         base["filtro"], base["excluir"])
+                         base["filtro"], base["excluir"], alias)
 
     def test_no_cuenta_silencios_largos(self) -> None:
         proyecto = self.base + "/Alfa"
@@ -74,8 +81,8 @@ class PruebasTiempo(unittest.TestCase):
 
     def test_filtros_de_carpeta_fecha_y_exclusion(self) -> None:
         self.sesion("alfa", "s1", [evento("2026-10-10T10:00:00Z", self.base + "/Alfa"), evento("2026-10-10T10:05:00Z")])
-        self.sesion("beta", "s1", [evento("2026-10-13T10:00:00Z", self.base + "/Beta"), evento("2026-10-13T10:05:00Z")])
-        self.sesion("fuera", "s1", [evento("2026-10-13T10:00:00Z", str(Path(self._tmp.name) / "otro" / "Gama")),
+        self.sesion("beta", "s2", [evento("2026-10-13T10:00:00Z", self.base + "/Beta"), evento("2026-10-13T10:05:00Z")])
+        self.sesion("fuera", "s3", [evento("2026-10-13T10:00:00Z", str(Path(self._tmp.name) / "otro" / "Gama")),
                                     evento("2026-10-13T10:05:00Z")])
         self.assertEqual(len(self.reunir()), 3)
         self.assertEqual(sorted(p["nombre"] for p in self.reunir(filtro=self.base).values()), ["Alfa", "Beta"])
@@ -103,6 +110,38 @@ class PruebasTiempo(unittest.TestCase):
         self.assertIn("Alfa", texto.getvalue())
         self.assertIn("0:12", texto.getvalue())
         self.assertIn(",Alfa,12,", salida_csv.read_text(encoding="utf-8-sig"))
+
+    def test_sesion_copiada_por_una_mudanza_cuenta_una_vez(self) -> None:
+        lineas = [evento("2026-10-13T10:00:00Z", self.base + "/Alfa"), evento("2026-10-13T10:10:00Z")]
+        self.sesion("vieja", "s1", lineas)
+        self.sesion("nueva", "s1", lineas)
+        datos = self.reunir()
+        unico = next(iter(datos.values()))
+        self.assertEqual(unico["sesiones"], 1)
+        self.assertEqual(tp.en_horas(sum(unico["dias"].values(), timedelta())), "0:10")
+
+    def test_entre_copias_vale_la_mas_grande(self) -> None:
+        self.sesion("vieja", "s1", [evento("2026-10-13T10:00:00Z", self.base + "/Alfa"), evento("2026-10-13T10:05:00Z")])
+        self.sesion("nueva", "s1", [evento("2026-10-13T10:00:00Z", self.base + "/Alfa"), evento("2026-10-13T10:05:00Z"),
+                                    evento("2026-10-13T10:12:00Z")])
+        unico = next(iter(self.reunir().values()))
+        self.assertEqual(tp.en_horas(sum(unico["dias"].values(), timedelta())), "0:12")
+
+    def test_sesiones_anteriores_a_la_mudanza_se_cuentan_en_la_carpeta_nueva(self) -> None:
+        viejo, nuevo = self.base + "/Antes", self.base + "/Ahora"
+        self.sesion("vieja", "s1", [evento("2026-10-13T10:00:00Z", viejo + "/Alfa"), evento("2026-10-13T10:10:00Z")])
+        self.sesion("nueva", "s2", [evento("2026-11-01T10:00:00Z", nuevo + "/Alfa"), evento("2026-11-01T10:10:00Z")])
+        alias = tp.leer_alias([self.registrar_mudanza(viejo, nuevo)])
+        datos = self.reunir(alias=alias)
+        self.assertEqual(len(datos), 1)
+        self.assertEqual(next(iter(datos.values()))["sesiones"], 2)
+        self.assertEqual(len(self.reunir()), 2)  # sin el registro de la mudanza quedan separadas
+
+    def test_alias_solo_de_mudanzas_completas_y_con_original_borrado(self) -> None:
+        self.assertEqual(tp.leer_alias([self.registrar_mudanza("A", "B", estado="INCOMPLETA")]), [])
+        self.assertEqual(tp.leer_alias([self.registrar_mudanza("A", "B", borrado=False)]), [])
+        self.assertEqual(tp.leer_alias([Path(self._tmp.name) / "no-existe"]), [])
+        self.assertEqual(tp.aplicar_alias(self.base + "/Otro", [("A", "B")]), self.base + "/Otro")
 
     def test_registros_inexistentes(self) -> None:
         with contextlib.redirect_stderr(io.StringIO()):
