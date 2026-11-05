@@ -43,7 +43,7 @@ TITULOS_POR_DOCUMENTO = 5
 MINIMO_ESQUEMA = 2 * 1024
 RAIZ_DE_DOCUMENTOS_DEL_KIT = ("README.md", "AGENTS.md", "CLAUDE.md", "INICIO_PROYECTO.md")
 
-VERSION_DEL_KIT_EN_MEMORIA = re.compile(r"(?i)versi[oó]n(?: metodol[oó]gica)? del kit[^0-9\n]{0,40}(\d+\.\d+\.\d+)|kit(?: universal)? v?(\d+\.\d+\.\d+)")
+VERSION_DEL_KIT_EN_MEMORIA = re.compile(r"(?i)versi[oó]n(?: metodol[oó]gica)? del kit[^0-9\n]{0,40}(\d+\.\d+\.\d+)|(?<!\w)kit(?: universal)?\**(?:\s*[:—–]|\s)\s*\**\s*v?(\d+\.\d+\.\d+)")
 def version_declarada(texto: str) -> str | None:
     """La versión del kit que declara una memoria: la de su línea de estado si la tiene; si no, la primera mención."""
     for linea in texto.split("\n"):
@@ -160,7 +160,7 @@ def primero(raiz: Path, todos: list[Path], patron: str) -> Path | None:
 
 def seccion_kit(raiz: Path, todos: list[Path], vigente: str | None) -> tuple[list[str], str]:
     reglas = raiz / "AGENTS.md"
-    memoria = primero(raiz, todos, r"MEMORIA_PERSISTENTE\.md")
+    memoria = vp.ubicar_memoria(raiz, todos)
     inicio = raiz / "INICIO_PROYECTO.md"
     declarada = None
     estado_vigente_kb = "—"
@@ -357,7 +357,7 @@ def fila_de_proyecto(carpeta: Path, vigente: str | None) -> list[str]:
             if m:
                 estado = m.group(1)
                 break
-    memoria = primero(carpeta, todos, r"MEMORIA_PERSISTENTE\.md")
+    memoria = vp.ubicar_memoria(carpeta, todos)
     declarada = version_declarada(vp.leer(memoria)) if memoria else None
     if declarada is None:
         version = "no declara"
@@ -372,7 +372,7 @@ def fila_de_proyecto(carpeta: Path, vigente: str | None) -> list[str]:
         git_texto = "limpio"
     else:
         git_texto = f"{cambios[0]} sin guardar" + (f", el más viejo de hace {cambios[1]} d" if cambios[1] is not None else "")
-    hallazgos = vp.verificar(carpeta)
+    hallazgos = vp.verificar(carpeta, todos=todos)
     errores = sum(h.nivel == "ERROR" for h in hallazgos)
     return [carpeta.name, estado, version, git_texto, "sí" if tiene_bloqueo_de_escritura(carpeta) else "no",
             f"{errores} errores, {len(hallazgos) - errores} avisos"]

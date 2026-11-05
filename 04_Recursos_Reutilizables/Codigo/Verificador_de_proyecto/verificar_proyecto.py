@@ -9,7 +9,7 @@ Comprobaciones (cada hallazgo es ERROR o AVISO):
              de 32 KiB (el tope con que Codex lo lee); CLAUDE.md, si existe,
              importa AGENTS.md
   marcadores las reglas no dejan sin resolver el marcador de la ruta del kit
-  memoria    existe MEMORIA_PERSISTENTE.md y su estado vigente cabe en unos 8 KB
+  memoria    existe la memoria persistente (la que nombra la línea de estado o MEMORIA_PERSISTENTE.md) y su estado vigente cabe en unos 8 KB
   vigencia   un dato del estado vigente marcado `[vence AAAA-MM-DD]` con una fecha ya pasada, o
              con una fecha mal escrita, se avisa: hay que volver a comprobarlo
   versiones  el README, el roadmap y las guías de la raíz no declaran una versión
@@ -182,11 +182,31 @@ def estado_vigente(texto: str) -> str | None:
     return None
 
 
+RUTA_EN_LINEA = re.compile(r"[`(<]([^`()<>\n]+?\.md)(?:#[^`()<>\n]*)?[`)>]")
+
+
+def ubicar_memoria(raiz: Path, todos: list[Path]) -> Path | None:
+    """La memoria persistente del proyecto, como la halla `estado_proyecto.py`: primero la que nombra la línea de
+    estado de AGENTS.md en «Detalle en …»; si no, el `MEMORIA_PERSISTENTE.md` vigente más cercano a la raíz
+    (las carpetas históricas no cuentan). Es una copia de esa regla: este verificador no depende de las herramientas de sesión."""
+    reglas = raiz / "AGENTS.md"
+    if reglas.is_file():
+        for linea in [l for l in leer(reglas).split("\n") if l.strip()][:LINEAS_DE_ESTADO]:
+            if LINEA_DE_ESTADO.match(linea) and "Detalle en" in linea:
+                for m in RUTA_EN_LINEA.finditer(linea.split("Detalle en", 1)[1]):
+                    candidato = raiz / m.group(1).strip()
+                    if candidato.is_file():
+                        return candidato
+                break
+    candidatas = sorted((p for p in todos if p.name == "MEMORIA_PERSISTENTE.md" and not es_historica(raiz, p)),
+                        key=lambda p: len(p.parts))
+    return candidatas[0] if candidatas else None
+
+
 def comprobar_memoria(raiz: Path, todos: list[Path]) -> list[Hallazgo]:
-    memorias = sorted((p for p in todos if p.name == "MEMORIA_PERSISTENTE.md"), key=lambda p: len(p.parts))
-    if not memorias:
-        return [Hallazgo("AVISO", "memoria", "MEMORIA_PERSISTENTE.md", "no se encontró en el proyecto")]
-    memoria = memorias[0]
+    memoria = ubicar_memoria(raiz, todos)
+    if memoria is None:
+        return [Hallazgo("AVISO", "memoria", "MEMORIA_PERSISTENTE.md", "no se encontró en el proyecto (ni la que nombra la línea de estado)")]
     apartado = estado_vigente(leer(memoria))
     donde = rel(raiz, memoria)
     if apartado is None:
@@ -203,12 +223,12 @@ VENCE = re.compile(r"\[vence ([^\]]*)\]")
 
 def comprobar_vigencia(raiz: Path, todos: list[Path], hoy: date | None = None) -> list[Hallazgo]:
     """Los datos del estado vigente que dicen cuándo caducan (`[vence AAAA-MM-DD]`): avisa los vencidos y los mal escritos."""
-    memorias = sorted((p for p in todos if p.name == "MEMORIA_PERSISTENTE.md"), key=lambda p: len(p.parts))
-    apartado = estado_vigente(leer(memorias[0])) if memorias else None
+    memoria = ubicar_memoria(raiz, todos)
+    apartado = estado_vigente(leer(memoria)) if memoria else None
     if not apartado:
         return []
     hoy = hoy or date.today()
-    donde = rel(raiz, memorias[0])
+    donde = rel(raiz, memoria)
     hallazgos = []
     for linea in apartado.split("\n"):
         for m in VENCE.finditer(linea):
@@ -240,8 +260,8 @@ def comprobar_versiones(raiz: Path, todos: list[Path]) -> list[Hallazgo]:
     Una frase como «desde la versión 1.0» en un historial de cambios también es una
     declaración: por eso es un aviso, no un error. Es una pista que se confirma leyendo.
     """
-    memorias = sorted((p for p in todos if p.name == "MEMORIA_PERSISTENTE.md"), key=lambda p: len(p.parts))
-    apartado = estado_vigente(leer(memorias[0])) if memorias else None
+    memoria = ubicar_memoria(raiz, todos)
+    apartado = estado_vigente(leer(memoria)) if memoria else None
     declaradas = versiones_en(apartado) if apartado else []
     if not declaradas:
         return []
@@ -404,8 +424,10 @@ def comprobar_bytes(raiz: Path, todos: list[Path]) -> list[Hallazgo]:
     return hallazgos
 
 
-def verificar(raiz: Path, hoy: date | None = None) -> list[Hallazgo]:
-    todos = archivos(raiz)
+def verificar(raiz: Path, hoy: date | None = None, todos: list[Path] | None = None) -> list[Hallazgo]:
+    """Todos los hallazgos. `todos` evita recorrer el proyecto otra vez si quien llama ya lo recorrió."""
+    if todos is None:
+        todos = archivos(raiz)
     return (comprobar_reglas(raiz) + comprobar_marcadores(raiz) + comprobar_memoria(raiz, todos)
             + comprobar_vigencia(raiz, todos, hoy) + comprobar_versiones(raiz, todos) + comprobar_registros(raiz, todos) + comprobar_secretos(raiz, todos)
             + comprobar_credenciales(raiz) + comprobar_enlaces(raiz, todos) + comprobar_bytes(raiz, todos))

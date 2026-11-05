@@ -97,7 +97,7 @@ Dos propiedades de seguridad del cierre:
 Antes de que la IA explore un proyecto existente, el código hace dos pasadas, sin escribir nada:
 
 - **Reconocimiento.** Comprueba primero que la carpeta abierta sea un solo proyecto, y se detiene si es el kit o una carpeta que agrupa varios. Luego entrega una radiografía de pocos kilobytes: peso por carpeta, estado de Git, archivos del kit presentes, versión adoptada, esquema de encabezados de los documentos grandes y copias o huérfanos probables.
-- **Verificador en nueve frentes.** Existencia y tamaño del archivo de reglas y su línea de estado; marcadores de ruta sin resolver; estado vigente y registros dentro de sus topes; datos con vigencia vencida; documentos de la raíz con una versión distinta de la de la memoria; registros históricos; secretos en texto; carpetas de credenciales sin ignorar en Git; y enlaces relativos rotos.
+- **Verificador en diez frentes.** Existencia y tamaño del archivo de reglas y su línea de estado; marcadores de ruta sin resolver; estado vigente y registros dentro de sus topes; datos con vigencia vencida; documentos de la raíz con una versión distinta de la de la memoria; registros históricos; secretos en texto; carpetas de credenciales sin ignorar en Git; enlaces relativos rotos; y bytes (saltos de línea CRLF y LF mezclados, `.ps1` con caracteres no ASCII sin BOM, `.cmd` y `.bat` no ASCII o con LF).
 
 ### 5.5. Mudanza transaccional de carpetas
 

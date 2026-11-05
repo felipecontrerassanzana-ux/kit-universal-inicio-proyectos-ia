@@ -2,6 +2,12 @@
 
 Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). La entrada más reciente va primero.
 
+## 2026-11-05 · RK-128 aplicada; RK-127 descartada y RK-120 cerrada (MK-195)
+
+Felipe trajo un contraste técnico de otro modelo. Se verificó punto por punto en el código: cobertura.py ya usaba ubicar_memoria; faltaban verificar_proyecto.py, reconocer_proyecto.py y comparar_reglas.py; la regex de la versión fallaba con «Kit: 3.3.2». Se aplicó RK-128 con una copia de la regla en el verificador, se evitó el doble recorrido de fila_de_proyecto y se corrigió «nueve» por «diez frentes» en la arquitectura. Medido el tablero antes y después sobre Proyectos IA: solo ia-local-piloto cambió; los 15 «no declara» restantes son de los proyectos. RK-127 se descarta porque C-43 mostró casi nada mecánico y C-44 costó menos de la mitad; lo repetitivo es RK-77. RK-120 se cierra: el ahorro proyectado suponía pasar de 4 a 2 respuestas y el piso de un cierre con git status y commit es de 3 o 4; las cuatro muestras dieron 3, 4, 4 y 5.
+
+Estado que dejó de ser vigente: La sesión q dejaba RK-127 (adopción mecánica) y RK-128 (memoria con otro nombre) como propuestas, con RK-120 abierta hasta medir un cierre de menos de 150k de contexto.
+
 ## 2026-11-05 · sesión q (2): caso C-44 de la adopción en Web Tecno
 
 Este apartado se reemplaza en cada cambio y no pasa de unos 8 KB (DK-046). Lo fechado está en la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md), que no se reescribe.

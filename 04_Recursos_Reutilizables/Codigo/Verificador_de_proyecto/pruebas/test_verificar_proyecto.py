@@ -281,5 +281,45 @@ class PruebasVerificador(unittest.TestCase):
         self.assertIn("AVISO:bytes", categorias(vp.verificar(self.raiz)))
 
 
+class PruebasUbicarMemoria(unittest.TestCase):
+    """RK-128: la memoria que nombra la línea de estado vale aunque no se llame MEMORIA_PERSISTENTE.md."""
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.raiz = Path(self._tmp.name)
+        escribir(self.raiz, "AGENTS.md", "Estado: EN_EJECUCION desde 2026-01-01 · decisión D-1. Detalle en `docs/ESTADO.md`.\n\nReglas.\n")
+        escribir(self.raiz, "CLAUDE.md", "@AGENTS.md\n")
+        escribir(self.raiz, "docs/ESTADO.md", MEMORIA)
+
+    def tearDown(self) -> None:
+        self._tmp.cleanup()
+
+    def test_halla_la_memoria_que_nombra_la_linea_de_estado(self) -> None:
+        self.assertEqual(vp.ubicar_memoria(self.raiz, vp.archivos(self.raiz)), self.raiz / "docs/ESTADO.md")
+        self.assertEqual(vp.verificar(self.raiz), [])
+
+    def test_revisa_el_tamano_de_la_memoria_con_otro_nombre(self) -> None:
+        escribir(self.raiz, "docs/ESTADO.md", "## Estado vigente\n\n" + "linea\n" * 2000 + "\n## Historia\n\nAntes.\n")
+        self.assertEqual(categorias(vp.verificar(self.raiz)), ["AVISO:memoria"])
+
+    def test_la_linea_de_estado_gana_sobre_una_memoria_con_el_nombre_fijo(self) -> None:
+        escribir(self.raiz, "MEMORIA_PERSISTENTE.md", "# Otra\n")
+        self.assertEqual(vp.ubicar_memoria(self.raiz, vp.archivos(self.raiz)), self.raiz / "docs/ESTADO.md")
+
+    def test_si_la_ruta_nombrada_no_existe_cae_al_nombre_fijo(self) -> None:
+        (self.raiz / "docs/ESTADO.md").unlink()
+        escribir(self.raiz, "Documentos/MEMORIA_PERSISTENTE.md", MEMORIA)
+        self.assertEqual(vp.ubicar_memoria(self.raiz, vp.archivos(self.raiz)), self.raiz / "Documentos/MEMORIA_PERSISTENTE.md")
+
+    def test_una_copia_en_carpeta_historica_no_cuenta(self) -> None:
+        (self.raiz / "docs/ESTADO.md").unlink()
+        escribir(self.raiz, "Historico/MEMORIA_PERSISTENTE.md", MEMORIA)
+        self.assertIsNone(vp.ubicar_memoria(self.raiz, vp.archivos(self.raiz)))
+
+    def test_verificar_acepta_los_archivos_ya_recorridos(self) -> None:
+        todos = vp.archivos(self.raiz)
+        self.assertEqual(categorias(vp.verificar(self.raiz, todos=todos)), categorias(vp.verificar(self.raiz)))
+
+
 if __name__ == "__main__":
     unittest.main()

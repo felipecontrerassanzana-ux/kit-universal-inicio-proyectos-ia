@@ -129,7 +129,7 @@ def informe(raiz: Path, kit: Path, desde: str | None, con_changelog: bool) -> li
         raise ErrorDeUso(f"el proyecto no tiene AGENTS.md: {reglas}")
     vigente = rp.version_vigente(kit)
     if desde is None:
-        memoria = rp.primero(raiz, rp.archivos_del_proyecto(raiz)[0], r"MEMORIA_PERSISTENTE\.md")
+        memoria = rp.vp.ubicar_memoria(raiz, rp.archivos_del_proyecto(raiz)[0])
         if memoria:
             desde = rp.version_declarada(rp.vp.leer(memoria))
     iguales, cambiadas, faltan, propias = comparar(rp.vp.leer(reglas), bloque_de_la_plantilla(kit))

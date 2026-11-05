@@ -22,7 +22,7 @@ Cada hallazgo es un **ERROR** o un **AVISO**. El programa termina con código 0 
 | `reglas` | `AGENTS.md` existe, lleva la línea `Estado: EN_EJECUCION`, `PAUSADO`, `TERMINADO` o `POR_CONFIRMAR` entre sus primeras diez líneas y pesa menos de 32 KiB, que es lo que Codex lee de él | ERROR |
 | `reglas` | `CLAUDE.md`, si existe, importa `AGENTS.md` con `@AGENTS.md` | AVISO |
 | `marcadores` | `AGENTS.md`, `CLAUDE.md` e `INICIO_PROYECTO.md` no dejan escrito el marcador sin resolver de la ruta del kit | ERROR |
-| `memoria` | Existe `MEMORIA_PERSISTENTE.md`, tiene un apartado «Estado vigente» y este cabe en unos 8 KB | AVISO |
+| `memoria` | Existe la memoria persistente (la que nombra la línea de estado en «Detalle en …» o, si no, `MEMORIA_PERSISTENTE.md`), tiene un apartado «Estado vigente» y este cabe en unos 8 KB | AVISO |
 | `vigencia` | Un dato del estado vigente marcado `[vence AAAA-MM-DD]` con una fecha ya pasada, o con la fecha mal escrita: hay que volver a comprobarlo | AVISO |
 | `versiones` | El `README`, el `ROADMAP`, las guías y los relevos de la raíz no declaran una versión («Versión: 1.2.3») distinta de la del estado vigente de la memoria. Es una pista: un historial de cambios también nombra versiones viejas; vale la memoria | AVISO |
 | `registros` | Ningún archivo `.md` de historia, decisiones, changelog o bitácora pasa de unos 200 KB (regla 8 de `AHORRO_DE_CONTEXTO.md`) | AVISO |
@@ -73,9 +73,9 @@ El 2026-11-03 se ejecutó en solo lectura sobre un proyecto real: 44 reglas de l
 
 - Los patrones de secretos son una red gruesa: encuentran formatos conocidos y asignaciones evidentes, no cualquier secreto. Un valor sin letras y números mezclados, o escrito con otro formato, pasa.
 - Un archivo de registro se reconoce por su nombre. Uno con otro nombre no se mide.
-- La memoria se busca por su nombre exacto, `MEMORIA_PERSISTENTE.md`, como fija el componente 03, fuera de las carpetas históricas.
+- La memoria es la que nombra la línea de estado de `AGENTS.md` en «Detalle en …», como hace `estado_proyecto.py`; si no la nombra o la ruta no existe, se busca `MEMORIA_PERSISTENTE.md`, el nombre que fija el componente 03, fuera de las carpetas históricas. Lo hacen `verificar_proyecto.py`, `reconocer_proyecto.py` (incluido el tablero) y `comparar_reglas.py`.
 - Una carpeta se reconoce como histórica solo por su nombre. Una con otro nombre se trata como vigente.
-- La versión del kit que declara la memoria se lee de una frase como «versión del kit 3.5.0» o «kit 3.5.0»; con otra redacción, el informe dice que no la declara.
+- La versión del kit que declara la memoria se lee de una frase como «versión del kit 3.5.0», «kit 3.5.0», «Kit: 3.5.0» o «**Kit:** 3.5.0»; con otra redacción, el informe dice que no la declara.
 
 ## Pruebas
 
