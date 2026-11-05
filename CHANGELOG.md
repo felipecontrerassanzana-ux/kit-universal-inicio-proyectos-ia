@@ -8,14 +8,27 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+## [3.19.0] - 2026-11-05
+
+Por qué MENOR: Agrega al bloque de reglas del núcleo la instalación de herramientas de trabajo local (MK-188, RK-125): una IA puede instalar utilidades para producir o verificar entregables, sin administrador y desde la fuente oficial, sin que una restricción de alcance que diga «instalar» la frene; reúne además las herramientas de la unidad MK-187 (ejecutor de comandos resumido, cierre en dos llamadas, capa común de registros).
+
 ### Agregado
 
+- Regla de herramientas de trabajo local en el bloque de reglas y en la plantilla breve: una IA puede instalar utilidades para producir o verificar entregables sin administrador, desde la fuente oficial y sin enviar datos a terceros, y el producto, las cuentas, las credenciales y publicar siguen fuera de alcance (RK-125, C-39) ([MK-188](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `sesion.py preparar-cierre` y `sesion.py cierre --consumo`: la marca y la vista de Git del comienzo del cierre, y la medición al final, en una llamada cada uno (RK-120, en prueba) ([MK-187](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `ejecutar_resumido.py`: ejecuta un comando y devuelve su salida sin colores, progreso ni repeticiones, conservando íntegras las líneas de error y la salida completa en disco (RK-117) ([MK-187](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ### Cambiado
 
 - `tiempo_por_proyecto.py` y `consumo_por_proyecto.py` comparten `registros_claude.py` en vez de repetir las funciones sobre los registros de sesión (RK-122); el anexo de migración declara «referencia kit 3.18.0» (RK-121) ([MK-187](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Para adoptarla
+
+Un proyecto que ya sigue el kit adopta la regla con /kit-adoptar en su propia sesión: se agrega la regla «Herramientas de trabajo local» a su bloque de reglas. Para recibir el /kit-cierre modificado, ejecuta de nuevo el instalador del kit (pestaña Mantenimiento, «Reinstalar los comandos») o instalar.py.
+
+### Comprobación
+
+Comprobador de coherencia sin problemas; pruebas automáticas de las nueve carpetas del flujo de GitHub, con python -I, en la unidad MK-187 (la regla nueva es solo texto). No se observó que una IA aplique la regla con una restricción de proyecto que diga «instalar».
 
 ## [3.18.0] - 2026-11-05
 
