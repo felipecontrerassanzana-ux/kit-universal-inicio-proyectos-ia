@@ -15,6 +15,7 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
+- 2026-11-04 · RK-115 aplicada: aviso de largo de conversación (MK-171), auditoría de Gemini contrastada y RK-120 anotada
 - 2026-11-04 · Ahorro de tokens: brief de Gemini contrastado, medición del arranque y RK-116/RK-117
 - 2026-11-04 · Versión 3.16.0: tope de 8 KB del estado vigente y mudanza sin restos (MK-168 a MK-170)
 - 2026-11-04 · Tope del estado vigente a 8 KB y aviso de lo que sale (MK-169)
