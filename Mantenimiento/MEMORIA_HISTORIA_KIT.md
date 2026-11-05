@@ -15,6 +15,7 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
+- 2026-11-05 · RK-128 aplicada, RK-127 descartada y RK-120 cerrada; ruff instalado (MK-195)
 - 2026-11-05 · RK-128 aplicada; RK-127 descartada y RK-120 cerrada (MK-195)
 - 2026-11-05 · sesión q (2): caso C-44 de la adopción en Web Tecno
 - 2026-11-05 · sesión q: caso C-43 de la adopción en ia-local-piloto, RK-127 y RK-128
