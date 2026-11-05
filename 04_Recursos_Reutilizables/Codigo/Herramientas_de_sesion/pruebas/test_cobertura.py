@@ -143,6 +143,27 @@ class Requisitos(Base):
         self.assertNotIn("docs/OTRO.md", lista)
         self.assertNotIn("docs/AJENO.md", lista)
 
+    def test_una_carpeta_citada_en_la_lista_de_lectura_exige_sus_documentos(self) -> None:
+        # «Los tres documentos de `docs/gob/`» (caso C-36): la lista cita la carpeta y no cada archivo.
+        for nombre in ("A", "B", "C"):
+            (self.raiz / "docs/gob").mkdir(exist_ok=True)
+            (self.raiz / f"docs/gob/{nombre}.md").write_text("# x\n", encoding="utf-8")
+        (self.raiz / "docs/entrega").mkdir()
+        (self.raiz / "docs/entrega/LEEME.md").write_text("# L\n", encoding="utf-8")
+        (self.raiz / "docs/enorme").mkdir()
+        for i in range(cb.TOPE_CARPETA + 1):
+            (self.raiz / f"docs/enorme/N{i}.md").write_text("# n\n", encoding="utf-8")
+        (self.raiz / "INICIO_PROYECTO.md").write_text(
+            "# Inicio\n\nLa entrega se conserva en `docs/entrega/`.\n\n## Orden de lectura\n\n"
+            "1. Los tres documentos de `docs/gob/`, incluida la norma.\n2. Todo lo de `docs/enorme/`.\n"
+            "3. Según la tarea: [otros](docs/entrega/).\n", encoding="utf-8")
+        lista = {r.nombre: r for r in cb.requisitos(self.raiz, "recibir")}
+        for nombre in ("A", "B", "C"):
+            self.assertTrue(lista[f"docs/gob/{nombre}.md"].obligatorio)
+            self.assertEqual(lista[f"docs/gob/{nombre}.md"].modo, "entero")
+        self.assertNotIn("docs/entrega/LEEME.md", {n for n, r in lista.items() if r.obligatorio})  # descripción y condicionada
+        self.assertFalse(any(n.startswith("docs/enorme/") for n in lista))  # pasa el tope: es un registro, no una lista
+
     def test_agents_sin_seccion_de_inicio_toma_las_lineas_que_mandan_leer(self) -> None:
         (self.raiz / "AGENTS.md").write_text(
             "# Instrucciones\n\nLeer README.md, fuentes y `docs/ROADMAP.md` antes de modificar.\n\nAlcance: no comprar. Ver `docs/OTRO.md`.\n",

@@ -23,6 +23,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-20 | 2026-10-27 | Kit Universal, este repositorio | `/kit-redactar` | Verificación del manual: VS Code faltaba y dos documentos desfasados sobre los comandos |
 | C-21 | 2026-11-02 | Kit Universal, este repositorio | `/kit-retomar` con propuestas numeradas | Felipe respondió por número a las siete propuestas en un solo mensaje |
 | C-22 | 2026-11-02 | Phoenix_Subtitle_Workflow | `/kit-adoptar` con la 3.10.0, con medición | Adopción escrita con +86,2k tokens de contexto; RK-56 cerrada; el commit y la comprobación de la carga quedan de Felipe |
+| C-38 | 2026-11-05 | Copias de PhoenixMultiAgentMethodology, PhoenixAgentCoordinator (sin Git) y Piloto_MultiAI (sin Git) | `/kit-recibir` (dos) y `/kit-revisar`, sin intervención, con Opus | Las tres dieron CORRECTA con 4 de 4 y la cobertura COMPLETA, ejecutada por la sesión antes de informar. Con la regla nueva de carpetas, la recepción de PhoenixMultiAgentMethodology exigió y abrió 32 documentos, no 7 (MK-183). Con esto Felipe cerró RK-124 y RK-107 |
 | C-37 | 2026-11-05 | Copias de PhoenixDocumentManager (sin Git) y Web Tu Punto de Inicio | `/kit-recibir` con la lectura comprobada y `/kit-informe`, sin intervención, con Opus | Las dos dieron CORRECTA (5 de 5 y 4 de 4). La cobertura de la recepción dijo COMPLETA con 3 documentos de los 13 que manda leer el inicio del proyecto y quedó sin abrir uno: segundo caso de RK-124, corregido en MK-182. El informe no repitió el fallo de RK-99 |
 | C-36 | 2026-11-05 | Copia de PhoenixMultiAgentMethodology, un proyecto sin Git | `/kit-recibir` con la lectura comprobada, sin intervención, con Opus | 5 de 5 preguntas de control, 38 turnos, 5,30 USD estimados. La comprobación dio INCOMPLETA y luego COMPLETA; el kit no exigió la mayor parte de lo que el inicio del proyecto manda leer. Obligó a que el banco de pruebas copie proyectos sin Git (`--sin-git`, MK-178) |
 | C-35 | 2026-11-04 | Copias de LLM Personality Engineering y cumplimiento-tecnoingenieria | `/kit-recibir` y `/kit-revisar` con la lectura comprobada nueva (MK-163), sin intervención, con Opus | Los dos dieron 3 de 3 preguntas de control y la comprobación se ejecutó antes de informar; en recibir cazó un documento sin abrir, y en revisar destapó un defecto de la propia herramienta con proyectos sin `AGENTS.md`, corregido antes de correr (MK-163) |
@@ -476,6 +477,23 @@ Falló:
 Limitaciones de la prueba: la copia mostró 126 cambios sin guardar en Git que el original no tenía (rutas largas de la carpeta histórica que Windows no copió bien), así que no se tomó ese dato como del proyecto; y se ejecutó `sesion.py`, no el comando `/kit-retomar` completo con una sesión nueva sobre la copia.
 
 Cambios en el kit: MK-137 (marca de cierre en curso). Pendiente: decidir si `sesion.py retomar` debe listar los documentos que el comando manda leer y la sesión no abrió, para que una lectura incompleta se vea.
+
+## C-38 · Copias de tres proyectos · `/kit-recibir` y `/kit-revisar` con la regla de carpetas, sin intervención
+
+Contexto: pedido de Felipe, 2026-11-05, para cerrar RK-124 y RK-107 con pruebas en otros proyectos. Antes de correr, se midió en solo lectura la lista que exige la cobertura frente a lo que cita el inicio de 15 proyectos reales: solo PhoenixMultiAgentMethodology tenía una lista por carpeta sin cubrir (los otros desvíos eran condicionales, descriptivos o de contexto y se trataron bien). Se agregó la regla de carpetas (MK-183) y se corrió con Opus 5.5 sobre copias hechas con `--sin-git`: `/kit-recibir` en PhoenixMultiAgentMethodology y en PhoenixAgentCoordinator, y `/kit-revisar` en Piloto_MultiAI (con Edit y Write permitidos y el encargo completo en el argumento). Preguntas de control fijadas antes, con su clave sacada de cada copia.
+
+Funcionó:
+
+- PhoenixMultiAgentMethodology: la cobertura exigió 32 documentos (antes 7) y dio COMPLETA con los 32 abiertos; 4 de 4, 74 turnos, 6,29 USD estimados. PhoenixAgentCoordinator: 15 documentos, COMPLETA, 4 de 4, 2,69 USD. Piloto_MultiAI (`/kit-revisar`): COMPLETA, 4 de 4, 21 turnos, 1,93 USD; escribió una revisión integral en el proyecto.
+- En las tres, la sesión ejecutó `sesion.py cobertura` por su cuenta antes de informar (dos ejecuciones en cada recepción).
+- Las copias se limpiaron; los originales no se tocaron.
+
+Falló o quedó por mirar:
+
+- La lista de `INICIO_PROYECTO.md` de PhoenixMultiAgentMethodology también dice «los diez documentos especializados» de `docs/01-metodologia/`, sin citar la carpeta: la regla no lo cubre y no se intentó (sería adivinar desde prosa). Quedó sin exigir.
+- No se calificó el contenido de la revisión de Piloto_MultiAI ni el informe de recepción.
+
+Límites: una corrida por proyecto, un modelo, tres copias, no un uso real. Decisión de Felipe, 2026-11-05: con estas pruebas en copias se cierran RK-124 y RK-107, aunque RK-107 pedía un uso real.
 
 ## C-37 · Copias de PhoenixDocumentManager y Web Tu Punto de Inicio · `/kit-recibir` e `/kit-informe` sin intervención
 

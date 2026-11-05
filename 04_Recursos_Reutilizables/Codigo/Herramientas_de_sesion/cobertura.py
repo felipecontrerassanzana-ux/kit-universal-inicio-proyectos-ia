@@ -33,6 +33,8 @@ OPCIONAL = re.compile(r"consult|no hace falta|no en cada sesi[oó]n|solo si|si h
                       r"|\bsi (el cambio|la tarea|el trabajo|el encargo) (toca|lo requiere|lo pide)", re.IGNORECASE)
 RUTA_MD = re.compile(r"`([^`\n]+?\.md)`|(?<![\w/.`\\-])([\w][\w./\\-]*\.md)(?![\w`])")
 REGISTRO_HISTORICO = re.compile(r"DECISIONES|BITACORA|CHANGELOG|HISTORIA", re.IGNORECASE)
+CARPETA_MD = re.compile(r"`([^`\n]+?/)`|\]\((?:<([^>\n]+/)>|([^)\s]+/))\)")
+TOPE_CARPETA = 15  # documentos .md que una carpeta citada puede tener para exigirse entera
 COMANDOS = ("retomar", "recibir", "revisar", "adoptar", "iniciar")
 
 
@@ -97,6 +99,23 @@ def lineas_de_arranque(texto: str, patron: str) -> list[str]:
     return salida
 
 
+def de_la_carpeta(clausula: str, raiz: Path, nombre: str, obligatorio: bool, salida: list[Requisito]) -> None:
+    """«Los tres documentos de `docs/00-gobierno/`», en un elemento de la lista de lectura: la carpeta citada manda leer lo que tiene. Con más de
+    TOPE_CARPETA documentos no se exige entera (sería un registro, no una lista de lectura)."""
+    for carpeta in CARPETA_MD.finditer(clausula):
+        ruta = (carpeta.group(1) or carpeta.group(2) or carpeta.group(3)).strip().replace("\\", "/")
+        directorio = raiz / ruta
+        if not directorio.is_dir():
+            continue
+        contenido = sorted(directorio.glob("*.md"))
+        if not contenido or len(contenido) > TOPE_CARPETA:
+            continue
+        for archivo in contenido:
+            if archivo.name.lower() in CARGADOS_POR_LA_APLICACION or any(r.archivo == archivo for r in salida):
+                continue
+            salida.append(Requisito(archivo, nombre_relativo(archivo, raiz, raiz), "entero", None, obligatorio, nombre))
+
+
 def de_la_seccion_de_inicio(raiz: Path) -> list[Requisito]:
     """Lo que cita el orden de arranque del proyecto (sección de inicio de AGENTS.md y de INICIO_PROYECTO.md),
     con su modo y si es de consulta. Cada cláusula se evalúa por separado: «Leer X. La historia, solo si hace
@@ -107,11 +126,14 @@ def de_la_seccion_de_inicio(raiz: Path) -> list[Requisito]:
         if not fuente.is_file():
             continue
         for linea in lineas_de_arranque(ep.leer(fuente), patron):
+            es_item = bool(re.match(r"\s*(?:\d+\.|[-*])\s", linea))
             linea = ENLACE_MD.sub(lambda m: f"{m.group(1)} `{m.group(2) or m.group(3)}`", linea)
             previo: Path | None = None
             de_la_clausula_anterior: list[Requisito] = []
             for clausula in re.split(r"(?<=[.;])\s+", linea):
                 obligatorio = not OPCIONAL.search(clausula)
+                if es_item:
+                    de_la_carpeta(clausula, raiz, nombre, obligatorio, salida)
                 if not RUTA_MD.search(clausula):
                     # «X: para ubicar otros. No hace falta leerlo entero.»: la aclaración sin ruta va con lo anterior.
                     if not obligatorio:
