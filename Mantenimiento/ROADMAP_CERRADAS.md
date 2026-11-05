@@ -4,6 +4,7 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-112 | Hecho en MK-178: botones «Revisar rutas de la última mudanza» y «Reparar rutas…» en la pestaña «Mover carpeta» |
 | RK-111 | Hecho en MK-177: el barrido descarta textos sin enlaces y la comprobación muestra el avance |
 | RK-110 | Hecho en MK-177: `ubicacion` y `retomar` auditan en solo lectura un proyecto movido |
 | RK-109 | Hecho en MK-176: la comprobación de la mudanza prevé los restos antes de copiar |

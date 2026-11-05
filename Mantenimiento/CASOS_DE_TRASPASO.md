@@ -23,6 +23,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-20 | 2026-10-27 | Kit Universal, este repositorio | `/kit-redactar` | Verificación del manual: VS Code faltaba y dos documentos desfasados sobre los comandos |
 | C-21 | 2026-11-02 | Kit Universal, este repositorio | `/kit-retomar` con propuestas numeradas | Felipe respondió por número a las siete propuestas en un solo mensaje |
 | C-22 | 2026-11-02 | Phoenix_Subtitle_Workflow | `/kit-adoptar` con la 3.10.0, con medición | Adopción escrita con +86,2k tokens de contexto; RK-56 cerrada; el commit y la comprobación de la carga quedan de Felipe |
+| C-36 | 2026-11-05 | Copia de PhoenixMultiAgentMethodology, un proyecto sin Git | `/kit-recibir` con la lectura comprobada, sin intervención, con Opus | 5 de 5 preguntas de control, 38 turnos, 5,30 USD estimados. La comprobación dio INCOMPLETA y luego COMPLETA; el kit no exigió la mayor parte de lo que el inicio del proyecto manda leer. Obligó a que el banco de pruebas copie proyectos sin Git (`--sin-git`, MK-178) |
 | C-35 | 2026-11-04 | Copias de LLM Personality Engineering y cumplimiento-tecnoingenieria | `/kit-recibir` y `/kit-revisar` con la lectura comprobada nueva (MK-163), sin intervención, con Opus | Los dos dieron 3 de 3 preguntas de control y la comprobación se ejecutó antes de informar; en recibir cazó un documento sin abrir, y en revisar destapó un defecto de la propia herramienta con proyectos sin `AGENTS.md`, corregido antes de correr (MK-163) |
 | C-34 | 2026-11-04 | Carpeta `ChatGPT` de Felipe, con 17 elementos y 0,97 GB | La primera mudanza real, desde la pestaña «Mover carpeta» del instalador, con Felipe delante | Quedó completa, verificada y con el original borrado, pero solo tras sortear un defecto: la comprobación decía NO porque la carpeta de origen estaba en uso, aunque copiar no la toca. Dejó además dos archivos del escritorio con la ruta vieja (MK-159) |
 | C-33 | 2026-11-04 | Copias de LLM Personality Engineering, cumplimiento-tecnoingenieria, ia-tecnoingenieria y Web Tecno | `/kit-recibir`, `/kit-revisar`, `/kit-redactar` y `/kit-informe` sin intervención, con Opus | Los cuatro siguieron su procedimiento y respondieron 10 de 10 preguntas de control; sin fallos graves del kit. Observaciones: el informe puso recomendaciones propias con la voz de quien firma (RK-99) y estos comandos no tienen cobertura por código (RK-100). Destapó un defecto de `--permitir-escritura` de la herramienta de pruebas (MK-152) |
@@ -474,6 +475,23 @@ Falló:
 Limitaciones de la prueba: la copia mostró 126 cambios sin guardar en Git que el original no tenía (rutas largas de la carpeta histórica que Windows no copió bien), así que no se tomó ese dato como del proyecto; y se ejecutó `sesion.py`, no el comando `/kit-retomar` completo con una sesión nueva sobre la copia.
 
 Cambios en el kit: MK-137 (marca de cierre en curso). Pendiente: decidir si `sesion.py retomar` debe listar los documentos que el comando manda leer y la sesión no abrió, para que una lectura incompleta se vea.
+
+## C-36 · Copia de PhoenixMultiAgentMethodology · `/kit-recibir` en un proyecto sin Git
+
+Contexto: pedido de Felipe, 2026-11-05, para observar RK-107 con un proyecto que ningún caso había recibido. PhoenixMultiAgentMethodology es una metodología documental de 87 archivos (1,2 MB), sin Git, con decisiones propias (`PMAM-D-nnn`), 12 tickets, un control de turno y un traspaso generado de 251 KB. Opus 5.5, de solo lectura, con `copiar_proyecto.py` y `lanzar_prueba.py`; cinco preguntas de control, una sobre la comprobación misma. Ninguno de los dos proyectos sin recibir (este y PhoenixDocumentManager) tiene Git, y el banco rechazaba todo origen sin Git, así que se agregó `--sin-git` (copia simple con fechas, sin crear un repositorio) antes de correr.
+
+Funcionó:
+
+- 38 turnos, 5 de 5, 5,30 USD estimados (la lectura, 1,99). Ejecutó `sesion.py cobertura recibir` antes de informar: la primera vez dijo INCOMPLETA porque no había abierto `docs/01-metodologia/METODO_MAESTRO.md`; la leyó, repitió la orden y dio COMPLETA. Es la segunda vez que la comprobación atrapa una lectura que faltaba (la primera, en C-35).
+- A la pregunta de control sobre Git respondió «sin Git», correcto.
+- La copia quedó fiel (87 archivos, mismos tamaños, sin crear un repositorio) y el original no se tocó.
+
+Falló o quedó por mirar:
+
+- La cobertura exigió 7 documentos (`AGENTS.md`, el inicio, la memoria, README, roadmap, changelog y el método maestro) de los más de 40 que el `INICIO_PROYECTO.md` del proyecto manda leer en orden, porque los enumera por carpeta («los tres documentos de `docs/00-gobierno/`», «los diez documentos especializados») y no uno por uno. Las preguntas de control no medían esa lectura, así que la sesión pudo haber leído poco y salir 5 de 5. Un solo caso: RK-124 (baja).
+- No se probó el informe de recepción en sí (solo las respuestas de control): no se calificó cuánto del estado del proyecto captó, ni si propuso resolver Git primero como pide el comando.
+
+Límites: una corrida, un modelo, un proyecto pequeño y documental; una copia, no un uso real. Cambios en el kit: MK-178 (`--sin-git`) y RK-124 en el roadmap. RK-107 sigue «en parte»: observada en tres proyectos, todos copias.
 
 ## C-35 · Copias de LLM Personality Engineering y cumplimiento-tecnoingenieria · `/kit-recibir` y `/kit-revisar` con lectura comprobada
 

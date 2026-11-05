@@ -144,6 +144,34 @@ class PruebasCopiar(Base):
         self.assertFalse(self.home.exists())
 
 
+class PruebasCopiarSinGit(Base):
+    def proyecto_sin_git(self) -> None:
+        for ruta in ("AGENTS.md", "Documentos/nota.md", "docs/a/b/profundo.md", "99_Credenciales_Privadas/accesos.txt"):
+            self.escribir(ruta, f"{ruta}\n")
+        self.escribir("antiguo.md", "viejo\n", ANTIGUO)
+
+    def test_copia_simple_fiel_sin_crear_un_repositorio_y_conserva_las_fechas(self) -> None:
+        self.proyecto_sin_git()
+        salida = cp.copiar(self.origen, self.destino, [], self.home, sin_git=True)
+        self.assertEqual(salida[0], "COPIA: FIEL", salida)
+        self.assertFalse((self.destino / ".git").exists())
+        self.assertEqual((self.destino / "docs" / "a" / "b" / "profundo.md").read_text(encoding="utf-8"), "docs/a/b/profundo.md\n")
+        self.assertEqual(int((self.destino / "antiguo.md").stat().st_mtime), ANTIGUO)
+        self.assertIn("no tiene Git", "\n".join(salida))
+        self.assertFalse((self.destino / "99_Credenciales_Privadas").exists())  # lo de credenciales no viaja
+        marca = json.loads(cp.auxiliar(self.destino, ".copia.json").read_text(encoding="utf-8"))
+        self.assertTrue(marca["sin_git"])
+        self.assertIn("99_Credenciales_Privadas", marca["quitados"])
+
+    def test_el_original_no_cambia_y_limpiar_borra_la_copia(self) -> None:
+        self.proyecto_sin_git()
+        antes = {p.relative_to(self.origen).as_posix(): p.read_bytes() for p in self.origen.rglob("*") if p.is_file()}
+        self.assertEqual(cp.main(["copiar", str(self.origen), str(self.destino), "--sin-git", "--home", str(self.home)]), 0)
+        self.assertEqual({p.relative_to(self.origen).as_posix(): p.read_bytes() for p in self.origen.rglob("*") if p.is_file()}, antes)
+        self.assertEqual(cp.main(["limpiar", str(self.destino), "--registros", str(self.registros)]), 0)
+        self.assertFalse(self.destino.exists())
+
+
 class PruebasProtecciones(Base):
     def test_no_limpia_una_carpeta_que_no_creo_la_herramienta(self) -> None:
         carpeta = self.base / "importante"
@@ -176,6 +204,17 @@ class PruebasProtecciones(Base):
         self.assertEqual(cp.main(["copiar", str(self.origen), str(self.destino), "--home", str(self.home)]), 0)
         self.assertEqual(cp.main(["limpiar", str(self.destino), "--registros", str(self.registros)]), 0)
         self.assertFalse(self.destino.exists())
+
+    def test_un_origen_sin_git_se_rechaza_y_dice_como_copiarlo_a_proposito(self) -> None:
+        (self.origen / "x.txt").write_text("x", encoding="utf-8")
+        with self.assertRaises(cp.ErrorDeUso) as contexto:
+            self.copiar()
+        self.assertIn("--sin-git", str(contexto.exception))
+
+    def test_sin_git_no_acepta_un_origen_que_si_tiene_git(self) -> None:
+        self.proyecto_con_cambios()
+        with self.assertRaises(cp.ErrorDeUso):
+            cp.copiar(self.origen, self.destino, [], self.home, sin_git=True)
 
     def test_la_marca_dice_de_donde_viene(self) -> None:
         self.proyecto_con_cambios()

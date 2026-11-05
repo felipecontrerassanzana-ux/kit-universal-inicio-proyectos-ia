@@ -169,6 +169,65 @@ class PruebasLaPrevisionDeRestosAntesDeCopiar(BaseCopia):
         self.assertEqual(informe[-1], "LISTO_PARA_MOVER: SI")
 
 
+class PruebasRevisarYRepararLasRutasDeUnaMudanzaDesdeSuRegistro(BaseCopia):
+    """RK-112: lo que hace la pestaña «Mover carpeta» del instalador con el registro de una mudanza ya hecha."""
+
+    anadir = PruebasLaMudanzaNoSeDaPorCompletaConRestos.anadir
+
+    def mudanza_con_un_enlace_sin_reescribir(self) -> None:
+        self.anadir(self.vecino, "docs/z.md", "[roto](../../ChatGPT/Kit/AGENTS.md)\n")
+        original = mv.mp.planear
+
+        def sin_enlaces(*args, **kwargs):
+            plan = original(*args, **kwargs)
+            plan.cambios = {r: v for r, v in plan.cambios.items() if r.name != "z.md"}  # una reescritura que no llegó
+            return plan
+        from unittest import mock
+        with mock.patch.object(mv.mp, "planear", side_effect=sin_enlaces):
+            _, codigo = self.copiar()
+        self.assertEqual(codigo, 1)
+        self.assertEqual(self.resultado()["estado"], "INCOMPLETA")
+
+    def test_revisar_solo_lee_y_dice_que_quedan_restos(self) -> None:
+        self.mudanza_con_un_enlace_sin_reescribir()
+        antes = (self.vecino / "docs" / "z.md").read_bytes()
+        informe, codigo = mc.revisar_restos(self.ultimo_registro(), False, self.home)
+        self.assertEqual(codigo, 0)
+        self.assertEqual(informe[-1], "REVISION_DE_RUTAS: CON_RESTOS")
+        self.assertIn("solo lectura", informe[0])
+        self.assertIn("[enlace_roto] Vecino/docs/z.md:1", "\n".join(informe))
+        self.assertEqual((self.vecino / "docs" / "z.md").read_bytes(), antes)
+
+    def test_reparar_reescribe_con_respaldo_y_deja_la_mudanza_sin_restos(self) -> None:
+        self.mudanza_con_un_enlace_sin_reescribir()
+        informe, _ = mc.revisar_restos(self.ultimo_registro(), True, self.home)
+        self.assertEqual(informe[-1], "REVISION_DE_RUTAS: CON_RESTOS")  # el vecino quedó con la reescritura de la mudanza sin guardar en Git
+        self.assertIn("tiene cambios sin guardar en Git; no se toca", "\n".join(informe))
+        self.assertEqual((self.vecino / "docs" / "z.md").read_text(encoding="utf-8"), "[roto](../../ChatGPT/Kit/AGENTS.md)\n")
+        informe, _ = mc.revisar_restos(self.ultimo_registro(), True, self.home, forzar=True)
+        self.assertEqual(informe[-1], "REVISION_DE_RUTAS: SIN_RESTOS", informe)
+        self.assertEqual((self.vecino / "docs" / "z.md").read_text(encoding="utf-8"), "[roto](../../Kit/AGENTS.md)\n")
+        respaldos = list((self.home / ".kit-universal" / "respaldos").glob("*/restos/Vecino/docs/z.md"))
+        self.assertEqual(len(respaldos), 1)
+        self.assertEqual(respaldos[0].read_text(encoding="utf-8"), "[roto](../../ChatGPT/Kit/AGENTS.md)\n")
+
+    def test_una_mudanza_limpia_dice_sin_restos_y_un_registro_que_no_es_falla(self) -> None:
+        _, codigo = self.copiar()
+        self.assertEqual(codigo, 0)
+        informe, _ = mc.revisar_restos(self.ultimo_registro(), False, self.home)
+        self.assertEqual(informe[-1], "REVISION_DE_RUTAS: SIN_RESTOS")
+        with self.assertRaises(ErrorDeUso):
+            mc.revisar_restos(self.base, False, self.home)
+
+    def test_la_orden_de_linea_de_comandos_lo_hace_y_sale_con_2_si_el_registro_no_sirve(self) -> None:
+        self.copiar()
+        with redirect_stdout(io.StringIO()) as salida:
+            self.assertEqual(mc.main(["--revisar-restos", str(self.ultimo_registro())]), 0)
+        self.assertIn("REVISION_DE_RUTAS: SIN_RESTOS", salida.getvalue())
+        with redirect_stderr(io.StringIO()):
+            self.assertEqual(mc.main(["--revisar-restos", str(self.base)]), 2)
+
+
 class PruebasLaOrdenSueltaSobreUnaMudanzaYaHecha(BaseArbol):
     def hacer_la_mudanza(self) -> None:
         for hijo in list(self.contenedora.iterdir()):

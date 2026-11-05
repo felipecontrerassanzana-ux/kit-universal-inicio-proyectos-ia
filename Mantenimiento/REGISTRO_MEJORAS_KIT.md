@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-178 — Revisar y reparar las rutas de una mudanza desde el instalador (RK-112) y copias de prueba de proyectos sin Git, con /kit-recibir observado en uno (RK-107, C-36) · 2026-11-05 · RK-112
 - MK-177 — Auditoría al retomar un proyecto movido (RK-110) y barrido de restos más rápido y con avance (RK-111) · 2026-11-05 · RK-110
 - MK-176 — «Comprobar» de la mudanza prevé los restos de la ruta antigua antes de copiar (RK-109) · 2026-11-05 · RK-109
 - MK-175 — Versión 3.17.0: aviso de largo de conversación, correcciones de herramientas, mudanza sin doble conteo y pruebas de los adaptadores en el flujo · 2026-11-04
