@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-189 — casos C-41 y C-42: primer cierre medido y primera adopción de la 3.19.0, y 3.19.0 integrada · 2026-11-05
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La 3.19.0 se dejó escrita como publicada con su solicitud de revisión abierta, y RK-120 (cierre en dos llamadas) no tenía una medición en un proyecto real. | Cada resultado de un comando sobre un proyecto real se anota como caso; una corrección se añade con su fecha, sin reescribir lo escrito (AGENTS). | Faltaban el caso del primer cierre con preparar-cierre y cierre --consumo y el de la primera adopción de la 3.19.0, y la memoria decía publicada lo que aún no estaba integrado en main. | Se integró la PR 210 (3.19.0) y se instalaron los comandos; la memoria se corrigió con la forma fija de corrección. C-41: el cierre de Web Tu Punto salió COMPLETO en 5 respuestas desde el reintento, tras un fallo externo del clasificador de permisos y un cambio de modelo, con la sesión en 234k de contexto, así que no decide RK-120, que sigue en prueba. C-42: la adopción de la 3.19.0 en ese proyecto (D-068) se verificó en solo lectura sin fallos del kit. | `Mantenimiento/CASOS_DE_TRASPASO.md`, `Mantenimiento/ROADMAP_KIT.md`, `Mantenimiento/MEMORIA_PERSISTENTE_KIT.md` |
+
+Por pedido de Felipe, 2026-11-05. Comprobado: PR 210 y PR 211 con el flujo de GitHub en verde en Ubuntu y Windows; el comprobador de coherencia; los diez comandos instalados con la marca 3.19.0; el registro de la sesión de Web Tu Punto leído para contar las respuestas del cierre y su salida COMPLETO; el diff de la adopción y sus enlaces. Sin comprobar: que un cierre normal gaste menos respuestas (RK-120); que una IA aplique la regla de herramientas locales ante una restricción que diga instalar; si el informe de Web Tu Punto traía recomendaciones atribuidas a quien firma (RK-99).
+
 ## MK-188 — Regla de herramientas de trabajo local en el bloque de reglas · 2026-11-05 · RK-125
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
