@@ -2,6 +2,12 @@
 
 Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). La entrada más reciente va primero.
 
+## 2026-11-05 · Documento de arquitectura del kit (MK-179)
+
+Felipe aportó un borrador formulado con Claude (versión 3.16.0) y pidió integrarlo como base de lectura para ingeniería. Se partió en lo estable y lo que caduca, se contrastaron las cifras con el repositorio y se dejó sin inventario ni casos con nombre. Va en la raíz, enlazado desde el README y la pestaña Guías. Felipe delegó el versionado en el esquema de CONTRIBUTING: no sube la versión.
+
+Estado que dejó de ser vigente: Kit 3.17.0 con la #198 integrada en main y MK-176 a MK-178 sin publicar; sin documento de arquitectura. Quedaba por decidir el versionado de esas unidades, y Felipe lo delegó en el esquema de CONTRIBUTING: no suben la versión.
+
 ## 2026-11-05 · Versión 3.17.0, mudanza con previsión y revisión de rutas, RK-107 en un proyecto sin Git
 
 Este apartado se reemplaza en cada cambio y no pasa de unos 8 KB (DK-046). Lo fechado está en la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md), que no se reescribe.

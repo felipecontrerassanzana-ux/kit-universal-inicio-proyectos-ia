@@ -111,6 +111,7 @@ Detrás de los comandos hay una biblioteca organizada por capas: un núcleo que 
 KitUniversalInicioProyectosIA/
 ├── README.md                          esta presentación
 ├── MANUAL_USUARIO.md                  guía para quien usa el kit
+├── ARQUITECTURA_DEL_KIT.md            cómo está construido y por qué
 ├── Instalador del kit.cmd             instalador para Windows
 ├── 00_INICIADOR_PARA_ORQUESTADOR.md   inicio de un proyecto; lo aplica /kit-iniciar
 ├── 01_Inicio_Universal/               núcleo común de recepción y continuidad
@@ -131,6 +132,7 @@ No todo está escrito para el mismo lector. Para usar el kit te bastan el README
 | Qué | Quién lo lee | Cuándo abrirlo tú |
 |---|---|---|
 | `README.md`, `MANUAL_USUARIO.md` e `Instalador del kit.cmd` | Tú | Para entender el kit, instalarlo y usarlo |
+| `ARQUITECTURA_DEL_KIT.md` | Quien evalúa, mantiene o extiende el kit | Para saber cómo está construido, qué garantiza y qué no, y por qué |
 | `00_INICIADOR_PARA_ORQUESTADOR.md` y las carpetas `01_` a `03_` | La IA, cuando un comando o un pedido se lo indica | Si quieres saber qué regla sigue o qué módulo conviene a tu proyecto; el `README.md` de cada carpeta te orienta |
 | `04_Recursos_Reutilizables/` | Ambos: las plantillas y los comandos los lee la IA; las guías de cada recurso, tú | Para instalar, usar una herramienta o revisar qué hace un comando |
 | `CHANGELOG.md` | Tú | Antes de adoptar una versión nueva en un proyecto |
