@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-194 — caso C-44: primera adopción de la 3.19.0 en un proyecto con el kit antiguo declarado (caso c), con el consumo medido · 2026-11-05 · RK-127
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| RK-127 (adopción mecánica) esperaba medir un caso (c); C-43 era un caso (b) y no servía para decidir. | Cada resultado de un comando sobre un proyecto real se anota como caso; cada mejora propuesta y no aplicada se anota en el roadmap, con su evidencia (AGENTS). | Faltaba el caso de una adopción desde una versión antigua (3.3.2) a la 3.19.0 y su consumo, para compararlo con C-43. | C-44: adopción de Web Tecno (WEB-D-048) con el verificador en 0 errores; 31 respuestas y 4,4 M de entrada procesada en la sesión (14 y 1,9 M el tramo de `/kit-adoptar`, 3 respuestas el cierre), menos de la mitad que C-43. RK-127 anota que el ahorro posible es menor de lo pensado y que con dos casos no se decide; RK-120 suma una cuarta muestra que no decide. | `Mantenimiento/CASOS_DE_TRASPASO.md` y `Mantenimiento/ROADMAP_KIT.md`. |
+
+Por pedido de Felipe, 2026-11-05. Comprobado: el diff de la adopción, el verificador de proyecto (0 errores y 86 avisos, los vistos en carpetas históricas congeladas), el registro de la sesión y `consumo_por_proyecto.py` con el cierre incluido; el comprobador de coherencia. Sin comprobar: qué pasos de la adopción fueron mecánicos (la sesión no los listó), que `CLAUDE.md` cargue en una sesión nueva, y si los cambios sin guardar de `00_INICIO_IA/` que entraron a la adopción eran lo que Felipe quería guardar.
+
 ## MK-193 — caso C-43: primera adopción de la 3.19.0 en un proyecto con reglas y memoria propias, con el consumo medido, y RK-127 y RK-128 en el roadmap · 2026-11-05 · RK-127
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

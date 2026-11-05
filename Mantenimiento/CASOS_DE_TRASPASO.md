@@ -23,6 +23,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-20 | 2026-10-27 | Kit Universal, este repositorio | `/kit-redactar` | Verificación del manual: VS Code faltaba y dos documentos desfasados sobre los comandos |
 | C-21 | 2026-11-02 | Kit Universal, este repositorio | `/kit-retomar` con propuestas numeradas | Felipe respondió por número a las siete propuestas en un solo mensaje |
 | C-22 | 2026-11-02 | Phoenix_Subtitle_Workflow | `/kit-adoptar` con la 3.10.0, con medición | Adopción escrita con +86,2k tokens de contexto; RK-56 cerrada; el commit y la comprobación de la carga quedan de Felipe |
+| C-44 | 2026-11-05 | Web Tecno, proyecto real | `/kit-adoptar` de la 3.3.2 a la 3.19.0 en la sesión de Felipe, caso (c), con el consumo medido | Adoptada (WEB-D-048) con el verificador en 0 errores; costó 31 respuestas y 4,4 M de entrada, menos de la mitad que C-43. No se pudo comprobar qué pasos fueron mecánicos |
 | C-43 | 2026-11-05 | ia-local-piloto, proyecto real | `/kit-adoptar` a la 3.19.0 en la sesión de Felipe, caso (b), con el consumo medido | Adoptada (D-071), con el verificador en 0 errores y la CI en verde; casi nada fue mecánico y costó 62 respuestas y 16,6 M de entrada, con el contexto en 367k. Una brecha del kit (la memoria con otro nombre) y dos particularidades del proyecto |
 | C-42 | 2026-11-05 | Web Tu Punto de Inicio, proyecto real | `/kit-adoptar` a la 3.19.0 en la sesión de Felipe | Adoptada (D-068) con la regla de herramientas locales, «instalación» precisada y registro de lo instalado; verificada en solo lectura sin fallos. Falta ver la regla en uso |
 | C-41 | 2026-11-05 | Web Tu Punto de Inicio, proyecto real | `/kit-cierre` con `preparar-cierre` y `cierre --consumo` | COMPLETO en 5 respuestas desde el reintento, tras un fallo externo del clasificador de permisos y un cambio de modelo; sesión de 234k de contexto: no decide RK-120 |
@@ -540,6 +541,19 @@ Observado:
 - La tabla de cobertura marca como NO_COMPROBADO que una IA aplique la regla ante una restricción que dice «instalar», y es exacto: nadie la vio funcionar. La memoria pesa 5,1 KB, no quedó «3.18.0» en documentos vigentes, los enlaces a D-068, al registro y a E46 apuntan a encabezados que existen, y el árbol quedó limpio. Dejó declarado qué no adoptó (el control 18 de AGENTS y el aviso de conversación larga).
 
 Evaluación del mantenimiento, 2026-11-05: sin fallos del kit. Es la primera adopción de la 3.19.0 y la regla llegó entera. Falta ver la regla en uso: la primera instalación real, probablemente Poppler o PyMuPDF para mirar el PDF del borrador B, debería quedar en el registro con su versión y cómo se quita.
+
+## C-44 · Web Tecno · adopción real de la 3.19.0 desde la 3.3.2, caso (c)
+
+Contexto: 2026-11-05. Felipe ejecutó `/kit-adoptar` en el proyecto, que está EN_EJECUCION desde 2026-10-17 y declaraba el kit 3.3.2 en su memoria, y pidió al mantenimiento que lo analizara. El mantenimiento leyó Git, el diff, el registro de la sesión y ejecutó solo herramientas del kit de solo lectura (el verificador de proyecto y `consumo_por_proyecto.py`). Es el caso (c): reglas del kit y versión anterior declarada, con 16 versiones de distancia.
+
+Observado:
+
+- Dos commits en `master`: la adopción, WEB-D-048, con 10 archivos (+175/−103), y la bitácora. El proyecto no tiene remoto, así que no se subió nada. La parte grande fue `AGENTS.md` (46 líneas), la guía de lectura y relevo (156), la historia de la memoria (+27) y los dos documentos de `00_INICIO_IA/`, que antes estaban con cambios sin guardar y entraron a la adopción; no se comprobó si eso era lo que Felipe quería guardar.
+- Verificado por el mantenimiento: el verificador de proyecto dio 0 errores y 86 avisos; los que se vieron son enlaces rotos en carpetas históricas congeladas que el propio verificador marca como «no se toca», y no se revisaron los 86 uno a uno. La memoria quedó en 4,1 KB con la fecha de hoy. No se comprobó que `CLAUDE.md` cargue en una sesión nueva.
+- Consumo (`consumo_por_proyecto.py`), con el cierre incluido: 31 respuestas, 4,4 M de entrada procesada, 37k de salida y un contexto máximo de 195k, con Opus y Sonnet en la misma sesión. El tramo de `/kit-adoptar`: 14 respuestas y 1,9 M. El de `/kit-cierre`: 3 respuestas y 0,6 M, empezando en 192k de contexto. Frente a C-43 (69 respuestas, 19,2 M), menos de la mitad de las respuestas y casi una quinta parte de la entrada.
+- No se comprobó qué pasos fueron mecánicos: el último mensaje de la sesión no trae esa lista y no se leyó el resto de la conversación.
+
+Evaluación del mantenimiento, 2026-11-05: sin fallos del kit. Un caso (c) costó mucho menos que el (b), así que el ahorro posible de hacer mecánica la adopción (RK-127) es menor de lo que se pensó, aunque con dos casos distintos no alcanza para decidir. Para RK-120 es una cuarta muestra del cierre, con 192k de contexto, que tampoco decide.
 
 ## C-43 · ia-local-piloto · adopción real de la 3.19.0 en un proyecto con reglas y memoria propias
 
