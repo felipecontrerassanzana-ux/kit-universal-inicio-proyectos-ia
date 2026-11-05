@@ -15,6 +15,7 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
+- 2026-11-05 · pruebas en copias, RK-124 y RK-107 cerradas, cobertura por carpetas (C-37, C-38, MK-182, MK-183)
 - 2026-11-05 · diagramas centrados (MK-181)
 - 2026-11-05 · documento de arquitectura del kit y sus diagramas, #198 integrada
 - 2026-11-05 · Documento de arquitectura del kit (MK-179)
