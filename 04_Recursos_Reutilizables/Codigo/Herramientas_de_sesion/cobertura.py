@@ -445,7 +445,7 @@ def evaluar(raiz: Path, comando: str, registro: Path | None, kit: Path = KIT) ->
     """(líneas del informe, código): 0 completa, 1 incompleta, 3 sin registro."""
     lista = requisitos(raiz, comando, kit)
     if registro is None or not registro.is_file():
-        return ([f"COBERTURA: SIN_REGISTRO",
+        return (["COBERTURA: SIN_REGISTRO",
                  "nota: no hay registro de Claude Code para esta carpeta; declara a mano qué leíste entero, qué en parte y qué no.",
                  "Lo que hay que leer:"] + [f"- {describir(r)}" for r in lista]), 3
     leido = lecturas(desde_el_comando(eventos_de(registro), comando), lista)

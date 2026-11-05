@@ -9,7 +9,6 @@ import os
 import shutil
 import subprocess
 import sys
-import tempfile
 import unittest
 import zipfile
 from contextlib import redirect_stderr, redirect_stdout
@@ -18,7 +17,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import mover_carpeta as mc  # noqa: E402
-import mover_proyecto as mp  # noqa: E402
 import mudanza_verificada as mv  # noqa: E402
 import restos_de_ruta as rr  # noqa: E402
 from mover_carpeta import ErrorDeUso  # noqa: E402

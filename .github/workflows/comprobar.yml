@@ -38,6 +38,11 @@ jobs:
           foreach ($h in $hallazgos) { Write-Host "::error file=$($h.ScriptPath),line=$($h.Line)::$($h.RuleName): $($h.Message)" }
           Write-Host "Scripts analizados: $(@($archivos).Count). Hallazgos: $(@($hallazgos).Count)."
           if (@($hallazgos).Count -gt 0) { exit 1 }
+      - name: Analizador estático de Python
+        shell: bash
+        run: |
+          python -m pip install --quiet ruff==0.17.4
+          ruff check
       - name: Pruebas automáticas de Python
         shell: bash
         run: |

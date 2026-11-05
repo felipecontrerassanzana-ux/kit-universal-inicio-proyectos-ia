@@ -15,7 +15,6 @@ import argparse
 import base64
 import html
 import mimetypes
-import os
 import re
 import shutil
 import subprocess
