@@ -15,6 +15,7 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
+- 2026-11-05 · Sesión n: integración de la 3.19.0
 - 2026-11-05 · Sesión m: regla de herramientas de trabajo local y versión 3.19.0
 - 2026-11-05 · Sesión l: ejecutor resumido, cierre en dos llamadas, capa común de registros, anexo de migración y los casos C-39 y C-40
 - 2026-11-05 · Versión 3.18.0: quién verificó, corrección en la historia y avance de la revisión de rutas
