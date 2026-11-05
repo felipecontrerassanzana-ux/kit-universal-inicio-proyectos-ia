@@ -25,6 +25,8 @@ Comprobaciones (cada hallazgo es ERROR o AVISO):
              por Git; avisa si está versionado o si Git lo subiría con `git add`
   enlaces    los enlaces relativos de los .md apuntan a archivos que existen
              (no comprueba anclas)
+  bytes      un archivo de texto no mezcla saltos de línea CRLF y LF; un .ps1 con caracteres
+             no ASCII lleva BOM UTF-8; un .cmd o .bat es ASCII con CRLF
 
 Sale con 0 si no hay ERROR, con 1 si hay alguno (con --estricto, también si hay
 AVISO) y con 2 si la ruta no es una carpeta. No escribe nada.
@@ -367,11 +369,46 @@ def comprobar_enlaces(raiz: Path, todos: list[Path]) -> list[Hallazgo]:
     return hallazgos
 
 
+SUFIJOS_DE_SCRIPT = {".ps1", ".psm1", ".cmd", ".bat", ".py", ".sh"}
+BOM_UTF8 = b"\xef\xbb\xbf"
+
+
+def comprobar_bytes(raiz: Path, todos: list[Path]) -> list[Hallazgo]:
+    """Codificación y saltos de línea de los archivos de texto y de los scripts, leyendo sus bytes.
+
+    Un archivo con CRLF y LF mezclados se avisa. Un `.ps1` con caracteres que no son ASCII y sin BOM
+    se avisa: Windows PowerShell 5.1 lo lee en la página de códigos del sistema y rompe las tildes.
+    Un `.cmd` o `.bat` con caracteres que no son ASCII o con saltos de línea solo LF también se avisa.
+    Las carpetas históricas no se miran: son cortes congelados.
+    """
+    hallazgos = []
+    for ruta in todos:
+        sufijo = ruta.suffix.lower()
+        if (not es_texto(ruta) and sufijo not in SUFIJOS_DE_SCRIPT) or es_historica(raiz, ruta) or ruta.stat().st_size > TOPE_ESCANEO:
+            continue
+        datos = ruta.read_bytes()
+        donde = rel(raiz, ruta)
+        con_crlf = datos.count(b"\r\n")
+        solo_lf = datos.count(b"\n") - con_crlf
+        if con_crlf and solo_lf:
+            hallazgos.append(Hallazgo("AVISO", "bytes", donde,
+                                      f"mezcla saltos de línea: {con_crlf} CRLF y {solo_lf} LF; deja un solo estilo en todo el archivo"))
+        if sufijo in (".ps1", ".psm1") and not datos.startswith(BOM_UTF8) and any(b > 127 for b in datos):
+            hallazgos.append(Hallazgo("AVISO", "bytes", donde,
+                                      "tiene caracteres que no son ASCII y no lleva BOM UTF-8: Windows PowerShell 5.1 los lee mal; guárdalo con BOM"))
+        if sufijo in (".cmd", ".bat"):
+            if any(b > 127 for b in datos):
+                hallazgos.append(Hallazgo("AVISO", "bytes", donde, "tiene caracteres que no son ASCII: el intérprete de comandos de Windows los lee mal"))
+            if solo_lf and not con_crlf:
+                hallazgos.append(Hallazgo("AVISO", "bytes", donde, "usa saltos de línea LF; un .cmd o .bat necesita CRLF"))
+    return hallazgos
+
+
 def verificar(raiz: Path, hoy: date | None = None) -> list[Hallazgo]:
     todos = archivos(raiz)
     return (comprobar_reglas(raiz) + comprobar_marcadores(raiz) + comprobar_memoria(raiz, todos)
             + comprobar_vigencia(raiz, todos, hoy) + comprobar_versiones(raiz, todos) + comprobar_registros(raiz, todos) + comprobar_secretos(raiz, todos)
-            + comprobar_credenciales(raiz) + comprobar_enlaces(raiz, todos))
+            + comprobar_credenciales(raiz) + comprobar_enlaces(raiz, todos) + comprobar_bytes(raiz, todos))
 
 
 def main() -> int:

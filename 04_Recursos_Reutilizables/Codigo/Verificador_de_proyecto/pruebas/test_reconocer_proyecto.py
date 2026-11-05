@@ -210,6 +210,53 @@ class PruebasCarpeta(Base):
         escribir(self.raiz, "Modulo/AGENTS.md", ESTADO)
         self.assertIn("CARPETA: UN_PROYECTO", rp.informe(self.raiz, None))
 
+    def test_tablero_lista_cada_proyecto_y_omite_el_kit_y_las_carpetas_sueltas(self) -> None:
+        escribir(self.raiz, "Uno/AGENTS.md", ESTADO)
+        escribir(self.raiz, "Uno/Documentos/MEMORIA_PERSISTENTE.md", memoria("3.19.0"))
+        escribir(self.raiz, "Dos/CLAUDE.md", "@AGENTS.md\n")
+        escribir(self.raiz, "Dos/Documentos/MEMORIA_PERSISTENTE.md", memoria("3.0.0"))
+        escribir(self.raiz, "Notas/a.md", "x\n")
+        escribir(self.raiz, "Kit/01_Inicio_Universal/a.md", "x\n")
+        escribir(self.raiz, "Kit/04_Recursos_Reutilizables/b.md", "x\n")
+        texto = rp.tablero(self.raiz, "3.19.0") or ""
+        self.assertIn("| Uno | EN_EJECUCION | 3.19.0 |", texto)
+        self.assertIn("| Dos | sin línea de estado | 3.0.0 (atrasada) |", texto)
+        self.assertNotIn("| Kit |", texto)
+        self.assertNotIn("| Notas |", texto)
+        self.assertIn("Notas", texto.split("no se tomaron por proyectos")[1])
+
+    def test_tablero_sin_proyectos_devuelve_none(self) -> None:
+        escribir(self.raiz, "Notas/a.md", "x\n")
+        self.assertIsNone(rp.tablero(self.raiz, None))
+
+    def test_tablero_cuenta_cambios_sin_guardar_y_el_bloqueo(self) -> None:
+        escribir(self.raiz, "Uno/AGENTS.md", ESTADO)
+        escribir(self.raiz, "Uno/.claude/settings.json", '{"permissions": {"deny": ["Edit(**)"]}}')
+        subprocess.run(["git", "-C", str(self.raiz / "Uno"), "init", "-q"], check=True)
+        texto = rp.tablero(self.raiz, None) or ""
+        fila = next(l for l in texto.split("\n") if l.startswith("| Uno |"))
+        self.assertIn("2 sin guardar, el más viejo de hace 0 d", fila)
+        self.assertIn("| sí |", fila)
+
+    def test_tablero_sin_git_ni_bloqueo(self) -> None:
+        escribir(self.raiz, "Uno/AGENTS.md", ESTADO)
+        fila = next(l for l in (rp.tablero(self.raiz, None) or "").split("\n") if l.startswith("| Uno |"))
+        self.assertIn("| sin Git | no |", fila)
+
+    def test_contenedor_por_linea_de_comandos(self) -> None:
+        escribir(self.raiz, "Uno/AGENTS.md", ESTADO)
+        salida = io.StringIO()
+        with redirect_stdout(salida):
+            codigo = rp.main([str(self.raiz), "--contenedor"])
+        self.assertEqual(codigo, 0)
+        self.assertIn("# Tablero de proyectos", salida.getvalue())
+        errores = io.StringIO()
+        with redirect_stderr(errores):
+            self.assertEqual(rp.main([str(self.raiz / "Uno" / "vacia-no-existe"), "--contenedor"]), 2)
+        (self.raiz / "Vacia").mkdir()
+        with redirect_stderr(errores):
+            self.assertEqual(rp.main([str(self.raiz / "Vacia"), "--contenedor"]), 2)
+
 
 if __name__ == "__main__":
     unittest.main()

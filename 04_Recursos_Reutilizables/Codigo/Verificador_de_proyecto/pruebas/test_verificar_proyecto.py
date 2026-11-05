@@ -241,6 +241,45 @@ class PruebasVerificador(unittest.TestCase):
         escribir(self.raiz, "99_Credenciales_Privadas/accesos.txt", "x\n")
         self.assertEqual(vp.comprobar_credenciales(self.raiz), [])
 
+    def escribir_bytes(self, ruta: str, datos: bytes) -> None:
+        destino = self.raiz / ruta
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_bytes(datos)
+
+    def test_saltos_de_linea_mezclados_dan_aviso(self) -> None:
+        self.escribir_bytes("docs/notas.md", b"uno\r\ndos\ntres\r\n")
+        hallazgos = vp.comprobar_bytes(self.raiz, vp.archivos(self.raiz))
+        self.assertEqual(categorias(hallazgos), ["AVISO:bytes"])
+        self.assertIn("2 CRLF y 1 LF", hallazgos[0].mensaje)
+
+    def test_un_solo_estilo_de_saltos_no_da_aviso(self) -> None:
+        self.escribir_bytes("docs/a.md", b"uno\r\ndos\r\n")
+        self.escribir_bytes("docs/b.md", b"uno\ndos\n")
+        self.assertEqual(vp.comprobar_bytes(self.raiz, vp.archivos(self.raiz)), [])
+
+    def test_ps1_con_tildes_sin_bom_da_aviso_y_con_bom_no(self) -> None:
+        self.escribir_bytes("scripts/sin.ps1", "Write-Host 'acción'\r\n".encode("utf-8"))
+        self.escribir_bytes("scripts/con.ps1", b"\xef\xbb\xbf" + "Write-Host 'acción'\r\n".encode("utf-8"))
+        self.escribir_bytes("scripts/ascii.ps1", b"Write-Host 'hola'\r\n")
+        hallazgos = vp.comprobar_bytes(self.raiz, vp.archivos(self.raiz))
+        self.assertEqual([h.donde for h in hallazgos], ["scripts/sin.ps1"])
+
+    def test_cmd_con_lf_o_con_tildes_da_aviso(self) -> None:
+        self.escribir_bytes("lanzar.cmd", b"@echo off\necho hola\n")
+        self.escribir_bytes("tilde.bat", "@echo off\r\necho acción\r\n".encode("utf-8"))
+        self.escribir_bytes("bueno.cmd", b"@echo off\r\necho hola\r\n")
+        hallazgos = vp.comprobar_bytes(self.raiz, vp.archivos(self.raiz))
+        self.assertEqual(sorted(h.donde for h in hallazgos), ["lanzar.cmd", "tilde.bat"])
+
+    def test_bytes_no_mira_carpetas_historicas_ni_binarios(self) -> None:
+        self.escribir_bytes("historico/nota.md", b"uno\r\ndos\n")
+        self.escribir_bytes("imagen.png", b"\x89PNG\r\n\x1a\n\n\r\n\n")
+        self.assertEqual(vp.comprobar_bytes(self.raiz, vp.archivos(self.raiz)), [])
+
+    def test_verificar_incluye_los_bytes(self) -> None:
+        self.escribir_bytes("docs/notas.md", b"uno\r\ndos\n")
+        self.assertIn("AVISO:bytes", categorias(vp.verificar(self.raiz)))
+
 
 if __name__ == "__main__":
     unittest.main()

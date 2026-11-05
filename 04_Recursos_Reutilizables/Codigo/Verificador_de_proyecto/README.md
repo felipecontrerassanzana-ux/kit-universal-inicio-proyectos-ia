@@ -29,6 +29,7 @@ Cada hallazgo es un **ERROR** o un **AVISO**. El programa termina con código 0 
 | `secretos` | Ningún archivo de texto trae una clave privada, un token conocido o un valor asignado a «clave», «token» o «contraseña». El hallazgo dice el archivo y la línea, nunca el valor | ERROR |
 | `credenciales` | Una carpeta o un archivo con nombre de credenciales (credencial, secreto, contraseña, token, clave, `.env`, llaves `.pem`) o está versionado en Git o no está ignorado y un `git add -A` lo subiría. Es por el nombre: el contenido lo revisa `secretos`. No cuentan los archivos de código y de documentación, ni `.env.example`. Sin Git no dice nada | AVISO |
 | `enlaces` | Los enlaces relativos de los `.md` apuntan a archivos que existen. No comprueba anclas. Se informa un hallazgo por documento, con cuántos enlaces rotos tiene; si el documento está en una carpeta cuyo nombre indica historia o copias (`historico`, `archivo`, `congelado`…), es un corte congelado y el hallazgo es un AVISO | ERROR o AVISO |
+| `bytes` | Lee los bytes de los archivos de texto y de los scripts: avisa si un archivo mezcla saltos de línea CRLF y LF, si un `.ps1` con caracteres que no son ASCII no lleva BOM UTF-8 (Windows PowerShell 5.1 lo lee mal) y si un `.cmd` o `.bat` tiene caracteres que no son ASCII o usa solo LF. Las carpetas históricas no se miran | AVISO |
 
 ## `reconocer_proyecto.py`
 
@@ -36,6 +37,7 @@ El reconocimiento previo de un proyecto, para `/kit-adoptar`, `/kit-recibir` y `
 
 ```text
 python reconocer_proyecto.py [RUTA_DEL_PROYECTO] [--kit RUTA_DEL_KIT] [--salida ARCHIVO.md]
+python reconocer_proyecto.py RUTA_DE_LA_CARPETA --contenedor [--kit RUTA_DEL_KIT] [--salida ARCHIVO.md]
 ```
 
 Sin `--salida`, escribe el informe en la salida estándar; con ella, el archivo debe quedar fuera del proyecto. Sin `--kit`, usa la ubicación guardada en `~/.kit-universal/ruta.txt` para saber qué versión del kit es la vigente. No escribe nada en el proyecto y sale con 2 si la ruta no es una carpeta.
@@ -50,6 +52,8 @@ El informe trae:
 - **Hallazgos mecánicos:** lo que da `verificar_proyecto.py`, con los enlaces rotos de las carpetas históricas resumidos en una línea; documentos que ningún otro enlaza, nombres que sugieren copias o versiones sustituidas y rutas absolutas de un equipo escritas en los archivos, que se rompen si la carpeta se mueve.
 
 **Lo que no hace.** No comprende el contenido, no detecta contradicciones entre documentos ni decide qué es vigente: lo marcado como heurística es una pista que se confirma leyendo. La lectura de lo vigente sigue siendo de la IA.
+
+**Tablero de una carpeta que agrupa proyectos.** Con `--contenedor`, en vez del informe de un proyecto, entrega una tabla con una fila por proyecto (cada subcarpeta con `AGENTS.md`, `CLAUDE.md`, `INICIO_PROYECTO.md` o Git propios; la carpeta del kit no cuenta): el estado de su línea de estado, la versión del kit que declara y si está atrasada, los cambios sin guardar con los días del más viejo, si tiene el bloqueo de escritura de una pausa y cuántos errores y avisos da `verificar_proyecto.py`. Se mide de nuevo cada vez, así que no queda desfasado como un corte escrito a mano. Los días salen de la fecha de modificación de los archivos cambiados: son una pista. Sale con 2 si la carpeta no contiene proyectos.
 
 ## `comparar_reglas.py`
 

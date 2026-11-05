@@ -9,19 +9,24 @@ no detecta contradicciones y sus heurísticas están marcadas como tales.
 Uso:
 
     python reconocer_proyecto.py [RUTA_DEL_PROYECTO] [--kit RUTA_DEL_KIT] [--salida ARCHIVO.md]
+    python reconocer_proyecto.py RUTA_DE_LA_CARPETA --contenedor [--kit RUTA_DEL_KIT] [--salida ARCHIVO.md]
 
 Sin --salida, escribe el informe en la salida estándar. Con --salida, el archivo debe
 quedar fuera de la carpeta del proyecto. Sin --kit, usa la ubicación guardada en
 ~/.kit-universal/ruta.txt para saber qué versión del kit es la vigente. No escribe nada
-en el proyecto. Sale con 0, o con 2 si la ruta no es una carpeta o la salida cae dentro.
+en el proyecto. Con --contenedor, la ruta es una carpeta que agrupa proyectos y el resultado es
+una tabla con el estado, la versión del kit, Git, el bloqueo de pausa y los hallazgos de cada uno,
+que se vuelve a medir cada vez. Sale con 0, o con 2 si la ruta no es una carpeta, la salida cae dentro o, con --contenedor, no hay proyectos.
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import subprocess
 import sys
+import time
 from collections import Counter
 from datetime import date
 from pathlib import Path
@@ -300,6 +305,101 @@ def informe(raiz: Path, vigente: str | None) -> str:
     return "\n".join(partes).rstrip() + "\n"
 
 
+def cambios_sin_guardar(raiz: Path) -> tuple[int, int | None] | None:
+    """Cuántos cambios sin guardar tiene el proyecto y hace cuántos días lleva abierto el más viejo.
+
+    None si no es un repositorio Git. Los días salen de la fecha de modificación de los archivos
+    cambiados que aún existen; si ninguno existe (solo borrados), son None.
+    """
+    if git(raiz, "rev-parse", "--is-inside-work-tree") != "true":
+        return None
+    try:
+        crudo = subprocess.run(["git", "-C", str(raiz), "status", "--porcelain", "-z"], capture_output=True, check=True, timeout=30).stdout
+    except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired):
+        return None
+    entradas = [e for e in crudo.decode("utf-8", errors="replace").split("\0") if e]
+    rutas: list[str] = []
+    saltar = False
+    for entrada in entradas:
+        if saltar:  # en un renombrado, la entrada siguiente es la ruta de origen
+            saltar = False
+            continue
+        rutas.append(entrada[3:])
+        saltar = entrada[:1] in ("R", "C") or entrada[1:2] in ("R", "C")
+    mtimes = []
+    for ruta in rutas:
+        try:
+            mtimes.append((raiz / ruta.rstrip("/")).stat().st_mtime)
+        except OSError:
+            continue
+    dias = int((time.time() - min(mtimes)) // 86400) if mtimes else None
+    return len(rutas), dias
+
+
+def tiene_bloqueo_de_escritura(raiz: Path) -> bool:
+    """True si `.claude/settings.json` del proyecto tiene reglas de denegación (el bloqueo de una pausa)."""
+    try:
+        datos = json.loads((raiz / ".claude" / "settings.json").read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError):
+        return False
+    permisos = datos.get("permissions") if isinstance(datos, dict) else None
+    return bool(isinstance(permisos, dict) and permisos.get("deny"))
+
+
+def fila_de_proyecto(carpeta: Path, vigente: str | None) -> list[str]:
+    """Una fila del tablero: estado, versión del kit, Git, bloqueo y hallazgos del verificador, de un proyecto."""
+    todos = vp.archivos(carpeta)
+    reglas = carpeta / "AGENTS.md"
+    estado = "sin línea de estado"
+    if reglas.is_file():
+        for linea in [l for l in vp.leer(reglas).split("\n") if l.strip()][:vp.LINEAS_DE_ESTADO]:
+            m = vp.LINEA_DE_ESTADO.match(linea)
+            if m:
+                estado = m.group(1)
+                break
+    memoria = primero(carpeta, todos, r"MEMORIA_PERSISTENTE\.md")
+    declarada = version_declarada(vp.leer(memoria)) if memoria else None
+    if declarada is None:
+        version = "no declara"
+    elif vigente and como_tupla(declarada) < como_tupla(vigente):
+        version = f"{declarada} (atrasada)"
+    else:
+        version = declarada
+    cambios = cambios_sin_guardar(carpeta)
+    if cambios is None:
+        git_texto = "sin Git"
+    elif cambios[0] == 0:
+        git_texto = "limpio"
+    else:
+        git_texto = f"{cambios[0]} sin guardar" + (f", el más viejo de hace {cambios[1]} d" if cambios[1] is not None else "")
+    hallazgos = vp.verificar(carpeta)
+    errores = sum(h.nivel == "ERROR" for h in hallazgos)
+    return [carpeta.name, estado, version, git_texto, "sí" if tiene_bloqueo_de_escritura(carpeta) else "no",
+            f"{errores} errores, {len(hallazgos) - errores} avisos"]
+
+
+def tablero(raiz: Path, vigente: str | None) -> str | None:
+    """Tabla de todos los proyectos que hay en una carpeta contenedora; None si no hay ninguno.
+
+    Un proyecto es una subcarpeta con reglas, entrada o Git propios. La carpeta del kit no es un proyecto.
+    """
+    subcarpetas = [d for d in sorted(raiz.iterdir()) if d.is_dir() and not d.name.startswith(".")]
+    proyectos = [d for d in subcarpetas if not es_el_kit(d) and any((d / m).exists() for m in MARCAS_DE_PROYECTO)]
+    if not proyectos:
+        return None
+    encabezado = ["Proyecto", "Estado", "Versión del kit", "Git", "Bloqueo de pausa", "Verificador"]
+    lineas = [f"# Tablero de proyectos de «{raiz.name}» · {date.today().isoformat()}", "",
+              f"Generado por código y en solo lectura. Versión vigente del kit: {vigente or 'no se pudo saber (use --kit)'}. "
+              "Cada fila sale de los archivos del proyecto; no comprende su contenido, y «los días» son los de la fecha de modificación "
+              "de los archivos con cambios, una pista y no una certeza.", "",
+              "| " + " | ".join(encabezado) + " |", "|" + "---|" * len(encabezado)]
+    lineas += ["| " + " | ".join(fila_de_proyecto(p, vigente)) + " |" for p in proyectos]
+    omitidas = [d.name for d in subcarpetas if d not in proyectos]
+    if omitidas:
+        lineas += ["", "Subcarpetas que no se tomaron por proyectos (sin reglas, entrada ni Git, o el kit): " + ", ".join(omitidas) + "."]
+    return "\n".join(lineas) + "\n"
+
+
 def main(argumentos: list[str] | None = None) -> int:
     for flujo in (sys.stdout, sys.stderr):
         if hasattr(flujo, "reconfigure"):
@@ -307,13 +407,20 @@ def main(argumentos: list[str] | None = None) -> int:
     a = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     a.add_argument("ruta", nargs="?", type=Path, default=Path.cwd(), help="carpeta del proyecto")
     a.add_argument("--kit", type=Path, help="carpeta del kit, para conocer su versión vigente")
+    a.add_argument("--contenedor", action="store_true", help="la ruta agrupa varios proyectos: en vez del informe de uno, una tabla con el estado de cada uno")
     a.add_argument("--salida", type=Path, help="archivo donde escribir el informe, fuera del proyecto")
     args = a.parse_args(argumentos)
     raiz = args.ruta.resolve()
     if not raiz.is_dir():
         print(f"{raiz} no es una carpeta", file=sys.stderr)
         return 2
-    texto = informe(raiz, version_vigente(args.kit))
+    if args.contenedor:
+        texto = tablero(raiz, version_vigente(args.kit))
+        if texto is None:
+            print(f"{raiz} no contiene proyectos (subcarpetas con reglas, entrada o Git propios)", file=sys.stderr)
+            return 2
+    else:
+        texto = informe(raiz, version_vigente(args.kit))
     if args.salida:
         destino = args.salida.resolve()
         if destino == raiz or raiz in destino.parents:
