@@ -4,6 +4,7 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-123 | Hecho en MK-174: el flujo de GitHub corre las pruebas de los dos adaptadores |
 | RK-116 | Descartada por Felipe, DK-047: se mantienen la lectura entera de la retoma y el tope de 8 KB. |
 | RK-119 | Aplicada en MK-173: una copia por sesión y alias de las mudanzas. Queda en RK-122 la capa común de lectura. |
 | RK-113 | Aplicada en MK-172, dentro de RK-118. |

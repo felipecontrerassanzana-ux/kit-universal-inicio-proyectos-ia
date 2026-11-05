@@ -36,4 +36,4 @@ Una línea por sesión de trabajo: fecha, hora de cierre y qué se hizo. La dura
 | 2026-11-04 | 21:43 | Revisión externa de Gemini contrastada con los archivos reales (ocho puntos confirmados); RK-118 y RK-119 anotadas para la sesión siguiente |
 | 2026-11-04 | 22:24 | Retoma, auditoría de Gemini contrastada en dos rondas (tope de Bash y ganchos verificados en la documentación), RK-115 aplicada con aviso de largo de conversación (MK-171, solicitud 189 integrada) y RK-120 anotada |
 | 2026-11-04 | 22:48 | Retoma, RK-118 y RK-113 aplicadas en una solicitud (MK-172, siete correcciones de herramientas y documentos, sin cambio de versión) y RK-121 anotada; RK-119 aplicada (MK-173) y RK-116 descartada (DK-047) |
-| 2026-11-04 | 23:40 | Retoma, RK-119 aplicada (MK-173, horas y tokens sin doble conteo tras la mudanza), RK-116 descartada (DK-047), aviso de RK-115 observado y RK-123 anotada |
+| 2026-11-04 | 23:40 | Retoma, RK-119 aplicada (MK-173, horas y tokens sin doble conteo tras la mudanza), RK-116 descartada (DK-047), aviso de RK-115 observado y RK-123 anotada; RK-123 y RK-80 aplicadas (MK-174) |

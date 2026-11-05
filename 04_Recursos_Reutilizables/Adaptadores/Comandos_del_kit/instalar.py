@@ -67,7 +67,8 @@ REEMPLAZOS_NEUTROS = [
      "`{{RUTA_DEL_KIT}}/04_Recursos_Reutilizables/Adaptadores/Claude_Code/tiempo_por_proyecto.py`.",
      " La duración no se anota."),
     (" Mide la conversación con `python \"{{RUTA_DEL_KIT}}/04_Recursos_Reutilizables/Adaptadores/Claude_Code/consumo_por_proyecto.py\" --actual`, "
-     "que lee los registros de la aplicación, y di en una línea su contexto actual y la entrada procesada de la sesión; "
+     "que lee los registros de la aplicación, y di en una línea su contexto actual y la entrada procesada de la sesión y, en otra, "
+     "el total del proyecto (la línea «proyecto entero»: sesiones, entrada procesada y salida, sin las horas); "
      "si no hay Python o dice `SIN_DATOS`, omítelo.", ""),
     ("Claude Code", "esta aplicación"),
     ("`/kit-", "`kit-"),

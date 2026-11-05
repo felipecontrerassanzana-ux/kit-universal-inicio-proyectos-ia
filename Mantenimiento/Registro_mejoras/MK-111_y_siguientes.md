@@ -2,6 +2,22 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-175 — Versión 3.17.0: aviso de largo de conversación, correcciones de herramientas, mudanza sin doble conteo y pruebas de los adaptadores en el flujo · 2026-11-04
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Cuatro unidades de herramientas y adaptadores (MK-171 a MK-174) esperaban en «Sin publicar» desde el 2026-11-04. | AGENTS.md: publicar una versión al cerrar la unidad o la sesión, con lo acumulado en «Sin publicar». Felipe pidió agruparlas y publicarlas el 2026-11-04. | Sin versión, quien instala el kit no ve el gancho de aviso ni las correcciones, y la versión que declara el README no coincide con lo que contiene. | Se publica la 3.17.0 (MENOR: agrega el gancho de aviso). La versión se actualiza en README, manual, perfiles de aplicación, el README de migración y la cabecera del CHANGELOG, y los comandos se reinstalan. | CHANGELOG.md, README.md, MANUAL_USUARIO.md, 04_Recursos_Reutilizables/Adaptadores/PERFILES_DE_APLICACION.md y 03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md |
+
+Ninguna regla del núcleo cambia; se sube la versión MENOR porque agrega una función (el gancho) y por pedido de Felipe. Comprobado: comprobar_kit.py y las pruebas de Python.
+
+## MK-174 — El flujo de GitHub corre las pruebas de los adaptadores (RK-123) y /kit-cierre dice el total de tokens del proyecto (RK-80) · 2026-11-04 · RK-123
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El flujo de GitHub solo corría las pruebas de Codigo/*/pruebas, Herramientas/pruebas y Banco_de_pruebas/pruebas: las 36 pruebas de Adaptadores/Claude_Code/pruebas (horas, consumo y aviso de conversación) y las del instalador de comandos (Adaptadores/Comandos_del_kit/pruebas) no se corrían en cada solicitud de revisión, aunque DK-040 pide que el flujo corra las pruebas de Python. Además, el cierre decía el contexto y la entrada procesada de la sesión, pero no cuánto lleva consumido el proyecto entero. | DK-040: el flujo de GitHub corre el comprobador y las pruebas de Python en cada solicitud de revisión. RK-80 (MK-135): el paso 7 de kit-cierre mide la sesión con consumo_por_proyecto.py --actual. | Dos carpetas de pruebas quedaban fuera del flujo, así que un fallo en esas herramientas podía integrarse en verde. El cierre no daba el total del proyecto, que Felipe pidió sin las horas el 2026-11-04 y que desde MK-173 ya se calcula sin doble conteo. | El flujo suma las dos carpetas a su lista. consumo_por_proyecto.py --actual agrega la línea «proyecto entero» (sesiones, respuestas, entrada procesada y salida de todas las sesiones del proyecto), con su prueba; el paso 7 de kit-cierre la pide en una línea aparte, sin las horas; instalar.py quita esa frase en Codex y OpenCode como ya quitaba la anterior; README del adaptador al día. Comandos reinstalados. | .github/workflows/comprobar.yml, 04_Recursos_Reutilizables/Adaptadores/Claude_Code/consumo_por_proyecto.py, pruebas/test_consumo.py y README.md, 04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills/kit-cierre/SKILL.md e instalar.py |
+
+Comprobado el 2026-11-04: las 36 pruebas del adaptador de Claude Code y las del instalador de comandos en verde, todas las demás carpetas de pruebas de Python en verde, comprobar_kit.py sin problemas, instalar.py ejecutado en Claude Code y simulado en Codex con una carpeta temporal (la frase no aparece en Codex y sí en Claude Code). Sin observar: el flujo de GitHub con las carpetas nuevas (se ve en la solicitud de revisión) y un /kit-cierre real con la línea nueva.
+
 ## MK-173 — Horas y tokens por proyecto sin doble conteo tras la mudanza de carpetas (RK-119) y RK-116 descartada (DK-047) · 2026-11-04 · RK-119
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
