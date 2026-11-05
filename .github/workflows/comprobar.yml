@@ -28,6 +28,16 @@ jobs:
       - name: Comprobador de coherencia
         shell: bash
         run: python -I Mantenimiento/Herramientas/comprobar_kit.py
+      - name: Analizador estático de PowerShell
+        shell: pwsh
+        run: |
+          Install-Module PSScriptAnalyzer -RequiredVersion 1.25.0 -Scope CurrentUser -Force -SkipPublisherCheck
+          $config = (Resolve-Path '04_Recursos_Reutilizables/Codigo/Instalador_del_kit/PSScriptAnalyzerSettings.psd1').Path
+          $archivos = git ls-files '*.ps1' '*.psm1'
+          $hallazgos = foreach ($archivo in $archivos) { Invoke-ScriptAnalyzer -Path $archivo -Settings $config }
+          foreach ($h in $hallazgos) { Write-Host "::error file=$($h.ScriptPath),line=$($h.Line)::$($h.RuleName): $($h.Message)" }
+          Write-Host "Scripts analizados: $(@($archivos).Count). Hallazgos: $(@($hallazgos).Count)."
+          if (@($hallazgos).Count -gt 0) { exit 1 }
       - name: Pruebas automáticas de Python
         shell: bash
         run: |

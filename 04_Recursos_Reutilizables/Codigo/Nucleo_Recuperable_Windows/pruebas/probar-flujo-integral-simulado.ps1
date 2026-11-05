@@ -129,7 +129,7 @@ try {
 
     $estadoFinal = (Cargar-EstadoInstalacionRecuperable -Ruta $rutaEstado -CrearEstadoNuevo { Nuevo-EstadoBase } -VersionInstalador "simulada" -RevisionCodigo "simulada").Estado
     $carpetaInforme = Join-Path $carpeta "informe"
-    $salidaInforme = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $scripts "exportar-diagnostico.ps1") -RutaEstado $rutaEstado -CarpetaSalida $carpetaInforme
+    $null = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $scripts "exportar-diagnostico.ps1") -RutaEstado $rutaEstado -CarpetaSalida $carpetaInforme
     Probar-Caso "Cierre final conserva historia y exporta informe" {
         $jsonInforme = Get-Content -LiteralPath (Get-ChildItem -LiteralPath $carpetaInforme -Filter "*.json" | Select-Object -First 1).FullName -Raw | ConvertFrom-Json
         Exigir ($LASTEXITCODE -eq 0) "El exportador terminó con error"

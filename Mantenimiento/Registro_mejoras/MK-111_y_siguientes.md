@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-190 — El analizador estático de PowerShell entra al flujo de GitHub · 2026-11-05 · RK-126
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| AGENTS.md y las reglas de Felipe mandan pasar PSScriptAnalyzer a los scripts de PowerShell, pero el flujo de GitHub solo corría el comprobador de coherencia y las pruebas de Python. El analizador dependía de que la IA se acordara de ejecutarlo, y DK-024 lo dejaba «sin hacer» porque se instalaba a mano. | AGENTS.md, «Cómo se cambia el kit»: analizador estático y ejecución en Windows PowerShell 5.1 y PowerShell 7 para los scripts de PowerShell; DK-040: el flujo de GitHub repite lo que se manda correr antes de integrar. | La regla existía como texto y no como verificación automática. Medido el 2026-11-05 con la configuración del instalador (`PSScriptAnalyzerSettings.psd1`, versión 1.25.0 del analizador, igual en pwsh 7.6 y Windows PowerShell 5.1): 46 scripts y 1 hallazgo, una variable asignada y no usada en una prueba. Sin esa configuración salen 326, casi todos de tres reglas que el kit excluye a propósito. | Un paso nuevo en `comprobar.yml` instala PSScriptAnalyzer 1.25.0 en el espacio del usuario, analiza todos los `.ps1` y `.psm1` con la configuración del kit, anota cada hallazgo como error del archivo y la línea, y falla si hay alguno. Se corrigió el único hallazgo (`$null =` en lugar de una variable sin uso, sin cambiar la salida ni `$LASTEXITCODE`). | `.github/workflows/comprobar.yml`; `04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/pruebas/probar-flujo-integral-simulado.ps1` |
+
+Origen: pregunta de Felipe sobre qué herramientas externas convendría integrar al kit. De las que se evaluaron, esta fue la única con un fallo observado detrás (una regla escrita sin verificación automática); lychee y markdownlint se descartaron porque `comprobar_kit.py` ya verifica los enlaces relativos y sus encabezados, y gitleaks queda en RK-126 por si hay un caso. Verificado en local: 0 hallazgos y 0 errores de sintaxis en pwsh 7.6.9 y en Windows PowerShell 5.1.26100; el comprobador del kit da 0 problemas. Sin verificar en local: la sintaxis del YAML y el paso en los ejecutores de GitHub (Ubuntu y Windows), que decide la propia solicitud de revisión; el módulo se instala de la Galería de PowerShell con la versión fija, sin administrador, y se quita solo al terminar el ejecutor.
+
 ## MK-189 — casos C-41 y C-42: primer cierre medido y primera adopción de la 3.19.0, y 3.19.0 integrada · 2026-11-05
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
