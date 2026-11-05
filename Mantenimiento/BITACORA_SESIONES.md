@@ -34,3 +34,4 @@ Una línea por sesión de trabajo: fecha, hora de cierre y qué se hizo. La dura
 | 2026-11-04 | 20:36 | Décima segunda sesión, segunda parte: RK-114 aplicada (tope del estado vigente a 8 KB y aviso de lo que sale, MK-169, DK-046) y versión 3.16.0 publicada (MK-170); comandos reinstalados |
 | 2026-11-04 | 21:16 | Décima tercera sesión con Sonnet 5.5: retoma, brief de Gemini sobre ahorro de tokens contrastado (ganchos y licencias comprobados), medición del arranque de ocho sesiones y RK-116 y RK-117 en el roadmap (PR #186); sin cambio de versión |
 | 2026-11-04 | 21:43 | Revisión externa de Gemini contrastada con los archivos reales (ocho puntos confirmados); RK-118 y RK-119 anotadas para la sesión siguiente |
+| 2026-11-04 | 22:24 | Retoma, auditoría de Gemini contrastada en dos rondas (tope de Bash y ganchos verificados en la documentación), RK-115 aplicada con aviso de largo de conversación (MK-171, solicitud 189 integrada) y RK-120 anotada |
