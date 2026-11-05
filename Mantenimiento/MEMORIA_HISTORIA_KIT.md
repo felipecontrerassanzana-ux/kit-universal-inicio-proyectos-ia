@@ -15,6 +15,7 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
+- 2026-11-05 · diagramas centrados (MK-181)
 - 2026-11-05 · documento de arquitectura del kit y sus diagramas, #198 integrada
 - 2026-11-05 · Documento de arquitectura del kit (MK-179)
 - 2026-11-05 · Versión 3.17.0, mudanza con previsión y revisión de rutas, RK-107 en un proyecto sin Git
