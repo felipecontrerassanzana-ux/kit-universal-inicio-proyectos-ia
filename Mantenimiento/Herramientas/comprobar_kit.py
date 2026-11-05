@@ -42,6 +42,8 @@ ENCABEZADO = re.compile(r"^#{1,6}\s+(.*?)\s*#*\s*$")
 VERSION_README = re.compile(r"Versión metodológica: (\d+\.\d+\.\d+)")
 VERSION_CHANGELOG = re.compile(r"^## \[(\d+\.\d+\.\d+)\]", re.MULTILINE)
 VERSION_README_PIE = re.compile(r"\*\*Versión (\d+\.\d+\.\d+), del")
+# Cabecera que `unidad.py publicar` actualiza en el manual. «referencia kit X» no se comprueba: un anexo puede declarar a propósito la versión contra la que se revisó
+VERSION_EN_CABECERAS = re.compile(r"Versión del kit (\d+\.\d+\.\d+)")
 
 COMANDO = re.compile(r"(?<![\w/])[/@](kit-[a-z]+)\b")
 COMANDOS_CARPETA = "04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills"
@@ -149,7 +151,15 @@ def comprobar_version(raiz: Path) -> list[str]:
     menciones = VERSION_README.findall(texto_readme) + VERSION_README_PIE.findall(texto_readme)
     if not menciones:
         return ["version: no se encontró la versión en README.md"]
-    return [f"version: README dice {v} y el CHANGELOG {esperada}" for v in menciones if v != esperada]
+    problemas = [f"version: README dice {v} y el CHANGELOG {esperada}" for v in menciones if v != esperada]
+    for archivo in sorted(raiz.rglob("*.md")):
+        partes = archivo.relative_to(raiz).parts
+        if "Mantenimiento" in partes or archivo.name.startswith("CHANGELOG") or ".git" in partes:
+            continue
+        for v in VERSION_EN_CABECERAS.findall(archivo.read_text(encoding="utf-8", errors="ignore")):
+            if v != esperada:
+                problemas.append(f"version: {archivo.relative_to(raiz).as_posix()} dice kit {v} y el CHANGELOG {esperada}")
+    return problemas
 
 
 def comprobar_marcadores(raiz: Path) -> list[str]:

@@ -53,6 +53,30 @@ PATRONES_DE_VERSION = (
 )
 
 
+def agregar_a_sin_publicar(m: "Texto", extra: str) -> None:
+    """Anota `extra` como sin publicar en la memoria, sea cual sea la forma que tenga el estado vigente.
+
+    Formas, en este orden: una viñeta «- Sin publicar: …» (se le suma al final); la frase antigua «Nada sin publicar.»;
+    «. Detalle en la [historia]»; si no hay ninguna, una viñeta nueva bajo la primera viñeta del estado vigente."""
+    lineas = m.s.split("\n")
+    for i, linea in enumerate(lineas):
+        if linea.startswith("- Sin publicar:"):
+            lineas[i] = linea.rstrip().rstrip(".") + f"; {extra}."
+            m.s = "\n".join(lineas)
+            return
+    if "Nada sin publicar." in m.s:
+        m.sub("Nada sin publicar.", f"Sin publicar: {extra}.")
+    elif ". Detalle en la [historia]" in m.s:
+        m.sub(". Detalle en la [historia]", f"; {extra}. Detalle en la [historia]")
+    else:
+        for i, linea in enumerate(lineas):
+            if linea.startswith("- "):
+                lineas.insert(i + 1, f"- Sin publicar: {extra}.")
+                m.s = "\n".join(lineas)
+                return
+        raise ErrorDeUso(f"{m.ruta.name}: no hay dónde anotar lo que queda sin publicar")
+
+
 class ErrorDeUso(Exception):
     pass
 
@@ -203,10 +227,7 @@ def plan_registrar(raiz: Path, d: dict) -> list[Texto]:
     if d.get("memoria"):
         m = texto(f["memoria"])
         extra = str(d["memoria"]).strip().rstrip(".")
-        if "Nada sin publicar." in m.s:
-            m.sub("Nada sin publicar.", f"Sin publicar: {extra}.")
-        else:
-            m.sub(". Detalle en la [historia]", f"; {extra}. Detalle en la [historia]")
+        agregar_a_sin_publicar(m, extra)
         cambios.append(m)
 
     if d.get("bitacora"):

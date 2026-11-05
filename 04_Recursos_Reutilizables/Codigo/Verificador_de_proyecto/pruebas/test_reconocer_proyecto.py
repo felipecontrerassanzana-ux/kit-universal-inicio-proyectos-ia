@@ -60,6 +60,13 @@ class PruebasInforme(Base):
         escribir(self.raiz, "notas.md", "# Notas\n")
         self.assertIn("(a) no tiene entrada, reglas ni memoria persistente", rp.informe(self.raiz, "3.10.1"))
 
+    def test_version_declarada_acepta_kit_universal_y_prefiere_la_linea_de_estado(self) -> None:
+        self.assertEqual(rp.version_declarada("Estado: EN_EJECUCION · Kit Universal 3.10.0\n"), "3.10.0")
+        texto = "# M\n\n- D-063 kit 3.5.0\n- Estado: EN_EJECUCION; Kit Universal 3.10.0\n"
+        self.assertEqual(rp.version_declarada(texto), "3.10.0")
+        self.assertEqual(rp.version_declarada("- D-063 kit 3.5.0\n"), "3.5.0")
+        self.assertIsNone(rp.version_declarada("nada\n"))
+
     def test_situacion_b_sin_version_declarada(self) -> None:
         self.proyecto(version=None)
         self.assertIn("(b) tiene algo de eso, pero sin declarar la versión del kit", rp.informe(self.raiz, "3.10.1"))

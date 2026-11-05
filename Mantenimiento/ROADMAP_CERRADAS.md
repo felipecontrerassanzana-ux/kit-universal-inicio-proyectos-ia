@@ -4,6 +4,8 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-113 | Aplicada en MK-172, dentro de RK-118. |
+| RK-118 | Aplicada en MK-172. |
 | RK-115 | Hecho en MK-171: gancho `aviso_conversacion.py` con pruebas. Falta que Felipe lo active en su configuración global y ver llegar el aviso |
 | RK-114 | Hecho en MK-169 (versión 3.16.0): el tope del estado vigente es de 8 KB en las herramientas de sesión y en el verificador, y `sesion.py estado` avisa de los identificadores y marcas de pendiente que salen sin lugar en otro documento. Falta verlo en un cierre real con un estado grande |
 | RK-63 | Hecho en MK-165, por decisión de Felipe: la regla 8, el bloque 05 y la plantilla 11 piden abrir el tramo que falta o decir qué no se leyó; marcar sustituciones en el índice queda opcional. Falta verla seguida por una IA con un registro dividido |
