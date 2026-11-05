@@ -147,6 +147,43 @@ def comando_mover(antes: str, ahora: str) -> str | None:
     return f'python "{herramienta.as_posix()}" "{antes}" "{ahora}"'
 
 
+def restos_de_la_ruta_anterior(raiz: Path, antes: str) -> list[str]:
+    """Auditoría de solo lectura de un proyecto movido: qué archivos suyos siguen apuntando a la carpeta anterior (RK-110).
+
+    Usa el barrido de la mudanza (`Mover_proyecto/restos_de_ruta.py`) con el par carpeta anterior -> carpeta actual de este proyecto.
+    Solo ve lo que apunta a su propia carpeta anterior; no sabe de otras carpetas que se hayan movido con él. Nunca escribe y nunca
+    detiene la retoma: si no puede auditar, lo dice."""
+    if not antes:
+        return ["restos: no se pudo auditar (no se sabe la carpeta anterior)"]
+    carpeta_herramienta = Path(__file__).resolve().parent.parent / "Mover_proyecto"
+    if not (carpeta_herramienta / "restos_de_ruta.py").is_file():
+        return ["restos: no se pudo auditar (falta Mover_proyecto/restos_de_ruta.py en este kit)"]
+    import importlib
+    import sys
+    sys.path.insert(0, str(carpeta_herramienta))
+    try:
+        restos_de_ruta = importlib.import_module("restos_de_ruta")
+        restos = restos_de_ruta.buscar([(raiz, "despues")], [(os.path.normpath(antes), os.path.normpath(str(raiz)))])
+    except Exception as error:  # noqa: BLE001 - una auditoría que falla no puede tumbar la retoma
+        return [f"restos: no se pudo auditar ({type(error).__name__}: {error})"]
+    finally:
+        try:
+            sys.path.remove(str(carpeta_herramienta))
+        except ValueError:
+            pass
+    bloquean = restos_de_ruta.bloqueantes(restos)
+    if not restos:
+        return ["restos: ninguno; ningún archivo del proyecto apunta a la carpeta anterior"]
+    lineas = [f"restos: {len(bloquean)} referencias a la carpeta anterior sin resolver"
+              + (f" y {len(restos) - len(bloquean)} que solo se informan" if len(restos) > len(bloquean) else "")
+              + " (auditoría de solo lectura; reparar con `restos_de_ruta.py`, con autorización)"]
+    for r in bloquean[:restos_de_ruta.LIMITE_LINEAS]:
+        lineas.append(f"  [{r['clase']}] {r['archivo']}:{r['linea']}  {r['texto']}")
+    if len(bloquean) > restos_de_ruta.LIMITE_LINEAS:
+        lineas.append(f"  (+{len(bloquean) - restos_de_ruta.LIMITE_LINEAS} más)")
+    return lineas
+
+
 def informe_ubicacion(carpeta: Path, archivo_registro: Path, registrar: bool, hoy: date) -> list[str]:
     raiz, es_raiz = raiz_del_proyecto(carpeta)
     registro = cargar_registro(archivo_registro)
@@ -166,6 +203,7 @@ def informe_ubicacion(carpeta: Path, archivo_registro: Path, registrar: bool, ho
         lineas.append(f"antes: {antes}")
         lineas.append("nota: la carpeta registrada ya no existe: el proyecto se movió. Las rutas absolutas escritas en sus archivos pueden haber quedado "
                       "apuntando al lugar anterior." + ("; registrada la nueva ubicación" if registrar else " El registro no se actualiza hasta que se ejecute `ubicacion --registrar`."))
+        lineas += restos_de_la_ruta_anterior(raiz, antes or "")
         orden = comando_mover(antes or "", str(raiz))
         if orden:
             lineas.append(f"siguiente: simular con `{orden}`; con la autorización del usuario, repetir con `--aplicar`, y después ejecutar `ubicacion --registrar`")

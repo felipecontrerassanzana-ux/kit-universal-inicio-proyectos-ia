@@ -4,6 +4,9 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-111 | Hecho en MK-177: el barrido descarta textos sin enlaces y la comprobación muestra el avance |
+| RK-110 | Hecho en MK-177: `ubicacion` y `retomar` auditan en solo lectura un proyecto movido |
+| RK-109 | Hecho en MK-176: la comprobación de la mudanza prevé los restos antes de copiar |
 | RK-123 | Hecho en MK-174: el flujo de GitHub corre las pruebas de los dos adaptadores |
 | RK-116 | Descartada por Felipe, DK-047: se mantienen la lectura entera de la retoma y el tope de 8 KB. |
 | RK-119 | Aplicada en MK-173: una copia por sesión y alias de las mudanzas. Queda en RK-122 la capa común de lectura. |

@@ -16,6 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+import mover_carpeta as mc  # noqa: E402
 import mover_proyecto as mp  # noqa: E402
 import mudanza_verificada as mv  # noqa: E402
 import restos_de_ruta as rr  # noqa: E402
@@ -116,6 +117,56 @@ class PruebasLaMudanzaNoSeDaPorCompletaConRestos(BaseCopia):
         informe, codigo = self.copiar()
         self.assertEqual(codigo, 0, informe)
         self.assertEqual([(r["archivo"], r["clase"]) for r in self.restos()], [("informe.docx", "binario_con_ruta")])
+
+
+class PruebasLaPrevisionDeRestosAntesDeCopiar(BaseCopia):
+    """RK-109: la comprobación dice, sin copiar nada, los restos que la mudanza dejaría."""
+
+    anadir = PruebasLaMudanzaNoSeDaPorCompletaConRestos.anadir
+    restos = PruebasLaMudanzaNoSeDaPorCompletaConRestos.restos
+
+    def preparar_un_caso_con_de_todo(self) -> None:
+        self.anadir(self.vecino, "docs/x.md", "Ver [el kit](../../ChatGPT/Kit/AGENTS.md).\n")          # se reescribe: no deja resto
+        self.anadir(self.a, "docs/y.md", "[v](../../../Vecino/AGENTS.md) [k](../../Kit/AGENTS.md)\n")  # se recalcula: no deja resto
+        self.anadir(self.vecino, "notas.md", f"Mira {self.contenedora} nuevo para el detalle\n")         # ambigua: bloquea
+        self.anadir(self.vecino, "datos.xyz", f"ruta {self.kit}\n")                                      # extensión desconocida: bloquea
+        self.anadir(self.vecino, "logs/t.log", f"$kit='{self.kit}'\n")                                  # registro: se informa
+        self.anadir(self.a, "docs/historico/corte.md", f"Ruta de entonces: {self.kit}\\x.md\n")        # histórica: se informa
+
+    def clave(self, restos: list[dict]) -> list[tuple[str, str, int, str]]:
+        return sorted((r["proyecto"], r["archivo"], r["linea"], r["clase"]) for r in restos)
+
+    def test_lo_previsto_antes_de_copiar_es_lo_que_deja_la_mudanza(self) -> None:
+        self.preparar_un_caso_con_de_todo()
+        informe, codigo = self.correr(modo="copiar", comprobar_uso=True)
+        texto = "\n".join(informe)
+        self.assertIn("Previsión de restos de la ruta antigua tras copiar", texto)
+        self.assertEqual(codigo, 0)
+        self.assertTrue(informe[-1].startswith("LISTO_PARA_MOVER: NO (la mudanza dejaría 2 referencias a la ruta antigua sin resolver"), informe[-1])
+        self.assertIn("[ruta_absoluta_sin_reescribir] Vecino/notas.md:1", texto)
+        self.assertIn("[extension_desconocida] Vecino/datos.xyz:1", texto)
+        previstos = rr.buscar([(c, d) for _, c, d in mc.carpetas_a_reescribir(mc.plan_de_movimiento(Path(self.antes), Path(self.despues), True), Path(self.antes), Path(self.despues), False)],
+                              [(self.antes, self.despues)], False, prever=True, base=(self.antes, self.despues))
+        self.copiar()
+        self.assertEqual(self.clave(previstos), self.clave(self.restos()))
+        self.assertEqual(len(previstos), 4)
+
+    def test_la_prevision_avisa_de_cada_proyecto_que_revisa(self) -> None:
+        avisos: list[str] = []
+        self.correr(modo="copiar", comprobar_uso=True, avance=avisos.append)
+        self.assertEqual(sorted(avisos), ["Kit", "Proyecto A", "Proyecto B", "Vecino"])
+
+    def test_la_prevision_no_escribe_nada(self) -> None:
+        self.preparar_un_caso_con_de_todo()
+        antes_del_arbol = {str(p.relative_to(self.base)): p.read_bytes() for p in self.base.rglob("*") if p.is_file() and ".git" not in p.parts}
+        self.correr(modo="copiar", comprobar_uso=True)
+        self.assertEqual({str(p.relative_to(self.base)): p.read_bytes() for p in self.base.rglob("*") if p.is_file() and ".git" not in p.parts}, antes_del_arbol)
+
+    def test_sin_restos_la_comprobacion_sigue_diciendo_que_esta_lista(self) -> None:
+        self.anadir(self.vecino, "docs/x.md", "Ver [el kit](../../ChatGPT/Kit/AGENTS.md).\n")
+        informe, _ = self.correr(modo="copiar", comprobar_uso=True)
+        self.assertIn("Barrido de restos de la ruta antigua: ninguno.", "\n".join(informe))
+        self.assertEqual(informe[-1], "LISTO_PARA_MOVER: SI")
 
 
 class PruebasLaOrdenSueltaSobreUnaMudanzaYaHecha(BaseArbol):

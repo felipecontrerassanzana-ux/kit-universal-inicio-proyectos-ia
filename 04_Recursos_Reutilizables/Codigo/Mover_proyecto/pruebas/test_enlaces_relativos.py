@@ -38,6 +38,23 @@ class Base(unittest.TestCase):
         return er.reescribir(texto, self.entrada, self.entrada, self.pares, sueltas)
 
 
+class PruebasElDescarteRapidoDeTextosSinReferencias(unittest.TestCase):
+    """RK-111: un texto sin ninguna marca de referencia no se recorre con la expresión larga, y las demás formas siguen reconociéndose."""
+
+    def referencias(self, texto: str) -> list[str]:
+        return [r for _, _, r in er.referencias(texto, True)]
+
+    def test_un_texto_sin_marcas_no_tiene_referencias(self) -> None:
+        self.assertEqual(self.referencias("solo prosa, sin enlaces ni rutas\n" * 3), [])
+
+    def test_cada_forma_con_su_marca_se_sigue_reconociendo(self) -> None:
+        self.assertEqual(self.referencias("[a](../x.md)"), ["../x.md"])
+        self.assertEqual(self.referencias("ver ./y.md hoy"), ["./y.md"])
+        self.assertEqual(self.referencias("ver ..\\z.md hoy"), ["..\\z.md"])
+        self.assertEqual(self.referencias('<A HREF="w/v.html">'), ["w/v.html"])
+        self.assertEqual(self.referencias("<img SRC='i/p.png'>"), ["i/p.png"])
+
+
 class PruebasUnVecinoQueApuntaAlgoQueSeFue(Base):
     def test_el_enlace_con_espacio_codificado_del_caso_real_llega_al_sitio_nuevo(self) -> None:
         nuevo, cambios = self.del_vecino("Recorrido: [INICIO](../../../ChatGPT/Web%20Tecno/INICIO.md) y guía.")

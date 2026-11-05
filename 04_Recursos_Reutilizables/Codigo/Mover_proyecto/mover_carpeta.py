@@ -24,7 +24,9 @@ a `Documentos\Proyectos IA`. Con un solo proyecto, use `mover_proyecto.py`. Uso:
   --no-reinstalar no vuelve a instalar los comandos del kit.
   --comprobar-uso en la comprobación, mira además qué carpetas están en uso (las renombra un instante y las devuelve) y si hay
                   espacio, y termina con una línea `LISTO_PARA_MOVER: SI` o `NO (motivo)`. Con --aplicar se comprueba siempre. Al copiar, que algo esté
-                  en uso se avisa y no impide copiar.
+                  en uso se avisa y no impide copiar. Al copiar, además, prevé sin escribir nada los restos de la ruta antigua que la
+                  mudanza dejaría (el mismo barrido de la fase 7b, calculado sobre el origen), y si habría alguno que bloquea dice `NO`.
+                  Recorre todos los archivos de los proyectos, así que con mucho contenido tarda minutos.
   --borrar-original REGISTRO   borra el original de una mudanza completa, tras volver a comprobar que no cambió.
 
 Qué hace con --aplicar en modo copiar, en este orden (si una fase falla, lo que ya estaba queda como estaba y el original no se toca):
@@ -534,7 +536,7 @@ def lo_que_solo_se_informa(home: Path, antes: str, omitir_equipo: bool = False, 
 
 def ejecutar(antes: str, despues: str, aplicar: bool, forzar: bool, vecinos: bool, historicas: bool, reinstalar: bool, home: Path,
              reinstalador: Callable[[str], list[str]] = reinstalar_comandos, comprobar_uso: bool = False, modo: str = "copiar",
-             registro: Path | None = None, solo: list[str] | None = None) -> tuple[list[str], int]:
+             registro: Path | None = None, solo: list[str] | None = None, avance: Callable[[str], None] | None = None) -> tuple[list[str], int]:
     """`modo` «copiar» (el predeterminado): copia, verifica archivo por archivo y deja el original intacto; «mover»: lo renombra."""
     if modo not in ("copiar", "mover"):
         raise ErrorDeUso(f"modo desconocido: {modo}")
@@ -582,6 +584,13 @@ def ejecutar(antes: str, despues: str, aplicar: bool, forzar: bool, vecinos: boo
             informe.append("En uso (Windows no las deja mover): " + ", ".join(bloqueados))
     if plan.sucios:
         informe.append(f"Con cambios sin guardar en Git ({len(plan.sucios)}): {', '.join(plan.sucios[:LIMITE_LINEAS])}")
+    restos_previstos: list[dict] = []
+    if comprobar_uso and not aplicar and modo == "copiar":
+        # Lo que la mudanza dejaría apuntando a la ruta antigua, calculado sobre el origen sin copiar nada (RK-109).
+        import restos_de_ruta
+        restos_previstos = restos_de_ruta.buscar([(carpeta, donde) for _, carpeta, donde in carpetas_a_reescribir(plan, Path(antes), Path(despues), False)],
+                                                 plan.pares, historicas, prever=True, base=(antes, despues), avance=avance)
+        informe += ["Previsión de restos de la ruta antigua tras copiar (no se escribió nada):"]             + ["  " + linea if not linea.startswith("  ") else linea for linea in restos_de_ruta.resumen(restos_previstos)]
     fallos = 0
     if aplicar:
         informe += mover(plan, Path(antes), Path(despues))
@@ -602,7 +611,7 @@ def ejecutar(antes: str, despues: str, aplicar: bool, forzar: bool, vecinos: boo
     informe += lo_que_solo_se_informa(home, antes, omitir_equipo=not aplicar, pares=plan.pares)
     if comprobar_uso and not aplicar:
         motivos = (["hay carpetas en uso"] if bloqueados and modo == "mover" else []) + (["hay proyectos con cambios sin guardar y no se pidió --forzar"] if plan.sucios and not forzar else []) \
-            + (["no hay espacio en el disco para la copia"] if sin_espacio else [])
+            + (["no hay espacio en el disco para la copia"] if sin_espacio else [])             + ([f"la mudanza dejaría {n_previstos} referencias a la ruta antigua sin resolver (están arriba)"] if (n_previstos := len([r for r in restos_previstos if r["clase"] in ("enlace_roto", "ruta_absoluta_sin_reescribir", "extension_desconocida")])) else [])
         informe.append("LISTO_PARA_MOVER: SI" if not motivos else "LISTO_PARA_MOVER: NO (" + "; ".join(motivos) + ")")
     return informe, 1 if fallos else 0
 
@@ -662,7 +671,8 @@ def main(argumentos: list[str] | None = None) -> int:
             raise ErrorDeUso("faltan ANTES y DESPUES")
         informe, codigo = ejecutar(args.antes, args.despues, args.aplicar, args.forzar, not args.sin_vecinos, args.incluir_historicas,
                                    not args.no_reinstalar, Path.home(), comprobar_uso=args.comprobar_uso, modo=args.modo, registro=args.registro,
-                                   solo=args.solo)
+                                   solo=args.solo,
+                                   avance=(lambda nombre: print(f"Previendo restos en {nombre}…", flush=True)) if args.comprobar_uso else None)
     except (ErrorDeUso, mp.ErrorDeUso) as error:
         print(f"Error: {error}", file=sys.stderr)
         return 2

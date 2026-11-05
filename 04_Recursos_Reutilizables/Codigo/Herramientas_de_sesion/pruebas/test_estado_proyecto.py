@@ -88,6 +88,21 @@ class PruebasUbicacion(Base):
         rutas = next(iter(json.loads(self.registro.read_text(encoding="utf-8"))["proyectos"].values()))["rutas"]
         self.assertEqual(len(rutas), 1)
 
+    def test_un_proyecto_movido_se_audita_en_solo_lectura_y_dice_si_quedan_restos(self) -> None:
+        self.proyecto_con_git()
+        self.estado_de(self.proyecto, registrar=True)
+        nuevo = self.base / "B" / "Mi proyecto"
+        nuevo.parent.mkdir()
+        shutil.move(str(self.proyecto), str(nuevo))
+        limpias = ep.informe_ubicacion(nuevo, self.registro, False, HOY)
+        self.assertTrue(any(l.startswith("restos: ninguno") for l in limpias), limpias)
+        (nuevo / "notas.md").write_text(f"El proyecto estaba en {self.proyecto} y sigue citándolo.\n", encoding="utf-8")
+        antes_de_auditar = (nuevo / "notas.md").read_bytes()
+        con_restos = ep.informe_ubicacion(nuevo, self.registro, False, HOY)
+        self.assertTrue(any(l.startswith("restos: 1 referencias a la carpeta anterior sin resolver") for l in con_restos), con_restos)
+        self.assertTrue(any("notas.md:1" in l for l in con_restos), con_restos)
+        self.assertEqual((nuevo / "notas.md").read_bytes(), antes_de_auditar)  # solo lectura
+
     def test_una_copia_con_la_original_en_pie_no_es_un_movimiento(self) -> None:
         self.proyecto_con_git()
         self.estado_de(self.proyecto, registrar=True)
