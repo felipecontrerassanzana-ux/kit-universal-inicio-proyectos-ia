@@ -193,14 +193,15 @@ def leer_sesion(archivo: Path) -> Sesion:
     return sesion
 
 
-def reunir(registros: Path, filtro: str, excluir: list[str], desde: date | None, hasta: date | None) -> list[Sesion]:
+def reunir(registros: Path, filtro: str, excluir: list[str], desde: date | None, hasta: date | None,
+           alias: list[tuple[str, str]] | None = None) -> list[Sesion]:
     filtro_n = os.path.normcase(os.path.normpath(filtro)) if filtro else ""
     sesiones = []
-    for archivo in sorted(registros.glob("*/*.jsonl")):
+    for archivo in elegir_copias(sorted(registros.glob("*/*.jsonl"))):
         sesion = leer_sesion(archivo)
         if not sesion.respuestas or not sesion.inicio:
             continue
-        carpeta = sesion.carpeta or archivo.parent.name
+        carpeta = aplicar_alias(sesion.carpeta or archivo.parent.name, alias or [])
         normal = os.path.normcase(os.path.normpath(carpeta))
         if filtro_n and not (normal == filtro_n or normal.startswith(filtro_n + os.sep)):
             continue
@@ -212,6 +213,53 @@ def reunir(registros: Path, filtro: str, excluir: list[str], desde: date | None,
         sesion.carpeta = carpeta
         sesiones.append(sesion)
     return sorted(sesiones, key=lambda s: s.inicio)
+
+
+def elegir_copias(archivos: list[Path]) -> list[Path]:
+    """Una sola copia por sesión. La mudanza de carpetas copia el historial a la carpeta
+    nueva con el mismo nombre de archivo; contar ambas duplica horas y tokens. Entre
+    copias vale la más grande, porque una sesión seguida tras la mudanza solo crece en la nueva."""
+    elegidas: dict[str, Path] = {}
+    for archivo in archivos:
+        previa = elegidas.get(archivo.stem)
+        if previa is None or archivo.stat().st_size > previa.stat().st_size:
+            elegidas[archivo.stem] = archivo
+    return sorted(elegidas.values())
+
+
+def carpetas_de_mudanzas() -> list[Path]:
+    """Dónde deja el kit el registro de cada mudanza de carpetas."""
+    candidatas = [Path(os.environ["LOCALAPPDATA"]) / "KitUniversal" / "mudanzas"] if os.environ.get("LOCALAPPDATA") else []
+    candidatas.append(Path.home() / ".kit-universal" / "mudanzas")
+    return [c for c in candidatas if c.is_dir()]
+
+
+def leer_alias(carpetas: list[Path]) -> list[tuple[str, str]]:
+    """Pares (carpeta antigua, carpeta nueva) de las mudanzas completas cuyo original se borró.
+    Las sesiones anteriores guardan en `cwd` la ruta vieja; con el par se cuentan en la nueva."""
+    pares: list[tuple[str, str]] = []
+    for carpeta in carpetas:
+        for archivo in sorted(carpeta.glob("*/resultado.json")):
+            try:
+                dato = json.loads(archivo.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if (isinstance(dato, dict) and dato.get("estado") == "COMPLETA" and dato.get("original_borrado") is True
+                    and isinstance(dato.get("antes"), str) and isinstance(dato.get("despues"), str)):
+                pares.append((dato["antes"], dato["despues"]))
+    return pares
+
+
+def aplicar_alias(carpeta: str, alias: list[tuple[str, str]]) -> str:
+    """Cambia el prefijo de una ruta antigua por el de la nueva; si no hay mudanza, la deja igual."""
+    normal = os.path.normcase(os.path.normpath(carpeta))
+    for antes, despues in alias:
+        prefijo = os.path.normcase(os.path.normpath(antes))
+        if normal == prefijo:
+            return despues
+        if normal.startswith(prefijo + os.sep):
+            return str(Path(despues) / os.path.normpath(carpeta)[len(os.path.normpath(antes)) + 1:])
+    return carpeta
 
 
 def mil(n: float) -> str:
@@ -326,6 +374,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--larga", type=int, default=LARGA_MIL, metavar="MIL",
                         help=f"Miles de tokens de contexto desde los que una sesión cuenta como larga. Por defecto {LARGA_MIL}.")
     parser.add_argument("--csv", metavar="ARCHIVO", help="Guardar además el detalle por sesión en un CSV.")
+    parser.add_argument("--mudanzas", action="append", default=None, metavar="CARPETA",
+                        help="Registro de mudanzas del kit, para contar bajo la carpeta nueva las sesiones "
+                             "anteriores a una mudanza; repetible. Por defecto, el del usuario.")
     parser.add_argument("--actual", nargs="?", const=".", metavar="CARPETA",
                         help="Solo la sesión más reciente del proyecto de esa carpeta (por defecto, la actual), en pocas líneas.")
     args = parser.parse_args(argv)
@@ -344,11 +395,12 @@ def main(argv: list[str] | None = None) -> int:
     desde = args.desde
     if args.dias:
         desde = date.today() - timedelta(days=args.dias - 1)
+    alias = leer_alias([Path(m) for m in args.mudanzas] if args.mudanzas is not None else carpetas_de_mudanzas())
     if args.actual:
         carpeta = str(Path(args.actual).resolve())
-        print("\n".join(informar_actual(reunir(registros, carpeta, [], desde, args.hasta), carpeta, args.larga)))
+        print("\n".join(informar_actual(reunir(registros, carpeta, [], desde, args.hasta, alias), carpeta, args.larga)))
         return 0
-    sesiones = reunir(registros, args.raiz, args.excluir, desde, args.hasta)
+    sesiones = reunir(registros, args.raiz, args.excluir, desde, args.hasta, alias)
     print("\n".join(informar(sesiones, args.sesiones, args.larga)))
     if args.csv and sesiones:
         guardar_csv(sesiones, Path(args.csv))

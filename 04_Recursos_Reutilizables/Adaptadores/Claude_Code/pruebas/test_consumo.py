@@ -64,6 +64,34 @@ class PruebasConsumo(unittest.TestCase):
         archivo.write_text("\n".join(lineas) + "\n", encoding="utf-8")
         return archivo
 
+    def registrar_mudanza(self, antes: str, despues: str, estado: str = "COMPLETA", borrado: bool = True) -> Path:
+        carpeta = Path(self._tmp.name) / "mudanzas"
+        (carpeta / "20261104-120000").mkdir(parents=True, exist_ok=True)
+        (carpeta / "20261104-120000" / "resultado.json").write_text(json.dumps(
+            {"estado": estado, "original_borrado": borrado, "antes": antes, "despues": despues}), encoding="utf-8")
+        return carpeta
+
+    def test_sesion_copiada_por_una_mudanza_cuenta_una_vez(self) -> None:
+        self.sesion([respuesta("a", 40_000), respuesta("b", 50_000)], carpeta="vieja")
+        self.sesion([respuesta("a", 40_000), respuesta("b", 50_000)], carpeta="nueva")
+        sesiones = cp.reunir(self.registros, "", [], None, None)
+        self.assertEqual(len(sesiones), 1)
+        self.assertEqual(sesiones[0].entrada, 90_000)
+
+    def test_entre_copias_vale_la_mas_grande(self) -> None:
+        self.sesion([respuesta("a", 40_000)], carpeta="vieja")
+        self.sesion([respuesta("a", 40_000), respuesta("b", 50_000)], carpeta="nueva")
+        sesiones = cp.reunir(self.registros, "", [], None, None)
+        self.assertEqual([s.respuestas for s in sesiones], [2])
+
+    def test_sesiones_anteriores_a_la_mudanza_se_cuentan_en_la_carpeta_nueva(self) -> None:
+        self.sesion([respuesta("a", 40_000)], nombre="s1", carpeta="vieja")  # su cwd es C:/trabajo/proyecto
+        alias = cp.leer_alias([self.registrar_mudanza("C:/trabajo", "C:/nuevo")])
+        sesiones = cp.reunir(self.registros, "C:/nuevo/proyecto", [], None, None, alias)
+        self.assertEqual(len(sesiones), 1)
+        self.assertEqual(Path(sesiones[0].carpeta), Path("C:/nuevo/proyecto"))
+        self.assertEqual(len(cp.reunir(self.registros, "C:/nuevo/proyecto", [], None, None)), 0)
+
     def test_respuesta_repetida_cuenta_una_vez(self) -> None:
         archivo = self.sesion([respuesta("a", 40_000), respuesta("a", 40_000, 20), respuesta("b", 50_000)])
         s = cp.leer_sesion(archivo)

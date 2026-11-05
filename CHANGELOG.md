@@ -14,6 +14,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Corregido
 
+- Horas y tokens por proyecto ya no cuentan dos veces las sesiones que copió la mudanza de carpetas ni dejan un proyecto en dos filas (MK-173, RK-119) ([MK-173](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Siete defectos de herramientas y documentos hallados por una revisión externa: el registro de unidades ya no depende de frases fijas de la memoria, cinco herramientas deciden la codificación de salida por la del flujo, el reconocimiento de versión acepta «Kit Universal X.Y.Z», el manual y el README dicen lo vigente, y el comprobador cruza la cabecera de versión del manual ([MK-172](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ## [3.16.0] - 2026-11-04
