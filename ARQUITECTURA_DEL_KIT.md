@@ -1,6 +1,6 @@
 # Arquitectura del Kit Universal de Inicio de Proyectos con IA
 
-Versión del kit 3.17.0 · 2026-11-05. Este documento explica cómo está construido el kit y por qué. Es para quien quiera entender qué implica adoptarlo: una persona de ingeniería que evalúa si confiar en él, quien lo mantiene, o quien lo quiere extender. No enseña a usarlo: para eso están el [README](README.md) y el [manual de usuario](MANUAL_USUARIO.md). Tampoco repite el inventario de archivos ni las cifras de cada versión, porque cambian con cada cambio; esas viven en el README y en el [CHANGELOG](CHANGELOG.md).
+Versión del kit 3.18.0 · 2026-11-05. Este documento explica cómo está construido el kit y por qué. Es para quien quiera entender qué implica adoptarlo: una persona de ingeniería que evalúa si confiar en él, quien lo mantiene, o quien lo quiere extender. No enseña a usarlo: para eso están el [README](README.md) y el [manual de usuario](MANUAL_USUARIO.md). Tampoco repite el inventario de archivos ni las cifras de cada versión, porque cambian con cada cambio; esas viven en el README y en el [CHANGELOG](CHANGELOG.md).
 
 Autoría: Felipe Contreras, con Claude.
 
@@ -58,7 +58,7 @@ Un proyecto gobernado por el kit mantiene unos pocos archivos con roles distinto
 
 Tres propiedades sostienen el modelo:
 
-- **El estado vigente es corto a propósito** y distingue lo comprobado de lo que no. Lleva marcas explícitas: `[INFERIDO]`, `[INCOMPLETO]`, `[PREVISTO]` y `[vence AAAA-MM-DD]`. Al retomar, una herramienta las lista aparte para que la IA verifique lo dudoso o vencido antes de apoyarse en ello.
+- **El estado vigente es corto a propósito** y distingue lo comprobado de lo que no. Lleva marcas explícitas: `[INFERIDO]`, `[INCOMPLETO]`, `[PREVISTO]` y `[vence AAAA-MM-DD]`. Al retomar, una herramienta las lista aparte para que la IA verifique lo dudoso o vencido antes de apoyarse en ello. Lo comprobado puede decir quién lo respalda (`[verificó: persona]` o `[verificó: IA]`) y una corrección de un dato ya escrito se anota en la historia, que no se reescribe, en lugar de cambiarlo en silencio.
 - **La historia no se comprime.** Un resumen automático deforma las decisiones pasadas. Cuando un registro pasa de unos 200 KB, `dividir_registro.py` lo parte en un índice de una línea por entrada y tramos de unos 40 KB, sin cambiar una palabra, y comprueba en disco que todas las entradas estén antes de sustituir el archivo original.
 - **Git es requisito**, no una opción: da la historia exacta de cada cambio, permite revertir y es lo que hace desechable a la conversación.
 
