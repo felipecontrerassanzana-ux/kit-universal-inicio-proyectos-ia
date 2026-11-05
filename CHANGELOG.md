@@ -19,6 +19,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Cambiado
 
+- Los diagramas del README y de la arquitectura van centrados, y el visor de la pestaña Guías ignora las etiquetas que los centran ([MK-181](Mantenimiento/REGISTRO_MEJORAS_KIT.md)) ([MK-181](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - El barrido de restos de la mudanza descarta antes los textos sin enlaces y la comprobación avisa por qué proyecto va (RK-111) ([MK-177](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ## [3.17.0] - 2026-11-04

@@ -122,6 +122,14 @@ try {
         Exigir ($sinAlt.Count -eq 1 -and (Quitar-MarcasEnLinea $sinAlt[0].texto) -eq "[imagen: ]") "Sin texto alternativo debía quedar una imagen vacía"
     }
 
+    Probar-Caso "Un <picture> centrado con <p align> no deja las etiquetas como texto" {
+        $html = "Antes.`n`n<p align=`"center`">`n<picture>`n  <img alt=`"Capas`" src=`"c.svg`">`n</picture>`n</p>`n`nDespués."
+        $b = @(Convertir-MarkdownABloques $html)
+        Exigir ($b.Count -eq 3) "Se esperaban 3 bloques y hay $($b.Count): $(($b | ForEach-Object { $_.texto }) -join ' | ')"
+        Exigir ((Quitar-MarcasEnLinea $b[1].texto) -eq "[imagen: Capas]") "El bloque no quedó como imagen: $($b[1].texto)"
+        Exigir (@($b | Where-Object { $_.texto -match '<' }).Count -eq 0) "Quedó alguna etiqueta como texto"
+    }
+
     Probar-Caso "Todos los .md del kit se convierten sin errores" {
         $archivos = @(Get-ChildItem -LiteralPath $kit -Recurse -Filter "*.md" -File | Where-Object { $_.FullName -notlike "*\.git\*" })
         $fallos = @()
