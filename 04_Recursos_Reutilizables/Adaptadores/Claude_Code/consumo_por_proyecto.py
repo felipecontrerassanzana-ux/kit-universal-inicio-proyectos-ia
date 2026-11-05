@@ -340,6 +340,8 @@ def informar_actual(sesiones: list[Sesion], carpeta: str, larga_mil: int) -> lis
               f"sesión: empezó {s.inicio.astimezone():%Y-%m-%d %H:%M}, {s.respuestas} respuestas, modelo {', '.join(sorted(m.replace('claude-', '') for m in s.modelos)) or '—'}",
               f"contexto ahora: {mil(ahora)} tokens (máximo {mil(s.contexto_maximo)}; al empezar {mil(s.contexto_inicial)})",
               f"entrada procesada en la sesión: {mil(s.entrada)}" + (f"; subagentes: {mil(s.entrada_subagentes)}" if s.subagentes else "")]
+    lineas.append(f"proyecto entero: {len(del_proyecto)} sesiones, {sum(x.respuestas for x in del_proyecto)} respuestas, "
+                  f"entrada procesada {mil(sum(x.entrada for x in del_proyecto))}, salida {mil(sum(x.salida for x in del_proyecto))}")
     if s.comandos:
         lineas.append("comandos del kit: " + " ".join("/" + c for c in s.comandos))
     if estado == "LARGA":

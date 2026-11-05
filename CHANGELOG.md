@@ -8,14 +8,30 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+## [3.17.0] - 2026-11-04
+
+Por qué MENOR: Agrega el gancho de aviso de largo de conversación para Claude Code (MK-171) y reúne las herramientas y correcciones sin publicar (MK-172 a MK-174); ninguna cambia una regla del núcleo
+
 ### Agregado
 
 - Gancho `UserPromptSubmit` que avisa cuando una conversación de Claude Code pasa de 150k tokens de contexto y no escribe nada antes (`aviso_conversacion.py`, con ejemplo de configuración y pruebas) ([MK-171](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Cambiado
+
+- El flujo de GitHub corre también las pruebas de los adaptadores de Claude Code y de los comandos (RK-123) y `/kit-cierre` suma una línea con el total de tokens del proyecto, sin las horas (RK-80) ([MK-174](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ### Corregido
 
 - Horas y tokens por proyecto ya no cuentan dos veces las sesiones que copió la mudanza de carpetas ni dejan un proyecto en dos filas (MK-173, RK-119) ([MK-173](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Siete defectos de herramientas y documentos hallados por una revisión externa: el registro de unidades ya no depende de frases fijas de la memoria, cinco herramientas deciden la codificación de salida por la del flujo, el reconocimiento de versión acepta «Kit Universal X.Y.Z», el manual y el README dicen lo vigente, y el comprobador cruza la cabecera de versión del manual ([MK-172](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Para adoptarla
+
+Los proyectos que ya siguen el kit no necesitan cambiar nada. Para recibir los comandos modificados, ejecuta de nuevo el instalador del kit (pestaña Mantenimiento, «Reinstalar los comandos») o `instalar.py`.
+
+### Comprobación
+
+Pruebas de Python de todas las carpetas en verde, comprobar_kit.py sin problemas y CI en verde en Ubuntu y Windows
 
 ## [3.16.0] - 2026-11-04
 

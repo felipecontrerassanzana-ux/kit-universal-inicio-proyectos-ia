@@ -150,6 +150,8 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-175 — Versión 3.17.0: aviso de largo de conversación, correcciones de herramientas, mudanza sin doble conteo y pruebas de los adaptadores en el flujo · 2026-11-04
+- MK-174 — El flujo de GitHub corre las pruebas de los adaptadores (RK-123) y /kit-cierre dice el total de tokens del proyecto (RK-80) · 2026-11-04 · RK-123
 - MK-173 — Horas y tokens por proyecto sin doble conteo tras la mudanza de carpetas (RK-119) y RK-116 descartada (DK-047) · 2026-11-04 · RK-119
 - MK-172 — Siete correcciones de herramientas y documentos de una revisión externa (RK-118, RK-113) · 2026-11-04 · RK-121
 - MK-171 — Aviso automático de largo de conversación para Claude Code · 2026-11-04 · RK-115

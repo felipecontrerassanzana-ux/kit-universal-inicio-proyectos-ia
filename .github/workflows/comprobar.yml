@@ -32,7 +32,7 @@ jobs:
         shell: bash
         run: |
           fallos=0
-          for carpeta in 04_Recursos_Reutilizables/Codigo/*/pruebas Mantenimiento/Herramientas/pruebas Mantenimiento/Banco_de_pruebas/pruebas; do
+          for carpeta in 04_Recursos_Reutilizables/Codigo/*/pruebas 04_Recursos_Reutilizables/Adaptadores/Claude_Code/pruebas 04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/pruebas Mantenimiento/Herramientas/pruebas Mantenimiento/Banco_de_pruebas/pruebas; do
             if ls "$carpeta"/test_*.py > /dev/null 2>&1; then
               echo "::group::$carpeta"
               (cd "$carpeta" && python -I -m unittest discover -s . -v) || { echo "::error::fallaron las pruebas de $carpeta"; fallos=1; }

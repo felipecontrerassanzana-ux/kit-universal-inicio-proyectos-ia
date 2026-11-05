@@ -173,6 +173,7 @@ class PruebasConsumo(unittest.TestCase):
         self.assertIn("contexto ahora: 60k", lineas[2])
         self.assertIn("máximo 200k", lineas[2])
         self.assertIn("/kit-retomar", "\n".join(lineas))
+        self.assertTrue(any(l.startswith("proyecto entero: 2 sesiones") for l in lineas), lineas)
 
     def test_actual_larga_y_sin_datos(self) -> None:
         self.sesion([respuesta("a", 40_000), respuesta("b", 300_000)])
