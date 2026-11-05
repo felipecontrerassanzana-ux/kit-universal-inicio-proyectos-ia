@@ -40,6 +40,7 @@ import re
 import sys
 import zipfile
 from pathlib import Path
+from typing import Callable
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -99,13 +100,23 @@ def _mencion_en_comprimido(ruta: Path, patron: re.Pattern[str]) -> bool:
     return False
 
 
-def buscar(carpetas: list[tuple[Path, str]], pares: list[tuple[str, str]], incluir_historicas: bool = False) -> list[dict]:
-    """Los restos de la ruta antigua en cada carpeta `(raiz, donde)`; `donde` como en `mover_proyecto.planear`."""
+def buscar(carpetas: list[tuple[Path, str]], pares: list[tuple[str, str]], incluir_historicas: bool = False,
+           prever: bool = False, base: tuple[str, str] | None = None,
+           avance: Callable[[str], None] | None = None) -> list[dict]:
+    """Los restos de la ruta antigua en cada carpeta `(raiz, donde)`; `donde` como en `mover_proyecto.planear`.
+
+    Con `prever`, las carpetas a mover siguen en su sitio (`donde` es «antes»): se calcula lo que la reescritura haría y se busca
+    en ese texto, y las referencias relativas se juzgan como si la copia ya existiera. Sirve para saber, antes de copiar, qué
+    restos dejaría la mudanza. No escribe nada. `base` es (ANTES, DESPUES) de toda la mudanza; sin ella, el primer par."""
     patron = patron_de_la_ruta(pares)
     patron_nuevo = patron_de_la_ruta(pares, True)
+    existe = er.existe_tras_la_mudanza(pares) if prever else None
     restos: list[dict] = []
     for raiz, donde in carpetas:
+        if avance:
+            avance(raiz.name)
         con_git = set(mp.archivos_del_proyecto(raiz))
+        reescritos = mp.planear(raiz, *(base or pares[0]), incluir_historicas, pares, donde).cambios if prever else {}
         for ruta in todos_los_archivos(raiz):
             relativa = ruta.relative_to(raiz).as_posix()
 
@@ -126,13 +137,16 @@ def buscar(carpetas: list[tuple[Path, str]], pares: list[tuple[str, str]], inclu
             texto = mp.leer_texto(ruta)
             if texto is None or "\0" in texto[:4096]:
                 continue
+            if ruta in reescritos:
+                texto = reescritos[ruta][0]
             candidato = mp.es_candidato(ruta)
             for numero, linea in enumerate(texto.split("\n"), 1):
                 if menciona_la_antigua(linea, patron, patron_nuevo):
                     anotar(clase_de("ruta_absoluta_sin_reescribir" if candidato else "registro" if ruta.suffix.lower() in SUFIJOS_DE_REGISTRO else "extension_desconocida"), numero, linea)
             if candidato:
-                antes, _ = er.ubicaciones(ruta, donde, pares)
-                for numero, referencia in er.rotas_por_la_mudanza(texto, ruta, antes, pares, ruta.suffix.lower() in er.SUFIJOS_CON_RUTAS_SUELTAS):
+                antes, ahora = er.ubicaciones(ruta, donde, pares)
+                for numero, referencia in er.rotas_por_la_mudanza(texto, ahora if prever else ruta, antes, pares,
+                                                                  ruta.suffix.lower() in er.SUFIJOS_CON_RUTAS_SUELTAS, existe):
                     anotar(clase_de("enlace_roto"), numero, referencia)
     return restos
 

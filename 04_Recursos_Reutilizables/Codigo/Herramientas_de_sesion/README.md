@@ -35,7 +35,7 @@ python sesion.py cierre    [--proyecto RUTA]
 
 - `UBICACION: NUEVA`: el equipo no lo había visto; con `--registrar` queda guardado.
 - `UBICACION: IGUAL`: está donde se registró.
-- `UBICACION: MOVIDA`: la carpeta registrada ya no existe y el proyecto está en otra. Dice la anterior (`antes:`) y propone la orden de [`mover_proyecto.py`](../Mover_proyecto/README.md) para simular la corrección de las rutas absolutas. El registro no cambia hasta que se ejecuta `ubicacion --registrar`, después de resolverlo.
+- `UBICACION: MOVIDA`: la carpeta registrada ya no existe y el proyecto está en otra. Dice la anterior (`antes:`), audita en solo lectura si algún archivo del proyecto sigue apuntando a ella (línea `restos:`, con los archivos y las líneas) y propone la orden de [`mover_proyecto.py`](../Mover_proyecto/README.md) para simular la corrección de las rutas absolutas. El registro no cambia hasta que se ejecuta `ubicacion --registrar`, después de resolverlo.
 - `UBICACION: COPIA`: hay otra carpeta con el mismo proyecto que sigue existiendo; no es un movimiento.
 - `UBICACION: SIN_IDENTIDAD`: sin Git o sin commits no hay cómo seguirlo (el kit pide Git).
 

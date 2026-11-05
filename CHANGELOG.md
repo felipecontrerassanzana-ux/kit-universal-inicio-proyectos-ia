@@ -8,6 +8,15 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+### Agregado
+
+- Al retomar un proyecto movido, `sesion.py` audita en solo lectura si sus archivos siguen apuntando a la carpeta anterior (RK-110) ([MK-177](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- La comprobación previa de la mudanza de carpetas prevé los restos de la ruta antigua antes de copiar y dice NO si habría alguno que bloquea (RK-109) ([MK-176](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Cambiado
+
+- El barrido de restos de la mudanza descarta antes los textos sin enlaces y la comprobación avisa por qué proyecto va (RK-111) ([MK-177](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ## [3.17.0] - 2026-11-04
 
 Por qué MENOR: Agrega el gancho de aviso de largo de conversación para Claude Code (MK-171) y reúne las herramientas y correcciones sin publicar (MK-172 a MK-174); ninguna cambia una regla del núcleo

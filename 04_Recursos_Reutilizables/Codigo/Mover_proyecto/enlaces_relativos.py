@@ -21,7 +21,7 @@ from __future__ import annotations
 import os
 import re
 from pathlib import Path
-from typing import Iterator
+from typing import Callable, Iterator
 from urllib.parse import quote, unquote
 
 SUFIJOS_CON_RUTAS_SUELTAS = {".md", ".txt", ".rst", ".html", ".htm", ".markdown"}
@@ -33,6 +33,17 @@ REFERENCIA = re.compile(
     r"|(?<![\w/\\.:%@~-])(?P<t4>(?:\.\.?[/\\])+[^\s)\"'<>\]`,;|*]*)",
     re.IGNORECASE,
 )
+# Toda forma de REFERENCIA contiene una de estas marcas; si el texto no tiene ninguna, no hace falta recorrerlo con la expresión larga.
+MARCAS_DE_REFERENCIA = ("](", "./", ".\\")
+
+
+def _puede_tener_referencias(texto: str) -> bool:
+    if any(marca in texto for marca in MARCAS_DE_REFERENCIA):
+        return True
+    minusculas = texto.lower()
+    return "href" in minusculas or "src" in minusculas
+
+
 NO_ES_RELATIVA = re.compile(r"^(?:[A-Za-z][A-Za-z0-9+.\-]*:|[/\\#{$<%~?])")
 
 
@@ -93,6 +104,8 @@ def _recortar_final(token: str) -> tuple[str, str]:
 
 def referencias(texto: str, rutas_sueltas: bool) -> Iterator[tuple[int, int, str]]:
     """(inicio, fin, referencia) de cada referencia relativa posible del texto."""
+    if not _puede_tener_referencias(texto):
+        return
     for m in REFERENCIA.finditer(texto):
         for nombre in ("t1", "t2", "t3", "t4"):
             if m.group(nombre) is None:
@@ -158,14 +171,29 @@ def reescribir(texto: str, antes: Path, despues: Path, pares: list[tuple[str, st
     return "".join(partes), cambios
 
 
-def rotas_por_la_mudanza(texto: str, archivo: Path, antes: Path, pares: list[tuple[str, str]], rutas_sueltas: bool) -> list[tuple[int, str]]:
+def existe_tras_la_mudanza(pares: list[tuple[str, str]]) -> Callable[[str], bool]:
+    """Cómo se vería el disco con la copia ya hecha y el original todavía en su sitio, sin haber copiado nada.
+
+    Una ruta bajo el destino de un elemento existe si existe su equivalente en el origen; las demás, si existen hoy."""
+    inversos = [(d, a) for a, d in pares]
+
+    def existe(ruta: str) -> bool:
+        origen = reubicar_pares(ruta, inversos)
+        return _existe(origen if origen is not None else ruta)
+    return existe
+
+
+def rotas_por_la_mudanza(texto: str, archivo: Path, antes: Path, pares: list[tuple[str, str]], rutas_sueltas: bool,
+                         existe: Callable[[str], bool] | None = None) -> list[tuple[int, str]]:
     """(línea, referencia) de lo que funcionaba antes de la mudanza y ya no funcionará.
 
-    `archivo` es donde está ahora; `antes`, dónde estaba. Se considera rota la referencia que:
+    `archivo` es donde está ahora; `antes`, dónde estaba. `existe` dice si una ruta existe (por defecto, en el disco);
+    `existe_tras_la_mudanza` permite preverlo antes de copiar. Se considera rota la referencia que:
       - llega a algo que sigue en la ubicación antigua de lo movido (se rompe cuando se borre el original), o
       - no llega a nada ahora, y antes sí llegaba (el destino existía, donde estaba o donde quedó).
     Una referencia que ya estaba rota antes de la mudanza no se cuenta: no la causó ella.
     """
+    existe = existe or _existe
     resultado = []
     for inicio, _, referencia in referencias(texto, rutas_sueltas):
         ruta, _ = _partir(referencia)
@@ -174,12 +202,12 @@ def rotas_por_la_mudanza(texto: str, archivo: Path, antes: Path, pares: list[tup
         normal = (unquote(ruta) if "%" in ruta else ruta).replace("\\", "/")
         objetivo = os.path.normpath(os.path.join(str(archivo.parent), normal))
         linea = texto.count("\n", 0, inicio) + 1
-        if _existe(objetivo):
+        if existe(objetivo):
             if reubicar_pares(objetivo, pares) is not None:
                 resultado.append((linea, referencia))
             continue
         objetivo_antes = os.path.normpath(os.path.join(str(antes.parent), normal))
         movido = reubicar_pares(objetivo_antes, pares)
-        if _existe(objetivo_antes) or (movido is not None and _existe(movido)):
+        if existe(objetivo_antes) or (movido is not None and existe(movido)):
             resultado.append((linea, referencia))
     return resultado

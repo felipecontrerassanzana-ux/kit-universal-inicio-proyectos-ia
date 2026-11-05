@@ -59,11 +59,11 @@ class Base(unittest.TestCase):
         return carpeta
 
     def correr(self, antes=None, despues=None, aplicar=False, **opciones):
-        argumentos = dict(forzar=False, vecinos=True, historicas=False, reinstalar=True, comprobar_uso=False, modo="mover", solo=None)
+        argumentos = dict(forzar=False, vecinos=True, historicas=False, reinstalar=True, comprobar_uso=False, modo="mover", solo=None, avance=None)
         argumentos.update(opciones)
         return mc.ejecutar(antes or self.antes, despues or self.despues, aplicar, argumentos["forzar"], argumentos["vecinos"],
                            argumentos["historicas"], argumentos["reinstalar"], self.home,
-                           lambda kit: self.reinstalaciones.append(kit) or [f"reinstalado desde {kit}"], comprobar_uso=argumentos["comprobar_uso"], modo=argumentos["modo"], registro=self.base / "registros", solo=argumentos["solo"])
+                           lambda kit: self.reinstalaciones.append(kit) or [f"reinstalado desde {kit}"], comprobar_uso=argumentos["comprobar_uso"], modo=argumentos["modo"], registro=self.base / "registros", solo=argumentos["solo"], avance=argumentos["avance"])
 
 
 class PruebasFusionar(Base):
