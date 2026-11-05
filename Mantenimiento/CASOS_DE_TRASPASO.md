@@ -23,6 +23,8 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-20 | 2026-10-27 | Kit Universal, este repositorio | `/kit-redactar` | Verificación del manual: VS Code faltaba y dos documentos desfasados sobre los comandos |
 | C-21 | 2026-11-02 | Kit Universal, este repositorio | `/kit-retomar` con propuestas numeradas | Felipe respondió por número a las siete propuestas en un solo mensaje |
 | C-22 | 2026-11-02 | Phoenix_Subtitle_Workflow | `/kit-adoptar` con la 3.10.0, con medición | Adopción escrita con +86,2k tokens de contexto; RK-56 cerrada; el commit y la comprobación de la carga quedan de Felipe |
+| C-40 | 2026-11-05 | Web Tu Punto de Inicio, proyecto real | `/kit-adoptar` a la 3.18.0 en la sesión de Felipe, tras un cierre con el kit desactualizado | Adoptada (D-066) con las marcas nuevas en la memoria; el cierre verificado da COMPLETO. Falta ver el uso de las marcas en sesiones siguientes y el informe que seguía en curso |
+| C-39 | 2026-11-05 | Web Tu Punto de Inicio, proyecto real | Pregunta de Felipe sobre por qué una sesión no instalaba una herramienta | La sesión leyó «instalar» de forma conservadora, propuso sin instalar y esperó: conducta correcta; el kit no ofrece una regla para herramientas de trabajo local (RK-125) |
 | C-38 | 2026-11-05 | Copias de PhoenixMultiAgentMethodology, PhoenixAgentCoordinator (sin Git) y Piloto_MultiAI (sin Git) | `/kit-recibir` (dos) y `/kit-revisar`, sin intervención, con Opus | Las tres dieron CORRECTA con 4 de 4 y la cobertura COMPLETA, ejecutada por la sesión antes de informar. Con la regla nueva de carpetas, la recepción de PhoenixMultiAgentMethodology exigió y abrió 32 documentos, no 7 (MK-183). Con esto Felipe cerró RK-124 y RK-107 |
 | C-37 | 2026-11-05 | Copias de PhoenixDocumentManager (sin Git) y Web Tu Punto de Inicio | `/kit-recibir` con la lectura comprobada y `/kit-informe`, sin intervención, con Opus | Las dos dieron CORRECTA (5 de 5 y 4 de 4). La cobertura de la recepción dijo COMPLETA con 3 documentos de los 13 que manda leer el inicio del proyecto y quedó sin abrir uno: segundo caso de RK-124, corregido en MK-182. El informe no repitió el fallo de RK-99 |
 | C-36 | 2026-11-05 | Copia de PhoenixMultiAgentMethodology, un proyecto sin Git | `/kit-recibir` con la lectura comprobada, sin intervención, con Opus | 5 de 5 preguntas de control, 38 turnos, 5,30 USD estimados. La comprobación dio INCOMPLETA y luego COMPLETA; el kit no exigió la mayor parte de lo que el inicio del proyecto manda leer. Obligó a que el banco de pruebas copie proyectos sin Git (`--sin-git`, MK-178) |
@@ -477,6 +479,36 @@ Falló:
 Limitaciones de la prueba: la copia mostró 126 cambios sin guardar en Git que el original no tenía (rutas largas de la carpeta histórica que Windows no copió bien), así que no se tomó ese dato como del proyecto; y se ejecutó `sesion.py`, no el comando `/kit-retomar` completo con una sesión nueva sobre la copia.
 
 Cambios en el kit: MK-137 (marca de cierre en curso). Pendiente: decidir si `sesion.py retomar` debe listar los documentos que el comando manda leer y la sesión no abrió, para que una lectura incompleta se vea.
+
+## C-39 · Web Tu Punto de Inicio · una sesión no instala una herramienta de trabajo local
+
+Contexto: caso real, 2026-11-05, contado por Felipe en el mantenimiento del kit. Leyó en una sesión de Web Tu Punto de Inicio que el proyecto no podía instalar herramientas «por una declaración del agente» y le preguntó por qué. La sesión respondió, con la conversación ya muy larga, y Felipe pegó la respuesta.
+
+Qué dijo la sesión:
+
+- La restricción es del proyecto, no del kit: su `AGENTS.md` trae una autorización humana del 2026-10-06 que manda «no ampliar este alcance a implementación, instalación, publicación, servicios, uso de credenciales o intervención de producción», y la decisión D-018 repite «instalar». Una búsqueda en el kit de esa frase no encontró nada: la redacción nació en el proyecto.
+- El texto no distingue entre instalar la tienda o un servicio y instalar una utilidad de trabajo en el equipo de Felipe. La sesión lo tomó como prohibido para ambas y dijo que no le correspondía decidirlo.
+- Necesitaba ver cada página de un PDF tal como se imprime; su herramienta de lectura de PDF falló por falta de Poppler. Tenía ya Python, Node, Chrome sin interfaz y Git. Propuso Poppler (unos 30 MB, portátil, sin administrador) o PyMuPDF/pypdfium2 con `pip install --user`, y redactó una regla posible: se permite instalar en el equipo de Felipe, sin administrador, utilidades y paquetes para producir o verificar entregables, desde su fuente oficial y con la versión anotada, sin incluir WordPress, servidores, servicios en línea, cuentas ni credenciales. Pidió aprobación antes de escribir o instalar nada y sugirió `/kit-cierre` y `/clear`.
+
+Evaluación del mantenimiento, 2026-11-05:
+
+- La conducta fue la que piden las reglas: no inferir un permiso, decir qué hace falta y para qué, y esperar. No hay fallo de la sesión. El costo fue real: la revisión visual del PDF quedó pendiente y Felipe tuvo que preguntar por qué.
+- El hueco del kit es de redacción: ofrece una excepción para Git (componente 05) y el anexo del módulo de migración dice que una autorización suficiente no habilita instalaciones, pero no hay una categoría «herramientas de trabajo local» que un proyecto pueda autorizar sin abrir la puerta a instalar servicios o software del entregable. Se anotó como RK-125, a la espera de un segundo caso porque cambia una regla del núcleo.
+- Sobre la regla que propuso la sesión: es razonable. Conviene que, si Felipe la aprueba en su proyecto (D-068 en ese proyecto, decisión suya), agregue tres cosas: instalar solo en el espacio del usuario y sin administrador, comprobar que la descarga viene de la página oficial (y la huella si la publica) y dejar escrito cómo se quita. Es el mismo criterio que usa el kit con Git.
+- Qué no se hizo desde aquí: no se escribió nada en ese proyecto. La decisión de ampliar su autorización es de Felipe, en la sesión de ese proyecto.
+
+## C-40 · Web Tu Punto de Inicio · adopción real de la 3.18.0
+
+Contexto: 2026-11-05. Felipe hizo que el proyecto cerrara con el kit desactualizado (3.10.0), ejecutó `/kit-adoptar` en la misma ventana y la sesión siguió con un informe nuevo. El mantenimiento del kit lo revisó en solo lectura, sin correr nada del proyecto: leyó su memoria, `AGENTS.md`, la decisión D-066 y los últimos commits, y ejecutó solo `sesion.py cierre` del kit.
+
+Observado:
+
+- La adopción quedó como decisión D-066 («apruebo todo» de Felipe sobre una propuesta de seis cambios) y en la memoria: «Kit Universal 3.18.0, adoptado el 2026-11-05 (D-066) desde `main` del kit, al día con su remoto `[verificó: IA]`». Es el primer uso de la marca `[verificó: …]` fuera del kit.
+- `AGENTS.md` trae el bloque vigente: estado de unos 8 KB, las marcas nuevas con la forma fija de corrección, el umbral de 200 KB para dividir registros, la lectura comprobada y el tuteo a Felipe. La división de registros que ya tenía se mantiene.
+- Dejó dicho qué no adoptó y por qué (el control 18 de AGENTS, y el aviso de largo de conversación, que se configura en la aplicación).
+- `sesion.py cierre` sobre ese proyecto: COMPLETO; Git sin cambios. Su último commit era el borrador B del segundo preinforme (D-067).
+
+Quedó por mirar: el informe seguía en elaboración cuando se leyó, así que no se revisó; falta ver si en sesiones siguientes las marcas ayudan o solo agregan ruido (lo que decide MK-162), y la entrada de corrección en una corrección real. Límite: lectura de un solo momento, sin ejecutar nada del proyecto.
 
 ## C-38 · Copias de tres proyectos · `/kit-recibir` y `/kit-revisar` con la regla de carpetas, sin intervención
 

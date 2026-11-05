@@ -21,6 +21,10 @@ from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone, tzinfo
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from registros_claude import aplicar_alias, carpetas_de_mudanzas, elegir_copias, leer_alias  # noqa: E402,F401
+
 UMBRAL_MINUTOS = 15
 
 
@@ -46,53 +50,6 @@ def leer_sesion(archivo: Path) -> tuple[str, list[datetime]]:
                     continue
     horas.sort()
     return carpeta, horas
-
-
-def elegir_copias(archivos: list[Path]) -> list[Path]:
-    """Una sola copia por sesión. La mudanza de carpetas copia el historial a la carpeta
-    nueva con el mismo nombre de archivo; contar ambas duplica horas y tokens. Entre
-    copias vale la más grande, porque una sesión seguida tras la mudanza solo crece en la nueva."""
-    elegidas: dict[str, Path] = {}
-    for archivo in archivos:
-        previa = elegidas.get(archivo.stem)
-        if previa is None or archivo.stat().st_size > previa.stat().st_size:
-            elegidas[archivo.stem] = archivo
-    return sorted(elegidas.values())
-
-
-def carpetas_de_mudanzas() -> list[Path]:
-    """Dónde deja el kit el registro de cada mudanza de carpetas."""
-    candidatas = [Path(os.environ["LOCALAPPDATA"]) / "KitUniversal" / "mudanzas"] if os.environ.get("LOCALAPPDATA") else []
-    candidatas.append(Path.home() / ".kit-universal" / "mudanzas")
-    return [c for c in candidatas if c.is_dir()]
-
-
-def leer_alias(carpetas: list[Path]) -> list[tuple[str, str]]:
-    """Pares (carpeta antigua, carpeta nueva) de las mudanzas completas cuyo original se borró.
-    Las sesiones anteriores guardan en `cwd` la ruta vieja; con el par se cuentan en la nueva."""
-    pares: list[tuple[str, str]] = []
-    for carpeta in carpetas:
-        for archivo in sorted(carpeta.glob("*/resultado.json")):
-            try:
-                dato = json.loads(archivo.read_text(encoding="utf-8"))
-            except (OSError, ValueError):
-                continue
-            if (isinstance(dato, dict) and dato.get("estado") == "COMPLETA" and dato.get("original_borrado") is True
-                    and isinstance(dato.get("antes"), str) and isinstance(dato.get("despues"), str)):
-                pares.append((dato["antes"], dato["despues"]))
-    return pares
-
-
-def aplicar_alias(carpeta: str, alias: list[tuple[str, str]]) -> str:
-    """Cambia el prefijo de una ruta antigua por el de la nueva; si no hay mudanza, la deja igual."""
-    normal = os.path.normcase(os.path.normpath(carpeta))
-    for antes, despues in alias:
-        prefijo = os.path.normcase(os.path.normpath(antes))
-        if normal == prefijo:
-            return despues
-        if normal.startswith(prefijo + os.sep):
-            return str(Path(despues) / os.path.normpath(carpeta)[len(os.path.normpath(antes)) + 1:])
-    return carpeta
 
 
 def tramos_activos(horas: list[datetime], umbral: timedelta) -> list[tuple[datetime, timedelta]]:

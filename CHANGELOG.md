@@ -8,6 +8,15 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+### Agregado
+
+- `sesion.py preparar-cierre` y `sesion.py cierre --consumo`: la marca y la vista de Git del comienzo del cierre, y la medición al final, en una llamada cada uno (RK-120, en prueba) ([MK-187](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- `ejecutar_resumido.py`: ejecuta un comando y devuelve su salida sin colores, progreso ni repeticiones, conservando íntegras las líneas de error y la salida completa en disco (RK-117) ([MK-187](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Cambiado
+
+- `tiempo_por_proyecto.py` y `consumo_por_proyecto.py` comparten `registros_claude.py` en vez de repetir las funciones sobre los registros de sesión (RK-122); el anexo de migración declara «referencia kit 3.18.0» (RK-121) ([MK-187](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ## [3.18.0] - 2026-11-05
 
 Por qué MENOR: Agrega a la memoria de los proyectos quién respalda un dato comprobado y una forma fija para dejar la corrección de un dato ya escrito (MK-185, RK-69); reúne además las herramientas y correcciones sin publicar (MK-176 a MK-184), ninguna de las cuales cambia una regla del núcleo

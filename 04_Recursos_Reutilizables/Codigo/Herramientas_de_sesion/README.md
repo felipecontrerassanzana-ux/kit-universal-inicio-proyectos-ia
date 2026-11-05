@@ -1,6 +1,6 @@
 # Herramientas de sesión
 
-Recurso opcional. Hace en código lo mecánico del cierre de una sesión y del mantenimiento de los registros, para que la IA no gaste tokens en ello y no se equivoque. Tiene `sesion.py` (con las órdenes `bitacora`, `ubicacion`, `retomar`, `cierre`, `estado`, `bloqueo` y `cobertura`), `leer_seccion.py` y `dividir_registro.py`; el [roadmap](../../../Mantenimiento/ROADMAP_KIT.md) (RK-68) anota las que siguen. El comando `/kit-cierre` la usa en su paso de bitácora.
+Recurso opcional. Hace en código lo mecánico del cierre de una sesión y del mantenimiento de los registros, para que la IA no gaste tokens en ello y no se equivoque. Tiene `sesion.py` (con las órdenes `bitacora`, `ubicacion`, `retomar`, `preparar-cierre`, `cierre`, `estado`, `bloqueo` y `cobertura`), `leer_seccion.py`, `dividir_registro.py` y `ejecutar_resumido.py`; el [roadmap](../../../Mantenimiento/ROADMAP_KIT.md) (RK-68) anota las que siguen. El comando `/kit-cierre` la usa en su paso de bitácora.
 
 Requiere Python 3.9 o posterior, sin dependencias externas. Funciona en Windows, macOS y Linux.
 
@@ -48,6 +48,20 @@ Un registro ilegible no se sobrescribe. Con `--registro ARCHIVO` se usa otro arc
 Ninguna de las tres comprende el contenido: la IA lee el resultado y decide.
 
 Las tres buscan la memoria persistente primero en la que nombra la línea de estado de `AGENTS.md` («Detalle en `ruta`»), después en `MEMORIA_PERSISTENTE.md` y, si no hay, en otro `MEMORIA_PERSISTENTE…md` que no sea una plantilla. Antes solo buscaban el nombre exacto, y en un proyecto con otro nombre decían que no había memoria.
+
+## `preparar-cierre` y `cierre --consumo`: el cierre en dos llamadas (RK-120)
+
+Un cierre gastaba respuestas en pasos que no piden juicio. Dos órdenes los agrupan; el commit, la redacción del estado y los controles de pendientes (`CIERRE_INTERRUMPIDO`, `CIERRE_PENDIENTE`, el aviso de lo que sale del estado) siguen siendo de la IA y de la persona.
+
+```text
+python sesion.py preparar-cierre [--proyecto RUTA] [--sin-cambios]
+python sesion.py cierre --consumo [--proyecto RUTA] [--sin-cambios]
+```
+
+- **`preparar-cierre`** pone la marca de cierre en curso (lo mismo que `cierre --iniciar`; con `--sin-cambios` no la pone) y muestra `git status -sb` y `git diff --stat`. Es lo primero que hace `/kit-cierre`. Solo escribe la marca, fuera del proyecto.
+- **`cierre --consumo`** verifica como siempre y, si el resultado es `CIERRE: COMPLETO`, agrega las líneas de `consumo_por_proyecto.py --actual` (contexto de la sesión, entrada procesada, total del proyecto). Si no se pueden medir, dice `CONSUMO: SIN_DATOS` y no hace fallar el cierre; si el cierre queda incompleto, no mide.
+
+Sin medir todavía cuánto ahorra: la cifra de la propuesta (de 4 a 2 respuestas por cierre) sale de una mediana de 25 cierres, no de uno con estas órdenes. El caso donde se midió está en el [roadmap](../../../Mantenimiento/ROADMAP_KIT.md) (RK-120).
 
 ## `cobertura`: lectura comprobada
 
@@ -129,6 +143,21 @@ python dividir_registro.py ARCHIVO.md --orden reciente-primero [--carpeta NOMBRE
 
 Límites: reconoce enlaces en línea (`[texto](ruta)`), no los de referencia ni HTML; el identificador de cada entrada sale de un código como `MK-123` o una fecha `2026-11-03` en su título, y si no lo hay usa su número de orden; la comprobación de lectura asegura que lo escrito es lo esperado, no que el índice esté bien redactado.
 
+## `ejecutar_resumido.py`: comandos con la salida sin ruido (RK-117)
+
+Ejecuta un comando y muestra su salida sin el ruido, para no gastar contexto en una salida de pruebas o de Git que casi nadie lee entera. Solo biblioteca estándar.
+
+```text
+python ejecutar_resumido.py [--tope N] [--guardar-en CARPETA] [--limite SEGUNDOS] -- COMANDO [ARGUMENTOS...]
+```
+
+- Quita colores y secuencias de escape, deja la última versión de una barra de progreso, junta líneas idénticas seguidas («línea  [x37]») y blancos repetidos.
+- Si lo que queda pasa de `--tope` líneas (120 por defecto), deja el principio, el final y **toda línea que parece un error** (`error`, `fail`, `traceback`, `exception`, `assert`…) con las dos que la siguen; lo demás se cuenta («[… N líneas omitidas …]»). Una línea de error no se recorta ni se pierde por mucha salida que haya.
+- Sale con el mismo código que el comando (127 si el programa no existe, 124 si pasó `--limite`) y no cambia el comando.
+- Guarda la salida completa, tal como salió, en `~/.kit-universal/salidas/` (fuera de los proyectos; quedan las últimas 30) y la última línea dice dónde: si falta algo de lo omitido, se abre ese archivo.
+
+No hay un gancho que lo ponga solo delante de cada comando: se usa a pedido, por ejemplo `python ejecutar_resumido.py -- python -m unittest discover`. Sin medir que las salidas de comandos pesen de verdad en el contexto de un proyecto (el roadmap lo decía antes de construirlo): se escribió por pedido de Felipe, no por una medición.
+
 ## Pruebas
 
 ```text
@@ -139,7 +168,8 @@ Las pruebas usan carpetas, repositorios y registros de sesión temporales, y se 
 
 - **`test_estado_proyecto.py` (33 ejecuciones).** La ubicación y su registro, la lectura para retomar (pausa, discrepancias, línea de estado con un valor que no es del kit, lista de lectura obligatoria), la verificación del cierre (completa, incompleta, sin cambios, bitácora en lista) y la marca de cierre (interrumpido, pendiente, ilegible, fuera del proyecto).
 - **`test_cobertura.py` (19).** Arma la lista desde el manifiesto y el orden de arranque, con enlaces, enlaces con espacios, cláusulas de consulta, búsquedas, la memoria sin apartado y la memoria con otro nombre. Reconoce lo leído con Read y por Bash, y descarta las búsquedas, las lecturas fallidas y lo leído antes del comando. También cubre `AGENTS.md` importado por `CLAUDE.md`, la falta de registro y la orden.
-- **`test_sesion.py` (14).** La bitácora: dónde se crea, agregar sin tocar lo anterior, saltos de línea, texto vacío, hora del reloj, una línea repetida que no se duplica y el formato de lista.
+- **`test_sesion.py` (18).** La bitácora: dónde se crea, agregar sin tocar lo anterior, saltos de línea, texto vacío, hora del reloj, una línea repetida que no se duplica y el formato de lista; y `preparar-cierre` (con y sin marca, fuera de Git) y la medición del cierre cuando falta la herramienta.
+- **`test_ejecutar_resumido.py` (11).** Colores, barras de progreso y repeticiones; que ninguna línea de error se pierda aunque la salida sea larga; el código de salida, el programa inexistente, la copia completa y las últimas 30 copias.
 - **`test_escribir_estado.py` (35 ejecuciones, porque una clase hereda las de otra).** Cómo se ubica la memoria; el estado con historia en archivo, en índice y tramo (también un índice numerado con tramos de nivel 3), en la misma memoria o sin historia previa; un estado repetido que no duplica la historia, el título que ya trae la fecha, los rechazos sin tocar nada y el bloqueo.
 - **`test_dividir_registro.py` (19)** y **`test_leer_seccion.py` (5),** sin cambios.
 
