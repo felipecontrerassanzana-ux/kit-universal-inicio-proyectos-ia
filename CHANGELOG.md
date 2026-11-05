@@ -10,6 +10,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Agregado
 
+- Caso C-43, primera adopción de la 3.19.0 en un proyecto con reglas y memoria propias, con su consumo medido, y RK-127 y RK-128 en el roadmap (MK-193) ([MK-193](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `verificar_proyecto.py` mira los bytes de los archivos (`bytes`): saltos de línea mezclados, `.ps1` sin BOM y `.cmd` con tildes o LF; `reconocer_proyecto.py --contenedor` saca el tablero de los proyectos de una carpeta. Cierra RK-84 y RK-96 ([MK-192](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - El flujo de GitHub corre ruff (errores reales de Python) y Dependabot mantiene al día las acciones del flujo ([MK-191](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - El flujo de GitHub corre PSScriptAnalyzer sobre todos los scripts de PowerShell con la configuración del kit ([MK-190](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).

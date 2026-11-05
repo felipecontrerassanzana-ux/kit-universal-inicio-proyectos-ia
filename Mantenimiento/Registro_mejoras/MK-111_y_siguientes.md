@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-193 — caso C-43: primera adopción de la 3.19.0 en un proyecto con reglas y memoria propias, con el consumo medido, y RK-127 y RK-128 en el roadmap · 2026-11-05 · RK-127
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Felipe preguntó si la adopción de un proyecto puede hacerse en parte por código y cuánto costaría; la adopción en ia-local-piloto, un proyecto con reglas, estado e historia propios, era la ocasión de medirlo, y no había dónde anotar la mejora ni sus datos. | Cada resultado de un comando sobre un proyecto real se anota como caso; cada mejora propuesta y no aplicada se anota en el roadmap, con su evidencia; no se agrega una regla sin un fallo observado (AGENTS). | Faltaban el caso de la adopción con el consumo medido antes y después del cierre, y las dos mejoras que salieron de él: hacer mecánica la parte repetitiva de `/kit-adoptar` (RK-127) y que las herramientas del kit hallen la memoria que nombra la línea de estado (RK-128). | C-43: adopción de la 3.19.0 en ia-local-piloto (caso b) con el verificador en 0 errores y la CI en verde; 69 respuestas y 19,2 M de entrada procesada en la sesión, 31 respuestas y 8,3 M en el tramo de `/kit-adoptar` y 4 respuestas en el cierre, con el contexto en 375k; casi nada fue mecánico. RK-127 (adopción en dos modos, diagnosticar y aplicar) con la condición de medir antes un caso (c), y RK-128 (memoria con otro nombre, una inconsistencia entre herramientas). Dos particularidades del proyecto, la historia sin `--historia` y la memoria que no se puede dividir, quedan en C-43 a la espera de un segundo caso. RK-120 suma una tercera muestra que no decide. | `Mantenimiento/CASOS_DE_TRASPASO.md` y `Mantenimiento/ROADMAP_KIT.md`. |
+
+Por pedido de Felipe, 2026-11-05. Comprobado: el verificador de proyecto sobre ia-local-piloto (0 errores y 7 avisos), la CI de su solicitud de revisión, el diff de la adopción, el registro de la sesión y `consumo_por_proyecto.py` antes y después del cierre; el comprobador de coherencia. Sin comprobar: que `CLAUDE.md` cargue en una sesión nueva del proyecto, si el aviso de RK-115 se inyectó con 375k, y cuánto de una adopción de un caso (c) es mecánico: se mide con Web Tecno, que declara la 3.3.2.
+
 ## MK-192 — El verificador de proyecto mira los bytes y el reconocedor saca el tablero de una carpeta de proyectos · 2026-11-05 · RK-96
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
