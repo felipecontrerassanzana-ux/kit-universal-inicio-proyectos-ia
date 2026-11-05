@@ -8,6 +8,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+### Agregado
+
+- El flujo de GitHub corre PSScriptAnalyzer sobre todos los scripts de PowerShell con la configuración del kit ([MK-190](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ### Cambiado
 
 - Casos C-41 y C-42 anotados y RK-120 con su segunda muestra, sin decidir; la 3.19.0 integrada en main ([MK-189](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
