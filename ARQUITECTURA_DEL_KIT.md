@@ -1,0 +1,181 @@
+# Arquitectura del Kit Universal de Inicio de Proyectos con IA
+
+Versión del kit 3.17.0 · 2026-11-05. Este documento explica cómo está construido el kit y por qué. Es para quien quiera entender qué implica adoptarlo: una persona de ingeniería que evalúa si confiar en él, quien lo mantiene, o quien lo quiere extender. No enseña a usarlo: para eso están el [README](README.md) y el [manual de usuario](MANUAL_USUARIO.md). Tampoco repite el inventario de archivos ni las cifras de cada versión, porque cambian con cada cambio; esas viven en el README y en el [CHANGELOG](CHANGELOG.md).
+
+Autoría: Felipe Contreras, con Claude.
+
+## 1. El problema que resuelve
+
+Una consulta suelta a una IA no muestra sus límites. Un proyecto que dura semanas, abarca muchos archivos o toca sistemas reales sí los muestra, y son tres:
+
+1. **Olvida entre conversaciones.** Una sesión nueva no sabe por qué se descartó una alternativa, confunde una idea explorada con un requisito aprobado y propone rehacer lo ya decidido.
+2. **No cumple de forma confiable lo que se le pide en un prompt.** «Lee todos los documentos», «no modifiques nada en pausa» o «anota la hora exacta» se cumplen a veces. Se observó que un modelo se queda con el resumen de una herramienta y no abre los documentos, inventa horas, ejecuta por su cuenta un script durante una revisión de solo lectura, o pasa por alto una restricción en un archivo largo.
+3. **Las conversaciones largas se encarecen sin que se note.** En las aplicaciones de agentes, cada mensaje vuelve a enviar todo el historial. Una sesión que se alarga acumula un consumo de entrada desproporcionado frente a varias sesiones cortas, y agota el límite de uso de una cuenta en pocos días. La reacción natural, no cerrar nunca la conversación para no perder el hilo, empeora el problema.
+
+El kit responde a los tres a la vez con una sola decisión de diseño: **el estado del proyecto vive en archivos bajo Git, no en el chat; y lo que se pueda comprobar con código no se le pide a la IA como obediencia.** La conversación pasa a ser desechable.
+
+## 2. Principio rector: quién hace qué
+
+La arquitectura reparte el trabajo en tres, y cada tarea va a quien la hace mejor:
+
+| Código local | La IA | La persona |
+|---|---|---|
+| Contar, medir, comparar huellas SHA-256, leer el reloj del sistema | Comprender el propósito del proyecto y cruzar fuentes | Fijar el objetivo, las prioridades y los límites |
+| Comprobar en el registro de la sesión que se abrieron de verdad los archivos obligatorios | Detectar contradicciones reales entre documentos | Aprobar, ajustar o descartar cada propuesta antes de escribir |
+| Rotar el estado vigente a la historia y avisar si un pendiente se perdió | Redactar el estado nuevo y los informes | Autorizar pausas, reactivaciones, entregas y cambios de rumbo |
+| Medir horas y tokens por proyecto; vigilar el tamaño de la conversación | Proponer mejoras conexas, numeradas | Decidir cuándo cerrar una sesión; intervenir sistemas externos, publicar o gastar |
+
+El código es determinista, no consume contexto y no alucina. La IA aporta juicio donde no hay una respuesta calculable. La autoridad sobre qué se decide y qué se hace con efectos fuera del proyecto es siempre de la persona. Una regla que depende solo de que el modelo la recuerde se considera débil; la defensa buena es la que falla en voz alta cuando el modelo no la cumple.
+
+## 3. Anatomía: las capas
+
+```text
+Comandos (lo que la persona escribe)     /kit-retomar  /kit-cierre  /kit-adoptar ...
+        │ cada uno es un procedimiento (Agent Skill) que llama a las herramientas
+        ▼
+Herramientas locales (Python y PowerShell, sin dependencias externas)
+        │ leen y escriben los archivos del proyecto; no dependen de la IA
+        ▼
+Archivos del proyecto bajo Git  ◄── la única fuente de verdad
+        reglas · memoria · decisiones · registros · entregables
+        ▲
+Reglas y método (núcleo, métodos transversales, módulos por tipo de proyecto)
+        │ qué debe cumplir un proyecto y cómo se razona en cada tipo de trabajo
+```
+
+- **Núcleo, métodos y módulos.** Texto que la IA lee. El núcleo es lo que usa todo proyecto: iniciar, recibir, retomar, pausar, el control de colaboración y decisiones. Los métodos son transversales (investigar, analizar fuentes, comparar alternativas, trazabilidad). Los módulos se eligen según el tipo de trabajo: documental, evaluación de productos, sitios web, procesos, instalación y mantenimiento recuperable, migración entre proveedores de IA.
+- **Comandos.** Diez procedimientos con el estándar de skills, que se instalan y se adaptan a tres aplicaciones: Claude Code, ChatGPT Codex y OpenCode. Una persona los invoca; la IA no los dispara sola.
+- **Herramientas.** Cumplen lo que el texto solo pide. Se describen en la sección 5.
+- **Instalador.** Una ventana de Windows que prepara el equipo (Git, Python, VS Code), detecta las aplicaciones, instala los comandos, crea los accesos, mantiene el kit y mueve carpetas de proyectos.
+
+La metodología no depende de Windows ni de una aplicación. El instalador y el núcleo recuperable sí son de Windows. Algunas herramientas de medición leen hoy los registros que guarda Claude Code (sección 8).
+
+## 4. El estado de un proyecto: modelo de datos
+
+Un proyecto gobernado por el kit mantiene unos pocos archivos con roles distintos. Esa separación es lo que permite retomar rápido sin perder historia.
+
+| Archivo | Rol | Se lee | Se escribe |
+|---|---|---|---|
+| Reglas del proyecto (`AGENTS.md`) | Cómo se trabaja aquí; lleva la **línea de estado** (ejecución, pausa) al inicio | Siempre, al abrir la sesión | Al cambiar una regla o el estado |
+| Memoria, apartado **Estado vigente** | Dónde está el proyecto hoy y qué sigue | Entero, en cada apertura | Se **reemplaza** en cada cierre; tiene un tope de unos 8 KB |
+| Historia de la memoria, decisiones, registro de cambios, bitácora | Qué pasó y por qué | Solo el tramo que hace falta | Solo se **agrega**: nunca se resume ni se recorta |
+| Plan o roadmap | Pendientes operativos | Al retomar | A medida que avanzan |
+| Entregables | El trabajo del proyecto | Según la tarea | Según la tarea |
+
+Tres propiedades sostienen el modelo:
+
+- **El estado vigente es corto a propósito** y distingue lo comprobado de lo que no. Lleva marcas explícitas: `[INFERIDO]`, `[INCOMPLETO]`, `[PREVISTO]` y `[vence AAAA-MM-DD]`. Al retomar, una herramienta las lista aparte para que la IA verifique lo dudoso o vencido antes de apoyarse en ello.
+- **La historia no se comprime.** Un resumen automático deforma las decisiones pasadas. Cuando un registro pasa de unos 200 KB, `dividir_registro.py` lo parte en un índice de una línea por entrada y tramos de unos 40 KB, sin cambiar una palabra, y comprueba en disco que todas las entradas estén antes de sustituir el archivo original.
+- **Git es requisito**, no una opción: da la historia exacta de cada cambio, permite revertir y es lo que hace desechable a la conversación.
+
+## 5. Los subsistemas
+
+### 5.1. Ciclo de una sesión
+
+```text
+ /clear → /kit-retomar → trabajo → /kit-cierre → /clear → ...
+   │          │                          │
+   │          │ lee estado + roadmap     │ reemplaza el estado vigente,
+   │          │ + casos; el código       │ archiva el anterior en la historia,
+   │          │ comprueba que la         │ anota la sesión, mide horas y tokens
+   │          │ lectura fue real         │
+   └── la continuidad sale de los archivos, no de la conversación
+```
+
+`sesion.py` reúne lo mecánico en cada extremo. Al retomar: ubicación del proyecto, lista de lectura obligatoria, estado vigente, marcas de lo no comprobado y estado de Git. Al cerrar: reemplazo del estado, archivo de lo anterior y registro de la sesión.
+
+Dos propiedades de seguridad del cierre:
+
+- **Cruce de pendientes.** Antes de reemplazar el estado, el código extrae los identificadores (decisiones, casos, mejoras) y las líneas marcadas como pendientes del estado anterior y los cruza con el nuevo y con el resto de los documentos. Si un pendiente desaparece sin quedar anotado en otro lugar, avisa antes de cerrar.
+- **Idempotencia y recuperación.** Ejecutar el cierre dos veces no duplica ni la historia ni la bitácora. Una marca fuera del repositorio permite detectar que una sesión anterior se cortó a mitad del cierre; la siguiente retoma lo informa antes que nada.
+
+### 5.2. Lectura comprobada y bloqueo en pausa
+
+- **Cobertura de lectura.** Un manifiesto declara qué documentos exige leer cada comando de entrada (retomar, iniciar, recibir, adoptar, revisar), sumando los que el propio proyecto nombra en su sección de arranque. Antes de informar, la IA ejecuta `sesion.py cobertura`, que inspecciona el registro interno de la sesión y comprueba que cada documento se haya abierto de verdad con la herramienta de lectura, en el modo exigido (entero, por sección, estado vigente). Una búsqueda por palabra no cuenta como lectura. El resultado es `COMPLETA`, `INCOMPLETA` (con lo que falta y desde qué línea) o `SIN_REGISTRO`.
+- **Pausa con candado técnico.** Pausar un proyecto registra el acta y cambia la línea de estado. Además, en Claude Code se puede colocar una regla de permisos que deniega cualquier edición. Retirarla para reactivar es un acto manual de la persona.
+
+### 5.3. Economía de contexto y medición
+
+- **Freno temprano.** Un gancho en cada mensaje mide cuántos tokens de contexto leyó la última respuesta. El diseño es que, por debajo de 150.000 tokens (configurable), no añada nada al chat; al cruzarlo, avisa que conviene cerrar con `/kit-cierre` y limpiar con `/clear`. Que por debajo del umbral no inyecte nada en uso real se dedujo del registro y de las pruebas; no se distinguió de que el gancho no corriera.
+- **Medición por proyecto.** `tiempo_por_proyecto.py` calcula las horas de trabajo activo (una pausa mayor de 15 minutos no cuenta) y `consumo_por_proyecto.py` los tokens por proyecto, sesión y comando. Ambos leen los registros de Claude Code, reconocen los registros de mudanza para no contar dos veces una conversación copiada y unen bajo la ubicación actual la historia de un proyecto que cambió de carpeta.
+- **No se recorta la lectura inicial.** Se probó y recortarla perdía contexto con un ahorro marginal. Lo que el kit ataca es el alargamiento de las sesiones.
+
+### 5.4. Reconocimiento y verificación en solo lectura
+
+Antes de que la IA explore un proyecto existente, el código hace dos pasadas, sin escribir nada:
+
+- **Reconocimiento.** Comprueba primero que la carpeta abierta sea un solo proyecto, y se detiene si es el kit o una carpeta que agrupa varios. Luego entrega una radiografía de pocos kilobytes: peso por carpeta, estado de Git, archivos del kit presentes, versión adoptada, esquema de encabezados de los documentos grandes y copias o huérfanos probables.
+- **Verificador en nueve frentes.** Existencia y tamaño del archivo de reglas y su línea de estado; marcadores de ruta sin resolver; estado vigente y registros dentro de sus topes; datos con vigencia vencida; documentos de la raíz con una versión distinta de la de la memoria; registros históricos; secretos en texto; carpetas de credenciales sin ignorar en Git; y enlaces relativos rotos.
+
+### 5.5. Mudanza transaccional de carpetas
+
+Mover un proyecto, o una carpeta con muchos, cambia rutas absolutas y enlaces relativos dentro de los archivos. El motor de mudanza no renombra a ciegas:
+
+1. **Comprobar.** Calcula el manifiesto del origen (tamaño, fechas, atributos, huella SHA-256 por archivo) y prevé los restos de la ruta antigua que habría; si alguno bloquea, lo dice antes de copiar.
+2. **Copiar** el árbol sin seguir enlaces simbólicos ni uniones de dependencias.
+3. **Verificar** con código independiente que la copia es idéntica byte por byte.
+4. **Reescribir** las rutas absolutas en los proyectos movidos y en sus vecinos, recalcular los enlaces relativos de Markdown y HTML que cruzan la frontera de lo movido, y actualizar los archivos del escritorio y la configuración de la aplicación, con respaldo previo.
+5. **Barrer** los restos. Si queda una sola referencia a la ruta antigua sin resolver, la mudanza queda `INCOMPLETA` y se bloquea el borrado del original.
+
+Después de una mudanza, el instalador permite revisar y reparar las rutas que hayan quedado. Cada mudanza deja un registro en el equipo, fuera del repositorio.
+
+### 5.6. Banco de pruebas
+
+Para probar los comandos sin tocar un proyecto real, el banco clona un proyecto en una carpeta temporal, reproduce sus cambios sin guardar y sus archivos borrados, quita el remoto de Git y las carpetas de credenciales, y lanza una sesión autónoma de IA. Al terminar, verifica por código la cobertura de lectura y reabre la misma sesión con las herramientas desactivadas para hacerle un cuestionario de control sobre lo que leyó. Una prueba sobre copias no equivale a un uso real, y el kit las distingue al informar.
+
+### 5.7. Redacción para personas
+
+Muchos proyectos terminan en documentos que lee una gerencia o un cliente. El kit separa el estilo denso que lee la IA de la prosa que lee una persona: un método de narrativa con criterios editoriales, un revisor automático (`revision_redaccion.py`) que marca repeticiones y oraciones sobrecargadas, una plantilla de informe ejecutivo con variantes (cierre, avance, decisión) y un generador de PDF sin dependencias.
+
+## 6. Qué garantiza y qué no
+
+Este es el contrato real del kit. Conviene leerlo antes de depender de él.
+
+| Garantiza | No garantiza |
+|---|---|
+| Que lo exigido para retomar se abrió de verdad (en Claude Code), o que se informa lo que faltó | Que la IA **entienda** bien lo que leyó: eso se comprueba con preguntas de control, no con el código |
+| Que cerrar no pierde un pendiente anotado ni duplica registros | Que el contenido del nuevo estado vigente sea acertado: lo redacta la IA y lo revisa la persona |
+| Que una mudanza no borra el original si queda una referencia a la ruta antigua | Que no queden referencias en binarios o en formatos que el barrido no lee; esas se avisan y se corrigen a mano |
+| Que un proyecto pausado no se edita en Claude Code mientras esté el candado | Lo mismo en otras aplicaciones, que no tienen ese mecanismo |
+| Que nada de lo decidido se resume ni se recorta | Que los modelos pequeños sigan el procedimiento completo: los comandos de entrada piden el nivel más capaz |
+
+## 7. Cómo evoluciona: gobernanza por fallos observados
+
+La regla de evolución del repositorio es estricta: **no se agrega una regla sin un fallo observado que la justifique.** Cada defensa de este documento nació de algo que falló en trabajo real o en una prueba controlada. Estos son los tipos de fallo que dejaron una pieza permanente:
+
+| Fallo observado | Por qué no bastaba el enfoque anterior | Defensa que quedó |
+|---|---|---|
+| Un modelo de nivel intermedio recibió un proyecto y dejó archivos sin abrir, y afirmó una contradicción inexistente | Seguía los pasos, pero sin capacidad para el cruce de fuentes | Nivel de modelo recomendado por tarea: el más capaz para iniciar, recibir, adoptar y revisar |
+| Un borrado en un sitio web comprometido arrastró contenido ajeno al usuario borrado | Se pidió confirmación, pero no se mostró qué más se perdería | Vista previa obligatoria por tipo de contenido y secuencias seguras de respaldo y actualización |
+| Se abrió la carpeta que agrupa varios proyectos y la IA propuso inicializar uno solo que los absorbiera | Nada comprobaba qué carpeta era | Comprobación automática al inicio del reconocimiento |
+| Una retoma leyó solo el resumen de la herramienta y propuso sin abrir el roadmap | La instrucción de leer no se podía verificar | Manifiesto de lecturas y verificador de cobertura |
+| Una mudanza real dejó enlaces relativos rotos en un proyecto vecino, y la copia se bloqueaba si el origen estaba abierto | Se reescribían rutas absolutas pero no relativas; el control de uso mezclaba copiar y borrar | Recálculo de enlaces relativos, barrido de restos que frena el borrado, y controles de uso separados |
+| Una retoma ejecutó por su cuenta un verificador del proyecto durante una lectura | El texto decía «solo lectura» pero nada lo hacía cumplir | Regla explícita de proponer y no ejecutar, comprobada en pruebas posteriores |
+
+Una segunda IA que audite el repositorio no se acepta a ciegas: cada hallazgo se contrasta con el código y con la documentación oficial vigente de la herramienta, se adoptan los defectos confirmados y se descarta con números lo demás.
+
+**Cómo se versiona.** La versión del kit cambia cuando cambia una regla del núcleo, no por cada herramienta o documento. Las reglas completas están en [CONTRIBUTING](CONTRIBUTING.md). Este documento describe el diseño, así que su contenido se edita cuando cambia el diseño, no con cada herramienta. Su cabecera lleva «Versión del kit X»: el comprobador de coherencia la cruza con el CHANGELOG y la herramienta que publica versiones la actualiza sola. Esa actualización es mecánica y no prueba que el contenido siga vigente: releerlo al publicar una versión que toca el núcleo es parte de cerrarla.
+
+## 8. Alcance y límites
+
+**Dominio.** El kit no es un marco solo para programadores. Gobierna de la misma manera todo proyecto cuya información deba sobrevivir y crecer con rigor: investigación y documentación con separación entre hecho verificado, declaración del responsable e inferencia; evaluación de productos y compras con alternativas comparadas sobre una base equivalente; sitios y procesos; instalación, mantenimiento y respuesta a incidentes, con diagnóstico previo, puntos recuperables y credenciales fuera del repositorio y del chat.
+
+**Límites actuales.** El [README](README.md) lleva la lista vigente de lo probado y lo no probado; aquí quedan los que son de diseño:
+
+- **Asimetría entre aplicaciones.** Los diez comandos se instalan en las tres aplicaciones, pero la medición de horas y tokens, el aviso por gancho y la cobertura comprobada por código leen hoy los registros de Claude Code. En OpenCode y en ChatGPT Codex la lectura se declara a mano. Está en investigación qué registro guarda cada una.
+- **Uso real frente a pruebas.** Recibir, adoptar, revisar, retomar, redactar y cerrar tienen rodaje real, casi todo en Claude Code. Otros flujos se validaron en sesiones autónomas sobre copias y esperan su primer recorrido en un encargo real.
+- **Adopción gradual.** Una versión nueva del kit nunca se impone a un proyecto en marcha: la adopta la persona cuando decide, con `/kit-adoptar`. Los proyectos pueden seguir en versiones anteriores.
+- **Plataforma.** El instalador y el núcleo recuperable son de Windows. Las herramientas en Python no dependen del sistema.
+
+**Respaldo de pruebas.** Más de quinientas pruebas de Python y doce suites de PowerShell, estas validadas en Windows PowerShell 5.1 y en PowerShell 7. El comprobador de coherencia y las pruebas de Python se ejecutan en Windows y Linux, con GitHub Actions, en cada solicitud de revisión; no se integra con el flujo en rojo.
+
+## 9. Por qué este diseño y no otro
+
+Las alternativas habituales resuelven una parte y pierden otra:
+
+- **Bases vectoriales de memoria** trocean los documentos y pierden la visión de conjunto; el kit prefiere un estado corto que se lee entero y una historia que no se trocea.
+- **Resúmenes automáticos de la conversación** deforman las decisiones pasadas; el kit solo agrega y nunca resume lo ya decidido.
+- **Especificaciones pensadas para generar código** gobiernan la primera pasada y dejan de gobernar después; el cierre obligatorio del kit busca que el estado siga al trabajo, aunque esto no se ha probado con otras personas.
+- **Más instrucciones en el prompt** no escalan: el núcleo creció hasta exigir leer cientos de kilobytes de reglas, con un mismo bloque repetido en varios archivos, hasta que se separó lo que el código puede hacer de lo que solo la IA puede.
+
+Lo que el kit consolidó es un camino propio: **fidelidad documental, desconfianza verificada por código e independencia del proveedor.** Como la inteligencia del proyecto está en archivos abiertos bajo Git, la conversación es desechable y la aplicación de IA, intercambiable, sin que el proyecto pierda memoria ni rigor.

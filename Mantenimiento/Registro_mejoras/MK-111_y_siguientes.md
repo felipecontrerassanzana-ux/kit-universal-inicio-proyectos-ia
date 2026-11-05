@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-179 — Documento de arquitectura del kit para quien lo evalúa, mantiene o extiende · 2026-11-05
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El kit explicaba cómo se usa (README, manual) pero no cómo está construido ni qué garantiza y qué no; una persona de ingeniería que lo evaluara tenía que deducirlo de decenas de archivos. Felipe y Claude formularon un borrador (versión 3.16.0) con cifras que ya no coincidían con el repositorio (24 scripts, 173 unidades, 35 casos) y un horizonte que ya estaba hecho. | El README es la presentación y debe leerse bien por sí solo; los casos de aprendizaje no se exponen en lo que se comparte (DK-030); la documentación vigente no repite datos que viven en otro lado. | No había un documento de diseño estable. El borrador mezclaba lo que casi no cambia (por qué, capas, garantías) con lo que caduca en días (cifras, casos, estado). | ARQUITECTURA_DEL_KIT.md en la raíz: problema, principio rector, capas, modelo de datos, subsistemas, tabla de qué garantiza y qué no, gobernanza por fallos sin nombres de proyecto, límites de diseño y por qué este diseño. Sin cifras de inventario. Cabecera «Versión del kit X», que el comprobador cruza y publicar actualiza. Enlazado desde el README y CONTRIBUTING y ofrecido en la pestaña Guías del instalador; la prueba de guías pasa de nueve a diez. Las cifras se contrastaron con el repositorio: siete pestañas, 150k, 200 KB, 15 minutos y nueve frentes coinciden; 24 scripts, 12 pasos y 6 módulos del borrador no (hay unos 28, 15 y 7), por lo que no se citan. | ARQUITECTURA_DEL_KIT.md; README.md; CONTRIBUTING.md; 04_Recursos_Reutilizables/Codigo/Instalador_del_kit/modulos/documentos.ps1 y pruebas/probar-guias.ps1 |
+
+Comprobado: comprobar_kit.py en 0 problemas; probar-guias.ps1 en 8 de 8 en pwsh y en powershell.exe (con el documento nuevo dibujado por el visor); PSScriptAnalyzer en 0 hallazgos en los dos scripts tocados. No revisado: que lo lea una persona de ingeniería ajena al kit. La frase sobre el silencio del gancho bajo 150k conserva la cautela de la memoria (inferido). Sin cambio de versión: no cambia una regla del núcleo.
+
 ## MK-178 — Revisar y reparar las rutas de una mudanza desde el instalador (RK-112) y copias de prueba de proyectos sin Git, con /kit-recibir observado en uno (RK-107, C-36) · 2026-11-05 · RK-112
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
