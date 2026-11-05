@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-183 — La cobertura exige los documentos de una carpeta que la lista de lectura del inicio cita · 2026-11-05 · RK-124
 - MK-182 — La cobertura reconoce el encabezado «Instrucción inicial» del inicio de un proyecto · 2026-11-05 · RK-124
 - MK-181 — Diagramas centrados en el README y la arquitectura, y el visor del instalador ignora las etiquetas de centrado · 2026-11-05
 - MK-180 — Los diagramas de la arquitectura del kit, en SVG claro y oscuro como los del README · 2026-11-05

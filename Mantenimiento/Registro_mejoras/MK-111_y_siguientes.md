@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-183 — La cobertura exige los documentos de una carpeta que la lista de lectura del inicio cita · 2026-11-05 · RK-124
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| En C-36, la cobertura de una recepción exigió 7 documentos de los más de 40 que el inicio del proyecto manda leer, porque los enumera por carpeta («los tres documentos de `docs/00-gobierno/`»). Medido en 15 proyectos reales, solo ese tenía el patrón sin cubrir. | La cobertura debe exigir lo que la lista de lectura del proyecto manda leer, aunque cite una carpeta y no cada archivo. | Una lista de lectura por carpeta quedaba reducida al manifiesto, y la comprobación decía COMPLETA sin que la sesión abriera esos documentos. | `cobertura.py` exige entero cada `.md` que hay directamente en una carpeta citada en un elemento de lista (numerado o con viñeta) del orden de arranque, con tope de 15 documentos por carpeta; un párrafo descriptivo no cuenta. Prueba nueva, que falla con el código anterior (140 pruebas en verde). Sobre las copias: la recepción del proyecto de C-36 pasó de 7 a 32 documentos exigidos y la sesión los abrió; los otros 14 proyectos no cambian. | `04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/cobertura.py`, `pruebas/test_cobertura.py` |
+
+Sin cambio de versión: es una herramienta. No cubre la prosa sin carpeta («los diez documentos especializados»). RK-124 y RK-107 se cierran por decisión de Felipe con pruebas en copias (C-38).
+
 ## MK-182 — La cobertura reconoce el encabezado «Instrucción inicial» del inicio de un proyecto · 2026-11-05 · RK-124
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

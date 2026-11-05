@@ -4,6 +4,8 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-107 | Cerrada por Felipe el 2026-11-05 con pruebas en copias (C-35, C-36, C-37 y C-38: cinco proyectos, las IA ejecutan la comprobación antes de informar); no hubo un uso real |
+| RK-124 | Hecho en MK-183 (el encabezado «Instrucción inicial» en MK-182) y probado en tres copias (C-38). Queda sin cubrir la prosa sin carpeta, como «los diez documentos especializados» |
 | RK-112 | Hecho en MK-178: botones «Revisar rutas de la última mudanza» y «Reparar rutas…» en la pestaña «Mover carpeta» |
 | RK-111 | Hecho en MK-177: el barrido descarta textos sin enlaces y la comprobación muestra el avance |
 | RK-110 | Hecho en MK-177: `ubicacion` y `retomar` auditan en solo lectura un proyecto movido |

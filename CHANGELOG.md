@@ -24,6 +24,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Corregido
 
+- La cobertura de lectura exige los documentos de una carpeta que la lista de lectura del inicio cita (MK-183, RK-124) ([MK-183](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - La cobertura de lectura reconoce el encabezado «Instrucción inicial» del inicio de un proyecto y exige su lista numerada (MK-182, RK-124 en parte) ([MK-182](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ## [3.17.0] - 2026-11-04
