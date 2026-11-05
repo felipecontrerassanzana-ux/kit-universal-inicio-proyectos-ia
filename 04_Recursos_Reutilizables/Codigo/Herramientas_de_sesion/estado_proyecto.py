@@ -366,7 +366,7 @@ def informe_retomar(carpeta: Path, archivo_registro: Path, hoy: date, marcas: Pa
     try:
         ubicacion = informe_ubicacion(carpeta, archivo_registro, False, hoy)
     except ErrorDeUso as error:
-        ubicacion = [f"UBICACION: ERROR", f"nota: {error}"]
+        ubicacion = ["UBICACION: ERROR", f"nota: {error}"]
     salida += ["## Ubicación", ""] + [f"- {l}" for l in ubicacion] + [""]
 
     marca = leer_marca(raiz, marcas)

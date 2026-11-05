@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-191 — ruff en el flujo de GitHub y Dependabot para las acciones · 2026-11-05
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El kit tiene unos 59 archivos de Python y el flujo de GitHub solo corría `unittest`: nada detectaba imports sin usar, f-strings sin variables ni nombres sin definir. Además las versiones de las acciones del flujo (`checkout`, `setup-python`) se actualizaban a mano o no se actualizaban. | AGENTS.md, «Cómo se cambia el kit»: pruebas automáticas para Python y, antes de integrar, el comprobador; DK-040: el flujo de GitHub repite lo que se manda correr. No exigía análisis estático de Python. | Mismo hueco que MK-190 en PowerShell, esta vez en Python. Medido el 2026-11-05 con ruff 0.17.4: con los valores por defecto de esa versión salen 149 hallazgos, casi todos de estilo; con `F` y `E9` salen 14, todos triviales (12 imports sin usar y 2 f-strings sin variables). B023 (8 avisos) y B905 (9) se descartaron: los B023 eran funciones locales usadas en la misma vuelta del bucle, sin error. El formato reescribiría 59 archivos y no se activó. | `ruff.toml` en la raíz con `select = [F, E9]`; un paso nuevo del flujo instala ruff 0.17.4 y corre `ruff check`; se corrigieron los 14 hallazgos (solo se quitaron imports sin usar y dos `f` sobrantes). `.github/dependabot.yml` actualiza las acciones una vez por semana, agrupadas en una sola solicitud de revisión. | `ruff.toml`; `.github/dependabot.yml`; `.github/workflows/comprobar.yml`; 12 archivos de Python con imports sin usar |
+
+Origen: pregunta de Felipe sobre qué más podría mejorar el trabajo; aprobó ruff y Dependabot. Verificado en local: ruff sin hallazgos con `ruff.toml`; las 10 carpetas de pruebas de Python en verde (506 pruebas) tras quitar los imports; comprobador en 0 problemas. Documentación de Dependabot consultada el 2026-11-05: claves `version`, `package-ecosystem`, `directory` y `schedule.interval`; `directory: /` para Actions; `groups` agrupa las actualizaciones en una sola solicitud. No confirmó si Dependabot exige un plan de pago en repositorios privados, y este lo es: se ve cuando abra su primera solicitud de revisión. Sin verificar: el paso de ruff en los ejecutores de GitHub, que decide la solicitud de revisión. ruff se instaló solo en un entorno virtual de la carpeta temporal de la sesión, que se borra.
+
 ## MK-190 — El analizador estático de PowerShell entra al flujo de GitHub · 2026-11-05 · RK-126
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

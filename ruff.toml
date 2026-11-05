@@ -1,0 +1,7 @@
+# Análisis estático de Python del kit, con ruff (versión fijada en .github/workflows/comprobar.yml).
+# Solo errores reales: F (pyflakes: imports sin usar, nombres sin definir, f-strings sin variables) y
+# E9 (errores de sintaxis). A propósito no se activan el formato (reformatearía los archivos y ensuciaría el historial),
+# ni las reglas de estilo ni B023: medido el 2026-11-05, sus 8 avisos eran funciones locales usadas en la misma
+# vuelta del bucle, sin error. Uso: ruff check
+[lint]
+select = ["F", "E9"]

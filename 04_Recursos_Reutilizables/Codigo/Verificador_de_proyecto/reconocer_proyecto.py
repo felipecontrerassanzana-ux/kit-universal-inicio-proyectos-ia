@@ -19,7 +19,6 @@ en el proyecto. Sale con 0, o con 2 si la ruta no es una carpeta o la salida cae
 from __future__ import annotations
 
 import argparse
-import os
 import re
 import subprocess
 import sys

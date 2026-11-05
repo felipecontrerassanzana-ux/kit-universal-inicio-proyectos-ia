@@ -10,6 +10,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Agregado
 
+- El flujo de GitHub corre ruff (errores reales de Python) y Dependabot mantiene al día las acciones del flujo ([MK-191](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - El flujo de GitHub corre PSScriptAnalyzer sobre todos los scripts de PowerShell con la configuración del kit ([MK-190](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ### Cambiado
