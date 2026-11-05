@@ -10,7 +10,7 @@ Para que eso funcione, el kit reúne los métodos y las plantillas que indican q
 
 **Versión metodológica: 3.17.0 · 2026-11-04 · Repositorio privado, de uso no comercial ([licencia](LICENSE)).**
 
-[Cómo funciona](#cómo-funciona) · [Qué cambia](#qué-cambia-en-tu-forma-de-trabajar) · [Para quién es](#para-quién-es-y-qué-necesitas) · [Cómo empezar](#cómo-empezar) · [Los comandos](#los-comandos) · [Cómo se opera](#cómo-se-opera) · [Qué incluye](#qué-incluye) · [Estado y límites](#estado-y-límites) · [Manual de usuario](MANUAL_USUARIO.md)
+[Cómo funciona](#cómo-funciona) · [Qué cambia](#qué-cambia-en-tu-forma-de-trabajar) · [Para quién es](#para-quién-es-y-qué-necesitas) · [Cómo empezar](#cómo-empezar) · [Los comandos](#los-comandos) · [Cómo se opera](#cómo-se-opera) · [Qué incluye](#qué-incluye) · [Estado y límites](#estado-y-límites) · [Manual de usuario](MANUAL_USUARIO.md) · [Arquitectura](ARQUITECTURA_DEL_KIT.md)
 
 ## Cómo funciona
 
@@ -47,6 +47,8 @@ Visto desde el trabajo diario, ese ciclo cambia varias cosas concretas:
 Este modo de trabajar rinde cuando un proyecto dura más de una conversación: un informe para una gerencia, la evaluación de qué solución comprar, un sitio web que hay que rehacer, un proceso que conviene entender o un sistema que hay que intervenir. No hace falta usar todo el kit; cada proyecto toma solo las partes que necesita.
 
 Lo que sí hace falta son tres cosas en tu computador. La primera es una aplicación de IA que lea y escriba archivos, como Claude Code, ChatGPT Codex u OpenCode, porque la IA trabaja sobre la carpeta del proyecto; un chat que solo funciona en el navegador no sirve, ya que no puede guardar nada en tus documentos. La segunda es Git, que lleva el historial de cada proyecto y del propio kit. La tercera es Python, que usan los comandos y las herramientas del kit. En Windows, el instalador revisa las tres y ofrece instalar lo que falte, salvo OpenCode, para el que indica cómo instalarlo a mano.
+
+Si evalúas el kit desde la ingeniería, empieza por la [arquitectura](ARQUITECTURA_DEL_KIT.md): cómo está construido, qué garantiza y qué no.
 
 El kit ordena el trabajo, pero no garantiza resultados comerciales ni técnicos, ni evita por sí solo que se pierda información: eso depende de aplicar los métodos y de validar lo que se produce.
 
