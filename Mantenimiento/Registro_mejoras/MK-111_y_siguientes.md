@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-180 — Los diagramas de la arquitectura del kit, en SVG claro y oscuro como los del README · 2026-11-05
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| ARQUITECTURA_DEL_KIT.md traía tres diagramas de flujo dibujados con texto, distintos de los SVG del README. | Los diagramas que ve una persona se generan desde generar_diagramas.py, en dos temas, con la paleta de GitHub y un texto alternativo completo (el visor del instalador muestra ese texto). | El generador solo cubría los tres diagramas del README; el documento nuevo quedó con bloques de texto. | Tres diagramas nuevos en generar_diagramas.py (capas del kit, qué hace el código y qué la IA en una sesión, mudanza verificada), seis SVG y su inclusión en ARQUITECTURA_DEL_KIT.md con picture. Los SVG del README no cambian. | 04_Recursos_Reutilizables/Imagenes/generar_diagramas.py y seis SVG nuevos; ARQUITECTURA_DEL_KIT.md |
+
+Comprobado: los seis SVG son XML válido y se renderizaron con Chrome sin cabeceras, en claro y oscuro (se vieron tres, y las dos versiones de uno tras corregirlo); comprobar_kit.py en 0 problemas; probar-guias.ps1 8/8 en pwsh y powershell.exe. No comprobado: cómo los dibuja GitHub, que se ve al abrir el documento allí; el visor del instalador los muestra como «[imagen: …]» con el texto alternativo, según RK-52.
+
 ## MK-179 — Documento de arquitectura del kit para quien lo evalúa, mantiene o extiende · 2026-11-05
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 284" width="912" height="284" role="img" aria-labelledby="titulo desc">
+  <title id="titulo">Mudanza verificada de carpetas</title>
+  <desc id="desc">Una mudanza tiene cinco pasos. Comprobar: calcula el manifiesto del origen, prevé los restos de la ruta antigua y dice NO si alguno bloquea. Copiar: sin seguir enlaces simbólicos ni uniones de dependencias. Verificar: con código independiente, la copia es idéntica byte por byte. Reescribir: rutas absolutas, enlaces relativos, archivos del escritorio y configuración de la aplicación, con respaldo. Barrer: busca restos de la ruta antigua en todo lo movido y en los vecinos. Si no queda ninguno, la mudanza queda completa y se puede borrar el original; si queda uno, queda incompleta y se bloquea el borrado.</desc>
+  <defs>
+    <marker id="gris" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6e7681"/>
+    </marker>
+    <marker id="acento" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4493f8"/>
+    </marker>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="911" height="283" rx="16" fill="#161b22" stroke="#30363d"/>
+
+  <g transform="translate(16,16)" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="12" y="14" font-size="11.5" font-weight="700" fill="#9198a1" letter-spacing="0.8">MUDANZA VERIFICADA</text>
+
+    <!-- 1 Comprobar -->
+    <rect x="0" y="28" width="156" height="120" rx="12" fill="#0d1117" stroke="#6e7681" stroke-width="1.4"/>
+    <text x="78" y="54" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">1 · Comprobar</text>
+    <g font-size="12" fill="#9198a1">
+      <text x="14" y="80">• manifiesto del origen</text>
+      <text x="14" y="97">• prevé los restos de</text>
+      <text x="22" y="112">la ruta antigua</text>
+      <text x="14" y="130">• dice NO si bloquea</text>
+    </g>
+    <line x1="156" y1="88" x2="179" y2="88" stroke="#6e7681" stroke-width="1.8" marker-end="url(#gris)"/>
+
+    <!-- 2 Copiar -->
+    <rect x="181" y="28" width="156" height="120" rx="12" fill="#0d1117" stroke="#6e7681" stroke-width="1.4"/>
+    <text x="259" y="54" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">2 · Copiar</text>
+    <g font-size="12" fill="#9198a1">
+      <text x="195" y="80">• sin seguir enlaces</text>
+      <text x="203" y="96">simbólicos</text>
+      <text x="195" y="114">• sin uniones de</text>
+      <text x="203" y="130">dependencias</text>
+    </g>
+    <line x1="337" y1="88" x2="360" y2="88" stroke="#6e7681" stroke-width="1.8" marker-end="url(#gris)"/>
+
+    <!-- 3 Verificar -->
+    <rect x="362" y="28" width="156" height="120" rx="12" fill="#0d1117" stroke="#6e7681" stroke-width="1.4"/>
+    <text x="440" y="54" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">3 · Verificar</text>
+    <g font-size="12" fill="#9198a1">
+      <text x="376" y="80">• código independiente</text>
+      <text x="376" y="97">• copia idéntica, byte</text>
+      <text x="384" y="112">por byte</text>
+      <text x="376" y="130">• huella SHA-256</text>
+    </g>
+    <line x1="518" y1="88" x2="541" y2="88" stroke="#6e7681" stroke-width="1.8" marker-end="url(#gris)"/>
+
+    <!-- 4 Reescribir -->
+    <rect x="543" y="28" width="156" height="120" rx="12" fill="#0d1117" stroke="#6e7681" stroke-width="1.4"/>
+    <text x="621" y="54" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">4 · Reescribir</text>
+    <g font-size="12" fill="#9198a1">
+      <text x="557" y="80">• rutas absolutas</text>
+      <text x="557" y="97">• enlaces relativos</text>
+      <text x="557" y="114">• escritorio y aplicación,</text>
+      <text x="565" y="130">con respaldo</text>
+    </g>
+    <line x1="699" y1="88" x2="722" y2="88" stroke="#6e7681" stroke-width="1.8" marker-end="url(#gris)"/>
+
+    <!-- 5 Barrer -->
+    <rect x="724" y="28" width="156" height="120" rx="12" fill="#0c2d6b" stroke="#4493f8" stroke-width="2"/>
+    <text x="802" y="54" font-size="14.5" font-weight="700" fill="#cae8ff" text-anchor="middle">5 · Barrer</text>
+    <g font-size="12" fill="#79c0ff">
+      <text x="738" y="80">• busca restos de la</text>
+      <text x="746" y="96">ruta antigua</text>
+      <text x="738" y="114">• en lo movido y en</text>
+      <text x="746" y="130">los vecinos</text>
+    </g>
+
+    <!-- Resultado -->
+    <path d="M770,148 V172 H640 V196" fill="none" stroke="#4493f8" stroke-width="1.8" marker-end="url(#acento)"/>
+    <text x="705" y="166" font-size="11" fill="#58a6ff" text-anchor="middle">ningún resto</text>
+    <line x1="810" y1="148" x2="810" y2="196" stroke="#6e7681" stroke-width="1.8" marker-end="url(#gris)"/>
+    <text x="820" y="176" font-size="11" fill="#9198a1">algún resto</text>
+
+    <rect x="560" y="198" width="160" height="64" rx="12" fill="#0c2d6b" stroke="#4493f8" stroke-width="2"/>
+    <text x="640" y="222" font-size="14" font-weight="700" fill="#cae8ff" text-anchor="middle">Completa</text>
+    <text x="640" y="239" font-size="12" fill="#79c0ff" text-anchor="middle">se puede borrar</text>
+    <text x="640" y="254" font-size="12" fill="#79c0ff" text-anchor="middle">el original</text>
+
+    <rect x="740" y="198" width="140" height="64" rx="12" fill="#0d1117" stroke="#6e7681" stroke-width="1.4" stroke-dasharray="6 5"/>
+    <text x="810" y="222" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="middle">Incompleta</text>
+    <text x="810" y="239" font-size="12" fill="#9198a1" text-anchor="middle">se bloquea</text>
+    <text x="810" y="254" font-size="12" fill="#9198a1" text-anchor="middle">el borrado</text>
+
+    <text x="0" y="232" font-size="11.5" font-style="italic" fill="#9198a1">el original solo se borra si la mudanza quedó completa</text>
+  </g>
+</svg>

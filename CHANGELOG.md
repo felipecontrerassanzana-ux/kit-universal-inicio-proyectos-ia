@@ -10,6 +10,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Agregado
 
+- Tres diagramas en SVG claro y oscuro para `ARQUITECTURA_DEL_KIT.md`, generados por `generar_diagramas.py` ([MK-180](Mantenimiento/REGISTRO_MEJORAS_KIT.md)) ([MK-180](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `ARQUITECTURA_DEL_KIT.md`: cómo está construido el kit, qué garantiza y qué no, y por qué; también en la pestaña Guías del instalador ([MK-179](Mantenimiento/REGISTRO_MEJORAS_KIT.md)) ([MK-179](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - El banco de pruebas copia a propósito proyectos sin Git con `--sin-git` (RK-107) ([MK-178](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - La pestaña «Mover carpeta» del instalador revisa y repara las rutas de la última mudanza (RK-112) ([MK-178](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
