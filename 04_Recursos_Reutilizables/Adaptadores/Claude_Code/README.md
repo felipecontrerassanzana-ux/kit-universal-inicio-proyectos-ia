@@ -19,6 +19,16 @@ Para instalarlos, en Windows: `Instalador del kit.cmd`, en la carpeta del kit. E
 - Cubre las herramientas de edición de Claude Code y las redirecciones de comandos que reconoce. No impide que un script escriba por su cuenta ni afecta a otras aplicaciones.
 - Para una revisión excepcional autorizada durante la pausa, el responsable retira la regla, se hace el ajuste y se vuelve a colocar.
 
+## Aviso de conversación larga
+
+[aviso_conversacion.py](aviso_conversacion.py) es un gancho `UserPromptSubmit`: Claude Code lo ejecuta cada vez que envías un mensaje. Mide el contexto de la última respuesta en el registro de la sesión y, desde 150k tokens, agrega una línea que dice que conviene `/kit-cierre` y después `/clear`. Bajo el umbral no escribe nada, así que no suma ni un token. Solo avisa: cerrar y limpiar lo haces tú. Una conversación larga gasta el límite de uso porque cada mensaje vuelve a leer todo lo anterior ([AHORRO_DE_CONTEXTO.md](../AHORRO_DE_CONTEXTO.md)).
+
+- Se activa copiando el bloque de [aviso.settings.json](aviso.settings.json) a `~/.claude/settings.json` (a la lista `UserPromptSubmit` de `hooks`, si ya hay una) y cambiando `RUTA_DEL_KIT` por la carpeta del kit. Claude Code recarga el archivo solo; si no, se reinicia la sesión. Se desactiva quitando el bloque.
+- El umbral se cambia con la variable de entorno `KIT_AVISO_CONTEXTO_MIL` (en miles de tokens).
+- Solo lee el final del registro; no escribe nada. Si algo falla (registro ausente o ilegible), termina en silencio.
+- Mide el contexto de la respuesta anterior, no el del mensaje que acabas de enviar. Según la documentación de los ganchos, el registro se escribe de forma asíncrona y puede ir un poco atrasado.
+- Documentación consultada el 2026-11-04: [ganchos](https://code.claude.com/docs/en/hooks). No está confirmado que el gancho se dispare con comandos de barra como `/clear`.
+
 ## Delegaciones y modos de permisos
 
 Una delegación registrada en el proyecto, aunque sea amplia, es una decisión del responsable; no cambia el modo de permisos de Claude Code. Son dos cosas distintas y hay que atender las dos.

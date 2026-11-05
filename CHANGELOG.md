@@ -8,6 +8,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+### Agregado
+
+- Gancho `UserPromptSubmit` que avisa cuando una conversación de Claude Code pasa de 150k tokens de contexto y no escribe nada antes (`aviso_conversacion.py`, con ejemplo de configuración y pruebas) ([MK-171](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ## [3.16.0] - 2026-11-04
 
 Por qué MENOR: El tope del estado vigente de la memoria sube de unos 4 KB a unos 8 KB y el reemplazo avisa de lo que sale sin lugar en otro documento (MK-169, DK-046), cambio de una regla del núcleo; con él salen la mudanza que recalcula los enlaces relativos y no se da por completa con restos de la ruta antigua (MK-168).
