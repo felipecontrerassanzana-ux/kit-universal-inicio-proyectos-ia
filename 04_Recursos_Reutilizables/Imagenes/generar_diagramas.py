@@ -1,4 +1,4 @@
-"""Genera los diagramas de operación del README, cada uno en dos versiones, para tema claro y oscuro.
+"""Genera los diagramas del README y de la arquitectura del kit, cada uno en dos versiones, para tema claro y oscuro.
 
 Las dos versiones de cada diagrama salen de la misma plantilla, así que no se desalinean:
 un cambio de texto o de posición se hace aquí y se vuelven a generar. Los colores son los
@@ -236,7 +236,227 @@ $marcadores
 </svg>
 """
 
-DIAGRAMAS = {"ciclo_de_sesiones": CICLO, "sesion_por_dentro": SESION, "estados_del_proyecto": ESTADOS}
+CAPAS = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 400" width="912" height="400" role="img" aria-labelledby="titulo desc">
+  <title id="titulo">Las capas del kit</title>
+  <desc id="desc">De arriba abajo: la persona escribe un comando y decide. Los comandos del kit, diez procedimientos instalados para Claude Code, ChatGPT Codex y OpenCode, llaman a las herramientas locales, escritas en Python y PowerShell sin dependencias externas. Las herramientas leen y escriben los archivos del proyecto bajo Git, que son la única fuente de verdad: reglas, memoria, decisiones, registros y entregables. A un lado, las reglas y el método, que son texto que lee la IA: el núcleo común, los métodos transversales y los módulos por tipo de proyecto.</desc>
+$marcadores
+
+  <rect x="0.5" y="0.5" width="911" height="399" rx="16" fill="$fondo" stroke="$borde_fondo"/>
+
+  <g transform="translate(16,16)" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="12" y="14" font-size="11.5" font-weight="700" fill="$rotulo" letter-spacing="0.8">CAPAS DEL KIT</text>
+
+    <!-- Persona -->
+    <rect x="0" y="28" width="560" height="52" rx="12" fill="$caja" stroke="$borde_paso" stroke-width="1.4"/>
+    <text x="280" y="52" font-size="15" font-weight="600" fill="$texto" text-anchor="middle">Persona</text>
+    <text x="280" y="70" font-size="12" fill="$texto_suave" text-anchor="middle">escribe el comando, aprueba y decide</text>
+    <line x1="280" y1="80" x2="280" y2="98" stroke="$flecha" stroke-width="1.8" marker-end="url(#gris)"/>
+
+    <!-- Comandos -->
+    <rect x="0" y="100" width="560" height="72" rx="12" fill="$caja" stroke="$borde_paso" stroke-width="1.4"/>
+    <text x="280" y="126" font-size="15" font-weight="600" fill="$texto" text-anchor="middle">Comandos del kit</text>
+    <text x="280" y="145" font-size="12" fill="$texto_suave" text-anchor="middle">diez procedimientos que la persona invoca, instalados para</text>
+    <text x="280" y="161" font-size="12" fill="$texto_suave" text-anchor="middle">Claude Code, ChatGPT Codex y OpenCode</text>
+    <line x1="280" y1="172" x2="280" y2="190" stroke="$flecha" stroke-width="1.8" marker-end="url(#gris)"/>
+    <text x="292" y="185" font-size="11" fill="$texto_suave">llaman a</text>
+
+    <!-- Herramientas -->
+    <rect x="0" y="192" width="560" height="72" rx="12" fill="$caja" stroke="$borde_paso" stroke-width="1.4"/>
+    <text x="280" y="218" font-size="15" font-weight="600" fill="$texto" text-anchor="middle">Herramientas locales</text>
+    <text x="280" y="237" font-size="12" fill="$texto_suave" text-anchor="middle">Python y PowerShell, sin dependencias externas:</text>
+    <text x="280" y="253" font-size="12" fill="$texto_suave" text-anchor="middle">lo mecánico se resuelve aquí, no en el modelo</text>
+    <line x1="280" y1="264" x2="280" y2="282" stroke="$acento" stroke-width="1.8" marker-end="url(#acento)"/>
+    <text x="292" y="277" font-size="11" fill="$acento_texto">leen y escriben</text>
+
+    <!-- Archivos -->
+    <rect x="0" y="284" width="560" height="84" rx="12" fill="$carpeta" stroke="$acento" stroke-width="2"/>
+    <path d="M136,296 h13 l5,6 h20 v22 h-38 z" fill="$acento"/>
+    <text x="300" y="312" font-size="15.5" font-weight="700" fill="$carpeta_titulo" text-anchor="middle">Archivos del proyecto bajo Git</text>
+    <text x="280" y="341" font-size="12.5" fill="$carpeta_texto" text-anchor="middle">reglas · memoria · decisiones · registros · entregables</text>
+    <text x="280" y="357" font-size="11.5" font-style="italic" fill="$carpeta_texto" text-anchor="middle">la única fuente de verdad; la conversación es desechable</text>
+
+    <!-- Reglas y método -->
+    <line x1="600" y1="136" x2="562" y2="136" stroke="$flecha" stroke-width="1.8" marker-end="url(#gris)"/>
+    <rect x="602" y="100" width="278" height="164" rx="12" fill="$caja" stroke="$borde_paso" stroke-width="1.4"/>
+    <text x="741" y="126" font-size="15" font-weight="600" fill="$texto" text-anchor="middle">Reglas y método</text>
+    <text x="741" y="145" font-size="12" fill="$texto_suave" text-anchor="middle">texto que lee la IA</text>
+    <g font-size="12.5" fill="$texto">
+      <text x="622" y="180">• núcleo común del proyecto</text>
+      <text x="622" y="204">• métodos transversales</text>
+      <text x="622" y="228">• módulos por tipo de trabajo</text>
+    </g>
+  </g>
+</svg>
+"""
+
+SESION_CODIGO = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 372" width="912" height="372" role="img" aria-labelledby="titulo desc">
+  <title id="titulo">Qué hace el código y qué hace la IA en una sesión</title>
+  <desc id="desc">En cada tramo de una sesión, el código local hace lo mecánico y la IA el juicio. Al retomar, con /kit-retomar, el código reúne el estado y revisa Git, lista la lectura obligatoria y comprueba que cada documento se abrió de verdad; la IA lee entero lo que decide el rumbo, contrasta, informa y propone cómo seguir. Al trabajar, el código mide horas y tokens por proyecto y avisa si la conversación pasa de 150 mil tokens; la persona pide, la IA propone, la persona aprueba y la IA ejecuta y comprueba. Al cerrar, con /kit-cierre, el código cruza los pendientes del estado anterior con el nuevo, archiva sin duplicar la historia y detecta un cierre interrumpido; la IA redacta el nuevo estado vigente, registra decisiones y bitácora, y la persona autoriza el commit. La sesión siguiente empieza en una conversación nueva y retoma desde los archivos.</desc>
+$marcadores
+
+  <rect x="0.5" y="0.5" width="911" height="371" rx="16" fill="$fondo" stroke="$borde_fondo"/>
+
+  <g transform="translate(16,16)" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="12" y="14" font-size="11.5" font-weight="700" fill="$rotulo" letter-spacing="0.8">QUÉ HACE CADA UNO EN UNA SESIÓN</text>
+
+    <!-- Retomar -->
+    <rect x="0" y="28" width="262" height="268" rx="12" fill="$caja" stroke="$borde_paso" stroke-width="1.4"/>
+    <text x="131" y="56" font-size="15" font-weight="600" fill="$texto" text-anchor="middle">Retomar</text>
+    <text x="131" y="76" font-size="12" fill="$texto_suave" text-anchor="middle" font-family="Consolas, Menlo, monospace">/kit-retomar</text>
+    <rect x="14" y="90" width="234" height="104" rx="10" fill="$carpeta" stroke="$acento" stroke-width="1.4"/>
+    <text x="28" y="108" font-size="11" font-weight="700" fill="$acento_texto" letter-spacing="0.8">EL CÓDIGO</text>
+    <g font-size="12" fill="$carpeta_titulo">
+      <text x="28" y="128">• reúne el estado y revisa Git</text>
+      <text x="28" y="146">• lista la lectura obligatoria</text>
+      <text x="28" y="164">• comprueba que se abrió de</text>
+      <text x="38" y="180">verdad cada documento</text>
+    </g>
+    <rect x="14" y="204" width="234" height="80" rx="10" fill="$fondo" stroke="$borde_caja" stroke-width="1.2"/>
+    <text x="28" y="222" font-size="11" font-weight="700" fill="$rotulo" letter-spacing="0.8">LA IA</text>
+    <g font-size="12" fill="$texto">
+      <text x="28" y="242">• lee entero lo que decide el rumbo</text>
+      <text x="28" y="260">• contrasta y señala discrepancias</text>
+      <text x="28" y="278">• informa y propone cómo seguir</text>
+    </g>
+
+    <line x1="262" y1="162" x2="307" y2="162" stroke="$flecha" stroke-width="1.8" marker-end="url(#gris)"/>
+
+    <!-- Trabajar -->
+    <rect x="309" y="28" width="262" height="268" rx="12" fill="$caja" stroke="$borde_paso" stroke-width="1.4"/>
+    <text x="440" y="56" font-size="15" font-weight="600" fill="$texto" text-anchor="middle">Trabajar</text>
+    <text x="440" y="76" font-size="12" fill="$texto_suave" text-anchor="middle">por cada parte del trabajo</text>
+    <rect x="323" y="90" width="234" height="104" rx="10" fill="$carpeta" stroke="$acento" stroke-width="1.4"/>
+    <text x="337" y="108" font-size="11" font-weight="700" fill="$acento_texto" letter-spacing="0.8">EL CÓDIGO</text>
+    <g font-size="12" fill="$carpeta_titulo">
+      <text x="337" y="128">• mide horas y tokens por</text>
+      <text x="347" y="144">proyecto, sesión y comando</text>
+      <text x="337" y="164">• avisa si la conversación</text>
+      <text x="347" y="180">pasa de 150k tokens</text>
+    </g>
+    <rect x="323" y="204" width="234" height="80" rx="10" fill="$fondo" stroke="$borde_caja" stroke-width="1.2"/>
+    <text x="337" y="222" font-size="11" font-weight="700" fill="$rotulo" letter-spacing="0.8">LA IA Y TÚ</text>
+    <g font-size="12" fill="$texto">
+      <text x="337" y="242">• tú pides, la IA propone</text>
+      <text x="337" y="260">• tú apruebas</text>
+      <text x="337" y="278">• la IA ejecuta y comprueba</text>
+    </g>
+
+    <line x1="571" y1="162" x2="616" y2="162" stroke="$flecha" stroke-width="1.8" marker-end="url(#gris)"/>
+
+    <!-- Cerrar -->
+    <rect x="618" y="28" width="262" height="268" rx="12" fill="$caja" stroke="$borde_paso" stroke-width="1.4"/>
+    <text x="749" y="56" font-size="15" font-weight="600" fill="$texto" text-anchor="middle">Cerrar</text>
+    <text x="749" y="76" font-size="12" fill="$texto_suave" text-anchor="middle" font-family="Consolas, Menlo, monospace">/kit-cierre</text>
+    <rect x="632" y="90" width="234" height="104" rx="10" fill="$carpeta" stroke="$acento" stroke-width="1.4"/>
+    <text x="646" y="108" font-size="11" font-weight="700" fill="$acento_texto" letter-spacing="0.8">EL CÓDIGO</text>
+    <g font-size="12" fill="$carpeta_titulo">
+      <text x="646" y="128">• cruza los pendientes del</text>
+      <text x="656" y="144">estado anterior con el nuevo</text>
+      <text x="646" y="162">• archiva sin duplicar la historia</text>
+      <text x="646" y="180">• detecta un cierre interrumpido</text>
+    </g>
+    <rect x="632" y="204" width="234" height="80" rx="10" fill="$fondo" stroke="$borde_caja" stroke-width="1.2"/>
+    <text x="646" y="222" font-size="11" font-weight="700" fill="$rotulo" letter-spacing="0.8">LA IA Y TÚ</text>
+    <g font-size="12" fill="$texto">
+      <text x="646" y="242">• la IA redacta el nuevo estado</text>
+      <text x="646" y="260">• registra decisiones y bitácora</text>
+      <text x="646" y="278">• tú autorizas el commit</text>
+    </g>
+
+    <!-- A la sesión siguiente -->
+    <path d="M749,296 V322 H131 V300" fill="none" stroke="$flecha" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#gris)"/>
+    <text x="440" y="340" font-size="11.5" fill="$texto_suave" text-anchor="middle">la sesión siguiente empieza en una conversación nueva y retoma desde los archivos</text>
+  </g>
+</svg>
+"""
+
+MUDANZA = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 284" width="912" height="284" role="img" aria-labelledby="titulo desc">
+  <title id="titulo">Mudanza verificada de carpetas</title>
+  <desc id="desc">Una mudanza tiene cinco pasos. Comprobar: calcula el manifiesto del origen, prevé los restos de la ruta antigua y dice NO si alguno bloquea. Copiar: sin seguir enlaces simbólicos ni uniones de dependencias. Verificar: con código independiente, la copia es idéntica byte por byte. Reescribir: rutas absolutas, enlaces relativos, archivos del escritorio y configuración de la aplicación, con respaldo. Barrer: busca restos de la ruta antigua en todo lo movido y en los vecinos. Si no queda ninguno, la mudanza queda completa y se puede borrar el original; si queda uno, queda incompleta y se bloquea el borrado.</desc>
+$marcadores
+
+  <rect x="0.5" y="0.5" width="911" height="283" rx="16" fill="$fondo" stroke="$borde_fondo"/>
+
+  <g transform="translate(16,16)" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="12" y="14" font-size="11.5" font-weight="700" fill="$rotulo" letter-spacing="0.8">MUDANZA VERIFICADA</text>
+
+    <!-- 1 Comprobar -->
+    <rect x="0" y="28" width="156" height="120" rx="12" fill="$caja" stroke="$borde_paso" stroke-width="1.4"/>
+    <text x="78" y="54" font-size="14.5" font-weight="600" fill="$texto" text-anchor="middle">1 · Comprobar</text>
+    <g font-size="12" fill="$texto_suave">
+      <text x="14" y="80">• manifiesto del origen</text>
+      <text x="14" y="97">• prevé los restos de</text>
+      <text x="22" y="112">la ruta antigua</text>
+      <text x="14" y="130">• dice NO si bloquea</text>
+    </g>
+    <line x1="156" y1="88" x2="179" y2="88" stroke="$flecha" stroke-width="1.8" marker-end="url(#gris)"/>
+
+    <!-- 2 Copiar -->
+    <rect x="181" y="28" width="156" height="120" rx="12" fill="$caja" stroke="$borde_paso" stroke-width="1.4"/>
+    <text x="259" y="54" font-size="14.5" font-weight="600" fill="$texto" text-anchor="middle">2 · Copiar</text>
+    <g font-size="12" fill="$texto_suave">
+      <text x="195" y="80">• sin seguir enlaces</text>
+      <text x="203" y="96">simbólicos</text>
+      <text x="195" y="114">• sin uniones de</text>
+      <text x="203" y="130">dependencias</text>
+    </g>
+    <line x1="337" y1="88" x2="360" y2="88" stroke="$flecha" stroke-width="1.8" marker-end="url(#gris)"/>
+
+    <!-- 3 Verificar -->
+    <rect x="362" y="28" width="156" height="120" rx="12" fill="$caja" stroke="$borde_paso" stroke-width="1.4"/>
+    <text x="440" y="54" font-size="14.5" font-weight="600" fill="$texto" text-anchor="middle">3 · Verificar</text>
+    <g font-size="12" fill="$texto_suave">
+      <text x="376" y="80">• código independiente</text>
+      <text x="376" y="97">• copia idéntica, byte</text>
+      <text x="384" y="112">por byte</text>
+      <text x="376" y="130">• huella SHA-256</text>
+    </g>
+    <line x1="518" y1="88" x2="541" y2="88" stroke="$flecha" stroke-width="1.8" marker-end="url(#gris)"/>
+
+    <!-- 4 Reescribir -->
+    <rect x="543" y="28" width="156" height="120" rx="12" fill="$caja" stroke="$borde_paso" stroke-width="1.4"/>
+    <text x="621" y="54" font-size="14.5" font-weight="600" fill="$texto" text-anchor="middle">4 · Reescribir</text>
+    <g font-size="12" fill="$texto_suave">
+      <text x="557" y="80">• rutas absolutas</text>
+      <text x="557" y="97">• enlaces relativos</text>
+      <text x="557" y="114">• escritorio y aplicación,</text>
+      <text x="565" y="130">con respaldo</text>
+    </g>
+    <line x1="699" y1="88" x2="722" y2="88" stroke="$flecha" stroke-width="1.8" marker-end="url(#gris)"/>
+
+    <!-- 5 Barrer -->
+    <rect x="724" y="28" width="156" height="120" rx="12" fill="$carpeta" stroke="$acento" stroke-width="2"/>
+    <text x="802" y="54" font-size="14.5" font-weight="700" fill="$carpeta_titulo" text-anchor="middle">5 · Barrer</text>
+    <g font-size="12" fill="$carpeta_texto">
+      <text x="738" y="80">• busca restos de la</text>
+      <text x="746" y="96">ruta antigua</text>
+      <text x="738" y="114">• en lo movido y en</text>
+      <text x="746" y="130">los vecinos</text>
+    </g>
+
+    <!-- Resultado -->
+    <path d="M770,148 V172 H640 V196" fill="none" stroke="$acento" stroke-width="1.8" marker-end="url(#acento)"/>
+    <text x="705" y="166" font-size="11" fill="$acento_texto" text-anchor="middle">ningún resto</text>
+    <line x1="810" y1="148" x2="810" y2="196" stroke="$flecha" stroke-width="1.8" marker-end="url(#gris)"/>
+    <text x="820" y="176" font-size="11" fill="$texto_suave">algún resto</text>
+
+    <rect x="560" y="198" width="160" height="64" rx="12" fill="$carpeta" stroke="$acento" stroke-width="2"/>
+    <text x="640" y="222" font-size="14" font-weight="700" fill="$carpeta_titulo" text-anchor="middle">Completa</text>
+    <text x="640" y="239" font-size="12" fill="$carpeta_texto" text-anchor="middle">se puede borrar</text>
+    <text x="640" y="254" font-size="12" fill="$carpeta_texto" text-anchor="middle">el original</text>
+
+    <rect x="740" y="198" width="140" height="64" rx="12" fill="$caja" stroke="$borde_paso" stroke-width="1.4" stroke-dasharray="6 5"/>
+    <text x="810" y="222" font-size="14" font-weight="600" fill="$texto" text-anchor="middle">Incompleta</text>
+    <text x="810" y="239" font-size="12" fill="$texto_suave" text-anchor="middle">se bloquea</text>
+    <text x="810" y="254" font-size="12" fill="$texto_suave" text-anchor="middle">el borrado</text>
+
+    <text x="0" y="232" font-size="11.5" font-style="italic" fill="$texto_suave">el original solo se borra si la mudanza quedó completa</text>
+  </g>
+</svg>
+"""
+
+DIAGRAMAS = {"ciclo_de_sesiones": CICLO, "sesion_por_dentro": SESION, "estados_del_proyecto": ESTADOS,
+             "capas_del_kit": CAPAS, "sesion_codigo_e_ia": SESION_CODIGO, "mudanza_verificada": MUDANZA}
 
 
 def main():

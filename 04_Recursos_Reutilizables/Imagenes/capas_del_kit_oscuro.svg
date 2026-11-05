@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 400" width="912" height="400" role="img" aria-labelledby="titulo desc">
+  <title id="titulo">Las capas del kit</title>
+  <desc id="desc">De arriba abajo: la persona escribe un comando y decide. Los comandos del kit, diez procedimientos instalados para Claude Code, ChatGPT Codex y OpenCode, llaman a las herramientas locales, escritas en Python y PowerShell sin dependencias externas. Las herramientas leen y escriben los archivos del proyecto bajo Git, que son la única fuente de verdad: reglas, memoria, decisiones, registros y entregables. A un lado, las reglas y el método, que son texto que lee la IA: el núcleo común, los métodos transversales y los módulos por tipo de proyecto.</desc>
+  <defs>
+    <marker id="gris" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6e7681"/>
+    </marker>
+    <marker id="acento" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4493f8"/>
+    </marker>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="911" height="399" rx="16" fill="#161b22" stroke="#30363d"/>
+
+  <g transform="translate(16,16)" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="12" y="14" font-size="11.5" font-weight="700" fill="#9198a1" letter-spacing="0.8">CAPAS DEL KIT</text>
+
+    <!-- Persona -->
+    <rect x="0" y="28" width="560" height="52" rx="12" fill="#0d1117" stroke="#6e7681" stroke-width="1.4"/>
+    <text x="280" y="52" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="middle">Persona</text>
+    <text x="280" y="70" font-size="12" fill="#9198a1" text-anchor="middle">escribe el comando, aprueba y decide</text>
+    <line x1="280" y1="80" x2="280" y2="98" stroke="#6e7681" stroke-width="1.8" marker-end="url(#gris)"/>
+
+    <!-- Comandos -->
+    <rect x="0" y="100" width="560" height="72" rx="12" fill="#0d1117" stroke="#6e7681" stroke-width="1.4"/>
+    <text x="280" y="126" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="middle">Comandos del kit</text>
+    <text x="280" y="145" font-size="12" fill="#9198a1" text-anchor="middle">diez procedimientos que la persona invoca, instalados para</text>
+    <text x="280" y="161" font-size="12" fill="#9198a1" text-anchor="middle">Claude Code, ChatGPT Codex y OpenCode</text>
+    <line x1="280" y1="172" x2="280" y2="190" stroke="#6e7681" stroke-width="1.8" marker-end="url(#gris)"/>
+    <text x="292" y="185" font-size="11" fill="#9198a1">llaman a</text>
+
+    <!-- Herramientas -->
+    <rect x="0" y="192" width="560" height="72" rx="12" fill="#0d1117" stroke="#6e7681" stroke-width="1.4"/>
+    <text x="280" y="218" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="middle">Herramientas locales</text>
+    <text x="280" y="237" font-size="12" fill="#9198a1" text-anchor="middle">Python y PowerShell, sin dependencias externas:</text>
+    <text x="280" y="253" font-size="12" fill="#9198a1" text-anchor="middle">lo mecánico se resuelve aquí, no en el modelo</text>
+    <line x1="280" y1="264" x2="280" y2="282" stroke="#4493f8" stroke-width="1.8" marker-end="url(#acento)"/>
+    <text x="292" y="277" font-size="11" fill="#58a6ff">leen y escriben</text>
+
+    <!-- Archivos -->
+    <rect x="0" y="284" width="560" height="84" rx="12" fill="#0c2d6b" stroke="#4493f8" stroke-width="2"/>
+    <path d="M136,296 h13 l5,6 h20 v22 h-38 z" fill="#4493f8"/>
+    <text x="300" y="312" font-size="15.5" font-weight="700" fill="#cae8ff" text-anchor="middle">Archivos del proyecto bajo Git</text>
+    <text x="280" y="341" font-size="12.5" fill="#79c0ff" text-anchor="middle">reglas · memoria · decisiones · registros · entregables</text>
+    <text x="280" y="357" font-size="11.5" font-style="italic" fill="#79c0ff" text-anchor="middle">la única fuente de verdad; la conversación es desechable</text>
+
+    <!-- Reglas y método -->
+    <line x1="600" y1="136" x2="562" y2="136" stroke="#6e7681" stroke-width="1.8" marker-end="url(#gris)"/>
+    <rect x="602" y="100" width="278" height="164" rx="12" fill="#0d1117" stroke="#6e7681" stroke-width="1.4"/>
+    <text x="741" y="126" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="middle">Reglas y método</text>
+    <text x="741" y="145" font-size="12" fill="#9198a1" text-anchor="middle">texto que lee la IA</text>
+    <g font-size="12.5" fill="#e6edf3">
+      <text x="622" y="180">• núcleo común del proyecto</text>
+      <text x="622" y="204">• métodos transversales</text>
+      <text x="622" y="228">• módulos por tipo de trabajo</text>
+    </g>
+  </g>
+</svg>
