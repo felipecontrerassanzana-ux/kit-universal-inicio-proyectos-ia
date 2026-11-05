@@ -54,7 +54,7 @@ if (-not (Test-Path -LiteralPath (Join-Path $KitRaiz "$($script:CarpetaMoverKit)
 $Python = Obtener-RutaPython -Indicada $Python
 if (-not $Python) { Write-Host "ERROR: no hay un Python 3.9 o posterior que responda. Instálelo con el paso 02."; Terminar-Paso 1 "falta Python" }
 
-if ($RevisarRegistro) { Write-Host ("{0} de la mudanza registrada en {1}." -f $(if ($Aplicar) { "Reparación de las rutas" } else { "Revisión de las rutas" }), $RevisarRegistro) }
+if ($RevisarRegistro) { Write-Host ("{0} de la mudanza registrada en {1}." -f $(if ($Aplicar) { "Reparación de las rutas" } else { "Revisión de las rutas" }), $RevisarRegistro); Write-Host "Recorre todos los archivos de los proyectos: con una carpeta grande tarda unos dos minutos y el resultado aparece de una vez al terminar. Espere." }
 elseif ($BorrarOriginal) { Write-Host ("{0} del original de la mudanza registrada en {1}." -f $(if ($Aplicar) { "Borrado" } else { "Comprobación previa al borrado" }), $BorrarOriginal) }
 else { Write-Host ("{0}: de {1} a {2}{3}." -f $(if ($Aplicar) { "Mudanza" } else { "Comprobación" }), $Desde, $Hasta, $(if ($Solo) { ", solo: " + ($Solo -replace "\|", ", ") } else { "" })) }
 $elegidos = @($Solo -split "\|" | Where-Object { $_ })
