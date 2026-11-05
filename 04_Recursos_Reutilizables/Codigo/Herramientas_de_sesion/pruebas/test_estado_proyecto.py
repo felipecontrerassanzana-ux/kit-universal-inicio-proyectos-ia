@@ -166,6 +166,16 @@ class PruebasRetomar(Base):
         self.assertIn("FECHA MAL ESCRITA («pronto»)", texto)
         self.assertNotIn("Línea sin marcas", texto.split("## Marcas de lo no comprobado")[1].split("## Git")[0])
 
+    def test_quien_verifico_un_dato_no_es_un_pendiente(self) -> None:
+        extra = ("- Contrato firmado [verificó: persona]\n"
+                 "- La API acepta lotes [verificó: IA] [INFERIDO]\n- Cifra de ventas [verificó: IA]\n")
+        self.proyecto_con_git(memoria(extra=extra))
+        texto = "\n".join(ep.informe_retomar(self.proyecto, self.registro, HOY))
+        seccion = texto.split("## Marcas de lo no comprobado")[1].split("## Git")[0]
+        self.assertIn("- INFERIDO: La API acepta lotes", seccion)
+        self.assertNotIn("Contrato firmado", seccion)
+        self.assertNotIn("Cifra de ventas", seccion)
+
     def test_sin_marcas_no_agrega_la_seccion(self) -> None:
         self.proyecto_con_git()
         texto = "\n".join(ep.informe_retomar(self.proyecto, self.registro, HOY))

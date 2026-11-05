@@ -340,18 +340,25 @@ function Ejecutar-MoverCarpeta {
     # Como con instalar.py: la herramienta escribe en UTF-8 y PowerShell 5.1 lee con la página de códigos de la consola.
     $codificacionAnterior = $null
     try { $codificacionAnterior = [Console]::OutputEncoding; [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch { $codificacionAnterior = $null }
-    $lineas = @()
     $codigo = 1
     $interprete = $Python
     Push-Location -LiteralPath $temporal
     try {
-        $lineas = @(Usar-StderrTolerante { & $interprete @argumentos 2>&1 | ForEach-Object { "{0}" -f $_ } })
+        # Cada línea sale al instante y no al final, para que la ventana muestre en qué proyecto va la revisión de rutas. Se escribe con la
+        # codificación original (como antes, quien lee el paso espera esa) y se vuelve a UTF-8 para leer la línea siguiente.
+        Usar-StderrTolerante {
+            & $interprete @argumentos 2>&1 | ForEach-Object {
+                $texto = "{0}" -f $_
+                if ($codificacionAnterior) { try { [Console]::OutputEncoding = $codificacionAnterior } catch { $null = $_ } }
+                Write-Host $texto
+                try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch { $null = $_ }
+            }
+        }
         $codigo = $LASTEXITCODE
     } finally {
         Pop-Location
         if ($codificacionAnterior) { try { [Console]::OutputEncoding = $codificacionAnterior } catch { $null = $_ } }
         Remove-Item -LiteralPath $temporal -Recurse -Force -ErrorAction SilentlyContinue
     }
-    foreach ($linea in $lineas) { Write-Host $linea }
     return $codigo
 }

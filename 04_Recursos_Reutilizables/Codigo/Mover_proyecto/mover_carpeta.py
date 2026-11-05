@@ -620,11 +620,13 @@ def ejecutar(antes: str, despues: str, aplicar: bool, forzar: bool, vecinos: boo
     return informe, 1 if fallos else 0
 
 
-def revisar_restos(carpeta_registro: Path, aplicar: bool, home: Path, forzar: bool = False) -> tuple[list[str], int]:
+def revisar_restos(carpeta_registro: Path, aplicar: bool, home: Path, forzar: bool = False,
+                   avance: Callable[[str], None] | None = None) -> tuple[list[str], int]:
     """Revisa (y con `aplicar` repara) las rutas de una mudanza ya hecha, a partir del `resultado.json` de su registro (RK-112).
 
     Es el barrido de `restos_de_ruta.py` aplicado a lo que dice el registro: qué se movió y adónde. Sin `aplicar` no escribe nada. Un proyecto con cambios sin guardar en Git no se repara salvo con `forzar`, y tras una mudanza lo
     están los que ella misma reescribió.
+    `avance`, si se da, recibe una línea por proyecto («Revisando 3 de 28: nombre…») mientras barre, para que quien espera vea que sigue.
     Termina con 0 aunque queden restos (lo dice la última línea); 2 si el registro no sirve."""
     import restos_de_ruta
     archivo = carpeta_registro / "resultado.json"
@@ -650,7 +652,9 @@ def revisar_restos(carpeta_registro: Path, aplicar: bool, home: Path, forzar: bo
         respaldo = home / ".kit-universal" / "respaldos" / datetime.now().strftime("%Y%m%d-%H%M%S") / "restos"
         informe.append("Reparación:")
         informe += restos_de_ruta.reparar(carpetas, antes, despues, pares, respaldo, False, forzar)
-    restos = restos_de_ruta.buscar(carpetas, pares, False)
+    contados = iter(range(1, len(carpetas) + 1))
+    restos = restos_de_ruta.buscar(carpetas, pares, False,
+                                   avance=(lambda nombre: avance(f"Revisando {next(contados)} de {len(carpetas)}: {nombre}…")) if avance else None)
     informe += restos_de_ruta.resumen(restos)
     informe.append("REVISION_DE_RUTAS: " + ("CON_RESTOS" if restos_de_ruta.bloqueantes(restos) else "SIN_RESTOS"))
     return informe, 0
@@ -705,7 +709,7 @@ def main(argumentos: list[str] | None = None) -> int:
             print("\n".join(informe))
             return codigo
         if args.revisar_restos:
-            informe, codigo = revisar_restos(args.revisar_restos, args.aplicar, Path.home(), args.forzar)
+            informe, codigo = revisar_restos(args.revisar_restos, args.aplicar, Path.home(), args.forzar, avance=lambda linea: print(linea, flush=True))
             print("\n".join(informe))
             return codigo
         if args.listar_json:

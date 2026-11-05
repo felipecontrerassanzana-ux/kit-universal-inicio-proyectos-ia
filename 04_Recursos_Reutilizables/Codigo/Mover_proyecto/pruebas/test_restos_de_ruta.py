@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import re
 import json
 import os
 import shutil
@@ -226,6 +227,19 @@ class PruebasRevisarYRepararLasRutasDeUnaMudanzaDesdeSuRegistro(BaseCopia):
         self.assertIn("REVISION_DE_RUTAS: SIN_RESTOS", salida.getvalue())
         with redirect_stderr(io.StringIO()):
             self.assertEqual(mc.main(["--revisar-restos", str(self.base)]), 2)
+
+    def test_la_revision_cuenta_los_proyectos_mientras_barre(self) -> None:
+        self.copiar()
+        lineas: list[str] = []
+        informe, _ = mc.revisar_restos(self.ultimo_registro(), False, self.home, avance=lineas.append)
+        proyectos = int(re.search(r"\((\d+) proyectos revisados", informe[0]).group(1))
+        self.assertGreater(proyectos, 0)
+        self.assertEqual(len(lineas), proyectos)
+        self.assertTrue(lineas[0].startswith(f"Revisando 1 de {proyectos}: "), lineas)
+        self.assertTrue(lineas[-1].startswith(f"Revisando {proyectos} de {proyectos}: "), lineas)
+        with redirect_stdout(io.StringIO()) as salida:
+            mc.main(["--revisar-restos", str(self.ultimo_registro())])
+        self.assertIn(f"Revisando 1 de {proyectos}: ", salida.getvalue())
 
 
 class PruebasLaOrdenSueltaSobreUnaMudanzaYaHecha(BaseArbol):

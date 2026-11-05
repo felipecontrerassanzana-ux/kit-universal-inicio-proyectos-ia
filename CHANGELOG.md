@@ -8,8 +8,14 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+## [3.18.0] - 2026-11-05
+
+Por qué MENOR: Agrega a la memoria de los proyectos quién respalda un dato comprobado y una forma fija para dejar la corrección de un dato ya escrito (MK-185, RK-69); reúne además las herramientas y correcciones sin publicar (MK-176 a MK-184), ninguna de las cuales cambia una regla del núcleo
+
 ### Agregado
 
+- Quién respalda un dato comprobado en el estado vigente (`[verificó: persona]` o `[verificó: IA]`) y una forma fija para dejar en la historia la corrección de un dato ya escrito; las preguntas sin responder siguen en los pendientes con quién las responde (RK-69, MK-185) ([MK-185](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- La revisión de rutas de una mudanza dice «Revisando N de M: proyecto…» mientras barre, y el instalador muestra cada línea al instante (MK-184) ([MK-184](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Tres diagramas en SVG claro y oscuro para `ARQUITECTURA_DEL_KIT.md`, generados por `generar_diagramas.py` ([MK-180](Mantenimiento/REGISTRO_MEJORAS_KIT.md)) ([MK-180](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `ARQUITECTURA_DEL_KIT.md`: cómo está construido el kit, qué garantiza y qué no, y por qué; también en la pestaña Guías del instalador ([MK-179](Mantenimiento/REGISTRO_MEJORAS_KIT.md)) ([MK-179](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - El banco de pruebas copia a propósito proyectos sin Git con `--sin-git` (RK-107) ([MK-178](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
@@ -26,6 +32,14 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 - La cobertura de lectura exige los documentos de una carpeta que la lista de lectura del inicio cita (MK-183, RK-124) ([MK-183](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - La cobertura de lectura reconoce el encabezado «Instrucción inicial» del inicio de un proyecto y exige su lista numerada (MK-182, RK-124 en parte) ([MK-182](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Para adoptarla
+
+Los proyectos que ya siguen el kit no necesitan cambiar nada: las marcas y la entrada de corrección son opcionales. Para recibirlas, ejecuta /kit-adoptar en cada proyecto, que ajusta su bloque de reglas, y reinstala los comandos desde el instalador del kit (pestaña Mantenimiento, «Reinstalar los comandos») o con instalar.py
+
+### Comprobación
+
+Pruebas de Python de Mover_proyecto (153) y de las herramientas de sesión (141); probar-mover.ps1 13 de 13 en pwsh y en powershell.exe; parser y PSScriptAnalyzer sin hallazgos en el módulo cambiado; comprobar_kit.py sin problemas. No observado: el uso de las marcas nuevas por una IA en un proyecto real, ni la línea de avance de la revisión de rutas en la ventana del instalador
 
 ## [3.17.0] - 2026-11-04
 
