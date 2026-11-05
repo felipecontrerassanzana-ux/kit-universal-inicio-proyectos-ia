@@ -204,7 +204,7 @@ def imprimir_pdf(navegador: str, html_ruta: Path, pdf_ruta: Path) -> None:
 def main(argv: list[str] | None = None) -> int:
     for flujo in (sys.stdout, sys.stderr):
         if hasattr(flujo, "reconfigure"):
-            if not flujo.isatty() and not os.environ.get("PYTHONIOENCODING"):
+            if not flujo.isatty() and (flujo.encoding or "").lower().replace("-", "") != "utf8":
                 flujo.reconfigure(encoding="utf-8", errors="backslashreplace")
             else:
                 flujo.reconfigure(errors="backslashreplace")

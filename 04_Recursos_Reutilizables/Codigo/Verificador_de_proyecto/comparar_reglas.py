@@ -131,8 +131,7 @@ def informe(raiz: Path, kit: Path, desde: str | None, con_changelog: bool) -> li
     if desde is None:
         memoria = rp.primero(raiz, rp.archivos_del_proyecto(raiz)[0], r"MEMORIA_PERSISTENTE\.md")
         if memoria:
-            m = rp.VERSION_DEL_KIT_EN_MEMORIA.search(rp.vp.leer(memoria))
-            desde = (m.group(1) or m.group(2)) if m else None
+            desde = rp.version_declarada(rp.vp.leer(memoria))
     iguales, cambiadas, faltan, propias = comparar(rp.vp.leer(reglas), bloque_de_la_plantilla(kit))
     total = len(iguales) + len(cambiadas) + len(faltan)
     lineas = [f"# Comparación de reglas de «{raiz.name}» con el kit {vigente or '(versión desconocida)'}", "",

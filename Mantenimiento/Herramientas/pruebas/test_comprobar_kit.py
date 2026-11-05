@@ -84,6 +84,15 @@ class PruebasVersionMarcadoresIndices(unittest.TestCase):
         self.assertEqual(len(problemas), 2)
         self.assertIn("1.2.2", problemas[0])
 
+    def test_cabecera_de_version_desfasada_fuera_del_readme(self) -> None:
+        escribir(self.raiz, "README.md", "**Versión metodológica: 1.2.3 · f**\n\n- **Versión 1.2.3, del 2026-01-01.**\n")
+        escribir(self.raiz, "MANUAL_USUARIO.md", "Versión del kit 1.2.0 · 2026-01-01. Texto.\n")
+        escribir(self.raiz, "03_Modulos_Especializados/M/README.md", "Módulo · referencia kit 1.2.0; no se comprueba.\n")
+        escribir(self.raiz, "Mantenimiento/NOTA.md", "referencia kit 0.0.1\n")
+        problemas = ck.comprobar_version(self.raiz)
+        self.assertEqual(len(problemas), 1)
+        self.assertIn("MANUAL_USUARIO.md dice kit 1.2.0", problemas[0])
+
     def test_marcador_de_ruta_en_plantilla(self) -> None:
         escribir(self.raiz, "04_Recursos_Reutilizables/Plantillas/11_X.md", "uno\nDetalle: [RUTA_DEL_KIT]/x.md\n")
         problemas = ck.comprobar_marcadores(self.raiz)

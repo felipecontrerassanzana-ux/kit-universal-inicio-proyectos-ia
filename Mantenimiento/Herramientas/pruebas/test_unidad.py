@@ -100,6 +100,15 @@ class PruebasRegistrar(Base):
         texto = self.leer("CHANGELOG.md")
         self.assertLess(texto.index("- Segunda"), texto.index("- Primera"))
 
+    def test_memoria_con_vineta_de_sin_publicar_o_sin_ninguna_frase_fija(self) -> None:
+        ruta = self.raiz / "Mantenimiento/MEMORIA_PERSISTENTE_KIT.md"
+        ruta.write_text("# Memoria\n\n## Estado vigente\n\n- Versión: kit 1.0.0.\n- Sin publicar: MK-003, algo.\n- Otra cosa.\n", encoding="utf-8")
+        self.registrar(memoria="MK-004, nuevo")
+        self.assertIn("- Sin publicar: MK-003, algo; MK-004, nuevo.\n- Otra cosa.", self.leer("Mantenimiento/MEMORIA_PERSISTENTE_KIT.md"))
+        ruta.write_text("# Memoria\n\n## Estado vigente\n\n- Versión: kit 1.0.0.\n- Otra cosa.\n", encoding="utf-8")
+        self.registrar(mk="MK-005", memoria="MK-005, otro")
+        self.assertIn("- Versión: kit 1.0.0.\n- Sin publicar: MK-005, otro.\n- Otra cosa.", self.leer("Mantenimiento/MEMORIA_PERSISTENTE_KIT.md"))
+
     def test_memoria_bitacora_historia_y_roadmap(self) -> None:
         self.registrar(
             memoria="MK-004, algo nuevo", bitacora="algo hecho",

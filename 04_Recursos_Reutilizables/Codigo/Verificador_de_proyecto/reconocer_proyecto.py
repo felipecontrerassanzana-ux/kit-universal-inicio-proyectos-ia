@@ -39,7 +39,18 @@ TITULOS_POR_DOCUMENTO = 5
 MINIMO_ESQUEMA = 2 * 1024
 RAIZ_DE_DOCUMENTOS_DEL_KIT = ("README.md", "AGENTS.md", "CLAUDE.md", "INICIO_PROYECTO.md")
 
-VERSION_DEL_KIT_EN_MEMORIA = re.compile(r"(?i)versi[oó]n(?: metodol[oó]gica)? del kit[^0-9\n]{0,40}(\d+\.\d+\.\d+)|kit (\d+\.\d+\.\d+)")
+VERSION_DEL_KIT_EN_MEMORIA = re.compile(r"(?i)versi[oó]n(?: metodol[oó]gica)? del kit[^0-9\n]{0,40}(\d+\.\d+\.\d+)|kit(?: universal)? v?(\d+\.\d+\.\d+)")
+def version_declarada(texto: str) -> str | None:
+    """La versión del kit que declara una memoria: la de su línea de estado si la tiene; si no, la primera mención."""
+    for linea in texto.split("\n"):
+        if "estado" in linea.lower()[:40]:
+            m = VERSION_DEL_KIT_EN_MEMORIA.search(linea)
+            if m:
+                return m.group(1) or m.group(2)
+    m = VERSION_DEL_KIT_EN_MEMORIA.search(texto)
+    return (m.group(1) or m.group(2)) if m else None
+
+
 VERSION_EN_README_DEL_KIT = re.compile(r"Versión metodológica: (\d+\.\d+\.\d+)")
 COPIA = re.compile(r"(?i)(?:\bcopia\b|\bcopy\b|\bold\b|\bviejo\b|\bantiguo\b|\bbackup\b|\bbak\b|\brespaldo\b|\bobsoleto\b|final[_ -]final|\(\d+\)|_v\d+\b|\bv\d+\b)")
 RUTA_ABSOLUTA = re.compile(r"[A-Za-z]:[\\/]+(?:Users|Documents and Settings)[\\/]|(?<![\w.])/(?:Users|home)/[A-Za-z0-9_.-]+/")
@@ -151,8 +162,7 @@ def seccion_kit(raiz: Path, todos: list[Path], vigente: str | None) -> tuple[lis
     estado_vigente_kb = "—"
     if memoria:
         texto = vp.leer(memoria)
-        encontrada = VERSION_DEL_KIT_EN_MEMORIA.search(texto)
-        declarada = (encontrada.group(1) or encontrada.group(2)) if encontrada else None
+        declarada = version_declarada(texto)
         apartado = vp.estado_vigente(texto)
         estado_vigente_kb = kb(len(apartado.encode("utf-8"))) if apartado is not None else "sin apartado «Estado vigente»"
     linea_estado = "—"
