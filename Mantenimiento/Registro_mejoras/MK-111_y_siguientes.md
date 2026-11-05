@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-188 — Regla de herramientas de trabajo local en el bloque de reglas · 2026-11-05 · RK-125
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| C-39: una sesión de un proyecto no pudo ver su PDF por páginas y no instaló Poppler porque la autorización del proyecto decía «no ampliar a instalación»; Felipe tuvo que preguntar por qué. La conducta fue correcta, pero el kit no ofrecía una redacción para distinguir instalar una utilidad de trabajo en el equipo de la persona de instalar el producto del proyecto. | El bloque de reglas del componente 05 solo traía la excepción de Git; el anexo de migración decía que una autorización suficiente no habilita instalaciones; no se agrega una regla sin un fallo observado (aquí hay uno, C-39). | Cada proyecto escribía su restricción de alcance con la palabra «instalar» y una IA prudente la leía como prohibición total, aun para una utilidad sin administrador que solo sirve para verificar un entregable; así el trabajo quedaba a medias hasta que la persona intervenía. | Regla nueva «Herramientas de trabajo local» en el bloque de reglas (componente 05) y en la plantilla breve (11): instalar sin pedir permiso utilidades para producir o verificar entregables si es sin administrador y en el espacio del usuario, desde la fuente oficial con la versión anotada y cómo se quita, sin enviar datos del proyecto a terceros y tras comprobar que no basta lo que ya hay; con aviso previo si pide administrador, pesa cientos de MB, deja un servicio en segundo plano o es una extensión del navegador; fuera de alcance, salvo autorización expresa, el producto del proyecto, las cuentas, las credenciales y publicar; una restricción que diga «instalar» se lee junto a la regla salvo que nombre las herramientas locales. El anexo de migración remite a esa regla. | `01_Inicio_Universal/05_AGENTS_PLANTILLA.md`, `04_Recursos_Reutilizables/Plantillas/11_AGENTS_BREVE.md`, `03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/ANEXO_COPIA_Y_COORDINACION.md` |
+
+Decisión de Felipe, 2026-11-05: se hace sin esperar un segundo caso, porque es una necesidad de trabajo (se salta el criterio que había puesto RK-125). Los límites (qué pide aviso, qué queda fuera) y el borrador salieron de la conversación del mismo día. Comprobado: el comprobador de coherencia, 0 problemas. Sin observar: que una IA con una restricción de proyecto que diga «instalar» aplique la regla en vez de frenarse, y que no instale de más; cada proyecto la recibe con `/kit-adoptar` en su propia sesión, el primero Web Tu Punto de Inicio, donde la decisión de ampliar su autorización es de Felipe.
+
 ## MK-187 — Ejecutor de comandos con salida resumida, cierre en dos llamadas y capa común de registros de sesión · 2026-11-05 · RK-117
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
