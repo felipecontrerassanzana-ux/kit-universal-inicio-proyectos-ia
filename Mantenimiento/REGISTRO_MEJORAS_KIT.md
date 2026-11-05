@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-171 — Aviso automático de largo de conversación para Claude Code · 2026-11-04 · RK-115
 - MK-170 — Versión 3.16.0 publicada: tope de 8 KB del estado vigente y mudanza sin restos · 2026-11-04
 - MK-169 — El tope del estado vigente sube a 8 KB y el reemplazo avisa de lo que sale sin lugar en otro documento · 2026-11-04
 - MK-168 — La mudanza de carpetas recalcula los enlaces relativos y no se da por completa con restos de la ruta antigua · 2026-11-04

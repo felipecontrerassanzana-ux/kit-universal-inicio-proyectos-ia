@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-171 — Aviso automático de largo de conversación para Claude Code · 2026-11-04 · RK-115
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Las sesiones largas dominan el gasto: tres de ocho medidas llegaron a 540k, 640k y 920k tokens de contexto y a 136 a 371 millones de entrada acumulada, y ningún aviso saltaba a mitad de camino; el umbral de 150k solo se mostraba al cerrar. | AHORRO_DE_CONTEXTO.md pide cerrar y limpiar al cambiar de tarea, y `consumo_por_proyecto.py --actual` mide la sesión, pero solo al cerrar y a pedido. | Nada avisaba a la persona mientras la conversación crecía, que es cuando todavía se puede cerrar a tiempo. | Gancho `UserPromptSubmit` (`aviso_conversacion.py`): lee el final del registro de la sesión por `transcript_path`, mide el contexto de la última respuesta y, bajo 150k tokens, no escribe nada; desde 150k escribe una línea que recomienda `/kit-cierre` y `/clear`. Umbral con `KIT_AVISO_CONTEXTO_MIL`. Ante cualquier fallo termina en silencio. Salida en UTF-8 explícito, porque la consola de Windows usa otra codificación. Ejemplo de configuración en `aviso.settings.json` y sección en el README del adaptador. | Adaptadores/Claude_Code/aviso_conversacion.py, aviso.settings.json, pruebas/test_aviso.py, README.md |
+
+Forma del gancho comprobada en la documentación oficial (code.claude.com/docs/en/hooks y hooks-guide, 2026-11-04): el texto plano por stdout con código 0 se agrega al contexto en `UserPromptSubmit`; `transcript_path` es un campo común de entrada; el tiempo límite por defecto en este evento es de 30 s; no admite matcher. Sin confirmar en el texto literal: que `hookSpecificOutput.additionalContext` sea la ruta JSON (no se usó) y que el gancho se dispare con comandos de barra como `/clear`. La auditoría externa (Gemini) confirmó con fuente el tope de 30.000 caracteres de Bash y descartó volcar las lecturas por stdout. Pruebas: 11 nuevas, y la ejecución del script contra el registro real de esta sesión (con umbral de 50k avisó con 128k; con el de 150k, silencio). Sin observar: que el aviso llegue a la conversación con el gancho activo en `~/.claude/settings.json`, que la IA lo transmita, y que la salida vacía no inyecte nada; activar el gancho en la configuración global es decisión de Felipe y quedó pendiente.
+
 ## MK-170 — Versión 3.16.0 publicada: tope de 8 KB del estado vigente y mudanza sin restos · 2026-11-04
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
