@@ -22,6 +22,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 - Los diagramas del README y de la arquitectura van centrados, y el visor de la pestaña Guías ignora las etiquetas que los centran ([MK-181](Mantenimiento/REGISTRO_MEJORAS_KIT.md)) ([MK-181](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - El barrido de restos de la mudanza descarta antes los textos sin enlaces y la comprobación avisa por qué proyecto va (RK-111) ([MK-177](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
+### Corregido
+
+- La cobertura de lectura reconoce el encabezado «Instrucción inicial» del inicio de un proyecto y exige su lista numerada (MK-182, RK-124 en parte) ([MK-182](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ## [3.17.0] - 2026-11-04
 
 Por qué MENOR: Agrega el gancho de aviso de largo de conversación para Claude Code (MK-171) y reúne las herramientas y correcciones sin publicar (MK-172 a MK-174); ninguna cambia una regla del núcleo

@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-182 — La cobertura reconoce el encabezado «Instrucción inicial» del inicio de un proyecto · 2026-11-05 · RK-124
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| En C-37, `/kit-recibir` sobre un proyecto cuyo `INICIO_PROYECTO.md` manda leer 13 documentos en una lista numerada bajo «Instrucción inicial para cualquier IA» dio COBERTURA: COMPLETA con 3 documentos exigidos y sin abrir uno de los 13. El patrón de encabezados de `cobertura.py` para ese archivo (`inicio\|arranque\|orden\|retom\|reanud`) no reconoce «inicial», y el respaldo de líneas que empiezan con «Leer» no ve una lista numerada. | La cobertura debe exigir lo que el proyecto manda leer al empezar, sin depender de cómo titule esa sección. | Un proyecto con ese encabezado salía con la lectura exigida reducida al manifiesto, y la comprobación decía COMPLETA con documentos del inicio sin abrir. | Se agregó «inicial» al patrón de encabezados de `INICIO_PROYECTO.md` en `cobertura.py`. Prueba nueva con ese encabezado y una lista numerada (exige cada documento, deja de consulta el condicionado a la tarea y no toma los de otras secciones); falla con el código anterior. Sobre el proyecto real, `sesion.py cobertura recibir` ahora lista los 13 documentos, incluido el que la sesión de prueba no abrió. Quedan 139 pruebas de las herramientas de sesión en verde. | `04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/cobertura.py`, `pruebas/test_cobertura.py` |
+
+Sin cambio de versión: es una herramienta, no una regla del núcleo. No cubre la lista por carpeta de C-36 («los diez documentos especializados»), que sigue en RK-124 a la espera de un segundo caso. Casos: C-37.
+
 ## MK-181 — Diagramas centrados en el README y la arquitectura, y el visor del instalador ignora las etiquetas de centrado · 2026-11-05
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
