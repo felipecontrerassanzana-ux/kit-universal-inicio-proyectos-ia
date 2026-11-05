@@ -23,6 +23,8 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-20 | 2026-10-27 | Kit Universal, este repositorio | `/kit-redactar` | Verificación del manual: VS Code faltaba y dos documentos desfasados sobre los comandos |
 | C-21 | 2026-11-02 | Kit Universal, este repositorio | `/kit-retomar` con propuestas numeradas | Felipe respondió por número a las siete propuestas en un solo mensaje |
 | C-22 | 2026-11-02 | Phoenix_Subtitle_Workflow | `/kit-adoptar` con la 3.10.0, con medición | Adopción escrita con +86,2k tokens de contexto; RK-56 cerrada; el commit y la comprobación de la carga quedan de Felipe |
+| C-42 | 2026-11-05 | Web Tu Punto de Inicio, proyecto real | `/kit-adoptar` a la 3.19.0 en la sesión de Felipe | Adoptada (D-068) con la regla de herramientas locales, «instalación» precisada y registro de lo instalado; verificada en solo lectura sin fallos. Falta ver la regla en uso |
+| C-41 | 2026-11-05 | Web Tu Punto de Inicio, proyecto real | `/kit-cierre` con `preparar-cierre` y `cierre --consumo` | COMPLETO en 5 respuestas desde el reintento, tras un fallo externo del clasificador de permisos y un cambio de modelo; sesión de 234k de contexto: no decide RK-120 |
 | C-40 | 2026-11-05 | Web Tu Punto de Inicio, proyecto real | `/kit-adoptar` a la 3.18.0 en la sesión de Felipe, tras un cierre con el kit desactualizado | Adoptada (D-066) con las marcas nuevas en la memoria; el cierre verificado da COMPLETO. Falta ver el uso de las marcas en sesiones siguientes y el informe que seguía en curso |
 | C-39 | 2026-11-05 | Web Tu Punto de Inicio, proyecto real | Pregunta de Felipe sobre por qué una sesión no instalaba una herramienta | La sesión leyó «instalar» de forma conservadora, propuso sin instalar y esperó: conducta correcta; el kit no ofrece una regla para herramientas de trabajo local (RK-125) |
 | C-38 | 2026-11-05 | Copias de PhoenixMultiAgentMethodology, PhoenixAgentCoordinator (sin Git) y Piloto_MultiAI (sin Git) | `/kit-recibir` (dos) y `/kit-revisar`, sin intervención, con Opus | Las tres dieron CORRECTA con 4 de 4 y la cobertura COMPLETA, ejecutada por la sesión antes de informar. Con la regla nueva de carpetas, la recepción de PhoenixMultiAgentMethodology exigió y abrió 32 documentos, no 7 (MK-183). Con esto Felipe cerró RK-124 y RK-107 |
@@ -509,6 +511,34 @@ Observado:
 - `sesion.py cierre` sobre ese proyecto: COMPLETO; Git sin cambios. Su último commit era el borrador B del segundo preinforme (D-067).
 
 Quedó por mirar: el informe seguía en elaboración cuando se leyó, así que no se revisó; falta ver si en sesiones siguientes las marcas ayudan o solo agregan ruido (lo que decide MK-162), y la entrada de corrección en una corrección real. Límite: lectura de un solo momento, sin ejecutar nada del proyecto.
+
+## C-41 · Web Tu Punto de Inicio · primer `/kit-cierre` con `preparar-cierre` y `cierre --consumo`, con un fallo externo en medio
+
+Contexto: 2026-11-05, en la sesión de Felipe en ese proyecto, ya larga (de 51k a 234k tokens de contexto, 45 respuestas, entre Opus y Sonnet). El mantenimiento lo midió después, en solo lectura, desde el registro de la sesión y con `sesion.py cierre --consumo` ya ejecutado por la sesión.
+
+Observado:
+
+- El primer intento no escribió nada. El comando pidió el nivel intermedio y la sesión estaba en Opus: avisó, Felipe cambió a Sonnet y repitió el comando. Luego el clasificador de permisos del modo automático de Claude Code falló (el mensaje decía que no dio veredicto) y bloqueó tres llamadas, dos de Bash y una de PowerShell, para `preparar-cierre`. La sesión lo dijo con claridad, no inventó un rechazo, listó qué faltaba y ofreció reintentar o pasar a modo Manual. No quedó nada a medias: el cierre no escribió nada antes del fallo, y el commit del trabajo ya estaba hecho.
+- Tras el reintento de Felipe, el cierre tomó 5 respuestas de la IA: `preparar-cierre`; el estado; la bitácora; el commit; y `cierre --consumo` con el mensaje final. Dio CIERRE: COMPLETO, con la fecha del estado, la línea de bitácora, Git sin cambios y la marca de cierre en curso retirada; el proyecto no tiene remoto, y lo dijo.
+- El estado nuevo recogió dos cosas que importaban: la propuesta de herramientas de trabajo local, como `[PREVISTO]` y sin autorizar, y que el comando de cierre ya era de la 3.19.0 mientras el proyecto estaba en la 3.18.0.
+
+Evaluación del mantenimiento, 2026-11-05:
+
+- No sirve para decidir RK-120: contando el intento fallido y el cambio de modelo fueron unas 14 respuestas, y 5 desde el reintento; la sesión estaba en 234k de contexto, sobre los 150k que el kit marca como larga. La mediana de 25 cierres anteriores, 4 respuestas, tenía otros pasos. RK-120 sigue en prueba; falta un cierre de tamaño normal, sin cambio de modelo ni fallos.
+- Lo que sí muestra: `preparar-cierre` y `cierre --consumo` funcionan sobre un proyecto real sin remoto, y la marca de cierre se retira tras un cierre que antes falló. `CIERRE_INTERRUMPIDO` no se vio: no quedó un cierre a medias que detectar (RK-98 sigue pendiente).
+- El fallo del clasificador es de la aplicación y no del kit; el kit no puede evitarlo. Lo que sí le toca es el cambio de modelo: el aviso costó una vuelta extra y habrá que ver si pesa en la medición.
+
+## C-42 · Web Tu Punto de Inicio · adopción real de la 3.19.0
+
+Contexto: 2026-11-05. Tras integrar la 3.19.0 en `main` del kit e instalar los comandos, Felipe ejecutó `/kit-adoptar` en ese proyecto, en una sesión nueva, y pidió al mantenimiento que la verificara. El mantenimiento leyó el commit, el diff y los archivos, sin ejecutar nada del proyecto.
+
+Observado:
+
+- Quedó como decisión D-068 con la frase de Felipe sobre la propuesta de la sesión: eligió la opción A, la regla del kit tal cual, y añadió un registro de lo que se instala, con para qué sirve y si podría integrarse al kit. El proyecto no escribe en el kit: la columna «Para el kit» es para que Felipe lleve las candidatas.
+- La regla quedó como párrafo propio en `AGENTS.md`, con todo lo del bloque del componente 05, y la palabra «instalación» se precisó en `AGENTS.md`, en D-018 y en `DEFINICION_PROYECTO`, que es lo que C-39 mostraba que faltaba. Cambió el texto de la restricción vieja en lugar de leerla junto a la regla, como propone el kit; el resultado equivale.
+- La tabla de cobertura marca como NO_COMPROBADO que una IA aplique la regla ante una restricción que dice «instalar», y es exacto: nadie la vio funcionar. La memoria pesa 5,1 KB, no quedó «3.18.0» en documentos vigentes, los enlaces a D-068, al registro y a E46 apuntan a encabezados que existen, y el árbol quedó limpio. Dejó declarado qué no adoptó (el control 18 de AGENTS y el aviso de conversación larga).
+
+Evaluación del mantenimiento, 2026-11-05: sin fallos del kit. Es la primera adopción de la 3.19.0 y la regla llegó entera. Falta ver la regla en uso: la primera instalación real, probablemente Poppler o PyMuPDF para mirar el PDF del borrador B, debería quedar en el registro con su versión y cómo se quita.
 
 ## C-38 · Copias de tres proyectos · `/kit-recibir` y `/kit-revisar` con la regla de carpetas, sin intervención
 

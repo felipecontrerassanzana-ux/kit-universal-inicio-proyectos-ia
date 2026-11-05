@@ -6,6 +6,7 @@ Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). La entrada má
 
 - Corrección 2026-11-05: decía que la 3.19.0 estaba publicada; es que estaba en la PR 210, abierta, sin integrar; lo comprobó la IA con `gh pr list` y `git log origin/main..HEAD`. Felipe indicó integrarla e instalar los comandos: PR 210 integrada con el flujo en verde (Ubuntu y Windows) y `comprobar_kit.py` en 0 problemas; `instalar.py` actualizó los 10 comandos y la IA comprobó que los 10 declaran la versión 3.19.0 `[verificó: IA]`.
 - Respuestas de Felipe a lo que sigue: ya hizo cierres en Web Tu Punto de Inicio, así que RK-120 se mide en el primer cierre después de adoptar la 3.19.0; no queda nada que reparar con «Reparar rutas…» salvo que mueva un proyecto de prueba; hizo el informe de Web Tu Punto firmando él, dato que falta contrastar para RK-99.
+- Dos casos anotados (MK-189): C-41, el primer cierre con `preparar-cierre` y `cierre --consumo`, COMPLETO en 5 respuestas desde el reintento tras un fallo externo del clasificador de permisos y un cambio de modelo, con la sesión en 234k de contexto, por lo que no decide RK-120; y C-42, la primera adopción de la 3.19.0, en Web Tu Punto (D-068), verificada en solo lectura `[verificó: IA]`. Con la memoria en 7,5 KB, en el límite de lo que DK-047 manda reabrir si se pasa.
 
 ## 2026-11-05 · Sesión m: regla de herramientas de trabajo local y versión 3.19.0
 

@@ -8,6 +8,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+### Cambiado
+
+- Casos C-41 y C-42 anotados y RK-120 con su segunda muestra, sin decidir; la 3.19.0 integrada en main ([MK-189](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ## [3.19.0] - 2026-11-05
 
 Por qué MENOR: Agrega al bloque de reglas del núcleo la instalación de herramientas de trabajo local (MK-188, RK-125): una IA puede instalar utilidades para producir o verificar entregables, sin administrador y desde la fuente oficial, sin que una restricción de alcance que diga «instalar» la frene; reúne además las herramientas de la unidad MK-187 (ejecutor de comandos resumido, cierre en dos llamadas, capa común de registros).

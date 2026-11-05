@@ -44,3 +44,4 @@ Una línea por sesión de trabajo: fecha, hora de cierre y qué se hizo. La dura
 | 2026-11-05 | 11:11 | Versión 3.18.0 publicada (MK-176 a MK-186, DK-048): avance línea a línea de la revisión de rutas (MK-184) y quién verificó un dato con la entrada de corrección en la historia (MK-185, RK-69 cerrada) |
 | 2026-11-05 | 12:29 | Cierre de la sesión (l): RK-117, RK-121 y RK-122 cerradas y RK-120 en prueba (MK-187), regla de herramientas de trabajo local anotada (RK-125, C-39) y adopción real de la 3.18.0 en un proyecto revisada (C-40) |
 | 2026-11-05 | 13:42 | Cierre de la sesión (m): PR 209 integrada; regla de herramientas de trabajo local (MK-188, RK-125 cerrada por decisión de Felipe) y versión 3.19.0 publicada |
+| 2026-11-05 | 14:41 | Cierre de la sesión (n): PR 210 (3.19.0) integrada y comandos instalados, memoria corregida (PR 211), adopción de la 3.19.0 en Web Tu Punto verificada (C-42) y primer cierre medido (C-41, RK-120 sigue en prueba) (MK-189) |

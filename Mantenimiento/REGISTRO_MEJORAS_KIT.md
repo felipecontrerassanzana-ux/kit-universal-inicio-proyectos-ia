@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-189 — casos C-41 y C-42: primer cierre medido y primera adopción de la 3.19.0, y 3.19.0 integrada · 2026-11-05
 - MK-188 — Regla de herramientas de trabajo local en el bloque de reglas · 2026-11-05 · RK-125
 - MK-187 — Ejecutor de comandos con salida resumida, cierre en dos llamadas y capa común de registros de sesión · 2026-11-05 · RK-117
 - MK-186 — Versión 3.18.0: quién respalda un dato y la entrada de corrección, y lo acumulado desde la 3.17.0 · 2026-11-05
