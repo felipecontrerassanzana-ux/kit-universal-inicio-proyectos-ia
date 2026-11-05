@@ -76,7 +76,7 @@ def nombre_relativo(archivo: Path, raiz: Path, kit: Path) -> str:
 # Enlace Markdown; una ruta con espacios va entre ángulos, como manda el kit: [texto](<carpeta con espacios/X.md>).
 ENLACE_MD = re.compile(r"\[([^\]]*)\]\((?:<([^>\n]+)>|([^)\s]+))\)")
 # Dónde declara un proyecto su orden de arranque: archivo y encabezados que lo contienen.
-FUENTES_DE_ARRANQUE = (("AGENTS.md", r"inicio|comienz|retom"), ("INICIO_PROYECTO.md", r"inicio|arranque|orden|retom|reanud"))
+FUENTES_DE_ARRANQUE = (("AGENTS.md", r"inicio|comienz|retom"), ("INICIO_PROYECTO.md", r"inicio|inicial|arranque|orden|retom|reanud"))
 CARGADOS_POR_LA_APLICACION = ("agents.md", "claude.md")
 
 

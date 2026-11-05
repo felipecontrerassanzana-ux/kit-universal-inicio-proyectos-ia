@@ -125,6 +125,24 @@ class Requisitos(Base):
         self.assertTrue(lista["docs/ROADMAP.md"].obligatorio)
         self.assertFalse(lista["Documentos/05 Decisiones/HISTORIA.md"].obligatorio)
 
+    def test_encabezado_instruccion_inicial_con_lista_numerada_exige_cada_documento(self) -> None:
+        # Caso real: «## Instrucción inicial…» no contiene «inicio» y la lista numerada no empieza con «Leer»;
+        # antes la cobertura exigía solo el manifiesto y daba COMPLETA con documentos del inicio sin abrir.
+        (self.raiz / "docs/ARQ.md").write_text("# A\n", encoding="utf-8")
+        (self.raiz / "docs/APRENDIZAJES.md").write_text("# P\n", encoding="utf-8")
+        (self.raiz / "docs/EXTRA.md").write_text("# E\n", encoding="utf-8")
+        (self.raiz / "INICIO_PROYECTO.md").write_text(
+            "# Iniciador\n\n## Identidad\n\n- Ver `docs/OTRO.md`.\n\n## Instrucción inicial para cualquier IA\n\n"
+            "Antes de proponer cambios, lee íntegramente:\n\n1. `AGENTS.md`.\n2. `docs/ARQ.md`.\n"
+            "3. `docs/APRENDIZAJES.md`.\n4. `docs/EXTRA.md`, cuando la tarea lo pida.\n\n## Regla de autorización\n\nVer `docs/AJENO.md`.\n",
+            encoding="utf-8")
+        lista = {r.nombre: r for r in cb.requisitos(self.raiz, "recibir")}
+        self.assertTrue(lista["docs/ARQ.md"].obligatorio)
+        self.assertTrue(lista["docs/APRENDIZAJES.md"].obligatorio)
+        self.assertFalse(lista["docs/EXTRA.md"].obligatorio)
+        self.assertNotIn("docs/OTRO.md", lista)
+        self.assertNotIn("docs/AJENO.md", lista)
+
     def test_agents_sin_seccion_de_inicio_toma_las_lineas_que_mandan_leer(self) -> None:
         (self.raiz / "AGENTS.md").write_text(
             "# Instrucciones\n\nLeer README.md, fuentes y `docs/ROADMAP.md` antes de modificar.\n\nAlcance: no comprar. Ver `docs/OTRO.md`.\n",
