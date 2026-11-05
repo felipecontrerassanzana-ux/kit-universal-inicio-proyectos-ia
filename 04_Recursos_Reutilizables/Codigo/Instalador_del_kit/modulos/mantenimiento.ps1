@@ -311,6 +311,7 @@ function Ejecutar-MoverCarpeta {
         [bool]$Forzar = $false,
         [string]$Registro = "",
         [string]$BorrarOriginal = "",
+        [string]$RevisarRegistro = "",
         [string[]]$Solo = @()
     )
     $herramienta = Join-Path $KitRaiz $script:CarpetaMoverKit
@@ -319,7 +320,12 @@ function Ejecutar-MoverCarpeta {
     Get-ChildItem -LiteralPath $herramienta -Filter "*.py" -File | Copy-Item -Destination $temporal
     # Una barra final dentro de unas comillas se leería como comilla escapada.
     $argumentos = @("-I", (Join-Path $temporal "mover_carpeta.py"))
-    if ($BorrarOriginal) {
+    if ($RevisarRegistro) {
+        # Revisar las rutas de una mudanza ya hecha: sin -Aplicar solo lee; con -Aplicar repara lo reescribible (con respaldo).
+        $argumentos += @("--revisar-restos", $RevisarRegistro.TrimEnd("\", "/"))
+        if ($Aplicar) { $argumentos += "--aplicar" }
+        if ($Forzar) { $argumentos += "--forzar" }
+    } elseif ($BorrarOriginal) {
         # Borrar el original de una mudanza completa: sin -Aplicar solo comprueba.
         $argumentos += @("--borrar-original", $BorrarOriginal.TrimEnd("\", "/"))
         if ($Aplicar) { $argumentos += "--aplicar" }

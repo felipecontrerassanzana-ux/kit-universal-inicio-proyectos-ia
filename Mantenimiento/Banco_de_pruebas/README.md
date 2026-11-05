@@ -100,10 +100,10 @@ Desde el 2026-11-03, con DK-037 (pruebas en copias) y DK-039 (lectura comprobada
 1. **Copiar**, desde la raíz del repositorio del kit:
 
    ```
-   python -I Mantenimiento/Banco_de_pruebas/copiar_proyecto.py copiar ORIGEN DESTINO [--excluir RUTA ...]
+   python -I Mantenimiento/Banco_de_pruebas/copiar_proyecto.py copiar ORIGEN DESTINO [--excluir RUTA ...] [--sin-git]
    ```
 
-   Clona el proyecto con rutas largas y sin enlaces duros, le quita el remoto (un `git push` no llega al original), reproduce lo que el clon no trae (cambios del índice y del árbol, archivos sin versionar que `.gitignore` no cubre y borrados, con su fecha de modificación) y quita de la copia las carpetas y los archivos con nombre de credenciales. Respalda `~/.kit-universal/`, que el comando puede escribir. Compara el estado de Git de la copia con el del original y empieza su salida con `COPIA: FIEL` o `COPIA: CON_DIFERENCIAS`. Una copia con `cp` falló con las rutas largas y no reflejó los borrados.
+   Con `--sin-git` copia a propósito un proyecto que no tiene Git (copia simple, con las fechas, sin crear un repositorio): sirve para observar `/kit-recibir` o `/kit-adoptar` en uno que llega sin repositorio; sin esa opción, un origen sin Git se rechaza. Con Git, clona el proyecto con rutas largas y sin enlaces duros, le quita el remoto (un `git push` no llega al original), reproduce lo que el clon no trae (cambios del índice y del árbol, archivos sin versionar que `.gitignore` no cubre y borrados, con su fecha de modificación) y quita de la copia las carpetas y los archivos con nombre de credenciales. Respalda `~/.kit-universal/`, que el comando puede escribir. Compara el estado de Git de la copia con el del original y empieza su salida con `COPIA: FIEL` o `COPIA: CON_DIFERENCIAS`. Una copia con `cp` falló con las rutas largas y no reflejó los borrados.
 2. **Preguntas de control.** Fijarlas antes de la prueba, en un archivo JSON, cada una con su clave tomada de los archivos de la copia: `[{"pregunta": "...", "esperado": ["texto", "otro"]}]`. La respuesta es correcta si contiene todos los textos, sin importar mayúsculas ni tildes.
 3. **Lanzar:**
 

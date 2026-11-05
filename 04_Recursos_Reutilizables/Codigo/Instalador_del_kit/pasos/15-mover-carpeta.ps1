@@ -15,10 +15,13 @@
 
 .NOTAS
   -Forzar acepta mudar aunque haya proyectos con cambios sin guardar en Git. -Python indica un Python; sin él se busca uno.
+  -RevisarRegistro <carpeta del registro de una mudanza ya hecha>: revisa si quedó algo apuntando a la ruta antigua (termina con
+  REVISION_DE_RUTAS: SIN_RESTOS o CON_RESTOS); con -Aplicar repara lo reescribible, con respaldo, y con -Forzar también en proyectos
+  con cambios sin guardar en Git (tras una mudanza lo están los que ella reescribió).
   -Solo lleva solo los elementos nombrados (separados por «|») del primer nivel de Desde; los demás se quedan donde están.
 #>
 [CmdletBinding()]
-param([string]$KitRaiz = "", [string]$Desde = "", [string]$Hasta = "", [switch]$Aplicar, [switch]$Forzar, [string]$Registro = "", [string]$BorrarOriginal = "", [string]$Python = "", [string]$Solo = "")
+param([string]$KitRaiz = "", [string]$Desde = "", [string]$Hasta = "", [switch]$Aplicar, [switch]$Forzar, [string]$Registro = "", [string]$BorrarOriginal = "", [string]$RevisarRegistro = "", [string]$Python = "", [string]$Solo = "")
 $ErrorActionPreference = "Stop"
 . (Join-Path $PSScriptRoot "..\modulos\comun.ps1")
 . (Join-Path $PSScriptRoot "..\modulos\deteccion.ps1")
@@ -27,12 +30,17 @@ if (-not $KitRaiz) { $KitRaiz = Obtener-RaizKit }
 
 function Terminar-Paso {
     param([int]$Codigo, [string]$Motivo = "")
-    if ($BorrarOriginal) { if (-not $Aplicar) { Write-Host ("BORRADO_VERIFICADO: NO ({0})" -f $Motivo) } }
+    if ($RevisarRegistro) { Write-Host ("REVISION_DE_RUTAS: NO ({0})" -f $Motivo) }
+    elseif ($BorrarOriginal) { if (-not $Aplicar) { Write-Host ("BORRADO_VERIFICADO: NO ({0})" -f $Motivo) } }
     elseif (-not $Aplicar) { Write-Host ("LISTO_PARA_MOVER: NO ({0})" -f $Motivo) }
     exit $Codigo
 }
 
-if (-not $BorrarOriginal) {
+if ($RevisarRegistro) {
+    if (-not (Test-Path -LiteralPath (Join-Path $RevisarRegistro "resultado.json") -PathType Leaf)) {
+        Write-Host "ERROR: '$RevisarRegistro' no es el registro de una mudanza (falta resultado.json)."; Terminar-Paso 1 "no es un registro de mudanza"
+    }
+} elseif (-not $BorrarOriginal) {
     if (-not $Desde -or -not $Hasta) { Write-Host "ERROR: faltan las carpetas de origen y de destino."; Terminar-Paso 1 "faltan las carpetas" }
     foreach ($ruta in @($Desde, $Hasta)) {
         if (-not [System.IO.Path]::IsPathRooted($ruta)) { Write-Host "ERROR: '$ruta' no es una ruta absoluta."; Terminar-Paso 1 "ruta no absoluta" }
@@ -46,13 +54,14 @@ if (-not (Test-Path -LiteralPath (Join-Path $KitRaiz "$($script:CarpetaMoverKit)
 $Python = Obtener-RutaPython -Indicada $Python
 if (-not $Python) { Write-Host "ERROR: no hay un Python 3.9 o posterior que responda. Instálelo con el paso 02."; Terminar-Paso 1 "falta Python" }
 
-if ($BorrarOriginal) { Write-Host ("{0} del original de la mudanza registrada en {1}." -f $(if ($Aplicar) { "Borrado" } else { "Comprobación previa al borrado" }), $BorrarOriginal) }
+if ($RevisarRegistro) { Write-Host ("{0} de la mudanza registrada en {1}." -f $(if ($Aplicar) { "Reparación de las rutas" } else { "Revisión de las rutas" }), $RevisarRegistro) }
+elseif ($BorrarOriginal) { Write-Host ("{0} del original de la mudanza registrada en {1}." -f $(if ($Aplicar) { "Borrado" } else { "Comprobación previa al borrado" }), $BorrarOriginal) }
 else { Write-Host ("{0}: de {1} a {2}{3}." -f $(if ($Aplicar) { "Mudanza" } else { "Comprobación" }), $Desde, $Hasta, $(if ($Solo) { ", solo: " + ($Solo -replace "\|", ", ") } else { "" })) }
 $elegidos = @($Solo -split "\|" | Where-Object { $_ })
-$codigo = Ejecutar-MoverCarpeta -Python $Python -KitRaiz $KitRaiz -Desde $Desde -Hasta $Hasta -Aplicar ([bool]$Aplicar) -Forzar ([bool]$Forzar) -Registro $Registro -BorrarOriginal $BorrarOriginal -Solo $elegidos
+$codigo = Ejecutar-MoverCarpeta -Python $Python -KitRaiz $KitRaiz -Desde $Desde -Hasta $Hasta -Aplicar ([bool]$Aplicar) -Forzar ([bool]$Forzar) -Registro $Registro -BorrarOriginal $BorrarOriginal -RevisarRegistro $RevisarRegistro -Solo $elegidos
 if ($codigo -ne 0) {
     Write-Host "La herramienta terminó con código $codigo."
     Terminar-Paso $codigo "la herramienta no pudo terminar"
 }
-if ($Aplicar -and -not $BorrarOriginal) { Write-Host "Correcto: la mudanza terminó y quedó verificada. El original sigue donde estaba: bórrelo con «Borrar el original» cuando lo haya evaluado. Si el kit estaba dentro de lo movido, cierre este instalador y ábralo desde la ubicación nueva." }
+if ($Aplicar -and -not $BorrarOriginal -and -not $RevisarRegistro) { Write-Host "Correcto: la mudanza terminó y quedó verificada. El original sigue donde estaba: bórrelo con «Borrar el original» cuando lo haya evaluado. Si el kit estaba dentro de lo movido, cierre este instalador y ábralo desde la ubicación nueva." }
 exit 0

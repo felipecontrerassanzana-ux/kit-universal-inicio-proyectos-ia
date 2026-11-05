@@ -52,7 +52,7 @@ $controlesEsperados = @(
     "BtnInstalar", "BtnDiagnosticar", "ListaPasos", "BtnDetener", "TextoConsola", "TextoResumen", "BtnGuardarResumen",
     "ListaGuias", "VisorGuia", "TextoGuiaActual", "BtnAbrirGuia", "TxtBuscarGuia", "BtnBuscarGuia", "TextoResultados", "ListaResultados", "TextoAcuerdos", "TextoAvisos", "TextoAvisoMant", "BtnVersiones", "BtnReinstalar", "BtnRetirar", "BtnDesinstalar",
     "BtnVerCambios", "BtnActualizarKit", "BtnExportar", "BtnCarpetaKit", "BtnCarpetaComandos", "BtnCarpetaRegistros", "TextoRegistro", "TextoSalidaMant",
-    "TabMover", "TxtMoverDesde", "BtnMoverDesde", "TxtMoverHasta", "BtnMoverHasta", "ChkMoverForzar", "BtnMoverListar", "LstMoverElementos", "BtnMoverComprobar", "BtnMoverAplicar", "BtnMoverBorrar", "TextoUltimaMudanza", "TextoEstadoMover", "TextoSalidaMover",
+    "TabMover", "TxtMoverDesde", "BtnMoverDesde", "TxtMoverHasta", "BtnMoverHasta", "ChkMoverForzar", "BtnMoverListar", "LstMoverElementos", "BtnMoverComprobar", "BtnMoverAplicar", "BtnMoverBorrar", "BtnMoverRevisar", "BtnMoverReparar", "TextoUltimaMudanza", "TextoEstadoMover", "TextoSalidaMover",
     "ChkInstClaude", "ChkInstCodex", "ChkInstVscode", "TextoManual", "ChkAccesos", "TxtRaices", "TxtExcluir",
     "TextoAppClaude", "TextoAppCodex", "TextoAppOpencode", "TextoPython", "ChkPython", "TextoGit", "ChkGit", "ChkQuotepath", "TextoVscode", "TextoBloqueo",
     "PanelEquipo", "ExpAvisos", "EstadoClaude", "EstadoCodex", "EstadoOpencode", "ComandosEstadoClaude", "ComandosEstadoCodex", "ComandosEstadoOpencode",
@@ -88,6 +88,10 @@ $script:appsMantenimiento = @()
 $script:moverComprobado = $null
 # La última mudanza completa cuyo original sigue sin borrar (se descubre leyendo la carpeta de registros de las mudanzas).
 $script:ultimaMudanza = $null
+# El registro de la última mudanza que copió (completa o no, con el original borrado o no): es lo que se revisa y se repara (RK-112).
+$script:mudanzaARevisar = $null
+# Si la última revisión de rutas encontró restos: solo entonces se ofrece reparar.
+$script:revisionConRestos = $false
 $script:ultimoResumen = @()
 
 $coloresInsignia = @{
@@ -129,12 +133,16 @@ function Probar-EnCurso { return ($null -ne $script:ejecucion -and -not $script:
 function Buscar-UltimaMudanza {
     # La mudanza más reciente que terminó COMPLETA y cuyo original no se ha borrado; la deja en $script:ultimaMudanza.
     $script:ultimaMudanza = $null
+    $script:mudanzaARevisar = $null
     $base = Join-Path $CarpetaDatos "mudanzas"
     if (Test-Path -LiteralPath $base -PathType Container) {
         foreach ($carpeta in @(Get-ChildItem -LiteralPath $base -Directory | Sort-Object Name -Descending)) {
             $archivo = Join-Path $carpeta.FullName "resultado.json"
             if (-not (Test-Path -LiteralPath $archivo -PathType Leaf)) { continue }
             try { $datos = Get-Content -LiteralPath $archivo -Raw -Encoding UTF8 | ConvertFrom-Json } catch { continue }
+            if (-not $script:mudanzaARevisar -and $datos.modo -eq "copiar" -and ($datos.estado -eq "COMPLETA" -or $datos.estado -eq "INCOMPLETA")) {
+                $script:mudanzaARevisar = [PSCustomObject]@{ Carpeta = $carpeta.FullName; Antes = [string]$datos.antes; Despues = [string]$datos.despues; Inicio = [string]$datos.inicio; Estado = [string]$datos.estado }
+            }
             if ($datos.estado -eq "COMPLETA" -and $datos.modo -eq "copiar" -and -not $datos.original_borrado) {
                 $script:ultimaMudanza = [PSCustomObject]@{ Carpeta = $carpeta.FullName; Antes = [string]$datos.antes; Despues = [string]$datos.despues; Inicio = [string]$datos.inicio }
                 break
@@ -200,6 +208,8 @@ function Actualizar-Controles {
     $c.BtnMoverComprobar.IsEnabled = (-not $enCurso) -and $hayCarpetas -and $haySeleccion
     $c.BtnMoverAplicar.IsEnabled = (-not $enCurso) -and $hayCarpetas -and $haySeleccion -and (Probar-MudanzaComprobada)
     $c.BtnMoverBorrar.IsEnabled = (-not $enCurso) -and ($null -ne $script:ultimaMudanza)
+    $c.BtnMoverRevisar.IsEnabled = (-not $enCurso) -and ($null -ne $script:mudanzaARevisar)
+    $c.BtnMoverReparar.IsEnabled = (-not $enCurso) -and ($null -ne $script:mudanzaARevisar) -and $script:revisionConRestos
     foreach ($control in @($c.TxtMoverDesde, $c.TxtMoverHasta, $c.BtnMoverDesde, $c.BtnMoverHasta, $c.ChkMoverForzar, $c.LstMoverElementos)) { $control.IsEnabled = -not $enCurso }
     foreach ($casilla in $casillas.Values) { $casilla.IsEnabled = -not $enCurso }
     $c.CmbServicio.IsEnabled = -not $enCurso
@@ -426,6 +436,8 @@ function Procesar-Eventos {
                 if ($script:ejecucion.Tipo -like "mantenimiento-*") { $c.TextoSalidaMant.AppendText([string]$evento.mensaje + "`r`n"); $c.TextoSalidaMant.ScrollToEnd() }
                 if ($script:ejecucion.Tipo -like "mover-*") {
                     $c.TextoSalidaMover.AppendText([string]$evento.mensaje + "`r`n"); $c.TextoSalidaMover.ScrollToEnd()
+                    if ([string]$evento.mensaje -like "REVISION_DE_RUTAS: CON_RESTOS*") { $script:ejecucion.RevisionConRestos = $true }
+                    if ([string]$evento.mensaje -like "REVISION_DE_RUTAS: SIN_RESTOS*") { $script:ejecucion.RevisionSinRestos = $true }
                     if ([string]$evento.mensaje -like "LISTO_PARA_MOVER: SI*") { $script:ejecucion.ListoParaMover = $true }
                     if ([string]$evento.mensaje -like "LISTO_PARA_MOVER: NO*") { $script:ejecucion.MotivoNoListo = ([string]$evento.mensaje).Substring("LISTO_PARA_MOVER: NO".Length).Trim().Trim("(", ")") }
                 }
@@ -466,7 +478,17 @@ function Terminar-Mudanza {
     param([object]$Resumen)
     # El motor llama «completo» al plan que terminó sin fallos ni bloqueos.
     $correcta = ($Resumen.resultado -eq "completo")
-    if ($script:ejecucion.Tipo -eq "mover-comprobar") {
+    if ($script:ejecucion.Tipo -eq "mover-revisar" -or $script:ejecucion.Tipo -eq "mover-reparar") {
+        $reparo = ($script:ejecucion.Tipo -eq "mover-reparar")
+        $script:revisionConRestos = [bool]($correcta -and $script:ejecucion.RevisionConRestos)
+        if (-not $correcta -or (-not $script:ejecucion.RevisionConRestos -and -not $script:ejecucion.RevisionSinRestos)) {
+            $c.TextoEstadoMover.Text = "La revisión no pudo terminar; lea el resultado."
+        } elseif ($script:ejecucion.RevisionConRestos) {
+            $c.TextoEstadoMover.Text = if ($reparo) { "Quedan rutas sin resolver (por ejemplo, proyectos con cambios sin guardar que no se tocaron, o rutas que hay que corregir a mano). Lea el resultado." } else { "Quedan rutas apuntando a la carpeta antigua. «Reparar rutas…» reescribe lo que se puede, con respaldo; lo demás hay que corregirlo a mano (el resultado dice qué y dónde)." }
+        } else {
+            $c.TextoEstadoMover.Text = if ($reparo) { "Rutas reparadas: ya no queda nada apuntando a la carpeta antigua." } else { "La mudanza no dejó rutas apuntando a la carpeta antigua." }
+        }
+    } elseif ($script:ejecucion.Tipo -eq "mover-comprobar") {
         if ($correcta -and $script:ejecucion.ListoParaMover) {
             $script:moverComprobado = $script:ejecucion.FirmaMudanza
             $c.TextoEstadoMover.Text = "LISTA: la comprobación salió bien. Pulse «Copiar y verificar». Si el resultado avisa de carpetas en uso, se pueden copiar igual; solo habrá que cerrarlas para borrar el original después."
@@ -483,7 +505,9 @@ function Terminar-Mudanza {
         $c.TextoEstadoMover.Text = if ($correcta) { "Mudanza completa y verificada: todo se copió y se comprobó archivo por archivo. El original sigue donde estaba; bórrelo con «Borrar el original» cuando lo haya evaluado. Si el kit estaba dentro de lo movido, cierre este instalador y ábralo desde la ubicación nueva." } else { "La mudanza NO terminó bien. Lea el resultado y el registro. Si dice INCOMPLETA, la copia está hecha y verificada, pero quedan referencias a la ruta antigua sin resolver (están en restos.json, en el registro): corríjalas y compruébelas con restos_de_ruta.py; hasta entonces «Borrar el original» sigue desactivado. En ningún caso se tocó el original." }
         Buscar-UltimaMudanza
     }
-    if ($script:ejecucion.Tipo -eq "mover-comprobar") {
+    if ($script:ejecucion.Tipo -eq "mover-revisar" -or $script:ejecucion.Tipo -eq "mover-reparar") {
+        Escribir-Estado ("Revisión de las rutas de la mudanza: {0}." -f $Resumen.resultado)
+    } elseif ($script:ejecucion.Tipo -eq "mover-comprobar") {
         # «completo» solo dice que la comprobación terminó sin errores, no que la mudanza esté lista.
         Escribir-Estado ("Comprobación terminada: {0}." -f $(if ($correcta -and $script:ejecucion.ListoParaMover) { "lista para copiar" } else { "NO está lista" }))
     } else {
@@ -506,6 +530,23 @@ function Iniciar-Mudanza {
     $script:ejecucion.FirmaMudanza = $firma
     $script:ejecucion.ListoParaMover = $false
     $script:ejecucion.MotivoNoListo = ""
+}
+
+function Iniciar-RevisionDeRutas {
+    # Revisa (solo lectura) o repara (con respaldo) las rutas de la última mudanza que copió. La reparación usa la casilla «Acepto…»
+    # para tocar también proyectos con cambios sin guardar, que tras una mudanza son los que ella misma reescribió.
+    param([bool]$Reparar)
+    $accion = if ($Reparar) { "mudanza-reparar" } else { "mudanza-revisar" }
+    $plan = Nuevo-PlanMantenimiento -Accion $accion -CarpetaPasos (Join-Path $aqui "pasos") -KitRaiz $kit -CarpetaDatos $CarpetaDatos -MoverRegistro $script:mudanzaARevisar.Carpeta -Forzar ($c.ChkMoverForzar.IsChecked -eq $true)
+    $carpeta = Join-Path $CarpetaDatos ("ejecuciones\{0}-{1}" -f (Get-Date -Format "yyyyMMdd-HHmmss"), $accion)
+    $c.TextoSalidaMover.Text = ""
+    $c.TextoEstadoMover.Text = $(if ($Reparar) { "Reparando las rutas…" } else { "Revisando las rutas de la última mudanza (puede tardar unos minutos)…" })
+    Agregar-Consola ("=== Mudanza de carpetas ({0}) ===" -f $(if ($Reparar) { "reparar rutas" } else { "revisar rutas" }))
+    Escribir-Estado "Revisión de las rutas de la mudanza en curso."
+    $script:revisionConRestos = $false
+    Iniciar-Motor -Tipo $(if ($Reparar) { "mover-reparar" } else { "mover-revisar" }) -Plan $plan -Carpeta $carpeta
+    $script:ejecucion.RevisionConRestos = $false
+    $script:ejecucion.RevisionSinRestos = $false
 }
 
 function Iniciar-BorradoOriginal {
@@ -590,6 +631,15 @@ $c.BtnMoverAplicar.Add_Click({
 $c.BtnMoverBorrar.Add_Click({
     if (-not $script:ultimaMudanza) { Buscar-UltimaMudanza; Actualizar-Controles; return }
     if (Confirmar-Accion ("Se va a BORRAR el original:`r`n{0}`r`n`r`nAntes se vuelve a comprobar que no cambió desde la copia y que todo está en`r`n{1}`r`ny, si algo no coincide, no se borra nada. Si coincide, el borrado es definitivo.`r`n`r`n¿Borrar el original?" -f $script:ultimaMudanza.Antes, $script:ultimaMudanza.Despues)) { Iniciar-BorradoOriginal }
+})
+$c.BtnMoverRevisar.Add_Click({
+    if (-not $script:mudanzaARevisar) { Buscar-UltimaMudanza; Actualizar-Controles; return }
+    Iniciar-RevisionDeRutas -Reparar $false
+})
+$c.BtnMoverReparar.Add_Click({
+    if (-not $script:mudanzaARevisar -or -not $script:revisionConRestos) { Actualizar-Controles; return }
+    $forzando = if ($c.ChkMoverForzar.IsChecked -eq $true) { "También se repararán los proyectos con cambios sin guardar en Git (la casilla «Acepto…» está marcada)." } else { "Los proyectos con cambios sin guardar en Git NO se tocan: tras una mudanza lo están los que ella reescribió; para repararlos, marque «Acepto mover aunque haya proyectos con cambios sin guardar»." }
+    if (Confirmar-Accion ("Se reescribirán las rutas que todavía apuntan a`r`n{0}`r`nen los proyectos de`r`n{1}`r`nCada archivo cambiado se guarda antes en una carpeta de respaldo. {2}`r`n`r`n¿Reparar?" -f $script:mudanzaARevisar.Antes, $script:mudanzaARevisar.Despues, $forzando)) { Iniciar-RevisionDeRutas -Reparar $true }
 })
 $c.BtnVerCambios.Add_Click({ Iniciar-Mantenimiento -Accion "ver-cambios" })
 $c.BtnActualizarKit.Add_Click({

@@ -9,6 +9,7 @@ a `Documentos\Proyectos IA`. Con un solo proyecto, use `mover_proyecto.py`. Uso:
     python mover_carpeta.py ANTES --listar-json                # qué hay en el primer nivel, con su peso y su estado de Git
     python mover_carpeta.py ANTES DESPUES --solo A B ...       # lleva solo esos elementos; los demás se quedan en ANTES
     python mover_carpeta.py --borrar-original REGISTRO [--aplicar]   # paso aparte: sin --aplicar solo comprueba
+    python mover_carpeta.py --revisar-restos REGISTRO [--aplicar]    # paso aparte: revisa (y con --aplicar repara) las rutas
 
   ANTES, DESPUES  rutas absolutas actual y nueva. Cada ruta que estaba bajo ANTES pasa a estar bajo DESPUES.
   --aplicar       escribe. Sin ella no se escribe nada, nunca.
@@ -20,6 +21,9 @@ a `Documentos\Proyectos IA`. Con un solo proyecto, use `mover_proyecto.py`. Uso:
                   como vecinos: sus referencias a lo que se fue se reescriben en su sitio, y las referencias a lo que se queda no cambian.
                   Con --solo, el destino se crea si no existe y ANTES no se quita. Las rutas se reescriben elemento por elemento, no por prefijo.
   --sin-vecinos   no revisa los proyectos que ya estaban en la carpeta de destino.
+  --revisar-restos REGISTRO   revisa, en solo lectura, si tras la mudanza cuyo registro es esa carpeta queda algo apuntando a la ruta
+                  antigua (el barrido de `restos_de_ruta.py`); con --aplicar repara lo reescribible, con respaldo, y no toca un proyecto
+                  con cambios sin guardar en Git salvo con --forzar (tras una mudanza lo están los que ella reescribió). Termina con `REVISION_DE_RUTAS: SIN_RESTOS` o `CON_RESTOS`.
   --incluir-historicas  reescribe también las carpetas históricas (por defecto son cortes congelados).
   --no-reinstalar no vuelve a instalar los comandos del kit.
   --comprobar-uso en la comprobación, mira además qué carpetas están en uso (las renombra un instante y las devuelve) y si hay
@@ -616,6 +620,42 @@ def ejecutar(antes: str, despues: str, aplicar: bool, forzar: bool, vecinos: boo
     return informe, 1 if fallos else 0
 
 
+def revisar_restos(carpeta_registro: Path, aplicar: bool, home: Path, forzar: bool = False) -> tuple[list[str], int]:
+    """Revisa (y con `aplicar` repara) las rutas de una mudanza ya hecha, a partir del `resultado.json` de su registro (RK-112).
+
+    Es el barrido de `restos_de_ruta.py` aplicado a lo que dice el registro: qué se movió y adónde. Sin `aplicar` no escribe nada. Un proyecto con cambios sin guardar en Git no se repara salvo con `forzar`, y tras una mudanza lo
+    están los que ella misma reescribió.
+    Termina con 0 aunque queden restos (lo dice la última línea); 2 si el registro no sirve."""
+    import restos_de_ruta
+    archivo = carpeta_registro / "resultado.json"
+    try:
+        resultado = json.loads(archivo.read_text(encoding="utf-8"))
+        antes, despues = os.path.normpath(resultado["antes"]), os.path.normpath(resultado["despues"])
+        elementos = resultado.get("elementos", [])
+        pares = [(e["origen"], e["destino"]) for e in elementos] or [(antes, despues)]
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        raise ErrorDeUso(f"{carpeta_registro} no es el registro de una mudanza ({error})") from error
+    movidos = {er.clave(e["destino"]) for e in elementos}
+    try:
+        carpetas = restos_de_ruta.carpetas_de([Path(despues)], movidos)
+    except mp.ErrorDeUso as error:
+        raise ErrorDeUso(f"la carpeta de destino de la mudanza ya no está: {error}") from error
+    # El original, mientras no se borre, puede quedar dentro del destino (subir proyectos de `ChatGPT` a su carpeta madre): no es de
+    # la mudanza y no se revisa ni se repara.
+    carpetas = [(c, donde) for c, donde in carpetas
+                if not er.reubicar_pares(str(c), [(a, a) for a in {antes, *(o for o, _ in pares)}])]
+    informe = [f"Revisión de las rutas de la mudanza del {str(resultado.get('inicio', '')).replace('T', ' ')}: {antes} -> {despues} "
+               f"({len(carpetas)} proyectos revisados, {'con reparación' if aplicar else 'solo lectura'})."]
+    if aplicar:
+        respaldo = home / ".kit-universal" / "respaldos" / datetime.now().strftime("%Y%m%d-%H%M%S") / "restos"
+        informe.append("Reparación:")
+        informe += restos_de_ruta.reparar(carpetas, antes, despues, pares, respaldo, False, forzar)
+    restos = restos_de_ruta.buscar(carpetas, pares, False)
+    informe += restos_de_ruta.resumen(restos)
+    informe.append("REVISION_DE_RUTAS: " + ("CON_RESTOS" if restos_de_ruta.bloqueantes(restos) else "SIN_RESTOS"))
+    return informe, 0
+
+
 def listar_elementos(antes: Path, despues: Path | None) -> list[dict]:
     """Lo que hay en el primer nivel de `antes`, para elegir qué se lleva: nombre, tipo, tamaño, estado de Git y si choca con el destino."""
     if not antes.is_dir():
@@ -647,6 +687,8 @@ def main(argumentos: list[str] | None = None) -> int:
     a.add_argument("--registro", type=Path, help="carpeta donde se deja el registro de cada mudanza (por defecto ~/.kit-universal/mudanzas)")
     a.add_argument("--borrar-original", type=Path, metavar="REGISTRO",
                    help="borra el original de la mudanza cuyo registro es esta carpeta, tras comprobar que no cambió; sin --aplicar solo comprueba")
+    a.add_argument("--revisar-restos", type=Path, metavar="REGISTRO",
+                   help="revisa si la mudanza cuyo registro es esta carpeta dejó rutas antiguas; con --aplicar repara lo reescribible")
     a.add_argument("--aplicar", action="store_true")
     a.add_argument("--forzar", action="store_true")
     a.add_argument("--sin-vecinos", action="store_true")
@@ -660,6 +702,10 @@ def main(argumentos: list[str] | None = None) -> int:
         if args.borrar_original:
             import mudanza_verificada
             informe, codigo = mudanza_verificada.borrar_original(args.borrar_original, args.aplicar)
+            print("\n".join(informe))
+            return codigo
+        if args.revisar_restos:
+            informe, codigo = revisar_restos(args.revisar_restos, args.aplicar, Path.home(), args.forzar)
             print("\n".join(informe))
             return codigo
         if args.listar_json:

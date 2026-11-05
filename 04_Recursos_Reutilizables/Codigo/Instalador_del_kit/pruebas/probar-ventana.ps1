@@ -49,7 +49,7 @@ try {
     Probar-Caso "La ventana carga y tiene todos sus controles" {
         $salida = & $interprete -NoProfile -ExecutionPolicy Bypass -File (Join-Path $instalador "instalador.ps1") -SoloCargar -CarpetaDatos (Join-Path $temporal "datos") 2>&1
         Exigir ($LASTEXITCODE -eq 0) "instalador.ps1 -SoloCargar falló: $($salida -join ' ')"
-        Exigir (($salida -join " ") -match "Ventana cargada: 88 controles y 9 gu") "No informó los 88 controles y las nueve guías: $($salida -join ' ')"
+        Exigir (($salida -join " ") -match "Ventana cargada: 90 controles y 9 gu") "No informó los 90 controles y las nueve guías: $($salida -join ' ')"
         Exigir (($salida -join " ") -match "Selecci.n de la mudanza: correcta") "La lista de lo que se lleva no se comportó como se espera: $($salida -join ' ')"
     }
 

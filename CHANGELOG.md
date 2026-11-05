@@ -10,6 +10,8 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Agregado
 
+- El banco de pruebas copia a propósito proyectos sin Git con `--sin-git` (RK-107) ([MK-178](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- La pestaña «Mover carpeta» del instalador revisa y repara las rutas de la última mudanza (RK-112) ([MK-178](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Al retomar un proyecto movido, `sesion.py` audita en solo lectura si sus archivos siguen apuntando a la carpeta anterior (RK-110) ([MK-177](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - La comprobación previa de la mudanza de carpetas prevé los restos de la ruta antigua antes de copiar y dice NO si habría alguno que bloquea (RK-109) ([MK-176](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 

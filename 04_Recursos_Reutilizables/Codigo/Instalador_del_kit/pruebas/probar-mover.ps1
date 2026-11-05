@@ -124,6 +124,21 @@ try {
         Exigir ($null -eq $sinDatos.parametros.PSObject.Properties["Registro"]) "sin carpeta de datos no debía llevar Registro"
     }
 
+    Probar-Caso "Los planes de revisar y reparar las rutas de una mudanza llevan el registro, y solo reparar lleva -Aplicar y -Forzar" {
+        $revisar = (Nuevo-PlanMantenimiento -Accion "mudanza-revisar" -CarpetaPasos (Join-Path $instalador "pasos") -KitRaiz $kit -MoverRegistro "C:\datos\mudanzas\20261104-120000" -Forzar $true)[0]
+        $reparar = (Nuevo-PlanMantenimiento -Accion "mudanza-reparar" -CarpetaPasos (Join-Path $instalador "pasos") -KitRaiz $kit -MoverRegistro "C:\datos\mudanzas\20261104-120000" -Forzar $true)[0]
+        Exigir ($revisar.id -eq "15" -and $reparar.id -eq "15") "ambos van al paso 15"
+        Exigir ($revisar.parametros.RevisarRegistro -eq "C:\datos\mudanzas\20261104-120000" -and $reparar.parametros.RevisarRegistro -eq "C:\datos\mudanzas\20261104-120000") "ambos llevan el registro"
+        Exigir ($null -eq $revisar.parametros.PSObject.Properties["Aplicar"] -and $null -eq $revisar.parametros.PSObject.Properties["Forzar"]) "revisar es de solo lectura: ni -Aplicar ni -Forzar"
+        Exigir ($reparar.parametros.Aplicar -eq $true -and $reparar.parametros.Forzar -eq $true) "reparar lleva -Aplicar y la aceptacion de los cambios sin guardar"
+        Exigir (Test-Path -LiteralPath $revisar.script) "el script del paso debe existir"
+    }
+
+    Probar-Caso "Revisar las rutas con algo que no es el registro de una mudanza se niega y dice REVISION_DE_RUTAS: NO" {
+        $r = Ejecutar-Paso @("-KitRaiz", $kit, "-RevisarRegistro", $temporal)
+        Exigir ($r.codigo -eq 1 -and $r.texto -match "REVISION_DE_RUTAS: NO") "debia negarse y decir NO: $($r.texto)"
+    }
+
     Probar-Caso "Sin carpetas, con una ruta relativa o con un origen que no existe, el paso se niega y no dice que esté listo" {
         $sin = Ejecutar-Paso @("-KitRaiz", $kit)
         Exigir ($sin.codigo -eq 1 -and $sin.texto -match "LISTO_PARA_MOVER: NO") "sin carpetas debía salir con 1 y decir NO: $($sin.texto)"
@@ -266,6 +281,10 @@ try {
             # La ventana descubre la mudanza leyendo su carpeta de registros: con -CarpetaDatos van en datos\mudanzas.
             $registro = (Get-ChildItem -LiteralPath (Join-Path $e.base "datos\mudanzas") -Directory | Sort-Object Name -Descending | Select-Object -First 1).FullName
             Exigir ((Test-Path -LiteralPath $e.contenedora) -and (Test-Path -LiteralPath (Join-Path $e.raiz "Proyecto A"))) "tras copiar debían existir el original y la copia"
+            # La ventana revisa las rutas de la mudanza que acaba de hacer: sin restos, y sin tratar el original como un proyecto más.
+            $revision = Ejecutar-PlanComoLaVentana -Plan (& $nuevoPlan "mudanza-revisar" $registro) -Carpeta (Join-Path $e.base "ejecucion-revision")
+            Exigir ($revision.codigo -eq 0 -and $revision.resumen.resultado -eq "completo") "la revision por el motor debia salir bien: $($revision.resumen.resultado) / $($revision.salida -join ' | ')"
+            Exigir (@($revision.salida | Where-Object { $_ -like "REVISION_DE_RUTAS: SIN_RESTOS*" }).Count -eq 1) "la ventana debia ver REVISION_DE_RUTAS: SIN_RESTOS: $($revision.salida -join ' | ')"
             $borrado = Ejecutar-PlanComoLaVentana -Plan (& $nuevoPlan "mover-borrar" $registro) -Carpeta (Join-Path $e.base "ejecucion-3")
         } finally { Restaurar-Usuario }
         Exigir ($borrado.codigo -eq 0 -and $borrado.resumen.resultado -eq "completo") "el borrado por el motor debía salir bien: $($borrado.resumen.resultado) / $($borrado.salida -join ' | ')"
