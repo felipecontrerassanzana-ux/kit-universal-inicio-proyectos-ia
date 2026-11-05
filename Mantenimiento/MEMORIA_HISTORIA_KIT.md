@@ -15,6 +15,7 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
+- 2026-11-05 · Opinión sobre dos listas de herramientas y MK-192: bytes en el verificador y tablero de proyectos
 - 2026-11-05 · ruff, PSScriptAnalyzer y Dependabot en el flujo de GitHub
 - 2026-11-05 · Sesión n: integración de la 3.19.0
 - 2026-11-05 · Sesión m: regla de herramientas de trabajo local y versión 3.19.0
