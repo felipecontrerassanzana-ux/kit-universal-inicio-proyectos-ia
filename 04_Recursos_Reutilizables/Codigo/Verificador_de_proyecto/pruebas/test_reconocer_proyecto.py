@@ -258,5 +258,26 @@ class PruebasCarpeta(Base):
             self.assertEqual(rp.main([str(self.raiz / "Vacia"), "--contenedor"]), 2)
 
 
+class PruebasMemoriaYVersionDeclarada(Base):
+    """RK-128: la memoria con otro nombre y la versión escrita con dos puntos o énfasis."""
+
+    def test_la_version_se_reconoce_con_dos_puntos_enfasis_y_espacios(self) -> None:
+        for texto in ("Kit: 3.3.2", "Kit Universal: 3.3.2", "**Kit:** 3.3.2", "**Kit**: 3.3.2", "kit 3.5.0", "Kit v3.5.0",
+                      "Kit — 3.5.0", "Versión del kit: 3.3.2"):
+            esperada = texto.split()[-1].lstrip("v")
+            self.assertEqual(rp.version_declarada(texto), esperada, texto)
+
+    def test_la_version_no_se_toma_de_un_nombre_de_archivo_ni_de_otra_palabra(self) -> None:
+        for texto in ("kit-3.19.0.zip", "toolkit 2.1.0", "Kit de herramientas", "kit_3.1.0"):
+            self.assertIsNone(rp.version_declarada(texto), texto)
+
+    def test_el_tablero_muestra_la_version_de_una_memoria_con_otro_nombre(self) -> None:
+        carpeta = self.raiz / "Contenedor" / "Uno"
+        escribir(carpeta, "AGENTS.md", "Estado: EN_EJECUCION desde 2026-01-01 · decisión D-1. Detalle en `ESTADO.md`.\n\nReglas.\n")
+        escribir(carpeta, "ESTADO.md", "# Estado\n\n## Estado vigente\n\nKit: 3.19.0\n")
+        fila = rp.fila_de_proyecto(carpeta, "3.19.0")
+        self.assertEqual(fila[2], "3.19.0")
+
+
 if __name__ == "__main__":
     unittest.main()

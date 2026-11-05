@@ -4,6 +4,9 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-120 | Cerrada el 2026-11-05 en MK-195 con lo construido en MK-187: el ahorro proyectado suponía pasar de 4 a 2 respuestas y un cierre con `git status` y commit no baja de 3 o 4; las cuatro muestras dieron 3, 4, 4 y 5. Sin medir un cierre de menos de 150k de contexto |
+| RK-127 | Descartada el 2026-11-05 por decisión de Felipe en MK-195: C-43 mostró casi nada mecánico y C-44 costó menos de la mitad, y reemplazar bloques por código arriesga pisar reglas propias. Lo determinista que queda es RK-77 |
+| RK-128 | Hecho en MK-195: `ubicar_memoria` en `verificar_proyecto.py` lo usan el verificador, `reconocer_proyecto.py` y `comparar_reglas.py`; la versión se lee también de «Kit: 3.3.2». `cobertura.py` no lo necesitaba: ya lo usaba |
 | RK-96 | Hecho en MK-192: `reconocer_proyecto.py --contenedor` saca el tablero de los proyectos de una carpeta |
 | RK-84 | Hecho en MK-192: la comprobación `bytes` de `verificar_proyecto.py` |
 | RK-125 | Hecho en MK-188 (3.19.0) por decisión de Felipe, 2026-11-05, sin esperar un segundo caso porque es una necesidad de trabajo: regla «Herramientas de trabajo local» en el bloque de reglas y en la plantilla breve. Falta verla aplicada por una IA con una restricción de proyecto que diga «instalar» |
