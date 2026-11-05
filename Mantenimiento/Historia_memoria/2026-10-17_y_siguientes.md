@@ -2,6 +2,11 @@
 
 Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). La entrada más reciente va primero.
 
+## 2026-11-05 · Sesión n: integración de la 3.19.0
+
+- Corrección 2026-11-05: decía que la 3.19.0 estaba publicada; es que estaba en la PR 210, abierta, sin integrar; lo comprobó la IA con `gh pr list` y `git log origin/main..HEAD`. Felipe indicó integrarla e instalar los comandos: PR 210 integrada con el flujo en verde (Ubuntu y Windows) y `comprobar_kit.py` en 0 problemas; `instalar.py` actualizó los 10 comandos y la IA comprobó que los 10 declaran la versión 3.19.0 `[verificó: IA]`.
+- Respuestas de Felipe a lo que sigue: ya hizo cierres en Web Tu Punto de Inicio, así que RK-120 se mide en el primer cierre después de adoptar la 3.19.0; no queda nada que reparar con «Reparar rutas…» salvo que mueva un proyecto de prueba; hizo el informe de Web Tu Punto firmando él, dato que falta contrastar para RK-99.
+
 ## 2026-11-05 · Sesión m: regla de herramientas de trabajo local y versión 3.19.0
 
 Este apartado se reemplaza en cada cambio y no pasa de unos 8 KB (DK-046). Lo fechado está en la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md), que no se reescribe.
