@@ -4,6 +4,8 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-96 | Hecho en MK-192: `reconocer_proyecto.py --contenedor` saca el tablero de los proyectos de una carpeta |
+| RK-84 | Hecho en MK-192: la comprobación `bytes` de `verificar_proyecto.py` |
 | RK-125 | Hecho en MK-188 (3.19.0) por decisión de Felipe, 2026-11-05, sin esperar un segundo caso porque es una necesidad de trabajo: regla «Herramientas de trabajo local» en el bloque de reglas y en la plantilla breve. Falta verla aplicada por una IA con una restricción de proyecto que diga «instalar» |
 | RK-122 | Hecho en MK-187 para lo que repetía código: `elegir_copias`, `carpetas_de_mudanzas`, `leer_alias` y `aplicar_alias` viven en `registros_claude.py`. Las otras cuatro herramientas no repetían esas funciones: comparten solo una expresión de una línea, y no se importa entre paquetes distintos por eso |
 | RK-121 | Hecho en MK-187: ninguna regla de migración cambió de sentido desde la 2.6.0, y el anexo pasa a «referencia kit 3.18.0». `comprobar_kit.py` sigue sin cruzar esa cabecera, porque una referencia dice contra qué versión se revisó y `unidad.py publicar` ya mueve la de los documentos que citan la versión anterior |

@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-192 — El verificador de proyecto mira los bytes y el reconocedor saca el tablero de una carpeta de proyectos · 2026-11-05 · RK-96
 - MK-191 — ruff en el flujo de GitHub y Dependabot para las acciones · 2026-11-05
 - MK-190 — El analizador estático de PowerShell entra al flujo de GitHub · 2026-11-05 · RK-126
 - MK-189 — casos C-41 y C-42: primer cierre medido y primera adopción de la 3.19.0, y 3.19.0 integrada · 2026-11-05
