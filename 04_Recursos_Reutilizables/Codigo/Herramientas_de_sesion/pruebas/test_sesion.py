@@ -126,5 +126,40 @@ class PruebasBitacora(unittest.TestCase):
             self.assertEqual(sesion.main(["bitacora", "x", "--proyecto", str(self.raiz / "no_existe")]), 2)
 
 
+class PruebasPrepararCierre(unittest.TestCase):
+    """RK-120: lo mecánico del comienzo del cierre y la medición del final, en una sola llamada cada uno."""
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.raiz = Path(self._tmp.name) / "proyecto"
+        self.marcas = Path(self._tmp.name) / "marcas"
+        self.raiz.mkdir()
+
+    def tearDown(self) -> None:
+        self._tmp.cleanup()
+
+    def test_sin_cambios_no_pone_marca(self) -> None:
+        lineas = sesion.preparar_cierre(self.raiz, self.marcas, AHORA, True)
+        self.assertTrue(lineas[0].startswith("MARCA: no se pone"))
+        self.assertFalse(self.marcas.exists())
+
+    def test_con_cambios_pone_la_marca_y_dice_que_no_es_git(self) -> None:
+        lineas = sesion.preparar_cierre(self.raiz, self.marcas, AHORA, False)
+        self.assertTrue(lineas[0].startswith("MARCA: cierre en curso desde 2026-11-03 18:07:59"))
+        self.assertEqual(len(list(self.marcas.glob("*.json"))), 1)
+        self.assertTrue(any(l.startswith("GIT: no es un repositorio") for l in lineas))
+
+    def test_consumo_sin_registros_dice_sin_datos_y_no_falla(self) -> None:
+        anterior = sesion.CONSUMO
+        try:
+            sesion.CONSUMO = Path(self._tmp.name) / "no-existe.py"
+            self.assertEqual(sesion.consumo_de_la_sesion(self.raiz)[0], "CONSUMO: SIN_DATOS")
+        finally:
+            sesion.CONSUMO = anterior
+
+    def test_la_herramienta_de_consumo_esta_donde_la_busca_sesion(self) -> None:
+        self.assertTrue(sesion.CONSUMO.is_file(), sesion.CONSUMO)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -5,7 +5,8 @@ Uso:
     python sesion.py bitacora "Lo que se hizo en la sesión." [--proyecto RUTA] [--simular]
     python sesion.py ubicacion [--proyecto RUTA] [--registrar]
     python sesion.py retomar   [--proyecto RUTA]
-    python sesion.py cierre    [--proyecto RUTA] [--iniciar] [--sin-cambios]
+    python sesion.py preparar-cierre [--proyecto RUTA] [--sin-cambios]
+    python sesion.py cierre    [--proyecto RUTA] [--iniciar] [--sin-cambios] [--consumo]
     python sesion.py estado NUEVO.md [--titulo "frase"] [--historia RUTA] [--proyecto RUTA] [--simular] [--forzar]
     python sesion.py bloqueo   [--colocar] [--proyecto RUTA] [--simular]
     python sesion.py cobertura {retomar,recibir,revisar,adoptar,iniciar} [--proyecto RUTA] [--sesion REGISTRO.jsonl] [--kit RUTA]
@@ -15,11 +16,15 @@ ubicacion  dice si el proyecto cambió de lugar desde la última vez que este eq
            ubicación actual en ~/.kit-universal/proyectos.json. Ver estado_proyecto.py.
 retomar    lectura mecánica para abrir una sesión, en solo lectura: ubicación, línea de
            estado, estado vigente, Git y tamaños de los documentos.
+preparar-cierre  el comienzo mecánico de un cierre en una sola llamada (RK-120): pone la marca de cierre
+           en curso (salvo con --sin-cambios) y muestra `git status -sb` y `git diff --stat`, en solo lectura.
 cierre     verifica el cierre: estado vigente con la fecha de hoy, línea de bitácora de hoy,
            Git sin cambios y sin commits por subir. Sale con 1 si falta algo. Con --iniciar
            no verifica: pone la marca de cierre en curso (fuera del proyecto, en
            ~/.kit-universal/cierres/); un cierre completo la retira, y si la sesión muere a
-           medias, `retomar` la ve y avisa CIERRE_INTERRUMPIDO con lo que falta.
+           medias, `retomar` la ve y avisa CIERRE_INTERRUMPIDO con lo que falta. Con --consumo,
+           si el cierre sale COMPLETO, agrega las líneas de consumo de la sesión
+           (`consumo_por_proyecto.py --actual`); si no se pueden medir, lo dice y no falla.
 
 estado     pone en la memoria el estado vigente que la IA redactó en NUEVO.md y pasa el
            anterior, sin cambiar su texto, a la historia de la memoria con la fecha de hoy:
@@ -50,6 +55,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -61,6 +67,7 @@ import escribir_estado  # noqa: E402
 import estado_proyecto  # noqa: E402
 
 NOMBRE = "BITACORA_SESIONES.md"
+CONSUMO = Path(__file__).resolve().parents[2] / "Adaptadores" / "Claude_Code" / "consumo_por_proyecto.py"
 EXCLUIDAS = {".git", "node_modules", ".venv", "venv", "__pycache__"}
 ENCABEZADO = (
     "# Bitácora de sesiones\n"
@@ -142,6 +149,37 @@ def agregar(archivo: Path, texto: str, ahora: datetime, simular: bool = False) -
     return linea
 
 
+def preparar_cierre(raiz: Path, marcas: Path, ahora: datetime, sin_cambios: bool) -> list[str]:
+    """Lo mecánico con que empieza un cierre: la marca de cierre en curso y lo que Git ve cambiado. Solo escribe la marca."""
+    lineas = []
+    if sin_cambios:
+        lineas.append("MARCA: no se pone (sesión sin cambios materiales)")
+    else:
+        raiz_marca, _ = estado_proyecto.raiz_del_proyecto(raiz)
+        inicio = estado_proyecto.poner_marca(raiz_marca, marcas, ahora)
+        lineas.append(f"MARCA: cierre en curso desde {inicio.replace('T', ' ')}; se retira sola cuando `cierre` da COMPLETO")
+    if (estado_proyecto.git(raiz, "rev-parse", "--is-inside-work-tree") or "") != "true":
+        lineas.append("GIT: no es un repositorio Git (requisito del kit)")
+        return lineas
+    lineas += ["GIT: git status -sb", estado_proyecto.git(raiz, "status", "-sb") or "(sin salida)",
+               "GIT: git diff --stat", estado_proyecto.git(raiz, "diff", "--stat") or "(sin cambios en archivos seguidos)"]
+    return lineas
+
+
+def consumo_de_la_sesion(raiz: Path) -> list[str]:
+    """Las líneas de `consumo_por_proyecto.py --actual`; si no se pueden obtener, lo dice sin hacer fallar el cierre."""
+    if not CONSUMO.is_file():
+        return ["CONSUMO: SIN_DATOS", f"nota: no está {CONSUMO.name} junto a esta herramienta"]
+    try:
+        salida = subprocess.run([sys.executable, "-I", str(CONSUMO), "--actual", str(raiz)], capture_output=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired) as error:
+        return ["CONSUMO: SIN_DATOS", f"nota: no se pudo medir ({error})"]
+    texto = salida.stdout.decode("utf-8", errors="replace").strip()
+    if salida.returncode != 0 or not texto:
+        return ["CONSUMO: SIN_DATOS", "nota: la medición falló o no devolvió nada"]
+    return texto.splitlines()
+
+
 def main(argumentos: list[str] | None = None) -> int:
     for flujo in (sys.stdout, sys.stderr):
         if hasattr(flujo, "reconfigure"):
@@ -154,12 +192,16 @@ def main(argumentos: list[str] | None = None) -> int:
     b.add_argument("--simular", action="store_true", help="mostrar la línea sin escribirla")
     for nombre, ayuda in (("ubicacion", "dice si el proyecto cambió de lugar desde la última vez que el equipo lo vio"),
                           ("retomar", "lectura mecánica para abrir una sesión: ubicación, estado, Git y tamaños"),
+                          ("preparar-cierre", "pone la marca de cierre en curso y muestra lo que Git ve cambiado"),
                           ("cierre", "verifica que el cierre de la sesión está completo")):
         o = sub.add_parser(nombre, help=ayuda)
         o.add_argument("--proyecto", type=Path, default=Path.cwd(), help="carpeta del proyecto")
         o.add_argument("--registro", type=Path, default=estado_proyecto.REGISTRO, help="archivo del registro de ubicaciones del equipo")
         o.add_argument("--marcas", type=Path, default=estado_proyecto.MARCAS, help="carpeta de las marcas de cierre en curso del equipo")
+        if nombre == "preparar-cierre":
+            o.add_argument("--sin-cambios", action="store_true", help="la sesión no tuvo cambios materiales: no se pone la marca")
         if nombre == "cierre":
+            o.add_argument("--consumo", action="store_true", help="si el cierre sale COMPLETO, agregar las líneas de consumo de la sesión")
             o.add_argument("--iniciar", action="store_true", help="poner la marca de cierre en curso en vez de verificar")
             o.add_argument("--sin-cambios", action="store_true",
                            help="la sesión no tuvo cambios materiales: no exige que el estado vigente lleve la fecha de hoy")
@@ -224,6 +266,8 @@ def main(argumentos: list[str] | None = None) -> int:
                 lineas = estado_proyecto.informe_ubicacion(raiz, args.registro, args.registrar, hoy)
             elif args.orden == "retomar":
                 lineas = estado_proyecto.informe_retomar(raiz, args.registro, hoy, args.marcas)
+            elif args.orden == "preparar-cierre":
+                lineas = preparar_cierre(raiz, args.marcas, datetime.now(), args.sin_cambios)
             elif args.iniciar:
                 raiz_marca, _ = estado_proyecto.raiz_del_proyecto(raiz)
                 inicio = estado_proyecto.poner_marca(raiz_marca, args.marcas, datetime.now())
@@ -236,6 +280,8 @@ def main(argumentos: list[str] | None = None) -> int:
                 elif not completo and estado_proyecto.anotar_pendientes(
                         raiz_marca, args.marcas, datetime.now(), [l[len("falta: "):] for l in lineas if l.startswith("falta: ")]):
                     lineas.append("La marca queda con estos pendientes: la próxima retoma dirá CIERRE_PENDIENTE, no interrumpido.")
+                if completo and args.consumo:
+                    lineas += consumo_de_la_sesion(raiz)
         except (ErrorDeUso, estado_proyecto.ErrorDeUso) as error:
             print(f"Error: {error}", file=sys.stderr)
             return 2

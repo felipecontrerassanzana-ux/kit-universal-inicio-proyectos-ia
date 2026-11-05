@@ -4,6 +4,9 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-122 | Hecho en MK-187 para lo que repetía código: `elegir_copias`, `carpetas_de_mudanzas`, `leer_alias` y `aplicar_alias` viven en `registros_claude.py`. Las otras cuatro herramientas no repetían esas funciones: comparten solo una expresión de una línea, y no se importa entre paquetes distintos por eso |
+| RK-121 | Hecho en MK-187: ninguna regla de migración cambió de sentido desde la 2.6.0, y el anexo pasa a «referencia kit 3.18.0». `comprobar_kit.py` sigue sin cruzar esa cabecera, porque una referencia dice contra qué versión se revisó y `unidad.py publicar` ya mueve la de los documentos que citan la versión anterior |
+| RK-117 | Hecho en MK-187 por pedido de Felipe, sin la medición que el roadmap pedía antes: `ejecutar_resumido.py`, solo con la biblioteca estándar. No hay un gancho que lo ponga solo delante de cada comando; se usa a pedido. Medir si las salidas pesan en un proyecto de código sigue sin hacerse |
 | RK-69 | Aplicada en MK-185 (3.18.0): quién verificó cada dato y la entrada de corrección en la historia. El archivo de correcciones y el de preguntas abiertas no se crearon: se descartaron por duplicar lugares (la historia ya es de solo agregar y los pendientes de la memoria ya son la ubicación única de las preguntas). Las dos primeras ideas ya estaban en MK-162. |
 | RK-107 | Cerrada por Felipe el 2026-11-05 con pruebas en copias (C-35, C-36, C-37 y C-38: cinco proyectos, las IA ejecutan la comprobación antes de informar); no hubo un uso real |
 | RK-124 | Hecho en MK-183 (el encabezado «Instrucción inicial» en MK-182) y probado en tres copias (C-38). Queda sin cubrir la prosa sin carpeta, como «los diez documentos especializados» |
