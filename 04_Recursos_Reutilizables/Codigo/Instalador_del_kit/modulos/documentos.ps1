@@ -121,6 +121,12 @@ function Convertir-MarkdownABloques {
             $i++
             continue
         }
+        if ($recortada -match '^</?(p|div)(\s[^>]*)?>$') {
+            # Las etiquetas que solo centran un bloque (<p align="center">...</p>) no se muestran: el visor ya centra el bloque.
+            & $cerrarParrafo
+            $i++
+            continue
+        }
         if ($recortada -match '^<picture\b') {
             # Un bloque <picture> (imagen según el tema) se muestra como la imagen de Markdown, con el texto alternativo de su <img>.
             & $cerrarParrafo

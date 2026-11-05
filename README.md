@@ -16,11 +16,13 @@ Para que eso funcione, el kit reúne los métodos y las plantillas que indican q
 
 Todo gira en torno a esa carpeta. Un proyecto entra al kit una sola vez, por el camino que corresponde a su origen, y desde ese momento cada sesión de trabajo repite el mismo ciclo: retomar lo que dice la carpeta, trabajar y dejarla al día al cerrar.
 
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="04_Recursos_Reutilizables/Imagenes/ciclo_de_sesiones_oscuro.svg">
   <source media="(prefers-color-scheme: light)" srcset="04_Recursos_Reutilizables/Imagenes/ciclo_de_sesiones_claro.svg">
   <img alt="Ciclo de trabajo con el kit: el proyecto entra una vez con /kit-iniciar, con /kit-adoptar o, si viene de otra IA, con /kit-recibir, /kit-adoptar y /kit-revisar, lo que crea sus documentos en la carpeta; después cada sesión retoma leyendo la carpeta, trabaja y cierra escribiendo en ella, y Git guarda una versión de cada trabajo terminado y de cada cierre" src="04_Recursos_Reutilizables/Imagenes/ciclo_de_sesiones_claro.svg">
 </picture>
+</p>
 
 La entrada cambia según de dónde venga el proyecto. Uno nuevo empieza con `/kit-iniciar`, que lo define contigo y propone cómo organizarlo. Uno que ya existe pasa por `/kit-adoptar`, que propone qué agregarle sin desordenar lo que tiene. Y uno que conducía otra IA se recibe, se adopta y se revisa entero antes de seguir. En los tres casos la IA presenta primero un diagnóstico o una propuesta, y solo escribe cuando la apruebas. Al terminar, la carpeta queda con sus documentos base, que el [manual](MANUAL_USUARIO.md#qué-queda-en-la-carpeta-de-un-proyecto) describe uno por uno.
 
@@ -89,19 +91,23 @@ La [guía de los comandos](04_Recursos_Reutilizables/Adaptadores/Comandos_del_ki
 
 El diagrama de [Cómo funciona](#cómo-funciona) muestra el recorrido completo. Estos dos muestran lo que pasa dentro de él: qué ocurre en una sesión y en qué estados puede estar un proyecto.
 
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="04_Recursos_Reutilizables/Imagenes/sesion_por_dentro_oscuro.svg">
   <source media="(prefers-color-scheme: light)" srcset="04_Recursos_Reutilizables/Imagenes/sesion_por_dentro_claro.svg">
   <img alt="Una sesión por dentro: al retomar, con /kit-retomar, la IA lee la carpeta, la compara con Git, te dice en qué quedó, propone cómo seguir y avisa si conviene otro modelo; al trabajar, por cada parte, tú pides, la IA propone, tú apruebas, la IA ejecuta y comprueba y se guarda una versión, con /kit-redactar para un documento y /kit-informe para un informe; al cerrar, con /kit-cierre, deja la memoria al día, registra decisiones y bitácora, guarda la versión y verifica que todo quedó escrito, y después puedes hacer /clear" src="04_Recursos_Reutilizables/Imagenes/sesion_por_dentro_claro.svg">
 </picture>
+</p>
 
 Cada sesión empieza leyendo y termina escribiendo. En medio, el trabajo avanza por partes: pides, la IA propone, apruebas, y solo entonces ejecuta y comprueba; cada parte terminada queda como una versión en Git antes de pasar a la siguiente. Si la parte es un documento que leerá una persona, se trabaja con `/kit-redactar`, y si es un informe, con `/kit-informe`. El cierre no da la sesión por terminada hasta comprobar que todo quedó escrito.
 
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="04_Recursos_Reutilizables/Imagenes/estados_del_proyecto_oscuro.svg">
   <source media="(prefers-color-scheme: light)" srcset="04_Recursos_Reutilizables/Imagenes/estados_del_proyecto_claro.svg">
   <img alt="Estados de un proyecto: sin el kit, entra en ejecución una sola vez con /kit-iniciar, /kit-adoptar o /kit-recibir; en ejecución, cada sesión retoma, trabaja y cierra; con /kit-pausar pasa a pausado, sin trabajo nuevo, y vuelve con /kit-reactivar con el alcance que decidas; una versión nueva del kit se adopta con /kit-adoptar cuando tú lo decides, sin reorganizar el proyecto" src="04_Recursos_Reutilizables/Imagenes/estados_del_proyecto_claro.svg">
 </picture>
+</p>
 
 Un proyecto entra al kit una sola vez y desde entonces está en ejecución o pausado. Pausar es una decisión tuya, con su motivo escrito; mientras dura, la IA no hace trabajo nuevo salvo una revisión que autorices expresamente, y al retomar solo te recuerda la pausa. Reactivar también lo decides tú, con el alcance que quieras. Cuando sale una versión nueva del kit, el proyecto no cambia solo: la adopta con `/kit-adoptar` cuando lo decides.
 

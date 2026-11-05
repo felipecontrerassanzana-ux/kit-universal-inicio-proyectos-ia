@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-181 — Diagramas centrados en el README y la arquitectura, y el visor del instalador ignora las etiquetas de centrado · 2026-11-05
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Los diagramas de operación quedaban alineados a la izquierda; Felipe pidió centrarlos. Con `<p align="center">` el visor de la pestaña Guías del instalador habría mostrado las etiquetas como texto suelto (se observó con el visor antes de corregirlo). | Lo que se ve en GitHub y lo que se ve en el visor del instalador debe leerse bien en los dos; las pruebas del visor cubren cada construcción HTML que usa el kit. | El visor solo reconocía bloques que empiezan con `<picture>`. | Los seis `<picture>` (tres del README y tres de ARQUITECTURA_DEL_KIT.md) van dentro de `<p align="center">`. `documentos.ps1` ignora las líneas que solo abren o cierran `<p>` o `<div>`, con una prueba nueva en probar-guias.ps1. | README.md; ARQUITECTURA_DEL_KIT.md; 04_Recursos_Reutilizables/Codigo/Instalador_del_kit/modulos/documentos.ps1 y pruebas/probar-guias.ps1 |
+
+Comprobado: probar-guias.ps1 en 9 de 9 en pwsh y en powershell.exe; PSScriptAnalyzer en 0 hallazgos; BOM de los scripts conservado; comprobar_kit.py en 0 problemas. No comprobado: cómo centra GitHub los diagramas (repositorio privado; `<p align="center">` es el método que GitHub documenta para centrar imágenes en Markdown, no se abrió la página).
+
 ## MK-180 — Los diagramas de la arquitectura del kit, en SVG claro y oscuro como los del README · 2026-11-05
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

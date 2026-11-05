@@ -29,11 +29,13 @@ El código es determinista, no consume contexto y no alucina. La IA aporta juici
 
 ## 3. Anatomía: las capas
 
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="04_Recursos_Reutilizables/Imagenes/capas_del_kit_oscuro.svg">
   <source media="(prefers-color-scheme: light)" srcset="04_Recursos_Reutilizables/Imagenes/capas_del_kit_claro.svg">
   <img alt="Capas del kit, de arriba abajo: la persona escribe un comando y decide; los comandos del kit, diez procedimientos instalados para Claude Code, ChatGPT Codex y OpenCode, llaman a las herramientas locales, en Python y PowerShell sin dependencias externas; las herramientas leen y escriben los archivos del proyecto bajo Git, la única fuente de verdad (reglas, memoria, decisiones, registros y entregables). A un lado, las reglas y el método, texto que lee la IA: el núcleo común, los métodos transversales y los módulos por tipo de trabajo" src="04_Recursos_Reutilizables/Imagenes/capas_del_kit_claro.svg">
 </picture>
+</p>
 
 - **Núcleo, métodos y módulos.** Texto que la IA lee. El núcleo es lo que usa todo proyecto: iniciar, recibir, retomar, pausar, el control de colaboración y decisiones. Los métodos son transversales (investigar, analizar fuentes, comparar alternativas, trazabilidad). Los módulos se eligen según el tipo de trabajo: documental, evaluación de productos, sitios web, procesos, instalación y mantenimiento recuperable, migración entre proveedores de IA.
 - **Comandos.** Diez procedimientos con el estándar de skills, que se instalan y se adaptan a tres aplicaciones: Claude Code, ChatGPT Codex y OpenCode. Una persona los invoca; la IA no los dispara sola.
@@ -64,11 +66,13 @@ Tres propiedades sostienen el modelo:
 
 ### 5.1. Ciclo de una sesión
 
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="04_Recursos_Reutilizables/Imagenes/sesion_codigo_e_ia_oscuro.svg">
   <source media="(prefers-color-scheme: light)" srcset="04_Recursos_Reutilizables/Imagenes/sesion_codigo_e_ia_claro.svg">
   <img alt="Qué hace el código y qué hace la IA en cada tramo de una sesión. Al retomar, el código reúne el estado, revisa Git, lista la lectura obligatoria y comprueba que se abrió de verdad; la IA lee entero, contrasta, informa y propone. Al trabajar, el código mide horas y tokens y avisa si la conversación pasa de 150k tokens; tú pides, la IA propone, tú apruebas y la IA ejecuta y comprueba. Al cerrar, el código cruza los pendientes del estado anterior con el nuevo, archiva sin duplicar la historia y detecta un cierre interrumpido; la IA redacta el nuevo estado y registra decisiones y bitácora, y tú autorizas el commit. La sesión siguiente empieza en una conversación nueva y retoma desde los archivos" src="04_Recursos_Reutilizables/Imagenes/sesion_codigo_e_ia_claro.svg">
 </picture>
+</p>
 
 `sesion.py` reúne lo mecánico en cada extremo. Al retomar: ubicación del proyecto, lista de lectura obligatoria, estado vigente, marcas de lo no comprobado y estado de Git. Al cerrar: reemplazo del estado, archivo de lo anterior y registro de la sesión.
 
@@ -99,11 +103,13 @@ Antes de que la IA explore un proyecto existente, el código hace dos pasadas, s
 
 Mover un proyecto, o una carpeta con muchos, cambia rutas absolutas y enlaces relativos dentro de los archivos. El motor de mudanza no renombra a ciegas:
 
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="04_Recursos_Reutilizables/Imagenes/mudanza_verificada_oscuro.svg">
   <source media="(prefers-color-scheme: light)" srcset="04_Recursos_Reutilizables/Imagenes/mudanza_verificada_claro.svg">
   <img alt="Mudanza verificada en cinco pasos: comprobar (manifiesto del origen y previsión de restos), copiar sin seguir enlaces simbólicos, verificar byte por byte con código independiente, reescribir rutas absolutas y enlaces relativos con respaldo, y barrer los restos de la ruta antigua. Si no queda ninguno, la mudanza queda completa y se puede borrar el original; si queda alguno, queda incompleta y se bloquea el borrado" src="04_Recursos_Reutilizables/Imagenes/mudanza_verificada_claro.svg">
 </picture>
+</p>
 
 1. **Comprobar.** Calcula el manifiesto del origen (tamaño, fechas, atributos, huella SHA-256 por archivo) y prevé los restos de la ruta antigua que habría; si alguno bloquea, lo dice antes de copiar.
 2. **Copiar** el árbol sin seguir enlaces simbólicos ni uniones de dependencias.
