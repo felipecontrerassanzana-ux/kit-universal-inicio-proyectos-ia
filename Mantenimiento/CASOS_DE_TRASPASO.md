@@ -23,6 +23,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-20 | 2026-10-27 | Kit Universal, este repositorio | `/kit-redactar` | Verificación del manual: VS Code faltaba y dos documentos desfasados sobre los comandos |
 | C-21 | 2026-11-02 | Kit Universal, este repositorio | `/kit-retomar` con propuestas numeradas | Felipe respondió por número a las siete propuestas en un solo mensaje |
 | C-22 | 2026-11-02 | Phoenix_Subtitle_Workflow | `/kit-adoptar` con la 3.10.0, con medición | Adopción escrita con +86,2k tokens de contexto; RK-56 cerrada; el commit y la comprobación de la carga quedan de Felipe |
+| C-46 | 2026-11-06 | Equipo de un arquitecto de la oficina de Felipe, que usa ChatGPT de forma personal | Instalador del kit en un equipo sin herramientas y `/kit-…` en la app de ChatGPT Codex, contado por Felipe | El instalador detectó la app, marcó lo que faltaba, instaló todo y la segunda evaluación quedó en orden; los comandos funcionaron en un proyecto nuevo. Codex no detecta el modelo y deja seguir con el que haya, y no tiene `/clear` en la app, sino `/new` |
 | C-45 | 2026-11-05 | Web Tu Punto de Inicio, proyecto real | `/kit-informe` (borrador B del segundo preinforme, D-067), leído por el mantenimiento en solo lectura | El borrador, firmado por Felipe en primera persona, trae unas 20 recomendaciones y varios compromisos que Felipe no dictó («preinforme 2 generalo»). Lo cubre que se declara borrador y que «recomiendo» es una propuesta; RK-99 pasa a tener un segundo caso |
 | C-44 | 2026-11-05 | Web Tecno, proyecto real | `/kit-adoptar` de la 3.3.2 a la 3.19.0 en la sesión de Felipe, caso (c), con el consumo medido | Adoptada (WEB-D-048) con el verificador en 0 errores; costó 31 respuestas y 4,4 M de entrada, menos de la mitad que C-43. No se pudo comprobar qué pasos fueron mecánicos |
 | C-43 | 2026-11-05 | ia-local-piloto, proyecto real | `/kit-adoptar` a la 3.19.0 en la sesión de Felipe, caso (b), con el consumo medido | Adoptada (D-071), con el verificador en 0 errores y la CI en verde; casi nada fue mecánico y costó 62 respuestas y 16,6 M de entrada, con el contexto en 367k. Una brecha del kit (la memoria con otro nombre) y dos particularidades del proyecto |
@@ -542,6 +543,19 @@ Observado:
 - La tabla de cobertura marca como NO_COMPROBADO que una IA aplique la regla ante una restricción que dice «instalar», y es exacto: nadie la vio funcionar. La memoria pesa 5,1 KB, no quedó «3.18.0» en documentos vigentes, los enlaces a D-068, al registro y a E46 apuntan a encabezados que existen, y el árbol quedó limpio. Dejó declarado qué no adoptó (el control 18 de AGENTS y el aviso de conversación larga).
 
 Evaluación del mantenimiento, 2026-11-05: sin fallos del kit. Es la primera adopción de la 3.19.0 y la regla llegó entera. Falta ver la regla en uso: la primera instalación real, probablemente Poppler o PyMuPDF para mirar el PDF del borrador B, debería quedar en el registro con su versión y cómo se quita.
+
+## C-46 · Equipo de un arquitecto de la oficina · instalador del kit y comandos en la app de ChatGPT Codex
+
+Contexto: 2026-11-06. Felipe instaló el kit en el equipo de un arquitecto de su oficina, que usa ChatGPT de forma personal, con el plan normal y sin clave de API. Lo contó en la conversación; el mantenimiento no vio el equipo ni abrió el proyecto de prueba. Es la primera prueba guiada de ChatGPT Codex (RK-32) y el primer uso del instalador en un equipo de otra persona.
+
+Observado, según Felipe:
+
+- El equipo no tenía ninguna de las herramientas. El instalador detectó la app de GPT, dejó como no disponibles las aplicaciones obligatorias que informa y mostró la app de GPT «detectada, sin comandos». Instaló todo, «100 % perfecto»; una segunda evaluación con la misma app dejó todo en orden.
+- En Codex abrió un proyecto, creó su carpeta y probó los comandos del kit: funcionan y Codex hace lo que le corresponde. Felipe dice que se invocan con `/` y no con `@` como en OpenCode. No se comprobó la forma exacta: la documentación de Codex da `$` y el nombre, o el menú `/skills`.
+- Los comandos piden «el modelo más potente», pero Codex no detecta ni propone el modelo: el comando avisa y deja seguir con el mismo, por ejemplo para un cierre. Falta saber qué modelo corresponde a cada nivel del kit en Codex.
+- Los textos del kit mandaban `/clear` para abrir una conversación nueva. En la app de Codex ese comando no está en la documentación y el equivalente es `/new`, que es integrado de Codex. Felipe lo probó: abre un chat nuevo y el anterior queda en la lista de conversaciones, de donde se puede volver a abrirlo.
+
+Evaluación del mantenimiento, 2026-11-06: el instalador y los comandos cumplen en un equipo ajeno y limpio, que es lo que RK-34 y RK-32 necesitaban ver; no hay fallo del kit en eso. Los dos hallazgos se atendieron en MK-197: los comandos instalados para Codex y OpenCode dicen `/new`, y se escribió la traducción de niveles a modelos de Codex, provisional (`Adaptadores/Codex/MODELOS.md`). Queda por decidir qué hace un comando cuando no puede saber el modelo (RK-130). Límites: el relato es de Felipe; no se supo la versión de Codex ni qué modelos veía el selector de ese plan; la prueba fue de comandos de entrada y cierre, no de una recepción o una adopción con un modelo de Codex.
 
 ## C-45 · Web Tu Punto de Inicio · un informe real con recomendaciones en la voz de quien firma
 

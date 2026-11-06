@@ -53,7 +53,7 @@ La causa es la longitud de la conversación: cada mensaje reenvía todo lo anter
 | Aplicación | Medir | Limpiar o compactar | Otros |
 |---|---|---|---|
 | Claude Code | `/usage` (la semana con `w`) y `/context` | `/clear` al cambiar de tarea; `/compact` con instrucciones de qué conservar | `/effort` baja el razonamiento; los hooks de `PreToolUse` pueden filtrar salidas de pruebas; un `CLAUDE.md` corto y las instrucciones de tareas específicas en skills; consultar la [página de costos](https://code.claude.com/docs/en/costs) |
-| OpenCode | Sin comando de uso documentado en las páginas consultadas | `compaction.auto` (activa por defecto) compacta al llenarse; `compaction.prune` quita salidas antiguas de herramientas y viene desactivada | `small_model` para tareas livianas; modelo por agente en la clave `agent` |
-| ChatGPT Codex | Sin dato en las páginas consultadas | Sin dato | Esfuerzo de razonamiento en `/model` |
+| OpenCode | Sin comando de uso documentado en las páginas consultadas | `/new` al cambiar de tarea; `compaction.auto` (activa por defecto) compacta al llenarse; `compaction.prune` quita salidas antiguas de herramientas y viene desactivada | `small_model` para tareas livianas; modelo por agente en la clave `agent` |
+| ChatGPT Codex | Sin dato en las páginas consultadas | `/new` al cambiar de tarea; sin dato de compactación | Esfuerzo de razonamiento en `/model` o en el control bajo el cuadro de texto |
 
 Documentación consultada el 2026-10-26: [costos de Claude Code](https://code.claude.com/docs/en/costs), [pasarelas](https://code.claude.com/docs/en/llm-gateway), [configuración de OpenCode](https://opencode.ai/docs/config/) y [modelos de Codex](https://learn.chatgpt.com/docs/models).

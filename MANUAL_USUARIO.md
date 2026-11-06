@@ -270,10 +270,10 @@ Abrir una conversación nueva en el mismo proyecto no pierde nada, porque el est
 1. **Empezar:** `/kit-retomar`. Lee las reglas y la memoria persistente del proyecto y te dice en qué quedó y qué sigue.
 2. **Trabajar** una sola tarea.
 3. **Cerrar:** `/kit-cierre`. Deja la memoria al día para la próxima sesión.
-4. **Empezar de nuevo,** en la misma ventana o en otra: en Claude Code, `/clear` abre una conversación vacía; la anterior queda guardada y vuelve con `/resume`. Luego, otra vez `/kit-retomar`.
+4. **Empezar de nuevo,** en la misma ventana o en otra: en Claude Code, `/clear` abre una conversación vacía; la anterior queda guardada y vuelve con `/resume`. En ChatGPT Codex y en OpenCode se usa `/new`. Luego, otra vez `/kit-retomar`.
 
 ```
-/kit-retomar  ->  trabajar una tarea  ->  /kit-cierre  ->  /clear o ventana nueva  ->  /kit-retomar ...
+/kit-retomar  ->  trabajar una tarea  ->  /kit-cierre  ->  /clear o /new, o ventana nueva  ->  /kit-retomar ...
  lee archivos      tú pides y apruebas     escribe en los    vacía la conversación,     lee archivos
  del proyecto                              archivos          no el proyecto             del proyecto
 ```
@@ -288,11 +288,11 @@ Qué vive dónde, y qué pasa con ello al empezar una conversación nueva:
 | Cambios del proyecto | Archivos y, si hay Git, sus versiones | Siguen ahí |
 | Una idea conversada o una decisión sin registrar | Solo la conversación | Se pierde: regístrala antes con `/kit-cierre` |
 
-El modelo se elige en la aplicación y no queda en los archivos; en Claude Code se cambia con `/model` (ver [MODELOS.md](04_Recursos_Reutilizables/Adaptadores/Claude_Code/MODELOS.md)).
+El modelo se elige en la aplicación y no queda en los archivos; en Claude Code se cambia con `/model` (ver [MODELOS.md](04_Recursos_Reutilizables/Adaptadores/Claude_Code/MODELOS.md)). En ChatGPT Codex se elige con el control que está bajo el cuadro de texto (ver los [modelos de Codex](04_Recursos_Reutilizables/Adaptadores/Codex/MODELOS.md)). Codex no avisa qué modelo es el adecuado para cada comando: si un comando te dice que conviene otro nivel, cámbialo ahí.
 
-`/clear` y una ventana nueva cuestan lo mismo al empezar. Para retomar no uses `/resume`: vuelve a cargar la conversación vieja y con ella su costo, y la continuidad ya la da `/kit-retomar` desde los archivos. `/compact` es distinto: resume la conversación y sigue en ella, útil cuando el mismo tema continúa.
+`/clear` (o `/new`) y una ventana nueva cuestan lo mismo al empezar. Para retomar no uses `/resume`: vuelve a cargar la conversación vieja y con ella su costo, y la continuidad ya la da `/kit-retomar` desde los archivos. `/compact` es distinto: resume la conversación y sigue en ella, útil cuando el mismo tema continúa.
 
-En las otras aplicaciones el ciclo es el mismo; cambia el comando que abre una conversación nueva. Cómo se llama en cada una está pendiente de investigar.
+En las otras aplicaciones el ciclo es el mismo; cambia el comando que abre una conversación nueva: `/new` en ChatGPT Codex (en su aplicación de escritorio, `Ctrl+N` también; el chat anterior queda en la lista de conversaciones y se puede volver a abrir) y en OpenCode. La lista por aplicación está en [NIVELES_DE_MODELO.md](04_Recursos_Reutilizables/Adaptadores/NIVELES_DE_MODELO.md).
 
 ## Glosario
 

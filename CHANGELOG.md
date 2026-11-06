@@ -10,6 +10,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Agregado
 
+- Traducción provisional de los niveles de modelo del kit a los modelos de ChatGPT Codex, en `Adaptadores/Codex/MODELOS.md`, y la tabla de cómo abrir una conversación nueva en cada aplicación; caso C-46, el kit en la app de Codex ([MK-197](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Caso C-44, adopción de la 3.19.0 en un proyecto con el kit 3.3.2 declarado, con su consumo medido (MK-194) ([MK-194](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Caso C-43, primera adopción de la 3.19.0 en un proyecto con reglas y memoria propias, con su consumo medido, y RK-127 y RK-128 en el roadmap (MK-193) ([MK-193](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `verificar_proyecto.py` mira los bytes de los archivos (`bytes`): saltos de línea mezclados, `.ps1` sin BOM y `.cmd` con tildes o LF; `reconocer_proyecto.py --contenedor` saca el tablero de los proyectos de una carpeta. Cierra RK-84 y RK-96 ([MK-192](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
@@ -18,6 +19,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Cambiado
 
+- Los comandos instalados para Codex y OpenCode dicen `/new`, no `/clear`, para abrir una conversación nueva ([MK-197](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - El comprobador de coherencia corre también ruff y PSScriptAnalyzer en local, y avisa si falta alguno ([MK-196](Mantenimiento/REGISTRO_MEJORAS_KIT.md)) ([MK-196](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Casos C-41 y C-42 anotados y RK-120 con su segunda muestra, sin decidir; la 3.19.0 integrada en main ([MK-189](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 

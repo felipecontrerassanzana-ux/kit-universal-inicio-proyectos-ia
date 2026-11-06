@@ -186,6 +186,13 @@ class PruebasOtrasAplicaciones(unittest.TestCase):
             yaml = self.destino / nombre / "agents" / "openai.yaml"
             self.assertEqual(yaml.read_text(encoding="utf-8"), "policy:\n  allow_implicit_invocation: false\n")
 
+    def test_codex_y_opencode_abren_la_conversacion_con_new(self) -> None:
+        """Caso C-46: en la app de Codex no hay /clear; /new abre una conversación nueva (también en OpenCode)."""
+        self.instalar()
+        contenido = (self.destino / "kit-cierre" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertNotIn("`/clear`", contenido)
+        self.assertIn("`/new`", contenido)
+
     def test_las_rutas_instaladas_existen(self) -> None:
         import re
 
