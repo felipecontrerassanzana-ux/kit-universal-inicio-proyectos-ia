@@ -1,6 +1,6 @@
 # Niveles de modelo por capacidad y modo reducido
 
-Este archivo define los tres niveles de modelo del kit por lo que el modelo debe ser capaz de hacer, no por su nombre, y dice cómo cambiar de modelo en cada aplicación. Lo leen los comandos del kit instalados en aplicaciones que no son Claude Code. Para Claude Code, la traducción a modelos concretos está en [MODELOS.md](Claude_Code/MODELOS.md); es el único lugar del kit con nombres de modelos.
+Este archivo define los tres niveles de modelo del kit por lo que el modelo debe ser capaz de hacer, no por su nombre, y dice cómo cambiar de modelo en cada aplicación. Lo leen los comandos del kit instalados en aplicaciones que no son Claude Code. La traducción a modelos concretos está en [MODELOS.md de Claude Code](Claude_Code/MODELOS.md) y en [MODELOS.md de Codex](Codex/MODELOS.md); son los únicos lugares del kit con nombres de modelos. Para OpenCode no hay traducción: depende del proveedor que la persona conecte.
 
 Qué nivel conviene a cada tarea está en el [componente 05](../../01_Inicio_Universal/05_AGENTS_PLANTILLA.md), sección «Nivel de modelo según la tarea».
 
@@ -20,9 +20,20 @@ Un modelo local o de ventana chica queda en el nivel rápido aunque sea bueno en
 |---|---|---|
 | Claude Code | `/model` y, en el selector, la tecla `s` | `/model` con el nombre; ver [MODELOS.md](Claude_Code/MODELOS.md) |
 | OpenCode | `/models` elige el modelo; al abrir, `--model` o `-m` con la forma `proveedor/modelo` | Clave `model` de `opencode.json`, con la misma forma. Orden al arrancar: la opción `--model`, la clave `model`, el último modelo usado, el primero por prioridad interna |
-| ChatGPT Codex | `/model` en la terminal, que también ajusta el esfuerzo de razonamiento; `codex --model nombre` al abrir; en la aplicación de escritorio y la web, el control bajo el cuadro de texto | Clave `model` en `config.toml` |
+| ChatGPT Codex | `/model` en la terminal, que también ajusta el esfuerzo de razonamiento; `codex --model nombre` al abrir; en la aplicación de escritorio, la extensión y la web, el control bajo el cuadro de texto (en la aplicación, «Advanced» deja elegir modelo, esfuerzo o velocidad). Qué modelo corresponde a cada nivel: [MODELOS.md de Codex](Codex/MODELOS.md) | Clave `model` en `config.toml` |
 
-Documentación consultada el 2026-10-25: [modelos de OpenCode](https://opencode.ai/docs/models/), [configuración de OpenCode](https://opencode.ai/docs/config/) y [modelos de Codex](https://learn.chatgpt.com/docs/models).
+Documentación consultada el 2026-10-25: [modelos de OpenCode](https://opencode.ai/docs/models/), [configuración de OpenCode](https://opencode.ai/docs/config/) y [modelos de Codex](https://learn.chatgpt.com/docs/models). Vuelta a consultar la de Codex el 2026-11-06.
+
+## Cómo abrir una conversación nueva en cada aplicación
+
+| Aplicación | Comando |
+|---|---|
+| Claude Code | `/clear` |
+| ChatGPT Codex, aplicación de escritorio | `/new` (el menú se abre con `/`); en la documentación de la aplicación no figura `/clear` |
+| ChatGPT Codex, terminal | `/new` (deja la pantalla) o `/clear` (también la limpia) |
+| OpenCode, terminal | `/new`; según su documentación, `/clear` es un alias, pero aparece solo en algunas de sus páginas y conviene comprobarlo en la versión instalada. También `Ctrl+X` y luego `N` |
+
+Documentación consultada el 2026-11-06: [comandos de Codex](https://developers.openai.com/codex/cli/slash-commands), [comandos de la aplicación](https://learn.chatgpt.com/codex/reference/slash-commands) y [la terminal de OpenCode](https://opencode.ai/v2/docs/cli/tui/). Los comandos del kit instalados para Codex y OpenCode dicen `/new`.
 
 Además del modelo, estas aplicaciones permiten subir o bajar el razonamiento: en OpenCode, las variantes del modelo (`variant_cycle` las recorre; sus nombres dependen del proveedor) y, en Codex, el esfuerzo de razonamiento de `/model`. Para un comando del nivel más capaz, subir el esfuerzo con un modelo intermedio no equivale a un modelo más capaz: el kit no lo trata como equivalente hasta probarlo.
 

@@ -69,6 +69,8 @@ REEMPLAZOS_NEUTROS = [
      "que lee los registros de la aplicación, y di en una línea su contexto actual y la entrada procesada de la sesión y, en otra, "
      "el total del proyecto (la línea «proyecto entero»: sesiones, entrada procesada y salida, sin las horas); "
      "si no hay Python o dice `SIN_DATOS`, omítelo.", ""),
+    # Codex (app, extensión y terminal) y OpenCode abren la conversación nueva con /new; /clear es de Claude Code (y de la terminal de Codex).
+    ("`/clear`", "`/new`"),
     ("Claude Code", "esta aplicación"),
     ("`/kit-", "`kit-"),
     ("$ARGUMENTS", "el texto que el usuario escribió junto al comando"),
