@@ -21,6 +21,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Cambiado
 
+- El mensaje de cierre de los comandos instalados para Codex y OpenCode ofrece el botón «New chat» o Ctrl+N si el menú no muestra `/new`; documentadas las condiciones en que la aplicación de escritorio de Codex ofrece `/new`. Detalle en el registro de mejoras, MK-201 ([MK-201](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - El comando `/kit-informe` marca «[a confirmar por quien firma]» lo que el responsable no dictó (RK-99), y el README y el diagrama de la sesión nombran `/new` para Codex y OpenCode; los ganchos de Codex reciben el modelo (RK-130). Detalle en el registro de mejoras, MK-198 ([MK-198](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Los comandos instalados para Codex y OpenCode dicen `/new`, no `/clear`, para abrir una conversación nueva ([MK-197](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - El comprobador de coherencia corre también ruff y PSScriptAnalyzer en local, y avisa si falta alguno ([MK-196](Mantenimiento/REGISTRO_MEJORAS_KIT.md)) ([MK-196](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).

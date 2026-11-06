@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-201 — Por qué /new no aparece en la aplicación de escritorio de Codex y qué hacer: condiciones del comando, botón New chat y Ctrl+N · 2026-11-06 · RK-44
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Felipe informó que en su aplicación de escritorio de Codex no le aparece /new, que el kit manda para abrir una conversación nueva (MK-197). En el equipo del arquitecto (C-46) sí funcionó. | Antes de escribir algo que dependa del comportamiento de una aplicación, consultar su documentación oficial vigente y, si se puede, observarlo (AGENTS y preferencias de Felipe); decir qué se comprobó y qué no. | El kit daba /new como único camino sin decir que depende del contexto de la conversación, y no daba alternativa si el menú no lo muestra. | Leída la página de comandos de la aplicación (28 comandos, /new con «when available») y el código de la aplicación instalada (26.1103.3517.0): /new se activa solo con una conversación local ya empezada, ejecución local, fuera de un chat sin proyecto y de un proyecto de ChatGPT (g-p-…), no Aeon, fuera de las ventanas de atajo global, superposición y dictado, y con el cuadro de texto vacío; la alternativa es el botón New chat, Ctrl+N o Ctrl+Shift+O (verificado en el código; la documentación solo da los de macOS). Anotado en Codex/MODELOS.md y en NIVELES_DE_MODELO.md; el mensaje de cierre de los comandos instalados para Codex y OpenCode dice «si el menú no lo muestra, el botón «New chat» o Ctrl+N» y una prueba lo cubre. Reinstalados los comandos de Codex en el equipo de Felipe con instalar.py. | 04_Recursos_Reutilizables/Adaptadores/Codex/MODELOS.md; 04_Recursos_Reutilizables/Adaptadores/NIVELES_DE_MODELO.md; 04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/instalar.py y pruebas/test_instalar.py; Mantenimiento/CASOS_DE_TRASPASO.md |
+
+Por pedido de Felipe, 2026-11-06. Comprobado: 27 pruebas del instalador; la lista de comandos y los atajos de la documentación; el código de la aplicación instalada (condición, módulos del host local, de la ventana de atajo y de la conversación actual, y las teclas del comando New Chat). Sin comprobar: en cuál condición cae el chat de Felipe (no se vio su pantalla); que Ctrl+N abra un chat que dispare el gancho del modelo; el comportamiento en otra versión de la aplicación (el código es minificado y puede cambiar); los atajos de la extensión de VS Code (solo se vio que su comando es ctrl+n).
+
 ## MK-200 — Caso C-47: el gancho del modelo (MK-199) corre en el Codex de Felipe y la IA sabe el modelo · 2026-11-06 · RK-130
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
