@@ -23,6 +23,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-20 | 2026-10-27 | Kit Universal, este repositorio | `/kit-redactar` | Verificación del manual: VS Code faltaba y dos documentos desfasados sobre los comandos |
 | C-21 | 2026-11-02 | Kit Universal, este repositorio | `/kit-retomar` con propuestas numeradas | Felipe respondió por número a las siete propuestas en un solo mensaje |
 | C-22 | 2026-11-02 | Phoenix_Subtitle_Workflow | `/kit-adoptar` con la 3.10.0, con medición | Adopción escrita con +86,2k tokens de contexto; RK-56 cerrada; el commit y la comprobación de la carga quedan de Felipe |
+| C-47 | 2026-11-06 | Codex de Felipe, con el gancho del modelo (MK-199) | Gancho `SessionStart` de `aviso_modelo.py` aprobado por Felipe y una pregunta a Codex por su modelo, contado por Felipe | El gancho corrió y su línea llegó a la IA: Codex respondió «Estoy usando gpt-6-luna, que el kit clasifica provisionalmente como nivel rápido». El modelo de la sesión no era el de `config.toml` (`gpt-6.1-sol`), así que el gancho lee el modelo activo y no el predeterminado |
 | C-46 | 2026-11-06 | Equipo de un arquitecto de la oficina de Felipe, que usa ChatGPT de forma personal | Instalador del kit en un equipo sin herramientas y `/kit-…` en la app de ChatGPT Codex, contado por Felipe | El instalador detectó la app, marcó lo que faltaba, instaló todo y la segunda evaluación quedó en orden; los comandos funcionaron en un proyecto nuevo. Codex no detecta el modelo y deja seguir con el que haya, y no tiene `/clear` en la app, sino `/new` |
 | C-45 | 2026-11-05 | Web Tu Punto de Inicio, proyecto real | `/kit-informe` (borrador B del segundo preinforme, D-067), leído por el mantenimiento en solo lectura | El borrador, firmado por Felipe en primera persona, trae unas 20 recomendaciones y varios compromisos que Felipe no dictó («preinforme 2 generalo»). Lo cubre que se declara borrador y que «recomiendo» es una propuesta; RK-99 pasa a tener un segundo caso |
 | C-44 | 2026-11-05 | Web Tecno, proyecto real | `/kit-adoptar` de la 3.3.2 a la 3.19.0 en la sesión de Felipe, caso (c), con el consumo medido | Adoptada (WEB-D-048) con el verificador en 0 errores; costó 31 respuestas y 4,4 M de entrada, menos de la mitad que C-43. No se pudo comprobar qué pasos fueron mecánicos |
@@ -543,6 +544,17 @@ Observado:
 - La tabla de cobertura marca como NO_COMPROBADO que una IA aplique la regla ante una restricción que dice «instalar», y es exacto: nadie la vio funcionar. La memoria pesa 5,1 KB, no quedó «3.18.0» en documentos vigentes, los enlaces a D-068, al registro y a E46 apuntan a encabezados que existen, y el árbol quedó limpio. Dejó declarado qué no adoptó (el control 18 de AGENTS y el aviso de conversación larga).
 
 Evaluación del mantenimiento, 2026-11-05: sin fallos del kit. Es la primera adopción de la 3.19.0 y la regla llegó entera. Falta ver la regla en uso: la primera instalación real, probablemente Poppler o PyMuPDF para mirar el PDF del borrador B, debería quedar en el registro con su versión y cómo se quita.
+
+## C-47 · Codex de Felipe · el gancho del modelo (MK-199) corre y la IA lo sabe
+
+Contexto: 2026-11-06. El mantenimiento dejó `~/.codex/hooks.json` en el equipo de Felipe con el gancho `SessionStart` de `Adaptadores/Codex/aviso_modelo.py`, y Felipe lo aprobó en Codex y le preguntó qué modelo usaba. Lo contó en la conversación; el mantenimiento no vio la sesión de Codex.
+
+Observado, según Felipe: Codex respondió «Estoy usando gpt-6-luna, que el kit clasifica provisionalmente como nivel rápido».
+
+- Codex ejecutó el gancho, agregó su salida al contexto de la IA y la IA usó el texto: la frase «clasifica provisionalmente» es la del aviso del kit. Es la primera vez que se ve funcionar la documentación de ganchos de Codex en este equipo.
+- El modelo de la sesión era `gpt-6-luna`; `~/.codex/config.toml` de Felipe trae `gpt-6.1-sol`. El gancho informa el modelo activo, que es lo que importaba, no el predeterminado. Y reconoció la familia `luna` con el identificador real de la cuenta.
+
+Evaluación del mantenimiento, 2026-11-06: confirma lo central de RK-130 (la IA puede saber el modelo en Codex). Límites: el relato es de Felipe; no se supo en cuál cliente corrió (terminal, aplicación o extensión de VS Code) ni si la conversación era nueva o ya existía; no se probó si `/new` dispara el gancho, ni la extensión de VS Code, ni que un comando del kit use la línea para comparar niveles (el comando que se invocó fue una pregunta suelta, no `/kit-…`), ni el selector de la cuenta del arquitecto.
 
 ## C-46 · Equipo de un arquitecto de la oficina · instalador del kit y comandos en la app de ChatGPT Codex
 

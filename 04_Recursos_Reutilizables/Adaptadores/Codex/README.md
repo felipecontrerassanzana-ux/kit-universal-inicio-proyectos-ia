@@ -27,7 +27,7 @@ Se desactiva quitando el bloque, o desde `/hooks`. Si cambia la definición del 
 
 **Lo que no está confirmado** (documentación consultada el 2026-11-06, [ganchos de Codex](https://learn.chatgpt.com/codex/hooks)):
 
-- Que el gancho corra y que Codex agregue su salida al contexto: está documentado, pero no se ha visto funcionar en una sesión real.
+- Visto el 2026-11-06 (caso C-47, relato de Felipe): el gancho corrió, Codex agregó la línea al contexto y la IA la usó («Estoy usando gpt-6-luna, que el kit clasifica provisionalmente como nivel rápido»). No se supo en cuál cliente ni si la conversación era nueva.
 - Que `/new` produzca un inicio de sesión que dispare el gancho: la documentación solo dice que `source` puede valer `startup`, `resume`, `clear`, `compact` o `fork`.
 - Que la extensión de VS Code de Codex cargue ganchos: la página de ganchos solo nombra la terminal y la aplicación de escritorio.
 - Con qué shell ejecuta Codex el comando en Windows: la página no lo dice. El comando del ejemplo (`python -I "ruta"`) se probó a mano en `cmd.exe`, PowerShell 7 y Windows PowerShell 5.1, no dentro de Codex.
