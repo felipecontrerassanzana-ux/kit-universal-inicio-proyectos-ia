@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"RUTA_DEL_KIT/04_Recursos_Reutilizables/Adaptadores/Codex/aviso_modelo.py\"",
+            "timeout": 10,
+            "statusMessage": "Kit: leyendo el modelo en uso"
+          }
+        ]
+      }
+    ]
+  }
+}

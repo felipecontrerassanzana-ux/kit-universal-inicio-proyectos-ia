@@ -168,6 +168,7 @@ class PruebasOtrasAplicaciones(unittest.TestCase):
             self.assertEqual(len(re.findall(r"^Nivel de modelo: ", contenido, re.MULTILINE)), 1, nombre)
             self.assertIn("NIVELES_DE_MODELO.md", contenido, nombre)
             self.assertIn("modo reducido", contenido, nombre)
+            self.assertIn("AVISO DEL KIT: el modelo en uso en esta sesión es", contenido, nombre)
         self.assertTrue((instalar.ORIGEN.parent.parent / "NIVELES_DE_MODELO.md").is_file())
 
     def test_los_comandos_de_entrada_comprueban_la_carpeta_y_no_inventan(self) -> None:
