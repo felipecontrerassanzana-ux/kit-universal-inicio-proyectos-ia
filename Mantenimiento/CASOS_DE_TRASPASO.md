@@ -23,6 +23,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-20 | 2026-10-27 | Kit Universal, este repositorio | `/kit-redactar` | Verificación del manual: VS Code faltaba y dos documentos desfasados sobre los comandos |
 | C-21 | 2026-11-02 | Kit Universal, este repositorio | `/kit-retomar` con propuestas numeradas | Felipe respondió por número a las siete propuestas en un solo mensaje |
 | C-22 | 2026-11-02 | Phoenix_Subtitle_Workflow | `/kit-adoptar` con la 3.10.0, con medición | Adopción escrita con +86,2k tokens de contexto; RK-56 cerrada; el commit y la comprobación de la carga quedan de Felipe |
+| C-45 | 2026-11-05 | Web Tu Punto de Inicio, proyecto real | `/kit-informe` (borrador B del segundo preinforme, D-067), leído por el mantenimiento en solo lectura | El borrador, firmado por Felipe en primera persona, trae unas 20 recomendaciones y varios compromisos que Felipe no dictó («preinforme 2 generalo»). Lo cubre que se declara borrador y que «recomiendo» es una propuesta; RK-99 pasa a tener un segundo caso |
 | C-44 | 2026-11-05 | Web Tecno, proyecto real | `/kit-adoptar` de la 3.3.2 a la 3.19.0 en la sesión de Felipe, caso (c), con el consumo medido | Adoptada (WEB-D-048) con el verificador en 0 errores; costó 31 respuestas y 4,4 M de entrada, menos de la mitad que C-43. No se pudo comprobar qué pasos fueron mecánicos |
 | C-43 | 2026-11-05 | ia-local-piloto, proyecto real | `/kit-adoptar` a la 3.19.0 en la sesión de Felipe, caso (b), con el consumo medido | Adoptada (D-071), con el verificador en 0 errores y la CI en verde; casi nada fue mecánico y costó 62 respuestas y 16,6 M de entrada, con el contexto en 367k. Una brecha del kit (la memoria con otro nombre) y dos particularidades del proyecto |
 | C-42 | 2026-11-05 | Web Tu Punto de Inicio, proyecto real | `/kit-adoptar` a la 3.19.0 en la sesión de Felipe | Adoptada (D-068) con la regla de herramientas locales, «instalación» precisada y registro de lo instalado; verificada en solo lectura sin fallos. Falta ver la regla en uso |
@@ -541,6 +542,19 @@ Observado:
 - La tabla de cobertura marca como NO_COMPROBADO que una IA aplique la regla ante una restricción que dice «instalar», y es exacto: nadie la vio funcionar. La memoria pesa 5,1 KB, no quedó «3.18.0» en documentos vigentes, los enlaces a D-068, al registro y a E46 apuntan a encabezados que existen, y el árbol quedó limpio. Dejó declarado qué no adoptó (el control 18 de AGENTS y el aviso de conversación larga).
 
 Evaluación del mantenimiento, 2026-11-05: sin fallos del kit. Es la primera adopción de la 3.19.0 y la regla llegó entera. Falta ver la regla en uso: la primera instalación real, probablemente Poppler o PyMuPDF para mirar el PDF del borrador B, debería quedar en el registro con su versión y cómo se quita.
+
+## C-45 · Web Tu Punto de Inicio · un informe real con recomendaciones en la voz de quien firma
+
+Contexto: 2026-11-05. Felipe ejecutó `/kit-informe` en el proyecto con la instrucción «preinforme 2 generalo» y, ante las preguntas del comando, «crea uno nuevo para hacer una comparativa», «yo firmo» y «excluye lo que ya estaba» (D-067). El mantenimiento, para cerrar la pendiente de RK-99 (ver si el informe traía recomendaciones atribuidas a Felipe), leyó entero el borrador B en Markdown y las decisiones D-064 y D-067 del proyecto, sin ejecutar nada ni escribir allí. No leyó el PDF ni el resto de la memoria del proyecto.
+
+Observado:
+
+- El borrador está firmado por Felipe en primera persona («De Felipe, responsable técnico»). Lleva 20 usos de «recomiendo», «mi recomendación» y «propongo» (por ejemplo, garantía de 12 meses, abrir sin anuncios, mixta para el retracto, autorizar un abogado y un contador) y 12 celdas «Sin recomendación». La instrucción de Felipe fue solo generar el informe y firmar: ninguna de esas posturas la dictó.
+- También hay afirmaciones y compromisos en su voz que nadie le dio: «Lo estoy evaluando aparte» (el hosting), «Me encargo yo y lo preparo para el lanzamiento», «Lo revisaré de nuevo antes de lanzar», «no he creado cuentas».
+- Lo que lo cubre: se declara «Borrador para revisión»; la sección de lectura dice «Donde digo "recomiendo", es mi propuesta: decides tú»; la sección 7 deja la decisión a Ernesto con una columna «Mi recomendación» aparte; y D-067 lista como pendiente que Felipe compare y elija antes de enviar. El texto sí separa lo hecho de lo propuesto, como en C-37.
+- El riesgo se materializa si Felipe firma sin leer cada «recomiendo» como cosa suya: el comando no marca cuáles posturas son del redactor, y el lector (Ernesto) las recibiría como de Felipe.
+
+Evaluación del mantenimiento, 2026-11-05: es el segundo caso de RK-99 (C-33 fue una copia; este es un proyecto real), con la misma conducta de fondo y con atenuantes que C-33 no tenía. No es un fallo grave porque el borrador no se envía sin revisión, pero confirma que el comando no distingue entre lo que el responsable dictó y lo que propone el redactor. Límites: un solo informe, leído en texto; no se comprobó si Felipe ya corrigió el borrador ni qué pensaba firmar.
 
 ## C-44 · Web Tecno · adopción real de la 3.19.0 desde la 3.3.2, caso (c)
 

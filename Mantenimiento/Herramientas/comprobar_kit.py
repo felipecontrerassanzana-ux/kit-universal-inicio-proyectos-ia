@@ -20,6 +20,13 @@ Comprobaciones:
               un SKILL.md: name igual a su carpeta y bien formado, description
               de 1 a 1024 caracteres y menos de 500 líneas
 
+Análisis estático (analisis): además de lo anterior, corre en local lo mismo que
+el flujo de GitHub, ruff sobre los .py y PSScriptAnalyzer sobre los .ps1 y .psm1,
+con las versiones que fija .github/workflows/comprobar.yml. Si falta una de las
+dos herramientas, lo dice como problema y da el comando para instalarla, en
+vez de saltarse el análisis. Con --sin-analisis se omite (el flujo de GitHub lo
+usa porque corre los analizadores en pasos propios).
+
 Aviso (no cambia la salida): repeticiones. Lista los pares de documentos que
 comparten frases idénticas de al menos 80 caracteres, sin contar los registros
 históricos, que repiten por diseño. Se pide con --repeticiones.
@@ -31,6 +38,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import shutil
 import subprocess
 import sys
 import unicodedata
@@ -63,6 +71,25 @@ SIN_REPETICIONES = (
     "CHANGELOG.md", "CHANGELOG_ANTERIOR.md",
 )
 LARGO_MINIMO_FRASE = 80
+
+FLUJO = ".github/workflows/comprobar.yml"
+CONFIG_POWERSHELL = "04_Recursos_Reutilizables/Codigo/Instalador_del_kit/PSScriptAnalyzerSettings.psd1"
+RUFF_FIJADO = re.compile(r"ruff==(\d+\.\d+\.\d+)")
+PSA_FIJADO = re.compile(r"PSScriptAnalyzer -RequiredVersion (\d+\.\d+\.\d+)")
+# Salida de PSScriptAnalyzer: archivo|línea|regla|mensaje. Corre en pwsh (7) o, si no hay, en powershell.exe (5.1)
+SCRIPT_PSA = """
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$modulo = Get-Module -ListAvailable PSScriptAnalyzer | Sort-Object Version -Descending | Select-Object -First 1
+if (-not $modulo) { Write-Output 'FALTA'; exit 0 }
+Write-Output ('VERSION|' + $modulo.Version)
+Import-Module PSScriptAnalyzer
+$config = (Resolve-Path '@CONFIG@').Path
+foreach ($archivo in (git ls-files '*.ps1' '*.psm1')) {
+    foreach ($h in (Invoke-ScriptAnalyzer -Path $archivo -Settings $config)) {
+        Write-Output ('HALLAZGO|' + $archivo + '|' + $h.Line + '|' + $h.RuleName + '|' + $h.Message)
+    }
+}
+"""
 
 
 def archivos_md(raiz: Path) -> list[Path]:
@@ -278,6 +305,80 @@ def avisar_repeticiones(raiz: Path) -> list[str]:
             for (a, b), (n, t) in ordenados]
 
 
+def version_fijada(raiz: Path, patron: re.Pattern[str]) -> str | None:
+    flujo = raiz / FLUJO
+    if not flujo.is_file():
+        return None
+    m = patron.search(flujo.read_text(encoding="utf-8"))
+    return m.group(1) if m else None
+
+
+def analizar_python(raiz: Path) -> tuple[list[str], list[str]]:
+    """ruff sobre los .py. Devuelve (problemas, avisos)."""
+    # Sin -I: el hijo debe ver el sitio de usuario, donde `pip install --user` deja ruff
+    ejecutables = [[sys.executable, "-m", "ruff"]]
+    if shutil.which("ruff"):
+        ejecutables.append(["ruff"])
+    for base in ejecutables:
+        try:
+            v = subprocess.run(base + ["--version"], cwd=raiz, capture_output=True, text=True, encoding="utf-8")
+        except OSError:
+            continue
+        if v.returncode != 0:
+            continue
+        avisos = []
+        fijada = version_fijada(raiz, RUFF_FIJADO)
+        puesta = v.stdout.split()[-1] if v.stdout.split() else ""
+        if fijada and puesta != fijada:
+            avisos.append(f"analisis: ruff {puesta} en este equipo y {fijada} fijado en el flujo de GitHub")
+        r = subprocess.run(base + ["check", "--output-format=concise"], cwd=raiz, capture_output=True,
+                           text=True, encoding="utf-8")
+        if r.returncode == 0:
+            return [], avisos
+        lineas = [l for l in r.stdout.splitlines() if l.strip() and not l.startswith(("Found ", "[*]", "No fixes"))]
+        return [f"analisis: ruff {l}" for l in lineas] or [f"analisis: ruff falló: {r.stderr.strip()[:200]}"], avisos
+    fijada = version_fijada(raiz, RUFF_FIJADO) or "la versión fijada en el flujo"
+    return [f"analisis: falta ruff, el análisis de Python no se pudo correr; instálalo con "
+            f"`python -m pip install --user ruff=={fijada}`"], []
+
+
+def analizar_powershell(raiz: Path) -> tuple[list[str], list[str]]:
+    """PSScriptAnalyzer sobre los .ps1 y .psm1. Devuelve (problemas, avisos)."""
+    if not (raiz / CONFIG_POWERSHELL).is_file():
+        return [], []
+    fijada = version_fijada(raiz, PSA_FIJADO)
+    orden = fijada or "la versión fijada en el flujo"
+    instalar = (f"`Install-Module PSScriptAnalyzer -RequiredVersion {fijada} -Scope CurrentUser`"
+                if fijada else "`Install-Module PSScriptAnalyzer -Scope CurrentUser`")
+    interprete = next((p for p in ("pwsh", "powershell") if shutil.which(p)), None)
+    if interprete is None:
+        return [f"analisis: falta PowerShell, el análisis de los scripts no se pudo correr (PSScriptAnalyzer {orden})"], []
+    r = subprocess.run([interprete, "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", SCRIPT_PSA.replace("@CONFIG@", CONFIG_POWERSHELL)],
+                       cwd=raiz, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    salida = [l.strip() for l in r.stdout.splitlines() if l.strip()]
+    if not salida or salida[0] == "FALTA":
+        return [f"analisis: falta PSScriptAnalyzer, el análisis de los scripts no se pudo correr; instálalo con {instalar}"], []
+    avisos = []
+    problemas = []
+    for l in salida:
+        partes = l.split("|", 4)
+        if partes[0] == "VERSION" and len(partes) > 1:
+            if fijada and partes[1] != fijada:
+                avisos.append(f"analisis: PSScriptAnalyzer {partes[1]} en este equipo y {fijada} fijado en el flujo de GitHub")
+        elif partes[0] == "HALLAZGO" and len(partes) == 5:
+            problemas.append(f"analisis: {partes[1]}:{partes[2]} {partes[3]}: {partes[4]}")
+    if r.returncode != 0 and not problemas:
+        problemas.append(f"analisis: PSScriptAnalyzer falló: {r.stderr.strip()[:200]}")
+    return problemas, avisos
+
+
+def analizar(raiz: Path) -> tuple[list[str], list[str]]:
+    """Análisis estático local de Python y PowerShell. Devuelve (problemas, avisos)."""
+    problemas, avisos = analizar_python(raiz)
+    p2, a2 = analizar_powershell(raiz)
+    return problemas + p2, avisos + a2
+
+
 def comprobar(raiz: Path) -> list[str]:
     return (comprobar_enlaces(raiz) + comprobar_version(raiz)
             + comprobar_marcadores(raiz) + comprobar_indices(raiz)
@@ -289,13 +390,21 @@ def main() -> int:
         flujo.reconfigure(encoding="utf-8")
     analizador = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     analizador.add_argument("--raiz", type=Path, default=Path.cwd(), help="raíz del repositorio del kit")
+    analizador.add_argument("--sin-analisis", action="store_true",
+                            help="omite ruff y PSScriptAnalyzer (el flujo de GitHub los corre en pasos propios)")
     analizador.add_argument("--repeticiones", action="store_true",
                             help="avisa de frases idénticas entre documentos (no cambia la salida)")
     args = analizador.parse_args()
     raiz = args.raiz.resolve()
     problemas = comprobar(raiz)
+    avisos_analisis: list[str] = []
+    if not args.sin_analisis:
+        extra, avisos_analisis = analizar(raiz)
+        problemas += extra
     for problema in problemas:
         print(problema)
+    for aviso in avisos_analisis:
+        print(f"aviso: {aviso}")
     if args.repeticiones:
         avisos = avisar_repeticiones(raiz)
         for aviso in avisos[:15]:

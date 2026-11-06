@@ -18,6 +18,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Cambiado
 
+- El comprobador de coherencia corre también ruff y PSScriptAnalyzer en local, y avisa si falta alguno ([MK-196](Mantenimiento/REGISTRO_MEJORAS_KIT.md)) ([MK-196](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Casos C-41 y C-42 anotados y RK-120 con su segunda muestra, sin decidir; la 3.19.0 integrada en main ([MK-189](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ### Corregido
