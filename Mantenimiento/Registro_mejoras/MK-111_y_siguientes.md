@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-202 — Caso C-48: kit-iniciar en Codex usa la línea del gancho del modelo y aplica el modo reducido · 2026-11-06 · RK-130
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El gancho del modelo (MK-199) se había visto funcionar con una pregunta suelta (C-47), pero no dentro de un comando del kit. Felipe escribió kit-iniciar en Codex, con gpt-6-luna, en una carpeta de prueba vacía. | Cada resultado de un comando sobre un caso real se anota como caso cuando se conoce; decir qué se observó y qué no (AGENTS). | Faltaba ver que un comando use la línea del gancho para comparar el nivel que pide con el del modelo en uso. | Caso C-48: el comando dijo que el modelo corresponde al nivel rápido, aplicó el modo reducido, no escribió y se detuvo a preguntar el propósito del proyecto, como manda el iniciador. No preguntó si se cambiaba de modelo o se seguía; queda anotado como desvío menor a observar, sin cambiar el texto del preámbulo con un solo caso. RK-130 sigue abierta por lo no observado. | Mantenimiento/CASOS_DE_TRASPASO.md |
+
+Por pedido de Felipe, 2026-11-06. El relato es de Felipe, que pegó la respuesta de Codex; el mantenimiento no vio la sesión. Comprobado: el comprobador de coherencia en 0 problemas. Sin observar: si la pregunta de cambiar de modelo faltó en la sesión o solo en el resumen pegado; el resto del procedimiento de kit-iniciar con ese modelo; que un chat nuevo con Ctrl+N dispare el gancho; la extensión de VS Code.
+
 ## MK-201 — Por qué /new no aparece en la aplicación de escritorio de Codex y qué hacer: condiciones del comando, botón New chat y Ctrl+N · 2026-11-06 · RK-44
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

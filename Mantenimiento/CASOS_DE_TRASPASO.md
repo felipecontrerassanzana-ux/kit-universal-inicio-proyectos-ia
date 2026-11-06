@@ -23,6 +23,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-20 | 2026-10-27 | Kit Universal, este repositorio | `/kit-redactar` | Verificación del manual: VS Code faltaba y dos documentos desfasados sobre los comandos |
 | C-21 | 2026-11-02 | Kit Universal, este repositorio | `/kit-retomar` con propuestas numeradas | Felipe respondió por número a las siete propuestas en un solo mensaje |
 | C-22 | 2026-11-02 | Phoenix_Subtitle_Workflow | `/kit-adoptar` con la 3.10.0, con medición | Adopción escrita con +86,2k tokens de contexto; RK-56 cerrada; el commit y la comprobación de la carga quedan de Felipe |
+| C-48 | 2026-11-06 | Carpeta de prueba vacía de Codex de Felipe (`Documents\Codex\2026-11-06\hol`) | `kit-iniciar` en la aplicación de escritorio de Codex con `gpt-6-luna` y el gancho del modelo (MK-199), contado por Felipe | El comando usó la línea del gancho: dijo que el modelo corresponde al nivel rápido y aplicó el modo reducido. Se detuvo sin escribir porque la carpeta no explicaba el proyecto y preguntó qué es, para quién y qué quieren lograr primero. No preguntó si Felipe cambiaba de modelo o seguía |
 | C-47 | 2026-11-06 | Codex de Felipe, con el gancho del modelo (MK-199) | Gancho `SessionStart` de `aviso_modelo.py` aprobado por Felipe y una pregunta a Codex por su modelo, contado por Felipe | El gancho corrió y su línea llegó a la IA: Codex respondió «Estoy usando gpt-6-luna, que el kit clasifica provisionalmente como nivel rápido». El modelo de la sesión no era el de `config.toml` (`gpt-6.1-sol`), así que el gancho lee el modelo activo y no el predeterminado |
 | C-46 | 2026-11-06 | Equipo de un arquitecto de la oficina de Felipe, que usa ChatGPT de forma personal | Instalador del kit en un equipo sin herramientas y `/kit-…` en la app de ChatGPT Codex, contado por Felipe | El instalador detectó la app, marcó lo que faltaba, instaló todo y la segunda evaluación quedó en orden; los comandos funcionaron en un proyecto nuevo. Codex no detecta el modelo y deja seguir con el que haya, y no tiene `/clear` en la app, sino `/new` |
 | C-45 | 2026-11-05 | Web Tu Punto de Inicio, proyecto real | `/kit-informe` (borrador B del segundo preinforme, D-067), leído por el mantenimiento en solo lectura | El borrador, firmado por Felipe en primera persona, trae unas 20 recomendaciones y varios compromisos que Felipe no dictó («preinforme 2 generalo»). Lo cubre que se declara borrador y que «recomiendo» es una propuesta; RK-99 pasa a tener un segundo caso |
@@ -544,6 +545,19 @@ Observado:
 - La tabla de cobertura marca como NO_COMPROBADO que una IA aplique la regla ante una restricción que dice «instalar», y es exacto: nadie la vio funcionar. La memoria pesa 5,1 KB, no quedó «3.18.0» en documentos vigentes, los enlaces a D-068, al registro y a E46 apuntan a encabezados que existen, y el árbol quedó limpio. Dejó declarado qué no adoptó (el control 18 de AGENTS y el aviso de conversación larga).
 
 Evaluación del mantenimiento, 2026-11-05: sin fallos del kit. Es la primera adopción de la 3.19.0 y la regla llegó entera. Falta ver la regla en uso: la primera instalación real, probablemente Poppler o PyMuPDF para mirar el PDF del borrador B, debería quedar en el registro con su versión y cómo se quita.
+
+## C-48 · Carpeta de prueba de Codex · `kit-iniciar` con el gancho del modelo
+
+Contexto: 2026-11-06. En la aplicación de escritorio de Codex, con `gpt-6-luna`, Felipe escribió solo el comando `kit-iniciar` en una carpeta de prueba (`Documents\Codex\2026-11-06\hol`) que Codex creó. Lo contó pegando la respuesta; el mantenimiento no vio la sesión.
+
+Observado, según la respuesta pegada:
+
+- Vio la carpeta («solo encontré outputs/ y work/, sin archivos que expliquen el proyecto») y no escribió nada.
+- Se detuvo donde el iniciador manda detenerse cuando el propósito no se puede establecer desde la carpeta, y preguntó: qué es el proyecto, para quién es y qué quieren lograr primero.
+- Dijo que «el aviso del kit indica que el modelo actual corresponde al nivel rápido», citó el archivo de niveles y aplicó el modo reducido: avanzar por partes y dar el encargo como parcial, recomendando repetirlo con un modelo del nivel más capaz.
+- No preguntó si Felipe quería cambiar de modelo o seguir, como pide el preámbulo de nivel, ni dijo cómo cambiarlo.
+
+Evaluación del mantenimiento, 2026-11-06: es la primera vez que un comando del kit usa la línea del gancho (RK-130): el modelo se conoce y se compara con el nivel que pide el comando, sin preguntárselo a la persona. La conducta de fondo es la correcta: no escribió, se detuvo ante una carpeta sin propósito y aplicó el modo reducido. El desvío es la pregunta que falta; la respuesta pegada es un resumen y puede que Codex la haya omitido por brevedad. Límites: el relato es de Felipe, con una sola respuesta; no se vio la sesión; la carpeta no es un proyecto real; no se probó el resto del procedimiento de `kit-iniciar` con ese modelo.
 
 ## C-47 · Codex de Felipe · el gancho del modelo (MK-199) corre y la IA lo sabe
 
