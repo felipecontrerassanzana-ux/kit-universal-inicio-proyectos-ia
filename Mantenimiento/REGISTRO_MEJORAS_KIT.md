@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-202 — Caso C-48: kit-iniciar en Codex usa la línea del gancho del modelo y aplica el modo reducido · 2026-11-06 · RK-130
 - MK-201 — Por qué /new no aparece en la aplicación de escritorio de Codex y qué hacer: condiciones del comando, botón New chat y Ctrl+N · 2026-11-06 · RK-44
 - MK-200 — Caso C-47: el gancho del modelo (MK-199) corre en el Codex de Felipe y la IA sabe el modelo · 2026-11-06 · RK-130
 - MK-199 — Gancho SessionStart de Codex que le dice a la IA el modelo en uso (RK-130) · 2026-11-06 · RK-130
