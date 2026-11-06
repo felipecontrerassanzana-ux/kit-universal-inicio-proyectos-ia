@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -205,6 +207,79 @@ class PruebasRepeticiones(unittest.TestCase):
         escribir(self.raiz, "a.md", self.FRASE + "\n")
         escribir(self.raiz, "b.md", self.FRASE + "\n")
         self.assertEqual(ck.comprobar(self.raiz), [])
+
+
+class PruebasAnalisis(unittest.TestCase):
+    """El análisis estático local avisa cuando falta una herramienta y lee la versión fijada del flujo."""
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.raiz = Path(self._tmp.name)
+        escribir(self.raiz, ck.FLUJO, "pip install ruff==9.9.9\nInstall-Module PSScriptAnalyzer -RequiredVersion 8.8.8 -Scope CurrentUser\n")
+
+    def tearDown(self) -> None:
+        self._tmp.cleanup()
+
+    def test_lee_las_versiones_fijadas_del_flujo(self) -> None:
+        self.assertEqual(ck.version_fijada(self.raiz, ck.RUFF_FIJADO), "9.9.9")
+        self.assertEqual(ck.version_fijada(self.raiz, ck.PSA_FIJADO), "8.8.8")
+        self.assertIsNone(ck.version_fijada(self.raiz / "otra", ck.RUFF_FIJADO))
+
+    def test_sin_ruff_es_un_problema_con_el_comando_para_instalarlo(self) -> None:
+        fallo = subprocess.CompletedProcess([], 1, "", "No module named ruff")
+        with mock.patch.object(ck.subprocess, "run", return_value=fallo), mock.patch.object(ck.shutil, "which", return_value=None):
+            problemas, avisos = ck.analizar_python(self.raiz)
+        self.assertEqual(len(problemas), 1)
+        self.assertIn("falta ruff", problemas[0])
+        self.assertIn("ruff==9.9.9", problemas[0])
+        self.assertEqual(avisos, [])
+
+    def test_ruff_con_otra_version_avisa_y_no_falla(self) -> None:
+        respuestas = [subprocess.CompletedProcess([], 0, "ruff 1.0.0\n", ""), subprocess.CompletedProcess([], 0, "All checks passed!\n", "")]
+        with mock.patch.object(ck.subprocess, "run", side_effect=respuestas):
+            problemas, avisos = ck.analizar_python(self.raiz)
+        self.assertEqual(problemas, [])
+        self.assertIn("1.0.0", avisos[0])
+        self.assertIn("9.9.9", avisos[0])
+
+    def test_hallazgos_de_ruff_son_problemas(self) -> None:
+        respuestas = [subprocess.CompletedProcess([], 0, "ruff 9.9.9\n", ""),
+                      subprocess.CompletedProcess([], 1, "a.py:1:8: F401 [*] `os` imported but unused\nFound 1 error.\n", "")]
+        with mock.patch.object(ck.subprocess, "run", side_effect=respuestas):
+            problemas, _ = ck.analizar_python(self.raiz)
+        self.assertEqual(problemas, ["analisis: ruff a.py:1:8: F401 [*] `os` imported but unused"])
+
+    def test_powershell_sin_la_configuracion_no_se_analiza(self) -> None:
+        self.assertEqual(ck.analizar_powershell(self.raiz), ([], []))
+
+    def test_sin_psscriptanalyzer_es_un_problema_con_el_comando_para_instalarlo(self) -> None:
+        escribir(self.raiz, ck.CONFIG_POWERSHELL, "@{}\n")
+        sin_modulo = subprocess.CompletedProcess([], 0, "FALTA\n", "")
+        with mock.patch.object(ck.subprocess, "run", return_value=sin_modulo), mock.patch.object(ck.shutil, "which", return_value="pwsh"):
+            problemas, _ = ck.analizar_powershell(self.raiz)
+        self.assertEqual(len(problemas), 1)
+        self.assertIn("falta PSScriptAnalyzer", problemas[0])
+        self.assertIn("-RequiredVersion 8.8.8", problemas[0])
+
+    def test_sin_powershell_es_un_problema(self) -> None:
+        escribir(self.raiz, ck.CONFIG_POWERSHELL, "@{}\n")
+        with mock.patch.object(ck.shutil, "which", return_value=None):
+            problemas, _ = ck.analizar_powershell(self.raiz)
+        self.assertIn("falta PowerShell", problemas[0])
+
+    def test_hallazgos_y_version_distinta_de_psscriptanalyzer(self) -> None:
+        escribir(self.raiz, ck.CONFIG_POWERSHELL, "@{}\n")
+        salida = "VERSION|1.0.0\nHALLAZGO|a.ps1|3|PSUseApprovedVerbs|Verbo no aprobado\n"
+        with mock.patch.object(ck.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, salida, "")), \
+                mock.patch.object(ck.shutil, "which", return_value="pwsh"):
+            problemas, avisos = ck.analizar_powershell(self.raiz)
+        self.assertEqual(problemas, ["analisis: a.ps1:3 PSUseApprovedVerbs: Verbo no aprobado"])
+        self.assertIn("1.0.0", avisos[0])
+
+    def test_comprobar_no_corre_el_analisis(self) -> None:
+        kit_minimo(self.raiz)
+        with mock.patch.object(ck, "analizar", side_effect=AssertionError("no debe correr")):
+            self.assertEqual(ck.comprobar(self.raiz), [])
 
 
 if __name__ == "__main__":

@@ -27,7 +27,7 @@ jobs:
           python-version: "3.13"
       - name: Comprobador de coherencia
         shell: bash
-        run: python -I Mantenimiento/Herramientas/comprobar_kit.py
+        run: python -I Mantenimiento/Herramientas/comprobar_kit.py --sin-analisis
       - name: Analizador estático de PowerShell
         shell: pwsh
         run: |
