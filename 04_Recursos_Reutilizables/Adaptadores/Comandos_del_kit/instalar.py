@@ -80,8 +80,9 @@ NIVEL_NEUTRO = (
     "Nivel de modelo: NIVEL. Los niveles, por capacidad, y el modo reducido están en "
     "`" + MARCADOR_RUTA + "/04_Recursos_Reutilizables/Adaptadores/NIVELES_DE_MODELO.md`. Si el modelo de esta sesión no "
     "corresponde a ese nivel, dilo en una línea antes de empezar, pregunta si cambias de modelo o sigues, y espera la "
-    "respuesta; si sigues con un modelo rápido o de contexto chico, aplica el modo reducido de ese archivo. Si corresponde, "
-    "no digas nada sobre el modelo.")
+    "respuesta; si sigues con un modelo rápido o de contexto chico, aplica el modo reducido de ese archivo. Si en el "
+    "contexto hay una línea «AVISO DEL KIT: el modelo en uso en esta sesión es …», ese es el modelo de la sesión; si no la "
+    "hay, pregunta a la persona cuál tiene elegido y no lo supongas. Si corresponde, no digas nada sobre el modelo.")
 
 
 def skills_del_kit() -> list[Path]:

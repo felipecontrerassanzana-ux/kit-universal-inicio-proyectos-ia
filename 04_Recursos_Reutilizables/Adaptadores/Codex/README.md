@@ -1,0 +1,34 @@
+# Adaptador de ChatGPT Codex
+
+Lo propio de Codex dentro del kit. Los comandos se instalan con `instalar.py --aplicacion codex` (o desde el instalador del kit) en `~/.agents/skills/`; la traducción de los niveles del kit a modelos de Codex está en [MODELOS.md](MODELOS.md).
+
+## Aviso del modelo en uso
+
+Codex no le dice a la IA qué modelo está usando, y los comandos del kit piden un nivel de modelo según la tarea. [aviso_modelo.py](aviso_modelo.py) es un gancho (hook) `SessionStart`: Codex lo ejecuta al empezar, reanudar o limpiar una sesión y le pasa por la entrada estándar un JSON con el campo `model`, el identificador del modelo activo. El script escribe una línea, que Codex agrega como contexto para la IA:
+
+> AVISO DEL KIT: el modelo en uso en esta sesión es `gpt-6.1-sol`, que el kit traduce al nivel intermedio (traducción provisional, Adaptadores/Codex/MODELOS.md). Úsalo para el aviso de nivel de modelo del comando.
+
+Con esa línea, un comando compara el nivel que pide con el del modelo y avisa solo si difieren. Sin ella, el comando pregunta a la persona qué modelo tiene elegido. Si el identificador no está en la traducción de MODELOS.md, la línea lo dice y no inventa un nivel.
+
+**Cómo se activa** (una vez por equipo):
+
+1. Copia el bloque de [hooks.json](hooks.json) a `~/.codex/hooks.json` (en Windows, `C:\Users\<usuario>\.codex\hooks.json`). Si ya existe, suma el bloque a la lista `SessionStart` de `hooks`. Cambia `RUTA_DEL_KIT` por la carpeta del kit, escrita con barras normales (`/`).
+2. Abre Codex. Un gancho que no es gestionado debe ser aprobado antes de correr: Codex avisa al iniciar que hay ganchos por revisar. En la terminal, abre `/hooks`; en la aplicación de escritorio, «Review hooks» en el cuadro de texto o «Settings > Hooks». Aprueba el de `aviso_modelo.py`.
+3. Abre una conversación nueva. El gancho corre al iniciarla.
+
+Se desactiva quitando el bloque, o desde `/hooks`. Si cambia la definición del gancho (por ejemplo, la ruta), Codex pide aprobarlo de nuevo.
+
+**Qué hace y qué no**
+
+- Solo lee el JSON de la entrada; no escribe en disco ni lee archivos. Ante cualquier problema (entrada vacía, JSON roto, identificador raro) termina en silencio con código 0.
+- Agrega una línea de unos 60 tokens por sesión, no por mensaje.
+- La traducción de la familia del modelo (`astra`, `sol`, `terra`, `luna`) a un nivel es la de MODELOS.md y es provisional: se actualiza en el script y en ese archivo a la vez.
+- Requiere Python 3.9 o posterior, que el instalador del kit ya deja instalado.
+
+**Lo que no está confirmado** (documentación consultada el 2026-11-06, [ganchos de Codex](https://learn.chatgpt.com/codex/hooks)):
+
+- Que el gancho corra y que Codex agregue su salida al contexto: está documentado, pero no se ha visto funcionar en una sesión real.
+- Que `/new` produzca un inicio de sesión que dispare el gancho: la documentación solo dice que `source` puede valer `startup`, `resume`, `clear`, `compact` o `fork`.
+- Que la extensión de VS Code de Codex cargue ganchos: la página de ganchos solo nombra la terminal y la aplicación de escritorio.
+- Con qué shell ejecuta Codex el comando en Windows: la página no lo dice. El comando del ejemplo (`python -I "ruta"`) se probó a mano en `cmd.exe`, PowerShell 7 y Windows PowerShell 5.1, no dentro de Codex.
+- Que la persona vea la línea: la documentación habla de contexto para la IA («developer context») y no dice si la interfaz la muestra.
