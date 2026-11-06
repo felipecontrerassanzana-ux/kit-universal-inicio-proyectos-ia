@@ -20,7 +20,7 @@ La asignación de niveles es una lectura del kit sobre esas descripciones, no un
 
 - Qué modelos aparecen en un plan normal de ChatGPT, sin clave de API. La documentación remite al Centro de ayuda y dice que «available options and defaults vary by plan, client, workspace settings, and rollout». Se confirma mirando el selector de la cuenta que se usa; está pendiente con la cuenta del caso C-46.
 - Los nombres exactos. La página escribe `gpt-6.1-sol` en su tabla y `gpt-6-sol` en el aviso de retiro. Para escribir un nombre en la configuración, confirmarlo antes en la propia aplicación.
-- Si Codex avisa del modelo en uso. No hay un modelo por defecto con nombre: «If you don't specify a model, [the app] uses a recommended model». Un comando no puede saber desde sus archivos cuál se está usando, así que pregunta a la persona (ver la decisión pendiente en el roadmap).
+- Si Codex avisa del modelo en uso. No hay un modelo por defecto con nombre: «If you don't specify a model, [the app] uses a recommended model». La documentación leída el 2026-11-06 tampoco dice que el modelo reciba su propio nombre en la conversación ni da una forma de que un comando o la IA lo consulte: `/status` y `/model` muestran el modelo a la persona, pero no están descritos para que la IA los lea. En Claude Code sí se sabe, porque la aplicación lo informa en la sesión. Por eso, en Codex, un comando no puede saber cuál se está usando y pregunta a la persona (ver la decisión pendiente en el roadmap). Sin revisar: la página de hooks de Codex, que podría exponer el modelo.
 
 ## Cómo se cambia
 
@@ -33,4 +33,4 @@ El esfuerzo de razonamiento tiene los pasos Light (en la terminal, Low), Medium,
 
 ## Conversación nueva
 
-`/new` abre una conversación en blanco en el mismo espacio de trabajo, en la app, la extensión y la terminal. `/clear` existe en la terminal, pero la documentación de la app de escritorio no lo lista. Atajo en la app de escritorio, según un resumen de la documentación y por confirmar en Windows: `Ctrl+N` o `Ctrl+Shift+O`.
+`/new` es un comando integrado de Codex (no lo genera el kit). Abre una conversación en blanco en el mismo espacio de trabajo, en la app, la extensión y la terminal. Probado por Felipe en la app el 2026-11-06: abre un chat nuevo y el anterior queda en la lista de conversaciones, de donde se puede volver a abrir; es el equivalente de `/clear` más `/resume` en Claude Code. `/clear` existe en la terminal, pero la documentación de la app de escritorio no lo lista. Atajo en la app de escritorio, según un resumen de la documentación y por confirmar en Windows: `Ctrl+N` o `Ctrl+Shift+O`.

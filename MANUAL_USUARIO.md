@@ -292,7 +292,7 @@ El modelo se elige en la aplicación y no queda en los archivos; en Claude Code 
 
 `/clear` (o `/new`) y una ventana nueva cuestan lo mismo al empezar. Para retomar no uses `/resume`: vuelve a cargar la conversación vieja y con ella su costo, y la continuidad ya la da `/kit-retomar` desde los archivos. `/compact` es distinto: resume la conversación y sigue en ella, útil cuando el mismo tema continúa.
 
-En las otras aplicaciones el ciclo es el mismo; cambia el comando que abre una conversación nueva: `/new` en ChatGPT Codex (en su aplicación de escritorio, `Ctrl+N` también) y en OpenCode. La lista por aplicación está en [NIVELES_DE_MODELO.md](04_Recursos_Reutilizables/Adaptadores/NIVELES_DE_MODELO.md).
+En las otras aplicaciones el ciclo es el mismo; cambia el comando que abre una conversación nueva: `/new` en ChatGPT Codex (en su aplicación de escritorio, `Ctrl+N` también; el chat anterior queda en la lista de conversaciones y se puede volver a abrir) y en OpenCode. La lista por aplicación está en [NIVELES_DE_MODELO.md](04_Recursos_Reutilizables/Adaptadores/NIVELES_DE_MODELO.md).
 
 ## Glosario
 
