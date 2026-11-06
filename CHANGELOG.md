@@ -10,6 +10,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Agregado
 
+- Caso C-47: el gancho del modelo de Codex se vio funcionar en el equipo de Felipe. Detalle en el registro de mejoras, MK-200 ([MK-200](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Gancho `SessionStart` de ChatGPT Codex que le dice a la IA el modelo en uso (`Adaptadores/Codex/aviso_modelo.py`), con su activación en el README del adaptador; los comandos instalados para Codex y OpenCode lo usan si está y preguntan si no. Sin observar dentro de Codex. Detalle en el registro de mejoras, MK-199 ([MK-199](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Traducción provisional de los niveles de modelo del kit a los modelos de ChatGPT Codex, en `Adaptadores/Codex/MODELOS.md`, y la tabla de cómo abrir una conversación nueva en cada aplicación; caso C-46, el kit en la app de Codex ([MK-197](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Caso C-44, adopción de la 3.19.0 en un proyecto con el kit 3.3.2 declarado, con su consumo medido (MK-194) ([MK-194](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).

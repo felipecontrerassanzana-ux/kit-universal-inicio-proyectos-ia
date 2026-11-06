@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-200 — Caso C-47: el gancho del modelo (MK-199) corre en el Codex de Felipe y la IA sabe el modelo · 2026-11-06 · RK-130
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El gancho de Codex que dice el modelo en uso (MK-199) estaba construido y probado fuera de Codex, sin verlo correr. Felipe autorizó al mantenimiento a instalarlo en su equipo; él lo aprobó en Codex y le preguntó por su modelo. | Cada resultado de un comando o herramienta sobre un caso real se anota como caso cuando se conoce; decir qué se observó y qué no (AGENTS). | Faltaba la primera observación del gancho dentro de Codex y del identificador real del modelo en una sesión. | Caso C-47 en los casos de traspaso: Codex respondió «Estoy usando gpt-6-luna, que el kit clasifica provisionalmente como nivel rápido»; el modelo de la sesión no era el de config.toml (gpt-6.1-sol), así que el gancho informa el modelo activo. Actualizados el README y MODELOS.md del adaptador de Codex y el estado de RK-130, que sigue abierta por lo no observado: cliente, /new, extensión de VS Code y un comando del kit usando la línea. El mantenimiento instaló ~/.codex/hooks.json en el equipo de Felipe, con su autorización expresa. | Mantenimiento/CASOS_DE_TRASPASO.md; 04_Recursos_Reutilizables/Adaptadores/Codex/README.md y MODELOS.md; Mantenimiento/ROADMAP_KIT.md |
+
+Por pedido de Felipe, 2026-11-06. El relato es de Felipe: el mantenimiento no vio la sesión de Codex. Comprobado: el comprobador de coherencia en 0 problemas. Sin observar: en cuál cliente corrió (terminal, aplicación o extensión de VS Code), si /new dispara el gancho, la extensión de VS Code, que un comando /kit-… use la línea para comparar niveles, y el selector de la cuenta del arquitecto.
+
 ## MK-199 — Gancho SessionStart de Codex que le dice a la IA el modelo en uso (RK-130) · 2026-11-06 · RK-130
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
