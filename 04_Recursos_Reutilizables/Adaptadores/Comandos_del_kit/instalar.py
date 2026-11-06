@@ -71,6 +71,8 @@ REEMPLAZOS_NEUTROS = [
      "si no hay Python o dice `SIN_DATOS`, omítelo.", ""),
     # Codex (app, extensión y terminal) y OpenCode abren la conversación nueva con /new; /clear es de Claude Code (y de la terminal de Codex).
     ("`/clear`", "`/new`"),
+    # En la aplicación de escritorio de Codex, /new solo aparece dentro de una conversación local ya empezada y fuera de un proyecto de ChatGPT.
+    ("puedes hacer `/new`»", "puedes hacer `/new` (si el menú no lo muestra, el botón «New chat» o Ctrl+N)»"),
     ("Claude Code", "esta aplicación"),
     ("`/kit-", "`kit-"),
     ("$ARGUMENTS", "el texto que el usuario escribió junto al comando"),

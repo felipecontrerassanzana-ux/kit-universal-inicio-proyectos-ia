@@ -29,7 +29,7 @@ Documentación consultada el 2026-10-25: [modelos de OpenCode](https://opencode.
 | Aplicación | Comando |
 |---|---|
 | Claude Code | `/clear` |
-| ChatGPT Codex, aplicación de escritorio | `/new` (el menú se abre con `/`); abre un chat nuevo y el anterior queda en la lista de conversaciones, de donde se vuelve a abrir (probado el 2026-11-06). En la documentación de la aplicación no figura `/clear` |
+| ChatGPT Codex, aplicación de escritorio | `/new` (el menú se abre con `/`); abre un chat nuevo y el anterior queda en la lista de conversaciones, de donde se vuelve a abrir (probado el 2026-11-06). En la documentación de la aplicación no figura `/clear`. `/new` aparece solo dentro de una conversación local ya empezada y fuera de un proyecto de ChatGPT o de un chat sin proyecto; si no aparece, el botón «New chat» o `Ctrl+N` (ver [MODELOS.md de Codex](Codex/MODELOS.md)) |
 | ChatGPT Codex, terminal | `/new` (deja la pantalla) o `/clear` (también la limpia) |
 | OpenCode, terminal | `/new`; según su documentación, `/clear` es un alias, pero aparece solo en algunas de sus páginas y conviene comprobarlo en la versión instalada. También `Ctrl+X` y luego `N` |
 
