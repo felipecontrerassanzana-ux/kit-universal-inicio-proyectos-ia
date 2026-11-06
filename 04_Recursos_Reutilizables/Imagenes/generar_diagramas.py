@@ -113,7 +113,7 @@ $marcadores
 
 SESION = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 360" width="912" height="360" role="img" aria-labelledby="titulo desc">
   <title id="titulo">Una sesión por dentro</title>
-  <desc id="desc">Una sesión tiene tres tramos. Retomar, con /kit-retomar: la IA lee la carpeta del proyecto, la compara con Git, te dice en qué quedó, propone cómo seguir y avisa si conviene otro modelo. Trabajar, por cada parte: tú pides, la IA propone, tú apruebas, la IA ejecuta y comprueba, y se guarda una versión; si lo que se hace es un documento para personas se usa /kit-redactar, y si es un informe, /kit-informe. Cerrar, con /kit-cierre: memoria al día, decisiones y bitácora, versión guardada y verificación de que todo quedó escrito; después puedes hacer /clear y la sesión siguiente empieza en una conversación nueva.</desc>
+  <desc id="desc">Una sesión tiene tres tramos. Retomar, con /kit-retomar: la IA lee la carpeta del proyecto, la compara con Git, te dice en qué quedó, propone cómo seguir y avisa si conviene otro modelo. Trabajar, por cada parte: tú pides, la IA propone, tú apruebas, la IA ejecuta y comprueba, y se guarda una versión; si lo que se hace es un documento para personas se usa /kit-redactar, y si es un informe, /kit-informe. Cerrar, con /kit-cierre: memoria al día, decisiones y bitácora, versión guardada y verificación de que todo quedó escrito; después puedes hacer /clear (o /new en Codex y OpenCode) y la sesión siguiente empieza en una conversación nueva.</desc>
 $marcadores
 
   <rect x="0.5" y="0.5" width="911" height="359" rx="16" fill="$fondo" stroke="$borde_fondo"/>
@@ -176,7 +176,7 @@ $marcadores
       <text x="668" y="202">• verifica que todo</text>
       <text x="680" y="220">quedó escrito</text>
     </g>
-    <text x="765" y="258" font-size="12" font-weight="600" fill="$acento_texto" text-anchor="middle">puedes hacer <tspan font-family="Consolas, Menlo, monospace">/clear</tspan></text>
+    <text x="765" y="258" font-size="12" font-weight="600" fill="$acento_texto" text-anchor="middle">puedes hacer <tspan font-family="Consolas, Menlo, monospace">/clear</tspan> o <tspan font-family="Consolas, Menlo, monospace">/new</tspan></text>
 
     <!-- A la sesión siguiente -->
     <path d="M765,278 V304 H115 V282" fill="none" stroke="$flecha" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#gris)"/>

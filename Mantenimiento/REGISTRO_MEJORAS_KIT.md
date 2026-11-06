@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-198 — Los ganchos de Codex sí reciben el modelo (RK-130 revisada); /new en el README y el diagrama; /kit-informe marca lo que el responsable no dictó (RK-99) · 2026-11-06 · RK-130
 - MK-197 — Caso C-46: el kit en ChatGPT Codex; /new en vez de /clear para Codex y OpenCode y traducción provisional de niveles a modelos de Codex · 2026-11-06 · RK-130
 - MK-196 — RK-129: el comprobador del kit corre ruff y PSScriptAnalyzer en local y avisa si falta alguno; Dependabot confirmado; caso C-45 y RK-99 con un segundo caso · 2026-11-06 · RK-129
 - MK-195 — RK-128: las herramientas del verificador hallan la memoria que nombra la línea de estado y leen la versión escrita con dos puntos; se cierran RK-127 y RK-120 · 2026-11-05 · RK-128
