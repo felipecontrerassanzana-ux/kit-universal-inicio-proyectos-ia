@@ -2,6 +2,12 @@
 
 Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). La entrada más reciente va primero.
 
+## 2026-11-06 · MK-206: lo que Felipe vio en la ventana del instalador
+
+Con dos capturas, Felipe señaló que el acceso a GitHub, que se había acordado como requisito y primera opción, no aparece en la ventana; que la carpeta de proyectos no se puede examinar y debería ser obligatoria desde la instalación, indistinto de dónde esté el kit, porque así los comandos ya conocen la carpeta de trabajo y kit-iniciar no tiene que proponer una; y que los botones de Mantenimiento deberían ajustarse al tamaño de la pantalla. También se investigó computer use en la documentación oficial para poder ver la ventana: en Windows corre en la app de escritorio de Claude, con plan Pro, Max o Ultra. Se acordó registrar todo y hacerlo en una sesión nueva, por el costo de contexto.
+
+Estado que dejó de ser vigente: Sin unidades sin publicar distintas de MK-205
+
 ## 2026-11-06 · MK-205 y DK-050: actualización del kit con aviso y acceso a GitHub como requisito
 
 Felipe preguntó cómo mantener actualizado el kit en otros equipos. Se vio que el paso 13 del instalador ya actualizaba con git pull, pero solo a pedido y sin reinstalar los comandos. Decidió que el repositorio sigue privado y que la cuenta de GitHub con acceso es parte de ser usuario del kit, así que el paso de acceso es obligatorio en la instalación, no opcional. Se construyó el aviso en /kit-retomar y al abrir el instalador, y el botón único de actualizar y reinstalar. Se descartó pedir solo el nombre de usuario de GitHub, porque no autentica: el acceso lo da la invitación como colaborador de solo lectura más el inicio de sesión en el navegador.

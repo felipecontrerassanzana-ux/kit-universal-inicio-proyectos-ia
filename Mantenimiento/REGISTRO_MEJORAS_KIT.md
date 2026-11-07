@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-206 — Felipe ve la ventana del instalador: el acceso a GitHub no se ve, la carpeta de proyectos no se puede examinar ni es obligatoria y los botones de Mantenimiento no se ajustan; se registran RK-134 y RK-135 · 2026-11-06 · RK-134
 - MK-205 — El kit se actualiza con aviso: acceso a GitHub como requisito, estado del kit en /kit-retomar y un botón que actualiza y reinstala · 2026-11-06
 - MK-204 — kit-iniciar propone crear la carpeta del proyecto cuando no existe, kit-adoptar presenta una propuesta compacta y se decide publicar la 3.19.1 · 2026-11-06 · RK-131
 - MK-203 — Caso C-49: kit-adoptar en un chat antiguo de Codex; el gancho no llega al reabrir, la carpeta ya no existe y la IA se autodescribe de menos · 2026-11-06 · RK-131
