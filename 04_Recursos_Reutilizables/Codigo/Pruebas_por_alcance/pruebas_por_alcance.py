@@ -88,6 +88,11 @@ def _lista(valor: object, donde: str) -> tuple[str, ...]:
 
 def leer_config(raiz: Path) -> Config:
     ruta = raiz / ARCHIVO
+    if not ruta.is_file():
+        raise ErrorDeUso(
+            f"no hay {ARCHIVO} en {raiz}: el proyecto aún no declara qué pruebas protegen qué código. "
+            "Sin ese archivo la herramienta no corre nada; crea el archivo o corre las pruebas con la orden propia del proyecto"
+        )
     try:
         datos = json.loads(ruta.read_text(encoding="utf-8-sig"))
     except OSError as error:

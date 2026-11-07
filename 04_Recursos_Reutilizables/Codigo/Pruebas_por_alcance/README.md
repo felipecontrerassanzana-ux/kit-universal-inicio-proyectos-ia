@@ -32,6 +32,10 @@ python pruebas_por_alcance.py --guardia             # lo declarado frente a las 
 
 Sin `--correr` ni `--explicar` imprime los nombres de los grupos que corresponden. Termina en 0 si todo pasó, en 1 si alguna prueba o la guardia fallan y en 2 si la configuración no sirve.
 
+## Cuando todavía no hay `pruebas.json`
+
+Sin ese archivo la herramienta no corre nada: termina en 2 con el aviso «no hay pruebas.json». No corre todo por omisión; correr todo es lo que hace cuando el archivo existe y no puede decir qué cambió. Un proyecto que adopta la regla y todavía no lo creó corre todas sus pruebas con su propia orden, y crear `pruebas.json` es un trabajo aparte: exige leer las suites para ligar cada una con el código que protege.
+
 ## Cómo elige
 
 - Un archivo bajo `codigo` de un grupo hace correr ese grupo y los que dependen de él (`depende_de`), también de forma transitiva. Un archivo bajo `pruebas` hace correr solo ese grupo.

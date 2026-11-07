@@ -240,6 +240,15 @@ class Orden(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             self.assertEqual(self.ejecutar(Path(d))[0], 2)
 
+    def test_sin_el_archivo_no_corre_nada_y_dice_que_falta(self):
+        with tempfile.TemporaryDirectory() as d:
+            for modo in (["--todo", "--correr"], ["--local", "--correr"]):
+                with self.subTest(modo=modo):
+                    r = subprocess.run([sys.executable, "-I", str(Path(pa.__file__)), "--raiz", d, *modo], capture_output=True)
+                    self.assertEqual(r.returncode, 2)
+                    self.assertIn("no hay pruebas.json", r.stdout.decode("utf-8"))
+                    self.assertNotIn("pasaron", r.stdout.decode("utf-8"))
+
     def test_la_guardia_sale_con_1_si_hay_problemas(self):
         raiz = self.repositorio()
         (raiz / "src/nucleo/a.py").write_text("import b\n", encoding="utf-8")

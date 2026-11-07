@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-219 — pruebas_por_alcance.py dice que falta pruebas.json y el README explica qué hacer sin él · 2026-11-07 · RK-146
 - MK-218 — README, manual y arquitectura al día con las versiones 3.19 a 3.21 · 2026-11-07
 - MK-217 — Tabla de mecanismos de delegación en MODELOS.md y lectura de skills y flujos de trabajo · 2026-11-07 · RK-145
 - MK-216 — Publicación de la 3.21.0 (MENOR): regla de pruebas ligadas al código y MODELOS.md · 2026-11-07 · RK-144
