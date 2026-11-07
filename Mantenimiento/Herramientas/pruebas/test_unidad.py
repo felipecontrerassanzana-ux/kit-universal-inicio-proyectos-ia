@@ -96,6 +96,12 @@ class PruebasRegistrar(Base):
         self.assertIn("- Se corrige algo ([MK-004](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).", sin_publicar)
         self.assertNotIn(".." , sin_publicar.replace("...", ""))
 
+    def test_una_linea_que_ya_trae_su_enlace_no_lo_repite(self) -> None:
+        self.registrar(changelog=[{"tipo": "Cambiado", "linea": "Algo (RK-1) ([MK-004](Mantenimiento/REGISTRO_MEJORAS_KIT.md))."}])
+        texto = self.leer("CHANGELOG.md")
+        self.assertIn("- Algo (RK-1) ([MK-004](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).\n", texto)
+        self.assertEqual(texto.count("[MK-004]"), 1)
+
     def test_dos_lineas_del_mismo_tipo_la_mas_nueva_va_primero(self) -> None:
         self.registrar(changelog=[{"tipo": "Agregado", "linea": "Primera"}])
         self.registrar(mk="MK-005", changelog=[{"tipo": "Agregado", "linea": "Segunda"}])

@@ -1,4 +1,4 @@
-"""Pruebas de la herramienta que decide qué parte del flujo de GitHub corre según lo que cambió (DK-053)."""
+"""Pruebas de la herramienta que decide qué pruebas protegen lo que cambió y las corre (DK-053, RK-144)."""
 
 from __future__ import annotations
 
@@ -6,105 +6,280 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import alcance_del_flujo as af  # noqa: E402
 
-CARPETAS = [
-    "04_Recursos_Reutilizables/Adaptadores/Claude_Code/pruebas",
-    "04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/pruebas",
-    "04_Recursos_Reutilizables/Codigo/Mover_proyecto/pruebas",
-    "04_Recursos_Reutilizables/Codigo/Verificador_de_proyecto/pruebas",
-    "Mantenimiento/Herramientas/pruebas",
-]
-MUDANZA = ["04_Recursos_Reutilizables/Codigo/Mover_proyecto/pruebas"]
-SESION = ["04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/pruebas", "04_Recursos_Reutilizables/Codigo/Verificador_de_proyecto/pruebas"]
-DEMAS = ["04_Recursos_Reutilizables/Adaptadores/Claude_Code/pruebas", "Mantenimiento/Herramientas/pruebas"]
+CC = "04_Recursos_Reutilizables/Adaptadores/Claude_Code/pruebas"
+CMD = "04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/pruebas"
+SES = "04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/pruebas"
+INS = "04_Recursos_Reutilizables/Codigo/Instalador_del_kit/pruebas"
+MUD = "04_Recursos_Reutilizables/Codigo/Mover_proyecto/pruebas"
+NUC = "04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/pruebas"
+VER = "04_Recursos_Reutilizables/Codigo/Verificador_de_proyecto/pruebas"
+PDF = "04_Recursos_Reutilizables/Codigo/Generador_PDF/pruebas"
+BAN = "Mantenimiento/Banco_de_pruebas/pruebas"
+MAN = "Mantenimiento/Herramientas/pruebas"
+CARPETAS = {c: "python" for c in (CC, CMD, SES, MUD, VER, PDF, BAN, MAN)} | {INS: "powershell", NUC: "powershell"}
 
 
-def decidir(grupo: str, cambiados, todo: bool = False) -> list[str]:
-    return af.decidir(grupo, cambiados, todo, CARPETAS)
+def todas(cambiados, todo=False) -> list[str]:
+    return af.decidir("todos", cambiados, todo, CARPETAS)
 
 
-class PruebasElAlcanceSegunLoQueCambio(unittest.TestCase):
-    def test_solo_documentos_no_corre_pruebas_ni_analisis(self) -> None:
-        cambiados = ["README.md", "Mantenimiento/ROADMAP_KIT.md", "CHANGELOG.md"]
-        for grupo in ("mudanza", "sesion", "demas"):
-            self.assertEqual(decidir(grupo, cambiados), [], grupo)
-        self.assertEqual(decidir("analisis", cambiados), ["no"])
+def grupo(nombre, cambiados, todo=False) -> list[str]:
+    return af.decidir(nombre, cambiados, todo, CARPETAS)
 
-    def test_un_documento_dentro_de_los_recursos_si_corre_las_pruebas_menos_la_mudanza(self) -> None:
+
+class PruebasLoQueCorreSegunLoQueCambio(unittest.TestCase):
+    def test_solo_documentos_corre_solo_la_prueba_de_las_guias_y_en_el_grupo_documentos(self) -> None:
+        cambiados = ["README.md", "Mantenimiento/ROADMAP_KIT.md", "CHANGELOG.md", "01_Inicio_Universal/05_AGENTS_PLANTILLA.md"]
+        self.assertEqual(todas(cambiados), [INS])
+        self.assertEqual(grupo("documentos", cambiados), [INS])
+        for nombre in ("mudanza", "sesion", "powershell", "demas"):
+            self.assertEqual(grupo(nombre, cambiados), [], nombre)
+        elegidas, _ = af.seleccionar(cambiados, "", CARPETAS)
+        self.assertEqual((elegidas[INS].scripts, elegidas[INS].entera), ({"probar-guias.ps1"}, False))
+        self.assertEqual(grupo("analisis", cambiados), ["no"])
+
+    def test_una_imagen_o_un_texto_no_corren_nada(self) -> None:
+        self.assertEqual(todas(["04_Recursos_Reutilizables/Imagenes/ciclo.svg", "notas.txt"]), [])
+
+    def test_el_documento_de_una_herramienta_no_corre_sus_pruebas(self) -> None:
+        self.assertEqual(todas(["04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/README.md"]), [INS])
+        self.assertEqual(todas(["04_Recursos_Reutilizables/Codigo/Mover_proyecto/README.md"]), [INS])
+
+    def test_un_comando_corre_las_pruebas_de_los_comandos_y_la_de_las_guias(self) -> None:
         cambiados = ["04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills/kit-retomar/SKILL.md"]
-        self.assertEqual(decidir("mudanza", cambiados), [])
-        self.assertEqual(decidir("sesion", cambiados), SESION)
-        self.assertEqual(decidir("demas", cambiados), DEMAS)
-        self.assertEqual(decidir("analisis", cambiados), ["no"])
+        self.assertEqual(grupo("documentos", cambiados), [CMD, INS])
+        self.assertEqual(grupo("demas", cambiados), [])
+        self.assertEqual(grupo("analisis", cambiados), ["no"])
 
-    def test_un_cambio_de_codigo_ajeno_a_la_mudanza_no_corre_la_mudanza(self) -> None:
+    def test_codigo_y_documentos_juntos_corren_en_el_grupo_del_codigo_y_enteras(self) -> None:
+        cambiados = ["README.md", "04_Recursos_Reutilizables/Codigo/Instalador_del_kit/mantenimiento.ps1"]
+        self.assertEqual(grupo("powershell", cambiados), [INS])
+        self.assertEqual(grupo("documentos", cambiados), [])
+        elegidas, _ = af.seleccionar(cambiados, "", CARPETAS)
+        self.assertTrue(elegidas[INS].entera)
+
+    def test_cambiar_un_script_de_prueba_corre_solo_ese_script(self) -> None:
+        cambiados = ["04_Recursos_Reutilizables/Codigo/Instalador_del_kit/pruebas/probar-pasos.ps1"]
+        self.assertEqual(grupo("powershell", cambiados), [INS])
+        elegidas, _ = af.seleccionar(cambiados, "", CARPETAS)
+        self.assertEqual((elegidas[INS].scripts, elegidas[INS].entera), ({"probar-pasos.ps1"}, False))
+
+    def test_el_codigo_de_una_herramienta_sin_dependientes_corre_solo_las_suyas(self) -> None:
+        self.assertEqual(todas(["04_Recursos_Reutilizables/Codigo/Generador_PDF/generar_pdf.py"]), [PDF])
+        self.assertEqual(todas(["04_Recursos_Reutilizables/Codigo/Verificador_de_proyecto/verificar_proyecto.py"]), [VER, BAN])
+
+    def test_sesion_corre_la_suya_y_la_del_banco_que_la_ejecuta(self) -> None:
         cambiados = ["04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/sesion.py"]
-        self.assertEqual(decidir("mudanza", cambiados), [])
-        self.assertEqual(decidir("sesion", cambiados), SESION)
-        self.assertEqual(decidir("demas", cambiados), DEMAS)
-        self.assertEqual(decidir("analisis", cambiados), ["si"])
+        self.assertEqual(todas(cambiados), [SES, BAN])
+        self.assertEqual(grupo("mudanza", cambiados), [])
+        self.assertEqual(grupo("sesion", cambiados), [SES])
+        self.assertEqual(grupo("demas", cambiados), [BAN])
+        self.assertEqual(grupo("analisis", cambiados), ["si"])
 
-    def test_un_cambio_en_el_codigo_de_la_mudanza_la_corre(self) -> None:
+    def test_la_mudanza_arrastra_a_quien_la_usa_de_forma_transitiva(self) -> None:
         cambiados = ["04_Recursos_Reutilizables/Codigo/Mover_proyecto/restos_de_ruta.py"]
-        self.assertEqual(decidir("mudanza", cambiados), MUDANZA)
-        cambiados = ["04_Recursos_Reutilizables/Codigo/Mover_proyecto/pruebas/test_copia_verificada.py"]
-        self.assertEqual(decidir("mudanza", cambiados), MUDANZA)
+        # sesión importa restos_de_ruta; el banco ejecuta sesión; el instalador ejecuta mover_carpeta.
+        self.assertEqual(todas(cambiados), [SES, INS, MUD, BAN])
+
+    def test_cambiar_solo_las_pruebas_no_arrastra_a_los_dependientes(self) -> None:
+        self.assertEqual(todas(["04_Recursos_Reutilizables/Codigo/Mover_proyecto/pruebas/test_copia_verificada.py"]), [MUD])
+        self.assertEqual(todas(["04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/pruebas/test_sesion.py"]), [SES])
+
+    def test_una_dependencia_de_un_archivo_cuenta_solo_ese_archivo(self) -> None:
+        # La mudanza usa instalar.py, no los SKILL.md ni el resto de los comandos.
+        instalar = ["04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/instalar.py"]
+        self.assertEqual(todas(instalar), [CMD, SES, INS, MUD, BAN])
+        otro = ["04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/otro.py"]
+        self.assertEqual(todas(otro), [CMD])
+
+    def test_el_adaptador_de_claude_code_arrastra_a_sesion_y_al_instalador(self) -> None:
+        cambiados = ["04_Recursos_Reutilizables/Adaptadores/Claude_Code/pausa.settings.json"]
+        self.assertEqual(todas(cambiados), [CC, SES, INS, BAN])
+
+    def test_el_nucleo_recuperable_corre_el_suyo_y_el_del_instalador(self) -> None:
+        cambiados = ["04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/motor-instalacion.ps1"]
+        self.assertEqual(todas(cambiados), [INS, NUC])
+        self.assertEqual(grupo("powershell", cambiados), [INS, NUC])
+        self.assertEqual(grupo("demas", cambiados), [])
+
+    def test_el_lanzador_de_la_raiz_es_del_instalador(self) -> None:
+        self.assertEqual(todas(["Instalador del kit.cmd"]), [INS])
+
+    def test_los_archivos_sin_pruebas_solo_corren_el_analisis(self) -> None:
+        for archivo in ("ruff.toml", "04_Recursos_Reutilizables/Imagenes/generar_diagramas.py"):
+            self.assertEqual(todas([archivo]), [], archivo)
+            self.assertEqual(grupo("analisis", [archivo]), ["si"], archivo)
+        self.assertEqual(todas(["LICENSE"]), [])
+        self.assertEqual(grupo("documentos", None), [])  # corriendo todo, nada queda en el grupo de documentos
+
+    def test_un_archivo_de_ninguna_herramienta_corre_todo(self) -> None:
+        self.assertEqual(todas(["03_Modulos_Especializados/datos.json"]), sorted(CARPETAS))
+
+    def test_cambiar_el_flujo_o_la_configuracion_del_repositorio_corre_todo(self) -> None:
+        for archivo in (".github/workflows/comprobar.yml", "Mantenimiento/Herramientas/alcance_del_flujo.py",
+                        "Mantenimiento/Herramientas/comprobar_kit.py", ".gitattributes", ".gitignore"):
+            self.assertEqual(todas([archivo]), sorted(CARPETAS), archivo)
+            self.assertEqual(grupo("analisis", [archivo]), ["si"], archivo)
 
     def test_todo_corre_todo(self) -> None:
-        self.assertEqual(decidir("mudanza", ["README.md"], todo=True), MUDANZA)
-        self.assertEqual(decidir("sesion", ["README.md"], todo=True), SESION)
-        self.assertEqual(decidir("demas", ["README.md"], todo=True), DEMAS)
-        self.assertEqual(decidir("analisis", ["README.md"], todo=True), ["si"])
-
-    def test_cambiar_el_flujo_corre_todo(self) -> None:
-        for archivo in (".github/workflows/comprobar.yml", "Mantenimiento/Herramientas/alcance_del_flujo.py", "Mantenimiento/Herramientas/comprobar_kit.py"):
-            self.assertEqual(decidir("mudanza", [archivo]), MUDANZA, archivo)
-            self.assertEqual(decidir("analisis", [archivo]), ["si"], archivo)
+        self.assertEqual(todas(["README.md"], todo=True), sorted(CARPETAS))
+        self.assertEqual(grupo("analisis", ["README.md"], todo=True), ["si"])
 
     def test_sin_saber_que_cambio_se_corre_todo(self) -> None:
-        self.assertEqual(decidir("mudanza", None), MUDANZA)
-        self.assertEqual(decidir("demas", None), DEMAS)
-        self.assertEqual(decidir("analisis", None), ["si"])
+        self.assertEqual(todas(None), sorted(CARPETAS))
+        self.assertEqual(grupo("analisis", None), ["si"])
 
     def test_una_diferencia_vacia_no_corre_nada(self) -> None:
-        self.assertEqual(decidir("demas", []), [])
-        self.assertEqual(decidir("analisis", []), ["no"])
-
-    def test_un_archivo_que_no_es_documento_ni_codigo_conocido_corre_las_pruebas(self) -> None:
-        cambiados = ["03_Modulos_Especializados/datos.json"]
-        self.assertEqual(decidir("sesion", cambiados), SESION)
-        self.assertEqual(decidir("mudanza", cambiados), [])
+        self.assertEqual(todas([]), [])
+        self.assertEqual(grupo("analisis", []), ["no"])
 
     def test_un_grupo_desconocido_falla(self) -> None:
         with self.assertRaises(ValueError):
-            decidir("otro", ["a.py"])
+            grupo("otro", ["a.py"])
 
-    def test_un_documento_mezclado_con_codigo_ya_no_es_solo_documentacion(self) -> None:
-        self.assertFalse(af.es_solo_documentacion(["README.md", "x.py"]))
-        self.assertTrue(af.es_solo_documentacion(["README.md", "docs/a.png"]))
-        self.assertFalse(af.es_solo_documentacion([]))
+    def test_los_grupos_reparten_cada_carpeta_una_sola_vez(self) -> None:
+        reunidas = [c for g in af.GRUPOS for c in grupo(g, None)]
+        self.assertEqual(sorted(reunidas), sorted(CARPETAS))
+        self.assertEqual(len(reunidas), len(set(reunidas)))
 
-    def test_las_carpetas_de_pruebas_se_descubren_y_toda_carpeta_cae_en_un_grupo(self) -> None:
+
+class PruebasElResumen(unittest.TestCase):
+    def test_dice_por_que_corre_cada_carpeta(self) -> None:
+        texto = af.resumen("todos", ["04_Recursos_Reutilizables/Codigo/Mover_proyecto/restos_de_ruta.py"], False, CARPETAS)
+        self.assertIn(f"- `{MUD}`: cambió `04_Recursos_Reutilizables/Codigo/Mover_proyecto/restos_de_ruta.py`", texto)
+        self.assertIn(f"- `{SES}`: depende de `04_Recursos_Reutilizables/Codigo/Mover_proyecto`", texto)
+        self.assertIn(f"- `{BAN}`: depende de `04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion`", texto)
+
+    def test_dice_que_parte_corre(self) -> None:
+        texto = af.resumen("documentos", ["README.md"], False, CARPETAS)
+        self.assertIn(f"- `{INS}` (solo `probar-guias.ps1`): cambió `README.md` y su prueba `probar-guias.ps1` lo lee", texto)
+
+    def test_dice_cuando_no_corre_nada_y_cuando_corre_todo(self) -> None:
+        self.assertIn("No corre nada", af.resumen("mudanza", ["README.md"], False, CARPETAS))
+        self.assertIn("Corre todo el grupo: cambió el flujo", af.resumen("sesion", [".github/workflows/comprobar.yml"], False, CARPETAS))
+        self.assertIn("No corre: no cambió código", af.resumen("analisis", ["README.md"], False, CARPETAS))
+
+
+class PruebasLasCarpetasDelKit(unittest.TestCase):
+    def test_se_descubren_las_de_python_y_las_de_powershell(self) -> None:
         with tempfile.TemporaryDirectory() as t:
             raiz = Path(t)
-            for ruta in ("Nueva/pruebas", "04_Recursos_Reutilizables/Codigo/Mover_proyecto/pruebas"):
+            for ruta, archivo in (("Nueva/pruebas", "test_x.py"), ("Otra/pruebas", "probar-x.ps1"), ("Otra/docs", "test_no.py")):
                 (raiz / ruta).mkdir(parents=True)
-                (raiz / ruta / "test_x.py").write_text("", encoding="utf-8")
-            carpetas = af.carpetas_de_pruebas(raiz)
-            self.assertEqual(carpetas, ["04_Recursos_Reutilizables/Codigo/Mover_proyecto/pruebas", "Nueva/pruebas"])
-            reunidas = sorted(c for g in ("mudanza", "sesion", "demas") for c in af.decidir(g, None, True, carpetas))
-            self.assertEqual(reunidas, carpetas)  # una carpeta nueva con pruebas entra sola en `demas`
+                (raiz / ruta / archivo).write_text("", encoding="utf-8")
+            self.assertEqual(af.carpetas_de_pruebas(raiz), {"Nueva/pruebas": "python", "Otra/pruebas": "powershell"})
 
-    def test_en_este_repositorio_cada_carpeta_de_pruebas_cae_en_un_solo_grupo(self) -> None:
+    def test_una_carpeta_nueva_con_pruebas_cae_en_un_grupo(self) -> None:
+        carpetas = {"Nueva/pruebas": "python", "Otra/pruebas": "powershell"}
+        self.assertEqual(af.decidir("demas", None, True, carpetas), ["Nueva/pruebas"])
+        self.assertEqual(af.decidir("powershell", None, True, carpetas), ["Otra/pruebas"])
+
+    def test_en_este_repositorio_cada_carpeta_cae_en_un_solo_grupo_y_ninguna_mezcla_lenguajes(self) -> None:
         carpetas = af.carpetas_de_pruebas(af.RAIZ)
-        self.assertGreaterEqual(len(carpetas), 8)
-        reunidas = [c for g in ("mudanza", "sesion", "demas") for c in af.decidir(g, None, True, carpetas)]
-        self.assertEqual(sorted(reunidas), carpetas)
-        self.assertEqual(len(reunidas), len(set(reunidas)))
+        self.assertGreaterEqual(len(carpetas), 13)
+        self.assertEqual(carpetas[INS], "powershell")
+        reunidas = [c for g in af.GRUPOS for c in af.decidir(g, None, True, carpetas)]
+        self.assertEqual(sorted(reunidas), sorted(carpetas))
+        for carpeta in carpetas:
+            tiene_py = any((af.RAIZ / carpeta).glob("test_*.py"))
+            tiene_ps = any((af.RAIZ / carpeta).glob("probar-*.ps1"))
+            self.assertFalse(tiene_py and tiene_ps, f"{carpeta} mezcla pruebas de Python y de PowerShell")
+
+
+class PruebasLaGuardiaDelMapa(unittest.TestCase):
+    """El mapa de dependencias no puede envejecer en silencio."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.herramientas = sorted({af.herramienta_de_carpeta(c) for c in af.carpetas_de_pruebas(af.RAIZ)})
+        cls.referencias = af.referencias_entre_herramientas(af.RAIZ, cls.herramientas)
+
+    def test_toda_referencia_en_ejecucion_entre_herramientas_esta_declarada(self) -> None:
+        faltan = [f"{a}: «{v}» -> {o}" for h, o, a, v in self.referencias
+                  if not af.declarada(h, o) and a not in af.REFERENCIAS_SIN_DEPENDENCIA]
+        self.assertEqual(faltan, [], "declarar en DEPENDENCIAS o justificar en REFERENCIAS_SIN_DEPENDENCIA")
+
+    def test_toda_dependencia_declarada_se_ve_en_el_codigo(self) -> None:
+        vistas = {(h, o) for h, o, _, _ in self.referencias}
+        for dependiente, usos in af.DEPENDENCIAS.items():
+            for prefijo in usos:
+                objetivo = af.herramienta_de(prefijo + "/x", self.herramientas) if prefijo in self.herramientas else af.herramienta_de(prefijo, self.herramientas)
+                self.assertIn((dependiente, objetivo), vistas, f"{dependiente} -> {prefijo}: ya no se ve en el código")
+
+    def test_lo_declarado_existe(self) -> None:
+        for dependiente, usos in af.DEPENDENCIAS.items():
+            self.assertIn(dependiente, self.herramientas)
+            for prefijo in usos:
+                self.assertTrue((af.RAIZ / prefijo).exists(), prefijo)
+        for herramienta, reglas in af.DOCUMENTOS_QUE_LEEN_LAS_PRUEBAS.items():
+            self.assertIn(herramienta, self.herramientas)
+            for patron, script, _ in reglas:
+                self.assertTrue(patron == "*.md" or (af.RAIZ / patron).exists(), patron)
+                self.assertTrue(not script or (af.RAIZ / herramienta / "pruebas" / script).is_file(), script)
+        for archivo in list(af.REFERENCIAS_SIN_DEPENDENCIA) + list(af.DE_UNA_HERRAMIENTA) + list(af.SIN_PRUEBAS):
+            self.assertTrue((af.RAIZ / archivo).is_file(), archivo)
+
+    def test_la_deteccion_ve_un_import_y_una_ruta_y_no_un_mensaje(self) -> None:
+        with tempfile.TemporaryDirectory() as t:
+            raiz = Path(t)
+            for ruta, texto in (("A/a.py", "import b\n"), ("A/c.py", "RUTA = 'x/B/b.py'\n"),
+                                ("A/d.py", "print('reinstalar con `b.py` en B')\n"), ("A/e.ps1", "$x = Join-Path $k 'B\\b.py'\n"),
+                                ("A/pruebas/test_a.py", ""), ("B/b.py", ""), ("B/pruebas/test_b.py", "")):
+                (raiz / ruta).parent.mkdir(parents=True, exist_ok=True)
+                (raiz / ruta).write_text(texto, encoding="utf-8")
+            with mock.patch.object(af, "_git", return_value=["A/a.py", "A/c.py", "A/d.py", "A/e.ps1", "A/pruebas/test_a.py", "B/b.py", "B/pruebas/test_b.py"]):
+                referencias = af.referencias_entre_herramientas(raiz, ["A", "B"])
+        self.assertEqual({(a, v) for _, _, a, v in referencias}, {("A/a.py", "import b"), ("A/c.py", "x/B/b.py"), ("A/e.ps1", "B\\b.py")})
+
+
+class PruebasCorrer(unittest.TestCase):
+    def test_powershell_corre_cada_script_en_los_dos_interpretes_con_su_carpeta_de_registros(self) -> None:
+        with tempfile.TemporaryDirectory() as t:
+            raiz = Path(t)
+            (raiz / "H/pruebas").mkdir(parents=True)
+            (raiz / "H/pruebas/probar-a.ps1").write_text("param([string]$CarpetaLogs = '')\n", encoding="utf-8")
+            (raiz / "H/pruebas/probar-b.ps1").write_text("param([string]$CarpetaSalida = '')\n", encoding="utf-8")
+            (raiz / "H/pruebas/ejecutar-todo.ps1").write_text("", encoding="utf-8")
+            ordenes = af.ordenes("H/pruebas", "powershell", raiz, Path(t) / "logs")
+            solo = af.ordenes("H/pruebas", "powershell", raiz, Path(t) / "logs", ("pwsh",), {"probar-b.ps1"})
+        self.assertEqual([n for n, _, _ in ordenes], ["H/pruebas/probar-a.ps1 (pwsh)", "H/pruebas/probar-a.ps1 (powershell.exe)",
+                                                      "H/pruebas/probar-b.ps1 (pwsh)", "H/pruebas/probar-b.ps1 (powershell.exe)"])
+        self.assertIn("-CarpetaLogs", ordenes[0][1])
+        self.assertIn("-CarpetaSalida", ordenes[2][1])
+        self.assertEqual([n for n, _, _ in solo], ["H/pruebas/probar-b.ps1 (pwsh)"])
+
+    def test_un_fallo_se_informa_y_hace_fallar_el_conjunto(self) -> None:
+        with tempfile.TemporaryDirectory() as t:
+            raiz = Path(t)
+            for nombre, cuerpo in (("Bien", "pass"), ("Mal", "self.fail('roto')")):
+                (raiz / nombre / "pruebas").mkdir(parents=True)
+                (raiz / nombre / "pruebas" / "test_x.py").write_text(
+                    f"import unittest\nclass T(unittest.TestCase):\n    def test_x(self):\n        {cuerpo}\n", encoding="utf-8")
+            salida: list[str] = []
+            with mock.patch.dict("os.environ", {"GITHUB_ACTIONS": ""}):
+                bien, resultados = af.correr(["Bien/pruebas", "Mal/pruebas"], {"Bien/pruebas": "python", "Mal/pruebas": "python"}, raiz, salida.append)
+        self.assertFalse(bien)
+        self.assertEqual([(n, p) for n, p, _ in resultados], [("Bien/pruebas", True), ("Mal/pruebas", False)])
+        self.assertIn("roto", "\n".join(salida))
+
+
+class PruebasLoQueCambioEnElEquipo(unittest.TestCase):
+    def test_suma_lo_comprometido_lo_no_guardado_y_lo_nuevo(self) -> None:
+        respuestas = {("merge-base", "origin/main", "HEAD"): ["abc"],
+                      ("-c", "core.quotepath=false", "diff", "--name-only", "abc"): ["a.py", "b.md"],
+                      ("-c", "core.quotepath=false", "ls-files", "--others", "--exclude-standard"): ["nuevo.py"]}
+        with mock.patch.object(af, "_git", side_effect=lambda raiz, *args: respuestas[args]):
+            self.assertEqual(af.archivos_cambiados_en_el_equipo("origin/main", Path(".")), ["a.py", "b.md", "nuevo.py"])
+
+    def test_sin_base_conocida_no_sabe_que_cambio(self) -> None:
+        with mock.patch.object(af, "_git", return_value=None):
+            self.assertIsNone(af.archivos_cambiados_en_el_equipo("origin/main", Path(".")))
 
 
 if __name__ == "__main__":

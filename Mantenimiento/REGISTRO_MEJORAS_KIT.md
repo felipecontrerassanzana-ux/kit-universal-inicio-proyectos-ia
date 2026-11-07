@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-211 — Las pruebas corren por herramienta y con sus dependencias, también las de PowerShell, y el flujo dice por qué · 2026-11-07 · RK-144
 - MK-210 — El flujo de GitHub corre solo en Windows y solo lo que corresponde a lo que cambió (DK-053) · 2026-11-07 · RK-143
 - MK-209 — Publicación de la 3.20.0 y borrador de la optimización de los tiempos del flujo de comprobación · 2026-11-07 · RK-143
 - MK-208 — El tope del estado vigente de la memoria sube de 8 a 10 KB (RK-139, DK-052) · 2026-11-07 · RK-139
