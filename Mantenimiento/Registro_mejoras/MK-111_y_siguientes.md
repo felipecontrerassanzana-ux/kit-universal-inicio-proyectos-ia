@@ -2,6 +2,22 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-216 — Publicación de la 3.21.0 (MENOR): regla de pruebas ligadas al código y MODELOS.md · 2026-11-07 · RK-144
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Quedaban sin publicar MK-214 (MODELOS.md) y MK-215 (regla y herramienta de pruebas por alcance). | CONTRIBUTING.md: una regla nueva del núcleo o un cambio de lo que un proyecto con código debe tener sube la versión MENOR; una tanda, una sola versión (DK-051). | Sin publicar, los equipos no recibirían la regla ni la herramienta, y `/kit-adoptar` no la propondría. | Versión 3.21.0 con MK-214 y MK-215, publicada con `unidad.py publicar`; falta integrar su solicitud de revisión y poner la etiqueta v3.21.0. | CHANGELOG.md, README.md, MANUAL_USUARIO.md, ARQUITECTURA_DEL_KIT.md, el módulo de migración (README y anexo), PERFILES_DE_APLICACION.md |
+
+ARQUITECTURA_DEL_KIT.md solo cambió su cabecera: el diseño no cambia, la herramienta nueva es un recurso opcional.
+
+## MK-215 — Pruebas por alcance: regla del núcleo y herramienta común para cualquier proyecto con código (RK-144 paso 3) · 2026-11-07 · RK-144
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Las pruebas de un proyecto con código se corren enteras en cada cambio o no se corren; el kit solo sabía elegirlas para sí mismo (alcance_del_flujo.py, mapa fijo de sus herramientas). C-50 mostró que en un proyecto ajeno la selección por carpeta corría las 20 pruebas ante cualquier módulo, y Felipe pidió que valga para todo proyecto que use el kit. | Sin regla de pruebas por cambio. El bloque decía «repite verificaciones por cambios» y «no afirmes pruebas que no realizaste», sin un mecanismo para saber cuáles corresponden. | Nada ligaba cada prueba al código que protege fuera del kit. La capa de selección por referencias se probó y se descartó (C-51: 4 % de ahorro); queda lo que alcance_del_flujo.py ya hace: herramienta entera, dependencias declaradas y una guardia que impide que lo declarado envejezca. La documentación de Nx (affected, leída entera el 2026-11-07) coincide: las entradas de cada tarea se declaran, un cambio de configuración afecta a todo y una dependencia solo de orden no propaga el cambio. | Nueva herramienta opcional Codigo/Pruebas_por_alcance/pruebas_por_alcance.py, sin dependencias, con README y 31 pruebas: lee pruebas.json (grupos con codigo, pruebas, orden y depende_de; siempre_todo, sin_pruebas, referencias_aceptadas), elige por Git (--local, --base, --todo), corre con --correr, explica con --explicar y vigila con --guardia las importaciones de Python contra lo declarado. Regla nueva «Pruebas ligadas al código» en el bloque del componente 05 y en la plantilla breve 11, que cambia lo que un proyecto con código debe tener: versión MENOR. | 04_Recursos_Reutilizables/Codigo/Pruebas_por_alcance/ (herramienta, README y pruebas), 01_Inicio_Universal/05_AGENTS_PLANTILLA.md, 04_Recursos_Reutilizables/Plantillas/11_AGENTS_BREVE.md, 04_Recursos_Reutilizables/README.md, README.md |
+
+Probada con sus 31 pruebas, ruff y el comprobador de coherencia; no se probó todavía en un proyecto real con código (RK-146). alcance_del_flujo.py del mantenimiento sigue con su mapa propio y no usa la herramienta común.
+
 ## MK-214 — MODELOS.md explica cuánto cuesta cambiar de modelo y deja los equipos de agentes apagados (RK-145) · 2026-11-07 · RK-145
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

@@ -4,6 +4,7 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-144 | Hecho en MK-215 (versión MENOR): regla «Pruebas ligadas al código» en el bloque y la plantilla breve, y `pruebas_por_alcance.py` (herramienta entera, dependencias declaradas y guardia de importaciones de Python). Los pasos 1 y 2 estuvieron en MK-211 y C-50; la capa por referencias se descartó en C-51. La observación en un proyecto real sigue en RK-146. |
 | RK-139 | Hecho en MK-208 (DK-052): el tope del estado vigente es de 10 KB en las herramientas de sesión, el verificador y la plantilla 04. Sale como versión MENOR. |
 | RK-137 | Sin cambio, DK-047 vigente: el estado vigente quedó en unos 6,4 KB tras el recorte de la sesión u, bajo los 7,5 KB que reabrirían el tope de 8 KB; Felipe puede pedir 10 KB cuando quiera. |
 | RK-133 | Hecho en MK-207: `unidad.py etiquetar` pone la etiqueta tras integrar la publicación, y el paso 13, `Obtener-EstadoGitKit` y `estado_kit.py` comparan contra la última etiqueta. Falta la primera etiqueta real, que se pone al publicar la 3.19.2. |

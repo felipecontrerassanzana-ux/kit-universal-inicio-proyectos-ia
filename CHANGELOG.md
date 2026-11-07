@@ -8,9 +8,25 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+## [3.21.0] - 2026-11-07
+
+Por qué MENOR: Se agrega una regla al núcleo: los proyectos con código ligan sus pruebas a lo que protegen (RK-144), con una herramienta común. Lo que un proyecto con código debe tener cambia, así que es MENOR; MK-214 (MODELOS.md) sale junto.
+
+### Agregado
+
+- Regla «Pruebas ligadas al código» en el bloque de reglas y en la plantilla breve, y la herramienta opcional `pruebas_por_alcance.py` (RK-144) ([MK-215](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ### Cambiado
 
 - `MODELOS.md` explica cuánto cuesta cambiar de modelo a mitad de sesión y deja los equipos de agentes apagados (RK-145) ([MK-214](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Para adoptarla
+
+Un proyecto con código y pruebas puede declarar un pruebas.json y usar pruebas_por_alcance.py del kit; /kit-adoptar propone la regla nueva. Los demás no necesitan cambiar nada.
+
+### Comprobación
+
+31 pruebas de la herramienta nueva, ruff, comprobador de coherencia en 0 problemas y las pruebas del flujo según lo que cambió, en Windows PowerShell 5.1 y PowerShell 7.
 
 ## [3.20.1] - 2026-11-07
 
