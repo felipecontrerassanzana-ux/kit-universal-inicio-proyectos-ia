@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-204 — kit-iniciar propone crear la carpeta del proyecto cuando no existe, kit-adoptar presenta una propuesta compacta y se decide publicar la 3.19.1 · 2026-11-06 · RK-131
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| C-49: en un chat antiguo de Codex la IA afirmó estar en una carpeta que ya no existía, sin comprobarlo. Y kit-adoptar presentaba la propuesta con mucho texto, lo que cuesta lectura y atención en cada adopción (C-43: 62 respuestas y 16,6 M de entrada). | kit-iniciar y kit-adoptar solo comprobaban que la carpeta de trabajo no fuera la del kit ni una que agrupa proyectos; kit-adoptar presentaba la propuesta en el chat, con tabla solo en los casos (b) y (c). | Ningún comando comprobaba que la carpeta existe antes de afirmarla, ni ofrecía qué hacer si no existía o la persona aún no tenía carpeta. La propuesta de adopción no tenía un formato breve ni se aceptaba por número. | kit-iniciar comprueba con una herramienta que la carpeta existe; si no existe o no hay carpeta, pregunta el nombre del proyecto, propone Documentos\Proyectos IA\<nombre> (o la carpeta donde ya agrupa sus proyectos) con dos o tres lugares posibles, crea solo con aceptación y pide abrir la aplicación en la carpeta nueva. kit-adoptar hace la misma comprobación y se detiene si la carpeta no existe; su propuesta es una tabla numerada (archivo, cambio, por qué) que la persona acepta por número, con el texto completo solo donde decide, y escribe solo las filas aceptadas. Felipe decidió publicar la 3.19.1 con lo acumulado sin publicar (DK-049). | 04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills/kit-iniciar/SKILL.md; 04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills/kit-adoptar/SKILL.md; Mantenimiento/DECISIONES_KIT.md |
+
+Por pedido de Felipe, 2026-11-06 (propuestas 1, 2 y 5 de la retoma). Comprobado: comprobar_kit.py en 0 problemas, las 27 pruebas de Comandos_del_kit y la reinstalación de los 10 comandos con instalar.py. Sin comprobar: ninguno de los dos comandos corrido en una ventana real, con una carpeta inexistente ni con la tabla compacta; si Codex permite crear una carpeta y abrir una ventana nueva desde ella; RK-130 sigue abierta. Otros comandos (retomar, cierre, etc.) no comprueban todavía que la carpeta existe.
+
 ## MK-203 — Caso C-49: kit-adoptar en un chat antiguo de Codex; el gancho no llega al reabrir, la carpeta ya no existe y la IA se autodescribe de menos · 2026-11-06 · RK-131
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-204 — kit-iniciar propone crear la carpeta del proyecto cuando no existe, kit-adoptar presenta una propuesta compacta y se decide publicar la 3.19.1 · 2026-11-06 · RK-131
 - MK-203 — Caso C-49: kit-adoptar en un chat antiguo de Codex; el gancho no llega al reabrir, la carpeta ya no existe y la IA se autodescribe de menos · 2026-11-06 · RK-131
 - MK-202 — Caso C-48: kit-iniciar en Codex usa la línea del gancho del modelo y aplica el modo reducido · 2026-11-06 · RK-130
 - MK-201 — Por qué /new no aparece en la aplicación de escritorio de Codex y qué hacer: condiciones del comando, botón New chat y Ctrl+N · 2026-11-06 · RK-44
