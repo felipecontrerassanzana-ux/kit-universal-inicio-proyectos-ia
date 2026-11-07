@@ -15,6 +15,7 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
+- 2026-11-07 · Sesión w: tope a 10 KB (MK-208), medición de agentes (RK-138) y RK-140 a RK-142
 - 2026-11-07 · Estado vigente anterior (2026-11-06, sesión u)
 - 2026-11-06 · Estado al cierre de la sesión u: 3.19.1, MK-205, MK-206 y DK-051
 - 2026-11-06 · MK-206: lo que Felipe vio en la ventana del instalador
