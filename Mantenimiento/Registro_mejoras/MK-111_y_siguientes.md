@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-209 — Publicación de la 3.20.0 y borrador de la optimización de los tiempos del flujo de comprobación · 2026-11-07 · RK-143
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El flujo de GitHub tomaba unos 4 minutos por solicitud de revisión y repetía el trabajo en cada integración; no se sabía dónde se iba el tiempo ni si Windows había cazado algo que Ubuntu no. | Sin cambio de regla: la 3.20.0 sale por MK-208 (tope del estado vigente de 10 KB, DK-052). La investigación es un borrador y no decide nada sobre DK-040. | Nadie había medido el flujo por paso ni por suite; la protección de la rama no se puede leer en un repositorio privado sin plan de pago. | Se publica la 3.20.0 con lo sin publicar. Se agrega `BORRADOR_OPTIMIZACION_TIEMPOS.md` con lo medido (la suite de mudanza toma 109 de los 185 s de Windows, con unas 45 llamadas a git por prueba; en 92 solicitudes ningún fallo fue solo de Windows) y siete fórmulas ordenadas por ahorro y por quién decide. | `Mantenimiento/BORRADOR_OPTIMIZACION_TIEMPOS.md`, `Mantenimiento/ROADMAP_KIT.md` y los documentos que actualiza `unidad.py publicar`. |
+
+Medido con `gh run view`, `gh run list` y un perfil de una prueba de Mover_proyecto en el equipo de Felipe. Las fórmulas 1 a 3 del borrador no se aplicaron todavía.
+
 ## MK-208 — El tope del estado vigente de la memoria sube de 8 a 10 KB (RK-139, DK-052) · 2026-11-07 · RK-139
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
