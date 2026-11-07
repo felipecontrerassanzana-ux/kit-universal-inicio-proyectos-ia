@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-206 — Felipe ve la ventana del instalador: el acceso a GitHub no se ve, la carpeta de proyectos no se puede examinar ni es obligatoria y los botones de Mantenimiento no se ajustan; se registran RK-134 y RK-135 · 2026-11-06 · RK-134
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Con dos capturas de la ventana real, Felipe vio que el requisito de acceso a GitHub (paso 01c, MK-205) no tiene fila ni insignia en Inicio, que «Servicio remoto» y los accesos del escritorio están en un desplegable «Opcional» colapsado, que la carpeta de proyectos es un campo de texto sin botón para examinar y que no es obligatoria, y que los botones de Mantenimiento quedan pegados a la izquierda sin ajustarse al ancho. | MK-205 y DK-050: el acceso a GitHub es requisito de la instalación, pero solo existe como paso del plan. La carpeta de proyectos solo sirve para crear los accesos del escritorio y es opcional; kit-iniciar propone Documentos\Proyectos IA fijo (MK-204). | La ventana no muestra el requisito, no deja elegir una carpeta de proyectos con un examinador ni la guarda para que los comandos sepan cuál es la carpeta de trabajo de la persona, y la pestaña Mantenimiento no se adapta al ancho. Mis pruebas cargaban la ventana y corrían el motor, pero no miraban cómo se ve. | No se cambia código en esta unidad: se registra la mejora RK-134, con seis puntos que Felipe aprobó en la conversación, y RK-135, la prueba de computer use sobre la ventana. Los seis puntos están en el roadmap. | Mantenimiento/ROADMAP_KIT.md |
+
+Por pedido de Felipe, 2026-11-06, a partir de dos capturas de la ventana del instalador (pestañas Inicio y Mantenimiento) que Felipe mandó en el chat. Comprobado: el código de ventana.xaml e instalador.ps1 (desplegable ExpOpcional, CmbServicio, botones en WrapPanel) y que el paso 01c no tiene control en la ventana. Sin comprobar: cómo se ve la ventana tras los cambios, y la prueba con computer use, cuya documentación oficial se leyó el mismo día (macOS y Windows en la app de escritorio, plan Pro, Max o Ultra, no en el modo -p; no se confirma VS Code ni una ventana WPF).
+
 ## MK-205 — El kit se actualiza con aviso: acceso a GitHub como requisito, estado del kit en /kit-retomar y un botón que actualiza y reinstala · 2026-11-06
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
