@@ -1,170 +1,170 @@
 # Cambios anteriores del kit
 
-Parte del [CHANGELOG](CHANGELOG.md) que se trasladó sin cambios el 2026-11-02, al ordenarlo según Keep a Changelog (versión 3.7.0). Contiene las versiones hasta la 2.5.27 y las unidades sin cambio de versión hasta MK-111, en el orden en que estaban. Las versiones desde la 2.6.0 siguen en el CHANGELOG. El detalle de cada unidad MK está en el [registro de mejoras](Mantenimiento/REGISTRO_MEJORAS_KIT.md).
+Parte del [CHANGELOG](../CHANGELOG.md) que se trasladó sin cambios el 2026-11-02, al ordenarlo según Keep a Changelog (versión 3.7.0). Contiene las versiones hasta la 2.5.27 y las unidades sin cambio de versión hasta MK-111, en el orden en que estaban. Las versiones desde la 2.6.0 siguen en el CHANGELOG. El detalle de cada unidad MK está en el [registro de mejoras](../Mantenimiento/REGISTRO_MEJORAS_KIT.md).
 
 ## 2026-11-02 — MK-111 · registro de mejoras en índice y tramos, y roadmap solo con lo vigente, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-111](Mantenimiento/Registro_mejoras/MK-111_y_siguientes.md#mk-111--registro-de-mejoras-en-índice-y-tramos-y-roadmap-solo-con-lo-vigente--2026-11-02).
+Detalle en el [registro de mejoras, MK-111](../Mantenimiento/Registro_mejoras/MK-111_y_siguientes.md#mk-111--registro-de-mejoras-en-índice-y-tramos-y-roadmap-solo-con-lo-vigente--2026-11-02).
 
 ## 2026-11-02 — MK-110 · Git obligatorio en el instalador y propuestas numeradas en `/kit-retomar`, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-110](Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-110--git-obligatorio-en-el-instalador-y-propuestas-numeradas-en-kit-retomar--2026-11-02).
+Detalle en el [registro de mejoras, MK-110](../Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-110--git-obligatorio-en-el-instalador-y-propuestas-numeradas-en-kit-retomar--2026-11-02).
 
 ## 2026-10-27 — MK-109 · ventana del instalador siempre maximizada, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-109](Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-109--ventana-del-instalador-siempre-maximizada--2026-10-27).
+Detalle en el [registro de mejoras, MK-109](../Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-109--ventana-del-instalador-siempre-maximizada--2026-10-27).
 
 ## 2026-10-27 — MK-108 · barra de título oscura en la ventana del instalador, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-108](Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-108--barra-de-título-oscura-en-la-ventana-del-instalador--2026-10-27).
+Detalle en el [registro de mejoras, MK-108](../Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-108--barra-de-título-oscura-en-la-ventana-del-instalador--2026-10-27).
 
 ## 2026-10-27 — MK-107 · captura del instalador en el README, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-107](Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-107--captura-del-instalador-en-el-readme--2026-10-27).
+Detalle en el [registro de mejoras, MK-107](../Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-107--captura-del-instalador-en-el-readme--2026-10-27).
 
 ## 2026-10-27 — MK-106 · diagramas de operación en el README y `/kit-cierre` declarado funcional, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-106](Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-106--diagramas-de-operación-en-el-readme-y-kit-cierre-declarado-funcional--2026-10-27).
+Detalle en el [registro de mejoras, MK-106](../Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-106--diagramas-de-operación-en-el-readme-y-kit-cierre-declarado-funcional--2026-10-27).
 
 ## 2026-10-27 — MK-105 · manual verificado y comandos al día en la documentación, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-105](Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-105--manual-verificado-y-comandos-al-día-en-la-documentación--2026-10-27).
+Detalle en el [registro de mejoras, MK-105](../Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-105--manual-verificado-y-comandos-al-día-en-la-documentación--2026-10-27).
 
 ## 2026-10-27 — MK-104 · VS Code visible en la ventana del instalador, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-104](Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-104--vs-code-visible-en-la-ventana-del-instalador--2026-10-27).
+Detalle en el [registro de mejoras, MK-104](../Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-104--vs-code-visible-en-la-ventana-del-instalador--2026-10-27).
 
 ## 2026-10-27 — MK-103 · revisión editorial del manual de usuario, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-103](Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-103--revisión-editorial-del-manual-de-usuario--2026-10-27).
+Detalle en el [registro de mejoras, MK-103](../Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-103--revisión-editorial-del-manual-de-usuario--2026-10-27).
 
 ## 2026-10-27 — MK-102 · revisión editorial del README para una persona invitada, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-102](Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-102--revisión-editorial-del-readme-para-una-persona-invitada--2026-10-27).
+Detalle en el [registro de mejoras, MK-102](../Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-102--revisión-editorial-del-readme-para-una-persona-invitada--2026-10-27).
 
 ## 2026-10-27 — MK-101 · RK-50 cerrado y RK-49 fuera de la cola, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-101](Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-101--rk-50-cerrado-y-rk-49-fuera-de-la-cola--2026-10-27).
+Detalle en el [registro de mejoras, MK-101](../Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-101--rk-50-cerrado-y-rk-49-fuera-de-la-cola--2026-10-27).
 
 ## 2026-10-27 — MK-100 · salida de `instalar.py` en UTF-8 con `-I` y verificación al cerrar la sesión, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-100](Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-100--salida-de-instalarpy-en-utf-8-con--i-y-verificación-al-cerrar-la-sesión--2026-10-27).
+Detalle en el [registro de mejoras, MK-100](../Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-100--salida-de-instalarpy-en-utf-8-con--i-y-verificación-al-cerrar-la-sesión--2026-10-27).
 
 ## 2026-10-27 — MK-098 · el manual muestra el ciclo de sesiones, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-098](Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-098--el-manual-muestra-el-ciclo-de-sesiones-y-qué-vive-dónde--2026-10-27).
+Detalle en el [registro de mejoras, MK-098](../Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-098--el-manual-muestra-el-ciclo-de-sesiones-y-qué-vive-dónde--2026-10-27).
 
 ## 2026-10-27 — MK-097 · el visor de guías entiende `<picture>`, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-097](Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-097--el-visor-de-guías-entiende-picture--2026-10-27).
+Detalle en el [registro de mejoras, MK-097](../Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-097--el-visor-de-guías-entiende-picture--2026-10-27).
 
 ## 2026-10-27 — MK-096 · `/kit-adoptar` lee menos, revertido el mismo día, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-096](Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-096--kit-adoptar-lee-menos--2026-10-27).
+Detalle en el [registro de mejoras, MK-096](../Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-096--kit-adoptar-lee-menos--2026-10-27).
 
 ## 2026-10-27 — MK-095 · nombres de proyectos neutralizados fuera de `Mantenimiento/`, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-095](Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-095--neutralizar-nombres-de-proyectos-fuera-de-mantenimiento--2026-10-27).
+Detalle en el [registro de mejoras, MK-095](../Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-095--neutralizar-nombres-de-proyectos-fuera-de-mantenimiento--2026-10-27).
 
 ## 2026-10-26 — MK-094 · README como presentación del kit, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-094](Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-094--readme-como-presentación-del-kit--2026-10-26).
+Detalle en el [registro de mejoras, MK-094](../Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-094--readme-como-presentación-del-kit--2026-10-26).
 
 ## 2026-10-26 — MK-093 · licencia de uso no comercial, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-093](Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-093--licencia-de-uso-no-comercial--2026-10-26).
+Detalle en el [registro de mejoras, MK-093](../Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-093--licencia-de-uso-no-comercial--2026-10-26).
 
 ## 2026-10-26 — MK-092 · `/clear` equivale a una ventana nueva, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-092](Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-092--clear-equivale-a-una-ventana-nueva--2026-10-26).
+Detalle en el [registro de mejoras, MK-092](../Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-092--clear-equivale-a-una-ventana-nueva--2026-10-26).
 
 ## 2026-10-26 — MK-091 · VS Code en el instalador, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-091](Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-091--ubicación-del-kit-portable-y-vs-code-en-el-instalador--2026-10-26).
+Detalle en el [registro de mejoras, MK-091](../Mantenimiento/Registro_mejoras/MK-090_a_MK-110.md#mk-091--ubicación-del-kit-portable-y-vs-code-en-el-instalador--2026-10-26).
 
 ## 2026-10-26 — MK-089 · reglas de ahorro de contexto y del límite de uso, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-089](Mantenimiento/Registro_mejoras/MK-072_a_MK-089.md#mk-089--reglas-de-ahorro-de-contexto-y-del-límite-de-uso--2026-10-26).
+Detalle en el [registro de mejoras, MK-089](../Mantenimiento/Registro_mejoras/MK-072_a_MK-089.md#mk-089--reglas-de-ahorro-de-contexto-y-del-límite-de-uso--2026-10-26).
 
 ## 2026-10-25 — MK-088 · niveles de modelo por capacidad y modo reducido para otras aplicaciones, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-088](Mantenimiento/Registro_mejoras/MK-072_a_MK-089.md#mk-088--niveles-de-modelo-por-capacidad-y-modo-reducido-para-otras-aplicaciones--2026-10-25).
+Detalle en el [registro de mejoras, MK-088](../Mantenimiento/Registro_mejoras/MK-072_a_MK-089.md#mk-088--niveles-de-modelo-por-capacidad-y-modo-reducido-para-otras-aplicaciones--2026-10-25).
 
 ## 2026-10-25 — MK-087 · comandos de entrada: carpeta de un solo proyecto, sin supuestos y CLAUDE.md condicional, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-087](Mantenimiento/Registro_mejoras/MK-072_a_MK-089.md#mk-087--comandos-de-entrada-carpeta-de-un-solo-proyecto-sin-supuestos-y-claudemd-condicional--2026-10-25).
+Detalle en el [registro de mejoras, MK-087](../Mantenimiento/Registro_mejoras/MK-072_a_MK-089.md#mk-087--comandos-de-entrada-carpeta-de-un-solo-proyecto-sin-supuestos-y-claudemd-condicional--2026-10-25).
 
 ## 2026-10-25 — MK-086 · un paso que escribe por stderr ya no queda fallido ni pierde su salida, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-086](Mantenimiento/Registro_mejoras/MK-072_a_MK-089.md#mk-086--un-paso-que-escribe-por-stderr-ya-no-queda-fallido-ni-pierde-su-salida--2026-10-25).
+Detalle en el [registro de mejoras, MK-086](../Mantenimiento/Registro_mejoras/MK-072_a_MK-089.md#mk-086--un-paso-que-escribe-por-stderr-ya-no-queda-fallido-ni-pierde-su-salida--2026-10-25).
 
 ## 2026-10-25 — MK-085 · motor del núcleo, la simulación valida el script y los parámetros vacíos no se pasan, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-085](Mantenimiento/Registro_mejoras/MK-072_a_MK-089.md#mk-085--motor-del-núcleo-la-simulación-valida-el-script-y-los-parámetros-vacíos-no-se-pasan--2026-10-25).
+Detalle en el [registro de mejoras, MK-085](../Mantenimiento/Registro_mejoras/MK-072_a_MK-089.md#mk-085--motor-del-núcleo-la-simulación-valida-el-script-y-los-parámetros-vacíos-no-se-pasan--2026-10-25).
 
 ## 2026-10-25 — MK-084 · borrador de la guía para construir y evaluar instaladores, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-084](Mantenimiento/Registro_mejoras/MK-072_a_MK-089.md#mk-084--guía-para-construir-y-evaluar-instaladores-en-borrador--2026-10-25).
+Detalle en el [registro de mejoras, MK-084](../Mantenimiento/Registro_mejoras/MK-072_a_MK-089.md#mk-084--guía-para-construir-y-evaluar-instaladores-en-borrador--2026-10-25).
 
 ## 2026-10-25 — MK-083 · instalador, logs completos y tres correcciones de la primera prueba real, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-083](Mantenimiento/Registro_mejoras/MK-072_a_MK-089.md#mk-083--instalador-logs-completos-y-tres-correcciones-de-la-primera-prueba-real--2026-10-25).
+Detalle en el [registro de mejoras, MK-083](../Mantenimiento/Registro_mejoras/MK-072_a_MK-089.md#mk-083--instalador-logs-completos-y-tres-correcciones-de-la-primera-prueba-real--2026-10-25).
 
 ## 2026-10-25 — MK-082 · instalador, Inicio compacto y ventana a la medida de la pantalla, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-082](Mantenimiento/Registro_mejoras/MK-072_a_MK-089.md#mk-082--instalador-inicio-compacto-y-ventana-a-la-medida-de-la-pantalla--2026-10-25).
+Detalle en el [registro de mejoras, MK-082](../Mantenimiento/Registro_mejoras/MK-072_a_MK-089.md#mk-082--instalador-inicio-compacto-y-ventana-a-la-medida-de-la-pantalla--2026-10-25).
 
 ## 2026-10-25 — MK-081 · instalador, «Qué necesitas» con el porqué y el estado de los comandos, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-081](Mantenimiento/Registro_mejoras/MK-072_a_MK-089.md#mk-081--instalador-qué-necesitas-con-el-porqué-y-el-estado-de-los-comandos--2026-10-25).
+Detalle en el [registro de mejoras, MK-081](../Mantenimiento/Registro_mejoras/MK-072_a_MK-089.md#mk-081--instalador-qué-necesitas-con-el-porqué-y-el-estado-de-los-comandos--2026-10-25).
 
 ## 2026-10-24 — MK-080 · guía del instalador para personas y casilla de Git, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-080](Mantenimiento/Registro_mejoras/MK-072_a_MK-089.md#mk-080--guía-del-instalador-para-personas-y-casilla-de-git--2026-10-24).
+Detalle en el [registro de mejoras, MK-080](../Mantenimiento/Registro_mejoras/MK-072_a_MK-089.md#mk-080--guía-del-instalador-para-personas-y-casilla-de-git--2026-10-24).
 
 ## 2026-10-24 — MK-079 · instalador, OpenCode de escritorio y decisión sobre Qwen Code, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-079](Mantenimiento/Registro_mejoras/MK-072_a_MK-089.md#mk-079--instalador-opencode-de-escritorio-y-decisión-sobre-qwen-code--2026-10-24).
+Detalle en el [registro de mejoras, MK-079](../Mantenimiento/Registro_mejoras/MK-072_a_MK-089.md#mk-079--instalador-opencode-de-escritorio-y-decisión-sobre-qwen-code--2026-10-24).
 
 ## 2026-10-24 — MK-078 · instalador, pestaña Guías para consulta, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-078](Mantenimiento/Registro_mejoras/MK-072_a_MK-089.md#mk-078--instalador-pestaña-guías-para-consulta--2026-10-24).
+Detalle en el [registro de mejoras, MK-078](../Mantenimiento/Registro_mejoras/MK-072_a_MK-089.md#mk-078--instalador-pestaña-guías-para-consulta--2026-10-24).
 
 ## 2026-10-24 — MK-077 · instalador, etapa 4b: aplicaciones de IA y accesos del escritorio, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-077](Mantenimiento/Registro_mejoras/MK-072_a_MK-089.md#mk-077--instalador-etapa-4b-aplicaciones-de-ia-y-accesos-del-escritorio--2026-10-24).
+Detalle en el [registro de mejoras, MK-077](../Mantenimiento/Registro_mejoras/MK-072_a_MK-089.md#mk-077--instalador-etapa-4b-aplicaciones-de-ia-y-accesos-del-escritorio--2026-10-24).
 
 ## 2026-10-24 — MK-076 · instalador, etapas 4 y 5: mantenimiento, comprobaciones y lanzador, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-076](Mantenimiento/Registro_mejoras/MK-072_a_MK-089.md#mk-076--instalador-etapas-4-y-5-mantenimiento-comprobaciones-y-lanzador--2026-10-24).
+Detalle en el [registro de mejoras, MK-076](../Mantenimiento/Registro_mejoras/MK-072_a_MK-089.md#mk-076--instalador-etapas-4-y-5-mantenimiento-comprobaciones-y-lanzador--2026-10-24).
 
 ## 2026-10-24 — MK-075 · instalador, etapa 3: ventana, motor y pestañas, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-075](Mantenimiento/Registro_mejoras/MK-072_a_MK-089.md#mk-075--instalador-etapa-3-ventana-motor-y-pestañas--2026-10-24).
+Detalle en el [registro de mejoras, MK-075](../Mantenimiento/Registro_mejoras/MK-072_a_MK-089.md#mk-075--instalador-etapa-3-ventana-motor-y-pestañas--2026-10-24).
 
 ## 2026-10-24 — MK-074 · instalador, etapa 2 completa: Python con el gestor oficial y detección de aplicaciones, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-074](Mantenimiento/Registro_mejoras/MK-072_a_MK-089.md#mk-074--instalador-etapa-2-completa-python-con-el-gestor-oficial-y-detección-de-aplicaciones--2026-10-24).
+Detalle en el [registro de mejoras, MK-074](../Mantenimiento/Registro_mejoras/MK-072_a_MK-089.md#mk-074--instalador-etapa-2-completa-python-con-el-gestor-oficial-y-detección-de-aplicaciones--2026-10-24).
 
 ## 2026-10-21 — MK-073 · instalador, etapa 2 parcial: pasos 00, 01, 01b, 04 y 05, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-073](Mantenimiento/Registro_mejoras/MK-072_a_MK-089.md#mk-073--instalador-etapa-2-parcial-pasos-00-01-01b-04-y-05--2026-10-21).
+Detalle en el [registro de mejoras, MK-073](../Mantenimiento/Registro_mejoras/MK-072_a_MK-089.md#mk-073--instalador-etapa-2-parcial-pasos-00-01-01b-04-y-05--2026-10-21).
 
 ## 2026-10-20 — MK-072 · instalador, etapa 1: comandos comunes, versión escrita y retiro de obsoletos, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-072](Mantenimiento/Registro_mejoras/MK-072_a_MK-089.md#mk-072--instalador-etapa-1-comandos-comunes-versión-escrita-y-retiro-de-obsoletos--2026-10-20).
+Detalle en el [registro de mejoras, MK-072](../Mantenimiento/Registro_mejoras/MK-072_a_MK-089.md#mk-072--instalador-etapa-1-comandos-comunes-versión-escrita-y-retiro-de-obsoletos--2026-10-20).
 
 ## 2026-10-20 — MK-070 · requisitos y primeros pasos en el manual, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-070](Mantenimiento/Registro_mejoras/MK-045_a_MK-071.md#mk-070--requisitos-y-primeros-pasos--2026-10-20).
+Detalle en el [registro de mejoras, MK-070](../Mantenimiento/Registro_mejoras/MK-045_a_MK-071.md#mk-070--requisitos-y-primeros-pasos--2026-10-20).
 
 ## 2026-10-20 — MK-069 · comandos del kit para ChatGPT Codex y OpenCode, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-069](Mantenimiento/Registro_mejoras/MK-045_a_MK-071.md#mk-069--comandos-del-kit-para-chatgpt-codex-y-opencode--2026-10-20).
+Detalle en el [registro de mejoras, MK-069](../Mantenimiento/Registro_mejoras/MK-045_a_MK-071.md#mk-069--comandos-del-kit-para-chatgpt-codex-y-opencode--2026-10-20).
 
 ## 2026-10-18 — MK-066 · pertinencia de cada sección en informes a terceros, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-066](Mantenimiento/Registro_mejoras/MK-045_a_MK-071.md#mk-066--pertinencia-de-cada-sección-en-informes-a-terceros--2026-10-18).
+Detalle en el [registro de mejoras, MK-066](../Mantenimiento/Registro_mejoras/MK-045_a_MK-071.md#mk-066--pertinencia-de-cada-sección-en-informes-a-terceros--2026-10-18).
 
 ## 2026-10-18 — MK-065 · adopciones registradas, sin cambio metodológico
 
@@ -172,11 +172,11 @@ La memoria del mantenimiento y los casos registran que dos proyectos web adoptar
 
 ## 2026-10-18 — MK-064 · comando `/kit-informe` y variantes de informe, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-064](Mantenimiento/Registro_mejoras/MK-045_a_MK-071.md#mk-064--comando-kit-informe-y-variantes-de-informe--2026-10-18).
+Detalle en el [registro de mejoras, MK-064](../Mantenimiento/Registro_mejoras/MK-045_a_MK-071.md#mk-064--comando-kit-informe-y-variantes-de-informe--2026-10-18).
 
 ## 2026-10-17 — MK-061 · registro de decisiones del mantenimiento, sin cambio metodológico
 
-Detalle en el [registro de mejoras, MK-061](Mantenimiento/Registro_mejoras/MK-045_a_MK-071.md#mk-061--registro-de-decisiones-delegación-y-changelog-que-enlaza--2026-10-17).
+Detalle en el [registro de mejoras, MK-061](../Mantenimiento/Registro_mejoras/MK-045_a_MK-071.md#mk-061--registro-de-decisiones-delegación-y-changelog-que-enlaza--2026-10-17).
 
 ## 2026-10-17 — MK-060 · el mantenimiento del kit adopta la 3.0.0, sin cambio metodológico
 
@@ -232,7 +232,7 @@ La documentación vigente deja de copiar commits, números de solicitud de revis
 
 ## 2026-10-12 — v2.5.27 — reglas breves y adaptador para Claude Code
 
-Qué cambia. Nueva [plantilla 11](04_Recursos_Reutilizables/Plantillas/11_AGENTS_BREVE.md): las reglas del componente 05 resumidas en una línea cada una, para aplicaciones que cargan `AGENTS.md` en cada sesión. Nuevo [adaptador para Claude Code](04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md): seis comandos (`/kit-iniciar`, `/kit-adoptar`, `/kit-recibir`, `/kit-retomar`, `/kit-pausar`, `/kit-cierre`), su instalador y una regla que deniega la escritura en un proyecto pausado. El componente 08 admite ese refuerzo técnico de forma neutral y el perfil P-02 registra lo observado. El adaptador incluye además `accesos_directos.ps1`, que crea un acceso directo de VS Code por proyecto, y establece como regla de uso que cada proyecto se abre en su propia ventana.
+Qué cambia. Nueva [plantilla 11](../04_Recursos_Reutilizables/Plantillas/11_AGENTS_BREVE.md): las reglas del componente 05 resumidas en una línea cada una, para aplicaciones que cargan `AGENTS.md` en cada sesión. Nuevo [adaptador para Claude Code](../04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md): seis comandos (`/kit-iniciar`, `/kit-adoptar`, `/kit-recibir`, `/kit-retomar`, `/kit-pausar`, `/kit-cierre`), su instalador y una regla que deniega la escritura en un proyecto pausado. El componente 08 admite ese refuerzo técnico de forma neutral y el perfil P-02 registra lo observado. El adaptador incluye además `accesos_directos.ps1`, que crea un acceso directo de VS Code por proyecto, y establece como regla de uso que cada proyecto se abre en su propia ventana.
 
 Qué se conserva. El componente 05 completo sigue siendo la referencia; la plantilla breve no añade ni quita reglas y, si difieren, vale el 05. Los comandos no contienen reglas propias: remiten al núcleo. La pausa sigue dependiendo de la indicación humana y del acta. Módulo de migración 1.2.2 y criterios 0.5 sin cambio.
 
@@ -240,7 +240,7 @@ Cómo se comprobó y límites. Seis pruebas del instalador. Observado con Claude
 
 ## 2026-10-12 — v2.5.26 — herramienta de inventario, recorrido de lectura e iniciador único
 
-Qué cambia. Se añade una [herramienta opcional](04_Recursos_Reutilizables/Codigo/Inventario_y_Verificacion/README.md) que inventaría un proyecto por archivo, comprueba que cada uno tenga tratamiento y contrasta origen y destino por SHA-256; solo lee. La memoria, el relevo y el registro de mejoras del mantenimiento pasan a `Mantenimiento/`. Los iniciadores 00 y 01, el método común y el iniciador de traspaso piden leer del CHANGELOG solo la versión vigente y las entradas que afecten al encargo. El iniciador de traspaso queda con un único procedimiento de ocho pasos, dentro del bloque copiable, y deja de repetir literalmente el párrafo de contraste de alcance. Módulo de migración 1.2.2 por ese cambio. El componente 05 define el archivo de entrada por aplicación: `AGENTS.md` sigue siendo la fuente única y cada aplicación que no lo cargue sola recibe un adaptador que lo importa; el checklist 07 lo comprueba. El perfil de Claude Code se revalida contra su documentación oficial e incluye su adaptador.
+Qué cambia. Se añade una [herramienta opcional](../04_Recursos_Reutilizables/Codigo/Inventario_y_Verificacion/README.md) que inventaría un proyecto por archivo, comprueba que cada uno tenga tratamiento y contrasta origen y destino por SHA-256; solo lee. La memoria, el relevo y el registro de mejoras del mantenimiento pasan a `Mantenimiento/`. Los iniciadores 00 y 01, el método común y el iniciador de traspaso piden leer del CHANGELOG solo la versión vigente y las entradas que afecten al encargo. El iniciador de traspaso queda con un único procedimiento de ocho pasos, dentro del bloque copiable, y deja de repetir literalmente el párrafo de contraste de alcance. Módulo de migración 1.2.2 por ese cambio. El componente 05 define el archivo de entrada por aplicación: `AGENTS.md` sigue siendo la fuente única y cada aplicación que no lo cargue sola recibe un adaptador que lo importa; el checklist 07 lo comprueba. El perfil de Claude Code se revalida contra su documentación oficial e incluye su adaptador.
 
 Qué se conserva. Ninguna regla de permisos, pausa, autoridad, cobertura o aceptación cambia. Criterios 0.5 y perfiles sin modificar. El contenido de los tres registros movidos es el mismo; solo cambian su ubicación y los enlaces relativos.
 

@@ -60,7 +60,8 @@ class PruebasComparar(unittest.TestCase):
         (self.kit / cr.PLANTILLA).write_text(PLANTILLA, encoding="utf-8")
         (self.kit / "README.md").write_text("Versión metodológica: 3.2.0 · 2026-10-20\n", encoding="utf-8")
         (self.kit / "CHANGELOG.md").write_text(CHANGELOG, encoding="utf-8")
-        (self.kit / "CHANGELOG_ANTERIOR.md").write_text(ANTERIOR, encoding="utf-8")
+        (self.kit / "Documentos").mkdir()
+        (self.kit / "Documentos" / "CHANGELOG_ANTERIOR.md").write_text(ANTERIOR, encoding="utf-8")
         self.proyecto = base / "proyecto"
         (self.proyecto / "Documentos").mkdir(parents=True)
         (self.proyecto / "AGENTS.md").write_text(

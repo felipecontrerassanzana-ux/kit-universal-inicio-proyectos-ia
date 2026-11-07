@@ -68,7 +68,7 @@ INDICES = (
 SIN_REPETICIONES = (
     "Mantenimiento/Registro_mejoras/", "Mantenimiento/Historia_memoria/",
     "Mantenimiento/CASOS_DE_TRASPASO.md", "Mantenimiento/BITACORA_SESIONES.md",
-    "CHANGELOG.md", "CHANGELOG_ANTERIOR.md",
+    "CHANGELOG.md", "Documentos/CHANGELOG_ANTERIOR.md",
 )
 LARGO_MINIMO_FRASE = 80
 

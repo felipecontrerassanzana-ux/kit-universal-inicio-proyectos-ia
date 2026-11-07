@@ -27,7 +27,7 @@ Un solo escritor por unidad del kit. Revisores entregan observaciones en su espa
 ## Leer antes de asumir el trabajo
 
 1. Esta entrada y el corte vigente de la MP del kit. Comparar versión, estado y árbol real; no adoptar el relato como comprobación de acceso.
-2. [README](../README.md), [CONTRIBUTING](../CONTRIBUTING.md) y [SECURITY](../SECURITY.md). Consultar [CHANGELOG](../CHANGELOG.md), MK-041/042 del registro y antecedentes pertinentes a la unidad. No exigir toda la historia en cada turno.
+2. [README](../README.md), [CONTRIBUTING](../.github/CONTRIBUTING.md) y [SECURITY](../.github/SECURITY.md). Consultar [CHANGELOG](../CHANGELOG.md), MK-041/042 del registro y antecedentes pertinentes a la unidad. No exigir toda la historia en cada turno.
 3. Los tres documentos originales de la revisión de Claude, en la ruta indicada abajo. El informe fue leído completo por Codex; su recepción y contraste por los otros participantes no están acreditados.
 4. Fuentes originales del kit pertinentes a cada hallazgo, incluidos documentos no leídos por Claude cuando afecten la conclusión. Recuperar truncamientos; registrar lectura integral/selectiva y límites.
 5. Solo como referencia de coordinación, si se decide usarla: método maestro y reglas pertinentes de PMAM. No importar su Control, cola, IDs, reservas, memorias, señales ni procedimientos pendientes. No ejecutar su validador para activar este mantenimiento.

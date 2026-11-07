@@ -298,7 +298,7 @@ def tipo_de_cambio(anterior: str, nueva: str) -> str:
 
 def archivos_que_citan(raiz: Path, version: str) -> list[Path]:
     try:
-        resultado = subprocess.run(["git", "-C", str(raiz), "grep", "-l", "-F", version, "--", ".", ":!Mantenimiento", ":!CHANGELOG.md", ":!CHANGELOG_ANTERIOR.md"],
+        resultado = subprocess.run(["git", "-C", str(raiz), "grep", "-l", "-F", version, "--", ".", ":!Mantenimiento", ":!CHANGELOG.md", ":!Documentos/CHANGELOG_ANTERIOR.md"],
                                    capture_output=True, check=False)
         if resultado.returncode in (0, 1):  # 1: Git funcionó y no encontró nada
             return [raiz / p for p in resultado.stdout.decode("utf-8").split("\n") if p.strip()]

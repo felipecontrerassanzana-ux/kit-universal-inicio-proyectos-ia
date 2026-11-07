@@ -1,15 +1,16 @@
 # Cambios del kit
 
-Este archivo registra los cambios notables de cada versión del kit, la más reciente primero. Sigue el formato de [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0/): una entrada por versión con su fecha, y los cambios agrupados por tipo (Agregado, Cambiado, Obsoleto, Eliminado, Corregido y Seguridad). La numeración `MAYOR.MENOR.PARCHE` es la del kit y se explica en [CONTRIBUTING](CONTRIBUTING.md#numeración-de-versiones): mide qué le cambia a un proyecto que ya sigue el kit.
+Este archivo registra los cambios notables de cada versión del kit, la más reciente primero. Sigue el formato de [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0/): una entrada por versión con su fecha, y los cambios agrupados por tipo (Agregado, Cambiado, Obsoleto, Eliminado, Corregido y Seguridad). La numeración `MAYOR.MENOR.PARCHE` es la del kit y se explica en [CONTRIBUTING](.github/CONTRIBUTING.md#numeración-de-versiones): mide qué le cambia a un proyecto que ya sigue el kit.
 
 Cada versión dice además qué tiene que hacer un proyecto para adoptarla y cómo se comprobó. Los cambios que no suben la versión (comandos, herramientas, registros del mantenimiento) se anotan en «Sin publicar» con una línea que enlaza su entrada del [registro de mejoras](Mantenimiento/REGISTRO_MEJORAS_KIT.md), y pasan a la versión siguiente cuando se publica.
 
-Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escribieron. Las versiones anteriores y las unidades sin cambio de versión hasta el 2026-11-02 están, sin cambios, en [cambios anteriores](CHANGELOG_ANTERIOR.md).
+Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escribieron. Las versiones anteriores y las unidades sin cambio de versión hasta el 2026-11-02 están, sin cambios, en [cambios anteriores](Documentos/CHANGELOG_ANTERIOR.md).
 
 ## [Sin publicar]
 
 ### Cambiado
 
+- La raíz del kit queda con lo que una persona o una aplicación busca ahí: `ARQUITECTURA_DEL_KIT.md` y `CHANGELOG_ANTERIOR.md` pasan a `Documentos/`, y `CONTRIBUTING.md` y `SECURITY.md`, a `.github/`; el instalador, el verificador de proyecto y las herramientas del mantenimiento buscan las rutas nuevas ([MK-222](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - La prueba de RK-140 (investigación con y sin `/deep-research`) queda registrada como caso C-54 y RK-140 pasa a «prueba hecha», a la espera de decidir si el método se escribe ([MK-221](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - RK-145 se descarta la medición de forks y flujos de trabajo (no se lanzan desde `-p` y no hay fallo que la pida); consejero y predeterminado pasan a RK-148 y la duda del contabilizador a RK-149 ([MK-220](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - README, manual y arquitectura suman lo que cambió desde la 3.19: requisitos del instalador, actualizar el kit y mover carpetas, pruebas ligadas al código, Codex y el flujo de GitHub en Windows (MK-218) ([MK-218](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
@@ -513,7 +514,7 @@ Por qué MENOR: se agrega una regla al núcleo.
 
 ### Cambiado
 
-- Este CHANGELOG sigue Keep a Changelog. Lo anterior a la 2.6.0 y las líneas de unidades sin cambio de versión se trasladaron sin cambios a [cambios anteriores](CHANGELOG_ANTERIOR.md); el registro de mejoras del kit ya estaba dividido de la misma forma (MK-111).
+- Este CHANGELOG sigue Keep a Changelog. Lo anterior a la 2.6.0 y las líneas de unidades sin cambio de versión se trasladaron sin cambios a [cambios anteriores](Documentos/CHANGELOG_ANTERIOR.md); el registro de mejoras del kit ya estaba dividido de la misma forma (MK-111).
 
 ### Para adoptarla
 
