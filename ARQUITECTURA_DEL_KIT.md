@@ -51,7 +51,7 @@ Un proyecto gobernado por el kit mantiene unos pocos archivos con roles distinto
 | Archivo | Rol | Se lee | Se escribe |
 |---|---|---|---|
 | Reglas del proyecto (`AGENTS.md`) | Cómo se trabaja aquí; lleva la **línea de estado** (ejecución, pausa) al inicio | Siempre, al abrir la sesión | Al cambiar una regla o el estado |
-| Memoria, apartado **Estado vigente** | Dónde está el proyecto hoy y qué sigue | Entero, en cada apertura | Se **reemplaza** en cada cierre; tiene un tope de unos 8 KB |
+| Memoria, apartado **Estado vigente** | Dónde está el proyecto hoy y qué sigue | Entero, en cada apertura | Se **reemplaza** en cada cierre; tiene un tope de unos 10 KB |
 | Historia de la memoria, decisiones, registro de cambios, bitácora | Qué pasó y por qué | Solo el tramo que hace falta | Solo se **agrega**: nunca se resume ni se recorta |
 | Plan o roadmap | Pendientes operativos | Al retomar | A medida que avanzan |
 | Entregables | El trabajo del proyecto | Según la tarea | Según la tarea |

@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-208 — El tope del estado vigente de la memoria sube de 8 a 10 KB (RK-139, DK-052) · 2026-11-07 · RK-139
 - MK-207 — Ventana del instalador con requisitos (acceso a GitHub y carpeta de proyectos), botones que se ajustan, comandos que leen la carpeta de proyectos y etiquetas de versión para que un equipo reciba solo lo publicado · 2026-11-07 · RK-134
 - MK-206 — Felipe ve la ventana del instalador: el acceso a GitHub no se ve, la carpeta de proyectos no se puede examinar ni es obligatoria y los botones de Mantenimiento no se ajustan; se registran RK-134 y RK-135 · 2026-11-06 · RK-134
 - MK-205 — El kit se actualiza con aviso: acceso a GitHub como requisito, estado del kit en /kit-retomar y un botón que actualiza y reinstala · 2026-11-06

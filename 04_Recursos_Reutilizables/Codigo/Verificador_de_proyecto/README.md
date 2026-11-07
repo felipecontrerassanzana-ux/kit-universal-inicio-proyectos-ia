@@ -22,7 +22,7 @@ Cada hallazgo es un **ERROR** o un **AVISO**. El programa termina con código 0 
 | `reglas` | `AGENTS.md` existe, lleva la línea `Estado: EN_EJECUCION`, `PAUSADO`, `TERMINADO` o `POR_CONFIRMAR` entre sus primeras diez líneas y pesa menos de 32 KiB, que es lo que Codex lee de él | ERROR |
 | `reglas` | `CLAUDE.md`, si existe, importa `AGENTS.md` con `@AGENTS.md` | AVISO |
 | `marcadores` | `AGENTS.md`, `CLAUDE.md` e `INICIO_PROYECTO.md` no dejan escrito el marcador sin resolver de la ruta del kit | ERROR |
-| `memoria` | Existe la memoria persistente (la que nombra la línea de estado en «Detalle en …» o, si no, `MEMORIA_PERSISTENTE.md`), tiene un apartado «Estado vigente» y este cabe en unos 8 KB | AVISO |
+| `memoria` | Existe la memoria persistente (la que nombra la línea de estado en «Detalle en …» o, si no, `MEMORIA_PERSISTENTE.md`), tiene un apartado «Estado vigente» y este cabe en unos 10 KB | AVISO |
 | `vigencia` | Un dato del estado vigente marcado `[vence AAAA-MM-DD]` con una fecha ya pasada, o con la fecha mal escrita: hay que volver a comprobarlo | AVISO |
 | `versiones` | El `README`, el `ROADMAP`, las guías y los relevos de la raíz no declaran una versión («Versión: 1.2.3») distinta de la del estado vigente de la memoria. Es una pista: un historial de cambios también nombra versiones viejas; vale la memoria | AVISO |
 | `registros` | Ningún archivo `.md` de historia, decisiones, changelog o bitácora pasa de unos 200 KB (regla 8 de `AHORRO_DE_CONTEXTO.md`) | AVISO |

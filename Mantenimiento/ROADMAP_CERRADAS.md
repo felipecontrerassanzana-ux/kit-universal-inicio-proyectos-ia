@@ -4,6 +4,7 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-139 | Hecho en MK-208 (DK-052): el tope del estado vigente es de 10 KB en las herramientas de sesión, el verificador y la plantilla 04. Sale como versión MENOR. |
 | RK-137 | Sin cambio, DK-047 vigente: el estado vigente quedó en unos 6,4 KB tras el recorte de la sesión u, bajo los 7,5 KB que reabrirían el tope de 8 KB; Felipe puede pedir 10 KB cuando quiera. |
 | RK-133 | Hecho en MK-207: `unidad.py etiquetar` pone la etiqueta tras integrar la publicación, y el paso 13, `Obtener-EstadoGitKit` y `estado_kit.py` comparan contra la última etiqueta. Falta la primera etiqueta real, que se pone al publicar la 3.19.2. |
 | RK-134 | Hecho en MK-207: la ventana lleva los requisitos (acceso a GitHub y carpeta de proyectos con Examinar, que el instalador crea y guarda), Opcional reducido, botones de Mantenimiento en cuadrícula y los comandos leen la carpeta. Falta que Felipe vea la ventana real. |

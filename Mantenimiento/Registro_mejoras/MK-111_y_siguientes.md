@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-208 — El tope del estado vigente de la memoria sube de 8 a 10 KB (RK-139, DK-052) · 2026-11-07 · RK-139
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El estado vigente de la memoria del kit y el de los proyectos se acercaban al tope de 8 KB, y Felipe pidió subirlo a 10 KB el 2026-11-07. | Componente 04 (plantilla de la memoria persistente): el estado vigente cabe en unos 10 KB, del orden de 100 líneas. | Al cerrar RK-137 en MK-207 se dejó el tope en 8 KB apoyándose en DK-047, aunque la decisión vigente era la de Felipe del mismo día; la decisión no correspondía a Claude. | TOPE_ESTADO pasa a 10 * 1024 en estado_proyecto.py y en verificar_proyecto.py; sus textos de ayuda, los README de las herramientas de sesión y del verificador, el comando kit-cierre, la plantilla 04 y ARQUITECTURA_DEL_KIT.md dicen 10 KB. La prueba del tope se actualiza y las dos que necesitaban un estado grande usan TOPE_ESTADO más 1000 bytes en vez de 9000 fijo. DK-052 reabre DK-046 y reemplaza la parte de tope de DK-047. | estado_proyecto.py, verificar_proyecto.py, sesion.py, pruebas de escribir_estado y de estado_proyecto, README de Herramientas_de_sesion y de Verificador_de_proyecto, kit-cierre/SKILL.md, 04_MEMORIA_PERSISTENTE_PLANTILLA.md, ARQUITECTURA_DEL_KIT.md, DECISIONES_KIT.md |
+
+Pruebas de las herramientas de sesión (183) y del verificador (77) en verde. Cambia una regla del núcleo: sale como versión MENOR (3.20.0), a publicar cuando Felipe lo diga. No se vio un cierre real con un estado de entre 8 y 10 KB.
+
 ## MK-207 — Ventana del instalador con requisitos (acceso a GitHub y carpeta de proyectos), botones que se ajustan, comandos que leen la carpeta de proyectos y etiquetas de versión para que un equipo reciba solo lo publicado · 2026-11-07 · RK-134
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
