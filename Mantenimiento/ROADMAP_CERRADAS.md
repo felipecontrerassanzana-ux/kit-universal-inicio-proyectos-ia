@@ -4,6 +4,7 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-145 | Medición descartada en MK-220 (2026-11-07), por decisión de Felipe: el fork no existe en `claude -p` y `Workflow` no cargó en este equipo, así que medir las tres variantes exigía sesiones interactivas sin un fallo que lo pida; RK-138 ya midió que repartir en agentes costó 3,2 veces más. Quedan aplicados MK-214 y MK-217; consejero y predeterminado siguen en RK-148 y la duda del contabilizador en RK-149. |
 | RK-144 | Hecho en MK-215 (versión MENOR): regla «Pruebas ligadas al código» en el bloque y la plantilla breve, y `pruebas_por_alcance.py` (herramienta entera, dependencias declaradas y guardia de importaciones de Python). Los pasos 1 y 2 estuvieron en MK-211 y C-50; la capa por referencias se descartó en C-51. La observación en un proyecto real sigue en RK-146. |
 | RK-139 | Hecho en MK-208 (DK-052): el tope del estado vigente es de 10 KB en las herramientas de sesión, el verificador y la plantilla 04. Sale como versión MENOR. |
 | RK-137 | Sin cambio, DK-047 vigente: el estado vigente quedó en unos 6,4 KB tras el recorte de la sesión u, bajo los 7,5 KB que reabrirían el tope de 8 KB; Felipe puede pedir 10 KB cuando quiera. |
