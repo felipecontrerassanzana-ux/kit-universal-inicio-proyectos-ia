@@ -15,6 +15,7 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
+- 2026-11-07 · sesión ag: MK-217 integrada y condición previa de RK-145
 - 2026-11-07 · Cierre de la sesión af: comandos de Codex reinstalados, skills y flujos leídos, tabla de delegación (RK-145)
 - 2026-11-07 · Sesión ae: cierre de la ad confirmado y RK-144 paso 3 publicado en la 3.21.0
 - 2026-11-07 · puntos 1 y 2 de la retoma: solicitud 257 integrada y C-52 (adoptar compacto e iniciar)
