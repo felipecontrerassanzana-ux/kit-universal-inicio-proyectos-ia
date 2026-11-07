@@ -15,6 +15,7 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
+- 2026-11-07 · Sesión aa: comandos de Codex reinstalados, 3.20.1 publicada y RK-145 con modelos y equipos
 - 2026-11-07 · investigación de modelos, consejero y subagentes de Claude Code (RK-145)
 - 2026-11-07 · RK-144 paso 1 integrado: pruebas por herramienta, probar-*.ps1 en el flujo y el defecto de HEAD separado
 - 2026-11-07 · 3.20.0 publicada y etiquetada; flujo de GitHub solo Windows y por alcance (DK-053); RK-144 anotada
