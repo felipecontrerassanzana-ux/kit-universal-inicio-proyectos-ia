@@ -4,6 +4,7 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-131 | aplicada en MK-204 por decisión de Felipe, sin segundo caso: kit-iniciar y kit-adoptar comprueban que la carpeta existe y, si no, kit-iniciar propone crear Documentos\Proyectos IA\<nombre>. Los demás comandos no lo comprueban todavía; sin verlo correr |
 | RK-99 | aplicada en MK-198 tras dos casos (C-33 y C-45): `/kit-informe` marca «[a confirmar por quien firma]» lo que el responsable no dictó, entrega la lista numerada con cada versión y comprueba al final que no queda ninguna marca. Sin ver el comando corrido |
 | RK-129 | aplicada en MK-196: comprobar_kit.py corre ruff y PSScriptAnalyzer en local, avisa si falta alguno y acepta --sin-analisis |
 | RK-120 | Cerrada el 2026-11-05 en MK-195 con lo construido en MK-187: el ahorro proyectado suponía pasar de 4 a 2 respuestas y un cierre con `git status` y commit no baja de 3 o 4; las cuatro muestras dieron 3, 4, 4 y 5. Sin medir un cierre de menos de 150k de contexto |

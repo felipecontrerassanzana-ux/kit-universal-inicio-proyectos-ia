@@ -8,6 +8,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+## [3.19.1] - 2026-11-06
+
+Por qué PARCHE: Salen juntas las unidades sin publicar (MK-189 a MK-204), todas de comandos, herramientas y registros; ninguna cambia una regla del núcleo. Excepción decidida por Felipe (DK-049), con el criterio de DK-048, para que los equipos sepan qué versión de los comandos tienen.
+
 ### Agregado
 
 - Caso C-49: kit-adoptar en un chat antiguo de Codex, leído en la transcripción de la sesión. Detalle en el registro de mejoras, MK-203 ([MK-203](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
@@ -23,6 +27,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Cambiado
 
+- kit-adoptar presenta una propuesta compacta, una tabla numerada que se acepta por número, y kit-iniciar propone crear la carpeta del proyecto cuando no existe (MK-204) ([MK-204](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - El mensaje de cierre de los comandos instalados para Codex y OpenCode ofrece el botón «New chat» o Ctrl+N si el menú no muestra `/new`; documentadas las condiciones en que la aplicación de escritorio de Codex ofrece `/new`. Detalle en el registro de mejoras, MK-201 ([MK-201](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - El comando `/kit-informe` marca «[a confirmar por quien firma]» lo que el responsable no dictó (RK-99), y el README y el diagrama de la sesión nombran `/new` para Codex y OpenCode; los ganchos de Codex reciben el modelo (RK-130). Detalle en el registro de mejoras, MK-198 ([MK-198](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Los comandos instalados para Codex y OpenCode dicen `/new`, no `/clear`, para abrir una conversación nueva ([MK-197](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
@@ -32,6 +37,14 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 ### Corregido
 
 - `verificar_proyecto.py`, `reconocer_proyecto.py` (informe y tablero) y `comparar_reglas.py` hallan la memoria que nombra la línea de estado, y la versión del kit se lee también de «Kit: 3.3.2» ([MK-195](Mantenimiento/Registro_mejoras/MK-111_y_siguientes.md)) ([MK-195](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Para adoptarla
+
+Los proyectos que ya siguen el kit no necesitan cambiar nada. Para recibir los comandos modificados, ejecuta de nuevo el instalador del kit (pestaña Mantenimiento, «Reinstalar los comandos») o `instalar.py`.
+
+### Comprobación
+
+comprobar_kit.py en 0 problemas, 27 pruebas de los comandos y reinstalación de los 10 comandos; sin ver kit-iniciar ni kit-adoptar correr en una ventana real.
 
 ## [3.19.0] - 2026-11-05
 
