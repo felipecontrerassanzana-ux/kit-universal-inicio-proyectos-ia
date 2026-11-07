@@ -62,6 +62,21 @@ Qué significa para el kit:
 
 Los equipos de agentes (`CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS`) son experimentales y vienen apagados. El kit no los usa ni los pide. Sus compañeros no heredan la conversación del líder: cargan `CLAUDE.md` y el resto del proyecto como una sesión nueva y reciben solo el aviso de lanzamiento, así que no evitan la relectura. Cuestan bastante más tokens que una sesión. Y mientras estén activos, un subagente que Claude nombra por su cuenta se lanza como compañero sin pedir confirmación. Lo que sí evita la relectura es el fork, que hereda el historial y comparte la caché; su costo real en una tarea larga no está medido (RK-138, RK-145).
 
+### Delegar sin releer: lo documentado y lo que falta medir
+
+Consulta de la documentación oficial ([subagentes](https://code.claude.com/docs/en/sub-agents), [skills](https://code.claude.com/docs/en/skills), [flujos de trabajo](https://code.claude.com/docs/en/workflows) y [consejero](https://code.claude.com/docs/en/advisor)), 2026-11-07. El detalle y las fuentes están en el borrador del mantenimiento; aquí solo lo que cambia una decisión.
+
+| Mecanismo | Qué hereda | Costo de contexto | Estado en el kit |
+|---|---|---|---|
+| Subagente nuevo | Nada de la conversación; carga `CLAUDE.md` y Git (Explore y Plan no) | Arranca en decenas de miles de tokens y cada informe hace releer la conversación principal | Medido: 3,2 veces más que leer en línea una lectura paralelizable. No usarlo para eso |
+| Fork de la conversación | Historial completo y caché del principal | Menos que un subagente nuevo, según la documentación | Sin medir en una tarea encadenada |
+| Comando con `context: fork` | Nada de la conversación: el cuerpo del comando es su prompt | Como un subagente nuevo | Ningún comando del kit lo usa |
+| Flujo de trabajo dinámico | Nada; el plan y los resultados viven en un script y a la conversación vuelve solo el final | Muchos agentes: más tokens que en línea; aviso desde 25 agentes o 1,5 M de tokens | Sin medir. `/deep-research` viene incluido |
+| Equipos de agentes | Nada de la conversación del líder | Los más caros | Apagados |
+| Consejero | La transcripción entera, releída sin caché en cada consulta | Una sesión de 160k paga unos 160k por consulta | Sin medir |
+
+Hasta que una medición diga lo contrario, la regla práctica es la de arriba: lecturas paralelizables, en línea y en una sola respuesta; un cambio de modelo, al abrir la sesión. Quien quiera probar forks, flujos o el consejero debe medirlo con `consumo_por_proyecto.py` y la línea de caché de `/usage`, en una sesión recién abierta.
+
 ## Qué hacen los comandos con esta tabla
 
 Cada comando dice al empezar qué nivel le conviene. Si el modelo de la sesión es de otro nivel, pregunta si se cambia o se sigue, y espera la respuesta; si ya es el adecuado, no dice nada. Al terminar sugiere el nivel del paso siguiente, solo cuando es distinto del que está en uso.

@@ -17,7 +17,10 @@ Investigación volátil del 2026-11-07, para [RK-145](ROADMAP_KIT.md) y [RK-138]
 
 Ninguna página trae fecha de actualización. La primera lectura de `model-config` se hizo con un agente que devolvió solo el 30 % textual y resumió el resto; se repitió entera (ver «Lección»).
 
-Sin leer todavía: `skills.md` (comandos con `context: fork`), `workflows.md`, la facturación del consejero en la API (`platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool`) y el blog «The advisor strategy». Las dos que faltaban para proponer (`agent-teams.md` y la caché de Claude Code) se leyeron en la sesión aa.
+| <https://code.claude.com/docs/en/skills.md> | Entera, con `curl` (2026-11-07, sesión af), en tres tramos | 119 044 bytes, 1258 líneas |
+| <https://code.claude.com/docs/en/workflows.md> | Entera, con `curl` (sesión af) | 43 672 bytes, 499 líneas |
+
+Sin leer todavía: la facturación del consejero en la API (`platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool`) y el blog «The advisor strategy». Las dos que faltaban para proponer (`agent-teams.md` y la caché de Claude Code) se leyeron en la sesión aa; `skills.md` y `workflows.md`, en la af.
 
 ## Modelos
 
@@ -83,6 +86,32 @@ Trabajo en equipo, no trabajo independiente: un agente principal que reparte y e
 3. Para el encadenado que pidió Felipe: probar **forks** en una tarea de muchos turnos (RK-138, segunda medición), comparándola con la misma tarea en línea. Es lo único documentado que evita la relectura. Medir con `/usage` (línea de caché) y con `consumo_por_proyecto.py`.
 4. Consejero: probarlo en `/kit-cierre` y `/kit-retomar` (Sonnet con Opus de consejero) midiendo cuánto añade; cada consulta relee la transcripción sin caché, así que en sesiones largas puede salir caro. Sin aplicar hasta medir.
 5. Fijar con Felipe el predeterminado (hoy Opus por `/model opus`; el kit recomienda Sonnet). Con suscripción, además, ver `idleCompaction` (puede compactar sola una conversación inactiva con TTL de una hora) y decidir si se apaga.
+
+## Skills y flujos de trabajo (sesión af)
+
+Lo que dicen `skills.md` y `workflows.md`, leídas enteras el 2026-11-07. Nada aplicado.
+
+### Comandos (skills) y delegación
+
+- `context: fork` en un comando **no es un fork de la conversación**: lanza un subagente nuevo que recibe el cuerpo del comando como prompt y **no ve la conversación**. La doc lo advierte expresamente: para heredar el historial hay que bifurcar la conversación, no usar `context: fork`. Carga `CLAUDE.md` salvo que `agent` sea `Explore` o `Plan`. Corre en segundo plano salvo `background: false` o `-p`, y con las herramientas reducidas de un subagente de fondo. Sirve para tareas con instrucciones propias y salida que basta resumida (por ejemplo `kit-informe` en su revisión), no para encadenar.
+- `model` y `effort` en la cabecera de un comando valen **solo por el turno** y no se guardan; con `context: fork` fijan el modelo y el esfuerzo del subagente y no tocan la sesión. Si el valor está excluido por la organización, la sesión conserva el suyo. Confirma lo que `MODELOS.md` ya dice de la alternativa «que el comando declare su modelo»; el costo de caché de cambiar de modelo viene de la doc de caché, no de esta página.
+- `effort` en un comando sí es una palanca sin costo de caché (cambiar el esfuerzo no la rompe, según la doc de caché): `${CLAUDE_EFFORT}` incluso permite que el cuerpo se adapte al nivel activo. No hay fallo observado que lo pida.
+- Una vez invocado, el cuerpo del comando queda en la conversación y se relee en cada mensaje. Tras compactar, solo se conservan los primeros 5 000 tokens de cada comando (25 000 en total, empezando por el más reciente): lo importante va arriba. Concuerda con el ahorro de contexto del kit.
+- `disable-model-invocation: true` quita la descripción del comando del contexto de Claude y evita que lo invoque solo; los diez comandos del kit ya llevan esa marca (comprobado con búsqueda en `skills/`). `/skill-doctor` (2.1.252 o más) mide el costo de contexto y el uso de cada comando.
+
+### Flujos de trabajo dinámicos (`workflows.md`)
+
+- Es la respuesta más directa a la idea de Felipe (un principal que reparte y encadena sin que los demás relean): un script de JavaScript que Claude escribe y un motor ejecuta; **el plan, el bucle y los resultados intermedios viven en variables del script**, y al contexto de Claude vuelve solo la respuesta final. Con subagentes, equipos y comandos, en cambio, todo resultado entra a una ventana de contexto. Los agentes de un mismo flujo comparten el prefijo de caché (misma configuración); el motor retiene a los demás hasta que el primero empieza a responder (hasta 5 s) para que lean la caché del primero. Su caché dura 5 minutos por defecto, también con suscripción.
+- Límites: 16 agentes a la vez por defecto, 1 000 por corrida, 4 096 elementos por `parallel()`/`pipeline()`. Sin entrada del usuario a mitad de corrida (para una aprobación intermedia, un flujo por etapa) y el script no toca archivos ni shell: lo hacen los agentes. Se puede pausar, relanzar y guardar como comando (`.claude/workflows/` o `~/.claude/workflows/`); un fallo a mitad repite todo lo posterior.
+- Costo: «significativamente más» tokens que hacerlo en la conversación; aviso `Large workflow` desde 25 agentes o 1,5 M de tokens proyectados; tamaño guía `small` (<5 agentes), `medium` (<10, el predeterminado; `small` en Pro), `large`; `ultracode` los usa en cada tarea y gasta el plan más rápido. Hay que aprobarlos según el modo de permisos.
+- Incluye `/deep-research`: busca desde varios ángulos, trae y contrasta fuentes, vota cada afirmación y devuelve un informe con citas sin las que no sobrevivieron. **Es el competidor directo de RK-140**: antes de escribir un método propio, probar `/deep-research` sobre el mismo tema de 4 o 5 subtemas y medirlo contra la investigación en línea. Lo que el kit añadiría no es la búsqueda sino lo que `/deep-research` no promete: archivos de salida en el proyecto (sobreviven a `/clear`), formato fijo de cita con ubicación exacta y verificación por código aparte de los agentes.
+- Alcance: aplica a Claude Code (CLI, escritorio, VS Code y `-p`), en planes de pago; en Pro se enciende desde `/config`. Solo en el adaptador de Claude Code (DK-022).
+
+### Qué cambia en la propuesta de cinco puntos
+
+- Punto 3 (encadenado): hay tres candidatos documentados, no uno: fork (hereda el historial y la caché del principal), flujo de trabajo (el plan en un script, el contexto principal solo recibe el final) y conversación en línea. La segunda medición de RK-138 debe compararlos en una misma tarea encadenada. Los equipos de agentes siguen descartados.
+- Punto 4 (consejero) y 5 (predeterminado): sin cambios.
+- Medición propuesta: una tarea de 6 a 8 pasos encadenados con salida pequeña al final (por ejemplo, correr las suites de `alcance_del_flujo.py`, resumir fallos y buscar su causa en el repositorio), con el mismo contexto de partida limpio (`/clear` y `/kit-retomar`), tres variantes — en línea, con forks y con un flujo de trabajo — y la medición de `consumo_por_proyecto.py` más la línea `Prompt cache (main)` de `/usage`, antes de cada una. Antes de medir, comprobar que `consumo_por_proyecto.py` suma las transcripciones de `subagents/agent-*.jsonl` y las de un flujo. n=1 por variante: sirve para descartar, no para concluir.
 
 ## Lección
 
