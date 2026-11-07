@@ -8,6 +8,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+### Cambiado
+
+- Adaptador de Claude Code: `MODELOS.md` suma la tabla «Delegar sin releer» con lo que hereda y cuesta cada mecanismo de delegación (RK-145) ([MK-217](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ## [3.21.0] - 2026-11-07
 
 Por qué MENOR: Se agrega una regla al núcleo: los proyectos con código ligan sus pruebas a lo que protegen (RK-144), con una herramienta común. Lo que un proyecto con código debe tener cambia, así que es MENOR; MK-214 (MODELOS.md) sale junto.

@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-217 — Tabla de mecanismos de delegación en MODELOS.md y lectura de skills y flujos de trabajo · 2026-11-07 · RK-145
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Las páginas skills.md y workflows.md de la documentación de Claude Code no se habían leído y la propuesta de RK-145 para encadenar tareas sin relectura solo consideraba el fork y los equipos de agentes. | MODELOS.md trataba el costo de cambiar de modelo y los equipos apagados (MK-214), pero no comparaba los mecanismos de delegación entre sí. | Faltaba decir qué hereda y cuánto cuesta cada mecanismo (subagente, fork, comando con context: fork, flujo de trabajo, equipos, consejero) y que /deep-research ya existe como competidor de RK-140. | Se leyeron enteras skills.md y workflows.md; se agregó a MODELOS.md la tabla «Delegar sin releer»; el borrador de modelos y agentes suma la sección de skills y flujos y el diseño de la medición con tres variantes; la fila de RK-145 se actualiza. | 04_Recursos_Reutilizables/Adaptadores/Claude_Code/MODELOS.md; Mantenimiento/BORRADOR_MODELOS_Y_AGENTES.md; Mantenimiento/ROADMAP_KIT.md |
+
+Sesión af (segunda parte). Documentación leída con curl el 2026-11-07: skills.md (1258 líneas) y workflows.md (499). Hallazgos: context: fork de un comando lanza un subagente nuevo que no ve la conversación; model y effort de un comando valen por el turno; los flujos de trabajo dinámicos guardan el plan y los resultados en un script y solo devuelven el final, con aviso desde 25 agentes o 1,5 M de tokens; /deep-research viene incluido. Comprobado con comprobar_kit.py en 0 problemas en 125 documentos. Sin medir: forks, flujos y consejero en una tarea encadenada (necesita una sesión recién abierta); el predeterminado es de Felipe. Además se reinstalaron los comandos de Codex y OpenCode con instalar.py (de 3.20.1 a 3.21.0, verificado con --versiones); la memoria decía que ya estaban.
+
 ## MK-216 — Publicación de la 3.21.0 (MENOR): regla de pruebas ligadas al código y MODELOS.md · 2026-11-07 · RK-144
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-217 — Tabla de mecanismos de delegación en MODELOS.md y lectura de skills y flujos de trabajo · 2026-11-07 · RK-145
 - MK-216 — Publicación de la 3.21.0 (MENOR): regla de pruebas ligadas al código y MODELOS.md · 2026-11-07 · RK-144
 - MK-215 — Pruebas por alcance: regla del núcleo y herramienta común para cualquier proyecto con código (RK-144 paso 3) · 2026-11-07 · RK-144
 - MK-214 — MODELOS.md explica cuánto cuesta cambiar de modelo y deja los equipos de agentes apagados (RK-145) · 2026-11-07 · RK-145
