@@ -1,6 +1,6 @@
 # Anexo de copia y coordinación
 
-Anexo del [módulo de migración](README.md) · v1.3.0 · referencia kit 3.20.1. Reúne, sin recortes, lo que el módulo traía para traspasos con copia entre carpetas, varios proyectos coordinados y pruebas formales de recepción. Se consulta por secciones, según lo que el encargo necesite; no es lectura obligatoria de una recepción en el mismo disco. Nada de esto se ha ejecutado en un caso real.
+Anexo del [módulo de migración](README.md) · v1.3.0 · referencia kit 3.21.0. Reúne, sin recortes, lo que el módulo traía para traspasos con copia entre carpetas, varios proyectos coordinados y pruebas formales de recepción. Se consulta por secciones, según lo que el encargo necesite; no es lectura obligatoria de una recepción en el mismo disco. Nada de esto se ha ejecutado en un caso real.
 
 ## Memoria del encargo y puntos de continuidad
 
