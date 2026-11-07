@@ -4,6 +4,7 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-136 | aplicada el 2026-11-06 en DK-051 por decisión de Felipe: lo que llega a otros equipos sale como PARCHE, con un parche por tanda y sin número nuevo entre publicaciones; cambia la tabla de numeración de `CONTRIBUTING.md`. El mecanismo de etiquetas sigue en RK-133 |
 | RK-131 | aplicada en MK-204 por decisión de Felipe, sin segundo caso: kit-iniciar y kit-adoptar comprueban que la carpeta existe y, si no, kit-iniciar propone crear Documentos\Proyectos IA\<nombre>. Los demás comandos no lo comprueban todavía; sin verlo correr |
 | RK-99 | aplicada en MK-198 tras dos casos (C-33 y C-45): `/kit-informe` marca «[a confirmar por quien firma]» lo que el responsable no dictó, entrega la lista numerada con cada versión y comprueba al final que no queda ninguna marca. Sin ver el comando corrido |
 | RK-129 | aplicada en MK-196: comprobar_kit.py corre ruff y PSScriptAnalyzer en local, avisa si falta alguno y acepta --sin-analisis |
