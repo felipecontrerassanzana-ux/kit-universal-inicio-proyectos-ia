@@ -168,6 +168,72 @@ try {
             Exigir (@($env:Path -split ";").Count -eq $partes.Count) "Leerlo dos veces no debe duplicar nada"
         } finally { $env:Path = $anterior }
     }
+
+    Probar-Caso "Requisitos: el acceso a GitHub que falta es pendiente y activa instalar; sin comprobar o sin remoto no" {
+        $apps = Nuevas-Apps @((Nueva-App "claude-code" "Claude Code" $true "al día" "los 9"))
+        function Nuevo-EquipoConAcceso([string]$Acceso, [bool]$Disponible = $true) {
+            $e = Nuevo-Equipo
+            $e | Add-Member -NotePropertyName kit -NotePropertyValue ([PSCustomObject]@{ git = [PSCustomObject]@{ disponible = $Disponible; acceso = $Acceso } })
+            return $e
+        }
+        Exigir ((Obtener-AccesoGithubDe (Nuevo-Equipo)) -eq "sin-comprobar") "Un equipo.json sin el dato debe quedar sin comprobar"
+        Exigir ((Obtener-AccesoGithubDe (Nuevo-EquipoConAcceso "ok")) -eq "ok") "ok"
+        Exigir ((Obtener-AccesoGithubDe (Nuevo-EquipoConAcceso "sin-acceso")) -eq "falta") "sin-acceso es falta"
+        Exigir ((Obtener-AccesoGithubDe (Nuevo-EquipoConAcceso "sin-red")) -eq "sin-comprobar") "sin-red es sin comprobar"
+        Exigir ((Obtener-AccesoGithubDe (Nuevo-EquipoConAcceso "" $false)) -eq "sin-remoto") "Un kit sin Git no tiene remoto"
+        $nada = Nueva-Seleccion
+        $falta = Nuevo-EquipoConAcceso "sin-acceso"
+        Exigir ((@(Obtener-Pendientes -Equipo $falta -Seleccion $nada -Apps $apps) -join " ") -match "Acceso a GitHub \(requisito\)") "Falta acceso debía ser un pendiente"
+        Exigir (@(Obtener-Bloqueos -Equipo $falta -Seleccion $nada -Apps $apps).Count -eq 0) "Con el acceso como único pendiente no debe haber bloqueos"
+        Exigir ((@(Obtener-Pendientes -Equipo (Nuevo-EquipoConAcceso "ok") -Seleccion $nada -Apps $apps)).Count -eq 0) "Con acceso no hay pendiente"
+        Exigir ((@(Obtener-Pendientes -Equipo (Nuevo-EquipoConAcceso "sin-red") -Seleccion $nada -Apps $apps)).Count -eq 0) "Sin comprobar no es pendiente"
+        $solo = @(Nuevo-PlanInstalacion -CarpetaPasos $pasos -Confirmado $true -ConectarGithub $true)
+        Exigir ((($solo | ForEach-Object { $_.id }) -join ",") -eq "00,01c") "Solo el acceso: el plan debía ser 00,01c, fue $(($solo | ForEach-Object { $_.id }) -join ',')"
+        $sinPedido = @(Nuevo-PlanInstalacion -CarpetaPasos $pasos -Confirmado $true)
+        Exigir ((($sinPedido | ForEach-Object { $_.id }) -join ",") -eq "00") "Sin nada que hacer ni acceso pendiente el plan no debía traer 01c"
+    }
+
+    Probar-Caso "Requisitos: la carpeta de proyectos es obligatoria, ruta completa, se crea si falta y es pendiente solo si cambia" {
+        $apps = Nuevas-Apps @((Nueva-App "claude-code" "Claude Code" $true "al día" "los 9"))
+        $existente = Join-Path $temporal "Mis Proyectos"
+        New-Item -ItemType Directory -Path $existente -Force | Out-Null
+        $nueva = Join-Path $temporal "Proyectos Nuevos"
+        function Nuevo-EquipoConCarpeta([string]$Guardada, [bool]$Existe) {
+            $e = Nuevo-Equipo
+            $e | Add-Member -NotePropertyName carpetaProyectos -NotePropertyValue ([PSCustomObject]@{ guardada = $Guardada; existe = $Existe })
+            return $e
+        }
+        $vacio = Nuevo-EquipoConCarpeta "" $false
+        Exigir ((@(Obtener-Bloqueos -Equipo $vacio -Seleccion (Nueva-Seleccion) -Apps $apps) -join " ") -match "Indica la carpeta de proyectos") "Sin carpeta debía bloquear"
+        Exigir ((@(Obtener-Bloqueos -Equipo $vacio -Seleccion (Nueva-Seleccion -CarpetaProyectos "Proyectos\relativa") -Apps $apps) -join " ") -match "ruta completa") "Una ruta relativa debía bloquear"
+        Exigir ((@(Obtener-Bloqueos -Equipo $vacio -Seleccion (Nueva-Seleccion -CarpetaProyectos "\\solo") -Apps $apps) -join " ") -match "ruta completa") "Una ruta de red sin recurso debía bloquear"
+        Exigir (@(Obtener-Bloqueos -Equipo $vacio -Seleccion (Nueva-Seleccion -CarpetaProyectos "\\servidor-que-no-existe\recurso") -Apps $apps).Count -eq 0) "Una ruta de red completa no debe lanzar ni bloquear, aunque no responda"
+        $archivo = Join-Path $temporal "no-es-carpeta.txt"
+        Set-Content -LiteralPath $archivo -Value "x"
+        Exigir ((@(Obtener-Bloqueos -Equipo $vacio -Seleccion (Nueva-Seleccion -CarpetaProyectos $archivo) -Apps $apps) -join " ") -match "es un archivo") "Un archivo debía bloquear"
+        # Primera vez: nada guardado, la carpeta existe -> pendiente de guardarla, sin bloqueos.
+        $s = Nueva-Seleccion -CarpetaProyectos $existente
+        $pendientes = (@(Obtener-Pendientes -Equipo $vacio -Seleccion $s -Apps $apps) -join " ")
+        Exigir ($pendientes -match "Carpeta de proyectos: guardar" -and $pendientes -notmatch "se crea") "Debía guardar la carpeta existente: $pendientes"
+        Exigir (@(Obtener-Bloqueos -Equipo $vacio -Seleccion $s -Apps $apps).Count -eq 0) "Con la carpeta indicada no debía bloquear"
+        # Carpeta que no existe -> el pendiente dice que se crea.
+        Exigir ((@(Obtener-Pendientes -Equipo $vacio -Seleccion (Nueva-Seleccion -CarpetaProyectos $nueva) -Apps $apps) -join " ") -match "se crea, porque no existe") "Debía decir que la crea"
+        # Ya guardada y existente (aunque con barra final y otra capitalización) -> sin pendiente.
+        $guardada = Nuevo-EquipoConCarpeta $existente.ToUpper() $true
+        Exigir (@(Obtener-Pendientes -Equipo $guardada -Seleccion (Nueva-Seleccion -CarpetaProyectos ($existente + "\")) -Apps $apps).Count -eq 0) "Misma carpeta ya guardada no es pendiente"
+        # Guardada pero borrada del disco -> pendiente otra vez.
+        $borrada = Nuevo-EquipoConCarpeta $existente $false
+        Exigir (@(Obtener-Pendientes -Equipo $borrada -Seleccion $s -Apps $apps).Count -eq 1) "Una carpeta guardada que ya no existe debía volver a ser pendiente"
+        # Otra carpeta distinta de la guardada -> pendiente.
+        Exigir (@(Obtener-Pendientes -Equipo $guardada -Seleccion (Nueva-Seleccion -CarpetaProyectos $nueva) -Apps $apps).Count -eq 1) "Cambiar la carpeta guardada debía ser pendiente"
+        # El plan: el paso 01d entra después de 00, y los accesos esperan a que termine.
+        $plan = @(Nuevo-PlanInstalacion -CarpetaPasos $pasos -Confirmado $true -CarpetaProyectos $nueva -RaicesAccesos $nueva -OmitirAccesoGithub $true)
+        Exigir ((($plan | ForEach-Object { $_.id }) -join ",") -eq "00,01d,06") "El plan debía ser 00,01d,06: $(($plan | ForEach-Object { $_.id }) -join ',')"
+        Exigir (((@($plan | Where-Object id -eq "06"))[0].dependencias -join ",") -eq "00,01d") "Los accesos deben esperar a la carpeta de proyectos"
+        Exigir (((@($plan | Where-Object id -eq "01d"))[0].parametros.CarpetaProyectos) -eq $nueva) "El paso no recibió la carpeta"
+        # Una selección sin carpeta (equipo sin el dato) no se bloquea ni pide nada: compatibilidad con un equipo.json anterior.
+        Exigir (@(Obtener-Bloqueos -Equipo (Nuevo-Equipo) -Seleccion (Nueva-Seleccion -ComandosApps @("claude-code")) -Apps $apps).Count -eq 0) "Sin el dato del diagnóstico no se exige la carpeta"
+    }
 } finally {
     $marca = Get-Date -Format "yyyyMMdd-HHmmss-fff"
     $correctas = @($resultados | Where-Object correcto).Count

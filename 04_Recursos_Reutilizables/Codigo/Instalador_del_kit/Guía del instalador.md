@@ -16,11 +16,13 @@ Lo abres tú, con doble clic en `Instalador del kit.cmd`, que está en la carpet
 
    | Fila | Por qué |
    |---|---|
+   | Acceso a GitHub, requisito | El kit se obtiene de un repositorio privado y se actualiza desde ahí: sin una cuenta con acceso no hay actualizaciones. Dice «Conectado» o «Falta acceso»; si falta, cuenta como algo por hacer y Instalar abre el inicio de sesión (si la cuenta aún no es colaboradora, hay que aceptar la invitación del responsable) |
+   | Carpeta de proyectos, requisito | La carpeta donde viven tus proyectos, una subcarpeta por proyecto. Se propone Documentos\Proyectos IA, o la que ya quedó guardada; con «Examinar…» eliges otra. Se crea si no existe y se guarda en tu carpeta personal (`.kit-universal\carpeta_proyectos.txt`). `/kit-iniciar` propone crear cada proyecto nuevo dentro de ella y los accesos del escritorio parten de ella. Sin una carpeta de proyectos, el instalador no deja continuar |
    | Aplicación de IA, elige al menos una | Es con quien trabajas cada proyecto. Cada fila dice si está instalada y en qué estado están sus comandos: al día, sin comandos, atrasados o de otra copia del kit. «Comandos» los pone en esa aplicación |
    | Python | Necesario para los comandos del kit, que se instalan con él; también lo usan sus herramientas. Sin Python el kit funciona con pedidos en tus palabras, pero sin comandos |
    | Git | Requisito del kit: lleva el historial de cada proyecto, de modo que cada trabajo terminado y cada cierre quedan como una versión y se puede volver atrás, sin cuenta ni internet. Si falta y no lo marcas, el instalador no deja continuar |
    | Tildes en Git | Que Git muestre bien los nombres con tildes y ñ. Aparece solo si hace falta |
-   | Opcional, desplegable | La herramienta de GitHub o GitLab, si respaldas ahí tus proyectos, y los accesos de tus proyectos en el escritorio |
+   | Opcional, desplegable | Solo dos cosas: la herramienta de GitHub o GitLab, si respaldas ahí tus propios proyectos (el acceso al repositorio del kit va aparte, en los requisitos), y los accesos de tus proyectos en el escritorio, que parten de la carpeta de proyectos y suman las otras carpetas que indiques |
 
    La aplicación de IA no viene elegida: la eliges tú. Si falta una que el instalador sabe instalar (Claude Code o ChatGPT con Codex), su fila ofrece «Instalar». OpenCode se instala a mano: pasa el mouse sobre «Se instala a mano» para ver cómo. VS Code, que usan los accesos de los proyectos, tiene su fila en «Herramientas» y dice «Instalado» o «Falta»; si falta, ofrece «Instalar»; usa el instalador de usuario y no pide administrador.
 4. Mira la barra de abajo, que siempre está a la vista. «Qué se hará» es la lista exacta de lo que pasará con lo marcado. Si algo impide instalar, aparece debajo en amarillo con su razón; por ejemplo, que falta elegir una aplicación de IA, o que marcaste comandos sin Python.
@@ -48,7 +50,7 @@ Lo abres tú, con doble clic en `Instalador del kit.cmd`, que está en la carpet
 | Todo lo de «Qué se hará» en Inicio | La casilla de aceptación |
 | Retirar comandos obsoletos | Una pregunta antes de empezar |
 | Desinstalar los comandos | Una pregunta antes de empezar |
-| Actualizar el kit | Una pregunta antes de empezar; trae el kit y reinstala los comandos |
+| Actualizar el kit | Una pregunta antes de empezar; trae el kit hasta la última versión publicada (no hasta el trabajo que aún no sale en una versión) y reinstala los comandos |
 | Conectar con GitHub | Abre el inicio de sesión si hace falta; no pide ni guarda tu contraseña |
 
 Revisar el equipo, ver versiones, ver los cambios del kit, exportar el diagnóstico y abrir carpetas no cambian nada y no preguntan. Reinstalar tampoco pregunta, porque solo reemplaza lo del kit por la versión vigente.

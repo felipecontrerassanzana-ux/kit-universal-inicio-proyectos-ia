@@ -4,6 +4,9 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-137 | Sin cambio, DK-047 vigente: el estado vigente quedó en unos 6,4 KB tras el recorte de la sesión u, bajo los 7,5 KB que reabrirían el tope de 8 KB; Felipe puede pedir 10 KB cuando quiera. |
+| RK-133 | Hecho en MK-207: `unidad.py etiquetar` pone la etiqueta tras integrar la publicación, y el paso 13, `Obtener-EstadoGitKit` y `estado_kit.py` comparan contra la última etiqueta. Falta la primera etiqueta real, que se pone al publicar la 3.19.2. |
+| RK-134 | Hecho en MK-207: la ventana lleva los requisitos (acceso a GitHub y carpeta de proyectos con Examinar, que el instalador crea y guarda), Opcional reducido, botones de Mantenimiento en cuadrícula y los comandos leen la carpeta. Falta que Felipe vea la ventana real. |
 | RK-136 | aplicada el 2026-11-06 en DK-051 por decisión de Felipe: lo que llega a otros equipos sale como PARCHE, con un parche por tanda y sin número nuevo entre publicaciones; cambia la tabla de numeración de `CONTRIBUTING.md`. El mecanismo de etiquetas sigue en RK-133 |
 | RK-131 | aplicada en MK-204 por decisión de Felipe, sin segundo caso: kit-iniciar y kit-adoptar comprueban que la carpeta existe y, si no, kit-iniciar propone crear Documentos\Proyectos IA\<nombre>. Los demás comandos no lo comprueban todavía; sin verlo correr |
 | RK-99 | aplicada en MK-198 tras dos casos (C-33 y C-45): `/kit-informe` marca «[a confirmar por quien firma]» lo que el responsable no dictó, entrega la lista numerada con cada versión y comprueba al final que no queda ninguna marca. Sin ver el comando corrido |

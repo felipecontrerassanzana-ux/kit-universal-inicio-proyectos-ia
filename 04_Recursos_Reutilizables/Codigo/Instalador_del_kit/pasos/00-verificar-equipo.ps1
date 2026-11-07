@@ -80,6 +80,17 @@ if ($python) {
     $fallos++
 }
 
+# La carpeta de proyectos que el instalador dejó guardada (paso 01d) y si sigue existiendo.
+$archivoCarpeta = Join-Path $env:USERPROFILE ".kit-universal\carpeta_proyectos.txt"
+$carpetaGuardada = ""
+if (Test-Path -LiteralPath $archivoCarpeta -PathType Leaf) {
+    try { $carpetaGuardada = ([IO.File]::ReadAllText($archivoCarpeta, (New-Object System.Text.UTF8Encoding($false))).Trim()).TrimEnd('') } catch { $carpetaGuardada = "" }
+}
+$carpetaExiste = $false
+if ($carpetaGuardada) { try { $carpetaExiste = [bool](Test-Path -LiteralPath $carpetaGuardada -PathType Container -ErrorAction Stop) } catch { $carpetaExiste = $false } }
+if ($carpetaGuardada) { Informar $(if ($carpetaExiste) { "OK" } else { "AVISO" }) "Carpeta de proyectos guardada: $carpetaGuardada$(if (-not $carpetaExiste) { ' (ya no existe)' })" }
+else { Informar "INFO" "Todavía no hay una carpeta de proyectos guardada; el instalador la pide." }
+
 $gh = Buscar-Comando "gh"
 $glab = Buscar-Comando "glab"
 if ($gh) { Informar "OK" "GitHub CLI en $gh" }
@@ -104,6 +115,7 @@ if ($RutaResultado) {
         escritura = $escritura; winget = [string]$winget; git = [string]$git; pymanager = [string]$pymanager
         python = $(if ($python) { [ordered]@{ ruta = $python.Ruta; version = [string]$python.Version } } else { $null })
         gh = [string]$gh; glab = [string]$glab; navegador = $navegador
+        carpetaProyectos = [ordered]@{ guardada = $carpetaGuardada; existe = $carpetaExiste }
     } | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath $RutaResultado -Encoding UTF8
 }
 

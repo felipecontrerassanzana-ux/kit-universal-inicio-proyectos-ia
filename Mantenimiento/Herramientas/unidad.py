@@ -9,6 +9,7 @@ raíz del repositorio:
     python -I Mantenimiento/Herramientas/unidad.py registrar DATOS.json [--simular]
     python -I Mantenimiento/Herramientas/unidad.py publicar 3.10.3 --porque "..." --comprobacion "..." [--adopcion "..."] [--simular]
     python -I Mantenimiento/Herramientas/unidad.py indices [--simular]
+    python -I Mantenimiento/Herramientas/unidad.py etiquetar [--empujar] [--simular]
 
 ids        dice el siguiente identificador de mejora (MK) y de roadmap (RK) libres.
 registrar  escribe la unidad en el registro de mejoras y su índice, el CHANGELOG («Sin publicar»), la
@@ -16,6 +17,9 @@ registrar  escribe la unidad en el registro de mejoras y su índice, el CHANGELO
 publicar   convierte «Sin publicar» en una versión nueva y actualiza la versión en los documentos que la
            citan. La unidad que la publica se registra aparte con `registrar`.
 indices    agrega a los índices las entradas de los tramos más recientes que les falten.
+etiquetar  después de integrar la solicitud de revisión que publica una versión, pone en la punta de `main` la
+           etiqueta `vX.Y.Z` y, con --empujar, la sube (DK-051, RK-133). Un equipo que actualiza el kit recibe hasta
+           la última etiqueta, no hasta la punta de `main`. Exige main limpio e igual a origin/main.
 
 El JSON de `registrar` lleva: mk, titulo, problema, regla, brecha, cambio, archivos y nota (obligatorios);
 rk y fecha (opcionales; la fecha por defecto es la de hoy); changelog (lista de {tipo, linea}); memoria (texto que
@@ -337,6 +341,62 @@ def plan_publicar(raiz: Path, nueva: str, porque: str, comprobacion: str, adopci
     return cambios, sin_tocar
 
 
+# ---------------------------------------------------------------- etiquetar
+
+def _git(raiz: Path, *args: str) -> tuple[int, str]:
+    try:
+        r = subprocess.run(["git", "-C", str(raiz), *args], capture_output=True, check=False)
+    except OSError as error:
+        raise ErrorDeUso(f"no se pudo ejecutar Git: {error}") from error
+    return r.returncode, (r.stdout.decode("utf-8", "replace") + r.stderr.decode("utf-8", "replace")).strip()
+
+
+def etiquetar(raiz: Path, simular: bool, empujar: bool) -> list[str]:
+    """Pone la etiqueta `vX.Y.Z` de la versión publicada en la punta de la rama principal, ya integrada (DK-051, RK-133).
+
+    Un equipo que usa el kit recibe solo versiones publicadas: «Actualizar el kit» y el aviso de la retoma comparan contra
+    la última etiqueta `v*`, no contra la punta de `main`, que puede traer trabajo entre dos publicaciones. La etiqueta
+    se pone después de integrar la solicitud de revisión que publica la versión, nunca antes: por eso no es parte de `publicar`.
+    """
+    leido = re.search(r"Versión metodológica: (\d+\.\d+\.\d+)", (raiz / "README.md").read_text(encoding="utf-8"))
+    if not leido:
+        raise ErrorDeUso("el README no declara la versión")
+    version = leido.group(1)
+    publicada = re.search(r"(?m)^## \[(\d+\.\d+\.\d+)\] - \d{4}-\d{2}-\d{2}$", (raiz / "CHANGELOG.md").read_text(encoding="utf-8"))
+    if not publicada or publicada.group(1) != version:
+        raise ErrorDeUso(f"el README dice {version} y la última versión publicada en el CHANGELOG es {publicada.group(1) if publicada else 'ninguna'}: publica antes la versión")
+    etiqueta = f"v{version}"
+    if _git(raiz, "rev-parse", "--git-dir")[0] != 0:
+        raise ErrorDeUso("la raíz no es un repositorio Git")
+    rama = _git(raiz, "branch", "--show-current")[1]
+    if rama != "main":
+        raise ErrorDeUso(f"la etiqueta se pone en la rama principal, y esta es «{rama or 'sin rama'}»: integra antes la solicitud de revisión y cambia a main")
+    if _git(raiz, "status", "--porcelain")[1]:
+        raise ErrorDeUso("hay cambios sin guardar: no se etiqueta con el árbol sucio")
+    codigo, salida = _git(raiz, "fetch", "--quiet", "origin")
+    if codigo != 0:
+        raise ErrorDeUso(f"no se pudo consultar el remoto: {salida}")
+    local, remoto = _git(raiz, "rev-parse", "HEAD")[1], _git(raiz, "rev-parse", "origin/main")[1]
+    if local != remoto:
+        raise ErrorDeUso("main no coincide con origin/main: trae lo integrado (git pull) y vuelve a intentarlo, para no etiquetar un commit que el remoto no tiene")
+    if _git(raiz, "tag", "--list", etiqueta)[1]:
+        raise ErrorDeUso(f"la etiqueta {etiqueta} ya existe")
+    informe = [f"{'Se pondría' if simular else 'Puesta'} la etiqueta {etiqueta} en {local[:7]}" + (" y se subiría a origin" if empujar else "")]
+    if simular:
+        return informe
+    codigo, salida = _git(raiz, "tag", "-a", etiqueta, "-m", f"Kit Universal {version}")
+    if codigo != 0:
+        raise ErrorDeUso(f"no se pudo crear la etiqueta: {salida}")
+    if empujar:
+        codigo, salida = _git(raiz, "push", "origin", etiqueta)
+        if codigo != 0:
+            raise ErrorDeUso(f"la etiqueta {etiqueta} se creó en local pero no se pudo subir ({salida}); súbela con `git push origin {etiqueta}`")
+        informe.append(f"Subida a origin: los equipos que actualicen el kit recibirán la {version}.")
+    else:
+        informe.append(f"Falta subirla: `git push origin {etiqueta}`; hasta entonces ningún otro equipo la ve.")
+    return informe
+
+
 # ---------------------------------------------------------------- índices
 
 def plan_indices(raiz: Path) -> tuple[list[Texto], list[str]]:
@@ -397,7 +457,9 @@ def main(argumentos: list[str] | None = None) -> int:
     p.add_argument("--comprobacion", required=True)
     p.add_argument("--adopcion", default=ADOPCION_POR_DEFECTO)
     sub.add_parser("indices")
-    for o in (r, p, sub.choices["indices"]):
+    e = sub.add_parser("etiquetar")
+    e.add_argument("--empujar", action="store_true", help="subir la etiqueta a origin después de crearla")
+    for o in (r, p, e, sub.choices["indices"]):
         o.add_argument("--simular", action="store_true")
     args = a.parse_args(argumentos)
     raiz = args.raiz.resolve()
@@ -410,6 +472,8 @@ def main(argumentos: list[str] | None = None) -> int:
             cambios, avisos = plan_publicar(raiz, args.version, args.porque, args.comprobacion, args.adopcion, date.today().isoformat())
             informe = aplicar(raiz, cambios, args.simular) + avisos
             informe.append("Falta: registrar la unidad que publica (`registrar`) y ejecutar `instalar.py` para actualizar los comandos instalados.")
+        elif args.orden == "etiquetar":
+            informe = etiquetar(raiz, args.simular, args.empujar)
         else:
             cambios, avisos = plan_indices(raiz)
             informe = (aplicar(raiz, cambios, args.simular) if cambios else ["Los índices ya recogen todas las entradas de los tramos más recientes."]) + avisos

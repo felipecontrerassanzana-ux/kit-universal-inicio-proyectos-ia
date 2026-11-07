@@ -326,6 +326,41 @@ try {
         Exigir ($sinRepo.codigo -eq 1 -and $sinRepo.texto -match "no es un repositorio") "Sin repositorio debía fallar explicándolo: $($sinRepo.texto)"
     }
 
+    Probar-Caso "Paso 13 con etiquetas (DK-051): solo se instala hasta la última versión publicada, no hasta la punta de main" {
+        function Agregar-CommitEnRemotoConEtiqueta {
+            param([object]$Par, [string]$Archivo, [string]$Etiqueta)
+            $otro = Join-Path $Par.base ("otro-" + [guid]::NewGuid().ToString("N").Substring(0, 6))
+            Ejecutar-GitSuelto @("clone", "--quiet", $Par.remoto, $otro)
+            Set-Content -LiteralPath (Join-Path $otro $Archivo) -Value "nuevo" -Encoding ASCII
+            Ejecutar-Git $otro @("add", ".") | Out-Null
+            Ejecutar-Git $otro @("commit", "-q", "-m", "cambio $Archivo") | Out-Null
+            if ($Etiqueta) { Ejecutar-Git $otro @("tag", "-a", $Etiqueta, "-m", $Etiqueta) | Out-Null }
+            Ejecutar-Git $otro @("push", "-q", "origin", "main") | Out-Null
+            if ($Etiqueta) { Ejecutar-Git $otro @("push", "-q", "origin", $Etiqueta) | Out-Null }
+        }
+        $par = Nuevo-ParRepositorios "etiquetas"
+        $raiz = @("-KitRaiz", $par.trabajo)
+        # Una versión publicada (v1.0.0) y trabajo posterior en main sin publicar.
+        Agregar-CommitEnRemotoConEtiqueta $par "publicada.txt" "v1.0.0"
+        Agregar-CommitEnRemotoConEtiqueta $par "sin-publicar.txt" ""
+        $estado = Obtener-EstadoGitKit -Raiz $par.trabajo -Buscar
+        Exigir ($estado.etiqueta -eq "v1.0.0" -and $estado.atras -eq 1) "Debía medir el atraso hasta v1.0.0 (1 commit) y no hasta la punta (2): etiqueta=$($estado.etiqueta) atras=$($estado.atras)"
+        $vista = Ejecutar-Paso "13-actualizar-kit.ps1" $raiz
+        Exigir ($vista.codigo -eq 0 -and $vista.texto -match "v1\.0\.0" -and $vista.texto -match "cambio publicada.txt" -and $vista.texto -notmatch "cambio sin-publicar.txt") "La vista previa debía listar solo lo publicado: $($vista.texto)"
+        $actualiza = Ejecutar-Paso "13-actualizar-kit.ps1" ($raiz + "-Confirmado")
+        Exigir ($actualiza.codigo -eq 0 -and (Test-Path (Join-Path $par.trabajo "publicada.txt")) -and -not (Test-Path (Join-Path $par.trabajo "sin-publicar.txt"))) "Debía traer lo publicado y dejar lo posterior: $($actualiza.texto)"
+        $despues = Ejecutar-Paso "13-actualizar-kit.ps1" $raiz
+        Exigir ($despues.codigo -eq 0 -and $despues.texto -match "al día" -and $despues.texto -match "v1\.0\.0") "Con la última versión publicada ya puesta debía decir que está al día: $($despues.texto)"
+        # Una versión nueva con su etiqueta: ahora sí trae también lo que había quedado sin publicar, hasta ella.
+        Agregar-CommitEnRemotoConEtiqueta $par "nueva.txt" "v1.0.1"
+        $r2 = Ejecutar-Paso "13-actualizar-kit.ps1" ($raiz + "-Confirmado")
+        Exigir ($r2.codigo -eq 0 -and (Test-Path (Join-Path $par.trabajo "nueva.txt")) -and (Test-Path (Join-Path $par.trabajo "sin-publicar.txt"))) "Debía llegar hasta v1.0.1: $($r2.texto)"
+        # El orden de las etiquetas es por versión y no por texto: v1.0.10 es posterior a v1.0.9.
+        Agregar-CommitEnRemotoConEtiqueta $par "nueve.txt" "v1.0.9"
+        Agregar-CommitEnRemotoConEtiqueta $par "diez.txt" "v1.0.10"
+        Exigir ((Obtener-EstadoGitKit -Raiz $par.trabajo -Buscar).etiqueta -eq "v1.0.10") "La última etiqueta debía ser v1.0.10"
+    }
+
     Probar-Caso "Paso 14: exporta el diagnóstico y oculta los secretos" {
         $datos = Join-Path $temporal "datos-diagnostico"
         Registrar-Instalacion -Que "Cosa con secreto" -Via "prueba" -Detalle "token=ghp_abcdefghijklmnop1234567890 y password=hunter2" -CarpetaDatos $datos

@@ -28,8 +28,11 @@ Lo mecánico de abrir y cerrar una sesión. Las tres leen el proyecto y no escri
 ```text
 python sesion.py ubicacion [--proyecto RUTA] [--registrar]
 python sesion.py retomar   [--proyecto RUTA]
+python sesion.py carpeta   [--proyecto RUTA]
 python sesion.py cierre    [--proyecto RUTA]
 ```
+
+**`carpeta`** dice dónde está la carpeta de proyectos del equipo, la que el instalador del kit guarda en `~/.kit-universal/carpeta_proyectos.txt` (junto a `ruta.txt`), y si el proyecto está dentro de ella: `CARPETA_DE_PROYECTOS: SIN_CONFIGURAR` (el instalador no la guardó), `INEXISTENTE` (se guardó y ya no existe), `GUARDADA` (existe y no se dio un proyecto, que es lo que usa `/kit-iniciar` antes de que el proyecto exista), `DENTRO` o `FUERA`. Un proyecto fuera de la carpeta no es un error. `retomar` trae las mismas líneas en su apartado «Ubicación». Solo lee.
 
 **`ubicacion`** dice si el proyecto cambió de carpeta desde la última vez que este equipo lo vio. Su identidad es la huella de su primer commit de Git, que no cambia al mover ni al clonar la carpeta; el equipo guarda, por identidad, las carpetas donde lo vio, en `~/.kit-universal/proyectos.json` (el mismo lugar de `ruta.txt`). La ruta **no se guarda dentro del proyecto**: viajaría con él por GitHub y avisaría de un movimiento falso en cada equipo. Primera línea de la salida:
 

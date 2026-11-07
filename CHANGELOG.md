@@ -10,10 +10,12 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Agregado
 
+- Etiquetas de versión `vX.Y.Z`: `unidad.py etiquetar` las pone tras integrar la publicación, y «Actualizar el kit» y el aviso de la retoma comparan contra la última etiqueta y no contra la punta de `main`. ([MK-207](Mantenimiento/REGISTRO_MEJORAS_KIT.md)) ([MK-207](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - El estado del kit frente a GitHub y a los comandos instalados, en `/kit-retomar` y al abrir el instalador, y el paso «Acceso a GitHub» como requisito de la instalación (MK-205, DK-050) ([MK-205](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ### Cambiado
 
+- El instalador pide como requisitos, en Inicio, el acceso a GitHub y la carpeta de proyectos (con Examinar, obligatoria, que crea y guarda en `~/.kit-universal/carpeta_proyectos.txt`); los botones de Mantenimiento se ajustan al ancho; `/kit-iniciar` propone crear el proyecto dentro de esa carpeta y `/kit-retomar` y `/kit-adoptar` avisan si el proyecto está fuera de ella. ([MK-207](Mantenimiento/REGISTRO_MEJORAS_KIT.md)) ([MK-207](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - «Actualizar el kit» del instalador trae el kit y reinstala los comandos en un solo botón (MK-205) ([MK-205](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ### Corregido

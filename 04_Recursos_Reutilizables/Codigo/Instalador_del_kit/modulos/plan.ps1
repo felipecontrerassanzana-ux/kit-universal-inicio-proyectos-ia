@@ -58,13 +58,18 @@ function Nuevo-PlanInstalacion {
         [bool]$InstalarGit = $false,
         [bool]$FijarQuotepath = $false,
         [bool]$InstalarPython = $false,
-        [bool]$OmitirAccesoGithub = $false
+        [bool]$OmitirAccesoGithub = $false,
+        [string]$CarpetaProyectos = "",
+        [bool]$ConectarGithub = $false
     )
     $lista = (@($Aplicaciones | Where-Object { $_ }) -join ",")
     $porInstalar = (@($InstalarAplicaciones | Where-Object { $_ }) -join ",")
     $plan = @(Nuevo-PasoPlan -Id "00" -Nombre "Verificar el equipo" -Script (Join-Path $CarpetaPasos "00-verificar-equipo.ps1") -Parametros @{ KitRaiz = $KitRaiz })
+    if ($CarpetaProyectos) {
+        $plan += Nuevo-PasoPlan -Id "01d" -Nombre "Carpeta de proyectos" -Script (Join-Path $CarpetaPasos "01d-carpeta-proyectos.ps1") -Parametros @{ CarpetaProyectos = $CarpetaProyectos; Confirmado = $Confirmado; CarpetaDatos = $CarpetaDatos } -Dependencias @("00")
+    }
     if ($InstalarGit -or $FijarQuotepath) {
-        $plan += Nuevo-PasoPlan -Id "01" -Nombre "Git" -Script (Join-Path $CarpetaPasos "01-git.ps1") -Parametros @{ Confirmado = $Confirmado; FijarQuotepath = $FijarQuotepath; KitRaiz = $KitRaiz; CarpetaDatos = $CarpetaDatos } -Dependencias @("00")
+        $plan += Nuevo-PasoPlan -Id "01"-Nombre "Git" -Script (Join-Path $CarpetaPasos "01-git.ps1") -Parametros @{ Confirmado = $Confirmado; FijarQuotepath = $FijarQuotepath; KitRaiz = $KitRaiz; CarpetaDatos = $CarpetaDatos } -Dependencias @("00")
     }
     if ($Servicio -ne "ninguno") {
         $plan += Nuevo-PasoPlan -Id "01b" -Nombre "Servicio remoto" -Script (Join-Path $CarpetaPasos "01b-servicio-remoto.ps1") -Parametros @{ Servicio = $Servicio; Confirmado = $Confirmado; CarpetaDatos = $CarpetaDatos } -Dependencias @("00")
@@ -83,12 +88,15 @@ function Nuevo-PlanInstalacion {
     }
     if ($RaicesAccesos) {
         # Los accesos abren VS Code: si este plan lo instala, esperan a que termine bien.
-        $antesAccesos = if (@($InstalarAplicaciones) -contains "vscode") { @("03b") } else { @("00") }
+        # Si este plan guarda la carpeta de proyectos, los accesos esperan a que termine bien.
+        $antesAccesos = @(if (@($InstalarAplicaciones) -contains "vscode") { "03b" } else { "00" })
+        if ($CarpetaProyectos) { $antesAccesos += "01d" }
         $plan += Nuevo-PasoPlan -Id "06" -Nombre "Accesos de los proyectos" -Script (Join-Path $CarpetaPasos "06-accesos-escritorio.ps1") -Parametros @{ Raices = $RaicesAccesos; Excluir = $ExcluirAccesos; Destino = $DestinoAccesos; KitRaiz = $KitRaiz; CarpetaDatos = $CarpetaDatos; Confirmado = $Confirmado } -Dependencias $antesAccesos
     }
     # El acceso al repositorio del kit en GitHub es un requisito del kit: sin él no hay actualizaciones. Entra en toda instalación que haga algo
-    # y, si falla, el plan no queda completo. -OmitirAccesoGithub se usa solo en pruebas, para no depender de la red.
-    if ($plan.Count -gt 1 -and -not $OmitirAccesoGithub) {
+    # y, si falla, el plan no queda completo. -ConectarGithub lo pide aunque no haya nada más que hacer: el acceso mismo es lo pendiente.
+    # -OmitirAccesoGithub se usa solo en pruebas, para no depender de la red.
+    if (($plan.Count -gt 1 -or $ConectarGithub) -and -not $OmitirAccesoGithub) {
         $despuesDeGit = if ($InstalarGit -or $FijarQuotepath) { @("01") } else { @("00") }
         $plan += Nuevo-PasoPlan -Id "01c" -Nombre "Acceso a GitHub (requisito)" -Script (Join-Path $CarpetaPasos "01c-acceso-github.ps1") -Parametros @{ KitRaiz = $KitRaiz } -Dependencias $despuesDeGit
     }
@@ -163,12 +171,12 @@ function Nueva-Seleccion {
     param(
         [bool]$InstalarGit = $false, [bool]$FijarQuotepath = $false, [bool]$InstalarPython = $false,
         [string]$Servicio = "ninguno", [string[]]$InstalarApps = @(), [string[]]$ComandosApps = @(),
-        [bool]$AccesosPedidos = $false, [string]$RaicesAccesos = "", [string]$ExcluirAccesos = ""
+        [bool]$AccesosPedidos = $false, [string]$RaicesAccesos = "", [string]$ExcluirAccesos = "", [string]$CarpetaProyectos = ""
     )
     return [PSCustomObject]@{
         instalarGit = $InstalarGit; fijarQuotepath = $FijarQuotepath; instalarPython = $InstalarPython; servicio = $Servicio
         instalarApps = @($InstalarApps | Where-Object { $_ }); comandosApps = @($ComandosApps | Where-Object { $_ })
-        accesosPedidos = $AccesosPedidos; raicesAccesos = $RaicesAccesos; excluirAccesos = $ExcluirAccesos
+        accesosPedidos = $AccesosPedidos; raicesAccesos = $RaicesAccesos; excluirAccesos = $ExcluirAccesos; carpetaProyectos = $CarpetaProyectos
     }
 }
 
@@ -176,6 +184,49 @@ function Obtener-ConfiguracionGitDe {
     param([object]$Equipo)
     if ($Equipo -and $Equipo.PSObject.Properties["configuracionGit"]) { return $Equipo.configuracionGit }
     return $null
+}
+
+function Obtener-AccesoGithubDe {
+    <#
+      Cómo está el acceso de esta cuenta al repositorio del kit, según lo que el diagnóstico (paso 00) comprobó:
+      «ok», «falta» (GitHub no deja ver el repositorio: hay que iniciar sesión o aceptar la invitación), «sin-remoto»
+      (la copia del kit no tiene Git o su remoto, y un inicio de sesión no lo arregla) o «sin-comprobar» (sin red, o el
+      diagnóstico no lo informó). Solo «falta» cuenta como pendiente.
+    #>
+    param([object]$Equipo)
+    if (-not $Equipo -or -not $Equipo.PSObject.Properties["kit"] -or -not $Equipo.kit -or -not $Equipo.kit.PSObject.Properties["git"] -or -not $Equipo.kit.git) { return "sin-comprobar" }
+    $git = $Equipo.kit.git
+    if (-not $git.disponible) { return "sin-remoto" }
+    switch ([string]$git.acceso) {
+        "ok" { return "ok" }
+        "sin-acceso" { return "falta" }
+        "sin-remoto" { return "sin-remoto" }
+        default { return "sin-comprobar" }
+    }
+}
+
+function Obtener-CarpetaProyectosDe {
+    # Lo que el diagnóstico encontró de la carpeta de proyectos guardada; $null si no lo informó (un equipo.json anterior).
+    param([object]$Equipo)
+    if ($Equipo -and $Equipo.PSObject.Properties["carpetaProyectos"]) { return $Equipo.carpetaProyectos }
+    return $null
+}
+
+function Normalizar-CarpetaProyectos {
+    param([string]$Ruta)
+    return (([string]$Ruta).Trim().Trim('"').TrimEnd('\', '/'))
+}
+
+function Probar-RutaCompleta {
+    # Una ruta con unidad (C:\...) o de red (\\servidor\recurso); una relativa o sin unidad no sirve como carpeta de proyectos.
+    param([string]$Ruta)
+    return ($Ruta -match '^([A-Za-z]:[\\/]|\\\\[^\\]+\\[^\\]+)')
+}
+
+function Probar-ExisteRuta {
+    # Test-Path que nunca lanza: una ruta de red inalcanzable es un «no» y no una excepción (en Windows PowerShell 5.1 con ErrorActionPreference en Stop lanzaría).
+    param([string]$Ruta, [ValidateSet("Container", "Leaf")][string]$Tipo = "Container")
+    try { return [bool](Test-Path -LiteralPath $Ruta -PathType $Tipo -ErrorAction Stop) } catch { return $false }
 }
 
 function Obtener-AplicacionDe {
@@ -213,6 +264,14 @@ function Obtener-Pendientes {
     param([Parameter(Mandatory = $true)][object]$Equipo, [Parameter(Mandatory = $true)][object]$Seleccion, [object]$Apps = $null)
     $pendientes = @()
     $configuracion = Obtener-ConfiguracionGitDe $Equipo
+    if ((Obtener-AccesoGithubDe $Equipo) -eq "falta") {
+        $pendientes += "Acceso a GitHub (requisito): se abre una ventana o el navegador para iniciar sesión y se comprueba que la cuenta ve el repositorio del kit. Sin ese acceso el kit no se actualiza."
+    }
+    $guardada = Obtener-CarpetaProyectosDe $Equipo
+    $elegida = Normalizar-CarpetaProyectos $Seleccion.carpetaProyectos
+    if ($guardada -and $elegida -and -not ($guardada.existe -and (Normalizar-CarpetaProyectos $guardada.guardada) -ieq $elegida)) {
+        $pendientes += "Carpeta de proyectos: guardar $elegida como la carpeta donde viven tus proyectos$(if (-not (Probar-ExisteRuta $elegida "Container")) { ' (se crea, porque no existe)' }). Los comandos del kit la usan para proponer dónde crear un proyecto nuevo."
+    }
     if ($Seleccion.instalarGit -and -not $Equipo.git) {
         $pendientes += "Git, con winget (paquete Git.Git)$(if ($Seleccion.fijarQuotepath) { ', con core.quotepath en false' }). Windows puede pedir permiso de administrador."
     } elseif ($Seleccion.fijarQuotepath -and $Equipo.git -and $configuracion -and $configuracion.quotepath -ne "false") {
@@ -247,7 +306,7 @@ function Obtener-Pendientes {
             else { "se actualizan: $($estado.detalle)" }
         $pendientes += "Comandos del kit para ${nombre}: $como."
     }
-    if ($Seleccion.raicesAccesos) { $pendientes += "Accesos de VS Code para cada proyecto de $($Seleccion.raicesAccesos), en la carpeta «Proyectos IA» del escritorio, con «Actualizar accesos.cmd» y «Horas por proyecto.cmd» si faltan." }
+    if ($Seleccion.raicesAccesos) { $pendientes += "Accesos de VS Code para cada proyecto de $(($Seleccion.raicesAccesos -split ';' | Where-Object { $_ }) -join ', '), en la carpeta «Proyectos IA» del escritorio, con «Actualizar accesos.cmd» y «Horas por proyecto.cmd» si faltan." }
     return $pendientes
 }
 
@@ -265,6 +324,13 @@ function Obtener-Bloqueos {
     if (-not $conIA) { $bloqueos += "Elige al menos una aplicación de IA: sin ella el kit no tiene con quién trabajar. OpenCode se instala a mano; después pulsa «Volver a revisar»." }
     if (@($Seleccion.comandosApps).Count -gt 0 -and -not $Equipo.python -and -not $Seleccion.instalarPython) { $bloqueos += "Los comandos del kit necesitan Python: marca Python o desmarca los comandos." }
     if ($Seleccion.accesosPedidos -and -not $Seleccion.raicesAccesos) { $bloqueos += "Indica la carpeta que contiene tus proyectos, para los accesos del escritorio." }
+    # La carpeta de proyectos es obligatoria. Solo se exige si el diagnóstico informó de ella (un equipo.json anterior no la trae).
+    if (Obtener-CarpetaProyectosDe $Equipo) {
+        $elegida = Normalizar-CarpetaProyectos $Seleccion.carpetaProyectos
+        if (-not $elegida) { $bloqueos += "Indica la carpeta de proyectos: es donde el kit y sus comandos esperan encontrar tus proyectos." }
+        elseif (-not (Probar-RutaCompleta $elegida)) { $bloqueos += "La carpeta de proyectos debe ser una ruta completa, como C:\Users\tu-usuario\Documents\Proyectos IA." }
+        elseif (Probar-ExisteRuta $elegida "Leaf") { $bloqueos += "La carpeta de proyectos indicada es un archivo, no una carpeta." }
+    }
     if ($bloqueos.Count -eq 0 -and @(Obtener-Pendientes -Equipo $Equipo -Seleccion $Seleccion -Apps $Apps).Count -eq 0) { $bloqueos += "No hay nada que hacer con lo marcado." }
     return $bloqueos
 }

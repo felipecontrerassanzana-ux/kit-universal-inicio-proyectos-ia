@@ -13,6 +13,7 @@ if (-not $CarpetaLogs) { $CarpetaLogs = Join-Path $instalador "logs" }
 New-Item -ItemType Directory -Path $CarpetaLogs -Force | Out-Null
 . (Join-Path $instalador "modulos\comun.ps1")
 . (Join-Path $instalador "modulos\deteccion.ps1")
+. (Join-Path $instalador "modulos\mantenimiento.ps1")
 
 $interprete = Join-Path $PSHOME $(if ($PSVersionTable.PSEdition -eq "Core") { "pwsh.exe" } else { "powershell.exe" })
 $kit = Obtener-RaizKit
@@ -322,6 +323,36 @@ try {
         } finally { $ErrorActionPreference = $anterior }
         Exigir ($codigo -eq 3) "El código de salida del programa debía conservarse (3), fue $codigo"
         Exigir (($lineas -join "|") -match "antes" -and ($lineas -join "|") -match "aviso" -and ($lineas -join "|") -match "despues") "Faltaron líneas de la salida: $($lineas -join '|')"
+    }
+
+    Probar-Caso "Paso 01d: guarda la carpeta de proyectos (la crea si falta, con tildes y espacios), no repite y se niega sin confirmación o con rutas malas" {
+        $archivo = Join-Path $temporal "personal\carpeta_proyectos.txt"
+        $datos = Join-Path $temporal "datos-01d"
+        $carpeta = Join-Path $temporal "Proyectos con tildes ñ"
+        $comunes = @("-Archivo", $archivo, "-CarpetaDatos", $datos)
+        $sinConfirmar = Ejecutar-Paso "01d-carpeta-proyectos.ps1" (@("-CarpetaProyectos", $carpeta) + $comunes)
+        Exigir ($sinConfirmar.codigo -eq 1 -and $sinConfirmar.texto -match "FALTA CONFIRMACI" -and -not (Test-Path -LiteralPath $carpeta) -and -not (Test-Path -LiteralPath $archivo)) "Sin confirmación no debía crear ni guardar nada: $($sinConfirmar.texto)"
+        $crea = Ejecutar-Paso "01d-carpeta-proyectos.ps1" (@("-CarpetaProyectos", $carpeta, "-Confirmado") + $comunes)
+        Exigir ($crea.codigo -eq 0 -and (Test-Path -LiteralPath $carpeta -PathType Container)) "No creó la carpeta: $($crea.texto)"
+        $bytes = [IO.File]::ReadAllBytes($archivo)
+        Exigir (-not ($bytes.Length -ge 3 -and $bytes[0] -eq 239 -and $bytes[1] -eq 187)) "El archivo no debe llevar BOM"
+        $texto = [IO.File]::ReadAllText($archivo, (New-Object System.Text.UTF8Encoding($false)))
+        Exigir ($texto -ceq ($carpeta + "`n")) "El archivo debía traer la ruta en una línea: '$texto'"
+        $registro = @(Leer-RegistroInstalacion $datos)
+        Exigir ($registro.Count -eq 1 -and $registro[0].que -match "creada") "Debía registrar la carpeta creada"
+        $otra = Ejecutar-Paso "01d-carpeta-proyectos.ps1" (@("-CarpetaProyectos", $carpeta.ToUpper(), "-Confirmado") + $comunes)
+        Exigir ($otra.codigo -eq 0 -and $otra.texto -match "OMITIDO") "La misma carpeta ya guardada debía omitirse: $($otra.texto)"
+        Exigir (@(Leer-RegistroInstalacion $datos).Count -eq 1) "Lo omitido no debe registrarse"
+        $relativa = Ejecutar-Paso "01d-carpeta-proyectos.ps1" (@("-CarpetaProyectos", "proyectos", "-Confirmado") + $comunes)
+        Exigir ($relativa.codigo -eq 1 -and $relativa.texto -match "ruta completa") "Una ruta relativa debía fallar: $($relativa.texto)"
+        $vacia = Ejecutar-Paso "01d-carpeta-proyectos.ps1" (@("-Confirmado") + $comunes)
+        Exigir ($vacia.codigo -eq 1) "Sin carpeta debía fallar"
+        $enArchivo = Ejecutar-Paso "01d-carpeta-proyectos.ps1" (@("-CarpetaProyectos", $archivo, "-Confirmado") + $comunes)
+        Exigir ($enArchivo.codigo -eq 1 -and $enArchivo.texto -match "es un archivo") "Un archivo debía fallar: $($enArchivo.texto)"
+        # Cambiar de carpeta reemplaza lo guardado.
+        $cambio = Join-Path $temporal "Otros Proyectos"
+        $c2 = Ejecutar-Paso "01d-carpeta-proyectos.ps1" (@("-CarpetaProyectos", $cambio, "-Confirmado") + $comunes)
+        Exigir ($c2.codigo -eq 0 -and ([IO.File]::ReadAllText($archivo, (New-Object System.Text.UTF8Encoding($false))).Trim() -eq $cambio)) "Debía reemplazar la carpeta guardada: $($c2.texto)"
     }
 } finally {
     $marca = Get-Date -Format "yyyyMMdd-HHmmss-fff"

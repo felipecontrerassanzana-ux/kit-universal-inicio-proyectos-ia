@@ -83,6 +83,39 @@ class PruebasInforme(unittest.TestCase):
         self.assertIn("KIT_GITHUB: ATRASADO (1 commits; GitHub tiene la versión 3.20.0, esta copia la 3.19.1)", texto)
         self.assertIn("Actualizar el kit", texto)
 
+    def publicar_otra_version(self, version: str, etiqueta: str | None, rama: str = "main") -> None:
+        """Otro equipo sube un commit con la versión y, si se da, su etiqueta."""
+        otra = self.base / f"otra-{version}"
+        subprocess.run(["git", "clone", "-q", str(self.remoto), str(otra)], check=True, capture_output=True)
+        if rama != "main":
+            git(otra, "checkout", "-q", "-b", rama)
+        (otra / "README.md").write_text(readme(version), encoding="utf-8")
+        git(otra, "commit", "-q", "-am", f"v{version}")
+        if etiqueta:
+            git(otra, "tag", etiqueta)
+        git(otra, "push", "-q", "origin", rama, *(["--tags"] if etiqueta else []))
+
+    def test_con_etiquetas_el_trabajo_posterior_a_la_ultima_no_cuenta_como_atraso(self) -> None:
+        git(self.kit, "tag", "v3.19.1")
+        git(self.kit, "push", "-q", "origin", "v3.19.1")
+        self.publicar_otra_version("3.20.0", None)  # main avanza, pero sin publicar
+        self.assertIn("KIT_GITHUB: AL_DIA (versión 3.19.1)", self.texto())
+
+    def test_con_etiquetas_una_publicada_nueva_si_atrasa_y_dice_cual(self) -> None:
+        git(self.kit, "tag", "v3.19.1")
+        git(self.kit, "push", "-q", "origin", "v3.19.1")
+        self.publicar_otra_version("3.19.2", "v3.19.2")
+        self.assertIn("KIT_GITHUB: ATRASADO (1 commits; la última versión publicada es la 3.19.2 (v3.19.2), esta copia la 3.19.1)", self.texto())
+
+    def test_la_ultima_etiqueta_se_ordena_por_version_y_no_por_texto(self) -> None:
+        self.publicar_otra_version("3.9.0", "v3.9.0")
+        self.publicar_otra_version("3.19.2", "v3.19.2")
+        self.assertIn("la última versión publicada es la 3.19.2 (v3.19.2)", self.texto())
+
+    def test_una_etiqueta_que_no_esta_en_la_rama_principal_se_ignora(self) -> None:
+        self.publicar_otra_version("3.99.0", "v3.99.0", rama="prueba")
+        self.assertIn("KIT_GITHUB: AL_DIA (versión 3.19.1)", self.texto())
+
     def test_en_otra_rama_no_compara(self) -> None:
         git(self.kit, "checkout", "-q", "-b", "trabajo")
         self.assertIn("KIT_GITHUB: RAMA_DISTINTA", self.texto())

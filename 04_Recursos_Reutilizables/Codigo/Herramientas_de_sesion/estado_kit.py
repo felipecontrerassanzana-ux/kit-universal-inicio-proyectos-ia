@@ -4,8 +4,9 @@ Uso:
 
     python estado_kit.py [--kit RUTA] [--segundos N]
 
-Dice, en pocas líneas: la versión del kit local, la que tiene GitHub, si hay acceso al repositorio y si
-los comandos instalados están al día. Solo consulta: `git fetch` actualiza las referencias del repositorio,
+Dice, en pocas líneas: la versión del kit local, la última publicada en GitHub (la etiqueta `vX.Y.Z` más nueva
+de la rama principal; sin etiquetas, la punta de la rama), si hay acceso al repositorio y si los comandos
+instalados están al día. Solo consulta: `git fetch` actualiza las referencias del repositorio,
 no los archivos del kit, y nunca pide credenciales (sin acceso, lo dice y sigue). Una consulta lenta se
 corta a los pocos segundos. Ver también `Instalador_del_kit/pasos/13-actualizar-kit.ps1`, que actualiza.
 """
@@ -90,7 +91,7 @@ def informe(kit: Path = KIT, segundos: int = SEGUNDOS, inicio: Path | None = Non
         if codigo != 0:
             lineas += ["KIT_GITHUB: SIN_REMOTO", "nota: la copia del kit no tiene el remoto `origin`, así que no puede recibir actualizaciones"]
         else:
-            codigo, _, error = git(kit, "fetch", "--quiet", "origin", segundos=segundos)
+            codigo, _, error = git(kit, "fetch", "--quiet", "--tags", "origin", segundos=segundos)
             if codigo != 0:
                 if AUTENTICACION.search(error):
                     lineas += ["KIT_GITHUB: SIN_ACCESO",
@@ -103,14 +104,22 @@ def informe(kit: Path = KIT, segundos: int = SEGUNDOS, inicio: Path | None = Non
                 _, rama_actual, _ = git(kit, "branch", "--show-current", segundos=5)
                 codigo, cuenta, _ = git(kit, "rev-list", "--left-right", "--count", f"HEAD...origin/{rama}", segundos=5)
                 adelante, atras = (int(x) for x in cuenta.split()) if codigo == 0 and len(cuenta.split()) == 2 else (0, 0)
-                _, readme_remoto, _ = git(kit, "show", f"origin/{rama}:README.md", segundos=5)
+                # Un equipo recibe versiones publicadas (DK-051): se compara con la última etiqueta `vX.Y.Z` de la rama principal y no
+                # con su punta, que puede traer trabajo entre dos publicaciones. Sin etiquetas (antes de la primera), con la punta.
+                _, etiquetas, _ = git(kit, "tag", "--list", "v[0-9]*", "--merged", f"origin/{rama}", "--sort=-v:refname", segundos=5)
+                etiqueta = etiquetas.splitlines()[0].strip() if etiquetas.strip() else ""
+                if etiqueta:
+                    codigo, cuenta_etiqueta, _ = git(kit, "rev-list", "--count", f"HEAD..{etiqueta}", segundos=5)
+                    atras = int(cuenta_etiqueta) if codigo == 0 and cuenta_etiqueta.isdigit() else 0
+                _, readme_remoto, _ = git(kit, "show", f"{etiqueta or 'origin/' + rama}:README.md", segundos=5)
                 remota = version_de(readme_remoto)
                 if rama_actual != rama:
                     lineas += [f"KIT_GITHUB: RAMA_DISTINTA ({rama_actual or 'sin rama'}, no {rama})",
                                "nota: el kit no está en su rama principal; no se compara"]
                 elif atras:
                     atrasado = True
-                    lineas += [f"KIT_GITHUB: ATRASADO ({atras} commits; GitHub tiene la versión {remota or 'desconocida'}, esta copia la {local})",
+                    publicada = f"la última versión publicada es la {remota or 'desconocida'} ({etiqueta})" if etiqueta else f"GitHub tiene la versión {remota or 'desconocida'}"
+                    lineas += [f"KIT_GITHUB: ATRASADO ({atras} commits; {publicada}, esta copia la {local})",
                                "nota: actualizar con el instalador del kit (Mantenimiento, «Actualizar el kit», que también reinstala los comandos) o, con permiso de la persona, con la herramienta del kit `Instalador_del_kit/pasos/13-actualizar-kit.ps1 -Confirmado`; no editar el kit a mano"]
                 else:
                     lineas.append(f"KIT_GITHUB: AL_DIA (versión {remota or local})" + (f"; la copia tiene {adelante} commits que GitHub no tiene" if adelante else ""))

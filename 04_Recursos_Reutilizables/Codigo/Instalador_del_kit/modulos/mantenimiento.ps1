@@ -63,7 +63,7 @@ function Obtener-EstadoGitKit {
     # Solo lee. Con -Buscar consulta el remoto (git fetch), que no toca los archivos del kit, sin pedir credenciales y con tope
     # de tiempo; el campo «acceso» queda en «ok», «sin-acceso» (GitHub no deja ver el repositorio), «sin-red», «sin-remoto» o vacío (no se consultó).
     param([Parameter(Mandatory = $true)][string]$Raiz, [switch]$Buscar)
-    $estado = [ordered]@{ disponible = $false; motivo = ""; rama = ""; principal = $false; nombrePrincipal = "main"; limpio = $true; cambios = 0; remoto = $false; atras = 0; adelante = 0; acceso = ""; detalleAcceso = "" }
+    $estado = [ordered]@{ disponible = $false; motivo = ""; rama = ""; principal = $false; nombrePrincipal = "main"; limpio = $true; cambios = 0; remoto = $false; atras = 0; adelante = 0; acceso = ""; detalleAcceso = ""; etiqueta = "" }
     $git = Buscar-Comando "git"
     if (-not $git) { $estado.motivo = "Git no está instalado"; return [PSCustomObject]$estado }
     if (-not (Test-Path -LiteralPath (Join-Path $Raiz ".git"))) { $estado.motivo = "esta copia del kit no es un repositorio Git"; return [PSCustomObject]$estado }
@@ -81,7 +81,7 @@ function Obtener-EstadoGitKit {
         $origen = Invocar-GitConTope -Git $git -Raiz $Raiz -Argumentos @("remote", "get-url", "origin") -Segundos 5
         if ($origen.Codigo -ne 0) { $estado.acceso = "sin-remoto" }
         else {
-            $consulta = Invocar-GitConTope -Git $git -Raiz $Raiz -Argumentos @("fetch", "--quiet", "origin") -Segundos 15
+            $consulta = Invocar-GitConTope -Git $git -Raiz $Raiz -Argumentos @("fetch", "--quiet", "--tags", "origin") -Segundos 15
             if ($consulta.Codigo -eq 0) { $estado.acceso = "ok" } else { $estado.acceso = Clasificar-AccesoGit -Texto $consulta.Error; $estado.detalleAcceso = $consulta.Error }
         }
     }
@@ -94,6 +94,14 @@ function Obtener-EstadoGitKit {
             $estado.adelante = [int]$partes[0]
             $estado.atras = [int]$partes[1]
         }
+        # Un equipo recibe versiones publicadas (DK-051): «atras» se mide contra la última etiqueta vX.Y.Z de la rama principal y no
+        # contra su punta, que puede traer trabajo entre dos publicaciones. Sin etiquetas (antes de la primera) se usa la punta.
+        $etiquetas = @(Usar-StderrTolerante { & $git -C $Raiz tag --list "v[0-9]*" --merged "origin/$($estado.nombrePrincipal)" --sort=-v:refname 2>$null })
+        if ($LASTEXITCODE -eq 0 -and $etiquetas.Count -gt 0 -and ([string]$etiquetas[0]).Trim()) {
+            $estado.etiqueta = ([string]$etiquetas[0]).Trim()
+            $cuentaEtiqueta = @(Usar-StderrTolerante { & $git -C $Raiz rev-list --count "HEAD..$($estado.etiqueta)" 2>$null })
+            if ($LASTEXITCODE -eq 0 -and $cuentaEtiqueta.Count -gt 0) { $estado.atras = [int]$cuentaEtiqueta[0] }
+        }
     }
     return [PSCustomObject]$estado
 }
@@ -105,7 +113,7 @@ function Obtener-AvisosGitKit {
     if (-not $Estado.principal) { $avisos += "El kit está en la rama '$($Estado.rama)', no en la principal ('$($Estado.nombrePrincipal)'). Un proyecto que lo adopte o lo revise ve lo que esa rama tenga, no lo integrado." }
     if (-not $Estado.limpio) { $avisos += "El kit tiene $($Estado.cambios) cambio(s) sin confirmar." }
     if ($Estado.acceso -eq "sin-acceso") { $avisos += "Sin acceso al repositorio del kit en GitHub: esta copia no recibirá actualizaciones, y es un requisito del kit. Inicie sesión con «Conectar con GitHub» (en Mantenimiento, o al instalar) y pida al responsable la invitación como colaborador." }
-    if ($Estado.principal -and $Estado.atras -gt 0) { $avisos += "La copia del kit va $($Estado.atras) commit(s) detrás del remoto: se actualiza desde Mantenimiento." }
+    if ($Estado.principal -and $Estado.atras -gt 0) { $avisos += "La copia del kit va $($Estado.atras) commit(s) detrás de $(if ($Estado.etiqueta) { "la última versión publicada ($($Estado.etiqueta))" } else { 'el remoto' }): se actualiza desde Mantenimiento." }
     return $avisos
 }
 
