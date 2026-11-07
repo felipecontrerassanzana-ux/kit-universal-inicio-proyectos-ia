@@ -56,7 +56,8 @@ $controlesEsperados = @(
     "ChkInstClaude", "ChkInstCodex", "ChkInstVscode", "TextoManual", "ChkAccesos", "TxtRaices", "TxtExcluir",
     "TextoAppClaude", "TextoAppCodex", "TextoAppOpencode", "TextoPython", "ChkPython", "TextoGit", "ChkGit", "ChkQuotepath", "TextoVscode", "TextoBloqueo",
     "PanelEquipo", "ExpAvisos", "EstadoClaude", "EstadoCodex", "EstadoOpencode", "ComandosEstadoClaude", "ComandosEstadoCodex", "ComandosEstadoOpencode",
-    "FilaPython", "FilaGit", "FilaQuotepath", "ExpOpcional", "PanelAccesos"
+    "FilaPython", "FilaGit", "FilaQuotepath", "ExpOpcional", "PanelAccesos",
+    "FilaGithub", "TextoGithub", "TextoAyudaGithub", "FilaCarpeta", "TxtCarpetaProyectos", "BtnCarpetaProyectos"
 )
 $c = @{}
 foreach ($nombre in $controlesEsperados) {
@@ -73,8 +74,8 @@ $estadosApp = [ordered]@{ "claude-code" = $c.EstadoClaude; "codex" = $c.EstadoCo
 $comandosApp = [ordered]@{ "claude-code" = $c.ComandosEstadoClaude; "codex" = $c.ComandosEstadoCodex; "opencode" = $c.ComandosEstadoOpencode }
 # Solo las que tienen un instalador documentado por su fabricante (aplicaciones.ps1).
 $instalables = [ordered]@{ "claude-code" = $c.ChkInstClaude; "codex" = $c.ChkInstCodex }
+# La carpeta de proyectos que se propone: la que ya quedó guardada en este equipo o, si no hay, Documentos\Proyectos IA.
 $proyectosPorOmision = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "Proyectos IA"
-$c.TxtRaices.Text = if (Test-Path -LiteralPath $proyectosPorOmision -PathType Container) { $proyectosPorOmision } else { Split-Path -Parent $kit }
 $textosEstado = @{ pendiente = "Pendiente"; en_curso = "En curso…"; correcto = "Hecho"; omitido = "Ya estaba (omitido)"; fallido = "Falló"; bloqueado = "No se ejecutó: depende de otro paso" }
 
 $script:ejecucion = $null
@@ -214,7 +215,7 @@ function Actualizar-Controles {
     foreach ($casilla in $casillas.Values) { $casilla.IsEnabled = -not $enCurso }
     $c.CmbServicio.IsEnabled = -not $enCurso
     $c.ChkAcepto.IsEnabled = -not $enCurso
-    foreach ($control in @($c.ChkInstClaude, $c.ChkInstCodex, $c.ChkInstVscode, $c.ChkAccesos, $c.TxtRaices, $c.TxtExcluir, $c.ChkPython, $c.ChkGit, $c.ChkQuotepath)) { $control.IsEnabled = -not $enCurso }
+    foreach ($control in @($c.ChkInstClaude, $c.ChkInstCodex, $c.ChkInstVscode, $c.ChkAccesos, $c.TxtRaices, $c.TxtExcluir, $c.ChkPython, $c.ChkGit, $c.ChkQuotepath, $c.TxtCarpetaProyectos, $c.BtnCarpetaProyectos)) { $control.IsEnabled = -not $enCurso }
 }
 
 function Obtener-Servicio {
@@ -236,11 +237,21 @@ function Probar-Marcada {
     return ($Casilla.Visibility -eq "Visible" -and $Casilla.IsChecked -eq $true)
 }
 
+function Obtener-RaicesAccesos {
+    # Los accesos parten de la carpeta de proyectos y suman las otras carpetas que la persona indicó.
+    $partes = @($c.TxtCarpetaProyectos.Text) + @($c.TxtRaices.Text -split ";")
+    # Sin barra final: el motor pasa cada parámetro por línea de órdenes y una barra antes de la comilla de cierre la escaparía.
+    $limpias = @($partes | ForEach-Object { Normalizar-CarpetaProyectos $_ } | Where-Object { $_ })
+    $unicas = [System.Collections.Generic.List[string]]::new()
+    foreach ($ruta in $limpias) { if (-not ($unicas | Where-Object { $_ -ieq $ruta })) { $unicas.Add($ruta) } }
+    return ($unicas -join ";")
+}
+
 function Obtener-SeleccionVentana {
     $pedidos = $c.ChkAccesos.IsChecked -eq $true
     return (Nueva-Seleccion -InstalarGit (Probar-Marcada $c.ChkGit) -FijarQuotepath (Probar-Marcada $c.ChkQuotepath) -InstalarPython (Probar-Marcada $c.ChkPython) `
         -Servicio (Obtener-Servicio) -InstalarApps (Obtener-PorInstalar) -ComandosApps @(foreach ($id in $casillas.Keys) { if ($casillas[$id].IsChecked -eq $true) { $id } }) `
-        -AccesosPedidos $pedidos -RaicesAccesos $(if ($pedidos) { $c.TxtRaices.Text.Trim() } else { "" }) -ExcluirAccesos $c.TxtExcluir.Text.Trim())
+        -AccesosPedidos $pedidos -RaicesAccesos $(if ($pedidos) { Obtener-RaicesAccesos } else { "" }) -ExcluirAccesos $c.TxtExcluir.Text.Trim() -CarpetaProyectos (Normalizar-CarpetaProyectos $c.TxtCarpetaProyectos.Text))
 }
 
 function Actualizar-Pendientes {
@@ -327,6 +338,19 @@ function Mostrar-Diagnostico {
     if ($equipo.gh) { Agregar-Ficha -Texto "GitHub CLI" -Tipo "ok" -Ayuda $equipo.gh }
     if ($equipo.glab) { Agregar-Ficha -Texto "GitLab CLI" -Tipo "ok" -Ayuda $equipo.glab }
     $script:equipo = $equipo
+
+    # Requisitos: el acceso al repositorio del kit en GitHub y la carpeta de proyectos.
+    $acceso = Obtener-AccesoGithubDe $equipo
+    switch ($acceso) {
+        "ok" { Poner-Insignia -Control $c.TextoGithub -Texto "Conectado" -Tipo "ok" -Ayuda "Esta cuenta ve el repositorio del kit en GitHub." }
+        "falta" { Poner-Insignia -Control $c.TextoGithub -Texto "Falta acceso" -Tipo "falta" -Ayuda "GitHub no deja ver el repositorio del kit a esta cuenta. Instalar abre el inicio de sesión; si la cuenta aún no es colaboradora, acepta la invitación del responsable (llega por correo y en github.com/notifications)." }
+        "sin-remoto" { Poner-Insignia -Control $c.TextoGithub -Texto "Sin repositorio" -Tipo "falta" -Ayuda "Esta copia del kit no tiene Git o su remoto, así que no podrá recibir actualizaciones. El kit se obtiene con git clone desde el repositorio privado." }
+        default { Poner-Insignia -Control $c.TextoGithub -Texto "Sin comprobar" -Tipo "aviso" -Ayuda "No se pudo consultar GitHub (sin red o sin respuesta). Pulsa «Volver a revisar» cuando haya conexión." }
+    }
+    if (-not $c.TxtCarpetaProyectos.Text.Trim()) {
+        $guardada = Obtener-CarpetaProyectosDe $equipo
+        $c.TxtCarpetaProyectos.Text = if ($guardada -and $guardada.guardada) { [string]$guardada.guardada } else { $proyectosPorOmision }
+    }
 
     $script:apps = $apps
     $propuesta = Nueva-Propuesta -Equipo $equipo -Apps $apps
@@ -589,7 +613,8 @@ $c.BtnInstalar.Add_Click({
     $confirmado = ($script:pendientes.Count -gt 0) -and ($c.ChkAcepto.IsChecked -eq $true)
     $plan = Nuevo-PlanInstalacion -CarpetaPasos (Join-Path $aqui "pasos") -Aplicaciones $seleccion.comandosApps -Servicio $seleccion.servicio -Confirmado $confirmado -KitRaiz $kit -CarpetaDatos $CarpetaDatos `
         -InstalarAplicaciones $seleccion.instalarApps -RaicesAccesos $seleccion.raicesAccesos -ExcluirAccesos $seleccion.excluirAccesos `
-        -InstalarGit $seleccion.instalarGit -FijarQuotepath $seleccion.fijarQuotepath -InstalarPython $seleccion.instalarPython
+        -InstalarGit $seleccion.instalarGit -FijarQuotepath $seleccion.fijarQuotepath -InstalarPython $seleccion.instalarPython `
+        -CarpetaProyectos $seleccion.carpetaProyectos -ConectarGithub ((Obtener-AccesoGithubDe $script:equipo) -eq "falta")
     $carpeta = Join-Path $CarpetaDatos ("ejecuciones\{0}-instalacion" -f (Get-Date -Format "yyyyMMdd-HHmmss"))
     $c.BtnGuardarResumen.IsEnabled = $false
     $c.TextoResumen.Text = "La instalación está en curso."
@@ -687,6 +712,8 @@ $c.ChkAccesos.Add_Click({
     Actualizar-Pendientes
 })
 $c.TxtRaices.Add_TextChanged({ if ($c.ChkAccesos.IsChecked -eq $true) { Actualizar-Pendientes } })
+$c.TxtCarpetaProyectos.Add_TextChanged({ Actualizar-Pendientes })
+$c.BtnCarpetaProyectos.Add_Click({ $r = Elegir-Carpeta "Carpeta donde viven tus proyectos" $c.TxtCarpetaProyectos.Text; if ($r) { $c.TxtCarpetaProyectos.Text = $r } })
 $c.TxtExcluir.Add_TextChanged({ if ($c.ChkAccesos.IsChecked -eq $true) { Actualizar-Pendientes } })
 $c.CmbServicio.Add_SelectionChanged({ Actualizar-Pendientes })
 

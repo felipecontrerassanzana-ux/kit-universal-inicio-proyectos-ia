@@ -23,6 +23,8 @@ from pathlib import Path
 
 REGISTRO = Path.home() / ".kit-universal" / "proyectos.json"
 MARCAS = Path.home() / ".kit-universal" / "cierres"
+# La carpeta donde la persona tiene sus proyectos: la guarda el instalador del kit (paso 01d), junto a `ruta.txt`.
+CARPETA_PROYECTOS = Path.home() / ".kit-universal" / "carpeta_proyectos.txt"
 LINEA_DE_ESTADO = re.compile(r"^Estado:\s*(EN_EJECUCION|PAUSADO|TERMINADO|POR_CONFIRMAR)\b")
 ENCABEZADO = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 LINEAS_DE_ESTADO = 10
@@ -212,6 +214,45 @@ def informe_ubicacion(carpeta: Path, archivo_registro: Path, registrar: bool, ho
     return lineas
 
 
+def carpeta_guardada(archivo: Path) -> str | None:
+    """La carpeta de proyectos que el instalador dejó guardada, o None si no hay o está vacía."""
+    try:
+        return archivo.read_text(encoding="utf-8-sig").strip().strip('"') or None
+    except (OSError, UnicodeDecodeError):
+        return None
+
+
+def esta_dentro(raiz: Path, carpeta: Path) -> bool:
+    """Si `raiz` está dentro de `carpeta` (en una subcarpeta, a cualquier profundidad). Ignora mayúsculas en Windows."""
+    a = os.path.normcase(str(raiz.resolve()))
+    b = os.path.normcase(str(carpeta.resolve())).rstrip("\\/")
+    return a.startswith(b + os.sep)
+
+
+def informe_carpeta_proyectos(raiz: Path | None, archivo: Path) -> list[str]:
+    """Dice dónde está la carpeta de proyectos del equipo y, si se da el proyecto, si está dentro de ella.
+
+    SIN_CONFIGURAR: el instalador no la guardó. INEXISTENTE: se guardó y ya no existe. GUARDADA: existe (sin proyecto que
+    comparar). DENTRO / FUERA: el proyecto está o no dentro de ella. Solo lee; no es un error que un proyecto esté fuera.
+    """
+    guardada = carpeta_guardada(archivo)
+    if not guardada:
+        return ["CARPETA_DE_PROYECTOS: SIN_CONFIGURAR",
+                "nota: el instalador del kit no ha guardado la carpeta de proyectos de este equipo; se guarda al abrirlo y pulsar Instalar "
+                "(campo «Carpeta de proyectos», en Inicio)"]
+    carpeta = Path(guardada)
+    if not carpeta.is_dir():
+        return ["CARPETA_DE_PROYECTOS: INEXISTENTE", f"carpeta: {guardada}",
+                "nota: la carpeta de proyectos guardada ya no existe (¿se movió o se borró?); se corrige en el instalador, campo «Carpeta de proyectos» de Inicio"]
+    if raiz is None:
+        return ["CARPETA_DE_PROYECTOS: GUARDADA", f"carpeta: {guardada}"]
+    if esta_dentro(raiz, carpeta):
+        return ["CARPETA_DE_PROYECTOS: DENTRO", f"carpeta: {guardada}"]
+    return ["CARPETA_DE_PROYECTOS: FUERA", f"carpeta: {guardada}",
+            f"nota: este proyecto está en {raiz}, fuera de la carpeta de proyectos del equipo; no es un error, pero los accesos del escritorio "
+            "y las propuestas del kit parten de esa carpeta"]
+
+
 # ---------------------------------------------------------------- lectura de la memoria y las reglas
 
 def leer(ruta: Path) -> str:
@@ -360,13 +401,16 @@ def retirar_marca(raiz: Path, carpeta: Path) -> bool:
 
 # ---------------------------------------------------------------- retomar
 
-def informe_retomar(carpeta: Path, archivo_registro: Path, hoy: date, marcas: Path = MARCAS) -> list[str]:
+def informe_retomar(carpeta: Path, archivo_registro: Path, hoy: date, marcas: Path = MARCAS, archivo_carpeta: Path | None = None) -> list[str]:
     raiz, _ = raiz_del_proyecto(carpeta)
     salida = ["# Lectura mecánica para retomar", "", "Generada por código y en solo lectura. No comprende el contenido: la IA lee y decide.", ""]
     try:
         ubicacion = informe_ubicacion(carpeta, archivo_registro, False, hoy)
     except ErrorDeUso as error:
         ubicacion = ["UBICACION: ERROR", f"nota: {error}"]
+    # Sin archivo (las pruebas, que no deben leer el del equipo) no se informa de la carpeta de proyectos.
+    if archivo_carpeta is not None:
+        ubicacion += informe_carpeta_proyectos(raiz, archivo_carpeta)
     salida += ["## Ubicación", ""] + [f"- {l}" for l in ubicacion] + [""]
 
     marca = leer_marca(raiz, marcas)

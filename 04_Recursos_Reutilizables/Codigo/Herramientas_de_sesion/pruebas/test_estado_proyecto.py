@@ -466,5 +466,90 @@ class PruebasLineaNoEstandar(Base):
         self.assertIn("menciona una PAUSA vigente", informe)
 
 
+class PruebasCarpetaDeProyectos(Base):
+    """La carpeta de proyectos que guarda el instalador y la comparación con la del proyecto (RK-134)."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.archivo = self.base / "home" / "carpeta_proyectos.txt"
+        self.archivo.parent.mkdir(parents=True, exist_ok=True)
+
+    def guardar(self, texto: str, bom: bool = False) -> None:
+        self.archivo.write_bytes((b"\xef\xbb\xbf" if bom else b"") + texto.encode("utf-8"))
+
+    def primera(self, raiz: Path | None) -> str:
+        return ep.informe_carpeta_proyectos(raiz, self.archivo)[0]
+
+    def test_sin_archivo_esta_sin_configurar_y_dice_como_se_guarda(self) -> None:
+        lineas = ep.informe_carpeta_proyectos(self.proyecto, self.archivo)
+        self.assertEqual(lineas[0], "CARPETA_DE_PROYECTOS: SIN_CONFIGURAR")
+        self.assertIn("instalador", lineas[1])
+
+    def test_un_archivo_vacio_cuenta_como_sin_configurar(self) -> None:
+        self.guardar("  \n")
+        self.assertEqual(self.primera(self.proyecto), "CARPETA_DE_PROYECTOS: SIN_CONFIGURAR")
+
+    def test_la_carpeta_guardada_que_ya_no_existe_es_inexistente(self) -> None:
+        self.guardar(str(self.base / "se-borro") + "\n")
+        lineas = ep.informe_carpeta_proyectos(self.proyecto, self.archivo)
+        self.assertEqual(lineas[0], "CARPETA_DE_PROYECTOS: INEXISTENTE")
+        self.assertIn(str(self.base / "se-borro"), lineas[1])
+
+    def test_un_proyecto_dentro_de_la_carpeta_aunque_este_en_una_subcarpeta(self) -> None:
+        self.guardar(str(self.base / "A") + "\n")
+        self.assertEqual(self.primera(self.proyecto), "CARPETA_DE_PROYECTOS: DENTRO")
+        hondo = self.proyecto / "docs" / "x"
+        hondo.mkdir(parents=True)
+        self.assertEqual(self.primera(hondo), "CARPETA_DE_PROYECTOS: DENTRO")
+
+    def test_un_proyecto_fuera_de_la_carpeta_se_avisa_sin_ser_un_error(self) -> None:
+        otra = self.base / "B"
+        otra.mkdir()
+        self.guardar(str(otra) + "\n")
+        lineas = ep.informe_carpeta_proyectos(self.proyecto, self.archivo)
+        self.assertEqual(lineas[0], "CARPETA_DE_PROYECTOS: FUERA")
+        self.assertIn("no es un error", "\n".join(lineas))
+
+    def test_la_carpeta_misma_y_una_vecina_de_nombre_parecido_no_cuentan_como_dentro(self) -> None:
+        self.guardar(str(self.proyecto) + "\n")
+        self.assertEqual(self.primera(self.proyecto), "CARPETA_DE_PROYECTOS: FUERA")
+        vecina = self.base / "A" / "Mi proyecto 2"
+        vecina.mkdir()
+        self.assertEqual(self.primera(vecina), "CARPETA_DE_PROYECTOS: FUERA")
+
+    def test_sin_proyecto_dice_cual_es_la_carpeta_guardada(self) -> None:
+        self.guardar(str(self.base / "A") + "\n")
+        self.assertEqual(ep.informe_carpeta_proyectos(None, self.archivo), ["CARPETA_DE_PROYECTOS: GUARDADA", f"carpeta: {self.base / 'A'}"])
+
+    @unittest.skipUnless(os.name == "nt", "las mayúsculas solo se ignoran en Windows")
+    def test_ignora_las_mayusculas_en_windows(self) -> None:
+        self.guardar(str(self.base / "A").upper() + "\n")
+        self.assertEqual(self.primera(self.proyecto), "CARPETA_DE_PROYECTOS: DENTRO")
+
+    def test_lee_rutas_con_tildes_y_espacios_y_un_bom(self) -> None:
+        carpeta = self.base / "Mis proyectos ñandú"
+        (carpeta / "p").mkdir(parents=True)
+        self.guardar(str(carpeta) + "\n", bom=True)
+        self.assertEqual(self.primera(carpeta / "p"), "CARPETA_DE_PROYECTOS: DENTRO")
+
+    def test_retomar_la_trae_en_la_ubicacion_solo_si_se_le_da_el_archivo(self) -> None:
+        self.proyecto_con_git()
+        self.guardar(str(self.base / "A") + "\n")
+        sin = "\n".join(ep.informe_retomar(self.proyecto, self.registro, HOY))
+        self.assertNotIn("CARPETA_DE_PROYECTOS", sin)
+        con = ep.informe_retomar(self.proyecto, self.registro, HOY, archivo_carpeta=self.archivo)
+        ubicacion = "\n".join(con).split("## Ubicación")[1].split("## ")[0]
+        self.assertIn("- CARPETA_DE_PROYECTOS: DENTRO", ubicacion)
+
+    def test_la_orden_carpeta_de_sesion_py_con_y_sin_proyecto(self) -> None:
+        self.guardar(str(self.base / "A") + "\n")
+        for proyecto, esperado in ((self.proyecto, "DENTRO"), (self.base / "no-existe", "GUARDADA")):
+            salida = io.StringIO()
+            with redirect_stdout(salida):
+                codigo = sesion.main(["carpeta", "--proyecto", str(proyecto), "--carpeta-proyectos", str(self.archivo)])
+            self.assertEqual(codigo, 0)
+            self.assertTrue(salida.getvalue().startswith(f"CARPETA_DE_PROYECTOS: {esperado}"), salida.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()

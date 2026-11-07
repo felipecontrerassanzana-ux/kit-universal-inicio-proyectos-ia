@@ -5,6 +5,7 @@ Uso:
     python sesion.py bitacora "Lo que se hizo en la sesión." [--proyecto RUTA] [--simular]
     python sesion.py ubicacion [--proyecto RUTA] [--registrar]
     python sesion.py retomar   [--proyecto RUTA]
+    python sesion.py carpeta   [--proyecto RUTA]
     python sesion.py preparar-cierre [--proyecto RUTA] [--sin-cambios]
     python sesion.py cierre    [--proyecto RUTA] [--iniciar] [--sin-cambios] [--consumo]
     python sesion.py estado NUEVO.md [--titulo "frase"] [--historia RUTA] [--proyecto RUTA] [--simular] [--forzar]
@@ -16,6 +17,9 @@ ubicacion  dice si el proyecto cambió de lugar desde la última vez que este eq
            ubicación actual en ~/.kit-universal/proyectos.json. Ver estado_proyecto.py.
 retomar    lectura mecánica para abrir una sesión, en solo lectura: ubicación, línea de
            estado, estado vigente, Git y tamaños de los documentos.
+carpeta    dice dónde está la carpeta de proyectos del equipo, que el instalador guarda en
+           ~/.kit-universal/carpeta_proyectos.txt (SIN_CONFIGURAR, INEXISTENTE, GUARDADA) y,
+           si el proyecto existe, si está dentro (DENTRO o FUERA). `retomar` trae lo mismo.
 preparar-cierre  el comienzo mecánico de un cierre en una sola llamada (RK-120): pone la marca de cierre
            en curso (salvo con --sin-cambios) y muestra `git status -sb` y `git diff --stat`, en solo lectura.
 cierre     verifica el cierre: estado vigente con la fecha de hoy, línea de bitácora de hoy,
@@ -199,6 +203,8 @@ def main(argumentos: list[str] | None = None) -> int:
         o.add_argument("--proyecto", type=Path, default=Path.cwd(), help="carpeta del proyecto")
         o.add_argument("--registro", type=Path, default=estado_proyecto.REGISTRO, help="archivo del registro de ubicaciones del equipo")
         o.add_argument("--marcas", type=Path, default=estado_proyecto.MARCAS, help="carpeta de las marcas de cierre en curso del equipo")
+        o.add_argument("--carpeta-proyectos", type=Path, default=estado_proyecto.CARPETA_PROYECTOS,
+                       help="archivo donde el instalador guarda la carpeta de proyectos del equipo")
         if nombre == "preparar-cierre":
             o.add_argument("--sin-cambios", action="store_true", help="la sesión no tuvo cambios materiales: no se pone la marca")
         if nombre == "cierre":
@@ -208,6 +214,10 @@ def main(argumentos: list[str] | None = None) -> int:
                            help="la sesión no tuvo cambios materiales: no exige que el estado vigente lleve la fecha de hoy")
         if nombre == "ubicacion":
             o.add_argument("--registrar", action="store_true", help="guardar la ubicación actual en el registro del equipo")
+    p = sub.add_parser("carpeta", help="dice dónde está la carpeta de proyectos del equipo y si el proyecto está dentro")
+    p.add_argument("--proyecto", type=Path, default=Path.cwd(), help="carpeta del proyecto, si se quiere saber si está dentro")
+    p.add_argument("--carpeta-proyectos", type=Path, default=estado_proyecto.CARPETA_PROYECTOS,
+                   help="archivo donde el instalador guarda la carpeta de proyectos del equipo")
     e = sub.add_parser("estado", help="reemplaza el estado vigente de la memoria y pasa el anterior a su historia")
     e.add_argument("nuevo", type=Path, help="archivo con el estado vigente nuevo, encabezado incluido")
     e.add_argument("--titulo", help="título de la entrada de historia (por defecto, «Estado vigente anterior (fecha)»)")
@@ -225,6 +235,11 @@ def main(argumentos: list[str] | None = None) -> int:
     c.add_argument("--kit", type=Path, default=cobertura.KIT, help="carpeta del kit")
     args = analizador.parse_args(argumentos)
     raiz = args.proyecto.resolve()
+    if args.orden == "carpeta":
+        # Sin un proyecto existente (kit-iniciar corre antes de que exista su carpeta) solo dice cuál es la carpeta guardada.
+        proyecto = estado_proyecto.raiz_del_proyecto(raiz)[0] if raiz.is_dir() else None
+        print("\n".join(estado_proyecto.informe_carpeta_proyectos(proyecto, args.carpeta_proyectos)))
+        return 0
     if args.orden == "cobertura":
         try:
             if not raiz.is_dir():
@@ -266,7 +281,7 @@ def main(argumentos: list[str] | None = None) -> int:
             if args.orden == "ubicacion":
                 lineas = estado_proyecto.informe_ubicacion(raiz, args.registro, args.registrar, hoy)
             elif args.orden == "retomar":
-                lineas = estado_proyecto.informe_retomar(raiz, args.registro, hoy, args.marcas)
+                lineas = estado_proyecto.informe_retomar(raiz, args.registro, hoy, args.marcas, args.carpeta_proyectos)
                 lineas += ["", "## Versión del kit y sus actualizaciones", "", *estado_kit.informe()]
             elif args.orden == "preparar-cierre":
                 lineas = preparar_cierre(raiz, args.marcas, datetime.now(), args.sin_cambios)

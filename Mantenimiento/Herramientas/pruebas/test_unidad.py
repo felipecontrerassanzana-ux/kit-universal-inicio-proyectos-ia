@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import io
 import json
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -248,6 +250,86 @@ class PruebasOrdenes(Base):
         codigo, texto = self.correr("ids")
         self.assertEqual(codigo, 0)
         self.assertIn("MK-4", texto)
+
+
+@unittest.skipUnless(shutil.which("git"), "requiere Git")
+class PruebasEtiquetar(Base):
+    """`etiquetar` (RK-133, DK-051): la etiqueta de la versión publicada, solo sobre main limpio e igual al remoto."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.remoto = self.raiz.parent / (self.raiz.name + "-remoto.git")
+        subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(self.remoto)], check=True, capture_output=True)
+        subprocess.run(["git", "init", "-q", "-b", "main", str(self.raiz)], check=True, capture_output=True)
+        # `etiquetar` crea una etiqueta anotada y Git pide una identidad; el equipo de pruebas puede no tener una global.
+        self.git("config", "user.name", "t")
+        self.git("config", "user.email", "t@t")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "uno")
+        self.git("remote", "add", "origin", str(self.remoto))
+        self.git("push", "-q", "origin", "main")
+
+    def tearDown(self) -> None:
+        super().tearDown()
+        shutil.rmtree(self.remoto, ignore_errors=True)
+
+    def git(self, *args: str) -> str:
+        r = subprocess.run(["git", "-C", str(self.raiz), "-c", "user.name=t", "-c", "user.email=t@t", *args], check=True, capture_output=True)
+        return r.stdout.decode("utf-8").strip()
+
+    def correr(self, *argumentos: str) -> tuple[int, str]:
+        salida, error = io.StringIO(), io.StringIO()
+        with redirect_stdout(salida), redirect_stderr(error):
+            codigo = un.main(["--raiz", str(self.raiz), "etiquetar", *argumentos])
+        return codigo, salida.getvalue() + error.getvalue()
+
+    def test_crea_la_etiqueta_anotada_de_la_version_y_dice_que_falta_subirla(self) -> None:
+        codigo, texto = self.correr()
+        self.assertEqual(codigo, 0, texto)
+        self.assertIn("Puesta la etiqueta v1.0.0", texto)
+        self.assertIn("git push origin v1.0.0", texto)
+        self.assertEqual(self.git("tag", "--list"), "v1.0.0")
+        self.assertEqual(self.git("cat-file", "-t", "v1.0.0"), "tag")
+        self.assertEqual(subprocess.run(["git", "-C", str(self.remoto), "tag", "--list"], capture_output=True).stdout.strip(), b"")
+
+    def test_con_empujar_la_sube_al_remoto(self) -> None:
+        codigo, texto = self.correr("--empujar")
+        self.assertEqual(codigo, 0, texto)
+        self.assertEqual(subprocess.run(["git", "-C", str(self.remoto), "tag", "--list"], capture_output=True).stdout.strip(), b"v1.0.0")
+
+    def test_simular_no_crea_nada(self) -> None:
+        codigo, texto = self.correr("--simular")
+        self.assertEqual(codigo, 0, texto)
+        self.assertIn("Se pondría la etiqueta v1.0.0", texto)
+        self.assertEqual(self.git("tag", "--list"), "")
+
+    def test_no_repite_una_etiqueta_que_ya_existe(self) -> None:
+        self.assertEqual(self.correr()[0], 0)
+        codigo, texto = self.correr()
+        self.assertEqual(codigo, 2)
+        self.assertIn("ya existe", texto)
+
+    def test_exige_que_la_version_este_publicada_en_el_changelog(self) -> None:
+        (self.raiz / "README.md").write_text(ARCHIVOS["README.md"].replace("1.0.0", "1.1.0", 1), encoding="utf-8")
+        self.git("commit", "-q", "-am", "dos")
+        self.git("push", "-q", "origin", "main")
+        codigo, texto = self.correr()
+        self.assertEqual(codigo, 2)
+        self.assertIn("publica antes la versión", texto)
+
+    def test_solo_en_main_limpio_y_al_dia_con_el_remoto(self) -> None:
+        (self.raiz / "suelto.txt").write_text("x", encoding="utf-8")
+        codigo, texto = self.correr()
+        self.assertEqual((codigo, "cambios sin guardar" in texto), (2, True))
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "local")  # main por delante del remoto
+        codigo, texto = self.correr()
+        self.assertEqual((codigo, "origin/main" in texto), (2, True))
+        self.git("push", "-q", "origin", "main")
+        self.git("checkout", "-q", "-b", "trabajo")
+        codigo, texto = self.correr()
+        self.assertEqual((codigo, "rama principal" in texto), (2, True))
+        self.assertEqual(self.git("tag", "--list"), "")
 
 
 if __name__ == "__main__":

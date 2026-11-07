@@ -43,6 +43,16 @@
       <Setter Property="BorderBrush" Value="{StaticResource Acento}"/>
       <Setter Property="Foreground" Value="White"/>
     </Style>
+    <Style x:Key="BotonCuadricula" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Margin" Value="0,0,8,8"/>
+      <Setter Property="ContentTemplate">
+        <Setter.Value>
+          <DataTemplate>
+            <TextBlock Text="{Binding}" TextWrapping="Wrap" TextAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+          </DataTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
     <Style TargetType="TextBox">
       <Setter Property="Background" Value="{StaticResource Superficie}"/>
       <Setter Property="Foreground" Value="{StaticResource Texto}"/>
@@ -172,6 +182,24 @@
                 <TextBlock x:Name="TextoAvisos" Foreground="#E5C07B" Margin="22,4,0,0" LineHeight="19"/>
               </Expander>
 
+              <TextBlock Style="{StaticResource Seccion}" Text="REQUISITOS" Margin="0,18,0,8"/>
+              <Border x:Name="FilaGithub" Style="{StaticResource Fila}">
+                <DockPanel LastChildFill="False">
+                  <TextBlock x:Name="TextoAyudaGithub" DockPanel.Dock="Right" Style="{StaticResource Ayuda}" ToolTip="El kit se obtiene de un repositorio privado en GitHub y se actualiza desde ahí: sin una cuenta con acceso no hay actualizaciones. Si falta, Instalar abre una ventana o el navegador para iniciar sesión y comprueba que la cuenta ve el repositorio. Si la cuenta aún no es colaboradora, hay que aceptar la invitación del responsable (llega por correo y en github.com/notifications)."/>
+                  <TextBlock Style="{StaticResource Nombre}" Text="Acceso a GitHub" Width="150"/>
+                  <TextBlock x:Name="TextoGithub" Style="{StaticResource Insignia}"/>
+                  <TextBlock Foreground="{StaticResource TextoSuave}" FontSize="12" VerticalAlignment="Center" TextWrapping="NoWrap" Text="requisito del kit"/>
+                </DockPanel>
+              </Border>
+              <Border x:Name="FilaCarpeta" Style="{StaticResource Fila}">
+                <DockPanel LastChildFill="True">
+                  <TextBlock DockPanel.Dock="Right" Style="{StaticResource Ayuda}" ToolTip="La carpeta donde viven tus proyectos, una subcarpeta por proyecto. El instalador la crea si no existe y la guarda en tu carpeta personal (.kit-universal\carpeta_proyectos.txt); los comandos del kit la leen: /kit-iniciar propone crear cada proyecto nuevo dentro de ella, y los accesos del escritorio parten de ella. Es obligatoria: sin una carpeta de proyectos no se instala. Se puede cambiar después volviendo a abrir el instalador."/>
+                  <Button x:Name="BtnCarpetaProyectos" DockPanel.Dock="Right" Margin="8,0,0,0" Content="Examinar…"/>
+                  <TextBlock DockPanel.Dock="Left" Style="{StaticResource Nombre}" Text="Carpeta de proyectos" Width="150"/>
+                  <TextBox x:Name="TxtCarpetaProyectos" IsReadOnly="False" TextWrapping="NoWrap" VerticalScrollBarVisibility="Disabled" VerticalContentAlignment="Center"/>
+                </DockPanel>
+              </Border>
+
               <StackPanel Orientation="Horizontal" Margin="0,18,0,8">
                 <TextBlock Style="{StaticResource Seccion}" Text="APLICACIÓN DE IA · ELIGE AL MENOS UNA"/>
                 <TextBlock Style="{StaticResource Ayuda}" ToolTip="Es con quien trabajas cada proyecto. Basta una, y cada una pide su propia cuenta, que configuras tú dentro de la aplicación.&#10;&#10;«Comandos» pone en esa aplicación los comandos del kit: /kit-iniciar, /kit-retomar y los demás. Viene marcado donde faltan o están atrasados, y desmarcado donde ya están al día."/>
@@ -246,29 +274,29 @@
 
               <Expander x:Name="ExpOpcional" Margin="0,12,0,0">
                 <Expander.Header>
-                  <TextBlock Style="{StaticResource Seccion}" Text="OPCIONAL · servicio remoto y accesos del escritorio"/>
+                  <TextBlock Style="{StaticResource Seccion}" Text="OPCIONAL"/>
                 </Expander.Header>
                 <StackPanel Margin="0,8,0,0">
                   <Border Style="{StaticResource Fila}">
                     <DockPanel>
-                      <TextBlock DockPanel.Dock="Right" Style="{StaticResource Ayuda}" ToolTip="Solo si respaldas tus proyectos en GitHub o GitLab. Se instala su herramienta (gh o glab) con winget; la sesión la inicias tú, en el navegador."/>
+                      <TextBlock DockPanel.Dock="Right" Style="{StaticResource Ayuda}" ToolTip="Solo si respaldas tus propios proyectos en GitHub o GitLab (el acceso al repositorio del kit va aparte, en Requisitos). Se instala su herramienta (gh o glab) con winget; la sesión la inicias tú, en el navegador."/>
                       <ComboBox x:Name="CmbServicio" DockPanel.Dock="Right" Width="160" SelectedIndex="0">
                         <ComboBoxItem Content="Ninguno" Tag="ninguno"/>
                         <ComboBoxItem Content="GitHub" Tag="github"/>
                         <ComboBoxItem Content="GitLab" Tag="gitlab"/>
                       </ComboBox>
-                      <TextBlock Style="{StaticResource Nombre}" Text="Servicio remoto"/>
+                      <TextBlock Style="{StaticResource Nombre}" Text="Respaldar tus propios proyectos en GitHub o GitLab"/>
                     </DockPanel>
                   </Border>
                   <Border Style="{StaticResource Fila}">
                     <StackPanel>
                       <DockPanel>
-                        <TextBlock DockPanel.Dock="Right" Style="{StaticResource Ayuda}" ToolTip="Crea en el escritorio la carpeta «Proyectos IA», con un acceso de VS Code por proyecto, y los archivos «Actualizar accesos.cmd» y «Horas por proyecto.cmd» si todavía no están. No toca tus proyectos."/>
+                        <TextBlock DockPanel.Dock="Right" Style="{StaticResource Ayuda}" ToolTip="Crea en el escritorio la carpeta «Proyectos IA», con un acceso de VS Code por proyecto de tu carpeta de proyectos (y de las otras carpetas que indiques), y los archivos «Actualizar accesos.cmd» y «Horas por proyecto.cmd» si todavía no están. No toca tus proyectos."/>
                         <CheckBox x:Name="ChkAccesos" DockPanel.Dock="Right" Content="Crear" Margin="16,0,0,0" VerticalAlignment="Center"/>
                         <TextBlock Style="{StaticResource Nombre}" Text="Accesos de los proyectos en el escritorio"/>
                       </DockPanel>
                       <StackPanel x:Name="PanelAccesos" Margin="0,8,0,0" Visibility="Collapsed">
-                        <TextBlock Foreground="{StaticResource TextoSuave}" FontSize="12" Text="Carpetas que contienen los proyectos, separadas por punto y coma"/>
+                        <TextBlock Foreground="{StaticResource TextoSuave}" FontSize="12" Text="Otras carpetas con proyectos, además de la carpeta de proyectos (opcional), separadas por punto y coma"/>
                         <TextBox x:Name="TxtRaices" IsReadOnly="False" TextWrapping="NoWrap" Margin="0,2,0,6"/>
                         <TextBlock Foreground="{StaticResource TextoSuave}" FontSize="12" Text="Carpetas que no son proyectos, separadas por coma (admite *)"/>
                         <TextBox x:Name="TxtExcluir" IsReadOnly="False" TextWrapping="NoWrap" Margin="0,2,0,0"/>
@@ -348,23 +376,19 @@
         <DockPanel Margin="12">
           <StackPanel DockPanel.Dock="Top">
             <TextBlock x:Name="TextoAvisoMant" Foreground="{StaticResource TextoSuave}" Margin="0,0,0,8" Text="Las acciones sobre comandos se aplican a las aplicaciones instaladas en el equipo y a las que ya tienen comandos del kit."/>
-            <WrapPanel Margin="0,0,0,6">
-              <Button x:Name="BtnVersiones" Content="Ver versiones"/>
-              <Button x:Name="BtnReinstalar" Content="Reinstalar los comandos"/>
-              <Button x:Name="BtnRetirar" Content="Retirar obsoletos"/>
-              <Button x:Name="BtnDesinstalar" Content="Desinstalar los comandos"/>
-            </WrapPanel>
-            <WrapPanel Margin="0,0,0,6">
-              <Button x:Name="BtnVerCambios" Content="Ver cambios del kit"/>
-              <Button x:Name="BtnActualizarKit" Content="Actualizar el kit"/>
-              <Button x:Name="BtnConectarGithub" Content="Conectar con GitHub"/>
-              <Button x:Name="BtnExportar" Content="Exportar diagnóstico"/>
-            </WrapPanel>
-            <WrapPanel Margin="0,0,0,8">
-              <Button x:Name="BtnCarpetaKit" Content="Abrir la carpeta del kit"/>
-              <Button x:Name="BtnCarpetaComandos" Content="Abrir la carpeta de comandos"/>
-              <Button x:Name="BtnCarpetaRegistros" Content="Abrir la carpeta de registros"/>
-            </WrapPanel>
+            <UniformGrid Columns="4" Margin="0,0,0,2">
+              <Button x:Name="BtnVersiones" Style="{StaticResource BotonCuadricula}" Content="Ver versiones"/>
+              <Button x:Name="BtnReinstalar" Style="{StaticResource BotonCuadricula}" Content="Reinstalar los comandos"/>
+              <Button x:Name="BtnRetirar" Style="{StaticResource BotonCuadricula}" Content="Retirar obsoletos"/>
+              <Button x:Name="BtnDesinstalar" Style="{StaticResource BotonCuadricula}" Content="Desinstalar los comandos"/>
+              <Button x:Name="BtnVerCambios" Style="{StaticResource BotonCuadricula}" Content="Ver cambios del kit"/>
+              <Button x:Name="BtnActualizarKit" Style="{StaticResource BotonCuadricula}" Content="Actualizar el kit"/>
+              <Button x:Name="BtnConectarGithub" Style="{StaticResource BotonCuadricula}" Content="Conectar con GitHub"/>
+              <Button x:Name="BtnExportar" Style="{StaticResource BotonCuadricula}" Content="Exportar diagnóstico"/>
+              <Button x:Name="BtnCarpetaKit" Style="{StaticResource BotonCuadricula}" Content="Abrir la carpeta del kit"/>
+              <Button x:Name="BtnCarpetaComandos" Style="{StaticResource BotonCuadricula}" Content="Abrir la carpeta de comandos"/>
+              <Button x:Name="BtnCarpetaRegistros" Style="{StaticResource BotonCuadricula}" Content="Abrir la carpeta de registros"/>
+            </UniformGrid>
             <TextBlock FontWeight="SemiBold" Text="Instalado por este instalador"/>
             <TextBox x:Name="TextoRegistro" Height="90" Margin="0,4,0,8" FontFamily="Consolas" FontSize="12"/>
             <TextBlock FontWeight="SemiBold" Text="Resultado"/>
