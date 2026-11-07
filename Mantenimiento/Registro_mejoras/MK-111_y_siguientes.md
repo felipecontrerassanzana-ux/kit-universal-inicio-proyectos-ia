@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-218 — README, manual y arquitectura al día con las versiones 3.19 a 3.21 · 2026-11-07
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Tras varias versiones seguidas, los tres documentos que lee una persona tenían la versión al día pero no las novedades: el acceso a GitHub y la carpeta de proyectos como requisitos del instalador, «Actualizar el kit» y «Mover carpeta», la regla de pruebas ligadas al código, el gancho de Codex y las pruebas ya hechas en Codex. Además decían que Codex no se había probado y que el flujo corría en Windows y Linux. | Al cerrar una unidad que cambie algo que ve una persona, se revisa el README y se ajusta en la misma pasada (AGENTS.md del mantenimiento); el manual y la arquitectura se releen al publicar una versión que toca el núcleo. | Búsqueda de las novedades en los tres documentos: ninguno mencionaba la regla de pruebas ligadas al código, el botón «Conectar con GitHub», «Actualizar el kit» ni «Mover carpeta» del instalador (el manual sí cubría mover proyectos con la herramienta). La revisión fue de cobertura, no una lectura de corrido por alguien ajeno al kit. | README: requisitos de GitHub y carpeta de proyectos, qué más hace el instalador, el gancho de Codex y lo probado en Codex y en dos equipos. Manual: fila de Codex y del acceso a GitHub, la carpeta de proyectos, actualizar el kit, pruebas ligadas al código, mover carpeta desde el instalador y el aviso de conversación larga. Arquitectura: requisitos y etiquetas del instalador, estado del kit en la retoma, costo medido de delegar, sección 5.8 de pruebas ligadas al código, gancho de Codex y flujo solo en Windows por alcance. | README.md, MANUAL_USUARIO.md, ARQUITECTURA_DEL_KIT.md |
+
+Sin cambio de versión: no cambia ninguna regla. Pendiente la lectura de corrido por una persona ajena al kit (RK-33 y RK-28).
+
 ## MK-217 — Tabla de mecanismos de delegación en MODELOS.md y lectura de skills y flujos de trabajo · 2026-11-07 · RK-145
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
