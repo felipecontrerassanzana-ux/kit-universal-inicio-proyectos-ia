@@ -8,7 +8,7 @@ El kit propone una salida sencilla: que el proyecto viva en una carpeta de tu co
 
 Para que eso funcione, el kit reúne los métodos y las plantillas que indican qué escribir y cómo, unos comandos que guían a tu aplicación de IA paso a paso y, en Windows, un instalador que deja el equipo listo.
 
-**Versión metodológica: 3.19.1 · 2026-11-06 · Repositorio privado, de uso no comercial ([licencia](LICENSE)).**
+**Versión metodológica: 3.20.0 · 2026-11-07 · Repositorio privado, de uso no comercial ([licencia](LICENSE)).**
 
 [Cómo funciona](#cómo-funciona) · [Qué cambia](#qué-cambia-en-tu-forma-de-trabajar) · [Para quién es](#para-quién-es-y-qué-necesitas) · [Cómo empezar](#cómo-empezar) · [Los comandos](#los-comandos) · [Cómo se opera](#cómo-se-opera) · [Qué incluye](#qué-incluye) · [Estado y límites](#estado-y-límites) · [Manual de usuario](MANUAL_USUARIO.md) · [Arquitectura](ARQUITECTURA_DEL_KIT.md)
 
@@ -197,7 +197,7 @@ Ejemplos de selección:
 
 ## Estado y límites
 
-- **Versión 3.19.1, del 2026-11-06.** El [CHANGELOG](CHANGELOG.md) cuenta qué cambió en cada versión.
+- **Versión 3.20.0, del 2026-11-07.** El [CHANGELOG](CHANGELOG.md) cuenta qué cambió en cada versión.
 - **Qué está probado.** Recibir, adoptar, revisar, retomar y cerrar sesiones con los comandos se observó en casos reales, casi todos en Claude Code; en OpenCode, solo la adopción. `/kit-redactar` se usó en este README y en el manual. El instalador se probó en un equipo.
 - **Qué se probó sobre copias.** Retomar, cerrar, adoptar, iniciar, pausar y reactivar se ejecutaron en sesiones de Claude Code sin intervención, sobre copias de seis proyectos y uno de ensayo. En cada retoma se comprobó por código que la IA leyó todo lo exigido, y con preguntas de control que lo entendió. Esto no reemplaza el uso real. `/kit-iniciar`, `/kit-pausar` y `/kit-reactivar` todavía no se usan en un proyecto real, y `/kit-informe` se ejecutó solo sobre copias, sin un uso real todavía. Faltan además el traspaso de un proyecto copiado entre carpetas o hacia otra aplicación y el uso de los comandos en ChatGPT Codex. Las revisiones de documentos, enlaces y sintaxis no equivalen a probar la metodología con otras personas, aplicaciones o entornos.
 - **Licencia de uso no comercial.** Puedes usar, copiar, adaptar y compartir el kit con atribución, sin venderlo ni cobrar por él. El detalle está en [LICENSE](LICENSE).

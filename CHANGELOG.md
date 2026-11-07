@@ -8,8 +8,13 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+## [3.20.0] - 2026-11-07
+
+Por qué MENOR: MK-208 cambia una regla del núcleo (el tope del estado vigente sube de 8 a 10 KB, DK-052) y salen con ella las unidades sin publicar de comandos, herramientas e instalador: el acceso a GitHub como requisito y el estado del kit frente a GitHub (MK-205), la carpeta de proyectos y las etiquetas de versión (MK-207, DK-051).
+
 ### Agregado
 
+- Borrador de la optimización de los tiempos del flujo de comprobación, con la medición por paso y por suite y siete fórmulas (RK-143) ([MK-209](Mantenimiento/REGISTRO_MEJORAS_KIT.md)) ([MK-209](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Etiquetas de versión `vX.Y.Z`: `unidad.py etiquetar` las pone tras integrar la publicación, y «Actualizar el kit» y el aviso de la retoma comparan contra la última etiqueta y no contra la punta de `main`. ([MK-207](Mantenimiento/REGISTRO_MEJORAS_KIT.md)) ([MK-207](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - El estado del kit frente a GitHub y a los comandos instalados, en `/kit-retomar` y al abrir el instalador, y el paso «Acceso a GitHub» como requisito de la instalación (MK-205, DK-050) ([MK-205](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
@@ -22,6 +27,14 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 ### Corregido
 
 - `Obtener-EstadoGitKit` fallaba con Windows PowerShell 5.1 si `origin/HEAD` no estaba definido (MK-205) ([MK-205](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Para adoptarla
+
+Los proyectos que ya siguen el kit no necesitan cambiar nada. Para recibir los comandos modificados, ejecuta de nuevo el instalador del kit (pestaña Mantenimiento, «Reinstalar los comandos») o `instalar.py`.
+
+### Comprobación
+
+comprobar_kit.py en verde, 183 y 77 pruebas de Python en verde en las herramientas de sesión y el verificador, flujo de GitHub en verde en Windows y Ubuntu, comandos reinstalados con instalar.py; la ventana del instalador se vio renderizada en 1000 y 760 px, sin verla en uso.
 
 ## [3.19.1] - 2026-11-06
 
