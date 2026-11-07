@@ -15,6 +15,7 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
+- 2026-11-07 · Sesión ae: cierre de la ad confirmado y RK-144 paso 3 publicado en la 3.21.0
 - 2026-11-07 · puntos 1 y 2 de la retoma: solicitud 257 integrada y C-52 (adoptar compacto e iniciar)
 - 2026-11-07 · RK-144 en PowerShell 5.1, capa por referencias descartada y tiempos del flujo medidos (sesión ac)
 - 2026-11-07 · Prueba de la selección de pruebas en ia-local-piloto (RK-144 paso 2, C-50)
