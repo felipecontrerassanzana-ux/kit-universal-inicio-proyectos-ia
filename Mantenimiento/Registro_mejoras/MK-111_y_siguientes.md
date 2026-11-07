@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-203 — Caso C-49: kit-adoptar en un chat antiguo de Codex; el gancho no llega al reabrir, la carpeta ya no existe y la IA se autodescribe de menos · 2026-11-06 · RK-131
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Felipe reabrió en Codex un chat antiguo de Informe Qbb y escribió kit-adoptar. Preguntó si el comando debía mostrar y pedir aprobación, y pidió interrogar a la IA. El mantenimiento leyó la transcripción de Codex en ~/.codex/sessions/ para contrastar lo que la IA dijo con lo que hizo. | Cada resultado de un comando sobre un proyecto real se anota como caso; toda verificación posible se hace antes de informar y se dice qué se observó y qué no (AGENTS); no concluir sin haberlo probado de verdad. | No había comprobación de que la carpeta de trabajo de un chat exista antes de que la IA diga «estoy en la carpeta»; el gancho del modelo no cubre los chats reabiertos; y no se había leído una transcripción de Codex para contrastar a la IA. | Caso C-49 en los casos de traspaso, con lo leído en la transcripción: sin línea del gancho en el chat reabierto, carpeta antigua inexistente afirmada sin comprobar, lista de archivos abiertos incompleta frente al registro. Nueva RK-131 en el roadmap. Aclarado a Felipe que mostrar la propuesta y esperar aprobación es el diseño de kit-adoptar (pasos 5 y 6), y propuestas pendientes de su decisión: propuesta compacta y aceptación anticipada. | Mantenimiento/CASOS_DE_TRASPASO.md; Mantenimiento/ROADMAP_KIT.md |
+
+Por pedido de Felipe, 2026-11-06. Comprobado: la transcripción completa de la sesión (eventos, llamadas a herramientas y respuestas), el estado de las carpetas en disco y el comprobador de coherencia en 0 problemas. Sin comprobar: por qué Codex no entregó el gancho al reabrir; si el mismo comportamiento ocurre en otros chats antiguos; qué haría kit-adoptar con la carpeta correcta; las propuestas de propuesta compacta y de aceptación anticipada, que esperan decisión de Felipe.
+
 ## MK-202 — Caso C-48: kit-iniciar en Codex usa la línea del gancho del modelo y aplica el modo reducido · 2026-11-06 · RK-130
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

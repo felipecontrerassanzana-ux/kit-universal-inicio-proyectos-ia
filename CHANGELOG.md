@@ -10,6 +10,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Agregado
 
+- Caso C-49: kit-adoptar en un chat antiguo de Codex, leído en la transcripción de la sesión. Detalle en el registro de mejoras, MK-203 ([MK-203](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Caso C-48: `kit-iniciar` en Codex usa la línea del gancho del modelo. Detalle en el registro de mejoras, MK-202 ([MK-202](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Caso C-47: el gancho del modelo de Codex se vio funcionar en el equipo de Felipe. Detalle en el registro de mejoras, MK-200 ([MK-200](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Gancho `SessionStart` de ChatGPT Codex que le dice a la IA el modelo en uso (`Adaptadores/Codex/aviso_modelo.py`), con su activación en el README del adaptador; los comandos instalados para Codex y OpenCode lo usan si está y preguntan si no. Sin observar dentro de Codex. Detalle en el registro de mejoras, MK-199 ([MK-199](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
