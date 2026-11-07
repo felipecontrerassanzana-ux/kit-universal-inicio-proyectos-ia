@@ -70,7 +70,10 @@ function Obtener-EstadoGitKit {
     $rama = @(& $git -C $Raiz branch --show-current 2>&1)
     if ($LASTEXITCODE -ne 0) { $estado.motivo = "Git no pudo leer la copia del kit: $($rama -join ' ')"; return [PSCustomObject]$estado }
     $estado.disponible = $true
-    $estado.rama = ([string]($rama | Select-Object -First 1)).Trim()
+    # Con HEAD separado (una copia sacada por un commit o una etiqueta) Git no imprime rama: la lista queda vacía y
+    # [string] de lo que devuelve Select-Object sobre ella es $null, no "" (falló así en el flujo de GitHub).
+    $primera = $rama | Select-Object -First 1
+    $estado.rama = if ($null -eq $primera) { "" } else { ([string]$primera).Trim() }
     $cambios = @(Usar-StderrTolerante { & $git -C $Raiz status --porcelain 2>$null })
     $estado.cambios = $cambios.Count
     $estado.limpio = ($cambios.Count -eq 0)
@@ -110,7 +113,8 @@ function Obtener-AvisosGitKit {
     param([Parameter(Mandatory = $true)][object]$Estado)
     $avisos = @()
     if (-not $Estado.disponible) { return $avisos }
-    if (-not $Estado.principal) { $avisos += "El kit está en la rama '$($Estado.rama)', no en la principal ('$($Estado.nombrePrincipal)'). Un proyecto que lo adopte o lo revise ve lo que esa rama tenga, no lo integrado." }
+    if (-not $Estado.principal -and -not $Estado.rama) { $avisos += "El kit no está en ninguna rama (HEAD separado: se sacó un commit o una etiqueta), no en la principal ('$($Estado.nombrePrincipal)'). Un proyecto que lo adopte o lo revise ve ese commit, no lo integrado." }
+    elseif (-not $Estado.principal) { $avisos += "El kit está en la rama '$($Estado.rama)', no en la principal ('$($Estado.nombrePrincipal)'). Un proyecto que lo adopte o lo revise ve lo que esa rama tenga, no lo integrado." }
     if (-not $Estado.limpio) { $avisos += "El kit tiene $($Estado.cambios) cambio(s) sin confirmar." }
     if ($Estado.acceso -eq "sin-acceso") { $avisos += "Sin acceso al repositorio del kit en GitHub: esta copia no recibirá actualizaciones, y es un requisito del kit. Inicie sesión con «Conectar con GitHub» (en Mantenimiento, o al instalar) y pida al responsable la invitación como colaborador." }
     if ($Estado.principal -and $Estado.atras -gt 0) { $avisos += "La copia del kit va $($Estado.atras) commit(s) detrás de $(if ($Estado.etiqueta) { "la última versión publicada ($($Estado.etiqueta))" } else { 'el remoto' }): se actualiza desde Mantenimiento." }

@@ -13,6 +13,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 - Las pruebas del flujo de GitHub y del equipo se eligen por herramienta y con sus dependencias, con una guardia que impide que el mapa envejezca; corren también los `probar-*.ps1` del instalador y del núcleo, en PowerShell 7 y 5.1, y cada corrida dice qué corrió y por qué (RK-144) ([MK-211](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - El flujo de GitHub corre solo en Windows, en trabajos paralelos y solo lo que corresponde a lo que cambió la solicitud; la suite de mudanza monta su árbol de ejemplo una vez (DK-053, RK-143) ([MK-210](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
+### Corregido
+
+- El instalador ya no cae en los pasos 00 y 14 cuando el kit está en HEAD separado, y lo avisa; la prueba de los accesos ya no exige VS Code instalado ([MK-212](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ## [3.20.0] - 2026-11-07
 
 Por qué MENOR: MK-208 cambia una regla del núcleo (el tope del estado vigente sube de 8 a 10 KB, DK-052) y salen con ella las unidades sin publicar de comandos, herramientas e instalador: el acceso a GitHub como requisito y el estado del kit frente a GitHub (MK-205), la carpeta de proyectos y las etiquetas de versión (MK-207, DK-051).

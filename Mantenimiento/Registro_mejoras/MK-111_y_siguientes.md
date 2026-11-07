@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-212 — El instalador ya no cae con el kit en HEAD separado, y su prueba de accesos no exige VS Code · 2026-11-07 · RK-144
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La primera corrida de los `probar-*.ps1` en GitHub (MK-211) falló en 4 scripts del instalador, en los dos intérpretes. Los pasos 00 y 14 caían con «null-valued expression» en `Obtener-EstadoGitKit` porque actions/checkout deja el repositorio en HEAD separado; y el caso del paso 06 de `probar-aplicaciones.ps1` exigía VS Code instalado. | Sin cambio de regla. | Con HEAD separado, `git branch --show-current` no imprime nada y `[string]` de lo que devuelve `Select-Object -First 1` sobre una lista vacía es `$null`, no `""`. Una persona con el kit sacado por un commit o una etiqueta habría visto caer el paso 00 del instalador. Ninguna prueba usaba HEAD separado, y en el equipo de Felipe nunca se dio. | `Obtener-EstadoGitKit` trata la rama vacía como «sin rama», y el aviso dice que el kit está en HEAD separado en vez de «en la rama ''». `probar-mantenimiento.ps1` suma el caso de HEAD separado, que falla con el código anterior (18/19). `probar-aplicaciones.ps1` finge un `Code.exe` en una carpeta temporal cuando el equipo no tiene VS Code: los accesos solo guardan su ruta. | `04_Recursos_Reutilizables/Codigo/Instalador_del_kit/modulos/mantenimiento.ps1`; `pruebas/probar-mantenimiento.ps1` y `pruebas/probar-aplicaciones.ps1` de la misma carpeta |
+
+Reproducido en una copia con HEAD separado y sin `origin/HEAD`, como la deja actions/checkout. Después de corregir: pasos 23/23, mantenimiento 19/19, ventana 8/8 y aplicaciones 7/7 en PowerShell 7 y en Windows PowerShell 5.1; aplicaciones, también sin VS Code (PATH y LOCALAPPDATA sin él). Es el primer defecto que caza el flujo al correr las pruebas de PowerShell.
+
 ## MK-211 — Las pruebas corren por herramienta y con sus dependencias, también las de PowerShell, y el flujo dice por qué · 2026-11-07 · RK-144
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
