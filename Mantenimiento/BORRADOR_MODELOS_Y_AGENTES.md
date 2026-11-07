@@ -115,6 +115,10 @@ Lo que dicen `skills.md` y `workflows.md`, leídas enteras el 2026-11-07. Nada a
 - Punto 4 (consejero) y 5 (predeterminado): sin cambios.
 - Medición propuesta: una tarea de 6 a 8 pasos encadenados con salida pequeña al final (por ejemplo, correr las suites de `alcance_del_flujo.py`, resumir fallos y buscar su causa en el repositorio), con el mismo contexto de partida limpio (`/clear` y `/kit-retomar`), tres variantes — en línea, con forks y con un flujo de trabajo — y la medición de `consumo_por_proyecto.py` más la línea `Prompt cache (main)` de `/usage`, antes de cada una. Antes de medir, comprobar que `consumo_por_proyecto.py` suma las transcripciones de `subagents/agent-*.jsonl` y las de un flujo. n=1 por variante: sirve para descartar, no para concluir.
 
+## Prueba de RK-140 con y sin `/deep-research` (2026-11-07, C-54)
+
+Medida con `consumo_por_proyecto.py`, n=1, un tema de cinco subtemas. Sin pedirlo, la sesión A lanzó 6 subagentes: 9 respuestas, 1,1 M de entrada procesada (597k de los subagentes), 18 de 19 citas verificadas por código. Con `/deep-research` (B, también 6 subagentes): 14 respuestas, 4,2 M (3,3 M de los subagentes), 81 de 122 verificadas; 3,8 veces el costo de A, con los cinco subtemas cubiertos frente a cuatro. Confirma lo de RK-138: los subagentes salen caros cuando la lectura se puede hacer en línea. Lo que `/deep-research` no trajo y sí sirvió fue el formato fijo de cita, el verificador por código y descargar la fuente a un archivo para citar desde él. Detalle y límites en C-54; la decisión de escribir el método y un skill delgado sigue en RK-140.
+
 ## Lección
 
 Una lectura delegada a un agente web volvió resumida en un 70 % y se usó para responder. La página completa se baja con `curl -sL https://code.claude.com/docs/en/<página>.md` (las páginas de la doc de Claude Code tienen versión Markdown) y se lee entera, por tramos si no cabe.

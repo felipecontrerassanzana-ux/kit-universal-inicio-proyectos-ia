@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-221 — Se registra la prueba de RK-140 (investigación con y sin /deep-research) como caso C-54 · 2026-11-07 · RK-140
 - MK-220 — RK-145 se descarta la medición de forks y flujos de trabajo; se separan el consejero, el predeterminado y la duda del contabilizador · 2026-11-07 · RK-145
 - MK-219 — pruebas_por_alcance.py dice que falta pruebas.json y el README explica qué hacer sin él · 2026-11-07 · RK-146
 - MK-218 — README, manual y arquitectura al día con las versiones 3.19 a 3.21 · 2026-11-07
