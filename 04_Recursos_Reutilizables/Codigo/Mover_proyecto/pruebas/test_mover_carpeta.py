@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import atexit
 import io
 import json
 import os
@@ -18,11 +19,40 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import mover_carpeta as mc  # noqa: E402
 
+_FIJA: Path | None = None  # carpeta temporal con el árbol de ejemplo y su plantilla, compartida por todas las pruebas
+
 
 @unittest.skipUnless(shutil.which("git"), "requiere Git")
 class Base(unittest.TestCase):
     def setUp(self) -> None:
-        self.base = Path(tempfile.mkdtemp()).resolve()
+        """Monta el árbol de ejemplo una sola vez por ejecución (con sus repositorios de Git, que son lo caro: cada `git`
+        es un proceso) y lo copia en la misma ruta para cada prueba. La ruta no cambia entre pruebas porque los archivos
+        guardan rutas absolutas dentro de su texto y de sus commits."""
+        global _FIJA
+        if _FIJA is None:
+            _FIJA = Path(tempfile.mkdtemp()).resolve()
+            atexit.register(shutil.rmtree, _FIJA, True)
+            self.base = _FIJA / "base"
+            self._montar()
+            shutil.copytree(self.base, _FIJA / "plantilla", symlinks=True)
+        else:
+            self.base = _FIJA / "base"
+            shutil.copytree(_FIJA / "plantilla", self.base, symlinks=True)
+        self._atributos()
+
+    def _atributos(self) -> None:
+        self.raiz = self.base / "Proyectos IA"
+        self.contenedora = self.raiz / "ChatGPT"
+        self.home = self.base / "home"
+        self.antes, self.despues = str(self.contenedora), str(self.raiz)
+        self.kit = self.contenedora / "Kit"
+        self.a = self.contenedora / "Proyecto A"
+        self.b = self.contenedora / "Proyecto B"  # sin Git
+        self.vecino = self.raiz / "Vecino"
+        self.claude = self.home / ".claude" / "projects" / mc.codificar_claude(str(self.a))
+        self.reinstalaciones: list[str] = []
+
+    def _montar(self) -> None:
         self.raiz = self.base / "Proyectos IA"
         self.contenedora = self.raiz / "ChatGPT"
         self.contenedora.mkdir(parents=True)
@@ -43,7 +73,6 @@ class Base(unittest.TestCase):
         self.claude = self.home / ".claude" / "projects" / mc.codificar_claude(str(self.a))
         (self.claude / "memory").mkdir(parents=True)
         (self.claude / "memory" / "feedback.md").write_text("preferencia\n", encoding="utf-8")
-        self.reinstalaciones: list[str] = []
 
     def tearDown(self) -> None:
         def quitar(funcion, camino, *_):
@@ -56,6 +85,11 @@ class Base(unittest.TestCase):
         (carpeta / "AGENTS.md").write_text(texto, encoding="utf-8", newline="")
         for orden in (["init", "-q"], ["add", "-A"], ["commit", "-q", "-m", "base"]):
             subprocess.run(["git", "-C", str(carpeta), "-c", "user.name=t", "-c", "user.email=t@t", *orden], check=True, capture_output=True)
+            if orden[0] == "init":
+                # Para que la copia de la plantilla (otro inodo y otro ctime) no obligue a Git a reescribir su índice al primer
+                # `status`, lo que cambiaría archivos de `.git` que las pruebas comparan: se compara solo tamaño y fecha.
+                with open(carpeta / ".git" / "config", "a", encoding="utf-8", newline="\n") as f:
+                    f.write("[core]\n\tcheckStat = minimal\n\ttrustctime = false\n")
         return carpeta
 
     def correr(self, antes=None, despues=None, aplicar=False, **opciones):
