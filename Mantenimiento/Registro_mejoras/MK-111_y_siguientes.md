@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-220 — RK-145 se descarta la medición de forks y flujos de trabajo; se separan el consejero, el predeterminado y la duda del contabilizador · 2026-11-07 · RK-145
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| RK-145 pedía medir en una tarea encadenada tres formas de repartir el trabajo (en línea, forks y flujo de trabajo). Una corrida chica del 2026-11-07 mostró que dos de las tres no se pueden lanzar desde `claude -p`: el tipo de agente `fork` no existe (`Agent type 'fork' not found`) y la herramienta `Workflow` no apareció en este equipo, aunque no hay ajuste que la desactive. Medirlas exigiría tres sesiones interactivas de Felipe sobre copias del piloto, con n=1. | AGENTS.md del mantenimiento: no se agrega una regla sin un fallo observado que la justifique; y `AHORRO_DE_CONTEXTO.md`: el gasto del kit viene del contexto acumulado y lo resuelve cerrar con `/kit-cierre` y abrir con `/clear` por tarea. | Ningún caso mostró una tarea encadenada que gaste demasiado; RK-138 midió que 3 agentes costaron 3,2 veces más que leer en línea, y la documentación dice que los flujos gastan significativamente más tokens. El costo de medir (tres sesiones, tiempo de Felipe, copias) supera lo que podría ahorrar. | RK-145 sale del roadmap como descartada la medición. Lo ya aplicado se queda (MK-214 y MK-217). Los dos puntos que no necesitan esa medición pasan a RK-148 (consejero a probar en `/kit-cierre` y modelo predeterminado, decisión de Felipe) y la duda del contabilizador, a RK-149. Forks y flujos quedan sin medir y sin fallo que los pida. | Mantenimiento/ROADMAP_KIT.md, Mantenimiento/ROADMAP_CERRADAS.md, Mantenimiento/BORRADOR_MODELOS_Y_AGENTES.md, Mantenimiento/MEMORIA_PERSISTENTE_KIT.md |
+
+Sin cambio de versión: solo registros del mantenimiento. Observado el 2026-11-07 con dos sesiones `claude -p` (0,37 y 0,15 USD) sobre copias de ia-local-piloto hechas con `copiar_proyecto.py` y ya borradas: un subagente `general-purpose` sí deja su transcripción en `subagents/` y `consumo_por_proyecto.py` la suma (1 subagente, 150k); el fork no existe en `-p`; el flujo de trabajo no cargó. Sin verificar: si el fork y `Workflow` funcionan en una sesión interactiva, y por qué el contabilizador da 150k para un subagente cuyas líneas suman unos 200k.
+
 ## MK-219 — pruebas_por_alcance.py dice que falta pruebas.json y el README explica qué hacer sin él · 2026-11-07 · RK-146
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

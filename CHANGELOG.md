@@ -10,6 +10,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Cambiado
 
+- RK-145 se descarta la medición de forks y flujos de trabajo (no se lanzan desde `-p` y no hay fallo que la pida); consejero y predeterminado pasan a RK-148 y la duda del contabilizador a RK-149 ([MK-220](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - README, manual y arquitectura suman lo que cambió desde la 3.19: requisitos del instalador, actualizar el kit y mover carpetas, pruebas ligadas al código, Codex y el flujo de GitHub en Windows (MK-218) ([MK-218](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Adaptador de Claude Code: `MODELOS.md` suma la tabla «Delegar sin releer» con lo que hereda y cuesta cada mecanismo de delegación (RK-145) ([MK-217](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
