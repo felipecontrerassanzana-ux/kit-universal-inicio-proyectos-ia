@@ -79,8 +79,10 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     raiz = Path(args.raiz)
     cambiados = archivos_cambiados(args.base, raiz) if args.base and not args.todo else None
-    for linea in decidir(args.grupo, cambiados, args.todo, carpetas_de_pruebas(raiz)):
-        print(linea)
+    # Se escribe en binario con "\n": en Windows, tanto print() como sys.stdout.write() terminan la línea en "\r\n", y el "\r"
+    # se pegaría al nombre de la carpeta cuando bash lo lee.
+    lineas = decidir(args.grupo, cambiados, args.todo, carpetas_de_pruebas(raiz))
+    sys.stdout.buffer.write("".join(linea + "\n" for linea in lineas).encode("utf-8"))
     return 0
 
 

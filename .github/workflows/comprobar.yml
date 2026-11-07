@@ -54,7 +54,7 @@ jobs:
           todo=""; base=""
           if [ "$EVENTO" = "pull_request" ]; then base="$BASE"; fi
           if [ "$EVENTO" != "pull_request" ] || [[ "$RAMA" == publicar-* ]]; then todo="--todo"; fi
-          echo "corre=$(python -I Mantenimiento/Herramientas/alcance_del_flujo.py analisis --base "$base" $todo)" >> "$GITHUB_OUTPUT"
+          echo "corre=$(python -I Mantenimiento/Herramientas/alcance_del_flujo.py analisis --base "$base" $todo | tr -d '\r')" >> "$GITHUB_OUTPUT"
       - name: Guardar PSScriptAnalyzer en caché
         if: steps.alcance.outputs.corre == 'si'
         id: cache
@@ -105,7 +105,7 @@ jobs:
           todo=""; base=""
           if [ "$EVENTO" = "pull_request" ]; then base="$BASE"; fi
           if [ "$EVENTO" != "pull_request" ] || [[ "$RAMA" == publicar-* ]]; then todo="--todo"; fi
-          carpetas="$(python -I Mantenimiento/Herramientas/alcance_del_flujo.py ${{ matrix.grupo }} --base "$base" $todo)"
+          carpetas="$(python -I Mantenimiento/Herramientas/alcance_del_flujo.py ${{ matrix.grupo }} --base "$base" $todo | tr -d '\r')"
           { echo "carpetas<<FIN"; echo "$carpetas"; echo "FIN"; } >> "$GITHUB_OUTPUT"
           echo "Carpetas de pruebas del grupo ${{ matrix.grupo }}: ${carpetas:-ninguna}"
       - name: Pruebas automáticas de Python
