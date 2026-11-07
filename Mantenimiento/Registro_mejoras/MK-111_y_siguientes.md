@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-221 — Se registra la prueba de RK-140 (investigación con y sin /deep-research) como caso C-54 · 2026-11-07 · RK-140
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La prueba de RK-140 se corrió y se midió el 2026-11-07 (sesión ak) fuera del repositorio y solo estaba resumida en la memoria: sin caso, sin nota en el roadmap y sin lugar en el borrador de modelos y agentes. Si la memoria se reemplazaba en el cierre siguiente, el detalle de la medición se perdía. | AGENTS.md del mantenimiento: cada resultado de un comando o prueba se anota como caso cuando se conoce, y cada mejora propuesta y no aplicada se anota en el roadmap con su evidencia. | La medición (A: 1,1 M de entrada y 18 de 19 citas verificadas; B con /deep-research: 4,2 M y 81 de 122) y sus límites solo vivían en el estado vigente, que se reemplaza en cada cierre. | Caso C-54 con lo observado, la evaluación y los límites; RK-140 pasa a «prueba hecha» con la conclusión provisional (los subagentes no hicieron falta; sirvieron el formato fijo de cita, el verificador por código y descargar la fuente) y queda por decidir con Felipe si el método se escribe y si va un skill delgado; sección nueva en el borrador de modelos y agentes. No se escribe el método ni cambia la versión. | Mantenimiento/CASOS_DE_TRASPASO.md, Mantenimiento/ROADMAP_KIT.md, Mantenimiento/BORRADOR_MODELOS_Y_AGENTES.md |
+
+Sin cambio de versión: solo registros del mantenimiento. Las cifras vienen de la medición de la sesión ak con consumo_por_proyecto.py y verificar_citas.py (en _Pruebas, fuera del repositorio); no se repitió la medición. Con n=1, un tema y un modelo, sirve para descartar el reparto en agentes por defecto, no para fijar el método.
+
 ## MK-220 — RK-145 se descarta la medición de forks y flujos de trabajo; se separan el consejero, el predeterminado y la duda del contabilizador · 2026-11-07 · RK-145
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
