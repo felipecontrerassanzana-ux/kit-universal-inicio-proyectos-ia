@@ -119,6 +119,12 @@ try {
         $rama = Obtener-EstadoGitKit -Raiz $par.trabajo
         Exigir (-not $rama.principal -and $rama.rama -eq "instalador-etapa-9") "No detectó la rama de trabajo"
         Exigir ((@(Obtener-AvisosGitKit -Estado $rama) -join " ") -match "instalador-etapa-9") "El aviso no nombra la rama"
+
+        # HEAD separado, como lo deja actions/checkout en el flujo de GitHub: antes caía con «null-valued expression».
+        Ejecutar-Git $par.trabajo @("checkout", "-q", "--detach") | Out-Null
+        $separado = Obtener-EstadoGitKit -Raiz $par.trabajo
+        Exigir ($separado.disponible -and $separado.rama -eq "" -and -not $separado.principal) "Con HEAD separado debía leerse sin rama: $($separado | ConvertTo-Json -Compress)"
+        Exigir ((@(Obtener-AvisosGitKit -Estado $separado) -join " ") -match "HEAD separado") "El aviso debía decir que no hay rama"
     }
 
     Probar-Caso "Git del kit: sin repositorio y sin Git se explica" {

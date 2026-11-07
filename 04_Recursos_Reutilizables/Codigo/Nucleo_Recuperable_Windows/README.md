@@ -12,7 +12,7 @@ La regresión requiere Windows y Windows PowerShell 5.1 (los hijos usan powershe
 
 Resultado: [validación aislada](VALIDACION.md) y [huellas finales](HUELLAS.json). 14 scripts válidos y cinco suites correctas; no prueba el stack completo.
 
-Desde esta carpeta, ejecutar _verificar-sintaxis.ps1 y pruebas/ejecutar-regresion-nucleo.ps1 con Windows PowerShell. Ambos generan logs locales. Revisar scripts y autorización antes de ejecutar. Las suites usan estados, planes, hijos y archivos ficticios en temporales propios; no instalan servicios. No prueban una GUI completa.
+Desde esta carpeta, ejecutar _verificar-sintaxis.ps1 y pruebas/ejecutar-regresion-nucleo.ps1 con Windows PowerShell. Ambos generan logs locales. Revisar scripts y autorización antes de ejecutar. Las suites usan estados, planes, hijos y archivos ficticios en temporales propios; no instalan servicios. No prueban una GUI completa. El flujo de GitHub del mantenimiento del kit corre cada `probar-*.ps1` en Windows PowerShell 5.1 y en PowerShell 7 cuando cambia el código de esta carpeta, junto con las del instalador, que usa este motor.
 
 El motor con planes reales sí puede ejecutar scripts: no ejecutarlo sin revisar el alcance y la autorización.
 

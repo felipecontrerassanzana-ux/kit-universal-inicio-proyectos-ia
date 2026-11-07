@@ -85,6 +85,8 @@ pwsh -NoProfile -File probar-ventana.ps1
 
 Las suites de mantenimiento, de la mudanza de carpetas, de aplicaciones, de guías y de la lógica de Inicio se corren igual, con `probar-mantenimiento.ps1`, `probar-mover.ps1`, `probar-aplicaciones.ps1`, `probar-guias.ps1` y `probar-seleccion.ps1`. Para un equipo realmente limpio, la guía explica cómo usar Windows Sandbox.
 
+El flujo de GitHub del mantenimiento del kit corre estas suites en los dos intérpretes cuando cambia el código del instalador o algo que el instalador usa (el núcleo recuperable, `instalar.py`, el adaptador de Claude Code y la mudanza), y `probar-guias.ps1` cuando cambia cualquier `.md`, porque convierte todos los documentos del kit. En una corrida de 2026-11-07, en un equipo de escritorio, tardaron, en total, unos 200 s en PowerShell 7 y unos 170 s en Windows PowerShell 5.1; `probar-mantenimiento.ps1` y `probar-mover.ps1` son las más largas.
+
 El analizador estático, con la configuración de esta carpeta:
 
 ```

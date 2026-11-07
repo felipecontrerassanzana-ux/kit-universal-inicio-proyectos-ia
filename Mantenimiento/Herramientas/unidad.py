@@ -187,7 +187,10 @@ def editar_changelog(c: Texto, d: dict) -> None:
     bloque = c.s[inicio:fin]
     for item in d["changelog"]:
         tipo, linea = item["tipo"], str(item["linea"]).strip().rstrip(".")
-        nueva = f"- {linea} ([{d['mk']}](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).\n"
+        enlace = f"([{d['mk']}](Mantenimiento/REGISTRO_MEJORAS_KIT.md))"
+        if linea.endswith(enlace):  # la línea ya traía el enlace: no se repite (pasó en MK-209 y MK-210)
+            linea = linea[: -len(enlace)].rstrip()
+        nueva = f"- {linea} {enlace}.\n"
         encabezado = f"### {tipo}\n\n"
         if encabezado in bloque:
             bloque = bloque.replace(encabezado, encabezado + nueva, 1)

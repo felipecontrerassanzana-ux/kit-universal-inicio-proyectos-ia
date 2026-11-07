@@ -147,7 +147,17 @@ try {
     }
 
     Probar-Caso "Paso 06: accesos en carpeta temporal, archivos de ayuda que funcionan y que no se pisan" {
-        if (-not (Buscar-Editor)) { throw "Este equipo no tiene VS Code: el caso necesita Code.exe" }
+        # Los accesos solo guardan la ruta de Code.exe. En un equipo sin VS Code (el flujo de GitHub) se finge uno en una
+        # carpeta temporal, por donde lo buscan Buscar-Editor y accesos_directos.ps1, y LOCALAPPDATA se restaura al final.
+        $localOriginal = $env:LOCALAPPDATA
+        if (-not (Buscar-Editor)) {
+            $env:LOCALAPPDATA = Join-Path $temporal "local-sin-vscode"
+            $codeFalso = Join-Path $env:LOCALAPPDATA "Programs\Microsoft VS Code\Code.exe"
+            New-Item -ItemType Directory -Path (Split-Path $codeFalso) -Force | Out-Null
+            Set-Content -LiteralPath $codeFalso -Value "falso" -Encoding ASCII
+            Exigir ((Buscar-Editor) -eq $codeFalso) "El Code.exe fingido debía encontrarse"
+        }
+        try {
         $raiz = Join-Path $temporal "proyectos de prueba"
         foreach ($p in @("Proyecto Uno", "Proyecto Dos", "Archivados")) { New-Item -ItemType Directory -Path (Join-Path $raiz $p) -Force | Out-Null }
         $destino = Join-Path $temporal "escritorio\Proyectos IA"
@@ -178,6 +188,7 @@ try {
         Set-Content -LiteralPath $actualizar -Value "@echo off`r`nrem versión propia de la persona" -Encoding ASCII
         $otra = Ejecutar-Paso "06-accesos-escritorio.ps1" ($base + "-Confirmado")
         Exigir ($otra.codigo -eq 0 -and $otra.texto -match "Se conserva" -and (Get-Content -LiteralPath $actualizar -Raw) -match "propia") "Un archivo de ayuda existente no debe pisarse"
+        } finally { $env:LOCALAPPDATA = $localOriginal }
     }
 
     Probar-Caso "Plan y pendientes: aplicaciones por instalar y accesos, con la confirmación solo si se dio" {
