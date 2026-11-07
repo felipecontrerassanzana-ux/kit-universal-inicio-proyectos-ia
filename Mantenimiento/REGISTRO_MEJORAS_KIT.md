@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-214 — MODELOS.md explica cuánto cuesta cambiar de modelo y deja los equipos de agentes apagados (RK-145) · 2026-11-07 · RK-145
 - MK-213 — Publicación de la 3.20.1 y comandos de Codex y OpenCode reinstalados en la 3.20.0 · 2026-11-07 · RK-144
 - MK-212 — El instalador ya no cae con el kit en HEAD separado, y su prueba de accesos no exige VS Code · 2026-11-07 · RK-144
 - MK-211 — Las pruebas corren por herramienta y con sus dependencias, también las de PowerShell, y el flujo dice por qué · 2026-11-07 · RK-144

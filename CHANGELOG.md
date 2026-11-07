@@ -8,6 +8,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+### Cambiado
+
+- `MODELOS.md` explica cuánto cuesta cambiar de modelo a mitad de sesión y deja los equipos de agentes apagados (RK-145) ([MK-214](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ## [3.20.1] - 2026-11-07
 
 Por qué PARCHE: Salen juntas MK-210 a MK-212, de flujo de GitHub, pruebas por herramienta y corrección del instalador; ninguna cambia una regla del núcleo. Una tanda, un solo parche (DK-051).

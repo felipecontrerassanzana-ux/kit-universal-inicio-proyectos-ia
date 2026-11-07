@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-214 — MODELOS.md explica cuánto cuesta cambiar de modelo y deja los equipos de agentes apagados (RK-145) · 2026-11-07 · RK-145
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El kit recomienda cambiar de nivel de modelo entre pasos, pero no decía que cada cambio relee toda la conversación sin caché, ni qué hacer con los equipos de agentes de Claude Code. | Sin cambio de regla del núcleo: es del adaptador de Claude Code (DK-022). MODELOS.md ya decía cómo cambiar de modelo, no lo que cuesta. | La documentación oficial (caché de Claude Code y equipos de agentes, leídas enteras el 2026-11-07) muestra que un cambio de modelo, opusplan o un comando con model en la cabecera rompen la caché, y que los compañeros de un equipo no heredan la conversación del líder. | Se agrega a MODELOS.md la sección «Cuánto cuesta cambiar de modelo» con la tabla de qué rompe la caché, el efecto práctico para el kit y la nota «Equipos de agentes: apagados»; la alternativa del campo model del comando suma ese costo. Quedan sin aplicar: medir forks (RK-138), probar el consejero en kit-cierre y fijar el predeterminado, que decide Felipe. | 04_Recursos_Reutilizables/Adaptadores/Claude_Code/MODELOS.md, Mantenimiento/BORRADOR_MODELOS_Y_AGENTES.md, Mantenimiento/ROADMAP_KIT.md |
+
+Solo documentación; no se midió el costo real con una sesión. Los equipos de agentes ya estaban apagados en la configuración de Felipe.
+
 ## MK-213 — Publicación de la 3.20.1 y comandos de Codex y OpenCode reinstalados en la 3.20.0 · 2026-11-07 · RK-144
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
