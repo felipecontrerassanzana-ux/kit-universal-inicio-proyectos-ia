@@ -13,10 +13,57 @@ function Obtener-CarpetaDatos {
 
 # --- Git del kit y configuración de Git ---
 
+function Invocar-GitConTope {
+    <#
+      Ejecuta git con un tope de tiempo y sin que se quede esperando una contraseña: sin -Interactivo no deja que
+      Git ni el Git Credential Manager pidan credenciales, y una consulta lenta se corta a los -Segundos. Con
+      -Interactivo deja que el Git Credential Manager abra el navegador para iniciar sesión. Devuelve Codigo, Salida,
+      Error y TiempoAgotado. Compatible con Windows PowerShell 5.1 (sin ArgumentList).
+    #>
+    param(
+        [Parameter(Mandatory = $true)][string]$Git,
+        [Parameter(Mandatory = $true)][string]$Raiz,
+        [Parameter(Mandatory = $true)][string[]]$Argumentos,
+        [int]$Segundos = 15,
+        [switch]$Interactivo
+    )
+    $citar = { param([string]$t) if ($t -match '[\s"]') { '"' + ($t -replace '(\\*)"', '$1$1\"' -replace '(\\+)$', '$1$1') + '"' } else { $t } }
+    $informacion = New-Object System.Diagnostics.ProcessStartInfo
+    $informacion.FileName = $Git
+    $informacion.Arguments = ((@("-C", $Raiz.TrimEnd("\", "/")) + @($Argumentos)) | ForEach-Object { & $citar $_ }) -join " "
+    $informacion.UseShellExecute = $false
+    $informacion.RedirectStandardOutput = $true
+    $informacion.RedirectStandardError = $true
+    $informacion.CreateNoWindow = $true
+    if (-not $Interactivo) {
+        $informacion.EnvironmentVariables["GIT_TERMINAL_PROMPT"] = "0"
+        $informacion.EnvironmentVariables["GCM_INTERACTIVE"] = "never"
+    }
+    $informacion.EnvironmentVariables["LC_ALL"] = "C"
+    $proceso = [System.Diagnostics.Process]::Start($informacion)
+    $salida = $proceso.StandardOutput.ReadToEndAsync()
+    $lecturaError = $proceso.StandardError.ReadToEndAsync()
+    if (-not $proceso.WaitForExit($Segundos * 1000)) {
+        try { $proceso.Kill() } catch { $null = $_ }
+        return [PSCustomObject]@{ Codigo = -1; Salida = ""; Error = "tiempo agotado"; TiempoAgotado = $true }
+    }
+    $proceso.WaitForExit()
+    return [PSCustomObject]@{ Codigo = $proceso.ExitCode; Salida = ([string]$salida.Result).Trim(); Error = ([string]$lecturaError.Result).Trim(); TiempoAgotado = $false }
+}
+
+function Clasificar-AccesoGit {
+    # Qué dice un fallo de Git sobre el acceso al repositorio: «sin-acceso» si GitHub rechaza las credenciales o no
+    # deja ver el repositorio (para un repositorio privado dice «not found»), «sin-red» en cualquier otro caso.
+    param([string]$Texto)
+    if ($Texto -match "(?i)authentication failed|could not read username|terminal prompts disabled|repository not found|returned error: 40[134]|permission denied|access denied|invalid credentials|not authorized") { return "sin-acceso" }
+    return "sin-red"
+}
+
 function Obtener-EstadoGitKit {
-    # Solo lee. Con -Buscar consulta el remoto (git fetch), que no toca los archivos del kit.
+    # Solo lee. Con -Buscar consulta el remoto (git fetch), que no toca los archivos del kit, sin pedir credenciales y con tope
+    # de tiempo; el campo «acceso» queda en «ok», «sin-acceso» (GitHub no deja ver el repositorio), «sin-red», «sin-remoto» o vacío (no se consultó).
     param([Parameter(Mandatory = $true)][string]$Raiz, [switch]$Buscar)
-    $estado = [ordered]@{ disponible = $false; motivo = ""; rama = ""; principal = $false; nombrePrincipal = "main"; limpio = $true; cambios = 0; remoto = $false; atras = 0; adelante = 0 }
+    $estado = [ordered]@{ disponible = $false; motivo = ""; rama = ""; principal = $false; nombrePrincipal = "main"; limpio = $true; cambios = 0; remoto = $false; atras = 0; adelante = 0; acceso = ""; detalleAcceso = "" }
     $git = Buscar-Comando "git"
     if (-not $git) { $estado.motivo = "Git no está instalado"; return [PSCustomObject]$estado }
     if (-not (Test-Path -LiteralPath (Join-Path $Raiz ".git"))) { $estado.motivo = "esta copia del kit no es un repositorio Git"; return [PSCustomObject]$estado }
@@ -24,17 +71,24 @@ function Obtener-EstadoGitKit {
     if ($LASTEXITCODE -ne 0) { $estado.motivo = "Git no pudo leer la copia del kit: $($rama -join ' ')"; return [PSCustomObject]$estado }
     $estado.disponible = $true
     $estado.rama = ([string]($rama | Select-Object -First 1)).Trim()
-    $cambios = @(& $git -C $Raiz status --porcelain 2>$null)
+    $cambios = @(Usar-StderrTolerante { & $git -C $Raiz status --porcelain 2>$null })
     $estado.cambios = $cambios.Count
     $estado.limpio = ($cambios.Count -eq 0)
-    $cabeza = @(& $git -C $Raiz symbolic-ref --short refs/remotes/origin/HEAD 2>$null)
+    $cabeza = @(Usar-StderrTolerante { & $git -C $Raiz symbolic-ref --short refs/remotes/origin/HEAD 2>$null })
     if ($LASTEXITCODE -eq 0 -and $cabeza.Count -gt 0) { $estado.nombrePrincipal = ([string]$cabeza[0]).Trim() -replace "^origin/", "" }
     $estado.principal = ($estado.rama -eq $estado.nombrePrincipal)
-    if ($Buscar) { & $git -C $Raiz fetch --quiet origin 2>$null | Out-Null }
-    & $git -C $Raiz rev-parse --verify --quiet "origin/$($estado.nombrePrincipal)" 2>$null | Out-Null
+    if ($Buscar) {
+        $origen = Invocar-GitConTope -Git $git -Raiz $Raiz -Argumentos @("remote", "get-url", "origin") -Segundos 5
+        if ($origen.Codigo -ne 0) { $estado.acceso = "sin-remoto" }
+        else {
+            $consulta = Invocar-GitConTope -Git $git -Raiz $Raiz -Argumentos @("fetch", "--quiet", "origin") -Segundos 15
+            if ($consulta.Codigo -eq 0) { $estado.acceso = "ok" } else { $estado.acceso = Clasificar-AccesoGit -Texto $consulta.Error; $estado.detalleAcceso = $consulta.Error }
+        }
+    }
+    Usar-StderrTolerante { & $git -C $Raiz rev-parse --verify --quiet "origin/$($estado.nombrePrincipal)" 2>$null | Out-Null }
     if ($LASTEXITCODE -eq 0) {
         $estado.remoto = $true
-        $cuenta = @(& $git -C $Raiz rev-list --left-right --count "HEAD...origin/$($estado.nombrePrincipal)" 2>$null)
+        $cuenta = @(Usar-StderrTolerante { & $git -C $Raiz rev-list --left-right --count "HEAD...origin/$($estado.nombrePrincipal)" 2>$null })
         if ($LASTEXITCODE -eq 0 -and $cuenta.Count -gt 0) {
             $partes = ([string]$cuenta[0]) -split "\s+"
             $estado.adelante = [int]$partes[0]
@@ -50,6 +104,7 @@ function Obtener-AvisosGitKit {
     if (-not $Estado.disponible) { return $avisos }
     if (-not $Estado.principal) { $avisos += "El kit está en la rama '$($Estado.rama)', no en la principal ('$($Estado.nombrePrincipal)'). Un proyecto que lo adopte o lo revise ve lo que esa rama tenga, no lo integrado." }
     if (-not $Estado.limpio) { $avisos += "El kit tiene $($Estado.cambios) cambio(s) sin confirmar." }
+    if ($Estado.acceso -eq "sin-acceso") { $avisos += "Sin acceso al repositorio del kit en GitHub: esta copia no recibirá actualizaciones, y es un requisito del kit. Inicie sesión con «Conectar con GitHub» (en Mantenimiento, o al instalar) y pida al responsable la invitación como colaborador." }
     if ($Estado.principal -and $Estado.atras -gt 0) { $avisos += "La copia del kit va $($Estado.atras) commit(s) detrás del remoto: se actualiza desde Mantenimiento." }
     return $avisos
 }

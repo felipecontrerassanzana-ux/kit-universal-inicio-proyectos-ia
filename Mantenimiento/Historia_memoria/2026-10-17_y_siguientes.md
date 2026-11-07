@@ -2,6 +2,12 @@
 
 Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). La entrada más reciente va primero.
 
+## 2026-11-06 · MK-205 y DK-050: actualización del kit con aviso y acceso a GitHub como requisito
+
+Felipe preguntó cómo mantener actualizado el kit en otros equipos. Se vio que el paso 13 del instalador ya actualizaba con git pull, pero solo a pedido y sin reinstalar los comandos. Decidió que el repositorio sigue privado y que la cuenta de GitHub con acceso es parte de ser usuario del kit, así que el paso de acceso es obligatorio en la instalación, no opcional. Se construyó el aviso en /kit-retomar y al abrir el instalador, y el botón único de actualizar y reinstalar. Se descartó pedir solo el nombre de usuario de GitHub, porque no autentica: el acceso lo da la invitación como colaborador de solo lectura más el inicio de sesión en el navegador.
+
+Estado que dejó de ser vigente: Versión 3.19.1 publicada; sin unidades sin publicar
+
 ## 2026-11-06 · MK-204 y DK-049: carpeta del proyecto en kit-iniciar, propuesta compacta en kit-adoptar y publicación de la 3.19.1
 
 Felipe decidió, tras la retoma del 2026-11-06, que kit-adoptar presente una propuesta compacta, que kit-iniciar proponga crear la carpeta del proyecto cuando no existe (RK-131) y que lo acumulado sin publicar salga como la 3.19.1. Los proyectos no se adoptan todos a la 3.19.x: cada uno se adopta cuando se abre para trabajar en él, por el costo medido en C-43 y C-44. Ruff se queda instalado para revisar errores; el formateo automático de 59 archivos se descartó porque ensuciaría git blame.

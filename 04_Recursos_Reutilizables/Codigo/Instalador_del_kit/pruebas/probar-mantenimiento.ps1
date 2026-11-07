@@ -352,6 +352,39 @@ try {
         Exigir ($avisos.Count -ge 1) "La ventana debía poder armar los mismos avisos desde el JSON: $($avisos -join ' | ')"
     }
 
+    Probar-Caso "Paso 01c y consulta a GitHub: acceso, sin remoto, sin Git, remoto inalcanzable y ruta con espacios" {
+        $par = Nuevo-ParRepositorios "acceso github"
+        $raiz = @("-KitRaiz", $par.trabajo, "-SinSesion")
+        $ok = Ejecutar-Paso "01c-acceso-github.ps1" $raiz
+        Exigir ($ok.codigo -eq 0 -and $ok.texto -match "OK: hay acceso") "Con remoto alcanzable debía dar OK: $($ok.texto)"
+        $estado = Obtener-EstadoGitKit -Raiz $par.trabajo -Buscar
+        Exigir ($estado.acceso -eq "ok") "El estado debía decir acceso ok: $($estado.acceso)"
+        Agregar-CommitEnRemoto $par "tres.txt"
+        $atrasado = Obtener-EstadoGitKit -Raiz $par.trabajo -Buscar
+        Exigir ($atrasado.acceso -eq "ok" -and $atrasado.atras -eq 1) "La consulta debía contar el commit nuevo del remoto: atras=$($atrasado.atras)"
+        Exigir (-not (Test-Path (Join-Path $par.trabajo "tres.txt"))) "Consultar no debe cambiar los archivos del kit"
+        $sinConsulta = Obtener-EstadoGitKit -Raiz $par.trabajo
+        Exigir ($sinConsulta.acceso -eq "") "Sin -Buscar no se consulta nada"
+        Ejecutar-Git $par.trabajo @("remote", "set-url", "origin", (Join-Path $par.trabajo "..
+o-existe.git")) | Out-Null
+        $inalcanzable = Ejecutar-Paso "01c-acceso-github.ps1" $raiz
+        Exigir ($inalcanzable.codigo -eq 1 -and $inalcanzable.texto -match "no se pudo consultar") "Un remoto inalcanzable debía fallar sin colgarse: $($inalcanzable.texto)"
+        Exigir ((Obtener-EstadoGitKit -Raiz $par.trabajo -Buscar).acceso -eq "sin-red") "Un remoto inalcanzable debía clasificarse sin-red"
+        Ejecutar-Git $par.trabajo @("remote", "remove", "origin") | Out-Null
+        $sinRemoto = Ejecutar-Paso "01c-acceso-github.ps1" $raiz
+        Exigir ($sinRemoto.codigo -eq 1 -and $sinRemoto.texto -match "no tiene el remoto") "Sin remoto debía decirlo: $($sinRemoto.texto)"
+        Exigir ((Obtener-EstadoGitKit -Raiz $par.trabajo -Buscar).acceso -eq "sin-remoto") "Sin remoto debía clasificarse sin-remoto"
+        $sinGit = Ejecutar-Paso "01c-acceso-github.ps1" @("-KitRaiz", $temporal, "-SinSesion")
+        Exigir ($sinGit.codigo -eq 1 -and $sinGit.texto -match "no tiene Git") "Una copia sin Git debía explicar que no se actualiza: $($sinGit.texto)"
+        Exigir ((Clasificar-AccesoGit -Texto "remote: Repository not found.") -eq "sin-acceso") "Repository not found es falta de acceso"
+        Exigir ((Clasificar-AccesoGit -Texto "fatal: could not read Username for 'https://github.com': terminal prompts disabled") -eq "sin-acceso") "Pedir usuario es falta de acceso"
+        Exigir ((Clasificar-AccesoGit -Texto "Could not resolve host: github.com") -eq "sin-red") "Un host sin resolver es falta de red"
+        $avisos = @(Obtener-AvisosGitKit -Estado ([PSCustomObject]@{ disponible = $true; principal = $true; limpio = $true; atras = 0; cambios = 0; rama = "main"; nombrePrincipal = "main"; acceso = "sin-acceso" }))
+        Exigir (($avisos -join " ") -match "Conectar con GitHub") "El aviso de falta de acceso debía indicar cómo conectar"
+        $espera = Invocar-GitConTope -Git (Buscar-Comando "git") -Raiz $par.trabajo -Argumentos @("--version") -Segundos 10
+        Exigir ($espera.Codigo -eq 0 -and $espera.Salida -match "git version") "Invocar-GitConTope no devolvió la salida: $($espera.Error)"
+    }
+
     Probar-Caso "Plan de mantenimiento: cada acción, y solo las que cambian archivos llevan confirmación" {
         $pasos = Join-Path $instalador "pasos"
         $p = { param($accion, $confirmado) @(Nuevo-PlanMantenimiento -Accion $accion -CarpetaPasos $pasos -Aplicaciones @("claude-code") -Confirmado $confirmado -KitRaiz $kit) }
@@ -364,6 +397,10 @@ try {
         }
         Exigir ($null -eq (& $p "ver-cambios" $true)[0].parametros.PSObject.Properties["Confirmado"]) "Ver los cambios nunca lleva confirmación"
         Exigir ((& $p "actualizar-kit" $true)[0].parametros.Confirmado) "Actualizar el kit confirmado debe llevar la confirmación"
+        $actualizar = & $p "actualizar-kit" $true
+        Exigir ((($actualizar | ForEach-Object { $_.id }) -join ",") -eq "13,04,05" -and ($actualizar[1].dependencias -join ",") -eq "13") "Actualizar el kit confirmado es 13, y después reinstalar los comandos (04 y 05)"
+        Exigir (@(& $p "actualizar-kit" $false).Count -eq 1) "Sin confirmación no se reinstala nada"
+        Exigir ((& $p "conectar-github" $false)[0].id -eq "01c") "conectar-github va al paso 01c"
         Exigir ((& $p "exportar-diagnostico" $false)[0].id -eq "14") "exportar va al paso 14"
         $fallo = $false; try { & $p "formatear-todo" $true | Out-Null } catch { $fallo = $true }
         Exigir $fallo "Una acción desconocida debía rechazarse"

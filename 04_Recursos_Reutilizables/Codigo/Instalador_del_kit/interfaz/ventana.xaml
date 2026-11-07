@@ -357,6 +357,7 @@
             <WrapPanel Margin="0,0,0,6">
               <Button x:Name="BtnVerCambios" Content="Ver cambios del kit"/>
               <Button x:Name="BtnActualizarKit" Content="Actualizar el kit"/>
+              <Button x:Name="BtnConectarGithub" Content="Conectar con GitHub"/>
               <Button x:Name="BtnExportar" Content="Exportar diagnóstico"/>
             </WrapPanel>
             <WrapPanel Margin="0,0,0,8">
