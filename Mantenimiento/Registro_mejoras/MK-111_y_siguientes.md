@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-219 — pruebas_por_alcance.py dice que falta pruebas.json y el README explica qué hacer sin él · 2026-11-07 · RK-146
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| En la adopción de la 3.21.0 de un proyecto real, la sesión propuso una regla que decía que, sin `pruebas.json`, la herramienta corre todo y no rompe nada. Es falso: `leer_config` falla y el programa termina en 2 sin correr nada. El README solo hablaba de un archivo incompleto. | «Pruebas ligadas al código» (núcleo 3.21.0) y el README de `Pruebas_por_alcance`: correr todo cuando el archivo existe y no puede decir qué cambió. | Ningún texto cubría el caso de todo proyecto que adopta la regla: aún no existe `pruebas.json`. El error era un `OSError` crudo y la sesión extrapoló «corre todo» desde la frase del archivo incompleto, sin ejecutar la herramienta. | `leer_config` avisa «no hay pruebas.json en la raíz» y explica que no corre nada (sigue saliendo en 2); el README suma «Cuando todavía no hay pruebas.json»; una prueba nueva cubre `--todo` y `--local` sin el archivo y falla con el código anterior. | `04_Recursos_Reutilizables/Codigo/Pruebas_por_alcance/pruebas_por_alcance.py`, `README.md` y `pruebas/test_pruebas_por_alcance.py`. |
+
+Sin cambio de versión: la regla del núcleo no cambia, solo la herramienta y su README. Observado en la sesión de adopción del piloto de IA local, 2026-11-07, y corregido en la propuesta antes de escribir. Con el código anterior la prueba nueva falla (2 fallos); con el nuevo, 32 pruebas pasan.
+
 ## MK-218 — README, manual y arquitectura al día con las versiones 3.19 a 3.21 · 2026-11-07
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
