@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-213 — Publicación de la 3.20.1 y comandos de Codex y OpenCode reinstalados en la 3.20.0 · 2026-11-07 · RK-144
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Quedaban sin publicar MK-210 a MK-212 (flujo de GitHub solo en Windows y por alcance, pruebas por herramienta, corrección del HEAD separado en el instalador), y los comandos de Codex y OpenCode seguían en la 3.19.1 (COMANDOS: ATRASADOS en la retoma). | Sin cambio de regla: ninguna de las tres unidades cambia una regla del núcleo, así que sale como PARCHE (DK-051: una tanda, un solo parche). | Los equipos no podían saber que tenían el flujo y el instalador corregidos, y los comandos de ~/.agents/skills no coincidían con el kit. | Se publica la 3.20.1 con lo sin publicar y se reinstalan con instalar.py los 10 comandos de Codex y OpenCode (verificados con --versiones: 3.20.0 los 10). Después se etiqueta v3.20.1 con unidad.py etiquetar. | Los documentos que actualiza `unidad.py publicar`, CHANGELOG.md y los comandos instalados en ~/.agents/skills (fuera del repositorio). |
+
+Los comandos de Codex y OpenCode se reinstalaron antes de publicar; la 3.20.1 no cambia comandos, así que no hace falta repetirlo. No se vio un equipo ajeno actualizarse a la 3.20.1.
+
 ## MK-212 — El instalador ya no cae con el kit en HEAD separado, y su prueba de accesos no exige VS Code · 2026-11-07 · RK-144
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
