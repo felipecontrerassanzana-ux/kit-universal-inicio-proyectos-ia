@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-210 — El flujo de GitHub corre solo en Windows y solo lo que corresponde a lo que cambió (DK-053) · 2026-11-07 · RK-143
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Cada solicitud de revisión esperaba unos 4 minutos en Windows: 185 s de pruebas, 109 de ellos en la suite de mudanza, cuyo código no cambia desde el 2026-11-05, más 40 s de bajar PSScriptAnalyzer; y el mismo trabajo se repetía en Linux, que el kit no usa, y en cada `push` a `main`. | Sin cambio de regla del núcleo. DK-053 sustituye en DK-040 «Windows y Linux» y «en cada integración en main». | El flujo no distinguía un cambio de documentación de uno de código ni miraba qué herramienta se tocó; 3 de sus 5 fallos fueron pruebas hechas para Windows que se rompían en Linux. | `comprobar.yml` queda solo en Windows y en tres trabajos paralelos (coherencia, análisis y pruebas en tres grupos); `alcance_del_flujo.py` decide por los archivos cambiados qué corre (todo en etiqueta, a mano y en ramas `publicar-*`); PSScriptAnalyzer va en caché; se cancela una corrida vieja si llega otra del mismo árbol. La suite de mudanza monta su árbol de ejemplo una vez y lo copia en cada prueba: de 111 a 73 s en el equipo de Felipe, con las mismas 153 pruebas. | `.github/workflows/comprobar.yml`, `Mantenimiento/Herramientas/alcance_del_flujo.py` y su prueba, `Codigo/Mover_proyecto/pruebas/test_mover_carpeta.py`, `Mantenimiento/DECISIONES_KIT.md`, `AGENTS.md`. |
+
+Medido con `gh run view` y con la suite de mudanza en el equipo de Felipe. El tiempo del flujo nuevo se anota al verlo correr en su primera solicitud.
+
 ## MK-209 — Publicación de la 3.20.0 y borrador de la optimización de los tiempos del flujo de comprobación · 2026-11-07 · RK-143
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

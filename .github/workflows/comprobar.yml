@@ -1,25 +1,29 @@
 name: Comprobar el kit
 
-# Ejecuta, en cada solicitud de revisión y en cada integración en main, lo que AGENTS.md manda correr antes de
-# integrar: el comprobador de coherencia y las pruebas automáticas de Python. No usa secretos y solo lee el repositorio.
+# Corre, en cada solicitud de revisión, lo que AGENTS.md manda correr antes de integrar: el comprobador de coherencia, el
+# análisis estático y las pruebas automáticas de Python. DK-053: solo en Windows, que es la plataforma del kit, y solo lo
+# que corresponde a lo que cambió (Mantenimiento/Herramientas/alcance_del_flujo.py). Corre todo en una etiqueta de
+# versión, a mano (workflow_dispatch) y en la solicitud de una rama `publicar-*`, la que publica una versión.
+# No usa secretos y solo lee el repositorio.
 
 on:
   pull_request:
     branches: [main]
   push:
-    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: comprobar-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  comprobar:
-    name: Comprobar (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-latest, ubuntu-latest]
+  coherencia:
+    name: Coherencia (siempre)
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -28,10 +32,41 @@ jobs:
       - name: Comprobador de coherencia
         shell: bash
         run: python -I Mantenimiento/Herramientas/comprobar_kit.py --sin-analisis
+
+  analisis:
+    name: Análisis estático
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Qué analizar
+        id: alcance
+        shell: bash
+        env:
+          EVENTO: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          RAMA: ${{ github.head_ref }}
+        run: |
+          todo=""; base=""
+          if [ "$EVENTO" = "pull_request" ]; then base="$BASE"; fi
+          if [ "$EVENTO" != "pull_request" ] || [[ "$RAMA" == publicar-* ]]; then todo="--todo"; fi
+          echo "corre=$(python -I Mantenimiento/Herramientas/alcance_del_flujo.py analisis --base "$base" $todo)" >> "$GITHUB_OUTPUT"
+      - name: Guardar PSScriptAnalyzer en caché
+        if: steps.alcance.outputs.corre == 'si'
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/Documents/PowerShell/Modules/PSScriptAnalyzer
+          key: psscriptanalyzer-1.25.0-${{ runner.os }}
       - name: Analizador estático de PowerShell
+        if: steps.alcance.outputs.corre == 'si'
         shell: pwsh
         run: |
-          Install-Module PSScriptAnalyzer -RequiredVersion 1.25.0 -Scope CurrentUser -Force -SkipPublisherCheck
+          if ('${{ steps.cache.outputs.cache-hit }}' -ne 'true') { Install-Module PSScriptAnalyzer -RequiredVersion 1.25.0 -Scope CurrentUser -Force -SkipPublisherCheck }
           $config = (Resolve-Path '04_Recursos_Reutilizables/Codigo/Instalador_del_kit/PSScriptAnalyzerSettings.psd1').Path
           $archivos = git ls-files '*.ps1' '*.psm1'
           $hallazgos = foreach ($archivo in $archivos) { Invoke-ScriptAnalyzer -Path $archivo -Settings $config }
@@ -39,19 +74,50 @@ jobs:
           Write-Host "Scripts analizados: $(@($archivos).Count). Hallazgos: $(@($hallazgos).Count)."
           if (@($hallazgos).Count -gt 0) { exit 1 }
       - name: Analizador estático de Python
+        if: steps.alcance.outputs.corre == 'si'
         shell: bash
         run: |
           python -m pip install --quiet ruff==0.17.4
           ruff check
-      - name: Pruebas automáticas de Python
+
+  pruebas:
+    name: Pruebas (${{ matrix.grupo }})
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        grupo: [mudanza, sesion, demas]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Qué probar
+        id: alcance
         shell: bash
+        env:
+          EVENTO: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          RAMA: ${{ github.head_ref }}
+        run: |
+          todo=""; base=""
+          if [ "$EVENTO" = "pull_request" ]; then base="$BASE"; fi
+          if [ "$EVENTO" != "pull_request" ] || [[ "$RAMA" == publicar-* ]]; then todo="--todo"; fi
+          carpetas="$(python -I Mantenimiento/Herramientas/alcance_del_flujo.py ${{ matrix.grupo }} --base "$base" $todo)"
+          { echo "carpetas<<FIN"; echo "$carpetas"; echo "FIN"; } >> "$GITHUB_OUTPUT"
+          echo "Carpetas de pruebas del grupo ${{ matrix.grupo }}: ${carpetas:-ninguna}"
+      - name: Pruebas automáticas de Python
+        if: steps.alcance.outputs.carpetas != ''
+        shell: bash
+        env:
+          CARPETAS: ${{ steps.alcance.outputs.carpetas }}
         run: |
           fallos=0
-          for carpeta in 04_Recursos_Reutilizables/Codigo/*/pruebas 04_Recursos_Reutilizables/Adaptadores/Claude_Code/pruebas 04_Recursos_Reutilizables/Adaptadores/Codex/pruebas 04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/pruebas Mantenimiento/Herramientas/pruebas Mantenimiento/Banco_de_pruebas/pruebas; do
-            if ls "$carpeta"/test_*.py > /dev/null 2>&1; then
-              echo "::group::$carpeta"
-              (cd "$carpeta" && python -I -m unittest discover -s . -v) || { echo "::error::fallaron las pruebas de $carpeta"; fallos=1; }
-              echo "::endgroup::"
-            fi
+          for carpeta in $CARPETAS; do
+            echo "::group::$carpeta"
+            (cd "$carpeta" && python -I -m unittest discover -s . -v) || { echo "::error::fallaron las pruebas de $carpeta"; fallos=1; }
+            echo "::endgroup::"
           done
           exit $fallos
