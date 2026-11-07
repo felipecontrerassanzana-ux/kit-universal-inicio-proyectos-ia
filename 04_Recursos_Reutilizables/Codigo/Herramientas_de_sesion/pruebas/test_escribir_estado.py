@@ -150,7 +150,7 @@ class Estado(Base):
     def test_rechazos_sin_tocar_nada(self) -> None:
         original = self.memoria().read_bytes()
         grande = Path(self._tmp.name) / "grande.md"
-        grande.write_text("## Estado vigente\n\n" + "x" * 9000 + "\n", encoding="utf-8")
+        grande.write_text("## Estado vigente\n\n" + "x" * (ep.TOPE_ESTADO + 1000) + "\n", encoding="utf-8")
         sin_encabezado = Path(self._tmp.name) / "sin.md"
         sin_encabezado.write_text("Solo texto.\n", encoding="utf-8")
         for archivo in (grande, sin_encabezado):
@@ -229,7 +229,7 @@ class LoQueSale(Base):
         self.assertTrue(any("tiene lugar en otros documentos" in l for l in informe), informe)
 
     def test_el_tope_es_de_8_kb(self) -> None:
-        self.assertEqual(ep.TOPE_ESTADO, 8 * 1024)
+        self.assertEqual(ep.TOPE_ESTADO, 10 * 1024)
         self.memoria("- Antes.")
         medio = Path(self._tmp.name) / "medio.md"
         medio.write_text("## Estado vigente — 2026-11-04\n\n" + "x" * 7000 + "\n", encoding="utf-8")

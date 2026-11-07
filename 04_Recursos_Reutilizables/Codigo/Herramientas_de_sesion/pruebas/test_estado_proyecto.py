@@ -405,7 +405,7 @@ class PruebasCierreEnCurso(Base):
         self.assertIn("falta: el estado vigente de la memoria no lleva la fecha de hoy", informe)
 
     def test_sin_cambios_no_exige_la_fecha_y_el_tamano_previo_es_aviso(self) -> None:
-        self.proyecto_con_git(memoria("2026-11-01", extra="x" * 9000))
+        self.proyecto_con_git(memoria("2026-11-01", extra="x" * (ep.TOPE_ESTADO + 1000)))
         lineas, completo = ep.informe_cierre(self.proyecto, HOY)
         self.assertFalse(completo)
         lineas, completo = ep.informe_cierre(self.proyecto, HOY, sin_cambios=True)

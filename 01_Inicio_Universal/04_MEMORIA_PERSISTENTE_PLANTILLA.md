@@ -14,7 +14,7 @@ Un proyecto pequeño puede usar una sección «Memoria y corte vigente» en su p
 
 La memoria empieza con un único **estado vigente**: lo que hoy es verdad del proyecto y lo que sigue. Se reemplaza en cada cambio, no se le añaden entradas. Lo fechado, como unidades terminadas, cortes anteriores o decisiones ya aplicadas, pasa a un archivo de historia aparte, por ejemplo `MEMORIA_HISTORIA.md`, que el estado vigente enlaza. La historia no se reescribe.
 
-- Tamaño máximo propuesto del estado vigente: unos 8 KB, del orden de 80 líneas. Es lo que una sesión puede leer completo al empezar sin gastar la sesión en ello.
+- Tamaño máximo propuesto del estado vigente: unos 10 KB, del orden de 100 líneas. Es lo que una sesión puede leer completo al empezar sin gastar la sesión en ello.
 - Si lo supera, lo que sobra es historia, o detalle que pertenece a otro registro: decisiones, preguntas, roadmap o el propio entregable.
 - En una intervención o un incidente, donde cada paso cambia el estado, los pendientes operativos van al plan de la intervención y no a la memoria, que enlaza el plan. El tamaño del estado vigente se revisa al cerrar cada unidad de trabajo, no solo al cerrar la sesión: en un caso real una memoria pasó de 4 a 6 KB en una sola sesión de intervención.
 - Un proyecto pequeño puede tener el estado vigente como sección y la historia al final del mismo archivo, separadas por un título claro, mientras el estado siga dentro del tamaño.

@@ -15,6 +15,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Cambiado
 
+- El tope del estado vigente de la memoria sube de unos 8 KB a unos 10 KB en las herramientas de sesión, el verificador y la plantilla de memoria (DK-052) ([MK-208](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - El instalador pide como requisitos, en Inicio, el acceso a GitHub y la carpeta de proyectos (con Examinar, obligatoria, que crea y guarda en `~/.kit-universal/carpeta_proyectos.txt`); los botones de Mantenimiento se ajustan al ancho; `/kit-iniciar` propone crear el proyecto dentro de esa carpeta y `/kit-retomar` y `/kit-adoptar` avisan si el proyecto está fuera de ella. ([MK-207](Mantenimiento/REGISTRO_MEJORAS_KIT.md)) ([MK-207](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - «Actualizar el kit» del instalador trae el kit y reinstala los comandos en un solo botón (MK-205) ([MK-205](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
