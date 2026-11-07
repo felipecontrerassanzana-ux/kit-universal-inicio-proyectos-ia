@@ -64,6 +64,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import cobertura  # noqa: E402
 import escribir_estado  # noqa: E402
+import estado_kit  # noqa: E402
 import estado_proyecto  # noqa: E402
 
 NOMBRE = "BITACORA_SESIONES.md"
@@ -266,6 +267,7 @@ def main(argumentos: list[str] | None = None) -> int:
                 lineas = estado_proyecto.informe_ubicacion(raiz, args.registro, args.registrar, hoy)
             elif args.orden == "retomar":
                 lineas = estado_proyecto.informe_retomar(raiz, args.registro, hoy, args.marcas)
+                lineas += ["", "## Versión del kit y sus actualizaciones", "", *estado_kit.informe()]
             elif args.orden == "preparar-cierre":
                 lineas = preparar_cierre(raiz, args.marcas, datetime.now(), args.sin_cambios)
             elif args.iniciar:

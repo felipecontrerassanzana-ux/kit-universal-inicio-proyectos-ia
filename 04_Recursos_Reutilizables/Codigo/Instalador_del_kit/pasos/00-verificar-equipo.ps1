@@ -58,9 +58,11 @@ if ($git) {
     $fallos++
 }
 
-$gitKit = Obtener-EstadoGitKit -Raiz $KitRaiz
+$gitKit = Obtener-EstadoGitKit -Raiz $KitRaiz -Buscar
 $avisosKit = @(if ($gitKit.disponible) { Obtener-AvisosGitKit -Estado $gitKit })
 if ($gitKit.disponible -and $avisosKit.Count -eq 0) { Informar "OK" "Kit en la rama principal ('$($gitKit.rama)'), sin cambios sin confirmar" }
+if ($gitKit.acceso -eq "ok") { Informar "OK" "Acceso al repositorio del kit en GitHub" }
+if ($gitKit.acceso -eq "sin-red") { Informar "INFO" "No se pudo consultar GitHub (sin red o sin respuesta): no se sabe si el kit está al día." }
 if (-not $gitKit.disponible) { Informar "INFO" "Kit sin comprobación de Git: $($gitKit.motivo)." }
 $configuracionGit = Obtener-ConfiguracionGit -Raiz $KitRaiz
 $modeloClaude = Obtener-ModeloPredeterminadoClaude

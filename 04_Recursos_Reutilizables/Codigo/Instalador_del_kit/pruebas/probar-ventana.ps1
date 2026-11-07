@@ -49,7 +49,7 @@ try {
     Probar-Caso "La ventana carga y tiene todos sus controles" {
         $salida = & $interprete -NoProfile -ExecutionPolicy Bypass -File (Join-Path $instalador "instalador.ps1") -SoloCargar -CarpetaDatos (Join-Path $temporal "datos") 2>&1
         Exigir ($LASTEXITCODE -eq 0) "instalador.ps1 -SoloCargar falló: $($salida -join ' ')"
-        Exigir (($salida -join " ") -match "Ventana cargada: 90 controles y 9 gu") "No informó los 90 controles y las nueve guías: $($salida -join ' ')"
+        Exigir (($salida -join " ") -match "Ventana cargada: 91 controles y 10 gu") "No informó los 91 controles y las diez guías: $($salida -join ' ')"
         Exigir (($salida -join " ") -match "Selecci.n de la mudanza: correcta") "La lista de lo que se lleva no se comportó como se espera: $($salida -join ' ')"
     }
 
@@ -80,15 +80,15 @@ try {
         Exigir ((($solo | ForEach-Object { $_.id }) -join ",") -eq "00") "Sin nada marcado solo debe ir el paso 00"
         $todo = @(Nuevo-PlanInstalacion -CarpetaPasos $pasos -Aplicaciones @("claude-code", "codex") -Servicio "github" -Confirmado $true -InstalarGit $true -FijarQuotepath $true -InstalarPython $true)
         $porId = @{}; foreach ($p in $todo) { $porId[$p.id] = $p }
-        Exigir ((($todo | ForEach-Object { $_.id }) -join ",") -eq "00,01,01b,02,04,05") "Faltan pasos: $(($todo | ForEach-Object { $_.id }) -join ',')"
+        Exigir ((($todo | ForEach-Object { $_.id }) -join ",") -eq "00,01,01b,02,04,05,01c") "Faltan pasos: $(($todo | ForEach-Object { $_.id }) -join ',')"
         Exigir ($porId["04"].parametros.Aplicaciones -eq "claude-code,codex") "Las aplicaciones no llegaron al paso 04"
         Exigir (($porId["04"].dependencias -join ",") -eq "02" -and ($porId["05"].dependencias -join ",") -eq "04") "Con Python en el plan, los comandos deben esperarlo"
         Exigir ($porId["01"].parametros.Confirmado -and $porId["01"].parametros.FijarQuotepath -and $porId["01b"].parametros.Confirmado -and $porId["02"].parametros.Confirmado) "La confirmación o core.quotepath no llegaron"
         Exigir ($null -eq $porId["00"].parametros.PSObject.Properties["Confirmado"]) "El diagnóstico no debe recibir confirmación"
         $sinPython = @(Nuevo-PlanInstalacion -CarpetaPasos $pasos -Aplicaciones @("claude-code"))
-        Exigir ((($sinPython | ForEach-Object { $_.id }) -join ",") -eq "00,04,05" -and ((@($sinPython | Where-Object id -eq "04"))[0].dependencias -join ",") -eq "00") "Sin Python en el plan, los comandos no deben esperar un paso que no existe"
+        Exigir ((($sinPython | ForEach-Object { $_.id }) -join ",") -eq "00,04,05,01c" -and ((@($sinPython | Where-Object id -eq "04"))[0].dependencias -join ",") -eq "00") "Sin Python en el plan, los comandos no deben esperar un paso que no existe"
         $soloQuote = @(Nuevo-PlanInstalacion -CarpetaPasos $pasos -FijarQuotepath $true)
-        Exigir ((($soloQuote | ForEach-Object { $_.id }) -join ",") -eq "00,01") "Fijar core.quotepath solo debe sumar el paso 01"
+        Exigir ((($soloQuote | ForEach-Object { $_.id }) -join ",") -eq "00,01,01c") "Fijar core.quotepath solo debe sumar el paso 01 y el acceso a GitHub"
         $fallo = $false; try { Nuevo-PlanInstalacion -CarpetaPasos $pasos -Servicio "bitbucket" | Out-Null } catch { $fallo = $true }
         Exigir $fallo "Un servicio desconocido debía rechazarse"
     }
@@ -149,7 +149,7 @@ try {
     Probar-Caso "Instalación real con el motor, sin confirmación y en carpeta temporal" {
         $carpeta = Join-Path $temporal "instalacion"
         $destino = Join-Path $temporal "comandos instalados"
-        $plan = Nuevo-PlanInstalacion -CarpetaPasos $pasos -Aplicaciones @("claude-code") -KitRaiz $kit -Destino $destino -CarpetaDatos (Join-Path $temporal "datos")
+        $plan = Nuevo-PlanInstalacion -CarpetaPasos $pasos -Aplicaciones @("claude-code") -KitRaiz $kit -Destino $destino -CarpetaDatos (Join-Path $temporal "datos") -OmitirAccesoGithub $true
         $r = Ejecutar-PlanComoLaVentana -Plan $plan -Carpeta $carpeta
         $estados = ($r.resumen.pasos.Values | ForEach-Object { "$($_.id)=$($_.estado)" }) -join " "
         Exigir ($r.codigo -eq 0 -and $r.resumen.resultado -eq "completo") "La instalación no terminó completa: $estados"

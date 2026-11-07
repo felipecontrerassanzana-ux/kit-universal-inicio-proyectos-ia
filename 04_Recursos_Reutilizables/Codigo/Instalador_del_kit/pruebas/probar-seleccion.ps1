@@ -72,7 +72,7 @@ try {
         $texto = (@(Obtener-Pendientes -Equipo $equipo -Seleccion $s -Apps $appsVacias) -join " | ")
         Exigir ($texto -match "Anthropic.ClaudeCode" -and $texto -match "Comandos del kit para Claude Code: se instalan, faltan los 9") "Lo que se hará no nombra la aplicación y sus comandos: $texto"
         $plan = @(Nuevo-PlanInstalacion -CarpetaPasos $pasos -Confirmado $true -Aplicaciones $s.comandosApps -InstalarAplicaciones $s.instalarApps -InstalarGit $s.instalarGit -FijarQuotepath $s.fijarQuotepath -InstalarPython $s.instalarPython)
-        Exigir ((($plan | ForEach-Object { $_.id }) -join ",") -eq "00,01,02,03b,04,05") "El plan no tiene los pasos esperados: $(($plan | ForEach-Object { $_.id }) -join ',')"
+        Exigir ((($plan | ForEach-Object { $_.id }) -join ",") -eq "00,01,02,03b,04,05,01c") "El plan no tiene los pasos esperados: $(($plan | ForEach-Object { $_.id }) -join ',')"
         Exigir (((@($plan | Where-Object id -eq "04"))[0].dependencias -join ",") -eq "02") "Los comandos deben esperar a Python"
     }
 

@@ -1,7 +1,7 @@
 ﻿<#
 .SINOPSIS
   Paso 13, mantenimiento. Muestra qué traería actualizar el kit y, con -Confirmado, lo actualiza con
-  git pull --ff-only. Solo actualiza si el kit es una copia con Git, en su rama principal, sin cambios sin
+  git pull --ff-only (el plan de «Actualizar el kit» reinstala los comandos justo después). Solo actualiza si el kit es una copia con Git, en su rama principal, sin cambios sin
   confirmar y sin commits propios que el remoto no tenga.
 
 .NOTAS
@@ -30,5 +30,5 @@ if (-not $Confirmado) { Write-Host "VISTA PREVIA: no se cambió nada. Pulse «Ac
 
 Usar-StderrTolerante { & $git -C $KitRaiz pull --ff-only --quiet origin $estado.nombrePrincipal 2>&1 | ForEach-Object { Write-Host ("{0}" -f $_) } }
 if ($LASTEXITCODE -ne 0) { Write-Host "ERROR: git pull terminó con código $LASTEXITCODE. El kit no cambió."; exit 1 }
-Write-Host "Correcto: el kit está en la versión $(Obtener-VersionKit -Raiz $KitRaiz). Reinstale los comandos para que lleven la versión nueva."
+Write-Host "Correcto: el kit está en la versión $(Obtener-VersionKit -Raiz $KitRaiz). Los comandos se reinstalan en el paso siguiente."
 exit 0

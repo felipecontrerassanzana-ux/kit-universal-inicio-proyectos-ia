@@ -8,6 +8,18 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+### Agregado
+
+- El estado del kit frente a GitHub y a los comandos instalados, en `/kit-retomar` y al abrir el instalador, y el paso «Acceso a GitHub» como requisito de la instalación (MK-205, DK-050) ([MK-205](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Cambiado
+
+- «Actualizar el kit» del instalador trae el kit y reinstala los comandos en un solo botón (MK-205) ([MK-205](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Corregido
+
+- `Obtener-EstadoGitKit` fallaba con Windows PowerShell 5.1 si `origin/HEAD` no estaba definido (MK-205) ([MK-205](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ## [3.19.1] - 2026-11-06
 
 Por qué PARCHE: Salen juntas las unidades sin publicar (MK-189 a MK-204), todas de comandos, herramientas y registros; ninguna cambia una regla del núcleo. Excepción decidida por Felipe (DK-049), con el criterio de DK-048, para que los equipos sepan qué versión de los comandos tienen.

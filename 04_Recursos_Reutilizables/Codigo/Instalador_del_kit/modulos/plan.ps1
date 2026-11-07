@@ -41,7 +41,7 @@ function Nuevo-PlanInstalacion {
       Arma el plan con lo que la persona dejó marcado. -Confirmado es la casilla de aceptación: sin ella, los
       pasos que instalan terminan con «falta confirmación» en vez de instalar. Solo entran los pasos que hacen
       algo: Git y core.quotepath si se marcaron, el servicio remoto si se eligió uno, Python si se marcó, las
-      aplicaciones, los comandos y los accesos. -Destino y -DestinoAccesos se usan solo en pruebas.
+      aplicaciones, los comandos y los accesos, más el acceso a GitHub si hay algo que hacer. -Destino y -DestinoAccesos se usan solo en pruebas.
     #>
     param(
         [Parameter(Mandatory = $true)][string]$CarpetaPasos,
@@ -57,7 +57,8 @@ function Nuevo-PlanInstalacion {
         [string]$DestinoAccesos = "",
         [bool]$InstalarGit = $false,
         [bool]$FijarQuotepath = $false,
-        [bool]$InstalarPython = $false
+        [bool]$InstalarPython = $false,
+        [bool]$OmitirAccesoGithub = $false
     )
     $lista = (@($Aplicaciones | Where-Object { $_ }) -join ",")
     $porInstalar = (@($InstalarAplicaciones | Where-Object { $_ }) -join ",")
@@ -85,6 +86,12 @@ function Nuevo-PlanInstalacion {
         $antesAccesos = if (@($InstalarAplicaciones) -contains "vscode") { @("03b") } else { @("00") }
         $plan += Nuevo-PasoPlan -Id "06" -Nombre "Accesos de los proyectos" -Script (Join-Path $CarpetaPasos "06-accesos-escritorio.ps1") -Parametros @{ Raices = $RaicesAccesos; Excluir = $ExcluirAccesos; Destino = $DestinoAccesos; KitRaiz = $KitRaiz; CarpetaDatos = $CarpetaDatos; Confirmado = $Confirmado } -Dependencias $antesAccesos
     }
+    # El acceso al repositorio del kit en GitHub es un requisito del kit: sin él no hay actualizaciones. Entra en toda instalación que haga algo
+    # y, si falla, el plan no queda completo. -OmitirAccesoGithub se usa solo en pruebas, para no depender de la red.
+    if ($plan.Count -gt 1 -and -not $OmitirAccesoGithub) {
+        $despuesDeGit = if ($InstalarGit -or $FijarQuotepath) { @("01") } else { @("00") }
+        $plan += Nuevo-PasoPlan -Id "01c" -Nombre "Acceso a GitHub (requisito)" -Script (Join-Path $CarpetaPasos "01c-acceso-github.ps1") -Parametros @{ KitRaiz = $KitRaiz } -Dependencias $despuesDeGit
+    }
     return $plan
 }
 
@@ -104,7 +111,7 @@ function Nuevo-PlanMantenimiento {
       lo aceptó en la ventana. -Destino y -CarpetaDatos se usan en pruebas.
     #>
     param(
-        [Parameter(Mandatory = $true)][ValidateSet("versiones", "reinstalar", "retirar-obsoletos", "desinstalar", "ver-cambios", "actualizar-kit", "exportar-diagnostico", "mover-comprobar", "mover-aplicar", "mover-borrar", "mudanza-revisar", "mudanza-reparar")][string]$Accion,
+        [Parameter(Mandatory = $true)][ValidateSet("versiones", "reinstalar", "retirar-obsoletos", "desinstalar", "ver-cambios", "actualizar-kit", "conectar-github", "exportar-diagnostico", "mover-comprobar", "mover-aplicar", "mover-borrar", "mudanza-revisar", "mudanza-reparar")][string]$Accion,
         [Parameter(Mandatory = $true)][string]$CarpetaPasos,
         [string[]]$Aplicaciones = @(),
         [bool]$Confirmado = $false,
@@ -129,7 +136,16 @@ function Nuevo-PlanMantenimiento {
         "retirar-obsoletos" { return @(Nuevo-PasoPlan -Id "11" -Nombre "Retirar los comandos obsoletos" -Script (Join-Path $CarpetaPasos "11-retirar-obsoletos.ps1") -Parametros ($comunes + @{ Confirmado = $Confirmado })) }
         "desinstalar" { return @(Nuevo-PasoPlan -Id "12" -Nombre "Desinstalar los comandos" -Script (Join-Path $CarpetaPasos "12-desinstalar-comandos.ps1") -Parametros ($comunes + @{ Confirmado = $Confirmado })) }
         "ver-cambios" { return @(Nuevo-PasoPlan -Id "13" -Nombre "Ver qué cambiaría el kit" -Script (Join-Path $CarpetaPasos "13-actualizar-kit.ps1") -Parametros @{ KitRaiz = $KitRaiz }) }
-        "actualizar-kit" { return @(Nuevo-PasoPlan -Id "13" -Nombre "Actualizar el kit" -Script (Join-Path $CarpetaPasos "13-actualizar-kit.ps1") -Parametros @{ KitRaiz = $KitRaiz; Confirmado = $Confirmado }) }
+        "actualizar-kit" {
+            # Un solo botón: se trae el kit y, si salió bien, se reinstalan los comandos desde la versión nueva.
+            $pasos = @(Nuevo-PasoPlan -Id "13" -Nombre "Actualizar el kit" -Script (Join-Path $CarpetaPasos "13-actualizar-kit.ps1") -Parametros @{ KitRaiz = $KitRaiz; Confirmado = $Confirmado })
+            if ($Confirmado) {
+                $pasos += Nuevo-PasoPlan -Id "04" -Nombre "Reinstalar los comandos" -Script (Join-Path $CarpetaPasos "04-instalar-comandos.ps1") -Parametros ($comunes + @{ CarpetaDatos = $CarpetaDatos }) -Dependencias @("13")
+                $pasos += Nuevo-PasoPlan -Id "05" -Nombre "Verificación final" -Script (Join-Path $CarpetaPasos "05-verificacion-final.ps1") -Parametros $comunes -Dependencias @("04")
+            }
+            return $pasos
+        }
+        "conectar-github" { return @(Nuevo-PasoPlan -Id "01c" -Nombre "Conectar con GitHub" -Script (Join-Path $CarpetaPasos "01c-acceso-github.ps1") -Parametros @{ KitRaiz = $KitRaiz }) }
         "mover-comprobar" { return @(Nuevo-PasoPlan -Id "15" -Nombre "Comprobar la mudanza de carpetas" -Script (Join-Path $CarpetaPasos "15-mover-carpeta.ps1") -Parametros (Nuevos-ParametrosMover @{ KitRaiz = $KitRaiz; Desde = $MoverDesde; Hasta = $MoverHasta; Forzar = $Forzar } $CarpetaDatos $MoverSolo)) }
         "mover-aplicar" { return @(Nuevo-PasoPlan -Id "15" -Nombre "Copiar, verificar y mover las carpetas" -Script (Join-Path $CarpetaPasos "15-mover-carpeta.ps1") -Parametros (Nuevos-ParametrosMover @{ KitRaiz = $KitRaiz; Desde = $MoverDesde; Hasta = $MoverHasta; Aplicar = $true; Forzar = $Forzar } $CarpetaDatos $MoverSolo)) }
         "mover-borrar" { return @(Nuevo-PasoPlan -Id "15" -Nombre "Borrar el original de la mudanza" -Script (Join-Path $CarpetaPasos "15-mover-carpeta.ps1") -Parametros @{ KitRaiz = $KitRaiz; BorrarOriginal = $MoverRegistro; Aplicar = $true }) }

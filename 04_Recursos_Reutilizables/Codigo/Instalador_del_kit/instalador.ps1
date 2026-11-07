@@ -51,7 +51,7 @@ $controlesEsperados = @(
     "ChkClaude", "ChkCodex", "ChkOpencode", "CmbServicio", "TextoPendientes", "ChkAcepto",
     "BtnInstalar", "BtnDiagnosticar", "ListaPasos", "BtnDetener", "TextoConsola", "TextoResumen", "BtnGuardarResumen",
     "ListaGuias", "VisorGuia", "TextoGuiaActual", "BtnAbrirGuia", "TxtBuscarGuia", "BtnBuscarGuia", "TextoResultados", "ListaResultados", "TextoAcuerdos", "TextoAvisos", "TextoAvisoMant", "BtnVersiones", "BtnReinstalar", "BtnRetirar", "BtnDesinstalar",
-    "BtnVerCambios", "BtnActualizarKit", "BtnExportar", "BtnCarpetaKit", "BtnCarpetaComandos", "BtnCarpetaRegistros", "TextoRegistro", "TextoSalidaMant",
+    "BtnVerCambios", "BtnActualizarKit", "BtnConectarGithub", "BtnExportar", "BtnCarpetaKit", "BtnCarpetaComandos", "BtnCarpetaRegistros", "TextoRegistro", "TextoSalidaMant",
     "TabMover", "TxtMoverDesde", "BtnMoverDesde", "TxtMoverHasta", "BtnMoverHasta", "ChkMoverForzar", "BtnMoverListar", "LstMoverElementos", "BtnMoverComprobar", "BtnMoverAplicar", "BtnMoverBorrar", "BtnMoverRevisar", "BtnMoverReparar", "TextoUltimaMudanza", "TextoEstadoMover", "TextoSalidaMover",
     "ChkInstClaude", "ChkInstCodex", "ChkInstVscode", "TextoManual", "ChkAccesos", "TxtRaices", "TxtExcluir",
     "TextoAppClaude", "TextoAppCodex", "TextoAppOpencode", "TextoPython", "ChkPython", "TextoGit", "ChkGit", "ChkQuotepath", "TextoVscode", "TextoBloqueo",
@@ -201,7 +201,7 @@ function Actualizar-Controles {
     $c.BtnDiagnosticar.IsEnabled = -not $enCurso
     $c.BtnDetener.IsEnabled = $enCurso -and ($script:ejecucion.Tipo -eq "instalacion") -and -not $script:ejecucion.DetencionPedida
     foreach ($boton in @($c.BtnVersiones, $c.BtnReinstalar, $c.BtnRetirar, $c.BtnDesinstalar)) { $boton.IsEnabled = (-not $enCurso) -and $hayApps }
-    foreach ($boton in @($c.BtnVerCambios, $c.BtnActualizarKit, $c.BtnExportar)) { $boton.IsEnabled = -not $enCurso }
+    foreach ($boton in @($c.BtnVerCambios, $c.BtnActualizarKit, $c.BtnConectarGithub, $c.BtnExportar)) { $boton.IsEnabled = -not $enCurso }
     $hayCarpetas = ($c.TxtMoverDesde.Text.Trim().Length -gt 0) -and ($c.TxtMoverHasta.Text.Trim().Length -gt 0)
     $haySeleccion = (Obtener-SeleccionMover) -ne ""
     $c.BtnMoverListar.IsEnabled = (-not $enCurso) -and ($c.TxtMoverDesde.Text.Trim().Length -gt 0)
@@ -467,7 +467,7 @@ function Iniciar-Mantenimiento {
     $aplicaciones = @($script:appsMantenimiento)
     $plan = Nuevo-PlanMantenimiento -Accion $Accion -CarpetaPasos (Join-Path $aqui "pasos") -Aplicaciones $aplicaciones -Confirmado $Confirmado -KitRaiz $kit -CarpetaDatos $CarpetaDatos
     $carpeta = Join-Path $CarpetaDatos ("ejecuciones\{0}-{1}" -f (Get-Date -Format "yyyyMMdd-HHmmss"), $Accion)
-    $tipo = if ($Accion -in @("versiones", "ver-cambios", "exportar-diagnostico")) { "mantenimiento-lectura" } else { "mantenimiento-escritura" }
+    $tipo = if ($Accion -in @("versiones", "ver-cambios", "conectar-github", "exportar-diagnostico")) { "mantenimiento-lectura" } else { "mantenimiento-escritura" }
     $c.TextoSalidaMant.Text = ""
     Agregar-Consola "=== Mantenimiento: $Accion ==="
     Escribir-Estado "Mantenimiento en curso: $Accion."
@@ -643,8 +643,9 @@ $c.BtnMoverReparar.Add_Click({
 })
 $c.BtnVerCambios.Add_Click({ Iniciar-Mantenimiento -Accion "ver-cambios" })
 $c.BtnActualizarKit.Add_Click({
-    if (Confirmar-Accion "Se traerán al kit los cambios del remoto con git pull --ff-only. Solo se hace si el kit está en su rama principal y sin cambios sin confirmar. ¿Continuar?") { Iniciar-Mantenimiento -Accion "actualizar-kit" -Confirmado $true }
+    if (Confirmar-Accion "Se traerán al kit los cambios del remoto con git pull --ff-only y, si salió bien, se reinstalarán los comandos con la versión nueva. Solo se hace si el kit está en su rama principal y sin cambios sin confirmar. ¿Continuar?") { Iniciar-Mantenimiento -Accion "actualizar-kit" -Confirmado $true }
 })
+$c.BtnConectarGithub.Add_Click({ Iniciar-Mantenimiento -Accion "conectar-github" })
 $c.BtnExportar.Add_Click({ Iniciar-Mantenimiento -Accion "exportar-diagnostico" })
 $c.BtnCarpetaKit.Add_Click({ Start-Process -FilePath "explorer.exe" -ArgumentList ('"{0}"' -f $kit) })
 $c.BtnCarpetaRegistros.Add_Click({

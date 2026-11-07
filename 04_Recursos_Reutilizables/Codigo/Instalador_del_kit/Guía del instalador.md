@@ -48,7 +48,8 @@ Lo abres tú, con doble clic en `Instalador del kit.cmd`, que está en la carpet
 | Todo lo de «Qué se hará» en Inicio | La casilla de aceptación |
 | Retirar comandos obsoletos | Una pregunta antes de empezar |
 | Desinstalar los comandos | Una pregunta antes de empezar |
-| Actualizar el kit | Una pregunta antes de empezar |
+| Actualizar el kit | Una pregunta antes de empezar; trae el kit y reinstala los comandos |
+| Conectar con GitHub | Abre el inicio de sesión si hace falta; no pide ni guarda tu contraseña |
 
 Revisar el equipo, ver versiones, ver los cambios del kit, exportar el diagnóstico y abrir carpetas no cambian nada y no preguntan. Reinstalar tampoco pregunta, porque solo reemplaza lo del kit por la versión vigente.
 
@@ -58,7 +59,8 @@ Revisar el equipo, ver versiones, ver los cambios del kit, exportar el diagnóst
 |---|---|
 | «El kit está en la rama…, no en la principal» | El kit tiene trabajo sin integrar. Un proyecto que lo adopte o lo revise leería eso y no lo vigente. Vuelve el kit a su rama principal antes de usarlo en un proyecto |
 | «El kit tiene… cambios sin confirmar» | Hay archivos del kit modificados. Si no sabes por qué, no lo uses en un proyecto hasta aclararlo |
-| «La copia del kit va… detrás del remoto» | Hay una versión más nueva. En Mantenimiento: Ver cambios del kit y después Actualizar el kit |
+| «La copia del kit va… detrás del remoto» | Hay una versión más nueva. En Mantenimiento: Actualizar el kit (también reinstala los comandos) |
+| «Sin acceso al repositorio del kit en GitHub» | Tu cuenta no ve el repositorio privado, y sin eso no hay actualizaciones (es un requisito del kit). Pulsa Conectar con GitHub, inicia sesión con la cuenta que invitó el responsable y acepta la invitación como colaborador (llega por correo) |
 | «Git no tiene identidad» | Sin nombre y correo no se pueden hacer commits. Fíjalos con `git config`, para todos tus proyectos o para uno solo |
 | «Git muestra los nombres con tildes y ñ como códigos» | Sin el ajuste `core.quotepath`, Git escribe `Gu\303\255a` en vez de `Guía`, y la IA puede no reconocer el archivo. Sirve si usas Git y tus nombres llevan tildes o ñ; si no, no cambia nada. No toca archivos. Viene marcado en «Tildes en Git»; para deshacerlo: `git config --global --unset core.quotepath` |
 | «El modelo predeterminado de Claude Code es… opus» | Toda sesión nueva empieza con el modelo más capaz, también para tareas simples, y gasta más. Se cambia dentro de Claude Code, con `/model sonnet` |
@@ -66,7 +68,7 @@ Revisar el equipo, ver versiones, ver los cambios del kit, exportar el diagnóst
 ## Cuando algo cambia
 
 - **Moviste el kit a otra carpeta.** Los comandos guardan la ruta del kit, y los proyectos la leen de `.kit-universal/ruta.txt`, en tu carpeta personal. Abre el instalador desde la nueva ubicación y, en Mantenimiento, pulsa Reinstalar los comandos: actualiza las dos cosas. Ver versiones te muestra «otra copia» si alguno quedó apuntando a la carpeta anterior.
-- **Salió una versión nueva del kit.** En Mantenimiento: Ver cambios del kit, Actualizar el kit y Reinstalar los comandos. Solo funciona si el kit se copió con Git.
+- **Salió una versión nueva del kit.** El instalador lo avisa al abrirse, y `/kit-retomar` también. En Mantenimiento, Actualizar el kit trae los cambios y reinstala los comandos. Solo funciona si el kit se copió con Git y tu cuenta de GitHub tiene acceso al repositorio.
 - **Cambias de equipo.** Copia o clona el kit, ábrelo desde ahí y haz la primera vez otra vez. Tus proyectos no se mueven solos: eso está propuesto, pero todavía no existe.
 - **Quieres quitar los comandos.** Mantenimiento, Desinstalar los comandos. Solo retira los que instaló este kit y deja intactos los de otras personas.
 - **Algo falló y quieres pedir ayuda.** Abre Consola para ver qué pasó y usa Exportar diagnóstico. El archivo queda en la carpeta de registros, con las claves ocultas y sin tu nombre ni tu correo. Léelo antes de compartirlo.
