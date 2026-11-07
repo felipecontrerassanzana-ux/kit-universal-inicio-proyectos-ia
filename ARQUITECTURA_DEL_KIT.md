@@ -40,7 +40,7 @@ El código es determinista, no consume contexto y no alucina. La IA aporta juici
 - **Núcleo, métodos y módulos.** Texto que la IA lee. El núcleo es lo que usa todo proyecto: iniciar, recibir, retomar, pausar, el control de colaboración y decisiones. Los métodos son transversales (investigar, analizar fuentes, comparar alternativas, trazabilidad). Los módulos se eligen según el tipo de trabajo: documental, evaluación de productos, sitios web, procesos, instalación y mantenimiento recuperable, migración entre proveedores de IA.
 - **Comandos.** Diez procedimientos con el estándar de skills, que se instalan y se adaptan a tres aplicaciones: Claude Code, ChatGPT Codex y OpenCode. Una persona los invoca; la IA no los dispara sola.
 - **Herramientas.** Cumplen lo que el texto solo pide. Se describen en la sección 5.
-- **Instalador.** Una ventana de Windows que prepara el equipo (Git, Python, VS Code), detecta las aplicaciones, instala los comandos, crea los accesos, mantiene el kit y mueve carpetas de proyectos.
+- **Instalador.** Una ventana de Windows que prepara el equipo (Git, Python, VS Code), detecta las aplicaciones, instala los comandos, crea los accesos, mantiene el kit y mueve carpetas de proyectos. Pide como requisitos el acceso al repositorio del kit en GitHub y una carpeta de proyectos; el kit se actualiza hasta su última versión publicada (la etiqueta `vX.Y.Z`, no la punta de `main`) y los comandos se reinstalan en el mismo paso.
 
 La metodología no depende de Windows ni de una aplicación. El instalador y el núcleo recuperable sí son de Windows. Algunas herramientas de medición leen hoy los registros que guarda Claude Code (sección 8).
 
@@ -74,7 +74,7 @@ Tres propiedades sostienen el modelo:
 </picture>
 </p>
 
-`sesion.py` reúne lo mecánico en cada extremo. Al retomar: ubicación del proyecto, lista de lectura obligatoria, estado vigente, marcas de lo no comprobado y estado de Git. Al cerrar: reemplazo del estado, archivo de lo anterior y registro de la sesión.
+`sesion.py` reúne lo mecánico en cada extremo. Al retomar: ubicación del proyecto, lista de lectura obligatoria, estado vigente, marcas de lo no comprobado, estado de Git y estado del propio kit frente a GitHub y de los comandos instalados (al día, atrasado o sin acceso). Al cerrar: la marca de que el cierre empezó, el reemplazo del estado, el archivo de lo anterior, el registro de la sesión y una verificación final con la medición de consumo.
 
 Dos propiedades de seguridad del cierre:
 
@@ -90,6 +90,7 @@ Dos propiedades de seguridad del cierre:
 
 - **Freno temprano.** Un gancho en cada mensaje mide cuántos tokens de contexto leyó la última respuesta. El diseño es que, por debajo de 150.000 tokens (configurable), no añada nada al chat; al cruzarlo, avisa que conviene cerrar con `/kit-cierre` y limpiar con `/clear`. Que por debajo del umbral no inyecte nada en uso real se dedujo del registro y de las pruebas; no se distinguió de que el gancho no corriera.
 - **Medición por proyecto.** `tiempo_por_proyecto.py` calcula las horas de trabajo activo (una pausa mayor de 15 minutos no cuenta) y `consumo_por_proyecto.py` los tokens por proyecto, sesión y comando. Ambos leen los registros de Claude Code, reconocen los registros de mudanza para no contar dos veces una conversación copiada y unen bajo la ubicación actual la historia de un proyecto que cambió de carpeta.
+- **Delegar en agentes no abarata por sí solo.** En una medición (una sola, con documentos distintos), repartir la lectura de tres documentos en tres agentes en paralelo costó 3,2 veces más entrada que leerlos en línea, porque cada agente arranca con su propio contexto y cada informe que vuelve hace releer la conversación principal. El kit no usa agentes para lecturas paralelizables; el adaptador de Claude Code resume qué hereda y cuánto cuesta cada mecanismo de delegación (`MODELOS.md`).
 - **No se recorta la lectura inicial.** Se probó y recortarla perdía contexto con un ahorro marginal. Lo que el kit ataca es el alargamiento de las sesiones.
 
 ### 5.4. Reconocimiento y verificación en solo lectura
@@ -127,6 +128,12 @@ Para probar los comandos sin tocar un proyecto real, el banco clona un proyecto 
 
 Muchos proyectos terminan en documentos que lee una gerencia o un cliente. El kit separa el estilo denso que lee la IA de la prosa que lee una persona: un método de narrativa con criterios editoriales, un revisor automático (`revision_redaccion.py`) que marca repeticiones y oraciones sobrecargadas, una plantilla de informe ejecutivo con variantes (cierre, avance, decisión) y un generador de PDF sin dependencias.
 
+### 5.8. Pruebas ligadas al código
+
+Desde la 3.21.0 el núcleo trae una regla para los proyectos con código: declaran en `pruebas.json` qué pruebas protegen qué código, y mientras trabajan corren solo las que corresponden a lo que cambió. `pruebas_por_alcance.py`, una herramienta opcional sin dependencias, lee esa declaración y el diff de Git, elige los grupos afectados y los que dependen de ellos, y corre todo cuando no puede saber qué cambió: ante la duda no omite nada. Una guardia compara lo declarado con las importaciones del código Python para que el mapa no envejezca.
+
+El mantenimiento del propio kit usa un mapa aparte (`alcance_del_flujo.py`) para el flujo de GitHub, que corre en Windows y solo lo que corresponde a lo que cambió. Que el kit pase a usar la herramienta común está pendiente de verla en un proyecto real con código.
+
 ## 6. Qué garantiza y qué no
 
 Este es el contrato real del kit. Conviene leerlo antes de depender de él.
@@ -162,12 +169,12 @@ Una segunda IA que audite el repositorio no se acepta a ciegas: cada hallazgo se
 
 **Límites actuales.** El [README](README.md) lleva la lista vigente de lo probado y lo no probado; aquí quedan los que son de diseño:
 
-- **Asimetría entre aplicaciones.** Los diez comandos se instalan en las tres aplicaciones, pero la medición de horas y tokens, el aviso por gancho y la cobertura comprobada por código leen hoy los registros de Claude Code. En OpenCode y en ChatGPT Codex la lectura se declara a mano. Está en investigación qué registro guarda cada una.
+- **Asimetría entre aplicaciones.** Los diez comandos se instalan en las tres aplicaciones, pero la medición de horas y tokens, el aviso por gancho y la cobertura comprobada por código leen hoy los registros de Claude Code. En OpenCode y en ChatGPT Codex la lectura se declara a mano. Está en investigación qué registro guarda cada una. Para Codex hay un gancho opcional que le dice a la IA qué modelo está en uso, con la traducción de niveles a sus modelos todavía provisional.
 - **Uso real frente a pruebas.** Recibir, adoptar, revisar, retomar, redactar y cerrar tienen rodaje real, casi todo en Claude Code. Otros flujos se validaron en sesiones autónomas sobre copias y esperan su primer recorrido en un encargo real.
 - **Adopción gradual.** Una versión nueva del kit nunca se impone a un proyecto en marcha: la adopta la persona cuando decide, con `/kit-adoptar`. Los proyectos pueden seguir en versiones anteriores.
 - **Plataforma.** El instalador y el núcleo recuperable son de Windows. Las herramientas en Python no dependen del sistema.
 
-**Respaldo de pruebas.** Más de quinientas pruebas de Python y doce suites de PowerShell, estas validadas en Windows PowerShell 5.1 y en PowerShell 7. El comprobador de coherencia y las pruebas de Python se ejecutan en Windows y Linux, con GitHub Actions, en cada solicitud de revisión; no se integra con el flujo en rojo.
+**Respaldo de pruebas.** Más de quinientas pruebas de Python y doce suites de PowerShell, estas validadas en Windows PowerShell 5.1 y en PowerShell 7. El comprobador de coherencia corre siempre, y las pruebas de Python y de PowerShell corren en Windows y solo las que corresponden a lo que cambió la solicitud, con GitHub Actions, en cada solicitud de revisión; no se integra con el flujo en rojo.
 
 ## 9. Por qué este diseño y no otro
 
