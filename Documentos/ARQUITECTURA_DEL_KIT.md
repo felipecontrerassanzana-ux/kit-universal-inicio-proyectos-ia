@@ -1,6 +1,6 @@
 # Arquitectura del Kit Universal de Inicio de Proyectos con IA
 
-Versión del kit 3.21.0 · 2026-11-07. Este documento explica cómo está construido el kit y por qué. Es para quien quiera entender qué implica adoptarlo: una persona de ingeniería que evalúa si confiar en él, quien lo mantiene, o quien lo quiere extender. No enseña a usarlo: para eso están el [README](README.md) y el [manual de usuario](MANUAL_USUARIO.md). Tampoco repite el inventario de archivos ni las cifras de cada versión, porque cambian con cada cambio; esas viven en el README y en el [CHANGELOG](CHANGELOG.md).
+Versión del kit 3.21.0 · 2026-11-07. Este documento explica cómo está construido el kit y por qué. Es para quien quiera entender qué implica adoptarlo: una persona de ingeniería que evalúa si confiar en él, quien lo mantiene, o quien lo quiere extender. No enseña a usarlo: para eso están el [README](../README.md) y el [manual de usuario](../MANUAL_USUARIO.md). Tampoco repite el inventario de archivos ni las cifras de cada versión, porque cambian con cada cambio; esas viven en el README y en el [CHANGELOG](../CHANGELOG.md).
 
 Autoría: Felipe Contreras, con Claude.
 
@@ -33,7 +33,7 @@ El código es determinista, no consume contexto y no alucina. La IA aporta juici
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="04_Recursos_Reutilizables/Imagenes/capas_del_kit_oscuro.svg">
   <source media="(prefers-color-scheme: light)" srcset="04_Recursos_Reutilizables/Imagenes/capas_del_kit_claro.svg">
-  <img alt="Capas del kit, de arriba abajo: la persona escribe un comando y decide; los comandos del kit, diez procedimientos instalados para Claude Code, ChatGPT Codex y OpenCode, llaman a las herramientas locales, en Python y PowerShell sin dependencias externas; las herramientas leen y escriben los archivos del proyecto bajo Git, la única fuente de verdad (reglas, memoria, decisiones, registros y entregables). A un lado, las reglas y el método, texto que lee la IA: el núcleo común, los métodos transversales y los módulos por tipo de trabajo" src="04_Recursos_Reutilizables/Imagenes/capas_del_kit_claro.svg">
+  <img alt="Capas del kit, de arriba abajo: la persona escribe un comando y decide; los comandos del kit, diez procedimientos instalados para Claude Code, ChatGPT Codex y OpenCode, llaman a las herramientas locales, en Python y PowerShell sin dependencias externas; las herramientas leen y escriben los archivos del proyecto bajo Git, la única fuente de verdad (reglas, memoria, decisiones, registros y entregables). A un lado, las reglas y el método, texto que lee la IA: el núcleo común, los métodos transversales y los módulos por tipo de trabajo" src="../04_Recursos_Reutilizables/Imagenes/capas_del_kit_claro.svg">
 </picture>
 </p>
 
@@ -70,7 +70,7 @@ Tres propiedades sostienen el modelo:
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="04_Recursos_Reutilizables/Imagenes/sesion_codigo_e_ia_oscuro.svg">
   <source media="(prefers-color-scheme: light)" srcset="04_Recursos_Reutilizables/Imagenes/sesion_codigo_e_ia_claro.svg">
-  <img alt="Qué hace el código y qué hace la IA en cada tramo de una sesión. Al retomar, el código reúne el estado, revisa Git, lista la lectura obligatoria y comprueba que se abrió de verdad; la IA lee entero, contrasta, informa y propone. Al trabajar, el código mide horas y tokens y avisa si la conversación pasa de 150k tokens; tú pides, la IA propone, tú apruebas y la IA ejecuta y comprueba. Al cerrar, el código cruza los pendientes del estado anterior con el nuevo, archiva sin duplicar la historia y detecta un cierre interrumpido; la IA redacta el nuevo estado y registra decisiones y bitácora, y tú autorizas el commit. La sesión siguiente empieza en una conversación nueva y retoma desde los archivos" src="04_Recursos_Reutilizables/Imagenes/sesion_codigo_e_ia_claro.svg">
+  <img alt="Qué hace el código y qué hace la IA en cada tramo de una sesión. Al retomar, el código reúne el estado, revisa Git, lista la lectura obligatoria y comprueba que se abrió de verdad; la IA lee entero, contrasta, informa y propone. Al trabajar, el código mide horas y tokens y avisa si la conversación pasa de 150k tokens; tú pides, la IA propone, tú apruebas y la IA ejecuta y comprueba. Al cerrar, el código cruza los pendientes del estado anterior con el nuevo, archiva sin duplicar la historia y detecta un cierre interrumpido; la IA redacta el nuevo estado y registra decisiones y bitácora, y tú autorizas el commit. La sesión siguiente empieza en una conversación nueva y retoma desde los archivos" src="../04_Recursos_Reutilizables/Imagenes/sesion_codigo_e_ia_claro.svg">
 </picture>
 </p>
 
@@ -108,7 +108,7 @@ Mover un proyecto, o una carpeta con muchos, cambia rutas absolutas y enlaces re
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="04_Recursos_Reutilizables/Imagenes/mudanza_verificada_oscuro.svg">
   <source media="(prefers-color-scheme: light)" srcset="04_Recursos_Reutilizables/Imagenes/mudanza_verificada_claro.svg">
-  <img alt="Mudanza verificada en cinco pasos: comprobar (manifiesto del origen y previsión de restos), copiar sin seguir enlaces simbólicos, verificar byte por byte con código independiente, reescribir rutas absolutas y enlaces relativos con respaldo, y barrer los restos de la ruta antigua. Si no queda ninguno, la mudanza queda completa y se puede borrar el original; si queda alguno, queda incompleta y se bloquea el borrado" src="04_Recursos_Reutilizables/Imagenes/mudanza_verificada_claro.svg">
+  <img alt="Mudanza verificada en cinco pasos: comprobar (manifiesto del origen y previsión de restos), copiar sin seguir enlaces simbólicos, verificar byte por byte con código independiente, reescribir rutas absolutas y enlaces relativos con respaldo, y barrer los restos de la ruta antigua. Si no queda ninguno, la mudanza queda completa y se puede borrar el original; si queda alguno, queda incompleta y se bloquea el borrado" src="../04_Recursos_Reutilizables/Imagenes/mudanza_verificada_claro.svg">
 </picture>
 </p>
 
@@ -161,13 +161,13 @@ La regla de evolución del repositorio es estricta: **no se agrega una regla sin
 
 Una segunda IA que audite el repositorio no se acepta a ciegas: cada hallazgo se contrasta con el código y con la documentación oficial vigente de la herramienta, se adoptan los defectos confirmados y se descarta con números lo demás.
 
-**Cómo se versiona.** La versión del kit cambia cuando cambia una regla del núcleo, no por cada herramienta o documento. Las reglas completas están en [CONTRIBUTING](CONTRIBUTING.md). Este documento describe el diseño, así que su contenido se edita cuando cambia el diseño, no con cada herramienta. Su cabecera lleva «Versión del kit X»: el comprobador de coherencia la cruza con el CHANGELOG y la herramienta que publica versiones la actualiza sola. Esa actualización es mecánica y no prueba que el contenido siga vigente: releerlo al publicar una versión que toca el núcleo es parte de cerrarla.
+**Cómo se versiona.** La versión del kit cambia cuando cambia una regla del núcleo, no por cada herramienta o documento. Las reglas completas están en [CONTRIBUTING](../.github/CONTRIBUTING.md). Este documento describe el diseño, así que su contenido se edita cuando cambia el diseño, no con cada herramienta. Su cabecera lleva «Versión del kit X»: el comprobador de coherencia la cruza con el CHANGELOG y la herramienta que publica versiones la actualiza sola. Esa actualización es mecánica y no prueba que el contenido siga vigente: releerlo al publicar una versión que toca el núcleo es parte de cerrarla.
 
 ## 8. Alcance y límites
 
 **Dominio.** El kit no es un marco solo para programadores. Gobierna de la misma manera todo proyecto cuya información deba sobrevivir y crecer con rigor: investigación y documentación con separación entre hecho verificado, declaración del responsable e inferencia; evaluación de productos y compras con alternativas comparadas sobre una base equivalente; sitios y procesos; instalación, mantenimiento y respuesta a incidentes, con diagnóstico previo, puntos recuperables y credenciales fuera del repositorio y del chat.
 
-**Límites actuales.** El [README](README.md) lleva la lista vigente de lo probado y lo no probado; aquí quedan los que son de diseño:
+**Límites actuales.** El [README](../README.md) lleva la lista vigente de lo probado y lo no probado; aquí quedan los que son de diseño:
 
 - **Asimetría entre aplicaciones.** Los diez comandos se instalan en las tres aplicaciones, pero la medición de horas y tokens, el aviso por gancho y la cobertura comprobada por código leen hoy los registros de Claude Code. En OpenCode y en ChatGPT Codex la lectura se declara a mano. Está en investigación qué registro guarda cada una. Para Codex hay un gancho opcional que le dice a la IA qué modelo está en uso, con la traducción de niveles a sus modelos todavía provisional.
 - **Uso real frente a pruebas.** Recibir, adoptar, revisar, retomar, redactar y cerrar tienen rodaje real, casi todo en Claude Code. Otros flujos se validaron en sesiones autónomas sobre copias y esperan su primer recorrido en un encargo real.

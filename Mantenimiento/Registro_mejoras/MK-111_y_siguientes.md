@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-222 — Se ordena la raíz del kit: arquitectura y changelog anterior a Documentos/, contribuir y seguridad a .github/ · 2026-11-07
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La raíz del kit mostraba 15 archivos sueltos en GitHub junto al instalador, y era confuso distinguir lo que una persona abre primero de lo que consulta de vez en cuando. Felipe lo notó al ver la raíz. | 03_ESTRUCTURA_BASE_CARPETAS.md, reglas de orden: «La raíz prioriza puertas de entrada». El kit se lo pide a los proyectos y no se lo aplicaba a sí mismo. | La regla era para los proyectos que usan el kit; ninguna regla, decisión ni RK cubría la raíz del propio kit, que fue creciendo con cada documento nuevo. | ARQUITECTURA_DEL_KIT.md y CHANGELOG_ANTERIOR.md pasan a Documentos/; CONTRIBUTING.md y SECURITY.md, a .github/, donde GitHub también los reconoce. Los enlaces relativos se reubicaron con un script (7 documentos) y el comprobador de coherencia da 0 rotos. Código ajustado: la pestaña Guías del instalador (documentos.ps1), el verificador de proyecto (comparar_reglas.py, que busca el changelog anterior en Documentos/ y, si no está, en la raíz de un kit más antiguo) y su prueba, comprobar_kit.py y unidad.py. README, AGENTS.md y el CONTRIBUTING al día. Quedan en la raíz lo que una persona o una aplicación busca ahí: README, manual, instalador, licencia, CHANGELOG, AGENTS.md, CLAUDE.md, el iniciador (lo nombran /kit-iniciar e instalar.py) y la configuración de ruff. | ARQUITECTURA_DEL_KIT.md, CHANGELOG_ANTERIOR.md, CONTRIBUTING.md, SECURITY.md, README.md, AGENTS.md, MANUAL_USUARIO.md, CHANGELOG.md, Mantenimiento/RELEVO_MANTENIMIENTO_KIT.md, 04_Recursos_Reutilizables/Codigo/Instalador_del_kit/modulos/documentos.ps1, 04_Recursos_Reutilizables/Codigo/Verificador_de_proyecto/, Mantenimiento/Herramientas/comprobar_kit.py, Mantenimiento/Herramientas/unidad.py |
+
+Sin cambio de versión: documentos y herramientas. Comprobado: comprobar_kit.py en 0 problemas y las pruebas que corresponden a lo que cambió (alcance_del_flujo.py todos --local --correr: 36 de 36 en pwsh y Windows PowerShell 5.1, 740 s). No comprobado: la pestaña Guías del instalador mostrando la arquitectura en una ventana real, y cómo se ve la raíz nueva en GitHub. Los registros históricos no se tocaron. El borrador BORRADOR_PRUEBA_DIVISION_IA_LOCAL_PILOTO.md de la raíz está excluido de Git a mano y no es del repositorio: se dejó donde estaba, a la espera de Felipe.
+
 ## MK-221 — Se registra la prueba de RK-140 (investigación con y sin /deep-research) como caso C-54 · 2026-11-07 · RK-140
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

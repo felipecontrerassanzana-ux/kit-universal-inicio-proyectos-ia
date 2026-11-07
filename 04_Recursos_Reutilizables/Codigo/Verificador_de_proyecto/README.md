@@ -64,7 +64,7 @@ python comparar_reglas.py [RUTA_DEL_PROYECTO] [--kit RUTA_DEL_KIT] [--desde VERS
 ```
 
 - Compara cada regla del bloque de la [plantilla breve](../../Plantillas/11_AGENTS_BREVE.md) vigente con las líneas del `AGENTS.md` del proyecto, por las palabras que comparten, y las clasifica en iguales o casi, parecidas con cambios (muestra las dos redacciones) y sin equivalente. Lista aparte las líneas del proyecto que no se parecen a ninguna regla del kit: son propias y se conservan.
-- Lee la versión del kit que declara la memoria, o la de `--desde`, y extrae sin cambiar su texto las entradas de `CHANGELOG.md` y `CHANGELOG_ANTERIOR.md` entre esa versión y la vigente, más «Sin publicar». Si el proyecto no declara versión, lo dice: es el caso (b) de la adopción.
+- Lee la versión del kit que declara la memoria, o la de `--desde`, y extrae sin cambiar su texto las entradas de `CHANGELOG.md` y `Documentos/CHANGELOG_ANTERIOR.md` entre esa versión y la vigente, más «Sin publicar». Si el proyecto no declara versión, lo dice: es el caso (b) de la adopción.
 - Solo lee. El parecido es una heurística: lo que marca se confirma leyendo esas líneas.
 
 El 2026-11-03 se ejecutó en solo lectura sobre un proyecto real: 44 reglas de la plantilla, 25 iguales, 10 cambiadas, 9 sin equivalente y 22 líneas propias; desde la 3.0.0, el extracto del CHANGELOG fue de 27 KB, frente a los 131 KB de los dos archivos.

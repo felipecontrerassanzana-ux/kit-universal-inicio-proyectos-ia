@@ -331,5 +331,5 @@ Para profundizar:
 - el [control de colaboración](02_Metodos_Transversales/CONTROL_COLABORACION_Y_DECISIONES.md);
 - la [narrativa y continuidad de lectura](02_Metodos_Transversales/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md);
 - la [pausa](01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md);
-- la [seguridad](SECURITY.md);
+- la [seguridad](.github/SECURITY.md);
 - para copiar un proyecto a otra carpeta, la [guía de traspasos](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/GUIA_USUARIO_TRASPASOS.md).

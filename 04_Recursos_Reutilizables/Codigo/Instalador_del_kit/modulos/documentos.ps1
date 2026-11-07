@@ -11,7 +11,7 @@ function Obtener-ListaGuias {
         @{ titulo = "Guía del instalador"; ruta = (Join-Path $CarpetaInstalador "Guía del instalador.md") },
         @{ titulo = "Manual de uso"; ruta = (Join-Path $KitRaiz "MANUAL_USUARIO.md") },
         @{ titulo = "Qué es el kit"; ruta = (Join-Path $KitRaiz "README.md") },
-        @{ titulo = "Arquitectura del kit"; ruta = (Join-Path $KitRaiz "ARQUITECTURA_DEL_KIT.md") },
+        @{ titulo = "Arquitectura del kit"; ruta = (Join-Path $KitRaiz "Documentos\ARQUITECTURA_DEL_KIT.md") },
         @{ titulo = "Comandos del kit"; ruta = (Join-Path $adaptadores "Comandos_del_kit\README.md") },
         @{ titulo = "Niveles de modelo"; ruta = (Join-Path $adaptadores "Claude_Code\MODELOS.md") },
         @{ titulo = "Claude Code"; ruta = (Join-Path $adaptadores "Claude_Code\README.md") },

@@ -22,8 +22,8 @@ Estado: EN_EJECUCION desde 2026-10-12 · decisión: DK-015, delegación del mant
 - Cómo se observan los comandos sin un proyecto real: `Mantenimiento/Banco_de_pruebas/README.md`. Lo que se observa se anota como caso.
 - Con qué proyecto probar cada comando, según de qué trata y en qué estado está: `Mantenimiento/PROYECTOS_PARA_PRUEBAS.md`, un corte con fecha que se mide de nuevo antes de elegir.
 - Mejoras aplicadas y su fundamento: `Mantenimiento/REGISTRO_MEJORAS_KIT.md`, un índice; el detalle de cada entrada está en `Mantenimiento/Registro_mejoras/` y se busca, no se lee entero.
-- Evolución de versiones: `CHANGELOG.md`, según Keep a Changelog; lo anterior a la 2.6.0, en `CHANGELOG_ANTERIOR.md`.
-- Cómo se cambia el kit: `CONTRIBUTING.md`.
+- Evolución de versiones: `CHANGELOG.md`, según Keep a Changelog; lo anterior a la 2.6.0, en `Documentos/CHANGELOG_ANTERIOR.md`.
+- Cómo se cambia el kit: `.github/CONTRIBUTING.md`.
 - Commits, ramas e integraciones: Git, no la documentación.
 
 ## Autoridad y permisos
@@ -54,4 +54,4 @@ Estado: EN_EJECUCION desde 2026-10-12 · decisión: DK-015, delegación del mant
 - Cada resultado de un comando sobre un proyecto real se anota como caso cuando se conoce.
 - Cada mejora propuesta y no aplicada se anota en el roadmap, con su evidencia.
 - Una unidad sin cambio de versión se anota en «Sin publicar» del CHANGELOG, bajo su tipo, con una línea que enlaza su entrada del registro de mejoras, sin repetirla; al publicar una versión, esas líneas pasan a ella.
-- Al cerrar una unidad, reemplazar el estado vigente de la memoria del kit, pasar lo fechado a su historia y, si cambió el estado, actualizar la línea de estado de este archivo. Cada cambio se registra donde corresponde a su tipo, según el componente 04. La versión se actualiza en `README.md` y en los documentos que `CONTRIBUTING.md` manda conciliar.
+- Al cerrar una unidad, reemplazar el estado vigente de la memoria del kit, pasar lo fechado a su historia y, si cambió el estado, actualizar la línea de estado de este archivo. Cada cambio se registra donde corresponde a su tipo, según el componente 04. La versión se actualiza en `README.md` y en los documentos que `.github/CONTRIBUTING.md` manda conciliar.

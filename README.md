@@ -10,7 +10,7 @@ Para que eso funcione, el kit reúne los métodos y las plantillas que indican q
 
 **Versión metodológica: 3.21.0 · 2026-11-07 · Repositorio privado, de uso no comercial ([licencia](LICENSE)).**
 
-[Cómo funciona](#cómo-funciona) · [Qué cambia](#qué-cambia-en-tu-forma-de-trabajar) · [Para quién es](#para-quién-es-y-qué-necesitas) · [Cómo empezar](#cómo-empezar) · [Los comandos](#los-comandos) · [Cómo se opera](#cómo-se-opera) · [Qué incluye](#qué-incluye) · [Estado y límites](#estado-y-límites) · [Manual de usuario](MANUAL_USUARIO.md) · [Arquitectura](ARQUITECTURA_DEL_KIT.md)
+[Cómo funciona](#cómo-funciona) · [Qué cambia](#qué-cambia-en-tu-forma-de-trabajar) · [Para quién es](#para-quién-es-y-qué-necesitas) · [Cómo empezar](#cómo-empezar) · [Los comandos](#los-comandos) · [Cómo se opera](#cómo-se-opera) · [Qué incluye](#qué-incluye) · [Estado y límites](#estado-y-límites) · [Manual de usuario](MANUAL_USUARIO.md) · [Arquitectura](Documentos/ARQUITECTURA_DEL_KIT.md)
 
 ## Cómo funciona
 
@@ -50,7 +50,7 @@ Este modo de trabajar rinde cuando un proyecto dura más de una conversación: u
 
 Lo que sí hace falta son tres cosas en tu computador. La primera es una aplicación de IA que lea y escriba archivos, como Claude Code, ChatGPT Codex u OpenCode, porque la IA trabaja sobre la carpeta del proyecto; un chat que solo funciona en el navegador no sirve, ya que no puede guardar nada en tus documentos. La segunda es Git, que lleva el historial de cada proyecto y del propio kit. La tercera es Python, que usan los comandos y las herramientas del kit. En Windows, el instalador revisa las tres y ofrece instalar lo que falte, salvo OpenCode, para el que indica cómo instalarlo a mano. Pide además una cuenta de GitHub con acceso al repositorio del kit, que es privado y de donde el kit se actualiza, y una carpeta donde guardarás tus proyectos.
 
-Si evalúas el kit desde la ingeniería, empieza por la [arquitectura](ARQUITECTURA_DEL_KIT.md): cómo está construido, qué garantiza y qué no.
+Si evalúas el kit desde la ingeniería, empieza por la [arquitectura](Documentos/ARQUITECTURA_DEL_KIT.md): cómo está construido, qué garantiza y qué no.
 
 El kit ordena el trabajo, pero no garantiza resultados comerciales ni técnicos, ni evita por sí solo que se pierda información: eso depende de aplicar los métodos y de validar lo que se produce.
 
@@ -119,7 +119,6 @@ Detrás de los comandos hay una biblioteca organizada por capas: un núcleo que 
 KitUniversalInicioProyectosIA/
 ├── README.md                          esta presentación
 ├── MANUAL_USUARIO.md                  guía para quien usa el kit
-├── ARQUITECTURA_DEL_KIT.md            cómo está construido y por qué
 ├── Instalador del kit.cmd             instalador para Windows
 ├── 00_INICIADOR_PARA_ORQUESTADOR.md   inicio de un proyecto; lo aplica /kit-iniciar
 ├── 01_Inicio_Universal/               núcleo común de recepción y continuidad
@@ -128,9 +127,9 @@ KitUniversalInicioProyectosIA/
 ├── 04_Recursos_Reutilizables/         plantillas, adaptadores y código opcional
 ├── Mantenimiento/                     registros de quienes mantienen el kit; no hace falta para usarlo
 ├── LICENSE y Licencias/               licencia de uso no comercial y sus textos
-├── CONTRIBUTING.md y SECURITY.md      cómo proponer cambios y tratar información
-├── CHANGELOG.md                       evolución de la metodología
-└── CHANGELOG_ANTERIOR.md              versiones hasta la 2.5.27, sin cambios
+├── Documentos/                        arquitectura del kit y versiones hasta la 2.5.27
+├── .github/                           CONTRIBUTING.md y SECURITY.md: cómo proponer cambios y tratar información
+└── CHANGELOG.md                       evolución de la metodología
 ```
 
 Este árbol organiza el kit. Cada proyecto formula su propio árbol, adaptado a su naturaleza, fase y restricciones.
@@ -140,11 +139,11 @@ No todo está escrito para el mismo lector. Para usar el kit te bastan el README
 | Qué | Quién lo lee | Cuándo abrirlo tú |
 |---|---|---|
 | `README.md`, `MANUAL_USUARIO.md` e `Instalador del kit.cmd` | Tú | Para entender el kit, instalarlo y usarlo |
-| `ARQUITECTURA_DEL_KIT.md` | Quien evalúa, mantiene o extiende el kit | Para saber cómo está construido, qué garantiza y qué no, y por qué |
+| `Documentos/ARQUITECTURA_DEL_KIT.md` | Quien evalúa, mantiene o extiende el kit | Para saber cómo está construido, qué garantiza y qué no, y por qué |
 | `00_INICIADOR_PARA_ORQUESTADOR.md` y las carpetas `01_` a `03_` | La IA, cuando un comando o un pedido se lo indica | Si quieres saber qué regla sigue o qué módulo conviene a tu proyecto; el `README.md` de cada carpeta te orienta |
 | `04_Recursos_Reutilizables/` | Ambos: las plantillas y los comandos los lee la IA; las guías de cada recurso, tú | Para instalar, usar una herramienta o revisar qué hace un comando |
 | `CHANGELOG.md` | Tú | Antes de adoptar una versión nueva en un proyecto |
-| `CONTRIBUTING.md`, `SECURITY.md` y `LICENSE` | Tú | Para proponer un cambio, tratar información sensible o saber qué puedes hacer con el kit |
+| `.github/CONTRIBUTING.md`, `.github/SECURITY.md` y `LICENSE` | Tú | Para proponer un cambio, tratar información sensible o saber qué puedes hacer con el kit |
 | `Mantenimiento/` | Quienes mantienen el kit; no se comparte con él | Casi nunca: es el registro de por qué el kit es como es |
 
 ### Núcleo universal
@@ -202,4 +201,4 @@ Ejemplos de selección:
 - **Qué se probó sobre copias.** Retomar, cerrar, adoptar, iniciar, pausar y reactivar se ejecutaron en sesiones de Claude Code sin intervención, sobre copias de seis proyectos y uno de ensayo. En cada retoma se comprobó por código que la IA leyó todo lo exigido, y con preguntas de control que lo entendió. Esto no reemplaza el uso real. `/kit-iniciar`, `/kit-pausar` y `/kit-reactivar` todavía no se usan en un proyecto real, y `/kit-informe` se ejecutó solo sobre copias, sin un uso real todavía. Faltan además el traspaso de un proyecto copiado entre carpetas o hacia otra aplicación, y recibir o adoptar un proyecto con un modelo de ChatGPT Codex. Tampoco se ha visto en un proyecto real con código la herramienta de pruebas por alcance. Las revisiones de documentos, enlaces y sintaxis no equivalen a probar la metodología con otras personas, aplicaciones o entornos.
 - **Licencia de uso no comercial.** Puedes usar, copiar, adaptar y compartir el kit con atribución, sin venderlo ni cobrar por él. El detalle está en [LICENSE](LICENSE).
 
-Si quieres proponer una mejora, [CONTRIBUTING](CONTRIBUTING.md) explica cómo.
+Si quieres proponer una mejora, [CONTRIBUTING](.github/CONTRIBUTING.md) explica cómo.

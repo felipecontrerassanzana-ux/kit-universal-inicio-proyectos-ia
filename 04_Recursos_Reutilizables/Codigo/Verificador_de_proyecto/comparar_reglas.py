@@ -101,7 +101,8 @@ def como_tupla(version: str) -> tuple[int, ...]:
 def entradas_entre(kit: Path, desde: str, hasta: str) -> list[str]:
     """Las entradas de los CHANGELOG del kit con versión mayor que `desde` y hasta `hasta`, más «Sin publicar»."""
     salida = []
-    for nombre in ("CHANGELOG.md", "CHANGELOG_ANTERIOR.md"):
+    # El CHANGELOG anterior vive en `Documentos/` desde que se ordenó la raíz del kit; en un kit más antiguo estaba en la raíz.
+    for nombre in ("CHANGELOG.md", "Documentos/CHANGELOG_ANTERIOR.md", "CHANGELOG_ANTERIOR.md"):
         archivo = kit / nombre
         if not archivo.is_file():
             continue
