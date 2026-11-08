@@ -2,7 +2,7 @@
 
 > **Estado: abierto** · origen: RK-38 (DK-028) · pasa a `04_Recursos_Reutilizables/`, sin nombres de proyectos, cuando cumpla su sección 9; el comando que la aplica es RK-39.
 
-Lo pidió Felipe el 2026-10-25, después de la primera prueba real del instalador del kit: que cuando haga falta un instalador se sepa cómo hacerlo de la mejor manera, en estructura, programación y experiencia de uso, según la necesidad, y que otro chat pueda evaluar con esa guía un instalador que ya existe. Estado: **borrador**. No pasa a `04_Recursos_Reutilizables/` hasta cumplir lo de la sección 9.
+Lo pidió el responsable el 2026-10-25, después de la primera prueba real del instalador del kit: que cuando haga falta un instalador se sepa cómo hacerlo de la mejor manera, en estructura, programación y experiencia de uso, según la necesidad, y que otro chat pueda evaluar con esa guía un instalador que ya existe. Estado: **borrador**. No pasa a `04_Recursos_Reutilizables/` hasta cumplir lo de la sección 9.
 
 ## 1. Para qué sirve y cómo se usará
 

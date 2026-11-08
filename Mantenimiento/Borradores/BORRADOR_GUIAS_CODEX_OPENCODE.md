@@ -89,7 +89,7 @@ Codex usa su protección nativa de Windows cuando trabaja en PowerShell. En WSL2
 5. **Instalar los comandos del kit.** `python instalar.py --aplicacion opencode`, desde la carpeta `Adaptadores/Comandos_del_kit`.
 6. **Iniciar.** `/kit-iniciar` seguido del propósito.
 
-Observado el 2026-10-24 en el equipo de Felipe: la aplicación de escritorio, versión 2.1.3, se instala en `%LOCALAPPDATA%\Programs\@opencodedesktop\OpenCode.exe`, con su entrada de desinstalación de Windows, y trae adentro el motor de terminal (`resources\opencode-cli.exe`), pero no deja el comando `opencode` en el PATH. Su documentación no describe la aplicación. Por probar: que la aplicación lea los comandos del kit en `~/.agents/skills`, como el motor de terminal según su página de skills.
+Observado el 2026-10-24 en el equipo del responsable: la aplicación de escritorio, versión 2.1.3, se instala en `%LOCALAPPDATA%\Programs\@opencodedesktop\OpenCode.exe`, con su entrada de desinstalación de Windows, y trae adentro el motor de terminal (`resources\opencode-cli.exe`), pero no deja el comando `opencode` en el PATH. Su documentación no describe la aplicación. Por probar: que la aplicación lea los comandos del kit en `~/.agents/skills`, como el motor de terminal según su página de skills.
 
 ### Las reglas del proyecto
 

@@ -2,7 +2,7 @@
 
 > **Estado: aplicado** · origen: RK-79 · lo confirmado pasó a MK-134 y MK-135 (versión 3.11.0); lo que queda está en el roadmap (RK-77 y RK-85). Se lee como historia.
 
-Evaluación del 2026-11-03, volátil. Pasa a un documento final cuando esté confirmada. Pregunta de fondo (Felipe): qué de lo que hoy hace la IA se puede generar en el mismo equipo, por código, sin gastar tokens, para que la IA lea el resultado y ponga el juicio. Se leyeron los diez comandos y las reglas de ahorro de contexto. Lo que sigue clasifica cada paso por lo que **comprueba o transcribe** (mecánico) frente a lo que **decide, interpreta o redacta** (juicio).
+Evaluación del 2026-11-03, volátil. Pasa a un documento final cuando esté confirmada. Pregunta de fondo (el responsable): qué de lo que hoy hace la IA se puede generar en el mismo equipo, por código, sin gastar tokens, para que la IA lea el resultado y ponga el juicio. Se leyeron los diez comandos y las reglas de ahorro de contexto. Lo que sigue clasifica cada paso por lo que **comprueba o transcribe** (mecánico) frente a lo que **decide, interpreta o redacta** (juicio).
 
 ## Criterio
 
@@ -77,7 +77,7 @@ Lectura: la carga que queda no es mecánica sino de reglas que la IA debe leer. 
 
 ## Análisis profundo del kit (RK-79), 2026-11-03
 
-Encargo de Felipe: analizar el kit completo (núcleo, métodos y módulos) para ver qué puede pasar a Python, para gastar menos tokens o mejorar la operativa. Aprobó hacer el registro, el contador de consumo y los arreglos chicos (MK-134). Quitar reglas repetidas es decisión suya; opinión dada en el chat: casi toda la repetición sobra, salvo la plantilla breve 11 y el bloque copiable del componente 05, que tienen motivo.
+Encargo del responsable: analizar el kit completo (núcleo, métodos y módulos) para ver qué puede pasar a Python, para gastar menos tokens o mejorar la operativa. Aprobó hacer el registro, el contador de consumo y los arreglos chicos (MK-134). Quitar reglas repetidas es decisión suya; opinión dada en el chat: casi toda la repetición sobra, salvo la plantilla breve 11 y el bloque copiable del componente 05, que tienen motivo.
 
 ### Cobertura
 
@@ -143,10 +143,10 @@ Lo que no conviene pasar a código, confirmado al leer los módulos: los módulo
 ### Plan propuesto, en orden
 
 1. RK-80, el consumo de la sesión al cerrar: es lo que más ahorra según los datos.
-2. Decisión de Felipe sobre las repeticiones 1 a 11: quitarlas es cambiar el núcleo y va en una versión MENOR. El orden sugerido: primero lo que leen los comandos (01, 07, las secciones del 05, el bloque repetido de los módulos), porque además ahorra tokens; después lo conceptual.
+2. Decisión del responsable sobre las repeticiones 1 a 11: quitarlas es cambiar el núcleo y va en una versión MENOR. El orden sugerido: primero lo que leen los comandos (01, 07, las secciones del 05, el bloque repetido de los módulos), porque además ahorra tokens; después lo conceptual.
 3. RK-81 y RK-82, midiendo una adopción y un inicio reales con el contador antes y después.
 4. RK-83 a RK-85, de mantenimiento.
 
 ### Aplicado (MK-135, versión 3.11.0)
 
-Felipe aprobó el plan el 2026-11-03 («integra 158, haz lo demás»). Hechos RK-80, RK-81, RK-82 y RK-86: consumo de la sesión en `/kit-cierre`, `leer_seccion.py`, `comparar_reglas.py`, bloque de reglas completo, arranque único y repeticiones literales reemplazadas por remisiones. Lectura citada por tamaño en disco: `/kit-iniciar` de 202 a 140 KB; `/kit-adoptar`, caso (c) desde la 3.0.0, de 143 a 86 KB. Pendiente: medir ambos en una sesión real con el contador; RK-83 a RK-85 y RK-77 siguen en el roadmap. El checklist 07 conserva su contenido: reformular reglas como casillas es su función.
+El responsable aprobó el plan el 2026-11-03 («integra 158, haz lo demás»). Hechos RK-80, RK-81, RK-82 y RK-86: consumo de la sesión en `/kit-cierre`, `leer_seccion.py`, `comparar_reglas.py`, bloque de reglas completo, arranque único y repeticiones literales reemplazadas por remisiones. Lectura citada por tamaño en disco: `/kit-iniciar` de 202 a 140 KB; `/kit-adoptar`, caso (c) desde la 3.0.0, de 143 a 86 KB. Pendiente: medir ambos en una sesión real con el contador; RK-83 a RK-85 y RK-77 siguen en el roadmap. El checklist 07 conserva su contenido: reformular reglas como casillas es su función.
