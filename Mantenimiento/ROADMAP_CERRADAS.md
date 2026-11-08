@@ -4,6 +4,7 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-28 | Cerrada el 2026-11-08: Felipe leyó el README y el manual y los dio por buenos («eso está bien y leído»). Falta la lectura de una persona ajena al kit, que sigue en RK-33 |
 | RK-152 | Aplicada en MK-224: cabecera de estado en los ocho borradores (tres abiertos, cinco aplicados); no se borró ninguno, porque seis son evidencia enlazada desde el roadmap y la regla ya los deja como historia |
 | RK-145 | Medición descartada en MK-220 (2026-11-07), por decisión de Felipe: el fork no existe en `claude -p` y `Workflow` no cargó en este equipo, así que medir las tres variantes exigía sesiones interactivas sin un fallo que lo pida; RK-138 ya midió que repartir en agentes costó 3,2 veces más. Quedan aplicados MK-214 y MK-217; consejero y predeterminado siguen en RK-148 y la duda del contabilizador en RK-149. |
 | RK-144 | Hecho en MK-215 (versión MENOR): regla «Pruebas ligadas al código» en el bloque y la plantilla breve, y `pruebas_por_alcance.py` (herramienta entera, dependencias declaradas y guardia de importaciones de Python). Los pasos 1 y 2 estuvieron en MK-211 y C-50; la capa por referencias se descartó en C-51. La observación en un proyecto real sigue en RK-146. |

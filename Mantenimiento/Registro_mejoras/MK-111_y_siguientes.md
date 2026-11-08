@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-226 — Regla de nombres en los borradores (DK-054), modelo predeterminado Sonnet (DK-055) y README y manual leídos por Felipe · 2026-11-08
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La regla de los borradores decía que uno que nombra proyectos reales no entra al repositorio, pero los ocho borradores ya viven en Mantenimiento/Borradores/ y nombran proyectos; faltaba decir qué se puede nombrar y qué no. La memoria dejaba además abierto el modelo predeterminado y la revisión del README y el manual | Un borrador puede nombrar el proyecto donde se hizo la evaluación, pero no a personas ni a empresas ni dar datos que las identifiquen; un proyecto cuyo nombre lleva el de una empresa se cita con un nombre neutro y una tabla interna dice a cuál corresponde. El modelo predeterminado es Sonnet y Opus se reserva para el trabajo profundo | Ningún borrador nombra hoy una empresa: la revisión de los ocho solo halló el nombre de Felipe, que es el responsable del kit y no se cambió, y los de dos proyectos que no llevan el de una empresa (el piloto de IA local y Phoenix Chapter Manager). La tabla se escribió antes de necesitarla | AGENTS.md y CONTRIBUTING.md corrigen la frase sobre los borradores; PROYECTOS_PARA_PRUEBAS.md gana la tabla «Nombres neutros para los borradores»; DECISIONES_KIT.md suma DK-054 y DK-055; el roadmap actualiza RK-148 y cierra RK-28 (README revisado por Felipe) | AGENTS.md, .github/CONTRIBUTING.md, Mantenimiento/PROYECTOS_PARA_PRUEBAS.md, Mantenimiento/DECISIONES_KIT.md, Mantenimiento/ROADMAP_KIT.md |
+
+Decisiones de Felipe del 2026-11-08. Sobre el README y el manual, Felipe dijo «eso está bien y leído»: no fue la lectura de una persona ajena al kit que pedía RK-33, que sigue abierta para los README de módulos, las guías y las plantillas
+
 ## MK-225 — Publicación de la 3.21.1 (PARCHE): rutas nuevas de la raíz y borradores con su estado · 2026-11-08
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

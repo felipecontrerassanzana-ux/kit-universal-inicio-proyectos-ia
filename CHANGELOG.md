@@ -8,6 +8,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+### Cambiado
+
+- Regla de los borradores: pueden nombrar el proyecto evaluado, no personas ni empresas, con una tabla de nombres neutros (DK-054, MK-226) ([MK-226](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ## [3.21.1] - 2026-11-08
 
 Por qué PARCHE: MK-222 cambió rutas que leen el instalador (pestaña Guías) y el verificador de proyecto; sin publicar, los equipos que actualizan el kit no las reciben. No cambia ninguna regla del núcleo (DK-051).
