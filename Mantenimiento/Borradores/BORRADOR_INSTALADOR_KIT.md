@@ -1,5 +1,7 @@
 # Borrador: instalador y mantenimiento del kit para Windows
 
+> **Estado: aplicado** · origen: RK-34 (DK-023 a DK-026) · lo confirmado pasó al instalador (MK-072 a MK-083) y a su README; la etapa 6, la prueba real, sigue en RK-34. Se lee como historia: el diseño vigente es el código y su README.
+
 Diseño para revisar antes de construir. Lo pidió Felipe el 2026-10-20, al ver que el kit necesita Python y comandos distintos según la aplicación de IA, y que conviene una forma de mantenerlo en el equipo. Es una herramienta: no cambia la versión del kit. Forma parte de RK-32.
 
 ## 1. Qué resuelve

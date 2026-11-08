@@ -1,5 +1,7 @@
 # Borrador: modelos, consejero y subagentes en Claude Code
 
+> **Estado: aplicado** · origen: RK-145 y RK-138 · lo confirmado pasó a `Adaptadores/Claude_Code/MODELOS.md` (MK-217) y la medición se descartó (MK-220); siguen RK-148 y RK-149, que lo citan como consulta. Se lee como historia.
+
 Investigación volátil del 2026-11-07, para [RK-145](../ROADMAP_KIT.md) y [RK-138](../ROADMAP_KIT.md). Pasa a `04_Recursos_Reutilizables/Adaptadores/Claude_Code/MODELOS.md` (o a una página nueva del adaptador) cuando esté confirmada con una prueba. Todo esto es propio de Claude Code: por DK-022 va en el adaptador, no en el núcleo.
 
 **Actualización 2026-11-07 (MK-220):** la medición de forks y flujos de trabajo se descartó. En `claude -p` el tipo de agente `fork` no existe y `Workflow` no cargó en este equipo; un subagente nuevo sí deja su transcripción en `subagents/`. Quedan el consejero y el predeterminado en RK-148 y la duda del contabilizador en RK-149.

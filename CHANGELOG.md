@@ -8,8 +8,13 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+## [3.21.1] - 2026-11-08
+
+Por qué PARCHE: MK-222 cambió rutas que leen el instalador (pestaña Guías) y el verificador de proyecto; sin publicar, los equipos que actualizan el kit no las reciben. No cambia ninguna regla del núcleo (DK-051).
+
 ### Cambiado
 
+- Cada borrador del mantenimiento abre con su cabecera de estado: tres abiertos y cinco aplicados, que se leen como historia (RK-152) ([MK-224](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Los borradores de investigación y diseño del mantenimiento pasan a `Mantenimiento/Borradores/`, con una regla: cada uno abre con su estado (abierto, aplicado o descartado) y uno aplicado o descartado se lee como historia ([MK-223](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - La raíz del kit queda con lo que una persona o una aplicación busca ahí: `ARQUITECTURA_DEL_KIT.md` y `CHANGELOG_ANTERIOR.md` pasan a `Documentos/`, y `CONTRIBUTING.md` y `SECURITY.md`, a `.github/`; el instalador, el verificador de proyecto y las herramientas del mantenimiento buscan las rutas nuevas ([MK-222](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - La prueba de RK-140 (investigación con y sin `/deep-research`) queda registrada como caso C-54 y RK-140 pasa a «prueba hecha», a la espera de decidir si el método se escribe ([MK-221](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
@@ -20,6 +25,14 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 ### Corregido
 
 - `pruebas_por_alcance.py` dice que falta `pruebas.json` y su README explica que, sin él, no corre nada y el proyecto corre sus pruebas con su propia orden (RK-146) ([MK-219](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Para adoptarla
+
+Los proyectos que ya siguen el kit no necesitan cambiar nada. Para recibir las rutas nuevas, actualiza el kit con el instalador (pestaña Mantenimiento, «Actualizar el kit», que reinstala también los comandos).
+
+### Comprobación
+
+Comprobador de coherencia en 0 problemas y las pruebas del flujo según lo que cambió, en Windows PowerShell 5.1 y PowerShell 7.
 
 ## [3.21.0] - 2026-11-07
 

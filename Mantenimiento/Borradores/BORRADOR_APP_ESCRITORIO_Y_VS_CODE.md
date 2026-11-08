@@ -1,5 +1,7 @@
 # Borrador: app de escritorio de Claude y extensión de VS Code, qué alcance da cada una
 
+> **Estado: abierto** · origen: pedido de Felipe tras la prueba de RK-140; une RK-135 · lo confirmado pasa al manual o al adaptador de Claude Code cuando se observe lo marcado «sin observar».
+
 Borrador de investigación, 2026-11-07. No es documentación vigente: pasa al manual o a un adaptador cuando se confirme lo que dice «sin observar». Pedido de Felipe, tras la prueba de RK-140 (método de investigación): saber si leer páginas que bloquean la lectura automática conviene hacerlo desde la app de escritorio o desde VS Code, y qué cambia para el kit.
 
 ## Fuentes y lo que se leyó

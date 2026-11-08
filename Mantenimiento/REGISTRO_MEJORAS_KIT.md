@@ -150,6 +150,8 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-225 — Publicación de la 3.21.1 (PARCHE): rutas nuevas de la raíz y borradores con su estado · 2026-11-08
+- MK-224 — Cada borrador del mantenimiento abre con su cabecera de estado · 2026-11-08 · RK-152
 - MK-223 — Los borradores del mantenimiento pasan a Mantenimiento/Borradores/ y se fija su regla · 2026-11-08
 - MK-222 — Se ordena la raíz del kit: arquitectura y changelog anterior a Documentos/, contribuir y seguridad a .github/ · 2026-11-07
 - MK-221 — Se registra la prueba de RK-140 (investigación con y sin /deep-research) como caso C-54 · 2026-11-07 · RK-140

@@ -1,5 +1,7 @@
 # Borrador: qué procesos del kit son mecánicos y pueden ser código
 
+> **Estado: aplicado** · origen: RK-79 · lo confirmado pasó a MK-134 y MK-135 (versión 3.11.0); lo que queda está en el roadmap (RK-77 y RK-85). Se lee como historia.
+
 Evaluación del 2026-11-03, volátil. Pasa a un documento final cuando esté confirmada. Pregunta de fondo (Felipe): qué de lo que hoy hace la IA se puede generar en el mismo equipo, por código, sin gastar tokens, para que la IA lea el resultado y ponga el juicio. Se leyeron los diez comandos y las reglas de ahorro de contexto. Lo que sigue clasifica cada paso por lo que **comprueba o transcribe** (mecánico) frente a lo que **decide, interpreta o redacta** (juicio).
 
 ## Criterio
