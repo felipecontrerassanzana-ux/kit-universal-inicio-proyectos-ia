@@ -1,8 +1,8 @@
 # Borrador: app de escritorio de Claude y extensión de VS Code, qué alcance da cada una
 
-> **Estado: abierto** · origen: pedido de Felipe tras la prueba de RK-140; une RK-135 · lo confirmado pasa al manual o al adaptador de Claude Code cuando se observe lo marcado «sin observar».
+> **Estado: abierto** · origen: pedido del responsable tras la prueba de RK-140; une RK-135 · lo confirmado pasa al manual o al adaptador de Claude Code cuando se observe lo marcado «sin observar».
 
-Borrador de investigación, 2026-11-07. No es documentación vigente: pasa al manual o a un adaptador cuando se confirme lo que dice «sin observar». Pedido de Felipe, tras la prueba de RK-140 (método de investigación): saber si leer páginas que bloquean la lectura automática conviene hacerlo desde la app de escritorio o desde VS Code, y qué cambia para el kit.
+Borrador de investigación, 2026-11-07. No es documentación vigente: pasa al manual o a un adaptador cuando se confirme lo que dice «sin observar». Pedido del responsable, tras la prueba de RK-140 (método de investigación): saber si leer páginas que bloquean la lectura automática conviene hacerlo desde la app de escritorio o desde VS Code, y qué cambia para el kit.
 
 ## Fuentes y lo que se leyó
 
@@ -55,7 +55,7 @@ Nada de esto se observó en una ventana real. Toda cifra o capacidad es lo que d
 - Que el panel Browser lea `help.ui.com` sin el 403 de la lectura automática.
 - Cuánto contexto añade el panel Browser frente a `@browser`.
 
-## Decisiones que quedan en manos de Felipe
+## Decisiones que quedan en manos del responsable
 
 - Si abre la app de escritorio para esta prueba y qué plan tiene (computer use exige Pro, Max o Ultra).
 - Si el kit pasa a declarar la app de escritorio como superficie admitida; hoy solo declara VS Code y la CLI.

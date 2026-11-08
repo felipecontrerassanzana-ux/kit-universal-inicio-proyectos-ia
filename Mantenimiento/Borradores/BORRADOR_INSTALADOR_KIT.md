@@ -2,7 +2,7 @@
 
 > **Estado: aplicado** · origen: RK-34 (DK-023 a DK-026) · lo confirmado pasó al instalador (MK-072 a MK-083) y a su README; la etapa 6, la prueba real, sigue en RK-34. Se lee como historia: el diseño vigente es el código y su README.
 
-Diseño para revisar antes de construir. Lo pidió Felipe el 2026-10-20, al ver que el kit necesita Python y comandos distintos según la aplicación de IA, y que conviene una forma de mantenerlo en el equipo. Es una herramienta: no cambia la versión del kit. Forma parte de RK-32.
+Diseño para revisar antes de construir. Lo pidió el responsable el 2026-10-20, al ver que el kit necesita Python y comandos distintos según la aplicación de IA, y que conviene una forma de mantenerlo en el equipo. Es una herramienta: no cambia la versión del kit. Forma parte de RK-32.
 
 ## 1. Qué resuelve
 
@@ -13,7 +13,7 @@ Solo Windows. En otro sistema sigue sirviendo `python instalar.py`.
 ## 2. Qué se reutiliza
 
 - **Del kit:** el [núcleo recuperable de Windows](../../04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/README.md). El motor de instalación ejecuta un plan de pasos fuera de la ventana, publica eventos y permite detenerse después del paso en curso. Los módulos llevan el estado, clasifican el diagnóstico, protegen los secretos y recuperan la interfaz. Se usan desde su carpeta, sin copiarlos, para no tocar sus huellas registradas.
-- **Del proyecto ia-local-piloto de Felipe,** solo como patrón, leído en solo lectura el 2026-10-20:
+- **Del proyecto ia-local-piloto del responsable,** solo como patrón, leído en solo lectura el 2026-10-20:
   - el lanzador `.bat` que comprueba requisitos antes de pedir permisos;
   - la ventana WPF con pestañas y tema oscuro;
   - el motor en un proceso aparte, para que la ventana no se congele;
@@ -73,7 +73,7 @@ Los pasos 01 y 02 nunca instalan sin confirmación. Antes de aceptar los términ
 | Progreso | Cada paso con su estado y el tiempo transcurrido |
 | Consola | La salida de los pasos, con los secretos ocultos |
 | Resumen | Qué se hizo, qué se omitió y qué quedó pendiente, con opción de guardarlo |
-| Guías | El manual, las guías por aplicación y el README de los comandos, en modo lectura. Ampliada el 2026-10-24 a pedido de Felipe: ocho documentos con formato, búsqueda en todos, enlaces entre ellos y botón para abrirlos en VS Code |
+| Guías | El manual, las guías por aplicación y el README de los comandos, en modo lectura. Ampliada el 2026-10-24 a pedido del responsable: ocho documentos con formato, búsqueda en todos, enlaces entre ellos y botón para abrirlos en VS Code |
 | Mantenimiento | Las acciones de la sección siguiente |
 
 ## 7. Mantenimiento
@@ -100,7 +100,7 @@ Los pasos 01 y 02 nunca instalan sin confirmación. Antes de aceptar los términ
 - **Prueba de la ventana:** cargar el XAML y la ventana, y comprobar que existen todos sus controles.
 - **Plan completo en simulación** con el motor, sin instalar nada.
 - **Pruebas de `instalar.py`:** la versión escrita en cada comando y el retiro de obsoletos.
-- **Prueba real de Felipe en su equipo,** porque una ventana no se verifica entera desde una sesión de IA.
+- **Prueba real del responsable en su equipo,** porque una ventana no se verifica entera desde una sesión de IA.
 
 ## 10. Documentos que cambian
 
@@ -118,18 +118,18 @@ Los pasos 01 y 02 nunca instalan sin confirmación. Antes de aceptar los términ
 | 4. Mantenimiento y diagnóstico, con las comprobaciones 2, 3, 5, 6 y 7 de la sección 14 | Intermedio |
 | 4b. Aplicaciones de IA y accesos del escritorio, puntos 1 y 4 de la sección 14 | Más capaz |
 | 5. Documentos y registros | Intermedio |
-| 6. Revisión final y prueba real de Felipe | Más capaz |
+| 6. Revisión final y prueba real del responsable | Más capaz |
 
 Estado al 2026-10-24: hechas la 1 (MK-072), la 2 (MK-073 y MK-074), la 3 (MK-075), la 4 y la 5 (MK-076) y la 4b (MK-077). Falta la 6.
 
-## 12. Decisiones de Felipe, 2026-10-20 (DK-023)
+## 12. Decisiones del responsable, 2026-10-20 (DK-023)
 
 1. **Lanzador:** `Instalador del kit.cmd`.
 2. **Git:** ~~se ofrece solo si el usuario tiene cuenta de GitHub~~. Corregido el mismo día en DK-024: Git siempre, porque es el control de versiones local y no necesita cuenta; la cuenta condiciona solo la herramienta del servicio remoto. Se asume cuenta de administrador en los equipos donde se usará.
 3. **Tema oscuro.**
 4. **Hook de Git:** siempre que haya Git, que con DK-024 es siempre. En la copia del mantenimiento se instala.
 
-## 12b. Decisión de Felipe, 2026-10-24 (DK-025)
+## 12b. Decisión del responsable, 2026-10-24 (DK-025)
 
 Python se instala con el gestor oficial, Python Install Manager, y no con el instalador tradicional. Fuente: la [documentación de Python para Windows](https://docs.python.org/3/using/windows.html), consultada el 2026-10-24, que recomienda el gestor y declara el instalador tradicional obsoleto desde 3.14. Que `--yes` acepta las preguntas del gestor y que `install` no abre su asistente inicial se comprobó en su [código fuente](https://github.com/python/pymanager), el mismo día.
 
@@ -149,11 +149,11 @@ No se agregan otras sin una necesidad observada en un proyecto.
 
 ## 14. Ampliación, 2026-10-24 (DK-026)
 
-Lo propuso Felipe al ver que el instalador puede dejar el kit operativo en cualquier equipo, y se sumaron mejoras que salen de lo ya vivido.
+Lo propuso el responsable al ver que el instalador puede dejar el kit operativo en cualquier equipo, y se sumaron mejoras que salen de lo ya vivido.
 
 | # | Qué | Dónde | Por qué |
 |---|---|---|---|
-| 1 | Una fila por aplicación con su estado, una casilla «usar con el kit» y, si no está, la opción de instalarla dentro de la misma aceptación | Inicio; paso nuevo 03b, entre la detección y los comandos | Propuesta de Felipe |
+| 1 | Una fila por aplicación con su estado, una casilla «usar con el kit» y, si no está, la opción de instalarla dentro de la misma aceptación | Inicio; paso nuevo 03b, entre la detección y los comandos | Propuesta del responsable |
 | 2 | Aviso si el kit no está en la rama principal o tiene cambios sin confirmar | Paso 00 y mantenimiento | Una revisión en ia-local-piloto encontró el kit en una rama de trabajo |
 | 3 | Comandos que apuntan a otra copia del kit: avisar y ofrecer reinstalarlos | Paso 05 y mantenimiento | Mover el kit o cambiar de equipo deja rutas viejas en los comandos |
 | 4 | Recrear la carpeta `Proyectos IA` del escritorio con sus accesos, con `Adaptadores/Claude_Code/accesos_directos.ps1` | Paso nuevo, opcional | DK-002; en un equipo nuevo hoy se hace a mano |
@@ -165,7 +165,7 @@ Identificadores encontrados con `winget show` el 2026-10-24: `Anthropic.ClaudeCo
 
 En el roadmap, sin construir: cambiar de aplicación desde el mantenimiento (RK-35), que espera la prueba en ChatGPT Codex y OpenCode (RK-32), y mover los proyectos a otro equipo (RK-36), con diseño propio.
 
-## Observado en el equipo de Felipe el 2026-10-20, en solo lectura
+## Observado en el equipo del responsable el 2026-10-20, en solo lectura
 
 - Claude Code en `~/.local/bin/claude.exe`.
 - ChatGPT y Codex como paquetes de la tienda.
