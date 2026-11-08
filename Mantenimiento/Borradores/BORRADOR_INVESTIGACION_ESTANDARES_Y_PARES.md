@@ -1,6 +1,6 @@
 # Borrador: estándares abiertos y proyectos parecidos
 
-Investigación del 2026-11-03, volátil. Pasa a un documento final cuando esté confirmada. Lo que se decide de ella entra al [roadmap](ROADMAP_KIT.md) (RK-66 a RK-73) y lo aplicado, al [registro de mejoras](REGISTRO_MEJORAS_KIT.md). Casi todo viene de páginas oficiales leídas por un subagente; lo que es resumen de un modelo o de una fuente secundaria está marcado.
+Investigación del 2026-11-03, volátil. Pasa a un documento final cuando esté confirmada. Lo que se decide de ella entra al [roadmap](../ROADMAP_KIT.md) (RK-66 a RK-73) y lo aplicado, al [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). Casi todo viene de páginas oficiales leídas por un subagente; lo que es resumen de un modelo o de una fuente secundaria está marcado.
 
 ## Estándares abiertos
 

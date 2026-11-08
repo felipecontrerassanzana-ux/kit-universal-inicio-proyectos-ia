@@ -10,6 +10,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Cambiado
 
+- Los borradores de investigación y diseño del mantenimiento pasan a `Mantenimiento/Borradores/`, con una regla: cada uno abre con su estado (abierto, aplicado o descartado) y uno aplicado o descartado se lee como historia ([MK-223](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - La raíz del kit queda con lo que una persona o una aplicación busca ahí: `ARQUITECTURA_DEL_KIT.md` y `CHANGELOG_ANTERIOR.md` pasan a `Documentos/`, y `CONTRIBUTING.md` y `SECURITY.md`, a `.github/`; el instalador, el verificador de proyecto y las herramientas del mantenimiento buscan las rutas nuevas ([MK-222](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - La prueba de RK-140 (investigación con y sin `/deep-research`) queda registrada como caso C-54 y RK-140 pasa a «prueba hecha», a la espera de decidir si el método se escribe ([MK-221](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - RK-145 se descarta la medición de forks y flujos de trabajo (no se lanzan desde `-p` y no hay fallo que la pida); consejero y predeterminado pasan a RK-148 y la duda del contabilizador a RK-149 ([MK-220](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
