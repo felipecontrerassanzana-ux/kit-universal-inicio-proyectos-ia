@@ -46,7 +46,23 @@ La misma idea usan las herramientas de selección por cambios como `nx affected`
 
 ## La guardia
 
-`--guardia` impide que lo declarado envejezca en silencio. En los grupos con código Python falla si un archivo importa código de otro grupo sin que `depende_de` lo declare, o si una dependencia declarada ya no se ve en el código. Una importación que no es una dependencia, o una dependencia que no es una importación (datos, ejecución de otro programa), se justifica en `referencias_aceptadas` (archivo: por qué). Solo lee Python: en otros lenguajes `depende_de` es solo declaración y la guardia no la comprueba.
+`--guardia` impide que lo declarado envejezca en silencio. En los grupos con código Python falla si un archivo importa código de otro grupo sin que `depende_de` lo declare, o si una dependencia declarada ya no se ve en el código. Una importación que no es una dependencia, o una dependencia que no es una importación (datos, ejecución de otro programa), se justifica en `referencias_aceptadas` (archivo: por qué). Solo lee Python: en otros lenguajes `depende_de` es solo declaración y la guardia no la comprueba. Si ningún grupo tiene código Python, dice «nada que comprobar» y sale con 0, para que no se tome por una comprobación hecha.
+
+## Cómo validar `pruebas.json`
+
+Un `pruebas.json` recién escrito puede declarar bien la forma y ligar mal el código con sus pruebas. Se valida rompiendo, no leyéndolo:
+
+1. Trabajar en una copia o un clon, nunca en el original.
+2. Por cada grupo, romper a propósito un archivo de su `codigo` (borrar una llave o un paréntesis, cambiar un valor que la suite comprueba).
+3. Pedir lo que corresponde a ese cambio con `python pruebas_por_alcance.py --local --correr` y comprobar dos cosas: que la herramienta eligió ese grupo y que su suite falló con código 1.
+4. Deshacer el cambio y pasar al grupo siguiente.
+
+Lo que esto no cubre, y conviene saber de antemano:
+
+- Una suite que solo lee un archivo como texto, o que mira una parte de él, puede pasar con el archivo roto: una llave sobrante en un script puede no hacerla fallar. La herramienta no puede arreglarlo, porque eligió bien el grupo; el límite está en la suite. Si importa, la suite debe ejecutar o analizar el archivo.
+- Un archivo de configuración leído por un analizador (por ejemplo, el de un analizador estático) puede estar roto sin que su suite lo valide. Anotarlo como límite conocido del grupo.
+- Una ruta guardada en una variable o armada con texto no la ve quien lee el código: ante la duda, declarar la carpeta entera en el `codigo` del grupo. Cubrir de más cuesta una corrida; cubrir de menos deja un cambio sin probar.
+- La regla de cuándo se corre cada modo (por cambio, antes de publicar) vive en las reglas del proyecto (`AGENTS.md`, desde la plantilla de reglas breves), no en esta herramienta.
 
 ## Qué no hace
 

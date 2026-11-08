@@ -8,8 +8,15 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+### Agregado
+
+- `comprobar_kit.py` avisa de un archivo en la raíz que no esté en la lista «Raíz del kit» de AGENTS.md (RK-151) ([MK-227](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- Método provisional de investigación con muchas fuentes: formato fijo de cita, fuentes en archivo, verificación por código y agentes solo si la persona los pide (RK-140) ([MK-227](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ### Cambiado
 
+- `--guardia` de `pruebas_por_alcance.py` dice «nada que comprobar» cuando ningún grupo tiene código Python, y su README explica cómo validar `pruebas.json` (C-55) ([MK-227](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- Si la persona no tiene clara la estructura de carpetas, el iniciador y `/kit-iniciar` siguen con un mínimo, dejan el acuerdo pendiente con `[INCOMPLETO]` y vuelven a proponerla con un mapa de rutas que la persona autoriza (RK-150) ([MK-227](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Regla de los borradores: pueden nombrar el proyecto evaluado, no personas ni empresas, con una tabla de nombres neutros (DK-054, MK-226) ([MK-226](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ## [3.21.1] - 2026-11-08

@@ -249,6 +249,25 @@ class Orden(unittest.TestCase):
                     self.assertIn("no hay pruebas.json", r.stdout.decode("utf-8"))
                     self.assertNotIn("pasaron", r.stdout.decode("utf-8"))
 
+    def test_la_guardia_dice_que_no_hay_nada_que_comprobar_sin_codigo_python(self):
+        with tempfile.TemporaryDirectory() as d:
+            raiz = Path(d)
+            (raiz / "src").mkdir()
+            (raiz / "src/a.ps1").write_text("Write-Output 1\n", encoding="utf-8")
+            (raiz / pa.ARCHIVO).write_text(json.dumps({"grupos": {"g": {"codigo": ["src/"], "orden": PASA}}}), encoding="utf-8")
+            codigo, salida = self.ejecutar(raiz, "--guardia")
+            self.assertEqual(codigo, 0)
+            self.assertIn("nada que comprobar", salida)
+            self.assertNotIn("coincide", salida)
+
+    def test_la_guardia_con_python_sigue_diciendo_que_coincide(self):
+        raiz = self.repositorio()
+        (raiz / "src/api/b.py").write_text("import a\n", encoding="utf-8")
+        subprocess.run(["git", "-C", str(raiz), "add", "-A"], check=True, capture_output=True)
+        codigo, salida = self.ejecutar(raiz, "--guardia")
+        self.assertEqual(codigo, 0)
+        self.assertIn("coincide", salida)
+
     def test_la_guardia_sale_con_1_si_hay_problemas(self):
         raiz = self.repositorio()
         (raiz / "src/nucleo/a.py").write_text("import b\n", encoding="utf-8")

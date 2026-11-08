@@ -74,3 +74,4 @@ Una línea por sesión de trabajo: fecha, hora de cierre y qué se hizo. La dura
 | 2026-11-08 | 19:07 | Sesión an: retoma, regla de nombres de los borradores (DK-054), modelo predeterminado Sonnet (DK-055), RK-28 cerrada (MK-226, solicitud 278) y recomendación sobre RK-140 |
 | 2026-11-08 | 19:12 | Sesión an (cierre): borradores con «el responsable» en vez del nombre (DK-054) |
 | 2026-11-08 | 20:23 | Sesión ao: retoma; RK-146 en el piloto con Sonnet y Opus (pruebas.json, prueba de rotura de 20 casos); propuestas pendientes de registrar (C-55, README de la herramienta, guardia, RK-151) |
+| 2026-11-08 | 20:42 | Sesión ap: retoma; MK-227 (C-55, `--guardia` sin Python y validación de `pruebas.json`, lista de la raíz RK-151, estructura pendiente RK-150 y método de investigación RK-140); Felipe supone `Mantenimiento/` solo local, sin decidir |
