@@ -1,5 +1,7 @@
 # Borrador: optimizar los tiempos del flujo de comprobación (RK-143)
 
+> **Estado: aplicado** · origen: RK-143 · lo confirmado pasó a MK-210 y DK-053 (flujo solo en Windows y por alcance); en RK-143 queda la integración automática, que es de Felipe. Se lee como historia.
+
 Borrador de investigación, 2026-11-07. Es volátil: lo confirmado pasa a las decisiones y al CHANGELOG, y este archivo se descarta. Lo medido dice cómo se midió; lo que viene de la web dice de dónde y qué tan firme es.
 
 ## Qué beneficia el flujo y qué costó

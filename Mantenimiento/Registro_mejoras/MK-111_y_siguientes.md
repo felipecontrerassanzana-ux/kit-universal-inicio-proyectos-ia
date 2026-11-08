@@ -2,6 +2,22 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-225 — Publicación de la 3.21.1 (PARCHE): rutas nuevas de la raíz y borradores con su estado · 2026-11-08
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Quedaban sin publicar MK-217 a MK-224. MK-222 cambió rutas que leen el instalador (pestaña Guías) y el verificador de proyecto: un equipo que actualiza el kit recibe solo versiones etiquetadas (DK-051) y no las tendría. | CONTRIBUTING.md: un cambio que no toca reglas del núcleo es PARCHE; un equipo recibe solo versiones publicadas con su etiqueta (DK-051, RK-133). | Sin publicar, los otros equipos seguirían con la 3.21.0 y sus rutas de la raíz anteriores. | Versión 3.21.1 publicada con `unidad.py publicar`, con MK-217 a MK-224; comandos reinstalados con `instalar.py`. La etiqueta v3.21.1 se pone tras integrar la solicitud de revisión que la publica. | CHANGELOG.md, README.md, MANUAL_USUARIO.md, Documentos/ARQUITECTURA_DEL_KIT.md, el módulo de migración (README y anexo), 04_Recursos_Reutilizables/Adaptadores/PERFILES_DE_APLICACION.md |
+
+Sin observar todavía: la pestaña Guías del instalador con las rutas nuevas en una ventana real y que «Actualizar el kit» traiga la 3.21.1 en otro equipo.
+
+## MK-224 — Cada borrador del mantenimiento abre con su cabecera de estado · 2026-11-08 · RK-152
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Los ocho borradores de Mantenimiento/Borradores/ no decían si seguían abiertos o ya se habían aplicado: el del instalador seguía diciendo «diseño para revisar antes de construir» y el de tiempos, que «este archivo se descarta», aunque ambos ya estaban aplicados. | AGENTS.md, fuentes de verdad (MK-223): todo borrador abre con su estado (abierto, aplicado o descartado), el RK o MK que lo origina y a dónde pasa lo confirmado; uno aplicado o descartado se lee como historia. | La regla se fijó en MK-223 sin aplicarla, porque clasificar cada borrador pedía el criterio de Felipe (RK-152). Felipe pidió la propuesta de Claude. | Cabecera de una línea bajo el título de cada borrador, contrastada con el roadmap, las mejoras cerradas y el registro de mejoras: abiertos el de la app de escritorio (RK-135), el de las guías de Codex y OpenCode (RK-32) y el de la guía de instaladores (RK-38, que no cumple su sección 9); aplicados el del instalador (RK-34), el de procesos mecánicos (RK-79), el de estándares y pares (RK-66 a RK-73), el de modelos y agentes (RK-145) y el de tiempos (RK-143). No se borró ninguno: seis son evidencia enlazada desde el roadmap y la regla ya los deja como historia. | Mantenimiento/Borradores/ (8 borradores), Mantenimiento/ROADMAP_KIT.md, Mantenimiento/ROADMAP_CERRADAS.md |
+
+Sin cambio de versión: documentos del mantenimiento. La memoria de la sesión al decía que el borrador de la guía de instaladores «parece aplicado»; no lo está: RK-38 sigue esperando la prueba real del instalador en un equipo limpio y el caso de nivel 1. El contenido de los borradores no se tocó: la cabecera manda sobre lo que diga su primer párrafo.
+
 ## MK-223 — Los borradores del mantenimiento pasan a Mantenimiento/Borradores/ y se fija su regla · 2026-11-08
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

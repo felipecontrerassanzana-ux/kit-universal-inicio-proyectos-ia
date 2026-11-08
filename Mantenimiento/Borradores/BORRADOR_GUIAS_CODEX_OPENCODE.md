@@ -1,5 +1,7 @@
 # Borrador de las guías de inicio para ChatGPT Codex y OpenCode
 
+> **Estado: abierto** · origen: RK-32 (DK-022) · cada guía pasa a `04_Recursos_Reutilizables/Adaptadores/` cuando su prueba guiada, al final de este archivo, se haga y se anote como caso; Codex se vio en parte en C-46, OpenCode no.
+
 Borrador de trabajo de RK-32, decisión DK-022. Todo lo que sigue sale de la documentación oficial consultada el 2026-10-20. Nada se ha observado en uso. Cada guía pasa a `04_Recursos_Reutilizables/Adaptadores/` cuando su prueba guiada, al final de este archivo, se haya hecho y anotado como caso. Los pasos comunes a las tres aplicaciones ya están en el manual, sección «Antes de empezar».
 
 En Windows, el paso «Instalar los comandos del kit» de cada guía se puede hacer con `Instalador del kit.cmd`, en la carpeta del kit (añadido el 2026-10-24). Para Codex y OpenCode sigue sin probarse en uso.
