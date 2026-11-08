@@ -35,6 +35,19 @@ Este registro es un corte, no una fuente de verdad: el estado de cada proyecto e
 | Libro | Un libro `[INFERIDO]` | Sin reglas ni memoria | Ninguno | `/kit-iniciar` o `/kit-recibir` en un proyecto no técnico; hay que leerlo antes |
 | ia-local | Antecesor de ia-local-piloto `[INFERIDO]` | Sin reglas ni memoria; 2 cambios sin guardar a propósito | Ninguno | Poco útil: es un origen del piloto |
 
+## Nombres neutros para los borradores
+
+Los borradores de `Borradores/` no nombran empresas (DK-054). Cuando una evaluación se hizo en un proyecto cuyo nombre lleva el de una empresa, el borrador usa el nombre neutro de esta tabla y quien necesite saber de cuál se trata viene aquí, que es un registro interno. Un proyecto cuyo nombre no lleva el de una empresa se cita con su nombre y enlaza su fila de las tablas de arriba como referente de qué trata. Se agrega una fila antes de usar un nombre nuevo en un borrador.
+
+| Nombre neutro | Proyecto real | De qué trata |
+|---|---|---|
+| Sitio web de un negocio | Web Tu Punto de Inicio | Sitio web de un negocio, con informes a un cliente, historia y decisiones divididas en índice y tramos |
+| Sitio web de una empresa | Web Tecno | Sitio web de una empresa, con informes y una memoria de gobierno propia |
+| Intervención sobre un sitio comprometido | limpieza-web-tecnoingenieria | Intervención sobre un sitio web comprometido, con credenciales locales |
+| Cumplimiento normativo de una empresa | cumplimiento-tecnoingenieria | Cumplimiento normativo de una empresa |
+| IA para una empresa | ia-tecnoingenieria | IA para una empresa, con cronograma |
+| Informe de regularización digital | Informe Qbb | Informe técnico de regularización digital de una empresa; proyecto cerrado |
+
 ## No son proyectos para probar
 
 `Claude` (revisión del kit de otra sesión), `OpenCode` (carpeta que agrupa copias, C-17), `Migración IA` y `MIGRACION_TOTAL_IA` (traspasos), `PhoenixAgentCoordinator_archivado_2026-09-29`, `_Archivo` y `_Pruebas`. Hallazgo menor: `Migración IA/docs/entradas/WEB_TECNO.md` enlaza todavía la ruta `ChatGPT/`, anterior a la mudanza.

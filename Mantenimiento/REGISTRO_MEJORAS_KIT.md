@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-226 — Regla de nombres en los borradores (DK-054), modelo predeterminado Sonnet (DK-055) y README y manual leídos por Felipe · 2026-11-08
 - MK-225 — Publicación de la 3.21.1 (PARCHE): rutas nuevas de la raíz y borradores con su estado · 2026-11-08
 - MK-224 — Cada borrador del mantenimiento abre con su cabecera de estado · 2026-11-08 · RK-152
 - MK-223 — Los borradores del mantenimiento pasan a Mantenimiento/Borradores/ y se fija su regla · 2026-11-08
