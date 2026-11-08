@@ -24,6 +24,7 @@ Estado: EN_EJECUCION desde 2026-10-12 · decisión: DK-015, delegación del mant
 - Mejoras aplicadas y su fundamento: `Mantenimiento/REGISTRO_MEJORAS_KIT.md`, un índice; el detalle de cada entrada está en `Mantenimiento/Registro_mejoras/` y se busca, no se lee entero.
 - Evolución de versiones: `CHANGELOG.md`, según Keep a Changelog; lo anterior a la 2.6.0, en `Documentos/CHANGELOG_ANTERIOR.md`.
 - Cómo se cambia el kit: `.github/CONTRIBUTING.md`.
+- Investigación y diseño sin confirmar: `Mantenimiento/Borradores/`. Todo borrador vive ahí y abre con una cabecera: estado (abierto, aplicado o descartado), el RK o MK que lo origina y a dónde pasa lo confirmado. Un borrador aplicado o descartado no manda: se lee como historia. No se leen al retomar; se abren cuando el encargo toca su tema. Uno que nombra proyectos reales no entra al repositorio.
 - Commits, ramas e integraciones: Git, no la documentación.
 
 ## Autoridad y permisos
