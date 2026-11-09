@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-236 — Publicación de la versión 3.22.0 con el resultado local, sin esperar la renovación de la cuota de GitHub · 2026-11-09
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Once unidades (MK-226 a MK-235) esperaban en una rama sin integrar a que se renueve la cuota de GitHub Actions el 1 de diciembre (DK-056), y una de ellas (MK-227) agregó una regla al núcleo, de modo que correspondía una versión MENOR. Felipe pidió avanzar sin esperar: integrar y publicar de forma local. | AGENTS.md, «Cuándo se sube a GitHub»: con la cuota agotada se integra con el resultado local solo si Felipe lo indica expresamente. CONTRIBUTING: una regla nueva del núcleo es versión MENOR; varias reglas de una tanda son una sola versión. | Ninguna de regla: la publicación esperaba la solicitud única del 1 de diciembre, que la memoria había previsto. | Versión 3.22.0 publicada con `unidad.py publicar` (CHANGELOG, README, manual, arquitectura, perfiles de aplicación y los dos documentos del módulo de migración), rama integrada en `main` de forma local y etiqueta `v3.22.0`. Comandos reinstalados. | `CHANGELOG.md`, `README.md`, `MANUAL_USUARIO.md`, `Documentos/ARQUITECTURA_DEL_KIT.md`, `04_Recursos_Reutilizables/Adaptadores/PERFILES_DE_APLICACION.md`, README y anexo de copia y coordinación del módulo de migración |
+
+Por indicación expresa de Felipe, el 2026-11-09. Comprobado: comprobador de coherencia en 0 problemas y pruebas locales por alcance en verde. No comprobado: el flujo de GitHub (cuota agotada hasta el 2026-12-01); `.gitattributes` y el YAML solo se prueban allí. El flujo solo corre en solicitudes de revisión y a mano, no al subir una rama ni `main`, así que subir no gasta cuota.
+
 ## MK-235 — Los comandos preguntan el cambio de modelo con el cuadro de opciones y dicen que no pueden hacerlo ellos; el informe de la retoma se limita a lo que pide una acción o decisión (RK-163) · 2026-11-09 · RK-163
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

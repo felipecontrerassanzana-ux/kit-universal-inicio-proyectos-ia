@@ -8,6 +8,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+## [3.22.0] - 2026-11-09
+
+Por qué MENOR: MK-227 agregó una regla al componente 03 (si la persona no tiene clara la estructura de carpetas, se sigue con un mínimo y el acuerdo queda pendiente con [INCOMPLETO]; la aplican el iniciador y /kit-iniciar). Las demás unidades, de MK-226 y MK-228 a MK-235, son herramientas, comandos y registros del mantenimiento y salen en la misma versión por la regla de agrupar.
+
 ### Agregado
 
 - `sesion.py retomar` trae el bloque «Entorno disponible», detectado por código (WSL y sus distribuciones, Python, Git, `gh`, PowerShell 7 y 5.1, PSScriptAnalyzer y ruff), y `kit-retomar` lo mira antes de proponer «ver qué hay» (RK-159) ([MK-233](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
@@ -29,6 +33,14 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 - `--guardia` de `pruebas_por_alcance.py` dice «nada que comprobar» cuando ningún grupo tiene código Python, y su README explica cómo validar `pruebas.json` (C-55) ([MK-227](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Si la persona no tiene clara la estructura de carpetas, el iniciador y `/kit-iniciar` siguen con un mínimo, dejan el acuerdo pendiente con `[INCOMPLETO]` y vuelven a proponerla con un mapa de rutas que la persona autoriza (RK-150) ([MK-227](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Regla de los borradores: pueden nombrar el proyecto evaluado, no personas ni empresas, con una tabla de nombres neutros (DK-054, MK-226) ([MK-226](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Para adoptarla
+
+Los proyectos que ya siguen el kit no necesitan cambiar nada. Para recibir los comandos modificados, ejecuta de nuevo el instalador del kit (pestaña Mantenimiento, «Reinstalar los comandos») o `instalar.py`.
+
+### Comprobación
+
+Comprobador de coherencia en 0 problemas y pruebas locales por alcance en verde. El flujo de GitHub no corrió por la cuota agotada hasta el 2026-12-01 (DK-056): se integra con el resultado local por indicación expresa de Felipe.
 
 ## [3.21.1] - 2026-11-08
 
