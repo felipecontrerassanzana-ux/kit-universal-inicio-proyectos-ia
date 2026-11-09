@@ -125,6 +125,18 @@ class PruebasVersionMarcadoresIndices(unittest.TestCase):
         escribir(self.raiz, "Mantenimiento/Historia_memoria/t2.md", "## b\n")
         self.assertEqual(ck.comprobar_indices(self.raiz), [])
 
+    def test_raiz_sin_lista_en_agents_no_comprueba_nada(self) -> None:
+        escribir(self.raiz, "SUELTO.md", "x\n")
+        self.assertEqual(ck.comprobar_raiz(self.raiz), [])
+
+    def test_raiz_avisa_de_un_archivo_que_no_esta_en_la_lista(self) -> None:
+        escribir(self.raiz, "AGENTS.md", "- Raíz del kit: `README.md`, `AGENTS.md`, `Con espacio.cmd`.\n")
+        escribir(self.raiz, "Con espacio.cmd", "x\n")
+        self.assertEqual(ck.comprobar_raiz(self.raiz), [
+            "raiz: `CHANGELOG.md` está en la raíz y no figura en la lista «Raíz del kit» de AGENTS.md; muévelo a una carpeta o agrégalo a la lista"])
+        escribir(self.raiz, "AGENTS.md", "- Raíz del kit: `README.md`, `AGENTS.md`, `CHANGELOG.md`, `Con espacio.cmd`.\n")
+        self.assertEqual(ck.comprobar_raiz(self.raiz), [])
+
     def test_comando_inexistente_y_comando_sin_mencionar(self) -> None:
         carpeta = "04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills"
         escribir(self.raiz, f"{carpeta}/kit-uno/SKILL.md", "x\n")

@@ -4,6 +4,8 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-150 | Regla aplicada en MK-227 (estructura pendiente con marca y nueva propuesta con mapa de rutas, en el componente 03, el iniciador y `kit-iniciar`); lo que pedía por código, el mínimo fijo al iniciar, sigue en RK-77. |
+| RK-151 | Hecho en MK-227: lista «Raíz del kit» en AGENTS.md y `comprobar_raiz` en `comprobar_kit.py`, con pruebas. |
 | RK-28 | Cerrada el 2026-11-08: Felipe leyó el README y el manual y los dio por buenos («eso está bien y leído»). Falta la lectura de una persona ajena al kit, que sigue en RK-33 |
 | RK-152 | Aplicada en MK-224: cabecera de estado en los ocho borradores (tres abiertos, cinco aplicados); no se borró ninguno, porque seis son evidencia enlazada desde el roadmap y la regla ya los deja como historia |
 | RK-145 | Medición descartada en MK-220 (2026-11-07), por decisión de Felipe: el fork no existe en `claude -p` y `Workflow` no cargó en este equipo, así que medir las tres variantes exigía sesiones interactivas sin un fallo que lo pida; RK-138 ya midió que repartir en agentes costó 3,2 veces más. Quedan aplicados MK-214 y MK-217; consejero y predeterminado siguen en RK-148 y la duda del contabilizador en RK-149. |

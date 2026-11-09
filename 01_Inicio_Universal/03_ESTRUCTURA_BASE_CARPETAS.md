@@ -179,6 +179,8 @@ Al concluir la revisión, comunicar mantener o ajustar con fundamento y la sigui
 
 Si se mantiene la estructura, registrar por qué sigue siendo adecuada. Si cambia, conservar correspondencia de rutas anteriores y vigentes cuando ayude a recuperar referencias. No ocultar pendientes de organización ni mover archivos solo para variar el árbol.
 
+Cuando la persona no tiene claro qué estructura quiere, el trabajo no se detiene: sigue con un mínimo (la bandeja de aportes con su README y su registro, la memoria y las reglas breves) y el acuerdo de estructura queda en la memoria marcado `[INCOMPLETO: falta acordar la estructura]`, para que cada retoma lo vea. La estructura la propone la IA razonando sobre lo que la persona respondió en la etapa 0 y sobre lo que ya ocurrió en el proyecto (aportes recibidos, resultados creados), no copiando el árbol de esta guía. Cuando haya contenido que lo justifique, la vuelve a proponer con un mapa de rutas actuales a rutas nuevas y no mueve nada hasta que la persona autorice ese mapa; al ejecutarlo, quita la marca y registra el cambio en la tabla de revisión.
+
 ## Representación de la organización propia
 
 Presentar el árbol adaptado al proyecto y explicar funciones y creación progresiva según el diagnóstico completo autorizado. Un árbol textual legible puede expresar la jerarquía; no hace falta generar otra imagen. El árbol genérico de esta guía no sustituye la propuesta particular. Si también se necesita explicar arquitectura u operación, el orquestador evalúa y propone representaciones específicas según [diagramas y modelos](../02_Metodos_Transversales/DIAGRAMAS_Y_MODELOS.md). No activar estructuras detalladas antes de contar con definición suficiente.

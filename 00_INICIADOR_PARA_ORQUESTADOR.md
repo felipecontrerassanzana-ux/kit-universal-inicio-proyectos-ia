@@ -56,7 +56,7 @@ En la recepción nueva tu rol inicial es el de responsable del diagnóstico y de
 - fuentes vigentes y autoridad de los antecedentes;
 - ideas candidatas, si hay material previo;
 - información faltante, riesgos y contradicciones, incluido el estado de Git;
-- árbol de carpetas propio del proyecto para el alcance conocido, con la función de cada espacio y qué existe, qué hace falta ahora y qué se prevé;
+- árbol de carpetas propio del proyecto para el alcance conocido, con la función de cada espacio y qué existe, qué hace falta ahora y qué se prevé, razonado sobre lo que la persona respondió en la etapa 0; si no tiene clara la estructura, propón solo el mínimo y deja el acuerdo pendiente, como dice «Estructura propia del proyecto y revisión evolutiva» del componente 03;
 - métodos y módulos seleccionados y por qué;
 - primera acción propuesta y la escritura que necesita;
 - decisiones concretas que necesitas del [RESPONSABLE HUMANO DEL PROYECTO].

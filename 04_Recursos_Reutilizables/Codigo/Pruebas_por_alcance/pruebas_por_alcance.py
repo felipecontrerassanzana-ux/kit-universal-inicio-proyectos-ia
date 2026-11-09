@@ -263,11 +263,22 @@ def _importados(texto: str) -> set[str]:
     return modulos
 
 
+def _archivos_del_proyecto(raiz: Path) -> list[str]:
+    return _git(raiz, "-c", "core.quotepath=false", "ls-files") or sorted(
+        p.relative_to(raiz).as_posix() for p in raiz.rglob("*.py") if ".git" not in p.parts)
+
+
+def hay_codigo_python(cfg: Config, raiz: Path, archivos: list[str] | None = None) -> bool:
+    """Si algún grupo tiene código Python: sin él la guardia no examina nada."""
+    if archivos is None:
+        archivos = _archivos_del_proyecto(raiz)
+    return any(a.endswith(".py") and _bajo(g.codigo, a) for g in cfg.grupos.values() for a in archivos)
+
+
 def guardia(cfg: Config, raiz: Path, archivos: list[str] | None = None) -> list[str]:
     """Problemas de lo declarado frente al código Python; vacío si todo coincide."""
     if archivos is None:
-        archivos = _git(raiz, "-c", "core.quotepath=false", "ls-files") or sorted(
-            p.relative_to(raiz).as_posix() for p in raiz.rglob("*.py") if ".git" not in p.parts)
+        archivos = _archivos_del_proyecto(raiz)
     de_grupo = {n: [a for a in archivos if a.endswith(".py") and _bajo(g.codigo, a)] for n, g in cfg.grupos.items()}
     definidos = _nombres_importables([a for lista in de_grupo.values() for a in lista])
     dueno = {a: n for n, lista in de_grupo.items() for a in lista}
@@ -321,7 +332,12 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     if args.guardia:
         problemas = guardia(cfg, raiz)
-        escribir("\n".join(problemas) if problemas else "guardia: lo declarado coincide con el código Python")
+        if problemas:
+            escribir("\n".join(problemas))
+        elif hay_codigo_python(cfg, raiz):
+            escribir("guardia: lo declarado coincide con el código Python")
+        else:
+            escribir("guardia: nada que comprobar, ningún grupo tiene código Python; `depende_de` queda como declaración sin vigilar")
         return 1 if problemas else 0
     if args.todo:
         cambiados, todo = None, "--todo: se pidió correr todo"

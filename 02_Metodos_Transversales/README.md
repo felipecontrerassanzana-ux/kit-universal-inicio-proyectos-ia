@@ -3,6 +3,7 @@
 Elegir según la pregunta, no según el nombre de un proyecto:
 - [Capacidades y método general](CAPACIDADES_Y_METODO_GENERAL.md).
 - [Investigación](Investigacion/INVESTIGACION_CON_PROPOSITO.md).
+- [Investigación con muchas fuentes](Investigacion/INVESTIGACION_CON_MUCHAS_FUENTES.md): formato de cita, fuentes en archivo y verificación por código (provisional).
 - [Análisis de fuentes](Analisis_de_Fuentes/ANALISIS_DOCUMENTAL_Y_CONTRASTE.md).
 - [Comparación de alternativas](Comparacion_de_Alternativas/COMPARACION_DE_ALTERNATIVAS.md).
 - [Diagramas y modelos](DIAGRAMAS_Y_MODELOS.md).

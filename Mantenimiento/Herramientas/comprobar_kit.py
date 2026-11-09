@@ -14,6 +14,8 @@ Comprobaciones:
               según la regla de la 3.5.0
   indices     cada índice de registro dividido enlaza todos los tramos de su
               carpeta
+  raiz        cada archivo de la raíz figura en la lista «Raíz del kit» de
+              AGENTS.md (RK-151); sin esa lista no se comprueba
   comandos    el README y el manual solo nombran comandos que existen, y cada
               comando existente aparece en los dos
   skills      cada comando cumple lo que la especificación Agent Skills pide de
@@ -196,6 +198,27 @@ def comprobar_marcadores(raiz: Path) -> list[str]:
             if "[RUTA_DEL_KIT]" in linea:
                 problemas.append(f"marcadores: {archivo.name}:{n} escribe la ruta del kit")
     return problemas
+
+
+def comprobar_raiz(raiz: Path) -> list[str]:
+    """Cada archivo de la raíz del kit debe estar en la lista «Raíz del kit» de AGENTS.md (RK-151).
+
+    Mira los archivos que Git sigue; sin Git, los que hay. Sin esa lista en AGENTS.md no comprueba nada."""
+    agentes = raiz / "AGENTS.md"
+    if not agentes.exists():
+        return []
+    lineas = [l for l in agentes.read_text(encoding="utf-8").split("\n") if l.startswith("- Raíz del kit")]
+    if not lineas:
+        return []
+    permitidos = set(re.findall(r"`([^`]+)`", lineas[0]))
+    try:
+        r = subprocess.run(["git", "-C", str(raiz), "ls-files", "-z"], capture_output=True, timeout=60)
+        seguidos = r.stdout.decode("utf-8", errors="replace").split("\0") if r.returncode == 0 else []
+    except (OSError, subprocess.SubprocessError):
+        seguidos = []
+    en_raiz = {a for a in seguidos if a and "/" not in a} or {p.name for p in raiz.iterdir() if p.is_file()}
+    return [f"raiz: `{nombre}` está en la raíz y no figura en la lista «Raíz del kit» de AGENTS.md; muévelo a una carpeta o agrégalo a la lista"
+            for nombre in sorted(en_raiz - permitidos)]
 
 
 def comprobar_indices(raiz: Path) -> list[str]:
@@ -382,7 +405,7 @@ def analizar(raiz: Path) -> tuple[list[str], list[str]]:
 def comprobar(raiz: Path) -> list[str]:
     return (comprobar_enlaces(raiz) + comprobar_version(raiz)
             + comprobar_marcadores(raiz) + comprobar_indices(raiz)
-            + comprobar_comandos(raiz) + comprobar_skills(raiz))
+            + comprobar_comandos(raiz) + comprobar_skills(raiz) + comprobar_raiz(raiz))
 
 
 def main() -> int:
