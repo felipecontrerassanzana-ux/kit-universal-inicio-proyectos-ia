@@ -2,6 +2,12 @@
 
 Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). La entrada más reciente va primero.
 
+## 2026-11-09 · 2026-11-09 · sesión at: README de módulos como lector (MK-232)
+
+Lectura de los seis README de módulos y su índice: «MP» definida, una errata corregida, sin hallazgos de fondo.
+
+Estado que dejó de ser vigente: Qué sigue (7): RK-33, los cuerpos de los README de los seis módulos y las guías; los README de los módulos quedaron revisados en MK-232.
+
 ## 2026-11-09 · 2026-11-09 · sesión at: flujo en Linux y sin etiqueta (MK-231)
 
 El flujo de GitHub pasa a Linux lo que no necesita Windows y deja de correr en la etiqueta de versión. Probado en WSL (Ubuntu) del equipo de Felipe.

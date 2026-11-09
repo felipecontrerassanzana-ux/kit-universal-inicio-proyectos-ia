@@ -21,7 +21,7 @@ Los módulos pueden combinarse. Registrar en la matriz del proyecto cuáles se e
 
 Formular funciones, nombres, estados, dinámica de trabajo y contenido local/publicable según el componente 03; usar ejemplos del método común de organización, sin adoptar un árbol por tipo de proyecto de forma automática.
 
-Cada README de módulo incluye «Organización documental del módulo»: resultados, árbol orientativo, condiciones de creación y registros compartidos. Integrar sus propuestas mediante el [mapa único de ubicación](../01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md), adaptándolo a las carpetas reales del proyecto. No ejecutar los árboles como instrucciones de creación automática ni multiplicar memorias, decisiones, fuentes o presupuestos por módulo: fuentes, memoria, decisiones, preguntas, roadmap y evidencias tienen una ubicación vigente por materia. Un trabajo pequeño puede usar secciones en archivos existentes, conservando la separación de estados y la trazabilidad. Esto vale para la organización documental de cada módulo, que no lo repite.
+Cada README de módulo incluye «Organización documental del módulo»: resultados, árbol orientativo, condiciones de creación y registros compartidos. Integrar sus propuestas mediante el [mapa único de ubicación](../01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md), adaptándolo a las carpetas reales del proyecto. No ejecutar los árboles como instrucciones de creación automática ni multiplicar memorias, decisiones, fuentes o presupuestos por módulo: fuentes, memoria, decisiones, preguntas, roadmap y evidencias tienen una ubicación vigente por materia. Un trabajo pequeño puede usar secciones en archivos existentes, conservando la separación de estados y la trazabilidad. Esta regla vale para todos los módulos: la sección «Organización documental del módulo» de cada uno no la repite.
 
 ## Acuerdo de trabajo por módulo
 
@@ -35,7 +35,7 @@ Los resultados sugeridos en cada módulo son candidatos hasta que se acuerdan. P
 
 ## Memoria compartida y continuidad comprobable
 
-Todos los módulos heredan el [protocolo obligatorio del núcleo 04](../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md), y ninguno lo repite. Primera propuesta de escritura identifica MP existente o incluye archivo/sección responsable y enlace de entrada; con permiso comprobar mínimo y guardado. Entregables del módulo no sustituyen la memoria del proyecto. No crear otra por módulo, fase o proveedor.
+Todos los módulos heredan el [protocolo obligatorio del núcleo 04](../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md), y ninguno lo repite. Primera propuesta de escritura identifica la memoria persistente (MP) existente o incluye archivo/sección responsable y enlace de entrada; con permiso comprobar mínimo y guardado. Entregables del módulo no sustituyen la memoria del proyecto. No crear otra por módulo, fase o proveedor.
 
 Antes de transitar/cerrar una unidad material, conciliar corte y recorrido afectado, incluidos documentos no editados que repitan estados/pendientes. Sin permiso para corrección necesaria, declararla y delimitar resultado; ausencia de persistencia no se oculta con enlaces correctos ni impide trabajo independiente autorizado.
 

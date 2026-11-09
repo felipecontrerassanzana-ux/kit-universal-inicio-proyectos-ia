@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-232 — Lectura como lector de los README de los seis módulos y del índice de módulos (RK-33, en parte) · 2026-11-09 · RK-33
 - MK-231 — El flujo de GitHub corre en Linux lo que no necesita Windows y deja de correr en la etiqueta de versión (RK-156 C y F) · 2026-11-09 · RK-156
 - MK-230 — El flujo local corre solo lo que el cambio puede romper: base en la última corrida verde y regla de «cambió el flujo» acotada (RK-157) · 2026-11-08 · RK-157
 - MK-229 — verificar_citas.py, rama principal detectada en pruebas_por_alcance.py y primera revisión como lector de las puertas de entrada (RK-154, RK-147, RK-33) · 2026-11-08 · RK-154

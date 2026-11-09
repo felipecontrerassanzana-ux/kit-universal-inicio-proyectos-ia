@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-232 — Lectura como lector de los README de los seis módulos y del índice de módulos (RK-33, en parte) · 2026-11-09 · RK-33
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| RK-33 pedía revisar como lector los archivos que lee una persona. En MK-229 se revisaron las puertas de entrada y quedaron sin leer los cuerpos de los README de los seis módulos (voz de reglas para la IA, telegráfica). | AGENTS.md: el README debe leerse bien por sí solo; RK-33. | La sigla «MP» (memoria persistente) se usaba sin definir en el índice de módulos y en los módulos de migración e instalación; había una errata («lo que cambio, vigencia o riesgo justifique») y una frase ambigua al final de «Organización al combinar módulos». | «MP» se define en su primer uso en el índice de módulos y en los módulos de migración e instalación; se corrigió la errata del módulo de instalación y se aclaró la frase final del párrafo de organización del índice. No se tocó el fondo de ninguna regla ni se reescribió la voz de los módulos: es deliberada, está pensada para la IA y la comparten los seis. | `03_Modulos_Especializados/README.md`, `03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md`, `03_Modulos_Especializados/Instalacion_y_Mantenimiento_Recuperable/README.md` |
+
+Por indicación de Felipe (propuesta 5 de la retoma). Se leyeron enteros los seis README de módulos y el índice (unos 74 KB), con el criterio de buscar términos sin explicar, errores, repeticiones y contenido desactualizado. Sin hallazgos de fondo: los módulos son consistentes entre sí (misma secuencia de secciones, mismos enlaces a la conducción común y al acuerdo por módulo). Lo que queda de RK-33: las guías de los módulos (por ejemplo la guía de usuario de traspasos) y los documentos de métodos transversales que lee una persona; y la decisión, que es de Felipe, de si los módulos se reescriben en voz de persona o conservan la de reglas para la IA. No se comprobó con una persona ajena al kit.
+
 ## MK-231 — El flujo de GitHub corre en Linux lo que no necesita Windows y deja de correr en la etiqueta de versión (RK-156 C y F) · 2026-11-09 · RK-156
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
