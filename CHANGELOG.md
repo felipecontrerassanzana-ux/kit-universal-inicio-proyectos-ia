@@ -8,6 +8,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+### Corregido
+
+- `/kit-retomar`: el informe acotado recorta el estado, no las propuestas; estas incluyen todo lo registrado, agrupado cuando pasa de ocho (MK-237) ([MK-237](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ## [3.22.0] - 2026-11-09
 
 Por qué MENOR: MK-227 agregó una regla al componente 03 (si la persona no tiene clara la estructura de carpetas, se sigue con un mínimo y el acuerdo queda pendiente con [INCOMPLETO]; la aplican el iniciador y /kit-iniciar). Las demás unidades, de MK-226 y MK-228 a MK-235, son herramientas, comandos y registros del mantenimiento y salen en la misma versión por la regla de agrupar.

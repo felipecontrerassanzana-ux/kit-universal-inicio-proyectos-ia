@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-237 — La retoma propone todo lo registrado: el recorte del informe no alcanza a las propuestas (RK-163) · 2026-11-09 · RK-163
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| En la primera retoma con el informe acotado de MK-235 (2026-11-09, sesión del mantenimiento), la IA dejó fuera de sus propuestas varios pendientes de prioridad alta del roadmap y buena parte de lo que la memoria deja a cargo de Felipe; Felipe lo notó y pidió una segunda revisión. | El punto 6 de `/kit-retomar` ya pedía no dejar fuera lo de prioridad alta, pero el recorte del punto 5 se leyó como permiso para recortar también las propuestas. | Nada distinguía recortar el estado (lo que está en orden no se dice) de recortar lo pendiente, y no había forma de agrupar cuando la lista es larga. | El punto 6 dice que el recorte es sobre el estado y no sobre las propuestas; la lista incluye cada acción de «lo que sigue» de la memoria y cada pendiente de prioridad alta del roadmap, una línea corta con su código explicado; con más de ocho se agrupan por tema, se dice cuántos son y se ofrece el detalle; lo que espera a otra persona va aparte e igual de completo. | `04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills/kit-retomar/SKILL.md` |
+
+Comprobado con comprobar_kit (0 problemas) y las pruebas de comandos y de la pestaña Guías en pwsh y powershell.exe. Sin observar en una retoma real: hay que ver que la lista completa no vuelva el informe ilegible.
+
 ## MK-236 — Publicación de la versión 3.22.0 con el resultado local, sin esperar la renovación de la cuota de GitHub · 2026-11-09
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
