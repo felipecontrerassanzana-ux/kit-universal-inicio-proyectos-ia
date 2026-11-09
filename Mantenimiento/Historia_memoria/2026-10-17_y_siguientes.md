@@ -2,6 +2,12 @@
 
 Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). La entrada más reciente va primero.
 
+## 2026-11-09 · MK-235: pregunta de modelo con cuadro de opciones y retoma con informe acotado
+
+Sesión av, 2026-11-09. Felipe vio por primera vez el cuadro de opciones del modelo y preguntó si podía cambiar el modelo directo. Se investigó en la documentación vigente: la IA no puede cambiar el modelo de la sesión (RK-164). Los diez comandos fijaron la pregunta con el cuadro y la aclaración de que `/model` lo ejecuta la persona, y el informe de `/kit-retomar` se acotó a lo que pide una acción o decisión (RK-163).
+
+Estado que dejó de ser vigente: Los comandos preguntaban el cambio de modelo sin fijar cómo, y el informe de `kit-retomar` enumeraba estados en orden.
+
 ## 2026-11-09 · sesión at: flujo en Linux, README de módulos y próxima tanda (RK-159, RK-160)
 
 Este apartado se reemplaza en cada cambio y no pasa de unos 10 KB (DK-052, que reemplazó el tope de 8 KB de DK-046). Lo fechado está en la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md), que no se reescribe.

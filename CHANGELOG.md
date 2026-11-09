@@ -18,6 +18,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Cambiado
 
+- Los comandos preguntan si se cambia de modelo con el cuadro de opciones y dicen que el cambio lo ejecuta la persona con `/model`; el informe de `/kit-retomar` dice solo lo que pide una acción o decisión (RK-163) ([MK-235](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - El flujo local compara siempre contra la última corrida verde (sin marca, contra la rama principal) y `--base` ya no deja la marca; el YAML y `.gitattributes` hacen correr todo solo en GitHub, y en el equipo corre la prueba que contrasta el YAML con la herramienta; `.gitignore` no corre pruebas (RK-160) ([MK-234](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - README de los módulos: la sigla «MP» se define en su primer uso y se corrigió una errata (RK-33, en parte) ([MK-232](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - El flujo de GitHub corre en Linux el comprobador, ruff y las pruebas de Python, y en Windows solo los `probar-*.ps1` y el analizador de PowerShell; ya no corre en la etiqueta de versión (RK-156 C y F) ([MK-231](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
