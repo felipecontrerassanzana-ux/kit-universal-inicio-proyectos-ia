@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-241 — Tema visual opcional del generador de informes · 2026-11-09 · RK-169
 - MK-240 — El cierre del mantenimiento no queda completo si el kit sigue en una rama (corrige MK-239: era solo un aviso) · 2026-11-09 · RK-166
 - MK-239 — El cierre del mantenimiento avisa cuando el kit queda fuera de su rama principal; `requiere:` ignora un paréntesis explicativo · 2026-11-09 · RK-166
 - MK-238 — La retoma cruza lo que el proyecto declara que necesita con el entorno del equipo · 2026-11-09 · RK-162

@@ -5,7 +5,9 @@ negrita, cursiva, código en línea y enlaces) a un HTML autónomo, y lo imprime
 a PDF con Chrome o Edge sin interfaz. El proyecto aporta el título, el logo,
 el color y la firma como parámetros: este script no guarda identidad de nadie.
 
-Solo lee el Markdown y el logo indicados; escribe únicamente el HTML y el PDF
+Con `--tema visual` suma portada, tarjetas de cifras, cajas de color, gráficos y
+pantallas (módulo `tema_visual.py`). Solo lee el Markdown, el logo y las imágenes
+de la carpeta del informe que el Markdown nombra; escribe únicamente el HTML y el PDF
 pedidos. Requiere Python 3.9 o posterior; no usa dependencias externas.
 """
 
@@ -21,6 +23,9 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import tema_visual  # noqa: E402
 
 NAVEGADORES = [
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
@@ -136,7 +141,8 @@ def logo_en_linea(ruta: Path) -> str:
     return f"data:{tipo};base64,{base64.b64encode(ruta.read_bytes()).decode('ascii')}"
 
 
-def armar_html(cuerpo: str, titulo: str, color: str, logo: str | None, firmas: list[tuple[str, str]]) -> str:
+def armar_html(cuerpo: str, titulo: str, color: str, logo: str | None, firmas: list[tuple[str, str]],
+               portada: dict[str, list[str]] | None = None, visual: bool = False) -> str:
     cabecera = f'<img class="logo" src="{logo}" alt="">' if logo else ""
     bloque_firma = ""
     if firmas:
@@ -144,6 +150,11 @@ def armar_html(cuerpo: str, titulo: str, color: str, logo: str | None, firmas: l
             f'<div class="firma"><div class="linea"></div><div class="nombre">{html.escape(n)}</div><div class="cargo">{html.escape(c)}</div></div>'
             for n, c in firmas)
         bloque_firma = f'<section class="firmas">{partes}</section>'
+    if visual:
+        arriba = (tema_visual.portada_html(portada, titulo, logo) if portada is not None
+                  else f'<header>{cabecera}<div class="titulo">{html.escape(titulo)}</div></header>')
+        return (f'<!doctype html>\n<html lang="es"><head><meta charset="utf-8"><title>{html.escape(titulo)}</title>\n'
+                f"<style>{tema_visual.css(color, titulo)}</style></head>\n<body>\n{arriba}\n<main>\n{cuerpo}\n{bloque_firma}\n</main>\n</body></html>\n")
     return f"""<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><title>{html.escape(titulo)}</title>
 <style>
@@ -200,6 +211,19 @@ def imprimir_pdf(navegador: str, html_ruta: Path, pdf_ruta: Path) -> None:
         raise ErrorDeUso(f"El navegador no generó el PDF. Salida: {resultado.stderr.strip()[:300]}")
 
 
+def paginas_a_png(pdf: Path, carpeta: Path, dpi: int = 70) -> str:
+    """Deja cada página como PNG para mirarla. Necesita PyMuPDF; sin él, lo dice y no falla."""
+    try:
+        import pymupdf  # noqa: PLC0415
+    except ImportError:
+        return "PNG: no se generaron, falta PyMuPDF (pip install pymupdf). Revise el PDF a mano."
+    carpeta.mkdir(parents=True, exist_ok=True)
+    with pymupdf.open(pdf) as doc:
+        for i, pagina in enumerate(doc, 1):
+            pagina.get_pixmap(dpi=dpi).save(carpeta / f"pagina_{i:02d}.png")
+        return f"PNG: {len(doc)} páginas en {carpeta}. Mírelas todas, no una muestra."
+
+
 def main(argv: list[str] | None = None) -> int:
     for flujo in (sys.stdout, sys.stderr):
         if hasattr(flujo, "reconfigure"):
@@ -212,7 +236,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--html", required=True, help="Archivo HTML a crear.")
     parser.add_argument("--pdf", help="Archivo PDF a crear. Si se omite, solo se genera el HTML.")
     parser.add_argument("--titulo", required=True, help="Título que va en la cabecera.")
-    parser.add_argument("--color", default="#333333", help="Color de títulos y cabecera, en formato #RRGGBB.")
+    parser.add_argument("--color", help="Color de títulos y cabecera, en formato #RRGGBB. Por defecto, gris oscuro (sobrio) o azul (visual).")
+    parser.add_argument("--tema", choices=("sobrio", "visual"), default="sobrio",
+                        help="sobrio: el diseño simple de siempre. visual: portada, tarjetas, cajas de color, gráficos y pantallas.")
+    parser.add_argument("--paginas-png", metavar="CARPETA", help="Con --pdf, deja cada página como PNG para revisarla (necesita PyMuPDF).")
     parser.add_argument("--logo", help="Imagen del logo: PNG, JPG, SVG, GIF o WEBP. Se incrusta en el HTML.")
     parser.add_argument("--firma", action="append", default=[], metavar="NOMBRE|CARGO",
                         help="Bloque de firma; repetible. Ejemplo: --firma \"Nombre Apellido|Cargo\".")
@@ -233,8 +260,23 @@ def main(argv: list[str] | None = None) -> int:
             if not nombre.strip():
                 raise ErrorDeUso(f"Firma sin nombre: {firma}")
             firmas.append((nombre.strip(), cargo.strip()))
-        documento = armar_html(markdown_a_html(origen.read_text(encoding="utf-8-sig")), args.titulo, validar_color(args.color),
-                               logo_en_linea(Path(args.logo)) if args.logo else None, firmas)
+        if args.paginas_png and not args.pdf:
+            raise ErrorDeUso("--paginas-png necesita --pdf.")
+        visual = args.tema == "visual"
+        color = validar_color(args.color or ("#1F4E79" if visual else "#333333"))
+        logo = logo_en_linea(Path(args.logo)) if args.logo else None
+        texto = origen.read_text(encoding="utf-8-sig")
+        portada = None
+        if visual:
+            try:
+                portada, cuerpo = tema_visual.convertir(texto, origen.resolve().parent, color, markdown_a_html)
+            except tema_visual.ErrorTema as error:
+                raise ErrorDeUso(str(error)) from error
+        else:
+            if re.search(r"^:::", texto, re.M):
+                raise ErrorDeUso("El Markdown usa bloques «:::»; ejecute con --tema visual.")
+            cuerpo = markdown_a_html(texto)
+        documento = armar_html(cuerpo, args.titulo, color, logo, firmas, portada, visual)
         Path(args.html).write_text(documento, encoding="utf-8")
         print(f"HTML: {args.html}")
         if args.pdf:
@@ -245,6 +287,8 @@ def main(argv: list[str] | None = None) -> int:
                 Path(args.pdf).unlink()
             imprimir_pdf(navegador, Path(args.html), Path(args.pdf))
             print(f"PDF: {args.pdf}")
+            if args.paginas_png:
+                print(paginas_a_png(Path(args.pdf), Path(args.paginas_png)))
             print("Revise el PDF página por página: títulos sueltos al pie, páginas casi vacías y espacio para la firma.")
     except ErrorDeUso as error:
         print(f"Error: {error}", file=sys.stderr)
