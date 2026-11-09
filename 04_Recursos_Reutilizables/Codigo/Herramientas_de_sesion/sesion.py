@@ -221,6 +221,8 @@ def main(argumentos: list[str] | None = None) -> int:
             o.add_argument("--sin-cambios", action="store_true", help="la sesión no tuvo cambios materiales: no se pone la marca")
         if nombre == "cierre":
             o.add_argument("--consumo", action="store_true", help="si el cierre sale COMPLETO, agregar las líneas de consumo de la sesión")
+            o.add_argument("--rama-a-proposito", metavar="MOTIVO",
+                           help="solo en el kit: acepta cerrar con el kit fuera de su rama principal y deja el motivo en el informe")
             o.add_argument("--iniciar", action="store_true", help="poner la marca de cierre en curso en vez de verificar")
             o.add_argument("--sin-cambios", action="store_true",
                            help="la sesión no tuvo cambios materiales: no exige que el estado vigente lleve la fecha de hoy")
@@ -309,12 +311,14 @@ def main(argumentos: list[str] | None = None) -> int:
             else:
                 lineas, completo = estado_proyecto.informe_cierre(raiz, hoy, args.sin_cambios)
                 raiz_marca, _ = estado_proyecto.raiz_del_proyecto(raiz)
+                rama = estado_kit.aviso_de_rama(raiz_marca, args.rama_a_proposito or "")
+                lineas += rama
+                completo = completo and not any(l.startswith("falta:") for l in rama)
                 if completo and estado_proyecto.retirar_marca(raiz_marca, args.marcas):
                     lineas.append("ok: se retiró la marca de cierre en curso")
                 elif not completo and estado_proyecto.anotar_pendientes(
                         raiz_marca, args.marcas, datetime.now(), [l[len("falta: "):] for l in lineas if l.startswith("falta: ")]):
                     lineas.append("La marca queda con estos pendientes: la próxima retoma dirá CIERRE_PENDIENTE, no interrumpido.")
-                lineas += estado_kit.aviso_de_rama(raiz_marca)
                 if completo and args.consumo:
                     lineas += consumo_de_la_sesion(raiz)
         except (ErrorDeUso, estado_proyecto.ErrorDeUso) as error:

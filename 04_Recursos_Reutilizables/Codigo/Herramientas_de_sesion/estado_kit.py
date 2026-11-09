@@ -136,11 +136,12 @@ def informe(kit: Path = KIT, segundos: int = SEGUNDOS, inicio: Path | None = Non
     return lineas
 
 
-def aviso_de_rama(raiz: Path) -> list[str]:
-    """Al cerrar una sesión del mantenimiento del kit: una línea `aviso:` si el kit queda fuera de su rama principal (RK-166).
+def aviso_de_rama(raiz: Path, motivo: str = "") -> list[str]:
+    """Al cerrar una sesión del mantenimiento del kit: si el kit queda fuera de su rama principal, una línea `falta:` (RK-166).
 
-    Es un aviso y no una falta, porque dejar la rama sin integrar puede ser a propósito. Fuera del repositorio del kit
-    (se reconoce por la memoria de su mantenimiento) no dice nada."""
+    El cierre no queda completo mientras el kit siga en una rama: los demás proyectos se detendrían con `RAMA_DISTINTA`.
+    Con un `motivo` (por ejemplo, faltan pruebas y se cierra por el consumo de tokens) pasa a una línea `aviso:` que lo repite.
+    Fuera del repositorio del kit (se reconoce por la memoria de su mantenimiento) no dice nada."""
     if not (raiz / "Mantenimiento" / "MEMORIA_PERSISTENTE_KIT.md").is_file():
         return []
     _, principal, _ = git(raiz, "symbolic-ref", "--short", "refs/remotes/origin/HEAD", segundos=5)
@@ -150,8 +151,12 @@ def aviso_de_rama(raiz: Path) -> list[str]:
         return []
     codigo, cuenta, _ = git(raiz, "rev-list", "--count", f"{rama}..HEAD", segundos=5)
     sin_integrar = f"con {cuenta} commits sin integrar en `{rama}`" if codigo == 0 and cuenta.isdigit() else f"sin poder contar sus commits frente a `{rama}`"
-    return [f"aviso: el kit queda en la rama `{actual}`, {sin_integrar}; los demás proyectos que adopten o retomen "
-            f"se detendrán con RAMA_DISTINTA. Integrarla y volver a `{rama}`, o decir en el informe que queda así a propósito"]
+    if motivo.strip():
+        return [f"aviso: el kit queda en la rama `{actual}`, {sin_integrar}, a propósito: {motivo.strip()}. Los demás proyectos que "
+                f"adopten o retomen se detendrán con RAMA_DISTINTA hasta que se integre; decirlo en el informe"]
+    return [f"falta: el kit queda en la rama `{actual}`, {sin_integrar}; los demás proyectos que adopten o retomen se detendrán con "
+            f"RAMA_DISTINTA. Integrarla en `{rama}` y volver a `{rama}`, o, si faltan pruebas y se cierra por el consumo de tokens, "
+            f"repetir el cierre con `--rama-a-proposito \"motivo\"`"]
 
 
 def main(argumentos: list[str] | None = None) -> int:

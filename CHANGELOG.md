@@ -13,6 +13,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 - `sesion.py cierre` avisa cuando el kit queda fuera de su rama principal (MK-239, RK-166); la línea `requiere:` ignora un paréntesis explicativo ([MK-239](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `sesion.py retomar` cruza la línea `requiere:` de la memoria del proyecto con el entorno detectado y avisa de lo que falta (RK-162, MK-238) ([MK-238](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
+### Cambiado
+
+- `sesion.py cierre` del kit sale incompleto si el kit queda fuera de `main`, salvo `--rama-a-proposito "motivo"` (MK-240, RK-166) ([MK-240](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ### Corregido
 
 - `/kit-retomar`: el informe acotado recorta el estado, no las propuestas; estas incluyen todo lo registrado, agrupado cuando pasa de ocho (MK-237) ([MK-237](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).

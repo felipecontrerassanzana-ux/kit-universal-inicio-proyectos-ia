@@ -132,8 +132,11 @@ class PruebasInforme(unittest.TestCase):
         git(self.kit, "commit", "-q", "-m", "x")
         aviso = ek.aviso_de_rama(self.kit)
         self.assertEqual(len(aviso), 1)
-        self.assertTrue(aviso[0].startswith("aviso: el kit queda en la rama `trabajo`, con 1 commits sin integrar en `main`"))
+        self.assertTrue(aviso[0].startswith("falta: el kit queda en la rama `trabajo`, con 1 commits sin integrar en `main`"))
         self.assertIn("RAMA_DISTINTA", aviso[0])
+        a_proposito = ek.aviso_de_rama(self.kit, "faltan pruebas")
+        self.assertTrue(a_proposito[0].startswith("aviso: el kit queda en la rama `trabajo`"))
+        self.assertIn("a propósito: faltan pruebas", a_proposito[0])
         git(self.kit, "checkout", "-q", "main")
         self.assertEqual(ek.aviso_de_rama(self.kit), [])
 

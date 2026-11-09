@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-240 — El cierre del mantenimiento no queda completo si el kit sigue en una rama (corrige MK-239: era solo un aviso) · 2026-11-09 · RK-166
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| MK-239 dejó como simple aviso que el kit quedara fuera de `main` al cerrar. Felipe lo corrigió el 2026-11-09: en el mantenimiento del kit no hay motivo para no integrar, salvo que falten pruebas y se cierre por el consumo de tokens; un aviso se puede dejar pasar, y eso fue justo lo que falló en la sesión ax. | AGENTS.md («Cómo se cambia el kit»): el kit no se deja en una rama de trabajo al cerrar la sesión. | El aviso de MK-239 no impedía un cierre COMPLETO con el kit en una rama. | `estado_kit.aviso_de_rama` da ahora una línea `falta:` y `sesion.py cierre` sale INCOMPLETO (código 1, con el pendiente anotado en la marca) mientras el kit siga fuera de `main`. La única salida es `--rama-a-proposito "motivo"`, que lo deja como `aviso:` con el motivo y no impide el cierre completo. Sigue sin actuar fuera del repositorio del kit. | `Codigo/Herramientas_de_sesion/estado_kit.py`, `sesion.py`, `pruebas/test_estado_kit.py`, su README, memoria del kit |
+
+Por indicación de Felipe. Comprobado: pruebas de estado_kit, entorno y sesion en verde, y el cierre real del kit en la rama de la unidad dio `falta:` y código 1 sin la bandera, y `aviso:` con el motivo con ella (con marcas en una carpeta temporal). No comprobado: un cierre completo que termine en `main` y dé COMPLETO.
+
 ## MK-239 — El cierre del mantenimiento avisa cuando el kit queda fuera de su rama principal; `requiere:` ignora un paréntesis explicativo · 2026-11-09 · RK-166
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
