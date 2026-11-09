@@ -10,6 +10,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Agregado
 
+- `sesion.py retomar` trae el bloque «Entorno disponible», detectado por código (WSL y sus distribuciones, Python, Git, `gh`, PowerShell 7 y 5.1, PSScriptAnalyzer y ruff), y `kit-retomar` lo mira antes de proponer «ver qué hay» (RK-159) ([MK-233](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `verificar_citas.py`: verifica sin red que las citas de una investigación aparezcan en sus fuentes ya descargadas a archivos (RK-154) ([MK-229](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Regla de mantenimiento «Cuándo se sube a GitHub»: la cuota gratuita de Actions se agotó en noviembre y se sube solo cuando es estrictamente necesario, con una solicitud por tanda (DK-056) ([MK-228](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `comprobar_kit.py` avisa de un archivo en la raíz que no esté en la lista «Raíz del kit» de AGENTS.md (RK-151) ([MK-227](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
@@ -17,6 +18,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Cambiado
 
+- El flujo local compara siempre contra la última corrida verde (sin marca, contra la rama principal) y `--base` ya no deja la marca; el YAML y `.gitattributes` hacen correr todo solo en GitHub, y en el equipo corre la prueba que contrasta el YAML con la herramienta; `.gitignore` no corre pruebas (RK-160) ([MK-234](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - README de los módulos: la sigla «MP» se define en su primer uso y se corrigió una errata (RK-33, en parte) ([MK-232](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - El flujo de GitHub corre en Linux el comprobador, ruff y las pruebas de Python, y en Windows solo los `probar-*.ps1` y el analizador de PowerShell; ya no corre en la etiqueta de versión (RK-156 C y F) ([MK-231](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - El flujo local compara con la última corrida local en verde y corre solo lo que el cambio puede romper (RK-157) ([MK-230](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).

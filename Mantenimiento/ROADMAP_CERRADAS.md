@@ -4,6 +4,8 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-160 | Hecho en MK-234: en el equipo el YAML corre solo la prueba que lo contrasta con la herramienta y `.gitattributes` nada (los dos hacen correr todo en GitHub); `.gitignore` no corre pruebas; una sola base local y `--base` sin marca. El diagnóstico de la fila («sin `--base HEAD` no se siembra la marca») resultó equivocado: la repetición venía de `--base HEAD`. |
+| RK-159 | Hecho en MK-233: bloque «Entorno disponible» en `sesion.py retomar` (`entorno.py`) y regla en `AGENTS.md` y `kit-retomar`. La segunda parte, que cada proyecto declare lo que necesita, pasó a RK-162. |
 | RK-156 | Hecho en MK-231: C (Python, comprobador y ruff en Linux; PowerShell en Windows) y F (el flujo no corre en la etiqueta). D, el aviso de consumo, pasó a RK-158. |
 | RK-157 | Aplicada en MK-230, con más alcance que el propuesto: base en la última corrida local en verde, la base dicha por la salida de error y «cambió el flujo» acotada a los flujos y la configuración de Git. |
 | RK-154 | Hecho en MK-229: `Codigo/Verificacion_de_citas/verificar_citas.py`, con 19 pruebas y README; verifica sin red que las frases entre comillas de cada cita aparezcan en el archivo de su fuente. Falta usarla en una investigación real (la segunda de RK-140) |

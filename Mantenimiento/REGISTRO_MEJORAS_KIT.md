@@ -150,6 +150,8 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-234 — El flujo local separa contra qué compara de dónde se prueba: una sola base, y el YAML y el fin de línea quedan para GitHub (RK-160) · 2026-11-09 · RK-160
+- MK-233 — La retoma trae el entorno del equipo detectado por código: WSL, Python, Git, gh, PowerShell y ruff (RK-159) · 2026-11-09 · RK-159
 - MK-232 — Lectura como lector de los README de los seis módulos y del índice de módulos (RK-33, en parte) · 2026-11-09 · RK-33
 - MK-231 — El flujo de GitHub corre en Linux lo que no necesita Windows y deja de correr en la etiqueta de versión (RK-156 C y F) · 2026-11-09 · RK-156
 - MK-230 — El flujo local corre solo lo que el cambio puede romper: base en la última corrida verde y regla de «cambió el flujo» acotada (RK-157) · 2026-11-08 · RK-157
