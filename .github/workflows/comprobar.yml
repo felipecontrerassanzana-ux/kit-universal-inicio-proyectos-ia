@@ -2,10 +2,13 @@ name: Comprobar el kit
 
 # Corre, en cada solicitud de revisión, lo que AGENTS.md manda correr antes de integrar: el comprobador de coherencia, el
 # análisis estático y las pruebas automáticas (de Python y los probar-*.ps1, en PowerShell 7 y en Windows PowerShell 5.1).
-# DK-053 y RK-144: solo en Windows, que es la plataforma del kit, y solo las pruebas que protegen lo que cambió, por
-# herramienta y con sus dependencias (Mantenimiento/Herramientas/alcance_del_flujo.py, que también las corre y deja en el
-# resumen de la corrida qué corrió y por qué). Corre todo en una etiqueta de versión, a mano (workflow_dispatch) y en la
-# solicitud de una rama `publicar-*`, la que publica una versión. No usa secretos y solo lee el repositorio.
+# DK-053 y RK-144: solo las pruebas que protegen lo que cambió, por herramienta y con sus dependencias
+# (Mantenimiento/Herramientas/alcance_del_flujo.py, que también las corre y deja en el resumen de la corrida qué corrió y
+# por qué). RK-156 C (MK-231): el comprobador de coherencia, ruff y las pruebas de Python corren en Linux, que cuenta la
+# mitad de la cuota; Windows queda para lo que lo exige: los probar-*.ps1 (PowerShell 7 y Windows PowerShell 5.1) y el
+# analizador de PowerShell. RK-156 F: ya no corre en la etiqueta de versión, que repetía lo probado en la solicitud que
+# publica. Corre todo a mano (workflow_dispatch) y en la solicitud de una rama `publicar-*`, la que publica una versión.
+# No usa secretos y solo lee el repositorio.
 #
 # MK-228: la cuota gratuita de un repositorio privado (2000 minutos al mes, y uno de Windows cuenta por dos) se agotó con
 # unas 210 corridas en un mes. Cada trabajo de Windows cuesta al menos un minuto contado doble solo por arrancar, aunque no
@@ -17,8 +20,6 @@ on:
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review]
-  push:
-    tags: ["v*"]
   workflow_dispatch:
 
 permissions:
@@ -55,9 +56,9 @@ jobs:
           python3 -I Mantenimiento/Herramientas/alcance_del_flujo.py plan "${opciones[@]}" | tee -a "$GITHUB_OUTPUT"
 
   coherencia:
-    name: Coherencia (siempre)
+    name: Coherencia y ruff (Linux, siempre)
     needs: alcance
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
@@ -65,6 +66,11 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
+      - name: Analizador estático de Python
+        shell: bash
+        run: |
+          python -m pip install --quiet ruff==0.17.4
+          ruff check
       - name: Comprobador de coherencia
         shell: bash
         run: python -I Mantenimiento/Herramientas/comprobar_kit.py --sin-analisis
@@ -81,7 +87,7 @@ jobs:
           python -I Mantenimiento/Herramientas/alcance_del_flujo.py documentos "${opciones[@]}" --correr --resumen "$GITHUB_STEP_SUMMARY"
 
   analisis:
-    name: Análisis estático
+    name: Análisis estático de PowerShell (Windows)
     needs: alcance
     if: needs.alcance.outputs.analisis == 'si'
     runs-on: windows-latest
@@ -89,9 +95,6 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.13"
       - name: Guardar PSScriptAnalyzer en caché
         id: cache
         uses: actions/cache@v4
@@ -108,17 +111,12 @@ jobs:
           foreach ($h in $hallazgos) { Write-Host "::error file=$($h.ScriptPath),line=$($h.Line)::$($h.RuleName): $($h.Message)" }
           Write-Host "Scripts analizados: $(@($archivos).Count). Hallazgos: $(@($hallazgos).Count)."
           if (@($hallazgos).Count -gt 0) { exit 1 }
-      - name: Analizador estático de Python
-        shell: bash
-        run: |
-          python -m pip install --quiet ruff==0.17.4
-          ruff check
 
   pruebas:
     name: Pruebas (${{ matrix.nombre }})
     needs: alcance
     if: needs.alcance.outputs.hay_pruebas == 'si'
-    runs-on: windows-latest
+    runs-on: ${{ matrix.sistema }}
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.alcance.outputs.matriz) }}

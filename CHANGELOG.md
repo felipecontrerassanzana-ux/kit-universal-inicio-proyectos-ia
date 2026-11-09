@@ -17,6 +17,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Cambiado
 
+- El flujo de GitHub corre en Linux el comprobador, ruff y las pruebas de Python, y en Windows solo los `probar-*.ps1` y el analizador de PowerShell; ya no corre en la etiqueta de versión (RK-156 C y F) ([MK-231](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - El flujo local compara con la última corrida local en verde y corre solo lo que el cambio puede romper (RK-157) ([MK-230](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - README de las carpetas del kit revisados como lector: lista de los documentos del núcleo, lista uniforme de métodos, herramientas y plantillas descritas, y datos desactualizados corregidos (RK-33, en parte) ([MK-229](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `pruebas_por_alcance.py --local` detecta la rama principal del remoto (`origin/HEAD`, `origin/main` u `origin/master`) y dice cuál usó, en vez de suponer `origin/main` (RK-147) ([MK-229](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).

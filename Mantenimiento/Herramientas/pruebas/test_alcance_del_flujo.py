@@ -82,7 +82,7 @@ class PruebasLoQueCorreSegunLoQueCambio(unittest.TestCase):
         self.assertEqual(grupo("mudanza", cambiados), [])
         self.assertEqual(grupo("sesion", cambiados), [SES])
         self.assertEqual(grupo("demas", cambiados), [BAN])
-        self.assertEqual(grupo("analisis", cambiados), ["si"])
+        self.assertEqual(grupo("analisis", cambiados), ["no"])  # el de PowerShell; ruff corre siempre, en Linux
 
     def test_la_mudanza_arrastra_a_quien_la_usa_de_forma_transitiva(self) -> None:
         cambiados = ["04_Recursos_Reutilizables/Codigo/Mover_proyecto/restos_de_ruta.py"]
@@ -116,7 +116,7 @@ class PruebasLoQueCorreSegunLoQueCambio(unittest.TestCase):
     def test_los_archivos_sin_pruebas_solo_corren_el_analisis(self) -> None:
         for archivo in ("ruff.toml", "04_Recursos_Reutilizables/Imagenes/generar_diagramas.py"):
             self.assertEqual(todas([archivo]), [], archivo)
-            self.assertEqual(grupo("analisis", [archivo]), ["si"], archivo)
+            self.assertEqual(grupo("analisis", [archivo]), ["no"], archivo)  # solo ruff, en Linux, los mira
         self.assertEqual(todas(["LICENSE"]), [])
         self.assertEqual(grupo("documentos", None), [])  # corriendo todo, nada queda en el grupo de documentos
 
@@ -133,7 +133,7 @@ class PruebasLoQueCorreSegunLoQueCambio(unittest.TestCase):
         self.assertEqual(todas([".github/CONTRIBUTING.md"]), [INS])  # solo probar-guias.ps1, que lee todo .md
         for archivo in ("Mantenimiento/Herramientas/alcance_del_flujo.py", "Mantenimiento/Herramientas/comprobar_kit.py"):
             self.assertEqual(todas([archivo]), [MAN], archivo)
-            self.assertEqual(grupo("analisis", [archivo]), ["si"], archivo)  # el análisis estático sigue corriendo
+            self.assertEqual(grupo("analisis", [archivo]), ["no"], archivo)  # ruff los mira siempre, en Linux
 
     def test_todo_corre_todo(self) -> None:
         self.assertEqual(todas(["README.md"], todo=True), sorted(CARPETAS))
@@ -171,7 +171,7 @@ class PruebasElResumen(unittest.TestCase):
     def test_dice_cuando_no_corre_nada_y_cuando_corre_todo(self) -> None:
         self.assertIn("No corre nada", af.resumen("mudanza", ["README.md"], False, CARPETAS))
         self.assertIn("Corre todo el grupo: cambió el flujo", af.resumen("sesion", [".github/workflows/comprobar.yml"], False, CARPETAS))
-        self.assertIn("No corre: no cambió código", af.resumen("analisis", ["README.md"], False, CARPETAS))
+        self.assertIn("No corre: no cambió PowerShell", af.resumen("analisis", ["README.md"], False, CARPETAS))
 
 
 class PruebasLasCarpetasDelKit(unittest.TestCase):
@@ -361,7 +361,7 @@ class PruebasElPlanDelFlujo(unittest.TestCase):
 
     def test_un_cambio_de_una_herramienta_arranca_solo_el_trabajo_de_su_grupo(self) -> None:
         plan = self.plan(["04_Recursos_Reutilizables/Codigo/Generador_PDF/generar.py"])
-        self.assertEqual((plan["hay_pruebas"], plan["analisis"]), ("si", "si"))
+        self.assertEqual((plan["hay_pruebas"], plan["analisis"]), ("si", "no"))
         self.assertEqual(self.nombres(plan), ["demas"])
 
     def test_el_powershell_arranca_los_dos_interpretes(self) -> None:
@@ -369,14 +369,20 @@ class PruebasElPlanDelFlujo(unittest.TestCase):
         self.assertEqual([n for n in self.nombres(plan) if "PowerShell" in n], ["PowerShell 7", "Windows PowerShell 5.1"])
 
     def test_con_todo_o_sin_saber_que_cambio_arranca_todo(self) -> None:
-        todos = [n for n, _, _ in af.TRABAJOS_DE_PRUEBAS]
+        todos = [t[0] for t in af.TRABAJOS_DE_PRUEBAS]
         for plan in (self.plan(["README.md"], todo=True), self.plan(None)):
             self.assertEqual((self.nombres(plan), plan["analisis"]), (todos, "si"))
 
     def test_cada_trabajo_de_la_matriz_trae_lo_que_el_flujo_necesita(self) -> None:
         for trabajo in json.loads(self.plan(None)["matriz"])["include"]:
-            self.assertEqual(set(trabajo), {"nombre", "grupo", "interprete"})
+            self.assertEqual(set(trabajo), {"nombre", "grupo", "interprete", "sistema"})
             self.assertIn(trabajo["grupo"], af.GRUPOS)
+
+    def test_las_pruebas_de_python_corren_en_linux_y_las_de_powershell_en_windows(self) -> None:
+        """RK-156 C: Linux cuenta la mitad de la cuota; los probar-*.ps1 necesitan Windows (y los dos intérpretes)."""
+        sistemas = {t["nombre"]: t["sistema"] for t in json.loads(self.plan(None)["matriz"])["include"]}
+        self.assertEqual(sistemas, {"mudanza": af.LINUX, "sesion": af.LINUX, "demas": af.LINUX,
+                                    "PowerShell 7": af.WINDOWS, "Windows PowerShell 5.1": af.WINDOWS})
 
     def test_la_salida_son_lineas_clave_valor_para_github_output(self) -> None:
         salida = subprocess.run([sys.executable, "-I", str(Path(af.__file__)), "plan", "--todo"], capture_output=True, check=True)

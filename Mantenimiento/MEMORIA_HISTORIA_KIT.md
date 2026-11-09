@@ -15,6 +15,7 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
+- 2026-11-09 · 2026-11-09 · sesión at: flujo en Linux y sin etiqueta (MK-231)
 - 2026-11-08 · sesión as: flujo local por lo que cambió (MK-230)
 - 2026-11-08 · Sesión ar: MK-229 y la versión de MK-227
 - 2026-11-08 · Sesión aq: cuota de GitHub Actions agotada, MK-227 integrada en local y MK-228 (DK-056)

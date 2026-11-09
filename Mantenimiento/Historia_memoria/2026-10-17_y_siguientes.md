@@ -2,6 +2,12 @@
 
 Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). La entrada más reciente va primero.
 
+## 2026-11-09 · 2026-11-09 · sesión at: flujo en Linux y sin etiqueta (MK-231)
+
+El flujo de GitHub pasa a Linux lo que no necesita Windows y deja de correr en la etiqueta de versión. Probado en WSL (Ubuntu) del equipo de Felipe.
+
+Estado que dejó de ser vigente: Qué sigue (1b): ver qué hay para probar en Linux y pasar a Linux (RK-156 C) y quitar el flujo de la etiqueta (RK-156 F), que quedaron hechos en MK-231.
+
 ## 2026-11-08 · sesión as: flujo local por lo que cambió (MK-230)
 
 Este apartado se reemplaza en cada cambio y no pasa de unos 10 KB (DK-052, que reemplazó el tope de 8 KB de DK-046). Lo fechado está en la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md), que no se reescribe.

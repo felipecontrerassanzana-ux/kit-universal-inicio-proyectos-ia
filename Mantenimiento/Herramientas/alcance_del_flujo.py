@@ -1,13 +1,14 @@
 """Dice qué pruebas protegen lo que cambió y, si se pide, las corre: en el flujo de GitHub y en el equipo (DK-053, RK-144).
 
-Es una herramienta del mantenimiento: no se comparte con el kit. El flujo corre solo en Windows y siempre corre el
-comprobador de coherencia; esta herramienta decide el resto:
+Es una herramienta del mantenimiento: no se comparte con el kit. El flujo corre en Linux el comprobador de coherencia, ruff
+y las pruebas de Python, y en Windows los probar-*.ps1 y el analizador de PowerShell (MK-231); esta herramienta decide qué
+corre y en qué sistema:
 
     python -I Mantenimiento/Herramientas/alcance_del_flujo.py GRUPO [--base SHA | --local] [--todo] [--correr | --explicar] [--resumen ARCHIVO]
 
 GRUPO es `documentos`, `mudanza`, `sesion`, `powershell`, `demas`, `todos`, `analisis` o `plan` (los trabajos de Windows que
-el flujo debe arrancar, como líneas `clave=valor` para `$GITHUB_OUTPUT`: lo corre un trabajo previo en Linux, que cuesta la
-mitad, para no arrancar en Windows los que no tienen nada que correr). `documentos` reúne lo que
+el flujo debe arrancar, con el sistema de cada uno, como líneas `clave=valor` para `$GITHUB_OUTPUT`: lo corre un trabajo
+previo en Linux, que cuesta la mitad, para no arrancar los que no tienen nada que correr). `documentos` reúne lo que
 eligen solo los documentos que leen las pruebas y corre dentro del trabajo de coherencia. Sin --correr imprime las carpetas de pruebas
 que corresponden (una por línea; vacío si no toca nada); para `analisis` imprime `si` o `no`. Con --correr las corre
 (Python con unittest; los `probar-*.ps1` en PowerShell 7 y en Windows PowerShell 5.1) y termina en 1 si alguna falla.
@@ -25,7 +26,7 @@ Cómo se elige, por herramienta (una carpeta con `pruebas/` que tiene `test_*.py
 - Un documento corre solo las pruebas que lo leen (DOCUMENTOS_QUE_LEEN_LAS_PRUEBAS: los SKILL.md, y todo `.md` para la
   prueba de las guías del instalador); lo demás que importa de los documentos (enlaces, versiones) lo vigila el
   comprobador de coherencia, que corre siempre. SIN_PRUEBAS son archivos sin pruebas propias (solo el análisis).
-- Todo corre con --todo (una etiqueta de versión, una corrida manual o la rama `publicar-*` que publica una versión), si
+- Todo corre con --todo (una corrida manual o la rama `publicar-*` que publica una versión), si
   cambian los flujos de GitHub o la configuración de Git (CAMBIAN_EL_FLUJO), si cambia un archivo que no pertenece a ninguna herramienta conocida, o si Git no puede dar la
   diferencia: ante la duda no se omite nada.
 
@@ -110,7 +111,7 @@ REFERENCIAS_SIN_DEPENDENCIA: dict[str, str] = {
 # `alcance_del_flujo.py` y `comprobar_kit.py` son código de una herramienta y corren su suite y la de sus dependientes (RK-157).
 CAMBIAN_EL_FLUJO = (".github/workflows/", ".gitattributes", ".gitignore")
 EXTENSIONES_DE_DOCUMENTO = (".md", ".png", ".svg", ".txt")
-EXTENSIONES_DE_CODIGO = (".py", ".ps1", ".psm1", ".psd1", ".xaml", ".toml", ".yml", ".yaml")
+EXTENSIONES_DE_POWERSHELL = (".ps1", ".psm1", ".psd1")  # lo que mira el analizador de PowerShell (Windows); ruff corre siempre, en Linux
 GRUPOS = ("documentos", "mudanza", "sesion", "powershell", "demas")
 GRUPO_SESION = (SESION, VERIFICADOR)
 INTERPRETES_DE_POWERSHELL = ("pwsh", "powershell.exe")
@@ -261,27 +262,32 @@ def decidir(grupo: str, cambiados: list[str] | None, todo: bool | str, carpetas:
     """Las carpetas de pruebas del grupo que corresponde correr, o ['si'] / ['no'] para el análisis."""
     if grupo == "analisis":
         corre = bool(todo) or cambiados is None or any(
-            c.lower().endswith(EXTENSIONES_DE_CODIGO) or c.startswith(CAMBIAN_EL_FLUJO) for c in cambiados)
+            c.lower().endswith(EXTENSIONES_DE_POWERSHELL) or c.startswith(CAMBIAN_EL_FLUJO) for c in cambiados)
         return ["si" if corre else "no"]
     return list(elegidas_del_grupo(grupo, cambiados, todo, carpetas)[0])
 
 
-TRABAJOS_DE_PRUEBAS = (  # (nombre del trabajo, grupo, intérprete de PowerShell o "") en el orden en que se muestran
-    ("mudanza", "mudanza", ""),
-    ("sesion", "sesion", ""),
-    ("demas", "demas", ""),
-    ("PowerShell 7", "powershell", "pwsh"),
-    ("Windows PowerShell 5.1", "powershell", "powershell.exe"),
+LINUX = "ubuntu-latest"
+WINDOWS = "windows-latest"
+
+# (nombre del trabajo, grupo, intérprete de PowerShell o "", sistema del ejecutor) en el orden en que se muestran. Las pruebas
+# de Python corren en Linux, que cuenta la mitad de la cuota; los probar-*.ps1 exigen Windows (RK-156 C, MK-231).
+TRABAJOS_DE_PRUEBAS = (
+    ("mudanza", "mudanza", "", LINUX),
+    ("sesion", "sesion", "", LINUX),
+    ("demas", "demas", "", LINUX),
+    ("PowerShell 7", "powershell", "pwsh", WINDOWS),
+    ("Windows PowerShell 5.1", "powershell", "powershell.exe", WINDOWS),
 )
 
 
 def plan_del_flujo(cambiados: list[str] | None, todo: bool | str, carpetas: dict[str, str]) -> dict[str, str]:
-    """Qué trabajos de Windows arranca el flujo. Un trabajo que no corresponde no se arranca: un trabajo vacío igual cuesta
-    un minuto de Windows (que cuenta doble) por su arranque y su preparación, y la cuota gratuita de un repositorio
+    """Qué trabajos de pruebas arranca el flujo. Un trabajo que no corresponde no se arranca: un trabajo vacío igual cuesta
+    un minuto (de Windows, que cuenta doble) por su arranque y su preparación, y la cuota gratuita de un repositorio
     privado se agotó con eso (MK-228). Devuelve `analisis` (`si`/`no`), `hay_pruebas` (`si`/`no`) y `matriz`, el JSON de
-    la matriz de trabajos de pruebas, con solo los que tienen algo que correr."""
-    incluidos = [{"nombre": nombre, "grupo": grupo, "interprete": interprete}
-                 for nombre, grupo, interprete in TRABAJOS_DE_PRUEBAS if decidir(grupo, cambiados, todo, carpetas)]
+    la matriz de trabajos de pruebas, con solo los que tienen algo que correr y el `sistema` en que corre cada uno."""
+    incluidos = [{"nombre": nombre, "grupo": grupo, "interprete": interprete, "sistema": sistema}
+                 for nombre, grupo, interprete, sistema in TRABAJOS_DE_PRUEBAS if decidir(grupo, cambiados, todo, carpetas)]
     return {"analisis": decidir("analisis", cambiados, todo, carpetas)[0],
             "hay_pruebas": "si" if incluidos else "no",
             "matriz": json.dumps({"include": incluidos}, ensure_ascii=False, separators=(",", ":"))}
@@ -291,8 +297,8 @@ def resumen(grupo: str, cambiados: list[str] | None, todo: bool | str, carpetas:
     """Markdown con qué corre el grupo y por qué."""
     if grupo == "analisis":
         corre = decidir(grupo, cambiados, todo, carpetas) == ["si"]
-        porque = _motivo_todo(todo) or ("cambió código" if corre else "no cambió código (`.py`, `.ps1`, `.xaml`, `.toml`, `.yml`…)")
-        return f"### Análisis estático\n\n{'Corre' if corre else 'No corre'}: {porque}.\n"
+        porque = _motivo_todo(todo) or ("cambió PowerShell" if corre else "no cambió PowerShell (`.ps1`, `.psm1`, `.psd1`)")
+        return f"### Análisis estático de PowerShell\n\n{'Corre' if corre else 'No corre'}: {porque}.\n"
     elegidas, motivo = elegidas_del_grupo(grupo, cambiados, todo, carpetas)
     lineas = [f"### Pruebas: {titulo or grupo}", ""]
     if cambiados is not None and not motivo:
