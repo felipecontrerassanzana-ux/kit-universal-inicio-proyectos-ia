@@ -10,7 +10,7 @@ los grupos que corresponden. Uso, desde la raíz del proyecto:
 Sin --correr imprime los nombres de los grupos que corresponden (uno por línea; nada si no toca ninguno). Con --correr
 ejecuta la orden de cada grupo desde la raíz y termina en 1 si alguna falla. --explicar imprime qué corre y por qué.
 --base compara con un commit (lo que cambió de REF a HEAD); --local compara el árbol de trabajo, con lo no guardado y lo
-nuevo, contra `origin/main` (o contra --base); --todo corre todo sin mirar qué cambió, que es lo que se hace antes de
+nuevo, contra la rama principal del remoto (`origin/HEAD`, o `origin/main` u `origin/master`) o contra --base; --todo corre todo sin mirar qué cambió, que es lo que se hace antes de
 publicar o entregar.
 
 Cómo se elige:
@@ -195,6 +195,17 @@ def _git(raiz: Path, *args: str) -> list[str] | None:
     return [linea.strip() for linea in salida.decode("utf-8", "replace").splitlines() if linea.strip()]
 
 
+def rama_principal(raiz: Path) -> str:
+    """La rama principal del remoto: `origin/HEAD` si existe; si no, `origin/main` u `origin/master`; si no, `origin/main`."""
+    cabeza = _git(raiz, "symbolic-ref", "--short", "refs/remotes/origin/HEAD")
+    if cabeza:
+        return cabeza[0]
+    for candidata in ("origin/main", "origin/master"):
+        if _git(raiz, "rev-parse", "--verify", "--quiet", f"refs/remotes/{candidata}"):
+            return candidata
+    return "origin/main"
+
+
 def archivos_cambiados(base: str, raiz: Path) -> list[str] | None:
     """Lo que cambió de `base` a HEAD."""
     return _git(raiz, "-c", "core.quotepath=false", "diff", "--name-only", base, "HEAD")
@@ -311,7 +322,7 @@ def guardia(cfg: Config, raiz: Path, archivos: list[str] | None = None) -> list[
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--raiz", default=".", help="raíz del proyecto, donde está pruebas.json (por omisión, la carpeta actual)")
-    ap.add_argument("--base", default="", help="commit contra el que se compara (lo que cambió de BASE a HEAD; con --local, por omisión origin/main)")
+    ap.add_argument("--base", default="", help="commit contra el que se compara (lo que cambió de BASE a HEAD; con --local, por omisión la rama principal del remoto: origin/HEAD, o origin/main u origin/master)")
     modo = ap.add_mutually_exclusive_group()
     modo.add_argument("--local", action="store_true", help="comparar el árbol de trabajo, con lo no guardado y lo nuevo")
     modo.add_argument("--todo", action="store_true", help="correr todos los grupos sin mirar qué cambió (antes de publicar o entregar)")
@@ -344,7 +355,11 @@ def main(argv: list[str] | None = None) -> int:
     else:
         todo = ""
         if args.local:
-            cambiados = archivos_cambiados_en_el_equipo(args.base or "origin/main", raiz)
+            base = args.base or rama_principal(raiz)
+            if not args.base:
+                sys.stderr.buffer.write(f"base: se compara con {base} (la rama principal del remoto; --base la cambia)\n".encode("utf-8"))
+                sys.stderr.flush()
+            cambiados = archivos_cambiados_en_el_equipo(base, raiz)
         else:
             cambiados = archivos_cambiados(args.base, raiz) if args.base else None
     elegidos, motivo = seleccionar(cfg, cambiados, todo)

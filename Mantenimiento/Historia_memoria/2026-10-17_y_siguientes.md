@@ -2,6 +2,12 @@
 
 Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). La entrada más reciente va primero.
 
+## 2026-11-08 · Sesión ar: MK-229 y la versión de MK-227
+
+Felipe pidió, de la retoma, los puntos 2 (RK-33), 3 (RK-154) y 4 (RK-147), preguntó por qué no se decidía ya la versión de MK-226 y MK-227 y dio por cerrado lo del piloto. Se decidió con la tabla de CONTRIBUTING: MK-227 agrega una regla al núcleo (componente 03, iniciador y `kit-iniciar`: estructura pendiente con `[INCOMPLETO]`), por lo que la versión es MENOR; MK-226 (regla de nombres de borradores, de mantenimiento) y MK-228 (flujo de GitHub y regla de subida) no cambian lo que un proyecto debe tener y viajan en esa versión. La publicación sigue esperando a la solicitud única. Lo del piloto (`pruebas.json`, solicitud 3, `stash@{0}`, límites de `analisis-estatico`) lo dio Felipe por hecho y salió de la lista de lo que queda de Felipe.
+
+Estado que dejó de ser vigente: el estado de la sesión aq: MK-227 y MK-226 con la versión por decidir al publicar, RK-147 y RK-154 propuestas, y lo del piloto entre lo pendiente de Felipe.
+
 ## 2026-11-08 · Sesión aq: cuota de GitHub Actions agotada, MK-227 integrada en local y MK-228 (DK-056)
 
 Felipe notó que el flujo fallaba a los 3 s con un mensaje de pago fallido sin tener nada contratado, y comprobó en GitHub que el límite de uso estaba en 0. Se estimó el consumo con `gh`: 210 corridas exitosas en noviembre, unos 1.206 minutos por trabajo, unos 2.400 en Windows contra 2.000 incluidos. Se descartó hacer público el repositorio (expone `Mantenimiento/` y su historial; DK-030). Felipe autorizó integrar la #283 con el resultado local y, tras ver las opciones, A, B y E: filtro por tipo de cambio, una corrida por solicitud y la regla de subir solo cuando sea estrictamente necesario («yo no sabía eso del límite y por eso pasó»). Sigue en el plan gratuito. Queda para decidir con Felipe: pruebas en Linux (DK-053 dijo «si solo usamos Windows, para qué probar en Linux»), el aviso de consumo (necesita `gh auth refresh -h github.com -s user`) y la etiqueta de versión, que repite lo ya probado en la solicitud que publica (RK-156). La #282 ya estaba integrada por contenerla la #283.

@@ -1,14 +1,13 @@
 # Métodos transversales
 
 Elegir según la pregunta, no según el nombre de un proyecto:
-- [Capacidades y método general](CAPACIDADES_Y_METODO_GENERAL.md).
-- [Investigación](Investigacion/INVESTIGACION_CON_PROPOSITO.md).
+- [Capacidades y método general](CAPACIDADES_Y_METODO_GENERAL.md): elegir el recorrido según el encargo, comprobar capacidades y analizar evidencia dentro del alcance autorizado.
+- [Investigación con propósito](Investigacion/INVESTIGACION_CON_PROPOSITO.md): qué preguntar y cuándo basta lo encontrado.
 - [Investigación con muchas fuentes](Investigacion/INVESTIGACION_CON_MUCHAS_FUENTES.md): formato de cita, fuentes en archivo y verificación por código (provisional).
-- [Análisis de fuentes](Analisis_de_Fuentes/ANALISIS_DOCUMENTAL_Y_CONTRASTE.md).
-- [Comparación de alternativas](Comparacion_de_Alternativas/COMPARACION_DE_ALTERNATIVAS.md).
-- [Diagramas y modelos](DIAGRAMAS_Y_MODELOS.md).
-- [Organización, contenidos y continuidad](Organizacion_y_Trazabilidad/ORGANIZACION_CONTENIDOS_Y_CONTINUIDAD.md).
-
+- [Análisis de fuentes](Analisis_de_Fuentes/ANALISIS_DOCUMENTAL_Y_CONTRASTE.md): elegir la profundidad y el modo de lectura de un documento y contrastar propuestas.
+- [Comparación de alternativas](Comparacion_de_Alternativas/COMPARACION_DE_ALTERNATIVAS.md): cuando hay opciones de estructura, proceso, tecnología o contenido.
+- [Diagramas y modelos](DIAGRAMAS_Y_MODELOS.md): qué diagrama responde a qué pregunta.
+- [Organización, contenidos y continuidad](Organizacion_y_Trazabilidad/ORGANIZACION_CONTENIDOS_Y_CONTINUIDAD.md): cómo leer y hacer crecer el conjunto documental.
 - [Control de colaboración y decisiones](CONTROL_COLABORACION_Y_DECISIONES.md): distinguir conversación, investigación, documentación y ejecución con autoridad humana.
 - [Narrativa y continuidad de lectura](NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md): claridad de respuestas, argumentos y recorridos de lectura.
 

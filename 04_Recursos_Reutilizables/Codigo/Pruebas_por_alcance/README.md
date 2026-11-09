@@ -23,12 +23,14 @@ El proyecto declara en `pruebas.json`, en su raíz, qué código protege cada gr
 Las rutas son relativas a la raíz y con `/`; una que termina en `/` es una carpeta y, si no, un archivo. En `orden`, un primer elemento `python` se reemplaza por el intérprete que corre la herramienta. Desde la raíz del proyecto:
 
 ```text
-python pruebas_por_alcance.py --local --correr      # lo que cambió en el equipo frente a origin/main
+python pruebas_por_alcance.py --local --correr      # lo que cambió en el equipo frente a la rama principal del remoto
 python pruebas_por_alcance.py --base REF --correr   # lo que cambió de REF a HEAD (una solicitud de revisión)
 python pruebas_por_alcance.py --todo --correr       # todo, antes de publicar o entregar
 python pruebas_por_alcance.py --local --explicar    # qué correría y por qué, sin correr
 python pruebas_por_alcance.py --guardia             # lo declarado frente a las importaciones de Python
 ```
+
+Con `--local` y sin `--base`, la rama contra la que compara es la principal del remoto: `origin/HEAD` si existe y, si no, `origin/main` u `origin/master`. Dice cuál usó por la salida de error (`base: …`), sin tocar la lista que imprime; `--base REF` la cambia.
 
 Sin `--correr` ni `--explicar` imprime los nombres de los grupos que corresponden. Termina en 0 si todo pasó, en 1 si alguna prueba o la guardia fallan y en 2 si la configuración no sirve.
 

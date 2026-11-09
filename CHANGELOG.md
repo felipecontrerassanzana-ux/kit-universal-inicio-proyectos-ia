@@ -10,12 +10,15 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Agregado
 
+- `verificar_citas.py`: verifica sin red que las citas de una investigación aparezcan en sus fuentes ya descargadas a archivos (RK-154) ([MK-229](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Regla de mantenimiento «Cuándo se sube a GitHub»: la cuota gratuita de Actions se agotó en noviembre y se sube solo cuando es estrictamente necesario, con una solicitud por tanda (DK-056) ([MK-228](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `comprobar_kit.py` avisa de un archivo en la raíz que no esté en la lista «Raíz del kit» de AGENTS.md (RK-151) ([MK-227](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Método provisional de investigación con muchas fuentes: formato fijo de cita, fuentes en archivo, verificación por código y agentes solo si la persona los pide (RK-140) ([MK-227](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ### Cambiado
 
+- README de las carpetas del kit revisados como lector: lista de los documentos del núcleo, lista uniforme de métodos, herramientas y plantillas descritas, y datos desactualizados corregidos (RK-33, en parte) ([MK-229](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- `pruebas_por_alcance.py --local` detecta la rama principal del remoto (`origin/HEAD`, `origin/main` u `origin/master`) y dice cuál usó, en vez de suponer `origin/main` (RK-147) ([MK-229](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - El flujo de GitHub no arranca los trabajos de Windows que no tienen nada que correr ni corre en una solicitud en borrador: un primer trabajo en Linux decide qué corresponde (`alcance_del_flujo.py plan`) (DK-056, RK-143) ([MK-228](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `--guardia` de `pruebas_por_alcance.py` dice «nada que comprobar» cuando ningún grupo tiene código Python, y su README explica cómo validar `pruebas.json` (C-55) ([MK-227](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Si la persona no tiene clara la estructura de carpetas, el iniciador y `/kit-iniciar` siguen con un mínimo, dejan el acuerdo pendiente con `[INCOMPLETO]` y vuelven a proponerla con un mapa de rutas que la persona autoriza (RK-150) ([MK-227](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
