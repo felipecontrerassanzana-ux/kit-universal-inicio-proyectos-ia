@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-242 — /kit-informe propone y consulta la parte gráfica del informe · 2026-11-09
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Con el tema visual (MK-241), el comando de informes solo decía que se podía usar; una sesión podía generar el PDF visual sin consultar qué mensajes van en la portada, qué cifras se grafican ni si el logo estaba autorizado para ese uso. En el informe de origen, el logo estaba autorizado solo para la maqueta y la sesión tuvo que preguntarlo, y Felipe notó además que el contenido era pobre frente a lo investigado. | El comando no decide solo lo que le llama la atención al lector: propone y el usuario elige; los gráficos usan solo cifras ya escritas en el informe, y un logo se usa solo con la autorización que le corresponde. | El paso 6 de `kit-informe` no pedía una consulta gráfica ni distinguía diseño de contenido. | El paso 6 de `kit-informe` ahora propone, en una lista numerada y corta, el diseño (sobrio o visual), los tres mensajes de la portada, las cifras graficables con su fuente, las capturas que ilustrarían, y el logo y el color con la pregunta de si el logo está autorizado para este uso; ofrece dos variantes si hay duda y, si el informe quedó delgado frente a lo investigado, lo dice y propone secciones con material no usado en vez de rellenar con diseño. Comandos reinstalados en Claude Code, Codex y OpenCode. | `04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills/kit-informe/SKILL.md` |
+
+Pedido de Felipe, 2026-11-09. Comprobado: pruebas de instalación de comandos, comprobador de coherencia y la lectura de la guía en PowerShell 7 y 5.1. No observado: el comando en una sesión real con el tema visual (RK-169).
+
 ## MK-241 — Tema visual opcional del generador de informes · 2026-11-09 · RK-169
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
