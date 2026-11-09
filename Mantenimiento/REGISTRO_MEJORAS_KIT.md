@@ -150,6 +150,15 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-236 — Publicación de la versión 3.22.0 con el resultado local, sin esperar la renovación de la cuota de GitHub · 2026-11-09
+- MK-235 — Los comandos preguntan el cambio de modelo con el cuadro de opciones y dicen que no pueden hacerlo ellos; el informe de la retoma se limita a lo que pide una acción o decisión (RK-163) · 2026-11-09 · RK-163
+- MK-234 — El flujo local separa contra qué compara de dónde se prueba: una sola base, y el YAML y el fin de línea quedan para GitHub (RK-160) · 2026-11-09 · RK-160
+- MK-233 — La retoma trae el entorno del equipo detectado por código: WSL, Python, Git, gh, PowerShell y ruff (RK-159) · 2026-11-09 · RK-159
+- MK-232 — Lectura como lector de los README de los seis módulos y del índice de módulos (RK-33, en parte) · 2026-11-09 · RK-33
+- MK-231 — El flujo de GitHub corre en Linux lo que no necesita Windows y deja de correr en la etiqueta de versión (RK-156 C y F) · 2026-11-09 · RK-156
+- MK-230 — El flujo local corre solo lo que el cambio puede romper: base en la última corrida verde y regla de «cambió el flujo» acotada (RK-157) · 2026-11-08 · RK-157
+- MK-229 — verificar_citas.py, rama principal detectada en pruebas_por_alcance.py y primera revisión como lector de las puertas de entrada (RK-154, RK-147, RK-33) · 2026-11-08 · RK-154
+- MK-228 — Cuota de GitHub Actions agotada: se sube a GitHub solo cuando es necesario (DK-056) y el flujo no arranca lo que no corresponde · 2026-11-08 · RK-143
 - MK-227 — C-55 y las mejoras de la prueba de pruebas.json (RK-146), lista de la raíz (RK-151), estructura pendiente de acuerdo (RK-150) y método de investigación con muchas fuentes (RK-140) · 2026-11-08 · RK-146
 - MK-226 — Regla de nombres en los borradores (DK-054), modelo predeterminado Sonnet (DK-055) y README y manual leídos por Felipe · 2026-11-08
 - MK-225 — Publicación de la 3.21.1 (PARCHE): rutas nuevas de la raíz y borradores con su estado · 2026-11-08

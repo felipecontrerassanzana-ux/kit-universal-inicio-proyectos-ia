@@ -223,6 +223,34 @@ class Orden(unittest.TestCase):
         self.assertIn("ok   ", salida)
         self.assertIn("1 de 2 pasaron", salida)
 
+    def clon_con_rama_principal(self, rama):
+        """Un clon cuyo remoto tiene `rama` como principal, sin pasar --base."""
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        origen = self.repositorio()
+        subprocess.run(["git", "-C", str(origen), "branch", "-m", rama], check=True, capture_output=True)
+        clon = Path(d.name) / "clon"
+        subprocess.run(["git", "clone", "-q", str(origen), str(clon)], check=True, capture_output=True)
+        return clon
+
+    def test_sin_base_usa_la_rama_principal_del_remoto_aunque_no_sea_main(self):
+        for rama in ("master", "main"):
+            with self.subTest(rama=rama):
+                clon = self.clon_con_rama_principal(rama)
+                (clon / "src/api/b.py").write_text("B = 2\n", encoding="utf-8")
+                codigo, salida = self.ejecutar(clon, "--local")
+                self.assertEqual((codigo, salida), (0, "api\n"))
+
+    def test_sin_base_dice_por_stderr_contra_que_rama_comparo(self):
+        clon = self.clon_con_rama_principal("master")
+        r = subprocess.run([sys.executable, "-I", str(Path(pa.__file__)), "--raiz", str(clon), "--local"], capture_output=True)
+        self.assertIn("origin/master", r.stderr.decode("utf-8"))
+
+    def test_la_rama_principal_se_deduce_sin_origin_head(self):
+        clon = self.clon_con_rama_principal("master")
+        subprocess.run(["git", "-C", str(clon), "remote", "set-head", "origin", "-d"], check=True, capture_output=True)
+        self.assertEqual(pa.rama_principal(clon), "origin/master")
+
     def test_todo_corre_los_dos_grupos_y_explicar_dice_por_que(self):
         raiz = self.repositorio()
         self.assertEqual(self.ejecutar(raiz, "--todo")[1], "nucleo\napi\n")

@@ -31,7 +31,7 @@ Cada página que sustenta una entrada se guarda como archivo de texto en una car
 
 ## Verificación por código
 
-Antes de usar el resultado, un programa, no la IA que lo escribió, comprueba para cada entrada dos cosas sobre el archivo de la fuente: que existe y que cada frase entre comillas de la cita aparece en él, normalizando espacios, mayúsculas, comillas y guiones. Cada entrada queda como verificada, con la frase ausente o con la fuente sin leer. Un resultado con frases ausentes se corrige o se pasa a «no confirmado»; no se entrega como evidencia. La verificación no dice que la fuente tenga razón ni que la cita esté bien interpretada: dice que el texto está donde se afirma. La interpretación sigue siendo de quien investiga y de la persona que decide.
+Antes de usar el resultado, un programa, no la IA que lo escribió (el kit trae [`verificar_citas.py`](../../04_Recursos_Reutilizables/Codigo/Verificacion_de_citas/README.md), que lee las entradas en JSON y los archivos de las fuentes, sin red), comprueba para cada entrada dos cosas sobre el archivo de la fuente: que existe y que cada frase entre comillas de la cita aparece en él, normalizando espacios, mayúsculas, comillas y guiones. Cada entrada queda como verificada, con la frase ausente o con la fuente sin leer. Un resultado con frases ausentes se corrige o se pasa a «no confirmado»; no se entrega como evidencia. La verificación no dice que la fuente tenga razón ni que la cita esté bien interpretada: dice que el texto está donde se afirma. La interpretación sigue siendo de quien investiga y de la persona que decide.
 
 ## Si el sitio bloquea la lectura
 

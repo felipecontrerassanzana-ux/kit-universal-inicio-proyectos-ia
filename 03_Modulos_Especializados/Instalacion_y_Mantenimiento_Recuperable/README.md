@@ -32,7 +32,7 @@ Al reanudar o cambiar un componente, comparar con esa referencia y registrar efe
 | Solo texto/documentación | ¿Cambió criterio o efecto operativo, o solo explicación? | Mantener pruebas no afectadas con fundamento; no repetir ensayo por edición menor |
 | Diferencia desconocida | ¿Puede identificarse el entorno/corte suficiente? | Limitar conclusión dependiente y proponer comprobación útil; no declarar correcto lo no verificable |
 
-Reutilizar inventario, configuración y evidencia del proyecto, sin matriz obligatoria nueva. Revalidar solo lo que cambio, vigencia o riesgo justifique; un resultado histórico auténtico puede no cubrir el estado actual. No invalidar toda evidencia por defecto ni actualizar huellas para ocultar diferencias. Si la compatibilidad no está resuelta, mantener esa acción pendiente y continuar únicamente unidades independientes autorizadas.
+Reutilizar inventario, configuración y evidencia del proyecto, sin matriz obligatoria nueva. Revalidar solo lo que el cambio, la vigencia o el riesgo justifiquen; un resultado histórico auténtico puede no cubrir el estado actual. No invalidar toda evidencia por defecto ni actualizar huellas para ocultar diferencias. Si la compatibilidad no está resuelta, mantener esa acción pendiente y continuar únicamente unidades independientes autorizadas.
 
 Ejemplo sintético: cambia el intérprete, pero el procedimiento anterior se probó en otro. La presencia de ambos no demuestra equivalencia; identificar contrato y prueba mínima pertinente, con permiso propio antes de ejecutarla. Actualizar la guía por sí solo no acredita esa prueba.
 
@@ -63,7 +63,7 @@ Reparar por causa y con alcance acotado, vista previa cuando corresponda y verif
 
 Si el avance debe sobrevivir un reinicio, guardar parámetros no secretos, resultados, último punto verificado y referencias a logs en estado persistente fuera de archivos efímeros. Definir ubicación y permisos según el entorno, escritura atómica y esquema versionado. Respaldar antes de migrar; conservar evidencia de corrupción; no sobrescribir esquemas futuros desconocidos.
 
-Estado técnico y checkpoints no sustituyen la MP documental, decisiones ni permisos humanos; enlazar ambos desde fuentes responsables. El estado guardado ayuda a reanudar, pero no sustituye observar nuevamente los recursos. Un checkpoint solo incluye unidades verificadas y se revalida antes de omitirlas. Definir detención segura, fallos recuperables y cómo continuar sin repetir partes sanas. Separar operaciones de la interfaz para evitar bloquearla o interrumpir escrituras críticas.
+Estado técnico y checkpoints no sustituyen la memoria persistente (MP) documental, decisiones ni permisos humanos; enlazar ambos desde fuentes responsables. El estado guardado ayuda a reanudar, pero no sustituye observar nuevamente los recursos. Un checkpoint solo incluye unidades verificadas y se revalida antes de omitirlas. Definir detención segura, fallos recuperables y cómo continuar sin repetir partes sanas. Separar operaciones de la interfaz para evitar bloquearla o interrumpir escrituras críticas.
 
 ## 4. Datos, propiedad y reversión
 

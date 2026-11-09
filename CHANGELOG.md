@@ -8,16 +8,39 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+## [3.22.0] - 2026-11-09
+
+Por qué MENOR: MK-227 agregó una regla al componente 03 (si la persona no tiene clara la estructura de carpetas, se sigue con un mínimo y el acuerdo queda pendiente con [INCOMPLETO]; la aplican el iniciador y /kit-iniciar). Las demás unidades, de MK-226 y MK-228 a MK-235, son herramientas, comandos y registros del mantenimiento y salen en la misma versión por la regla de agrupar.
+
 ### Agregado
 
+- `sesion.py retomar` trae el bloque «Entorno disponible», detectado por código (WSL y sus distribuciones, Python, Git, `gh`, PowerShell 7 y 5.1, PSScriptAnalyzer y ruff), y `kit-retomar` lo mira antes de proponer «ver qué hay» (RK-159) ([MK-233](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- `verificar_citas.py`: verifica sin red que las citas de una investigación aparezcan en sus fuentes ya descargadas a archivos (RK-154) ([MK-229](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- Regla de mantenimiento «Cuándo se sube a GitHub»: la cuota gratuita de Actions se agotó en noviembre y se sube solo cuando es estrictamente necesario, con una solicitud por tanda (DK-056) ([MK-228](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `comprobar_kit.py` avisa de un archivo en la raíz que no esté en la lista «Raíz del kit» de AGENTS.md (RK-151) ([MK-227](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Método provisional de investigación con muchas fuentes: formato fijo de cita, fuentes en archivo, verificación por código y agentes solo si la persona los pide (RK-140) ([MK-227](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ### Cambiado
 
+- Los comandos preguntan si se cambia de modelo con el cuadro de opciones y dicen que el cambio lo ejecuta la persona con `/model`; el informe de `/kit-retomar` dice solo lo que pide una acción o decisión (RK-163) ([MK-235](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- El flujo local compara siempre contra la última corrida verde (sin marca, contra la rama principal) y `--base` ya no deja la marca; el YAML y `.gitattributes` hacen correr todo solo en GitHub, y en el equipo corre la prueba que contrasta el YAML con la herramienta; `.gitignore` no corre pruebas (RK-160) ([MK-234](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- README de los módulos: la sigla «MP» se define en su primer uso y se corrigió una errata (RK-33, en parte) ([MK-232](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- El flujo de GitHub corre en Linux el comprobador, ruff y las pruebas de Python, y en Windows solo los `probar-*.ps1` y el analizador de PowerShell; ya no corre en la etiqueta de versión (RK-156 C y F) ([MK-231](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- El flujo local compara con la última corrida local en verde y corre solo lo que el cambio puede romper (RK-157) ([MK-230](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- README de las carpetas del kit revisados como lector: lista de los documentos del núcleo, lista uniforme de métodos, herramientas y plantillas descritas, y datos desactualizados corregidos (RK-33, en parte) ([MK-229](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- `pruebas_por_alcance.py --local` detecta la rama principal del remoto (`origin/HEAD`, `origin/main` u `origin/master`) y dice cuál usó, en vez de suponer `origin/main` (RK-147) ([MK-229](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- El flujo de GitHub no arranca los trabajos de Windows que no tienen nada que correr ni corre en una solicitud en borrador: un primer trabajo en Linux decide qué corresponde (`alcance_del_flujo.py plan`) (DK-056, RK-143) ([MK-228](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `--guardia` de `pruebas_por_alcance.py` dice «nada que comprobar» cuando ningún grupo tiene código Python, y su README explica cómo validar `pruebas.json` (C-55) ([MK-227](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Si la persona no tiene clara la estructura de carpetas, el iniciador y `/kit-iniciar` siguen con un mínimo, dejan el acuerdo pendiente con `[INCOMPLETO]` y vuelven a proponerla con un mapa de rutas que la persona autoriza (RK-150) ([MK-227](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Regla de los borradores: pueden nombrar el proyecto evaluado, no personas ni empresas, con una tabla de nombres neutros (DK-054, MK-226) ([MK-226](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Para adoptarla
+
+Los proyectos que ya siguen el kit no necesitan cambiar nada. Para recibir los comandos modificados, ejecuta de nuevo el instalador del kit (pestaña Mantenimiento, «Reinstalar los comandos») o `instalar.py`.
+
+### Comprobación
+
+Comprobador de coherencia en 0 problemas y pruebas locales por alcance en verde. El flujo de GitHub no corrió por la cuota agotada hasta el 2026-12-01 (DK-056): se integra con el resultado local por indicación expresa de Felipe.
 
 ## [3.21.1] - 2026-11-08
 

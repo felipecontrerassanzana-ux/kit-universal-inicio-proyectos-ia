@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import json
+import re
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -80,7 +83,7 @@ class PruebasLoQueCorreSegunLoQueCambio(unittest.TestCase):
         self.assertEqual(grupo("mudanza", cambiados), [])
         self.assertEqual(grupo("sesion", cambiados), [SES])
         self.assertEqual(grupo("demas", cambiados), [BAN])
-        self.assertEqual(grupo("analisis", cambiados), ["si"])
+        self.assertEqual(grupo("analisis", cambiados), ["no"])  # el de PowerShell; ruff corre siempre, en Linux
 
     def test_la_mudanza_arrastra_a_quien_la_usa_de_forma_transitiva(self) -> None:
         cambiados = ["04_Recursos_Reutilizables/Codigo/Mover_proyecto/restos_de_ruta.py"]
@@ -114,18 +117,49 @@ class PruebasLoQueCorreSegunLoQueCambio(unittest.TestCase):
     def test_los_archivos_sin_pruebas_solo_corren_el_analisis(self) -> None:
         for archivo in ("ruff.toml", "04_Recursos_Reutilizables/Imagenes/generar_diagramas.py"):
             self.assertEqual(todas([archivo]), [], archivo)
-            self.assertEqual(grupo("analisis", [archivo]), ["si"], archivo)
+            self.assertEqual(grupo("analisis", [archivo]), ["no"], archivo)  # solo ruff, en Linux, los mira
         self.assertEqual(todas(["LICENSE"]), [])
         self.assertEqual(grupo("documentos", None), [])  # corriendo todo, nada queda en el grupo de documentos
 
     def test_un_archivo_de_ninguna_herramienta_corre_todo(self) -> None:
         self.assertEqual(todas(["03_Modulos_Especializados/datos.json"]), sorted(CARPETAS))
 
-    def test_cambiar_el_flujo_o_la_configuracion_del_repositorio_corre_todo(self) -> None:
-        for archivo in (".github/workflows/comprobar.yml", "Mantenimiento/Herramientas/alcance_del_flujo.py",
-                        "Mantenimiento/Herramientas/comprobar_kit.py", ".gitattributes", ".gitignore"):
+    def test_en_github_el_flujo_y_el_fin_de_linea_corren_todo(self) -> None:
+        for archivo in (".github/workflows/comprobar.yml", ".gitattributes"):
             self.assertEqual(todas([archivo]), sorted(CARPETAS), archivo)
             self.assertEqual(grupo("analisis", [archivo]), ["si"], archivo)
+
+    def test_en_el_equipo_el_flujo_corre_solo_la_prueba_que_lo_lee(self) -> None:
+        """RK-160: correr todo aquí no prueba el YAML; lo prueba su contraste con la herramienta, y lo demás GitHub."""
+        cambiados = [".github/workflows/comprobar.yml"]
+        self.assertEqual(af.decidir("todos", cambiados, False, CARPETAS, local=True), [MAN])
+        self.assertEqual(af.decidir("documentos", cambiados, False, CARPETAS, local=True), [MAN])
+        self.assertEqual(af.decidir("analisis", cambiados, False, CARPETAS, local=True), ["no"])
+        texto = af.resumen("todos", cambiados, False, CARPETAS, local=True)
+        self.assertIn("Queda para GitHub: cambió `.github/workflows/comprobar.yml`", texto)
+        self.assertIn("test_alcance_del_flujo.py contrasta el flujo", texto)
+
+    def test_en_el_equipo_el_fin_de_linea_no_corre_nada_y_lo_avisa(self) -> None:
+        self.assertEqual(af.decidir("todos", [".gitattributes"], False, CARPETAS, local=True), [])
+        self.assertIn("Queda para GitHub", af.resumen("todos", [".gitattributes"], False, CARPETAS, local=True))
+        self.assertNotIn("Queda para GitHub", af.resumen("todos", [".gitattributes"], False, CARPETAS))  # allí corre todo
+
+    def test_en_el_equipo_un_archivo_desconocido_sigue_corriendo_todo(self) -> None:
+        cambiados = [".github/workflows/comprobar.yml", "03_Modulos_Especializados/datos.json"]
+        self.assertEqual(af.decidir("todos", cambiados, False, CARPETAS, local=True), sorted(CARPETAS))
+
+    def test_gitignore_no_corre_pruebas_en_ningun_lado(self) -> None:
+        """Ninguna prueba lee el `.gitignore` del kit y no cambia lo que se descarga."""
+        for local in (False, True):
+            self.assertEqual(af.decidir("todos", [".gitignore"], False, CARPETAS, local), [], local)
+            self.assertEqual(af.decidir("analisis", [".gitignore"], False, CARPETAS, local), ["no"], local)
+
+    def test_los_documentos_de_github_y_el_codigo_del_flujo_corren_solo_lo_suyo(self) -> None:
+        """RK-157: el CONTRIBUTING es un documento; el selector y el comprobador son código de `Mantenimiento/Herramientas`."""
+        self.assertEqual(todas([".github/CONTRIBUTING.md"]), [INS])  # solo probar-guias.ps1, que lee todo .md
+        for archivo in ("Mantenimiento/Herramientas/alcance_del_flujo.py", "Mantenimiento/Herramientas/comprobar_kit.py"):
+            self.assertEqual(todas([archivo]), [MAN], archivo)
+            self.assertEqual(grupo("analisis", [archivo]), ["no"], archivo)  # ruff los mira siempre, en Linux
 
     def test_todo_corre_todo(self) -> None:
         self.assertEqual(todas(["README.md"], todo=True), sorted(CARPETAS))
@@ -162,8 +196,9 @@ class PruebasElResumen(unittest.TestCase):
 
     def test_dice_cuando_no_corre_nada_y_cuando_corre_todo(self) -> None:
         self.assertIn("No corre nada", af.resumen("mudanza", ["README.md"], False, CARPETAS))
-        self.assertIn("Corre todo el grupo: cambió el flujo", af.resumen("sesion", [".github/workflows/comprobar.yml"], False, CARPETAS))
-        self.assertIn("No corre: no cambió código", af.resumen("analisis", ["README.md"], False, CARPETAS))
+        self.assertIn("Corre todo el grupo: cambió `.github/workflows/comprobar.yml`, que solo se prueba en una copia nueva",
+                      af.resumen("sesion", [".github/workflows/comprobar.yml"], False, CARPETAS))
+        self.assertIn("No corre: no cambió PowerShell", af.resumen("analisis", ["README.md"], False, CARPETAS))
 
 
 class PruebasLasCarpetasDelKit(unittest.TestCase):
@@ -217,7 +252,7 @@ class PruebasLaGuardiaDelMapa(unittest.TestCase):
             self.assertIn(dependiente, self.herramientas)
             for prefijo in usos:
                 self.assertTrue((af.RAIZ / prefijo).exists(), prefijo)
-        for herramienta, reglas in af.DOCUMENTOS_QUE_LEEN_LAS_PRUEBAS.items():
+        for herramienta, reglas in af.ARCHIVOS_QUE_LEEN_LAS_PRUEBAS.items():
             self.assertIn(herramienta, self.herramientas)
             for patron, script, _ in reglas:
                 self.assertTrue(patron == "*.md" or (af.RAIZ / patron).exists(), patron)
@@ -280,6 +315,185 @@ class PruebasLoQueCambioEnElEquipo(unittest.TestCase):
     def test_sin_base_conocida_no_sabe_que_cambio(self) -> None:
         with mock.patch.object(af, "_git", return_value=None):
             self.assertIsNone(af.archivos_cambiados_en_el_equipo("origin/main", Path(".")))
+
+
+class PruebasLaUltimaCorridaVerde(unittest.TestCase):
+    """RK-157: una rama que lleva un cambio del flujo sin integrar no hace correr todo en cada unidad."""
+
+    def _git(self, raiz: Path, *args: str) -> str:
+        r = subprocess.run(["git", "-C", str(raiz), "-c", "user.name=t", "-c", "user.email=t@t", *args],
+                           capture_output=True, check=True)
+        return r.stdout.decode("utf-8").strip()
+
+    def _repo(self, tmp: str) -> Path:
+        raiz = Path(tmp)
+        self._git(raiz, "init", "-q")
+        (raiz / ".github").mkdir()
+        (raiz / ".github" / "flujo.yml").write_text("a\n", encoding="utf-8")
+        (raiz / "a.py").write_text("a\n", encoding="utf-8")
+        self._git(raiz, "add", "-A")
+        self._git(raiz, "commit", "-qm", "base")
+        return raiz
+
+    def test_sin_marca_no_sabe_y_compara_con_la_base(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = self._repo(tmp)
+            self.assertIsNone(af.archivos_desde_la_ultima_corrida_verde(raiz, af.foto_del_arbol(raiz)))
+
+    def test_solo_lo_cambiado_despues_de_la_marca_aunque_se_comprometa(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = self._repo(tmp)
+            (raiz / ".github" / "flujo.yml").write_text("cambio del flujo\n", encoding="utf-8")  # antes de la marca
+            af.guardar_marca_verde(raiz, af.foto_del_arbol(raiz))
+            (raiz / "b.md").write_text("nuevo\n", encoding="utf-8")
+            self._git(raiz, "add", "-A")
+            self._git(raiz, "commit", "-qm", "unidad")  # comprometer no cambia el contenido ya visto
+            (raiz / "a.py").write_text("b\n", encoding="utf-8")
+            self.assertEqual(af.archivos_desde_la_ultima_corrida_verde(raiz, af.foto_del_arbol(raiz)), ["a.py", "b.md"])
+            self.assertEqual(af.archivos_cambiados_en_el_equipo("HEAD~1", raiz), [".github/flujo.yml", "a.py", "b.md"])
+
+    def test_la_foto_no_toca_el_indice_ni_deja_restos(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = self._repo(tmp)
+            (raiz / "x.py").write_text("x\n", encoding="utf-8")
+            antes = self._git(raiz, "status", "--porcelain")
+            self.assertIsNotNone(af.foto_del_arbol(raiz))
+            self.assertEqual(self._git(raiz, "status", "--porcelain"), antes)
+            self.assertFalse((raiz / ".git" / "kit-indice-temporal").exists())
+
+    def test_una_marca_invalida_se_ignora(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = self._repo(tmp)
+            (raiz / ".git" / af.MARCA_VERDE).write_text("no es un sha\n", encoding="utf-8")
+            self.assertIsNone(af.archivos_desde_la_ultima_corrida_verde(raiz, af.foto_del_arbol(raiz)))
+            (raiz / ".git" / af.MARCA_VERDE).write_text("0" * 40 + "\n", encoding="utf-8")
+            self.assertIsNone(af.archivos_desde_la_ultima_corrida_verde(raiz, af.foto_del_arbol(raiz)))
+
+
+class PruebasLaBaseEnElEquipo(unittest.TestCase):
+    """RK-160: una sola base en el equipo; `--base` solo muestra y nunca deja la marca."""
+
+    def _git(self, raiz: Path, *args: str) -> None:
+        subprocess.run(["git", "-C", str(raiz), "-c", "user.name=t", "-c", "user.email=t@t", *args], capture_output=True, check=True)
+
+    def _correr(self, raiz: Path, *args: str) -> subprocess.CompletedProcess:
+        return subprocess.run([sys.executable, "-I", str(Path(af.__file__)), "todos", "--local", "--raiz", str(raiz), *args],
+                              capture_output=True)
+
+    def _repo(self, tmp: str) -> Path:
+        raiz = Path(tmp)
+        self._git(raiz, "init", "-q")
+        (raiz / "a.md").write_text("a\n", encoding="utf-8")
+        self._git(raiz, "add", "-A")
+        self._git(raiz, "commit", "-qm", "base")
+        return raiz
+
+    def test_con_base_no_deja_la_marca_y_sin_base_si(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = self._repo(tmp)
+            marca = raiz / ".git" / af.MARCA_VERDE
+            r = self._correr(raiz, "--base", "HEAD", "--correr")
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn("Base de la comparación: HEAD", r.stderr.decode("utf-8"))
+            self.assertFalse(marca.exists())
+            # Sin marca ni `origin/main`, Git no da la diferencia: corre todo (aquí, nada) y deja la primera marca.
+            r = self._correr(raiz, "--correr")
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertTrue(marca.is_file())
+
+    def test_nada_que_correr_deja_la_marca_y_la_siguiente_no_cuenta_lo_ya_visto(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = self._repo(tmp)
+            af.guardar_marca_verde(raiz, af.foto_del_arbol(raiz))
+            (raiz / "b.md").write_text("b\n", encoding="utf-8")
+            r = self._correr(raiz, "--correr")
+            self.assertIn("la última corrida local en verde (1 archivos distintos)", r.stderr.decode("utf-8"))
+            r = self._correr(raiz, "--explicar")
+            self.assertIn("la última corrida local en verde (0 archivos distintos)", r.stderr.decode("utf-8"))
+
+
+class PruebasElFlujoYLaHerramienta(unittest.TestCase):
+    """El YAML solo corre en GitHub; esto contrasta en el equipo lo que pide a la herramienta con lo que ella acepta y da."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        texto = (af.RAIZ / af.FLUJO / "comprobar.yml").read_text(encoding="utf-8")
+        cls.yaml = "\n".join(l for l in texto.splitlines() if not l.lstrip().startswith("#"))  # sin los comentarios
+        cls.opciones = {o for accion in af.analizador()._actions for o in accion.option_strings}
+        cls.grupos = set(next(a for a in af.analizador()._actions if a.dest == "grupo").choices)
+
+    def test_cada_llamada_usa_un_grupo_y_opciones_que_existen(self) -> None:
+        llamadas = re.findall(r"alcance_del_flujo\.py\s+(\S+)", self.yaml)
+        self.assertGreaterEqual(len(llamadas), 3)
+        for grupo in llamadas:
+            self.assertTrue(grupo.strip('"') == "$GRUPO" or grupo in self.grupos, grupo)
+        usadas = set()
+        for linea in self.yaml.splitlines():
+            if "alcance_del_flujo.py" in linea or "opciones+=" in linea:
+                usadas |= set(re.findall(r"(?<![\w-])(--[a-z][a-z-]*)", linea))
+        self.assertTrue(usadas, "no se hallaron opciones")
+        self.assertEqual(usadas - self.opciones, set())
+
+    def test_las_salidas_y_la_matriz_que_usa_existen_en_el_plan(self) -> None:
+        plan = af.plan_del_flujo(None, True, af.carpetas_de_pruebas(af.RAIZ))
+        self.assertEqual(set(re.findall(r"steps\.plan\.outputs\.(\w+)", self.yaml)), set(plan))
+        self.assertLessEqual(set(re.findall(r"needs\.alcance\.outputs\.(\w+)", self.yaml)), set(plan))
+        campos = set(json.loads(plan["matriz"])["include"][0])
+        self.assertLessEqual(set(re.findall(r"matrix\.(\w+)", self.yaml)), campos)
+
+    def test_los_grupos_de_la_matriz_los_acepta_la_orden(self) -> None:
+        plan = af.plan_del_flujo(None, True, af.carpetas_de_pruebas(af.RAIZ))
+        for trabajo in json.loads(plan["matriz"])["include"]:
+            self.assertIn(trabajo["grupo"], self.grupos)
+            self.assertIn(trabajo["interprete"], ("",) + af.INTERPRETES_DE_POWERSHELL)
+
+
+class PruebasElPlanDelFlujo(unittest.TestCase):
+    """MK-228: un trabajo de Windows que no tiene nada que correr no se arranca, porque cuesta un minuto doble."""
+
+    @staticmethod
+    def plan(cambiados, todo=False) -> dict[str, str]:
+        return af.plan_del_flujo(cambiados, todo, CARPETAS)
+
+    @staticmethod
+    def nombres(plan) -> list[str]:
+        return [t["nombre"] for t in json.loads(plan["matriz"])["include"]]
+
+    def test_solo_documentos_no_arranca_ningun_trabajo_de_pruebas_ni_el_analisis(self) -> None:
+        plan = self.plan(["README.md", "Mantenimiento/ROADMAP_KIT.md"])
+        self.assertEqual((plan["hay_pruebas"], plan["analisis"]), ("no", "no"))
+        self.assertEqual(json.loads(plan["matriz"]), {"include": []})
+
+    def test_un_cambio_de_una_herramienta_arranca_solo_el_trabajo_de_su_grupo(self) -> None:
+        plan = self.plan(["04_Recursos_Reutilizables/Codigo/Generador_PDF/generar.py"])
+        self.assertEqual((plan["hay_pruebas"], plan["analisis"]), ("si", "no"))
+        self.assertEqual(self.nombres(plan), ["demas"])
+
+    def test_el_powershell_arranca_los_dos_interpretes(self) -> None:
+        plan = self.plan(["04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/motor.ps1"])
+        self.assertEqual([n for n in self.nombres(plan) if "PowerShell" in n], ["PowerShell 7", "Windows PowerShell 5.1"])
+
+    def test_con_todo_o_sin_saber_que_cambio_arranca_todo(self) -> None:
+        todos = [t[0] for t in af.TRABAJOS_DE_PRUEBAS]
+        for plan in (self.plan(["README.md"], todo=True), self.plan(None)):
+            self.assertEqual((self.nombres(plan), plan["analisis"]), (todos, "si"))
+
+    def test_cada_trabajo_de_la_matriz_trae_lo_que_el_flujo_necesita(self) -> None:
+        for trabajo in json.loads(self.plan(None)["matriz"])["include"]:
+            self.assertEqual(set(trabajo), {"nombre", "grupo", "interprete", "sistema"})
+            self.assertIn(trabajo["grupo"], af.GRUPOS)
+
+    def test_las_pruebas_de_python_corren_en_linux_y_las_de_powershell_en_windows(self) -> None:
+        """RK-156 C: Linux cuenta la mitad de la cuota; los probar-*.ps1 necesitan Windows (y los dos intérpretes)."""
+        sistemas = {t["nombre"]: t["sistema"] for t in json.loads(self.plan(None)["matriz"])["include"]}
+        self.assertEqual(sistemas, {"mudanza": af.LINUX, "sesion": af.LINUX, "demas": af.LINUX,
+                                    "PowerShell 7": af.WINDOWS, "Windows PowerShell 5.1": af.WINDOWS})
+
+    def test_la_salida_son_lineas_clave_valor_para_github_output(self) -> None:
+        salida = subprocess.run([sys.executable, "-I", str(Path(af.__file__)), "plan", "--todo"], capture_output=True, check=True)
+        lineas = salida.stdout.decode("utf-8").splitlines()
+        self.assertEqual([l.split("=", 1)[0] for l in lineas], ["analisis", "hay_pruebas", "matriz"])
+        self.assertEqual(json.loads(lineas[2].split("=", 1)[1])["include"][0]["nombre"], "mudanza")
 
 
 if __name__ == "__main__":

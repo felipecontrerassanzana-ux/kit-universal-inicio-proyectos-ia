@@ -15,6 +15,13 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
+- 2026-11-09 · MK-235: pregunta de modelo con cuadro de opciones y retoma con informe acotado
+- 2026-11-09 · sesión at: flujo en Linux, README de módulos y próxima tanda (RK-159, RK-160)
+- 2026-11-09 · 2026-11-09 · sesión at: README de módulos como lector (MK-232)
+- 2026-11-09 · 2026-11-09 · sesión at: flujo en Linux y sin etiqueta (MK-231)
+- 2026-11-08 · sesión as: flujo local por lo que cambió (MK-230)
+- 2026-11-08 · Sesión ar: MK-229 y la versión de MK-227
+- 2026-11-08 · Sesión aq: cuota de GitHub Actions agotada, MK-227 integrada en local y MK-228 (DK-056)
 - 2026-11-08 · Sesión ap: MK-227 y solicitud abierta, flujo de GitHub sin correr por facturación
 - 2026-11-08 · Sesión ao: retoma, RK-146 en el piloto con Sonnet y Opus (C-55 sin registrar)
 - 2026-11-08 · regla de nombres de los borradores, modelo predeterminado y RK-140 en decisión
