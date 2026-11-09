@@ -12,22 +12,33 @@ previo en Linux, que cuesta la mitad, para no arrancar los que no tienen nada qu
 eligen solo los documentos que leen las pruebas y corre dentro del trabajo de coherencia. Sin --correr imprime las carpetas de pruebas
 que corresponden (una por línea; vacío si no toca nada); para `analisis` imprime `si` o `no`. Con --correr las corre
 (Python con unittest; los `probar-*.ps1` en PowerShell 7 y en Windows PowerShell 5.1) y termina en 1 si alguna falla.
---explicar imprime qué corre y por qué; --resumen lo agrega a ARCHIVO, en Markdown (en GitHub, `$GITHUB_STEP_SUMMARY`). --local compara el
-árbol de trabajo, con lo no guardado y lo nuevo, contra la última corrida local de `todos --correr` que salió en verde (por contenido,
-marca en la carpeta de Git; RK-157); sin marca, o con --base, contra `origin/main` o esa base. `--base HEAD` da por probado lo
-comprometido y, si pasa, deja la marca (así se siembra la primera). Dice en la salida de error contra qué
-comparó. Antes de abrir la solicitud, `--local --base origin/main` muestra lo que correrá GitHub.
+--explicar imprime qué corre y por qué; --resumen lo agrega a ARCHIVO, en Markdown (en GitHub, `$GITHUB_STEP_SUMMARY`).
+
+Dos preguntas separadas (RK-160): contra qué se compara y dónde se prueba.
+
+- Contra qué. En GitHub, contra la base de la solicitud (--base SHA). En el equipo (--local), el árbol de trabajo, con lo no
+  guardado y lo nuevo, contra lo último que se probó en verde: la marca que deja `todos --correr` al pasar (una foto por
+  contenido en la carpeta de Git; RK-157); sin marca válida, contra la rama principal (`origin/main`), que se integró
+  probada. Ese «sin marca» corre una vez y deja la primera marca. `--local --base X` solo muestra la comparación con X
+  (por ejemplo `--base origin/main`, lo que correrá GitHub) y nunca deja la marca: dar por probado algo que no se corrió
+  era el riesgo de la antigua `--base HEAD`. Dice en la salida de error contra qué comparó.
+- Dónde. Algunos archivos solo se prueban en una copia nueva del repositorio en GitHub (SOLO_EN_GITHUB: el flujo, que
+  solo se ejecuta allí, y `.gitattributes`, que cambia los bytes de lo que se descarga y no los del árbol de trabajo). En
+  GitHub hacen correr todo; en el equipo no, porque correr todo aquí no los prueba: corren solo las pruebas que los leen
+  y el resumen dice que la prueba real queda para GitHub.
 
 Cómo se elige, por herramienta (una carpeta con `pruebas/` que tiene `test_*.py` o `probar-*.ps1`):
 
 - Un archivo pertenece a la herramienta más profunda que lo contiene. Si cambia su código, corren sus pruebas y las de
   las herramientas que dependen de ella (DEPENDENCIAS), también de forma transitiva. Si cambian solo sus pruebas, corren
   solo ellas (si es un `probar-*.ps1`, solo ese script).
-- Un documento corre solo las pruebas que lo leen (DOCUMENTOS_QUE_LEEN_LAS_PRUEBAS: los SKILL.md, y todo `.md` para la
-  prueba de las guías del instalador); lo demás que importa de los documentos (enlaces, versiones) lo vigila el
-  comprobador de coherencia, que corre siempre. SIN_PRUEBAS son archivos sin pruebas propias (solo el análisis).
-- Todo corre con --todo (una corrida manual o la rama `publicar-*` que publica una versión), si
-  cambian los flujos de GitHub o la configuración de Git (CAMBIAN_EL_FLUJO), si cambia un archivo que no pertenece a ninguna herramienta conocida, o si Git no puede dar la
+- Un archivo que no es código corre solo las pruebas que lo leen (ARCHIVOS_QUE_LEEN_LAS_PRUEBAS: los SKILL.md, todo `.md`
+  para la prueba de las guías del instalador y el flujo para la prueba que lo contrasta con esta herramienta); lo demás
+  que importa de los documentos (enlaces, versiones) lo vigila el comprobador de coherencia, que corre siempre.
+  SIN_PRUEBAS son archivos sin pruebas propias (solo el análisis), entre ellos `.gitignore`, que no cambia lo que se
+  descarga ni lo lee ninguna prueba.
+- Todo corre con --todo (una corrida manual o la rama `publicar-*` que publica una versión), en GitHub si cambia algo de
+  SOLO_EN_GITHUB, si cambia un archivo que no pertenece a ninguna herramienta conocida, o si Git no puede dar la
   diferencia: ante la duda no se omite nada.
 
 DEPENDENCIAS se declara a mano, pero no puede envejecer en silencio: `referencias_entre_herramientas` encuentra en el
@@ -83,19 +94,26 @@ DEPENDENCIAS: dict[str, dict[str, str]] = {
     },
 }
 
-# Documentos que leen las pruebas de una herramienta: herramienta -> [(prefijo, o "*.md" para todos, script o "" para
-# todas sus pruebas, por qué)]. Lo que solo piden los documentos corre en el grupo `documentos`, dentro del trabajo de
-# coherencia del flujo, que corre siempre: una solicitud de solo documentos no abre trabajos nuevos.
-DOCUMENTOS_QUE_LEEN_LAS_PRUEBAS: dict[str, tuple[tuple[str, str, str], ...]] = {
+HERRAMIENTAS_DEL_MANTENIMIENTO = "Mantenimiento/Herramientas"
+FLUJO = ".github/workflows/"
+
+# Archivos que no son código y que leen las pruebas de una herramienta: herramienta -> [(prefijo, o "*.md" para todos,
+# script o "" para todas sus pruebas, por qué)]. Lo que solo piden estos archivos corre en el grupo `documentos`, dentro
+# del trabajo de coherencia del flujo, que corre siempre: una solicitud de solo documentos no abre trabajos nuevos.
+ARCHIVOS_QUE_LEEN_LAS_PRUEBAS: dict[str, tuple[tuple[str, str, str], ...]] = {
     COMANDOS: ((COMANDOS + "/skills/", "", "test_instalar.py instala los SKILL.md reales y comprueba su texto"),),
     INSTALADOR: (("*.md", "probar-guias.ps1", "convierte todos los .md del kit, como la pestaña Guías"),),
+    HERRAMIENTAS_DEL_MANTENIMIENTO: ((FLUJO, "", "test_alcance_del_flujo.py contrasta el flujo con las opciones y la salida "
+                                                 "de esta herramienta"),),
 }
 
 # Archivos que no pertenecen a una herramienta y pertenecen a una (un lanzador en la raíz).
 DE_UNA_HERRAMIENTA: dict[str, str] = {"Instalador del kit.cmd": INSTALADOR}
 
-# Archivos sin pruebas propias: no corren pruebas (el análisis estático sí, si son código).
-SIN_PRUEBAS = ("LICENSE", "ruff.toml", "04_Recursos_Reutilizables/Imagenes/generar_diagramas.py")
+# Archivos sin pruebas propias: no corren pruebas (el análisis estático sí, si son código). `.gitignore` no cambia los
+# archivos que se descargan ni lo lee ninguna prueba (las que usan `--exclude-standard` arman su propio `.gitignore`); si
+# deja ver o esconde un archivo, ese archivo aparece en la diferencia y se elige por sí mismo.
+SIN_PRUEBAS = ("LICENSE", "ruff.toml", ".gitignore", "04_Recursos_Reutilizables/Imagenes/generar_diagramas.py")
 
 # Referencias de una herramienta a otra que no son una dependencia en ejecución: archivo -> por qué.
 REFERENCIAS_SIN_DEPENDENCIA: dict[str, str] = {
@@ -106,10 +124,12 @@ REFERENCIAS_SIN_DEPENDENCIA: dict[str, str] = {
     "Mantenimiento/Herramientas/pruebas/test_comprobar_kit.py": "arma la carpeta de los comandos en un árbol temporal",
 }
 
-# Lo que no se puede razonar por archivo, porque afecta a todo o solo se prueba corriéndolo en GitHub: los flujos y la
-# configuración de Git (fin de línea e ignorados). Los documentos de `.github/` (CONTRIBUTING, plantillas) son documentos;
-# `alcance_del_flujo.py` y `comprobar_kit.py` son código de una herramienta y corren su suite y la de sus dependientes (RK-157).
-CAMBIAN_EL_FLUJO = (".github/workflows/", ".gitattributes", ".gitignore")
+# Lo que solo se prueba en una copia nueva del repositorio en GitHub (RK-160): el flujo, que solo se ejecuta allí, y el
+# fin de línea de `.gitattributes`, que cambia los bytes al descargar y no los del árbol de trabajo. En GitHub hacen correr
+# todo, para que cada trabajo arranque sobre esa copia; en el equipo, correr todo no los prueba. Los documentos de
+# `.github/` (CONTRIBUTING, plantillas) son documentos; `alcance_del_flujo.py` y `comprobar_kit.py` son código de una
+# herramienta y corren su suite y la de sus dependientes (RK-157).
+SOLO_EN_GITHUB = (FLUJO, ".gitattributes")
 EXTENSIONES_DE_DOCUMENTO = (".md", ".png", ".svg", ".txt")
 EXTENSIONES_DE_POWERSHELL = (".ps1", ".psm1", ".psd1")  # lo que mira el analizador de PowerShell (Windows); ruff corre siempre, en Linux
 GRUPOS = ("documentos", "mudanza", "sesion", "powershell", "demas")
@@ -182,16 +202,30 @@ def _lo_lee(patron: str, ruta: str) -> bool:
     return ruta.lower().endswith(".md") if patron == "*.md" else ruta.startswith(patron)
 
 
-def seleccionar(cambiados: list[str] | None, todo: str, carpetas: dict[str, str]) -> tuple[dict[str, Eleccion], str]:
-    """(carpeta de pruebas -> Eleccion, motivo de correr todo o ''). Con motivo de todo, todas las carpetas van enteras."""
+def lectores(ruta: str, herramientas: list[str]) -> list[tuple[str, str, str]]:
+    """(herramienta, script o '', por qué) de cada prueba que lee este archivo que no es código."""
+    return [(h, script, porque) for h, reglas in ARCHIVOS_QUE_LEEN_LAS_PRUEBAS.items() if h in herramientas
+            for patron, script, porque in reglas if _lo_lee(patron, ruta)]
+
+
+def solo_en_github(ruta: str) -> bool:
+    return ruta.startswith(SOLO_EN_GITHUB)
+
+
+def seleccionar(cambiados: list[str] | None, todo: str, carpetas: dict[str, str],
+                local: bool = False) -> tuple[dict[str, Eleccion], str]:
+    """(carpeta de pruebas -> Eleccion, motivo de correr todo o ''). Con motivo de todo, todas las carpetas van enteras.
+
+    `local` es una corrida en el equipo: lo de SOLO_EN_GITHUB no hace correr todo, porque aquí no se prueba."""
     herramientas = sorted({herramienta_de_carpeta(c) for c in carpetas})
     if not todo and cambiados is None:
         todo = "Git no dio la diferencia: ante la duda se corre todo"
     for ruta in cambiados or []:
         if todo:
             break
-        if ruta.startswith(CAMBIAN_EL_FLUJO):
-            todo = f"cambió el flujo o la configuración del repositorio (`{ruta}`)"
+        if solo_en_github(ruta):
+            if not local:
+                todo = f"cambió `{ruta}`, que solo se prueba en una copia nueva del repositorio: arrancan todos los trabajos"
         elif herramienta_de(ruta, herramientas) is None and not es_documento(ruta) and ruta not in SIN_PRUEBAS:
             todo = f"`{ruta}` no pertenece a ninguna herramienta conocida"
     if todo:
@@ -212,12 +246,10 @@ def seleccionar(cambiados: list[str] | None, todo: str, carpetas: dict[str, str]
 
     for ruta in cambiados or []:
         duena = herramienta_de(ruta, herramientas)
-        if es_documento(ruta):
-            for herramienta, reglas in DOCUMENTOS_QUE_LEEN_LAS_PRUEBAS.items():
-                for patron, script, porque in reglas:
-                    if herramienta in herramientas and _lo_lee(patron, ruta):
-                        parte = f" `{script}`" if script else ""
-                        anotar(herramienta, f"cambió `{ruta}` y su prueba{parte} lo lee ({porque})", script, por_codigo=False)
+        if es_documento(ruta) or solo_en_github(ruta):
+            for herramienta, script, porque in lectores(ruta, herramientas):
+                parte = f" `{script}`" if script else ""
+                anotar(herramienta, f"cambió `{ruta}` y su prueba{parte} lo lee ({porque})", script, por_codigo=False)
             continue
         if duena is None:
             continue  # SIN_PRUEBAS: lo demás ya hizo correr todo
@@ -251,20 +283,21 @@ def _motivo_todo(todo: bool | str) -> str:
     return (todo if isinstance(todo, str) else "se pidió correr todo") if todo else ""
 
 
-def elegidas_del_grupo(grupo: str, cambiados: list[str] | None, todo: bool | str, carpetas: dict[str, str]) -> tuple[dict[str, Eleccion], str]:
+def elegidas_del_grupo(grupo: str, cambiados: list[str] | None, todo: bool | str, carpetas: dict[str, str],
+                       local: bool = False) -> tuple[dict[str, Eleccion], str]:
     if grupo not in GRUPOS + ("todos",):
         raise ValueError(f"grupo desconocido: {grupo}")
-    elegidas, motivo = seleccionar(cambiados, _motivo_todo(todo), carpetas)
+    elegidas, motivo = seleccionar(cambiados, _motivo_todo(todo), carpetas, local)
     return {c: e for c, e in sorted(elegidas.items()) if grupo == "todos" or e.grupo(c, carpetas[c]) == grupo}, motivo
 
 
-def decidir(grupo: str, cambiados: list[str] | None, todo: bool | str, carpetas: dict[str, str]) -> list[str]:
+def decidir(grupo: str, cambiados: list[str] | None, todo: bool | str, carpetas: dict[str, str], local: bool = False) -> list[str]:
     """Las carpetas de pruebas del grupo que corresponde correr, o ['si'] / ['no'] para el análisis."""
     if grupo == "analisis":
         corre = bool(todo) or cambiados is None or any(
-            c.lower().endswith(EXTENSIONES_DE_POWERSHELL) or c.startswith(CAMBIAN_EL_FLUJO) for c in cambiados)
+            c.lower().endswith(EXTENSIONES_DE_POWERSHELL) or (solo_en_github(c) and not local) for c in cambiados)
         return ["si" if corre else "no"]
-    return list(elegidas_del_grupo(grupo, cambiados, todo, carpetas)[0])
+    return list(elegidas_del_grupo(grupo, cambiados, todo, carpetas, local)[0])
 
 
 LINUX = "ubuntu-latest"
@@ -293,16 +326,21 @@ def plan_del_flujo(cambiados: list[str] | None, todo: bool | str, carpetas: dict
             "matriz": json.dumps({"include": incluidos}, ensure_ascii=False, separators=(",", ":"))}
 
 
-def resumen(grupo: str, cambiados: list[str] | None, todo: bool | str, carpetas: dict[str, str], titulo: str = "") -> str:
+def resumen(grupo: str, cambiados: list[str] | None, todo: bool | str, carpetas: dict[str, str], titulo: str = "",
+            local: bool = False) -> str:
     """Markdown con qué corre el grupo y por qué."""
     if grupo == "analisis":
-        corre = decidir(grupo, cambiados, todo, carpetas) == ["si"]
+        corre = decidir(grupo, cambiados, todo, carpetas, local) == ["si"]
         porque = _motivo_todo(todo) or ("cambió PowerShell" if corre else "no cambió PowerShell (`.ps1`, `.psm1`, `.psd1`)")
         return f"### Análisis estático de PowerShell\n\n{'Corre' if corre else 'No corre'}: {porque}.\n"
-    elegidas, motivo = elegidas_del_grupo(grupo, cambiados, todo, carpetas)
+    elegidas, motivo = elegidas_del_grupo(grupo, cambiados, todo, carpetas, local)
     lineas = [f"### Pruebas: {titulo or grupo}", ""]
     if cambiados is not None and not motivo:
         lineas += [f"Archivos cambiados: {len(cambiados)}.", ""]
+    pendientes = [c for c in cambiados or [] if solo_en_github(c)] if local and not motivo else []
+    if pendientes:
+        lineas += ["Queda para GitHub: cambió " + ", ".join(f"`{c}`" for c in pendientes) + ", que solo se prueba en una copia "
+                   "nueva del repositorio; correr todo aquí no lo prueba. Al abrir la solicitud, el flujo arranca todos los trabajos.", ""]
     if not elegidas:
         lineas.append("No corre nada: ningún cambio toca el código de estas herramientas ni lo que sus pruebas leen.")
     elif motivo:
@@ -502,7 +540,8 @@ def declarada(dependiente: str, objetivo: str) -> bool:
 
 # --- Orden -----------------------------------------------------------------------------------------------------------
 
-def main(argv: list[str] | None = None) -> int:
+def analizador() -> argparse.ArgumentParser:
+    """Las opciones de la orden; la prueba del flujo las contrasta con las que usa el YAML."""
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("grupo", choices=GRUPOS + ("todos", "analisis", "plan"))
     ap.add_argument("--base", default="", help="commit contra el que se compara (con --local, por omisión origin/main)")
@@ -514,18 +553,22 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--interprete", choices=INTERPRETES_DE_POWERSHELL, action="append",
                     help="correr los probar-*.ps1 solo en este intérprete (se puede repetir; por omisión, los dos)")
     ap.add_argument("--raiz", default=str(RAIZ))
-    args = ap.parse_args(argv)
+    return ap
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = analizador().parse_args(argv)
     raiz = Path(args.raiz)
-    todo: bool | str = "--todo: etiqueta de versión, corrida manual o rama que publica" if args.todo else False
+    todo: bool | str = "--todo: corrida manual o rama que publica" if args.todo else False
     foto: str | None = None
     if args.todo:
         cambiados = None
     elif args.local:
-        # Sin --base se compara con la última corrida local en verde: lo ya probado no se repite aunque la rama lleve
-        # cambios sin integrar (RK-157). Con --base, o sin marca, contra esa base u `origin/main`.
-        # `--base HEAD` da por probado lo comprometido: corre solo lo no comprometido y, si pasa, deja la marca.
-        foto = foto_del_arbol(raiz) if args.base in ("", "HEAD") else None
-        cambiados = archivos_desde_la_ultima_corrida_verde(raiz, foto) if foto and not args.base else None
+        # Una sola base (RK-160): lo último probado en verde, por contenido (RK-157); sin marca válida, la rama principal,
+        # que se integró probada, y esa corrida deja la primera marca. Con --base solo se muestra la comparación con esa
+        # base y nunca se deja la marca: dar por probado lo que no se corrió no lo decide quien llama.
+        foto = None if args.base else foto_del_arbol(raiz)
+        cambiados = archivos_desde_la_ultima_corrida_verde(raiz, foto) if foto else None
         base_usada = "la última corrida local en verde"
         if cambiados is None:
             base_usada = args.base or "origin/main"
@@ -540,10 +583,11 @@ def main(argv: list[str] | None = None) -> int:
         plan = plan_del_flujo(cambiados, todo, carpetas)
         sys.stdout.buffer.write("".join(f"{k}={v}\n" for k, v in plan.items()).encode("utf-8"))
         return 0
-    lineas = decidir(args.grupo, cambiados, todo, carpetas)
+    local = bool(args.local)
+    lineas = decidir(args.grupo, cambiados, todo, carpetas, local)
     interpretes = tuple(args.interprete or INTERPRETES_DE_POWERSHELL)
     titulo = f"{args.grupo} ({', '.join(interpretes)})" if args.grupo == "powershell" and args.interprete else ""
-    texto_resumen = resumen(args.grupo, cambiados, todo, carpetas, titulo)
+    texto_resumen = resumen(args.grupo, cambiados, todo, carpetas, titulo, local)
 
     def agregar_al_resumen(texto: str) -> None:
         if args.resumen:
@@ -562,8 +606,11 @@ def main(argv: list[str] | None = None) -> int:
         if not args.resumen:
             escribir(texto_resumen)
         if not lineas:
+            # Nada que correr también es un resultado en verde: sin marca, lo ya visto se volvería a contar cada vez.
+            if foto and args.grupo == "todos":
+                guardar_marca_verde(raiz, foto)
             return 0
-        elegidas, _ = elegidas_del_grupo(args.grupo, cambiados, todo, carpetas)
+        elegidas, _ = elegidas_del_grupo(args.grupo, cambiados, todo, carpetas, local)
         parciales = {c: e.scripts for c, e in elegidas.items() if not e.entera}
         bien, resultados = correr(lineas, carpetas, raiz, escribir, interpretes, parciales)
         total = sum(s for _, _, s in resultados)
