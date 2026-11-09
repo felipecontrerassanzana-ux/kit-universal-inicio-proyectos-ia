@@ -16,7 +16,8 @@ ubicacion  dice si el proyecto cambió de lugar desde la última vez que este eq
            (NUEVA, IGUAL, COPIA, MOVIDA o SIN_IDENTIDAD) y, con --registrar, guarda su
            ubicación actual en ~/.kit-universal/proyectos.json. Ver estado_proyecto.py.
 retomar    lectura mecánica para abrir una sesión, en solo lectura: ubicación, línea de
-           estado, estado vigente, Git y tamaños de los documentos.
+           estado, estado vigente, Git, tamaños de los documentos, versión del kit y el
+           entorno del equipo (WSL, Python, Git, gh, PowerShell, ruff). Ver entorno.py.
 carpeta    dice dónde está la carpeta de proyectos del equipo, que el instalador guarda en
            ~/.kit-universal/carpeta_proyectos.txt (SIN_CONFIGURAR, INEXISTENTE, GUARDADA) y,
            si el proyecto existe, si está dentro (DENTRO o FUERA). `retomar` trae lo mismo.
@@ -67,6 +68,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import cobertura  # noqa: E402
+import entorno  # noqa: E402
 import escribir_estado  # noqa: E402
 import estado_kit  # noqa: E402
 import estado_proyecto  # noqa: E402
@@ -283,6 +285,7 @@ def main(argumentos: list[str] | None = None) -> int:
             elif args.orden == "retomar":
                 lineas = estado_proyecto.informe_retomar(raiz, args.registro, hoy, args.marcas, args.carpeta_proyectos)
                 lineas += ["", "## Versión del kit y sus actualizaciones", "", *estado_kit.informe()]
+                lineas += ["", "## Entorno disponible", "", *entorno.informe()]
             elif args.orden == "preparar-cierre":
                 lineas = preparar_cierre(raiz, args.marcas, datetime.now(), args.sin_cambios)
             elif args.iniciar:

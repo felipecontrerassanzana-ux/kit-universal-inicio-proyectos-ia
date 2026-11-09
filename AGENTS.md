@@ -10,6 +10,7 @@ Estado: EN_EJECUCION desde 2026-10-12 · decisión: DK-015, delegación del mant
 - Leer `Mantenimiento/ROADMAP_KIT.md` y el resumen de `Mantenimiento/CASOS_DE_TRASPASO.md`.
 - Para el porqué de una decisión o el detalle de un hallazgo, consultar `Mantenimiento/MEMORIA_HISTORIA_KIT.md` (un índice: se abre el tramo de `Mantenimiento/Historia_memoria/` que corresponde), `Mantenimiento/CONTINUIDAD_2026-10-13.md` y `Mantenimiento/REVISION_INTEGRAL_2026-10-13.md`; no hace falta leerlos en cada sesión.
 - Comprobar Git antes de creer cualquier estado escrito: `git fetch`, `git status` y que la rama principal esté al día con el remoto.
+- Lo que el equipo tiene para probar (WSL y sus distribuciones, Python, `gh`, PowerShell 7 y 5.1, ruff, PSScriptAnalyzer) lo dice el bloque «Entorno disponible» de `sesion.py retomar`, detectado por código al abrir. Se mira ahí antes de proponer «ver qué hay» o de dudar si hay una herramienta; no se escribe en la memoria, que se queda vieja (RK-159).
 - El chat no es la fuente de contexto. Tras una compresión o una sesión nueva, releer estos archivos.
 - Al terminar una tarea, cerrar con `/kit-cierre` y abrir la siguiente con `/clear` en la misma ventana o en una ventana nueva, equivalentes en consumo, y empezarla con `/kit-retomar`. La continuidad sale de los archivos, no de `/resume`. Una conversación larga recarga todo lo anterior en cada mensaje y gasta el límite de uso (`Adaptadores/AHORRO_DE_CONTEXTO.md`).
 

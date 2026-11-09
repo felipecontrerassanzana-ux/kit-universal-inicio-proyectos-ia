@@ -1,0 +1,125 @@
+"""Pruebas del inventario del entorno (RK-159), con un ejecutor falso y salidas reales tomadas de un equipo con Windows 11."""
+
+from __future__ import annotations
+
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+import entorno as en  # noqa: E402
+
+# Lo que imprimió `wsl.exe -l -v` el 2026-11-09, sin WSL_UTF8 (UTF-16) y con títulos en inglés en un Windows en español.
+LISTA_WSL = ("  NAME              STATE           VERSION\r\n"
+             "* Ubuntu            Stopped         2\r\n"
+             "  docker-desktop    Stopped         2\r\n")
+
+
+def ejecutor(respuestas: dict[str, tuple[int, bytes] | None]):
+    """Devuelve la respuesta cuya clave es el comienzo de la orden; una orden sin respuesta falla como si no estuviera."""
+    vistas: list[str] = []
+
+    def correr(orden: list[str], segundos: int) -> tuple[int, bytes] | None:
+        texto = " ".join(orden)
+        vistas.append(texto)
+        for clave, respuesta in respuestas.items():
+            if texto.startswith(clave) or (clave.startswith("-m ") and f" {clave}" in texto):
+                return respuesta
+        return None
+
+    correr.vistas = vistas  # type: ignore[attr-defined]
+    return correr
+
+
+def hallar_todos(nombre: str) -> str:
+    return f"C:/bin/{nombre}"
+
+
+def hallar_ninguno(nombre: str) -> None:
+    return None
+
+
+class PruebasWsl(unittest.TestCase):
+    def test_utf16_y_utf8_dan_lo_mismo_y_se_ignora_docker_desktop(self) -> None:
+        for crudo in (LISTA_WSL.encode("utf-16-le"), LISTA_WSL.encode("utf-8")):
+            lineas = en.wsl(ejecutor({"wsl.exe": (0, crudo)}), hallar_todos, True)
+            self.assertEqual(lineas[0], "WSL: Ubuntu (predeterminada, Stopped, WSL 2)")
+            self.assertNotIn("docker", "\n".join(lineas))
+
+    def test_se_lee_por_columnas_aunque_los_titulos_esten_en_otro_idioma(self) -> None:
+        texto = "  NOMBRE   ESTADO   VERSIÓN\r\n  Debian   Running  2\r\n* Ubuntu-24.04   Stopped  1\r\n"
+        distros = en.distribuciones_wsl(texto)
+        self.assertEqual(distros, [("Debian", "Running", "2", False), ("Ubuntu-24.04", "Stopped", "1", True)])
+
+    def test_sin_distribuciones_sin_wsl_sin_respuesta_y_fuera_de_windows(self) -> None:
+        sin = "Windows Subsystem for Linux has no installed distributions.\r\n".encode("utf-16-le")
+        self.assertTrue(en.wsl(ejecutor({"wsl.exe": (1, sin)}), hallar_todos, True)[0].startswith("WSL: SIN_DISTRIBUCIONES (Windows Subsystem"))
+        solo_docker = "  NAME STATE VERSION\r\n  docker-desktop Stopped 2\r\n".encode("utf-16-le")
+        self.assertTrue(en.wsl(ejecutor({"wsl.exe": (0, solo_docker)}), hallar_todos, True)[0].startswith("WSL: SIN_DISTRIBUCIONES"))
+        self.assertEqual(en.wsl(ejecutor({}), hallar_ninguno, True), ["WSL: FALTA"])
+        self.assertEqual(en.wsl(ejecutor({"wsl.exe": None}), hallar_todos, True), ["WSL: SIN_RESPUESTA (no respondió a tiempo)"])
+        self.assertEqual(en.wsl(ejecutor({}), hallar_todos, False), [])
+
+    def test_no_arranca_ninguna_distribucion(self) -> None:
+        correr = ejecutor({"wsl.exe": (0, LISTA_WSL.encode("utf-16-le"))})
+        en.wsl(correr, hallar_todos, True)
+        self.assertEqual(correr.vistas, ["wsl.exe --list --verbose"])  # type: ignore[attr-defined]
+
+
+class PruebasHerramientas(unittest.TestCase):
+    def test_gh_con_y_sin_sesion(self) -> None:
+        version = (0, b"gh version 2.102.0 (2026-09-30)\nhttps://github.com/cli/cli/releases/tag/v2.102.0\n")
+        self.assertEqual(en.gh(ejecutor({"gh --version": version, "gh auth": (0, b"")}), hallar_todos), ["GH: 2.102.0, con sesión"])
+        self.assertEqual(en.gh(ejecutor({"gh --version": version, "gh auth": (1, b"")}), hallar_todos), ["GH: 2.102.0, sin sesión"])
+        self.assertEqual(en.gh(ejecutor({"gh --version": version, "gh auth": None}), hallar_todos), ["GH: 2.102.0, sesión sin comprobar"])
+        self.assertTrue(en.gh(ejecutor({}), hallar_ninguno)[0].startswith("GH: FALTA"))
+
+    def test_git(self) -> None:
+        self.assertEqual(en.git(ejecutor({"git --version": (0, b"git version 2.55.0.windows.3\n")}), hallar_todos), ["GIT: 2.55.0"])
+        self.assertEqual(en.git(ejecutor({}), hallar_ninguno), ["GIT: FALTA (requisito del kit)"])
+
+    def test_powershell_7_y_5_con_y_sin_psscriptanalyzer(self) -> None:
+        correr = ejecutor({"pwsh": (0, b"7.6.9|1.25.0\r\n"), "powershell.exe": (0, b"5.1.26100.9444|\r\n")})
+        self.assertEqual(en.powershell(correr, hallar_todos, True),
+                         ["POWERSHELL_7: 7.6.9", "POWERSHELL_5: 5.1.26100.9444",
+                          "PSSCRIPTANALYZER: 1.25.0 en POWERSHELL_7, falta en POWERSHELL_5"])
+
+    def test_powershell_fuera_de_windows_y_sin_ninguna(self) -> None:
+        self.assertEqual(en.powershell(ejecutor({"pwsh": (0, b"7.6.9|1.25.0\n")}), hallar_todos, False),
+                         ["POWERSHELL_7: 7.6.9", "PSSCRIPTANALYZER: 1.25.0 en POWERSHELL_7"])
+        self.assertEqual(en.powershell(ejecutor({}), hallar_ninguno, True), ["POWERSHELL_7: FALTA", "POWERSHELL_5: FALTA"])
+
+    def test_ruff_distingue_el_modulo_del_path(self) -> None:
+        distintas = ejecutor({"-m ruff": (0, b"ruff 0.17.4\n"), "ruff --version": (0, b"ruff 0.16.1\n")})
+        self.assertIn("versiones distintas", en.ruff(distintas, hallar_todos)[0])
+        iguales = ejecutor({"-m ruff": (0, b"ruff 0.17.4\n"), "ruff --version": (0, b"ruff 0.17.4\n")})
+        self.assertEqual(en.ruff(iguales, hallar_todos), ["RUFF: 0.17.4 (`python -m ruff`)"])
+        solo_path = ejecutor({"-m ruff": (1, b"No module named ruff\n"), "ruff --version": (0, b"ruff 0.16.1\n")})
+        self.assertEqual(en.ruff(solo_path, hallar_todos), ["RUFF: 0.16.1 (`ruff` del PATH)"])
+        self.assertEqual(en.ruff(ejecutor({"-m ruff": (1, b"")}), hallar_ninguno), ["RUFF: FALTA"])
+
+    def test_python_lista_las_otras_versiones_de_py(self) -> None:
+        salida = b" -V:3.14 *        C:\\Python314\\python.exe\r\n -V:3.12          C:\\Python312\\python.exe\r\n -V:3.9 C:\\x\r\n"
+        linea = en.python(ejecutor({"py -0p": (0, salida)}), hallar_todos, True)[0]
+        self.assertTrue(linea.startswith("PYTHON: "))
+        actual = ".".join(en.platform.python_version_tuple()[:2])
+        self.assertNotIn(f"{actual},", linea.split("otras con `py`: ")[-1] + ",")
+        self.assertIn("3.12", linea)
+
+
+class PruebasInforme(unittest.TestCase):
+    def test_orden_fijo_y_nota_final_sin_nada_instalado(self) -> None:
+        lineas = en.informe(ejecutor({}), hallar_ninguno, True)
+        claves = [l.split(":")[0] for l in lineas]
+        self.assertEqual(claves, ["SISTEMA", "WSL", "PYTHON", "GIT", "GH", "POWERSHELL_7", "POWERSHELL_5", "RUFF", "nota"])
+
+    def test_el_equipo_real_no_falla(self) -> None:
+        lineas = en.informe()
+        self.assertTrue(lineas[0].startswith("SISTEMA: "))
+        self.assertTrue(any(l.startswith("PYTHON: ") for l in lineas))
+        self.assertTrue(lineas[-1].startswith("nota: "))
+
+
+if __name__ == "__main__":
+    unittest.main()
