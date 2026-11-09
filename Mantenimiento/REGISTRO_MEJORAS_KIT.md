@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-243 — Índices de carpeta con control mecánico y mapa documental · 2026-11-09 · RK-170
 - MK-242 — /kit-informe propone y consulta la parte gráfica del informe · 2026-11-09
 - MK-241 — Tema visual opcional del generador de informes · 2026-11-09 · RK-169
 - MK-240 — El cierre del mantenimiento no queda completo si el kit sigue en una rama (corrige MK-239: era solo un aviso) · 2026-11-09 · RK-166

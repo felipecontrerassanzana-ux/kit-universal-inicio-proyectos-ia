@@ -344,6 +344,23 @@ class PruebasOrdenes(Base):
         self.assertEqual(codigo, 0)
         self.assertIn("UBICACION: IGUAL", texto)
 
+    def test_indices_de_carpeta_en_la_retoma_y_en_el_cierre(self) -> None:
+        """RK-170: la retoma calla sin índices o con ellos en orden; con diferencias da su bloque, y el cierre avisa sin fallar por ellas."""
+        self.proyecto_con_git()
+        retomar = ("retomar", "--proyecto", str(self.proyecto), "--registro", str(self.registro))
+        self.assertNotIn("Índices de carpeta", self.correr(*retomar)[1])
+        self.escribir("docs/a.md", "x\n")
+        self.escribir("docs/INDICE.md", "[A](a.md)\n")
+        self.assertNotIn("Índices de carpeta", self.correr(*retomar)[1])
+        self.escribir("docs/nuevo.md", "x\n")
+        texto = self.correr(*retomar)[1]
+        self.assertIn("## Índices de carpeta", texto)
+        self.assertIn("INDICES: DIFERENCIAS (1 sin fila", texto)
+        self.assertIn("docs/INDICE.md: nuevo.md", texto)
+        texto = self.correr("cierre", "--proyecto", str(self.proyecto))[1]
+        self.assertIn("aviso: INDICES: DIFERENCIAS", texto)
+        self.assertNotIn("falta: INDICES", texto)
+
     def test_carpeta_inexistente_y_registro_dañado_salen_con_2(self) -> None:
         self.assertEqual(self.correr("retomar", "--proyecto", str(self.base / "no_existe"))[0], 2)
         self.proyecto_con_git()

@@ -10,6 +10,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Agregado
 
+- Índices de carpeta con control mecánico (`Codigo/Indices_de_carpeta/indices.py`): contrasta cada `INDICE.md` con su carpeta, sella las descripciones con huellas aparte y arma el mapa total de la documentación; la retoma y el cierre lo avisan solos (RK-170, MK-243) ([MK-243](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Tema visual opcional del generador de informes (`--tema visual`): portada, tarjetas de cifras, cajas de color, gráficos de barras, recorridos y pantallas, pedidos desde el Markdown; `--paginas-png` para revisar todas las páginas (MK-241) ([MK-241](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `sesion.py cierre` avisa cuando el kit queda fuera de su rama principal (MK-239, RK-166); la línea `requiere:` ignora un paréntesis explicativo ([MK-239](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `sesion.py retomar` cruza la línea `requiere:` de la memoria del proyecto con el entorno detectado y avisa de lo que falta (RK-162, MK-238) ([MK-238](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).

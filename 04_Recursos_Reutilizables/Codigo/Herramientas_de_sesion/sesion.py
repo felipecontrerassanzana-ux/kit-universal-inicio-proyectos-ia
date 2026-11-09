@@ -17,14 +17,17 @@ ubicacion  dice si el proyecto cambió de lugar desde la última vez que este eq
            ubicación actual en ~/.kit-universal/proyectos.json. Ver estado_proyecto.py.
 retomar    lectura mecánica para abrir una sesión, en solo lectura: ubicación, línea de
            estado, estado vigente, Git, tamaños de los documentos, versión del kit y el
-           entorno del equipo (WSL, Python, Git, gh, PowerShell, ruff). Ver entorno.py.
-carpeta    dice dónde está la carpeta de proyectos del equipo, que el instalador guarda en
+           entorno del equipo (WSL, Python, Git, gh, PowerShell, ruff). Ver entorno.py. Si el
+           proyecto tiene INDICE.md y alguno no coincide con su carpeta, lo dice en unas líneas
+           (`Indices_de_carpeta/indices.py`); si no tiene o están en orden, calla.
+carpeta   dice dónde está la carpeta de proyectos del equipo, que el instalador guarda en
            ~/.kit-universal/carpeta_proyectos.txt (SIN_CONFIGURAR, INEXISTENTE, GUARDADA) y,
            si el proyecto existe, si está dentro (DENTRO o FUERA). `retomar` trae lo mismo.
 preparar-cierre  el comienzo mecánico de un cierre en una sola llamada (RK-120): pone la marca de cierre
            en curso (salvo con --sin-cambios) y muestra `git status -sb` y `git diff --stat`, en solo lectura.
 cierre     verifica el cierre: estado vigente con la fecha de hoy, línea de bitácora de hoy,
-           Git sin cambios y sin commits por subir. Sale con 1 si falta algo. Con --iniciar
+           Git sin cambios y sin commits por subir. Sale con 1 si falta algo. Las diferencias de
+           los índices de carpeta salen como «aviso:» y no lo hacen incompleto. Con --iniciar
            no verifica: pone la marca de cierre en curso (fuera del proyecto, en
            ~/.kit-universal/cierres/); un cierre completo la retira, y si la sesión muere a
            medias, `retomar` la ve y avisa CIERRE_INTERRUMPIDO con lo que falta. Con --consumo,
@@ -66,8 +69,10 @@ from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(1, str(Path(__file__).resolve().parents[1] / "Indices_de_carpeta"))
 
 import cobertura  # noqa: E402
+import indices  # noqa: E402
 import entorno  # noqa: E402
 import escribir_estado  # noqa: E402
 import estado_kit  # noqa: E402
@@ -302,6 +307,9 @@ def main(argumentos: list[str] | None = None) -> int:
                 declarados = declarados_en_la_memoria(raiz)
                 if declarados:
                     lineas += ["", "## Requisitos del proyecto frente al entorno", "", *entorno.cruzar_requisitos(declarados, lineas_entorno)]
+                de_los_indices = indices.lineas_para_sesion(estado_proyecto.raiz_del_proyecto(raiz)[0])
+                if de_los_indices:
+                    lineas += ["", "## Índices de carpeta", "", *de_los_indices]
             elif args.orden == "preparar-cierre":
                 lineas = preparar_cierre(raiz, args.marcas, datetime.now(), args.sin_cambios)
             elif args.iniciar:
@@ -314,6 +322,8 @@ def main(argumentos: list[str] | None = None) -> int:
                 rama = estado_kit.aviso_de_rama(raiz_marca, args.rama_a_proposito or "")
                 lineas += rama
                 completo = completo and not any(l.startswith("falta:") for l in rama)
+                # Los índices de carpeta avisan y no hacen incompleto el cierre (RK-170): la herramienta es nueva.
+                lineas += [f"aviso: {l.strip()}" for l in indices.lineas_para_sesion(raiz_marca)]
                 if completo and estado_proyecto.retirar_marca(raiz_marca, args.marcas):
                     lineas.append("ok: se retiró la marca de cierre en curso")
                 elif not completo and estado_proyecto.anotar_pendientes(
