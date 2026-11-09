@@ -6,10 +6,17 @@ name: Comprobar el kit
 # herramienta y con sus dependencias (Mantenimiento/Herramientas/alcance_del_flujo.py, que también las corre y deja en el
 # resumen de la corrida qué corrió y por qué). Corre todo en una etiqueta de versión, a mano (workflow_dispatch) y en la
 # solicitud de una rama `publicar-*`, la que publica una versión. No usa secretos y solo lee el repositorio.
+#
+# MK-228: la cuota gratuita de un repositorio privado (2000 minutos al mes, y uno de Windows cuenta por dos) se agotó con
+# unas 210 corridas en un mes. Cada trabajo de Windows cuesta al menos un minuto contado doble solo por arrancar, aunque no
+# tenga nada que correr. Por eso un primer trabajo en Linux (que cuenta uno) decide, con `alcance_del_flujo.py plan`, qué
+# trabajos de Windows arrancan, y los que no corresponden no se arrancan. Una solicitud en borrador no corre nada: se abre
+# lista, una por tanda, con el flujo local en verde (AGENTS.md, «Cuándo se sube a GitHub»).
 
 on:
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     tags: ["v*"]
   workflow_dispatch:
@@ -22,8 +29,34 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  alcance:
+    name: Alcance (Linux)
+    runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    outputs:
+      analisis: ${{ steps.plan.outputs.analisis }}
+      hay_pruebas: ${{ steps.plan.outputs.hay_pruebas }}
+      matriz: ${{ steps.plan.outputs.matriz }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Qué trabajos de Windows corresponden
+        id: plan
+        shell: bash
+        env:
+          EVENTO: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          RAMA: ${{ github.head_ref }}
+        run: |
+          opciones=()
+          if [ "$EVENTO" = "pull_request" ]; then opciones+=(--base "$BASE"); fi
+          if [ "$EVENTO" != "pull_request" ] || [[ "$RAMA" == publicar-* ]]; then opciones+=(--todo); fi
+          python3 -I Mantenimiento/Herramientas/alcance_del_flujo.py plan "${opciones[@]}" | tee -a "$GITHUB_OUTPUT"
+
   coherencia:
     name: Coherencia (siempre)
+    needs: alcance
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
@@ -49,6 +82,8 @@ jobs:
 
   analisis:
     name: Análisis estático
+    needs: alcance
+    if: needs.alcance.outputs.analisis == 'si'
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
@@ -57,27 +92,13 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
-      - name: Qué analizar
-        id: alcance
-        shell: bash
-        env:
-          EVENTO: ${{ github.event_name }}
-          BASE: ${{ github.event.pull_request.base.sha }}
-          RAMA: ${{ github.head_ref }}
-        run: |
-          todo=""; base=""
-          if [ "$EVENTO" = "pull_request" ]; then base="$BASE"; fi
-          if [ "$EVENTO" != "pull_request" ] || [[ "$RAMA" == publicar-* ]]; then todo="--todo"; fi
-          echo "corre=$(python -I Mantenimiento/Herramientas/alcance_del_flujo.py analisis --base "$base" $todo --resumen "$GITHUB_STEP_SUMMARY" | tr -d '\r')" >> "$GITHUB_OUTPUT"
       - name: Guardar PSScriptAnalyzer en caché
-        if: steps.alcance.outputs.corre == 'si'
         id: cache
         uses: actions/cache@v4
         with:
           path: ~/Documents/PowerShell/Modules/PSScriptAnalyzer
           key: psscriptanalyzer-1.25.0-${{ runner.os }}
       - name: Analizador estático de PowerShell
-        if: steps.alcance.outputs.corre == 'si'
         shell: pwsh
         run: |
           if ('${{ steps.cache.outputs.cache-hit }}' -ne 'true') { Install-Module PSScriptAnalyzer -RequiredVersion 1.25.0 -Scope CurrentUser -Force -SkipPublisherCheck }
@@ -88,7 +109,6 @@ jobs:
           Write-Host "Scripts analizados: $(@($archivos).Count). Hallazgos: $(@($hallazgos).Count)."
           if (@($hallazgos).Count -gt 0) { exit 1 }
       - name: Analizador estático de Python
-        if: steps.alcance.outputs.corre == 'si'
         shell: bash
         run: |
           python -m pip install --quiet ruff==0.17.4
@@ -96,16 +116,12 @@ jobs:
 
   pruebas:
     name: Pruebas (${{ matrix.nombre }})
+    needs: alcance
+    if: needs.alcance.outputs.hay_pruebas == 'si'
     runs-on: windows-latest
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - { nombre: mudanza, grupo: mudanza, interprete: "" }
-          - { nombre: sesion, grupo: sesion, interprete: "" }
-          - { nombre: demas, grupo: demas, interprete: "" }
-          - { nombre: PowerShell 7, grupo: powershell, interprete: pwsh }
-          - { nombre: Windows PowerShell 5.1, grupo: powershell, interprete: powershell.exe }
+      matrix: ${{ fromJSON(needs.alcance.outputs.matriz) }}
     steps:
       - uses: actions/checkout@v7
         with:

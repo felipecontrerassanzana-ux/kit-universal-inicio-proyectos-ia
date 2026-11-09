@@ -5,7 +5,9 @@ comprobador de coherencia; esta herramienta decide el resto:
 
     python -I Mantenimiento/Herramientas/alcance_del_flujo.py GRUPO [--base SHA | --local] [--todo] [--correr | --explicar] [--resumen ARCHIVO]
 
-GRUPO es `documentos`, `mudanza`, `sesion`, `powershell`, `demas`, `todos` o `analisis`. `documentos` reúne lo que
+GRUPO es `documentos`, `mudanza`, `sesion`, `powershell`, `demas`, `todos`, `analisis` o `plan` (los trabajos de Windows que
+el flujo debe arrancar, como líneas `clave=valor` para `$GITHUB_OUTPUT`: lo corre un trabajo previo en Linux, que cuesta la
+mitad, para no arrancar en Windows los que no tienen nada que correr). `documentos` reúne lo que
 eligen solo los documentos que leen las pruebas y corre dentro del trabajo de coherencia. Sin --correr imprime las carpetas de pruebas
 que corresponden (una por línea; vacío si no toca nada); para `analisis` imprime `si` o `no`. Con --correr las corre
 (Python con unittest; los `probar-*.ps1` en PowerShell 7 y en Windows PowerShell 5.1) y termina en 1 si alguna falla.
@@ -33,6 +35,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import json
 import os
 import re
 import subprocess
@@ -258,6 +261,27 @@ def decidir(grupo: str, cambiados: list[str] | None, todo: bool | str, carpetas:
     return list(elegidas_del_grupo(grupo, cambiados, todo, carpetas)[0])
 
 
+TRABAJOS_DE_PRUEBAS = (  # (nombre del trabajo, grupo, intérprete de PowerShell o "") en el orden en que se muestran
+    ("mudanza", "mudanza", ""),
+    ("sesion", "sesion", ""),
+    ("demas", "demas", ""),
+    ("PowerShell 7", "powershell", "pwsh"),
+    ("Windows PowerShell 5.1", "powershell", "powershell.exe"),
+)
+
+
+def plan_del_flujo(cambiados: list[str] | None, todo: bool | str, carpetas: dict[str, str]) -> dict[str, str]:
+    """Qué trabajos de Windows arranca el flujo. Un trabajo que no corresponde no se arranca: un trabajo vacío igual cuesta
+    un minuto de Windows (que cuenta doble) por su arranque y su preparación, y la cuota gratuita de un repositorio
+    privado se agotó con eso (MK-228). Devuelve `analisis` (`si`/`no`), `hay_pruebas` (`si`/`no`) y `matriz`, el JSON de
+    la matriz de trabajos de pruebas, con solo los que tienen algo que correr."""
+    incluidos = [{"nombre": nombre, "grupo": grupo, "interprete": interprete}
+                 for nombre, grupo, interprete in TRABAJOS_DE_PRUEBAS if decidir(grupo, cambiados, todo, carpetas)]
+    return {"analisis": decidir("analisis", cambiados, todo, carpetas)[0],
+            "hay_pruebas": "si" if incluidos else "no",
+            "matriz": json.dumps({"include": incluidos}, ensure_ascii=False, separators=(",", ":"))}
+
+
 def resumen(grupo: str, cambiados: list[str] | None, todo: bool | str, carpetas: dict[str, str], titulo: str = "") -> str:
     """Markdown con qué corre el grupo y por qué."""
     if grupo == "analisis":
@@ -420,7 +444,7 @@ def declarada(dependiente: str, objetivo: str) -> bool:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("grupo", choices=GRUPOS + ("todos", "analisis"))
+    ap.add_argument("grupo", choices=GRUPOS + ("todos", "analisis", "plan"))
     ap.add_argument("--base", default="", help="commit contra el que se compara (con --local, por omisión origin/main)")
     ap.add_argument("--local", action="store_true", help="comparar el árbol de trabajo, con lo no guardado y lo nuevo")
     ap.add_argument("--todo", action="store_true", help="correr todo el grupo sin mirar qué cambió")
@@ -440,6 +464,10 @@ def main(argv: list[str] | None = None) -> int:
     else:
         cambiados = archivos_cambiados(args.base, raiz) if args.base else None
     carpetas = carpetas_de_pruebas(raiz)
+    if args.grupo == "plan":  # líneas `clave=valor`, listas para `$GITHUB_OUTPUT`
+        plan = plan_del_flujo(cambiados, todo, carpetas)
+        sys.stdout.buffer.write("".join(f"{k}={v}\n" for k, v in plan.items()).encode("utf-8"))
+        return 0
     lineas = decidir(args.grupo, cambiados, todo, carpetas)
     interpretes = tuple(args.interprete or INTERPRETES_DE_POWERSHELL)
     titulo = f"{args.grupo} ({', '.join(interpretes)})" if args.grupo == "powershell" and args.interprete else ""

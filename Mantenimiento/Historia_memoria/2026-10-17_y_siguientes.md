@@ -2,6 +2,12 @@
 
 Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). La entrada más reciente va primero.
 
+## 2026-11-08 · Sesión aq: cuota de GitHub Actions agotada, MK-227 integrada en local y MK-228 (DK-056)
+
+Felipe notó que el flujo fallaba a los 3 s con un mensaje de pago fallido sin tener nada contratado, y comprobó en GitHub que el límite de uso estaba en 0. Se estimó el consumo con `gh`: 210 corridas exitosas en noviembre, unos 1.206 minutos por trabajo, unos 2.400 en Windows contra 2.000 incluidos. Se descartó hacer público el repositorio (expone `Mantenimiento/` y su historial; DK-030). Felipe autorizó integrar la #283 con el resultado local y, tras ver las opciones, A, B y E: filtro por tipo de cambio, una corrida por solicitud y la regla de subir solo cuando sea estrictamente necesario («yo no sabía eso del límite y por eso pasó»). Sigue en el plan gratuito. Queda para decidir con Felipe: pruebas en Linux (DK-053 dijo «si solo usamos Windows, para qué probar en Linux»), el aviso de consumo (necesita `gh auth refresh -h github.com -s user`) y la etiqueta de versión, que repite lo ya probado en la solicitud que publica (RK-156). La #282 ya estaba integrada por contenerla la #283.
+
+Estado que dejó de ser vigente: Hasta esta sesión, el flujo de GitHub se ejecutaba en cada solicitud y cada push sin tope conocido, y la memoria no mencionaba ninguna cuota.
+
 ## 2026-11-08 · Sesión ap: MK-227 y solicitud abierta, flujo de GitHub sin correr por facturación
 
 Este apartado se reemplaza en cada cambio y no pasa de unos 10 KB (DK-052, que reemplazó el tope de 8 KB de DK-046). Lo fechado está en la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md), que no se reescribe.

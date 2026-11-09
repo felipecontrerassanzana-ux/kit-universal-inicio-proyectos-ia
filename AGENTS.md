@@ -37,7 +37,7 @@ Estado: EN_EJECUCION desde 2026-10-12 · decisión: DK-015, delegación del mant
 
 ## Cómo se cambia el kit
 
-- Trabajar en una rama, abrir una solicitud de revisión e integrarla en la rama principal. Agrupar varias correcciones chicas en una sola.
+- Trabajar en una rama, abrir una solicitud de revisión e integrarla en la rama principal. Agrupar varias correcciones chicas en una sola, y subir a GitHub solo cuando sea estrictamente necesario (sección «Cuándo se sube a GitHub»).
 - Subir la versión solo cuando cambia una regla del núcleo. Los cambios de comandos, herramientas o registros no cambian la versión.
 - Publicar una versión al cerrar la unidad o la sesión, no por cada cambio: lo que se hace entre una publicación y la otra va en «Sin publicar» del CHANGELOG y sale junto. Antes de integrar un cambio al núcleo, revisar qué más debe moverse con él (plantillas, comandos, iniciador, manual, módulos, README) y qué brechas conexas se vieron, y proponerlas juntas y numeradas sin esperar a que el responsable las pida; dentro de DK-015 se aplican las que el roadmap, un caso o una decisión sostengan.
 - No escribir commits, números de solicitud de revisión ni estados de rama en la documentación vigente.
@@ -47,8 +47,18 @@ Estado: EN_EJECUCION desde 2026-10-12 · decisión: DK-015, delegación del mant
 - Raíz del kit, lo que una persona o una aplicación busca ahí: `README.md`, `MANUAL_USUARIO.md`, `Instalador del kit.cmd`, `LICENSE`, `CHANGELOG.md`, `AGENTS.md`, `CLAUDE.md`, `00_INICIADOR_PARA_ORQUESTADOR.md` (lo nombran `/kit-iniciar` e `instalar.py`), `ruff.toml`, `.gitattributes` y `.gitignore`. Un archivo nuevo en la raíz va en una carpeta, salvo que cumpla ese criterio; entonces se agrega a esta lista. `comprobar_kit.py` da como problema un archivo de la raíz que no esté aquí (RK-151).
 - Antes de escribir algo que dependa del comportamiento de una aplicación, consultar su documentación oficial vigente y, si se puede, observarlo en una prueba.
 - Toda revisión o verificación que se pueda hacer se hace antes de informar; solo queda pendiente con una justificación válida, que se dice con su efecto (DK-038). Un «no verifiqué» sin razón es un fallo.
-- Probar lo ejecutable antes de darlo por hecho: pruebas automáticas para Python; analizador estático y ejecución en Windows PowerShell 5.1 y PowerShell 7 para scripts de PowerShell. Antes de integrar, ejecutar `python -I Mantenimiento/Herramientas/comprobar_kit.py` (corre también ruff y PSScriptAnalyzer; si falta uno, lo dice y da cómo instalarlo) y las pruebas que protegen lo que cambió, con `python -I Mantenimiento/Herramientas/alcance_del_flujo.py todos --local --correr` (RK-144); GitHub lo ejecuta además, solo en Windows y solo lo que corresponde a lo que cambió, en cada solicitud de revisión (DK-040, DK-053), y no se integra con el flujo en rojo. Decir qué se observó y qué no.
+- Probar lo ejecutable antes de darlo por hecho: pruebas automáticas para Python; analizador estático y ejecución en Windows PowerShell 5.1 y PowerShell 7 para scripts de PowerShell. Antes de integrar, ejecutar `python -I Mantenimiento/Herramientas/comprobar_kit.py` (corre también ruff y PSScriptAnalyzer; si falta uno, lo dice y da cómo instalarlo) y las pruebas que protegen lo que cambió, con `python -I Mantenimiento/Herramientas/alcance_del_flujo.py todos --local --correr` (RK-144); GitHub lo ejecuta además, solo en Windows y solo lo que corresponde a lo que cambió, en cada solicitud de revisión que no esté en borrador (DK-040, DK-053, MK-228), y no se integra con el flujo en rojo, salvo lo dicho en «Cuándo se sube a GitHub». Decir qué se observó y qué no.
 - Después de cambiar un comando en `04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills/`, ejecutar `instalar.py` para actualizar la copia instalada.
+
+## Cuándo se sube a GitHub
+
+El flujo de GitHub gasta una cuota. El repositorio es privado y la cuenta es gratuita: 2.000 minutos de Actions al mes, y un minuto de Windows cuenta por dos. En noviembre de 2026 se agotó con unas 210 corridas, una por cada solicitud y cada push; GitHub bloqueó todas con «recent account payments have failed or your spending limit needs to be increased», que en una cuenta gratuita significa cuota agotada, no un pago (DK-056, MK-228). Por eso:
+
+- Se trabaja, se prueba y se hace commit en la rama local. La puerta principal es el flujo local (`alcance_del_flujo.py todos --local --correr` y `comprobar_kit.py`); GitHub es una confirmación, no el lugar donde se prueba.
+- Se abre una solicitud por tanda, cuando la unidad está terminada y el flujo local en verde; nunca una por cada cambio ni un push a una solicitud abierta salvo para corregir lo que el flujo halló. Una solicitud en borrador no corre el flujo; al marcarla lista corre una vez.
+- Subir una rama sin solicitud no gasta cuota, pero tampoco se hace a cada rato: se sube al cerrar la sesión, como respaldo, y al abrir la solicitud. Esta regla prevalece sobre «subir después de cada commit» de las preferencias generales de Felipe, que no tienen en cuenta la cuota.
+- Antes de abrir una solicitud, mirar lo que queda en GitHub (Settings, Billing and plans, Usage) si el mes ya va avanzado. Con la cuota agotada, el flujo falla a los 3 s y no prueba nada: se integra con el resultado local solo si Felipe lo indica expresamente y se dice así en la solicitud. La rama principal no tiene protección (el plan gratuito no la ofrece en repositorios privados): no es GitHub quien impide integrar, es esta regla.
+- La etiqueta de una versión corre todo otra vez (unos 4 minutos de Windows); se pone solo al publicar, una vez por versión.
 
 ## Registro en la misma pasada
 

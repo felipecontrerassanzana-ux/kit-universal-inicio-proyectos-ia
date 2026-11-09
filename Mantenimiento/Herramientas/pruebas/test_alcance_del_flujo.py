@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -280,6 +282,48 @@ class PruebasLoQueCambioEnElEquipo(unittest.TestCase):
     def test_sin_base_conocida_no_sabe_que_cambio(self) -> None:
         with mock.patch.object(af, "_git", return_value=None):
             self.assertIsNone(af.archivos_cambiados_en_el_equipo("origin/main", Path(".")))
+
+
+class PruebasElPlanDelFlujo(unittest.TestCase):
+    """MK-228: un trabajo de Windows que no tiene nada que correr no se arranca, porque cuesta un minuto doble."""
+
+    @staticmethod
+    def plan(cambiados, todo=False) -> dict[str, str]:
+        return af.plan_del_flujo(cambiados, todo, CARPETAS)
+
+    @staticmethod
+    def nombres(plan) -> list[str]:
+        return [t["nombre"] for t in json.loads(plan["matriz"])["include"]]
+
+    def test_solo_documentos_no_arranca_ningun_trabajo_de_pruebas_ni_el_analisis(self) -> None:
+        plan = self.plan(["README.md", "Mantenimiento/ROADMAP_KIT.md"])
+        self.assertEqual((plan["hay_pruebas"], plan["analisis"]), ("no", "no"))
+        self.assertEqual(json.loads(plan["matriz"]), {"include": []})
+
+    def test_un_cambio_de_una_herramienta_arranca_solo_el_trabajo_de_su_grupo(self) -> None:
+        plan = self.plan(["04_Recursos_Reutilizables/Codigo/Generador_PDF/generar.py"])
+        self.assertEqual((plan["hay_pruebas"], plan["analisis"]), ("si", "si"))
+        self.assertEqual(self.nombres(plan), ["demas"])
+
+    def test_el_powershell_arranca_los_dos_interpretes(self) -> None:
+        plan = self.plan(["04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/motor.ps1"])
+        self.assertEqual([n for n in self.nombres(plan) if "PowerShell" in n], ["PowerShell 7", "Windows PowerShell 5.1"])
+
+    def test_con_todo_o_sin_saber_que_cambio_arranca_todo(self) -> None:
+        todos = [n for n, _, _ in af.TRABAJOS_DE_PRUEBAS]
+        for plan in (self.plan(["README.md"], todo=True), self.plan(None)):
+            self.assertEqual((self.nombres(plan), plan["analisis"]), (todos, "si"))
+
+    def test_cada_trabajo_de_la_matriz_trae_lo_que_el_flujo_necesita(self) -> None:
+        for trabajo in json.loads(self.plan(None)["matriz"])["include"]:
+            self.assertEqual(set(trabajo), {"nombre", "grupo", "interprete"})
+            self.assertIn(trabajo["grupo"], af.GRUPOS)
+
+    def test_la_salida_son_lineas_clave_valor_para_github_output(self) -> None:
+        salida = subprocess.run([sys.executable, "-I", str(Path(af.__file__)), "plan", "--todo"], capture_output=True, check=True)
+        lineas = salida.stdout.decode("utf-8").splitlines()
+        self.assertEqual([l.split("=", 1)[0] for l in lineas], ["analisis", "hay_pruebas", "matriz"])
+        self.assertEqual(json.loads(lineas[2].split("=", 1)[1])["include"][0]["nombre"], "mudanza")
 
 
 if __name__ == "__main__":
