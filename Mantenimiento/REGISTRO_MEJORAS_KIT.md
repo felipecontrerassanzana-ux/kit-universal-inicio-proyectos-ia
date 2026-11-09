@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-230 — El flujo local corre solo lo que el cambio puede romper: base en la última corrida verde y regla de «cambió el flujo» acotada (RK-157) · 2026-11-08 · RK-157
 - MK-229 — verificar_citas.py, rama principal detectada en pruebas_por_alcance.py y primera revisión como lector de las puertas de entrada (RK-154, RK-147, RK-33) · 2026-11-08 · RK-154
 - MK-228 — Cuota de GitHub Actions agotada: se sube a GitHub solo cuando es necesario (DK-056) y el flujo no arranca lo que no corresponde · 2026-11-08 · RK-143
 - MK-227 — C-55 y las mejoras de la prueba de pruebas.json (RK-146), lista de la raíz (RK-151), estructura pendiente de acuerdo (RK-150) y método de investigación con muchas fuentes (RK-140) · 2026-11-08 · RK-146

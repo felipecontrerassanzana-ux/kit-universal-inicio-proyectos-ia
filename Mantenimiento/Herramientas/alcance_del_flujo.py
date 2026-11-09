@@ -12,7 +12,10 @@ eligen solo los documentos que leen las pruebas y corre dentro del trabajo de co
 que corresponden (una por línea; vacío si no toca nada); para `analisis` imprime `si` o `no`. Con --correr las corre
 (Python con unittest; los `probar-*.ps1` en PowerShell 7 y en Windows PowerShell 5.1) y termina en 1 si alguna falla.
 --explicar imprime qué corre y por qué; --resumen lo agrega a ARCHIVO, en Markdown (en GitHub, `$GITHUB_STEP_SUMMARY`). --local compara el
-árbol de trabajo, con lo no guardado y lo nuevo, contra `origin/main` (o contra --base); es lo que se usa antes de integrar.
+árbol de trabajo, con lo no guardado y lo nuevo, contra la última corrida local de `todos --correr` que salió en verde (por contenido,
+marca en la carpeta de Git; RK-157); sin marca, o con --base, contra `origin/main` o esa base. `--base HEAD` da por probado lo
+comprometido y, si pasa, deja la marca (así se siembra la primera). Dice en la salida de error contra qué
+comparó. Antes de abrir la solicitud, `--local --base origin/main` muestra lo que correrá GitHub.
 
 Cómo se elige, por herramienta (una carpeta con `pruebas/` que tiene `test_*.py` o `probar-*.ps1`):
 
@@ -23,7 +26,7 @@ Cómo se elige, por herramienta (una carpeta con `pruebas/` que tiene `test_*.py
   prueba de las guías del instalador); lo demás que importa de los documentos (enlaces, versiones) lo vigila el
   comprobador de coherencia, que corre siempre. SIN_PRUEBAS son archivos sin pruebas propias (solo el análisis).
 - Todo corre con --todo (una etiqueta de versión, una corrida manual o la rama `publicar-*` que publica una versión), si
-  cambia el propio flujo, si cambia un archivo que no pertenece a ninguna herramienta conocida, o si Git no puede dar la
+  cambian los flujos de GitHub o la configuración de Git (CAMBIAN_EL_FLUJO), si cambia un archivo que no pertenece a ninguna herramienta conocida, o si Git no puede dar la
   diferencia: ante la duda no se omite nada.
 
 DEPENDENCIAS se declara a mano, pero no puede envejecer en silencio: `referencias_entre_herramientas` encuentra en el
@@ -102,8 +105,10 @@ REFERENCIAS_SIN_DEPENDENCIA: dict[str, str] = {
     "Mantenimiento/Herramientas/pruebas/test_comprobar_kit.py": "arma la carpeta de los comandos en un árbol temporal",
 }
 
-CAMBIAN_EL_FLUJO = (".github/", "Mantenimiento/Herramientas/alcance_del_flujo.py", "Mantenimiento/Herramientas/comprobar_kit.py",
-                    ".gitattributes", ".gitignore")
+# Lo que no se puede razonar por archivo, porque afecta a todo o solo se prueba corriéndolo en GitHub: los flujos y la
+# configuración de Git (fin de línea e ignorados). Los documentos de `.github/` (CONTRIBUTING, plantillas) son documentos;
+# `alcance_del_flujo.py` y `comprobar_kit.py` son código de una herramienta y corren su suite y la de sus dependientes (RK-157).
+CAMBIAN_EL_FLUJO = (".github/workflows/", ".gitattributes", ".gitignore")
 EXTENSIONES_DE_DOCUMENTO = (".md", ".png", ".svg", ".txt")
 EXTENSIONES_DE_CODIGO = (".py", ".ps1", ".psm1", ".psd1", ".xaml", ".toml", ".yml", ".yaml")
 GRUPOS = ("documentos", "mudanza", "sesion", "powershell", "demas")
@@ -330,6 +335,55 @@ def archivos_cambiados_en_el_equipo(base: str, raiz: Path) -> list[str] | None:
     return sorted(set(seguidos) | set(nuevos))
 
 
+MARCA_VERDE = "kit-flujo-local-verde"
+_HEX40 = re.compile(r"[0-9a-f]{40}")
+
+
+def _dir_git(raiz: Path) -> Path | None:
+    salida = _git(raiz, "rev-parse", "--absolute-git-dir")
+    return Path(salida[0]) if salida else None
+
+
+def foto_del_arbol(raiz: Path) -> str | None:
+    """Un árbol de Git con el contenido de ahora (comprometido, no guardado y nuevo, sin lo ignorado), hecho con un índice
+    temporal para no tocar el del repositorio. Se compara por contenido, no por commit: comprometer lo ya probado no lo
+    vuelve a marcar como cambiado."""
+    carpeta = _dir_git(raiz)
+    if carpeta is None:
+        return None
+    indice = carpeta / "kit-indice-temporal"
+    entorno = {**os.environ, "GIT_INDEX_FILE": str(indice)}
+    try:
+        salida = b""
+        for orden in (("read-tree", "HEAD"), ("add", "-A"), ("write-tree",)):
+            salida = subprocess.run(["git", "-C", str(raiz), *orden], capture_output=True, check=True, timeout=120,
+                                    env=entorno).stdout
+    except (OSError, subprocess.SubprocessError):
+        return None
+    finally:
+        indice.unlink(missing_ok=True)
+    foto = salida.decode("utf-8", "replace").strip()
+    return foto if _HEX40.fullmatch(foto) else None
+
+
+def guardar_marca_verde(raiz: Path, foto: str) -> None:
+    carpeta = _dir_git(raiz)
+    if carpeta is not None:
+        (carpeta / MARCA_VERDE).write_bytes((foto + "\n").encode("ascii"))
+
+
+def archivos_desde_la_ultima_corrida_verde(raiz: Path, ahora: str) -> list[str] | None:
+    """Lo que cambió, por contenido, desde la última corrida local que salió en verde; None si no hay marca válida."""
+    carpeta = _dir_git(raiz)
+    marca = carpeta / MARCA_VERDE if carpeta is not None else None
+    if marca is None or not marca.is_file():
+        return None
+    antes = marca.read_bytes().decode("ascii", "replace").strip()
+    if not _HEX40.fullmatch(antes) or _git(raiz, "cat-file", "-e", antes + "^{tree}") is None:
+        return None
+    return _git(raiz, "-c", "core.quotepath=false", "diff-tree", "-r", "--name-only", antes, ahora)
+
+
 # --- Correr ----------------------------------------------------------------------------------------------------------
 
 def _en_github() -> bool:
@@ -457,10 +511,22 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     raiz = Path(args.raiz)
     todo: bool | str = "--todo: etiqueta de versión, corrida manual o rama que publica" if args.todo else False
+    foto: str | None = None
     if args.todo:
         cambiados = None
     elif args.local:
-        cambiados = archivos_cambiados_en_el_equipo(args.base or "origin/main", raiz)
+        # Sin --base se compara con la última corrida local en verde: lo ya probado no se repite aunque la rama lleve
+        # cambios sin integrar (RK-157). Con --base, o sin marca, contra esa base u `origin/main`.
+        # `--base HEAD` da por probado lo comprometido: corre solo lo no comprometido y, si pasa, deja la marca.
+        foto = foto_del_arbol(raiz) if args.base in ("", "HEAD") else None
+        cambiados = archivos_desde_la_ultima_corrida_verde(raiz, foto) if foto and not args.base else None
+        base_usada = "la última corrida local en verde"
+        if cambiados is None:
+            base_usada = args.base or "origin/main"
+            cambiados = archivos_cambiados_en_el_equipo(base_usada, raiz)
+        cuantos = "no se pudo saber" if cambiados is None else f"{len(cambiados)} archivos distintos"
+        sys.stderr.buffer.write(f"Base de la comparación: {base_usada} ({cuantos}).\n".encode("utf-8"))
+        sys.stderr.flush()
     else:
         cambiados = archivos_cambiados(args.base, raiz) if args.base else None
     carpetas = carpetas_de_pruebas(raiz)
@@ -500,6 +566,8 @@ def main(argv: list[str] | None = None) -> int:
         agregar_al_resumen("| Prueba | Resultado | Segundos |\n|---|---|---:|\n"
                            + "".join(f"| `{n}` | {'pasó' if p else '**falló**'} | {s:.1f} |\n" for n, p, s in resultados)
                            + f"\n{cierre}\n")
+        if bien and foto and args.grupo == "todos":
+            guardar_marca_verde(raiz, foto)
         return 0 if bien else 1
     # Se escribe en binario con "\n": en Windows, tanto print() como sys.stdout.write() terminan la línea en "\r\n", y el "\r"
     # se pegaría al nombre de la carpeta cuando bash lo lee.

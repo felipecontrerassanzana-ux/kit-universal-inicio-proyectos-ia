@@ -4,6 +4,7 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-157 | Aplicada en MK-230, con más alcance que el propuesto: base en la última corrida local en verde, la base dicha por la salida de error y «cambió el flujo» acotada a los flujos y la configuración de Git. |
 | RK-154 | Hecho en MK-229: `Codigo/Verificacion_de_citas/verificar_citas.py`, con 19 pruebas y README; verifica sin red que las frases entre comillas de cada cita aparezcan en el archivo de su fuente. Falta usarla en una investigación real (la segunda de RK-140) |
 | RK-147 | Hecho en MK-229: `pruebas_por_alcance.py --local` sin `--base` usa `origin/HEAD` y, si falta, `origin/main` u `origin/master`, y dice por stderr cuál usó; tres pruebas nuevas que fallaban con el código anterior |
 | RK-150 | Regla aplicada en MK-227 (estructura pendiente con marca y nueva propuesta con mapa de rutas, en el componente 03, el iniciador y `kit-iniciar`); lo que pedía por código, el mínimo fijo al iniciar, sigue en RK-77. |

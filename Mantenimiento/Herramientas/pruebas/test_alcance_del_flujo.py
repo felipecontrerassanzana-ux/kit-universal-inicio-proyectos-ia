@@ -124,10 +124,16 @@ class PruebasLoQueCorreSegunLoQueCambio(unittest.TestCase):
         self.assertEqual(todas(["03_Modulos_Especializados/datos.json"]), sorted(CARPETAS))
 
     def test_cambiar_el_flujo_o_la_configuracion_del_repositorio_corre_todo(self) -> None:
-        for archivo in (".github/workflows/comprobar.yml", "Mantenimiento/Herramientas/alcance_del_flujo.py",
-                        "Mantenimiento/Herramientas/comprobar_kit.py", ".gitattributes", ".gitignore"):
+        for archivo in (".github/workflows/comprobar.yml", ".gitattributes", ".gitignore"):
             self.assertEqual(todas([archivo]), sorted(CARPETAS), archivo)
             self.assertEqual(grupo("analisis", [archivo]), ["si"], archivo)
+
+    def test_los_documentos_de_github_y_el_codigo_del_flujo_corren_solo_lo_suyo(self) -> None:
+        """RK-157: el CONTRIBUTING es un documento; el selector y el comprobador son código de `Mantenimiento/Herramientas`."""
+        self.assertEqual(todas([".github/CONTRIBUTING.md"]), [INS])  # solo probar-guias.ps1, que lee todo .md
+        for archivo in ("Mantenimiento/Herramientas/alcance_del_flujo.py", "Mantenimiento/Herramientas/comprobar_kit.py"):
+            self.assertEqual(todas([archivo]), [MAN], archivo)
+            self.assertEqual(grupo("analisis", [archivo]), ["si"], archivo)  # el análisis estático sigue corriendo
 
     def test_todo_corre_todo(self) -> None:
         self.assertEqual(todas(["README.md"], todo=True), sorted(CARPETAS))
@@ -282,6 +288,59 @@ class PruebasLoQueCambioEnElEquipo(unittest.TestCase):
     def test_sin_base_conocida_no_sabe_que_cambio(self) -> None:
         with mock.patch.object(af, "_git", return_value=None):
             self.assertIsNone(af.archivos_cambiados_en_el_equipo("origin/main", Path(".")))
+
+
+class PruebasLaUltimaCorridaVerde(unittest.TestCase):
+    """RK-157: una rama que lleva un cambio del flujo sin integrar no hace correr todo en cada unidad."""
+
+    def _git(self, raiz: Path, *args: str) -> str:
+        r = subprocess.run(["git", "-C", str(raiz), "-c", "user.name=t", "-c", "user.email=t@t", *args],
+                           capture_output=True, check=True)
+        return r.stdout.decode("utf-8").strip()
+
+    def _repo(self, tmp: str) -> Path:
+        raiz = Path(tmp)
+        self._git(raiz, "init", "-q")
+        (raiz / ".github").mkdir()
+        (raiz / ".github" / "flujo.yml").write_text("a\n", encoding="utf-8")
+        (raiz / "a.py").write_text("a\n", encoding="utf-8")
+        self._git(raiz, "add", "-A")
+        self._git(raiz, "commit", "-qm", "base")
+        return raiz
+
+    def test_sin_marca_no_sabe_y_compara_con_la_base(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = self._repo(tmp)
+            self.assertIsNone(af.archivos_desde_la_ultima_corrida_verde(raiz, af.foto_del_arbol(raiz)))
+
+    def test_solo_lo_cambiado_despues_de_la_marca_aunque_se_comprometa(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = self._repo(tmp)
+            (raiz / ".github" / "flujo.yml").write_text("cambio del flujo\n", encoding="utf-8")  # antes de la marca
+            af.guardar_marca_verde(raiz, af.foto_del_arbol(raiz))
+            (raiz / "b.md").write_text("nuevo\n", encoding="utf-8")
+            self._git(raiz, "add", "-A")
+            self._git(raiz, "commit", "-qm", "unidad")  # comprometer no cambia el contenido ya visto
+            (raiz / "a.py").write_text("b\n", encoding="utf-8")
+            self.assertEqual(af.archivos_desde_la_ultima_corrida_verde(raiz, af.foto_del_arbol(raiz)), ["a.py", "b.md"])
+            self.assertEqual(af.archivos_cambiados_en_el_equipo("HEAD~1", raiz), [".github/flujo.yml", "a.py", "b.md"])
+
+    def test_la_foto_no_toca_el_indice_ni_deja_restos(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = self._repo(tmp)
+            (raiz / "x.py").write_text("x\n", encoding="utf-8")
+            antes = self._git(raiz, "status", "--porcelain")
+            self.assertIsNotNone(af.foto_del_arbol(raiz))
+            self.assertEqual(self._git(raiz, "status", "--porcelain"), antes)
+            self.assertFalse((raiz / ".git" / "kit-indice-temporal").exists())
+
+    def test_una_marca_invalida_se_ignora(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = self._repo(tmp)
+            (raiz / ".git" / af.MARCA_VERDE).write_text("no es un sha\n", encoding="utf-8")
+            self.assertIsNone(af.archivos_desde_la_ultima_corrida_verde(raiz, af.foto_del_arbol(raiz)))
+            (raiz / ".git" / af.MARCA_VERDE).write_text("0" * 40 + "\n", encoding="utf-8")
+            self.assertIsNone(af.archivos_desde_la_ultima_corrida_verde(raiz, af.foto_del_arbol(raiz)))
 
 
 class PruebasElPlanDelFlujo(unittest.TestCase):
