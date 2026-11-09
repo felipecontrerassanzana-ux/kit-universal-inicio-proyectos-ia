@@ -23,6 +23,8 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-20 | 2026-10-27 | Kit Universal, este repositorio | `/kit-redactar` | Verificación del manual: VS Code faltaba y dos documentos desfasados sobre los comandos |
 | C-21 | 2026-11-02 | Kit Universal, este repositorio | `/kit-retomar` con propuestas numeradas | Felipe respondió por número a las siete propuestas en un solo mensaje |
 | C-22 | 2026-11-02 | Phoenix_Subtitle_Workflow | `/kit-adoptar` con la 3.10.0, con medición | Adopción escrita con +86,2k tokens de contexto; RK-56 cerrada; el commit y la comprobación de la carga quedan de Felipe |
+| C-57 | 2026-11-09 | Web Tu Punto de Inicio, proyecto real | `/kit-retomar` y trabajo de la sesión (cuadro de garantías por tienda, tabla para reordenar dos carpetas), leído por el mantenimiento en el registro de la sesión | Retoma correcta; la sesión encontró sola `indices.py` (MK-243) y descartó su script propio, admitiendo que había escrito que el kit no lo traía sin abrir sus herramientas (tercer dato de RK-168). Felipe rechazó dejar enlaces rotos en los históricos al reordenar: origina RK-171 y RK-172. Un mensaje mixto con «hazlo» costó una ronda (RK-27). Leyó políticas con tres agentes sin verificar las citas, aunque el kit trae `verificar_citas.py` |
+| C-56 | 2026-11-09 | Web Tu Punto de Inicio, proyecto real | `/kit-adoptar` de la 3.22.0 en la sesión de Felipe, leído por el mantenimiento en el registro de la sesión | Adoptada (D-069) con el kit en `main`, sin repetir el `RAMA_DISTINTA` de RK-166. La propuesta fundó la no adopción de una regla en un hecho inferido de nombres de archivo; la sesión lo corrigió leyendo cuando Felipe lo pidió, antes de escribir (primer dato de RK-168) |
 | C-55 | 2026-11-08 | ia-local-piloto, proyecto real (proyecto de PowerShell, rama principal `master`) | `pruebas_por_alcance.py` del kit sobre un `pruebas.json` armado por una sesión de Sonnet y otro por una de Opus, con prueba de rotura de 20 casos, en la sesión de Felipe y un clon, leído por el mantenimiento en los registros | Sonnet creó `pruebas.json` (20 grupos); la selección acertó en los casos de documentación, de módulo y de archivo desconocido, y un cambio chico corrió 5 de 5 en 72,6 s (la suite completa, unos 170 s). Opus armó otro: 14 de 20 grupos iguales. En la prueba de rotura, 19 de 20 casos fallaron con código 1; el de `analisis-estatico` con su configuración rota pasó 4 de 4 (límite de la suite del piloto). `--guardia` dijo «coincide» sin examinar nada, porque el proyecto no tiene Python, y hizo falta `--base origin/master` (RK-147). n=1, costo sin medir |
 | C-54 | 2026-11-07 | Prueba de investigación sin proyecto (red UniFi para un gimnasio-club de Temuco), fuera del repositorio | Investigación de 5 subtemas con Sonnet, A sin `/deep-research` y B con él, medida con `consumo_por_proyecto.py` y un verificador de citas por código (RK-140) | Ninguna fue «en línea puro»: A lanzó 6 subagentes por su cuenta (1,1 M de entrada, 18 de 19 citas verificadas, un subtema vacío por el 403 de `help.ui.com`) y B, con 6 subagentes, costó 3,8 veces más (4,2 M, 81 de 122 verificadas, 35 sin poder leer) y cubrió los cinco subtemas. Los subagentes no hicieron falta; sirvieron el formato fijo de cita, el verificador por código y descargar la fuente a un archivo (n=1) |
 | C-53 | 2026-11-07 | ia-local-piloto, proyecto real | `/kit-adoptar` de la 3.19.0 a la 3.21.0 en la sesión de Felipe, caso (c), con Opus, revisada por el mantenimiento en el registro de la sesión | Adoptada (D-073) en la solicitud abierta de la 3.19.0. La propuesta tenía un error de hecho sobre `pruebas_por_alcance.py` (sin `pruebas.json` «corre todo»; sale con 2), que el mantenimiento halló contrastándola con el código, corrigió en el kit (MK-219) y la sesión reparó antes de escribir; además halló sola que la herramienta supone `origin/main` (RK-147) |
@@ -552,6 +554,37 @@ Observado:
 - La tabla de cobertura marca como NO_COMPROBADO que una IA aplique la regla ante una restricción que dice «instalar», y es exacto: nadie la vio funcionar. La memoria pesa 5,1 KB, no quedó «3.18.0» en documentos vigentes, los enlaces a D-068, al registro y a E46 apuntan a encabezados que existen, y el árbol quedó limpio. Dejó declarado qué no adoptó (el control 18 de AGENTS y el aviso de conversación larga).
 
 Evaluación del mantenimiento, 2026-11-05: sin fallos del kit. Es la primera adopción de la 3.19.0 y la regla llegó entera. Falta ver la regla en uso: la primera instalación real, probablemente Poppler o PyMuPDF para mirar el PDF del borrador B, debería quedar en el registro con su versión y cómo se quita.
+
+## C-57 · Web Tu Punto de Inicio · retoma, garantías por tienda y tabla para reordenar con enlaces sin romper
+
+Contexto: 2026-11-09, de noche, la conversación del proyecto posterior a la sesión ba del mantenimiento. Felipe hizo `/kit-retomar` (Sonnet) y trabajó en el proyecto. El mantenimiento la leyó en la sesión bb, en el registro de Claude Code: solo los mensajes y los textos de la IA, sin abrir las salidas de las herramientas. No ejecutó nada en el proyecto.
+
+Observado:
+
+- **Retoma.** Lectura entera, Git limpio, doce propuestas numeradas con lo que espera a otras personas aparte. Sin fallos.
+- **Mensaje mixto.** Felipe respondió «1 … ¿? 2 hazlo 3 … 5 hay que ya hacerlo»; la sesión respondió la pregunta, listó lo que haría y pidió un «sí» antes de empezar, citando la regla de mensajes mixtos. Felipe repitió «hazlo». Primer dato de RK-27 sobre esa regla.
+- **Investigación sin verificar.** Leyó las políticas de garantía de seis tiendas con tres agentes de lectura web (dos sitios respondieron 403) y dijo que sus citas no estaban cotejadas con los originales. No usó el método de RK-140 ni `verificar_citas.py` (RK-154), que el kit trae para eso. Dejó el cuadro en el borrador del proyecto, en dos borradores del preinforme (D-075) y en un commit.
+- **El kit encontrado por la sesión.** Al preguntarle Felipe si el kit tenía un editor mecánico de enlaces rotos, abrió las herramientas del kit y encontró `indices.py` (MK-243, integrada esa misma tarde). Dijo: «Allí anoté que el kit no traía un generador de índices, y me equivoqué: lo busqué por nombre sin abrir sus herramientas». Retiró su pendiente de escribir un script propio. Tercer dato de RK-168.
+- **Reordenar sin dejar enlaces rotos.** La sesión propuso una tabla para segmentar `01-investigacion` (26 archivos sueltos) y `06-gobierno` por tema, y aceptar que los registros históricos quedaran con enlaces rotos, porque la regla dice no reescribirlos. Felipe: la documentación crecerá y se reordenará muchas veces; dejarlos rotos «es pereza». La sesión distinguió el contenido del registro del puntero de navegación y propuso una tabla de movimientos versionada, una reparación mecánica que se puede repetir y cero enlaces rotos como condición para cerrar. `enlaces_relativos.py` del kit no cubre ese uso: sirve para mudar carpetas enteras y no repara citas por nombre suelto.
+- **Umbral.** La sesión propuso segmentar al pasar de unos 15 archivos sueltos; `indices.py mapa` sugiere desde 40 entradas.
+- **Cierre.** La sesión quedó en unos 200k tokens y propuso `/kit-cierre`; al leerla no había respuesta.
+
+Evaluación del mantenimiento: la herramienta de índices ya reemplazó trabajo hecho a mano en su primer día. Falta la segunda pieza, mover archivos con los enlaces al día, y una regla del núcleo que hoy empuja a dejar enlaces rotos. Límites: no se abrieron las salidas de las herramientas de la sesión, así que lo dicho de sus lecturas es lo que la sesión declaró.
+
+Cambios en el kit: ninguno todavía. Pendientes: RK-171 (mover archivos dentro de un proyecto con reparación de enlaces), RK-172 (precisar que la regla de no reescribir los históricos protege su contenido y no sus enlaces), RK-168 (sube a alta), RK-27 (mensaje mixto) y el umbral de RK-170.
+
+## C-56 · Web Tu Punto de Inicio · adopción real de la 3.22.0
+
+Contexto: 2026-11-09, sesión ay del mantenimiento. Felipe adoptó la 3.22.0 en el proyecto (D-069); el mantenimiento leyó las propuestas, la adopción y la retoma posterior en los registros de las sesiones.
+
+Observado:
+
+- **Sin `RAMA_DISTINTA`.** El kit estaba en `main` y la adopción no se detuvo; RK-166 quedó resuelta por MK-239 y MK-240.
+- **Una conclusión sobre un hecho inferido.** Para dejar «no adoptada» la regla «Pruebas ligadas al código», la propuesta afirmó que las pruebas de la maqueta eran «una por versión»; lo infirió de los nombres de archivo y de un `Grep` de 8 líneas, sin abrir `REVISION_MAQUETA.md`. Había siete pruebas para una maqueta en la v0.18. Cuando Felipe pidió confirmar leyendo, la sesión lo halló y lo corrigió antes de escribir.
+
+Evaluación del mantenimiento: el control de rama funciona; el fallo es de método, no de estructura. Origina RK-168. n=1 en ese momento; los datos siguientes están en el roadmap y en C-57.
+
+Cambios en el kit: ninguno. Pendiente: RK-168.
 
 ## C-55 · ia-local-piloto · `pruebas.json` de dos modelos y prueba de rotura de `pruebas_por_alcance.py` (RK-146)
 
