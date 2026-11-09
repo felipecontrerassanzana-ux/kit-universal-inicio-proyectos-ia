@@ -314,6 +314,7 @@ def main(argumentos: list[str] | None = None) -> int:
                 elif not completo and estado_proyecto.anotar_pendientes(
                         raiz_marca, args.marcas, datetime.now(), [l[len("falta: "):] for l in lineas if l.startswith("falta: ")]):
                     lineas.append("La marca queda con estos pendientes: la próxima retoma dirá CIERRE_PENDIENTE, no interrumpido.")
+                lineas += estado_kit.aviso_de_rama(raiz_marca)
                 if completo and args.consumo:
                     lineas += consumo_de_la_sesion(raiz)
         except (ErrorDeUso, estado_proyecto.ErrorDeUso) as error:

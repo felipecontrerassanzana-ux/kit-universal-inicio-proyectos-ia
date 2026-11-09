@@ -4,6 +4,7 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-166 | Hecho en MK-239 como aviso y no como falta, porque una rama sin integrar puede ser a propósito; falta verlo en un cierre real. |
 | RK-163 | Aplicada en MK-235: informe de `/kit-retomar` acotado a lo que pide una acción o decisión; falta observarlo en una retoma real. |
 | RK-160 | Hecho en MK-234: en el equipo el YAML corre solo la prueba que lo contrasta con la herramienta y `.gitattributes` nada (los dos hacen correr todo en GitHub); `.gitignore` no corre pruebas; una sola base local y `--base` sin marca. El diagnóstico de la fila («sin `--base HEAD` no se siembra la marca») resultó equivocado: la repetición venía de `--base HEAD`. |
 | RK-159 | Hecho en MK-233: bloque «Entorno disponible» en `sesion.py retomar` (`entorno.py`) y regla en `AGENTS.md` y `kit-retomar`. La segunda parte, que cada proyecto declare lo que necesita, pasó a RK-162. |

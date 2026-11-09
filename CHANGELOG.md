@@ -10,6 +10,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Agregado
 
+- `sesion.py cierre` avisa cuando el kit queda fuera de su rama principal (MK-239, RK-166); la línea `requiere:` ignora un paréntesis explicativo ([MK-239](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `sesion.py retomar` cruza la línea `requiere:` de la memoria del proyecto con el entorno detectado y avisa de lo que falta (RK-162, MK-238) ([MK-238](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ### Corregido

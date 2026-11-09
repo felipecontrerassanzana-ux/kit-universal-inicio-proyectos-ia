@@ -134,6 +134,10 @@ class PruebasRequisitos(unittest.TestCase):
             self.assertEqual(en.requisitos_declarados(texto), ["wsl", "gh-sesion", "powershell-5.1"])
         self.assertEqual(en.requisitos_declarados("sin la línea\nrequerimos: wsl"), [])
 
+    def test_un_parentesis_explicativo_no_es_un_requisito(self) -> None:
+        texto = "- requiere: wsl, ruff (RK-162: `sesion.py retomar` cruza esta línea con el entorno)."
+        self.assertEqual(en.requisitos_declarados(texto), ["wsl", "ruff"])
+
     def test_avisa_de_lo_que_falta_y_de_lo_desconocido(self) -> None:
         lineas = en.cruzar_requisitos(["wsl", "gh-sesion", "psscriptanalyzer", "ruff", "docker"], ENTORNO)
         self.assertTrue(lineas[0].startswith("REQUISITOS: FALTAN"))

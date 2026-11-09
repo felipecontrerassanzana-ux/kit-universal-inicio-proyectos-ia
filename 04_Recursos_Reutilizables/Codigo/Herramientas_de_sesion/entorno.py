@@ -179,7 +179,8 @@ def requisitos_declarados(texto: str) -> list[str]:
     m = LINEA_REQUIERE.search(texto)
     if not m:
         return []
-    return [r.strip(" `.").lower() for r in re.split(r"[,;]", m.group(1)) if r.strip(" `.")]
+    sin_notas = re.sub(r"\([^)]*\)", "", m.group(1))  # un paréntesis explicativo no es un requisito
+    return [r.strip(" `.").lower() for r in re.split(r"[,;]", sin_notas) if r.strip(" `.")]
 
 
 def _linea(lineas: list[str], clave: str) -> str | None:

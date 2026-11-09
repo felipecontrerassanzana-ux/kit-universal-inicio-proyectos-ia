@@ -120,6 +120,27 @@ class PruebasInforme(unittest.TestCase):
         git(self.kit, "checkout", "-q", "-b", "trabajo")
         self.assertIn("KIT_GITHUB: RAMA_DISTINTA", self.texto())
 
+    def test_aviso_de_rama_en_el_cierre_del_kit(self) -> None:
+        (self.kit / "Mantenimiento").mkdir()
+        (self.kit / "Mantenimiento" / "MEMORIA_PERSISTENTE_KIT.md").write_text("# Memoria\n", encoding="utf-8")
+        git(self.kit, "add", "-A")
+        git(self.kit, "commit", "-q", "-m", "memoria")
+        self.assertEqual(ek.aviso_de_rama(self.kit), [])
+        git(self.kit, "checkout", "-q", "-b", "trabajo")
+        (self.kit / "x.txt").write_text("x", encoding="utf-8")
+        git(self.kit, "add", "-A")
+        git(self.kit, "commit", "-q", "-m", "x")
+        aviso = ek.aviso_de_rama(self.kit)
+        self.assertEqual(len(aviso), 1)
+        self.assertTrue(aviso[0].startswith("aviso: el kit queda en la rama `trabajo`, con 1 commits sin integrar en `main`"))
+        self.assertIn("RAMA_DISTINTA", aviso[0])
+        git(self.kit, "checkout", "-q", "main")
+        self.assertEqual(ek.aviso_de_rama(self.kit), [])
+
+    def test_aviso_de_rama_no_dice_nada_fuera_del_kit(self) -> None:
+        git(self.kit, "checkout", "-q", "-b", "trabajo")
+        self.assertEqual(ek.aviso_de_rama(self.kit), [])
+
     def test_sin_git(self) -> None:
         copia = self.base / "copia"
         copia.mkdir()

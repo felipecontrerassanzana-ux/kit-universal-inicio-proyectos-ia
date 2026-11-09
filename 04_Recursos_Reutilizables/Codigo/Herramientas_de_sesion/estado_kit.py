@@ -136,6 +136,24 @@ def informe(kit: Path = KIT, segundos: int = SEGUNDOS, inicio: Path | None = Non
     return lineas
 
 
+def aviso_de_rama(raiz: Path) -> list[str]:
+    """Al cerrar una sesión del mantenimiento del kit: una línea `aviso:` si el kit queda fuera de su rama principal (RK-166).
+
+    Es un aviso y no una falta, porque dejar la rama sin integrar puede ser a propósito. Fuera del repositorio del kit
+    (se reconoce por la memoria de su mantenimiento) no dice nada."""
+    if not (raiz / "Mantenimiento" / "MEMORIA_PERSISTENTE_KIT.md").is_file():
+        return []
+    _, principal, _ = git(raiz, "symbolic-ref", "--short", "refs/remotes/origin/HEAD", segundos=5)
+    rama = principal.removeprefix("origin/") if principal else "main"
+    codigo, actual, _ = git(raiz, "branch", "--show-current", segundos=5)
+    if codigo != 0 or not actual or actual == rama:
+        return []
+    codigo, cuenta, _ = git(raiz, "rev-list", "--count", f"{rama}..HEAD", segundos=5)
+    sin_integrar = f"con {cuenta} commits sin integrar en `{rama}`" if codigo == 0 and cuenta.isdigit() else f"sin poder contar sus commits frente a `{rama}`"
+    return [f"aviso: el kit queda en la rama `{actual}`, {sin_integrar}; los demás proyectos que adopten o retomen "
+            f"se detendrán con RAMA_DISTINTA. Integrarla y volver a `{rama}`, o decir en el informe que queda así a propósito"]
+
+
 def main(argumentos: list[str] | None = None) -> int:
     for flujo in (sys.stdout, sys.stderr):
         if hasattr(flujo, "reconfigure"):

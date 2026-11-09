@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-239 — El cierre del mantenimiento avisa cuando el kit queda fuera de su rama principal; `requiere:` ignora un paréntesis explicativo · 2026-11-09 · RK-166
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Al cerrar la sesión ax el kit quedó en la rama de RK-162 y una adopción en otro proyecto se detuvo con `RAMA_DISTINTA`; el comando actuó bien, la causa fue dejar el kit en una rama (C-26 había visto lo mismo). Además, la línea `requiere:` de la memoria del propio kit llevaba un paréntesis y la retoma lo tomó como un requisito desconocido. | AGENTS.md («Cómo se cambia el kit») ya manda no dejar el kit en una rama de trabajo, pero solo por escrito: nada en el cierre lo comprobaba. | El cierre no miraba la rama del kit, y el lector de `requiere:` partía solo por comas y puntos y comas. | `estado_kit.aviso_de_rama` y su llamada en `sesion.py cierre`: en el repositorio del kit (se reconoce por la memoria de su mantenimiento), si la rama actual no es la principal agrega una línea `aviso:` con la rama y los commits sin integrar. Es un aviso y no una falta, porque una rama sin integrar puede ser a propósito; no cambia el código de salida. `entorno.requisitos_declarados` quita los paréntesis antes de separar. | `Codigo/Herramientas_de_sesion/estado_kit.py`, `sesion.py`, `entorno.py`, `pruebas/test_estado_kit.py`, `pruebas/test_entorno.py`, su README, memoria del kit, `ROADMAP_KIT.md` |
+
+Por indicación de Felipe («1 3 hazlo»). Comprobado: pruebas de estado_kit (18), entorno (16) y sesion (18) en verde y ruff sin avisos. No comprobado: el aviso en un cierre real que deje el kit en una rama.
+
 ## MK-238 — La retoma cruza lo que el proyecto declara que necesita con el entorno del equipo · 2026-11-09 · RK-162
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
