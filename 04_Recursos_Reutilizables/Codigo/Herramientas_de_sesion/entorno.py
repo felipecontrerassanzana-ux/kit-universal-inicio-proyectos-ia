@@ -170,6 +170,71 @@ def informe(correr: Ejecutor = ejecutar, hallar: Callable[[str], str | None] = s
     return lineas
 
 
+LINEA_REQUIERE = re.compile(r"^[\s>*-]*requiere:\s*(.+)$", re.IGNORECASE | re.MULTILINE)
+
+
+def requisitos_declarados(texto: str) -> list[str]:
+    """Los requisitos de la línea `requiere: a, b, c` del estado vigente de la memoria del proyecto (RK-162).
+    Sin esa línea, lista vacía: un proyecto que no declara nada no recibe ningún aviso."""
+    m = LINEA_REQUIERE.search(texto)
+    if not m:
+        return []
+    return [r.strip(" `.").lower() for r in re.split(r"[,;]", m.group(1)) if r.strip(" `.")]
+
+
+def _linea(lineas: list[str], clave: str) -> str | None:
+    return next((l for l in lineas if l.startswith(clave + ":")), None)
+
+
+def _cumple(requisito: str, lineas: list[str]) -> bool | None:
+    """True si el entorno lo tiene, False si falta, None si el requisito no es de los que se detectan."""
+    def hay(clave: str, *faltas: str) -> bool:
+        linea = _linea(lineas, clave)
+        return bool(linea) and not any(f in linea for f in faltas)
+
+    if requisito == "wsl":
+        return hay("WSL", "FALTA", "SIN_DISTRIBUCIONES", "SIN_RESPUESTA")
+    if requisito == "python":
+        return hay("PYTHON")
+    if requisito == "git":
+        return hay("GIT", "FALTA", "sin respuesta")
+    if requisito == "gh":
+        return hay("GH", "FALTA")
+    if requisito == "gh-sesion":
+        return hay("GH", "FALTA", "sin sesión", "sesión sin comprobar")
+    if requisito in ("powershell-7", "pwsh"):
+        return hay("POWERSHELL_7", "FALTA", "sin respuesta")
+    if requisito in ("powershell-5.1", "powershell-5"):
+        return hay("POWERSHELL_5", "FALTA", "sin respuesta")
+    if requisito == "psscriptanalyzer":
+        return hay("PSSCRIPTANALYZER", "falta en")
+    if requisito == "ruff":
+        return hay("RUFF", "FALTA")
+    return None
+
+
+def cruzar_requisitos(declarados: list[str], lineas: list[str]) -> list[str]:
+    """Las líneas del bloque «Requisitos del proyecto» al cruzar lo declarado con el entorno detectado."""
+    faltan, desconocidos = [], []
+    for requisito in declarados:
+        cumple = _cumple(requisito, lineas)
+        if cumple is None:
+            desconocidos.append(requisito)
+        elif not cumple:
+            faltan.append(requisito)
+    salida = [f"REQUISITOS: {'FALTAN' if faltan else 'EN_ORDEN'} (declarados: {', '.join(declarados)})"]
+    salida += [f"falta: {r} ({_linea(lineas, _CLAVES.get(r, r.upper())) or 'no aparece en el entorno detectado'})" for r in faltan]
+    salida += [f"desconocido: «{r}» no es un requisito que se detecte (valen: {', '.join(sorted(_CLAVES))}); se dice, no se ignora" for r in desconocidos]
+    if faltan:
+        salida.append("nota: dilo en el informe por su efecto sobre el trabajo que se propone, sin nombrar la línea del entorno")
+    return salida
+
+
+_CLAVES = {"wsl": "WSL", "python": "PYTHON", "git": "GIT", "gh": "GH", "gh-sesion": "GH", "powershell-7": "POWERSHELL_7",
+           "pwsh": "POWERSHELL_7", "powershell-5.1": "POWERSHELL_5", "powershell-5": "POWERSHELL_5",
+           "psscriptanalyzer": "PSSCRIPTANALYZER", "ruff": "RUFF"}
+
+
 def main() -> int:
     for flujo in (sys.stdout, sys.stderr):
         if hasattr(flujo, "reconfigure"):

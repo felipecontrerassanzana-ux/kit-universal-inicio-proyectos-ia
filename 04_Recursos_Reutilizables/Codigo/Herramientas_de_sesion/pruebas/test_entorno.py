@@ -121,5 +121,35 @@ class PruebasInforme(unittest.TestCase):
         self.assertTrue(lineas[-1].startswith("nota: "))
 
 
+ENTORNO = ["SISTEMA: Windows 11", "WSL: Ubuntu (predeterminada, Stopped, WSL 2)", "PYTHON: 3.14.5 (con pip, x)", "GIT: 2.55.0",
+           "GH: 2.102.0, sin sesión", "POWERSHELL_7: 7.6.9", "POWERSHELL_5: 5.1.1",
+           "PSSCRIPTANALYZER: 1.25.0 en POWERSHELL_7, falta en POWERSHELL_5", "RUFF: FALTA"]
+
+
+class PruebasRequisitos(unittest.TestCase):
+    """RK-162: lo que el proyecto declara frente a lo que el equipo tiene."""
+
+    def test_lee_la_linea_con_o_sin_vineta_y_comillas(self) -> None:
+        for texto in ("- requiere: WSL, `gh-sesion`; powershell-5.1.", "intro\n  * Requiere: wsl , gh-sesion ,powershell-5.1\nfin"):
+            self.assertEqual(en.requisitos_declarados(texto), ["wsl", "gh-sesion", "powershell-5.1"])
+        self.assertEqual(en.requisitos_declarados("sin la línea\nrequerimos: wsl"), [])
+
+    def test_avisa_de_lo_que_falta_y_de_lo_desconocido(self) -> None:
+        lineas = en.cruzar_requisitos(["wsl", "gh-sesion", "psscriptanalyzer", "ruff", "docker"], ENTORNO)
+        self.assertTrue(lineas[0].startswith("REQUISITOS: FALTAN"))
+        self.assertTrue(any(l.startswith("falta: gh-sesion (GH: 2.102.0, sin sesión)") for l in lineas))
+        self.assertTrue(any(l.startswith("falta: psscriptanalyzer") for l in lineas))
+        self.assertTrue(any(l.startswith("falta: ruff (RUFF: FALTA)") for l in lineas))
+        self.assertFalse(any(l.startswith("falta: wsl") for l in lineas))
+        self.assertTrue(any(l.startswith("desconocido: «docker»") for l in lineas))
+
+    def test_todo_en_orden_y_wsl_sin_distribuciones(self) -> None:
+        self.assertEqual(en.cruzar_requisitos(["wsl", "git", "powershell-7"], ENTORNO)[0],
+                         "REQUISITOS: EN_ORDEN (declarados: wsl, git, powershell-7)")
+        sin = [l for l in ENTORNO if not l.startswith("WSL")] + ["WSL: SIN_DISTRIBUCIONES (x)"]
+        self.assertTrue(en.cruzar_requisitos(["wsl"], sin)[0].startswith("REQUISITOS: FALTAN"))
+        self.assertTrue(en.cruzar_requisitos(["wsl"], [])[1].startswith("falta: wsl (no aparece"))
+
+
 if __name__ == "__main__":
     unittest.main()

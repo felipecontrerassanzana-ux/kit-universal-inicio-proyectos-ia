@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-238 — La retoma cruza lo que el proyecto declara que necesita con el entorno del equipo · 2026-11-09 · RK-162
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Una sesión no sabía qué necesita un proyecto para operar ni qué tiene el equipo: la retoma de un proyecto ejecutó un script suyo (C-32), otra dudó qué herramientas había (RK-159), y la WSL detenida y la cuota de GitHub (MK-228) se descubrieron a mitad del trabajo | Entorno disponible de `sesion.py retomar` (MK-233, RK-159): detecta lo que hay, pero nada dice qué le falta a un proyecto | Cada proyecto no tenía dónde declarar lo que necesita, así que el hueco entre lo declarado y lo detectado no se avisaba | El estado vigente de la memoria puede llevar una línea `requiere: wsl, gh-sesion, powershell-5.1`. `entorno.py` la lee (`requisitos_declarados`) y la cruza con las líneas del entorno (`cruzar_requisitos`); `sesion.py retomar` agrega el bloque «Requisitos del proyecto frente al entorno» solo si el proyecto declara algo: `REQUISITOS: EN_ORDEN` o `FALTAN`, con una línea `falta:` por requisito y `desconocido:` por uno que no se detecta. Valen wsl, python, git, gh, gh-sesion, powershell-7, powershell-5.1, psscriptanalyzer y ruff. `/kit-retomar` dice que un `FALTAN` o un `desconocido` va en el informe por su efecto. El kit se la aplica a sí mismo. No cambia el núcleo | `Codigo/Herramientas_de_sesion/entorno.py`, `sesion.py`, `pruebas/test_entorno.py`, su README, `skills/kit-retomar/SKILL.md`, memoria del kit, `ROADMAP_KIT.md` |
+
+Por indicación de Felipe, que confirmó la formulación de RK-162 («1, 2 hazlo»). Comprobado: 15 pruebas de `test_entorno.py` en verde y ruff sin avisos; una retoma real sobre un proyecto de ensayo en la carpeta temporal, con `requiere: wsl, gh-sesion, ruff, docker`, dio EN_ORDEN y `desconocido: docker`. No comprobado: el aviso ante un hueco real en una retoma de un proyecto de Felipe, y un segundo proyecto que la use (con él se evalúa llevarla al núcleo).
+
 ## MK-237 — La retoma propone todo lo registrado: el recorte del informe no alcanza a las propuestas (RK-163) · 2026-11-09 · RK-163
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

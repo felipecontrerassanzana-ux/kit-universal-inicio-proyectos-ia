@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-238 — La retoma cruza lo que el proyecto declara que necesita con el entorno del equipo · 2026-11-09 · RK-162
 - MK-237 — La retoma propone todo lo registrado: el recorte del informe no alcanza a las propuestas (RK-163) · 2026-11-09 · RK-163
 - MK-236 — Publicación de la versión 3.22.0 con el resultado local, sin esperar la renovación de la cuota de GitHub · 2026-11-09
 - MK-235 — Los comandos preguntan el cambio de modelo con el cuadro de opciones y dicen que no pueden hacerlo ellos; el informe de la retoma se limita a lo que pide una acción o decisión (RK-163) · 2026-11-09 · RK-163

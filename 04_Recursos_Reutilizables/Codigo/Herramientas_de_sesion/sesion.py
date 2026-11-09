@@ -100,6 +100,16 @@ def buscar(raiz: Path, nombre: str) -> Path | None:
     return min(encontrados, key=lambda p: len(p.parts), default=None)
 
 
+def declarados_en_la_memoria(raiz: Path) -> list[str]:
+    """Los requisitos que el proyecto declara con `requiere: …` en el estado vigente de su memoria (RK-162)."""
+    raiz, _ = estado_proyecto.raiz_del_proyecto(raiz)
+    memoria = estado_proyecto.ubicar_memoria(raiz)
+    if not memoria:
+        return []
+    estado = estado_proyecto.estado_vigente(estado_proyecto.leer(memoria))
+    return entorno.requisitos_declarados(estado) if estado else []
+
+
 def ubicar_bitacora(raiz: Path) -> Path:
     existente = buscar(raiz, NOMBRE)
     if existente:
@@ -285,7 +295,11 @@ def main(argumentos: list[str] | None = None) -> int:
             elif args.orden == "retomar":
                 lineas = estado_proyecto.informe_retomar(raiz, args.registro, hoy, args.marcas, args.carpeta_proyectos)
                 lineas += ["", "## Versión del kit y sus actualizaciones", "", *estado_kit.informe()]
-                lineas += ["", "## Entorno disponible", "", *entorno.informe()]
+                lineas_entorno = entorno.informe()
+                lineas += ["", "## Entorno disponible", "", *lineas_entorno]
+                declarados = declarados_en_la_memoria(raiz)
+                if declarados:
+                    lineas += ["", "## Requisitos del proyecto frente al entorno", "", *entorno.cruzar_requisitos(declarados, lineas_entorno)]
             elif args.orden == "preparar-cierre":
                 lineas = preparar_cierre(raiz, args.marcas, datetime.now(), args.sin_cambios)
             elif args.iniciar:
