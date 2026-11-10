@@ -8,8 +8,14 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+## [3.25.0] - 2026-11-10
+
+Por qué MENOR: La regla del mensaje mixto del bloque 05, de la plantilla 11 y del método de control de colaboración cambia (MK-250, RK-27): una orden es un verbo dirigido a la IA y un plan en primera persona no lo es; en un mensaje mixto se hace lo ordenado y se responde lo preguntado. Lo demás (comandos, herramientas y registros) no sube la versión.
+
 ### Cambiado
 
+- La regla del mensaje mixto distingue una orden (un verbo dirigido a la IA) de un plan en primera persona: se hace lo ordenado y se responde lo preguntado, sin pedir un «sí» aparte (RK-27, MK-250) ([MK-250](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- `/kit-informe` hace todas las preguntas en una sola ronda, incluidas las de la parte gráfica, y entrega con el primer borrador un PDF de borrador con las marcas visibles (RK-176, MK-250) ([MK-250](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `/kit-reorganizar` pide el más capaz para leer y decidir por tema y muestra la tabla completa, fila por fila (MK-248) ([MK-248](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `/kit-adoptar`, `/kit-retomar` y `/kit-revisar` piden fundar una conclusión en haber leído el hecho, y `/kit-adoptar` propone poner al día los índices de carpeta (MK-247, RK-168) ([MK-247](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
@@ -18,6 +24,14 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 - `mover_archivos.py aplicar` no se niega por su propia tabla de movimientos sin guardar, y la simulación explica por qué su total de enlaces rotos difiere del de `comprobar` (MK-249, C-59) ([MK-249](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - El verificador de proyecto cuenta como rotos los enlaces con destino entre ángulos, espacios y paréntesis (MK-248, C-59) ([MK-248](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - La cobertura de lectura reconoce `leer_seccion.py` llamado con variables de shell o dentro de un bucle (MK-247, C-59) ([MK-247](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Para adoptarla
+
+Los proyectos que ya siguen el kit no necesitan cambiar nada. Para recibir los comandos modificados, ejecuta de nuevo el instalador del kit (pestaña Mantenimiento, «Reinstalar los comandos») o `instalar.py`.
+
+### Comprobación
+
+Comprobador de coherencia sin problemas; flujo local completo y pruebas que protegen lo cambiado (ver el registro MK-250).
 
 ## [3.24.0] - 2026-11-09
 

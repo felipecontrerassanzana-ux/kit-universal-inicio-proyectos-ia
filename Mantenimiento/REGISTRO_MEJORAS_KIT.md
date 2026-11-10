@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-250 — /kit-informe llega a un PDF de borrador en una invocación y la regla del mensaje mixto distingue una orden de un plan · 2026-11-10 · RK-176
 - MK-249 — mover_archivos.py no cuenta su propia tabla como cambio sin guardar y explica la diferencia entre los totales de rotos · 2026-11-10
 - MK-248 — El verificador cuenta los enlaces entre ángulos con espacios y /kit-reorganizar muestra la tabla fila por fila y fija el nivel por pasos · 2026-11-10
 - MK-247 — La cobertura entiende variables y bucles de shell; los comandos distinguen lo leído de lo inferido y adoptar propone los índices · 2026-11-10 · RK-168
