@@ -4,6 +4,10 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-132 | Fuera de la cola del mantenimiento por decisión de Felipe el 2026-11-10: la invitación de colaboradores y verlos usar el kit es suya y no hace falta informarla al kit. |
+| RK-44 | Cerrada el 2026-11-10 por Felipe: la regla de ahorro de contexto ya está ajustada (versión 3.4.0, MK-089, MK-090, MK-117 y MK-197). |
+| RK-29 | Cerrada el 2026-11-10 por Felipe: `/kit-informe` ya se usó en informes reales de Web Tu Punto de Inicio (C-37, C-45 y las sesiones siguientes); la variante de propuesta para decidir se observó en el segundo preinforme (borradores A a D). |
+| RK-18 | Descartada el 2026-11-10 por Felipe: observaba la versión 2.6.0, que ya quedó atrás; el kit va en la 3.24.0 y se usa a diario. |
 | RK-168 | Aplicada solo en los comandos `kit-adoptar`, `kit-retomar` y `kit-revisar` (MK-247), por decisión de Felipe el 2026-11-10; no es regla del núcleo y no cambió la versión. Falta verla en una sesión real. |
 | RK-173 | Aplicada en MK-246 (2026-11-09), versión 3.24.0: `/kit-reorganizar` y la regla de estructura del bloque 05 y de la plantilla 11. Falta verlo en un reorden real; el umbral para segmentar (unos 15 archivos sueltos según C-57; `mapa` sugiere desde 40) se calibra ahí. |
 | RK-172 | Aplicada en MK-244 (2026-11-09), versión 3.23.0: precisión en el bloque 05, la plantilla 11 y AGENTS.md del kit. |
