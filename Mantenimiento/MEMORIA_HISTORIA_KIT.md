@@ -15,6 +15,7 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
+- 2026-11-10 · Sesión be: cobertura con variables de shell, RK-168 en los comandos, verificador de enlaces, tabla de movimientos y reorden de WTP (MK-247 a MK-249, C-59)
 - 2026-11-09 · RK-173: /kit-reorganizar, versión 3.24.0
 - 2026-11-09 · RK-173: /kit-reorganizar
 - 2026-11-09 · versión 3.23.0: mover_archivos.py (RK-171, RK-172) y la propuesta RK-173
