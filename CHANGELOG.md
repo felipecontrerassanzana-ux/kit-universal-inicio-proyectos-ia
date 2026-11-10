@@ -8,6 +8,14 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+### Cambiado
+
+- `/kit-adoptar`, `/kit-retomar` y `/kit-revisar` piden fundar una conclusión en haber leído el hecho, y `/kit-adoptar` propone poner al día los índices de carpeta (MK-247, RK-168) ([MK-247](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Corregido
+
+- La cobertura de lectura reconoce `leer_seccion.py` llamado con variables de shell o dentro de un bucle (MK-247, C-59) ([MK-247](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ## [3.24.0] - 2026-11-09
 
 Por qué MENOR: La regla de estructura del bloque 05 y de la plantilla 11 nombra la tabla de movimientos, mover_archivos.py y /kit-reorganizar (MK-246, RK-173): un reorden se hace con la herramienta que no deja enlaces rotos aunque el responsable no la nombre. El comando nuevo y los demás cambios sin publicar son herramientas y comandos y salen en la misma versión.

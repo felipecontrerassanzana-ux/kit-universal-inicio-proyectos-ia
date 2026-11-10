@@ -240,6 +240,23 @@ class Evaluacion(Base):
         self.assertEqual(codigo, 0, lineas)
         self.assertTrue(any("mostrado entero por `sesion.py retomar`" in l for l in lineas))
 
+    def test_leer_seccion_con_variables_de_shell_y_bucle_cuenta(self) -> None:
+        # Fallo observado en una adopción real: la sesión llamó a la herramienta con `L=...; python "$L" "$F" "$s"`
+        # y un bucle `for`; la cobertura no resolvía las variables y pedía leer de nuevo lo ya leído.
+        self.usuario("/kit-retomar")
+        self.herramienta("Bash", {"command": "cd x && cat AGENTS.md"})
+        self.herramienta("Bash", {"command": "sed -n '1,42p' docs/ROADMAP.md"})
+        self.herramienta("Bash", {"command": "python sesion.py retomar"})
+        orden = f'L=leer_seccion.py; F="{self.raiz}/docs/CASOS.md"; for s in "Otra" "Resumen"; do python "$L" "$F" "$s"; done'
+        self.herramienta("Bash", {"command": orden})
+        lineas, codigo = self.evaluar()
+        self.assertEqual(codigo, 0, lineas)
+
+    def test_expandir_variables_no_inventa_lo_que_no_conoce(self) -> None:
+        self.assertEqual(cb.expandir_variables('python "$X" y'), 'python "$X" y')
+        self.assertIn('python a.py "Uno"', cb.expandir_variables('A=a.py; for t in "Uno" "Dos"; do python $A "$t"; done'))
+        self.assertIn('python a.py "Dos"', cb.expandir_variables('A=a.py; for t in "Uno" "Dos"; do python $A "$t"; done'))
+
     def test_agents_importado_por_claude_md_cuenta_como_cargado(self) -> None:
         (self.raiz / "CLAUDE.md").write_text("@AGENTS.md\n\nOtra cosa.\n", encoding="utf-8")
         self.usuario("<command-name>/kit-retomar</command-name>")
