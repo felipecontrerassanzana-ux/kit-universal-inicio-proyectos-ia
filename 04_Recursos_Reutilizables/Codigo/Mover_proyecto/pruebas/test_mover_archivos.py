@@ -280,6 +280,26 @@ class PruebasConGit(Git):
         self.assertEqual(codigo, 0, salida)
         self.assertTrue((self.raiz / "docs/sub/b.md").exists())
 
+    def test_la_tabla_sin_guardar_no_cuenta_como_cambio_sin_guardar(self) -> None:
+        # Fallo observado en el primer reorden real (C-59): la tabla se escribe antes de simular, y `aplicar` se negaba
+        # por ella misma; había que hacer un commit extra solo para la tabla.
+        self.escribir("docs/b.md", "b\n")
+        self.guardar()
+        self.tabla(("docs/b.md", "docs/sub/b.md"))
+        codigo, salida, error = self.aplicar()
+        self.assertEqual(codigo, 0, salida + error)
+        self.assertTrue((self.raiz / "docs/sub/b.md").exists())
+
+    def test_la_tabla_no_excusa_otros_cambios_sin_guardar(self) -> None:
+        self.escribir("docs/b.md", "b\n")
+        self.guardar()
+        self.tabla(("docs/b.md", "docs/sub/b.md"))
+        self.escribir("docs/otro.md", "x\n")
+        codigo, _, error = self.aplicar()
+        self.assertEqual(codigo, 2)
+        self.assertIn("cambios sin guardar", error)
+        self.assertTrue((self.raiz / "docs/b.md").exists())
+
     def test_git_ve_el_movimiento_como_renombre_y_la_carpeta_lleva_lo_no_registrado(self) -> None:
         self.escribir("docs/inv/a.md", "a\n" * 20)
         self.tabla(("docs/inv", "docs/investigacion"))

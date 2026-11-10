@@ -15,6 +15,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Corregido
 
+- `mover_archivos.py aplicar` no se niega por su propia tabla de movimientos sin guardar, y la simulación explica por qué su total de enlaces rotos difiere del de `comprobar` (MK-249, C-59) ([MK-249](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - El verificador de proyecto cuenta como rotos los enlaces con destino entre ángulos, espacios y paréntesis (MK-248, C-59) ([MK-248](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - La cobertura de lectura reconoce `leer_seccion.py` llamado con variables de shell o dentro de un bucle (MK-247, C-59) ([MK-247](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 

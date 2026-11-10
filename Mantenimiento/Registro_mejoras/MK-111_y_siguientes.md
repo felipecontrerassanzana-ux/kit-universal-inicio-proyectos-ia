@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-249 — mover_archivos.py no cuenta su propia tabla como cambio sin guardar y explica la diferencia entre los totales de rotos · 2026-11-10
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| C-59, primer reorden real con `/kit-reorganizar`: el comando manda escribir la tabla de movimientos antes de simular, y `aplicar` se negó porque esa tabla era un cambio sin guardar; la sesión la guardó en un commit propio (cuatro commits en vez de dos). Además, la simulación contó 1.589 enlaces rotos previos y `comprobar` 1.549, y la sesión dijo que la diferencia no estaba documentada. | La tabla de movimientos, sin registrar o modificada, no es un cambio sin guardar para `aplicar`; la diferencia entre los totales de rotos son las rutas `./` y `../` escritas como texto, que solo cuenta la simulación. | `aplicar` miraba `git status` entero; el aviso de rotos previos solo decía «se listan con `comprobar --sueltas`». | `_cambios_sin_guardar` en `mover_archivos.py` ignora la propia tabla (resuelta desde la raíz, como `planear`) cuando está sin registrar o modificada sin preparar, y sigue negándose por cualquier otro cambio; dos pruebas nuevas, una falla con el código anterior. El aviso de la simulación dice qué cuenta. `kit-reorganizar` (paso 4) dice que la tabla no se guarda aparte y README de `Mover_proyecto`. | `Codigo/Mover_proyecto/mover_archivos.py`, `pruebas/test_mover_archivos.py` y `README.md`; `Adaptadores/Comandos_del_kit/skills/kit-reorganizar/SKILL.md`; caso C-59 ampliado con el reorden aplicado. |
+
+Sin observar: el flujo con los dos commits en un segundo reorden real. Queda aparte RK-175 (la simulación resume el resto de los documentos como «+374 más» sin forma de verlos).
+
 ## MK-248 — El verificador cuenta los enlaces entre ángulos con espacios y /kit-reorganizar muestra la tabla fila por fila y fija el nivel por pasos · 2026-11-10
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

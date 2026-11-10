@@ -435,10 +435,29 @@ def informe(plan: Plan, simulacion: bool) -> list[str]:
         salida.append("Enlaces rotos nuevos: ninguno.")
     if plan.rotos_antes:
         salida.append(f"Enlaces que ya estaban rotos antes (no los causa este reorden y no bloquean): {len(plan.rotos_antes)}; "
-                      "se listan con `comprobar --sueltas`.")
+                      "se listan con `comprobar --sueltas` (esta cuenta incluye las rutas `./` y `../` escritas como texto; `comprobar` sin `--sueltas` da menos).")
     if plan.no_texto:
         salida.append(f"{plan.no_texto} archivos de texto no se pudieron leer como UTF-8 o pesan más de 5 MB y no se revisaron.")
     return salida
+
+
+def _cambios_sin_guardar(raiz: Path, tabla: Path | None) -> bool:
+    """Hay cambios sin guardar en Git, sin contar la propia tabla de movimientos cuando está sin registrar o sin guardar:
+    se escribe antes de simular y va en el segundo commit, con los enlaces corregidos (C-59)."""
+    propia = None
+    if tabla is not None:
+        try:
+            propia = (tabla if tabla.is_absolute() else raiz / tabla).resolve().relative_to(raiz).as_posix()
+        except ValueError:
+            propia = None
+    for linea in (mp.git(raiz, "status", "--porcelain") or "").splitlines():
+        if not linea.strip():
+            continue
+        ruta = linea[3:].strip().strip('"')
+        if propia is not None and ruta == propia and linea[:2] in ("??", " M"):
+            continue
+        return True
+    return False
 
 
 def comprobar(raiz: Path, sueltas: bool = False) -> list[tuple[str, int, str]]:
@@ -476,7 +495,7 @@ def main(argumentos: list[str] | None = None) -> int:
         if args.tabla is None:
             raise ErrorDeUso(f"{args.orden} necesita --tabla")
         raiz = args.raiz.resolve()
-        if args.orden == "aplicar" and not args.forzar and _es_git(raiz) and (mp.git(raiz, "status", "--porcelain") or "").strip():
+        if args.orden == "aplicar" and not args.forzar and _es_git(raiz) and _cambios_sin_guardar(raiz, args.tabla):
             raise ErrorDeUso("el proyecto tiene cambios sin guardar en Git; guárdelos antes (o use --forzar)")
         plan = planear(raiz, args.tabla)
     except ErrorDeUso as error:
