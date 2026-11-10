@@ -4,6 +4,8 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-172 | Aplicada en MK-244 (2026-11-09), versión 3.23.0: precisión en el bloque 05, la plantilla 11 y AGENTS.md del kit. |
+| RK-171 | Hecho en MK-244 (2026-11-09): `mover_archivos.py` con tabla de movimientos, previsión de rotos antes de escribir y prueba en una copia del proyecto real (C-58). El comando para reorganizar pasó a RK-173. |
 | RK-166 | Hecho en MK-239 como aviso y no como falta, porque una rama sin integrar puede ser a propósito; falta verlo en un cierre real. |
 | RK-163 | Aplicada en MK-235: informe de `/kit-retomar` acotado a lo que pide una acción o decisión; falta observarlo en una retoma real. |
 | RK-160 | Hecho en MK-234: en el equipo el YAML corre solo la prueba que lo contrasta con la herramienta y `.gitattributes` nada (los dos hacen correr todo en GitHub); `.gitignore` no corre pruebas; una sola base local y `--base` sin marca. El diagnóstico de la fila («sin `--base HEAD` no se siembra la marca») resultó equivocado: la repetición venía de `--base HEAD`. |

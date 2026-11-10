@@ -1,6 +1,10 @@
 # Borrador: mover archivos dentro de un proyecto sin romper enlaces (RK-171 y RK-172)
 
-> **Estado: abierto** · origen: RK-171 y RK-172, caso C-57 · lo confirmado pasa a `04_Recursos_Reutilizables/Codigo/Mover_proyecto/` (herramienta y README), al bloque de reglas del componente 05, a la plantilla 11 y a `AGENTS.md` del kit, con su entrada MK y una versión MENOR.
+> **Estado: aplicado** el 2026-11-09 en MK-244 (versión 3.23.0) · origen: RK-171 y RK-172, caso C-57 · lo confirmado pasó a `04_Recursos_Reutilizables/Codigo/Mover_proyecto/` (herramienta y README), al bloque de reglas del componente 05, a la plantilla 11 y a `AGENTS.md` del kit. Se lee como historia.
+>
+> Respuestas a las cuatro preguntas: Felipe pidió «haz el 1» y se tomaron las propuestas de este borrador. La precisión va como está en el punto 6; el umbral queda abierto hasta el primer reorden real; `/kit-reorganizar` espera a ese reorden (RK-173), y la tabla sugerida es `docs/MOVIMIENTOS.md`.
+>
+> Lo que cambió respecto del diseño, al construirlo y probarlo: los enlaces rotos nuevos se prevén sobre un disco virtual antes de escribir, y `aplicar` se niega sin tocar nada (el diseño deshacía con `git restore`, que no devuelve lo no registrado); se corrigen también las citas por ruta desde la raíz, solo en documentos y fuera del destino de un enlace; una cita por nombre no se reescribe en carpetas históricas, donde cambiaría una palabra del registro; `comprobar` no guarda una base (la garantía de cero rotos nuevos la da `aplicar`) y lleva `--sueltas`; y al terminar recomienda dos commits, porque en uno solo Git puede perder el rastro de un archivo con muchos enlaces cambiados (caso C-58).
 
 Diseño del 2026-11-09, sesión bb, con el modelo más capaz. No hay código todavía. Lo que dice «decidido» es propuesta del mantenimiento dentro de DK-015; lo que dice «pregunta» espera a Felipe.
 

@@ -1,6 +1,6 @@
 # Manual de usuario del Kit Universal de Inicio de Proyectos con IA
 
-Versión del kit 3.22.0 · 2026-11-09. Este manual explica cómo conducir un proyecto con una IA usando el kit, sea cual sea la aplicación que uses. No hace falta programar.
+Versión del kit 3.23.0 · 2026-11-09. Este manual explica cómo conducir un proyecto con una IA usando el kit, sea cual sea la aplicación que uses. No hace falta programar.
 
 Por dónde empezar, según lo que necesites:
 
@@ -243,7 +243,7 @@ No dejes contraseñas ni claves en la bandeja ni en ningún archivo del proyecto
 
 ## Organización y nombres
 
-La estructura de carpetas es del proyecto, no se copia entera del kit. Pide a la IA un árbol propio que distinga lo que ya existe, lo que se necesita ahora y lo que se prevé. Cuando el contenido crezca, pídele revisar si sigue siendo fácil encontrar las cosas; la respuesta puede ser dejarlo como está.
+La estructura de carpetas es del proyecto, no se copia entera del kit. Pide a la IA un árbol propio que distinga lo que ya existe, lo que se necesita ahora y lo que se prevé. Cuando el contenido crezca, pídele revisar si sigue siendo fácil encontrar las cosas; la respuesta puede ser dejarlo como está. Si se reordena, la IA anota cada movimiento en una tabla del proyecto y lo aplica con una [herramienta](04_Recursos_Reutilizables/Codigo/Mover_proyecto/README.md) que corrige los enlaces, también los de los registros históricos sin cambiarles una palabra, y que no deja ninguno roto.
 
 Los nombres nuevos son naturales, con espacios, tildes y ñ, como `02 Diseño/` o «Informe de avance 2026-10-20.pdf». Van sin espacios, tildes ni ñ solo donde eso rompería algo. Son los archivos que una aplicación busca con un nombre fijo, como `AGENTS.md`; el código y los scripts; lo que se publica en la web o se sube por FTP, y lo que un comando usa por ruta. Lo existente no se renombra salvo que lo pidas. El detalle está en el [componente 03](01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md).
 

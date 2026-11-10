@@ -1,6 +1,6 @@
 # Arquitectura del Kit Universal de Inicio de Proyectos con IA
 
-Versión del kit 3.22.0 · 2026-11-09. Este documento explica cómo está construido el kit y por qué. Es para quien quiera entender qué implica adoptarlo: una persona de ingeniería que evalúa si confiar en él, quien lo mantiene, o quien lo quiere extender. No enseña a usarlo: para eso están el [README](../README.md) y el [manual de usuario](../MANUAL_USUARIO.md). Tampoco repite el inventario de archivos ni las cifras de cada versión, porque cambian con cada cambio; esas viven en el README y en el [CHANGELOG](../CHANGELOG.md).
+Versión del kit 3.23.0 · 2026-11-09. Este documento explica cómo está construido el kit y por qué. Es para quien quiera entender qué implica adoptarlo: una persona de ingeniería que evalúa si confiar en él, quien lo mantiene, o quien lo quiere extender. No enseña a usarlo: para eso están el [README](../README.md) y el [manual de usuario](../MANUAL_USUARIO.md). Tampoco repite el inventario de archivos ni las cifras de cada versión, porque cambian con cada cambio; esas viven en el README y en el [CHANGELOG](../CHANGELOG.md).
 
 Autoría: Felipe Contreras, con Claude.
 
@@ -119,6 +119,8 @@ Mover un proyecto, o una carpeta con muchos, cambia rutas absolutas y enlaces re
 5. **Barrer** los restos. Si queda una sola referencia a la ruta antigua sin resolver, la mudanza queda `INCOMPLETA` y se bloquea el borrado del original.
 
 Después de una mudanza, el instalador permite revisar y reparar las rutas que hayan quedado. Cada mudanza deja un registro en el equipo, fuera del repositorio.
+
+Reordenar archivos dentro de un proyecto sigue otro camino, porque se repite cada vez que la documentación crece. Cada movimiento se anota en una tabla versionada en el proyecto, que nunca se reescribe y cuyo estado sale del disco, así que aplicarla dos veces no hace nada. La herramienta corrige los enlaces y las citas por ruta en todos los archivos, también en los registros históricos, donde cambia solo el destino del enlace. Antes de escribir calcula cómo quedará cada referencia y se niega si alguna que funcionaba dejaría de hacerlo.
 
 ### 5.6. Banco de pruebas
 

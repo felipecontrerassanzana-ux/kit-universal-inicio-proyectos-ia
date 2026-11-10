@@ -43,7 +43,9 @@ import sys
 from pathlib import Path
 from urllib.parse import quote
 
-import enlaces_relativos as er
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # con `python -I`, la carpeta del script no está en la ruta de importación
+
+import enlaces_relativos as er  # noqa: E402
 
 EXCLUIDAS = {".git", "node_modules", ".venv", "venv", "__pycache__"}
 SUFIJOS = {".md", ".txt", ".json", ".yml", ".yaml", ".toml", ".ini", ".cfg", ".env", ".csv", ".py", ".ps1", ".psm1", ".psd1",

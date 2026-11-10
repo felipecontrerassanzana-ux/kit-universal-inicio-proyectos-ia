@@ -8,8 +8,13 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+## [3.23.0] - 2026-11-09
+
+Por qué MENOR: MK-244 precisó una regla del núcleo (RK-172): un registro histórico protege su contenido y no sus enlaces; si un archivo se mueve se corrige solo el destino del enlace y un reorden no se cierra con enlaces rotos que causó él. Las demás unidades sin publicar (MK-237 a MK-243) son herramientas y comandos y salen en la misma versión por la regla de agrupar.
+
 ### Agregado
 
+- `mover_archivos.py`: mueve archivos dentro de un proyecto desde una tabla de movimientos versionada y corrige enlaces y citas en todos sus archivos, registros históricos incluidos; se niega antes de escribir si quedaría un enlace roto nuevo (RK-171, MK-244) ([MK-244](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Índices de carpeta con control mecánico (`Codigo/Indices_de_carpeta/indices.py`): contrasta cada `INDICE.md` con su carpeta, sella las descripciones con huellas aparte y arma el mapa total de la documentación; la retoma y el cierre lo avisan solos (RK-170, MK-243) ([MK-243](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Tema visual opcional del generador de informes (`--tema visual`): portada, tarjetas de cifras, cajas de color, gráficos de barras, recorridos y pantallas, pedidos desde el Markdown; `--paginas-png` para revisar todas las páginas (MK-241) ([MK-241](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `sesion.py cierre` avisa cuando el kit queda fuera de su rama principal (MK-239, RK-166); la línea `requiere:` ignora un paréntesis explicativo ([MK-239](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
@@ -17,12 +22,22 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Cambiado
 
+- Bloque de reglas del componente 05, plantilla 11 y AGENTS.md: un registro histórico protege su contenido y no sus enlaces; si un archivo se mueve se corrige solo el destino del enlace, y un reorden no se cierra con enlaces rotos que causó él (RK-172, MK-244) ([MK-244](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `/kit-informe` propone y consulta la parte gráfica del informe (diseño, portada, cifras graficables, capturas, logo y su autorización) antes de generar el PDF (MK-242) ([MK-242](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `sesion.py cierre` del kit sale incompleto si el kit queda fuera de `main`, salvo `--rama-a-proposito "motivo"` (MK-240, RK-166) ([MK-240](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ### Corregido
 
+- `mover_proyecto.py` no corría con `python -I`, como el kit manda correr sus herramientas (MK-244) ([MK-244](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `/kit-retomar`: el informe acotado recorta el estado, no las propuestas; estas incluyen todo lo registrado, agrupado cuando pasa de ocho (MK-237) ([MK-237](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Para adoptarla
+
+En el AGENTS.md del proyecto, agregar a la viñeta de los registros históricos la precisión de la plantilla 11: protege su contenido, no sus enlaces; si un archivo se mueve se corrige solo el destino del enlace, sin cambiar una palabra, el movimiento se anota en la tabla de movimientos del proyecto y un reorden no se cierra con enlaces rotos que causó él. Con el bloque de reglas copiado, la misma frase va en su viñeta de los registros del proyecto. Nada más cambia: la tabla de movimientos se crea al primer reorden. Para recibir los comandos al día, ejecutar de nuevo el instalador del kit (pestaña Mantenimiento, «Reinstalar los comandos») o instalar.py.
+
+### Comprobación
+
+Flujo local completo en verde (17 de 17, con PowerShell 7 y 5.1), comprobar_kit.py sin problemas, 23 pruebas de mover_archivos.py (las 12 previstas y once más) y las 176 de Mover_proyecto. mover_archivos.py se aplicó sobre una copia completa de un proyecto real con 38 movimientos: 125 documentos corregidos, cero enlaces rotos nuevos y solo rutas y enlaces cambiados (C-58). No observado: el reorden real en la sesión de un proyecto.
 
 ## [3.22.0] - 2026-11-09
 
