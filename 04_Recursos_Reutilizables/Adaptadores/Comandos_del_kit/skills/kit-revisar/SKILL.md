@@ -11,6 +11,7 @@ Nivel de modelo: más capaz. Si el modelo de esta sesión es de otro nivel segú
 Encargo: revisión integral del proyecto de la carpeta de trabajo actual, para que quien lo conduce tenga una visión propia y completa, más allá del corte que leyó al recibirlo. No es una retoma ni una corrección.
 Kit de referencia, solo lectura: `{{RUTA_DEL_KIT}}`
 Foco o límite indicado por el usuario (vacío si no lo indicó): $ARGUMENTS
+Un hallazgo que dependa de un hecho del proyecto o del kit (que falta algo, que algo ya está o no existe, cuántos hay) se funda en haber leído ese hecho, no en nombres de archivo ni en una búsqueda suelta: si no lo leíste, escríbelo como inferido y confírmalo leyendo antes de darlo por hallazgo.
 
 Ejecutar este comando autoriza dos escrituras y ninguna otra: crear un documento de revisión nuevo y añadir en la memoria persistente un enlace fechado a él.
 

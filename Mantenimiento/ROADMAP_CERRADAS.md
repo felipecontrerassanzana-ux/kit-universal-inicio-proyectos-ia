@@ -4,6 +4,7 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-168 | Aplicada solo en los comandos `kit-adoptar`, `kit-retomar` y `kit-revisar` (MK-247), por decisión de Felipe el 2026-11-10; no es regla del núcleo y no cambió la versión. Falta verla en una sesión real. |
 | RK-173 | Aplicada en MK-246 (2026-11-09), versión 3.24.0: `/kit-reorganizar` y la regla de estructura del bloque 05 y de la plantilla 11. Falta verlo en un reorden real; el umbral para segmentar (unos 15 archivos sueltos según C-57; `mapa` sugiere desde 40) se calibra ahí. |
 | RK-172 | Aplicada en MK-244 (2026-11-09), versión 3.23.0: precisión en el bloque 05, la plantilla 11 y AGENTS.md del kit. |
 | RK-171 | Hecho en MK-244 (2026-11-09): `mover_archivos.py` con tabla de movimientos, previsión de rotos antes de escribir y prueba en una copia del proyecto real (C-58). El comando para reorganizar pasó a RK-173. |

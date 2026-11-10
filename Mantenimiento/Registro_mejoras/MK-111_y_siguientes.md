@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-247 — La cobertura entiende variables y bucles de shell; los comandos distinguen lo leído de lo inferido y adoptar propone los índices · 2026-11-10 · RK-168
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| C-59: en una adopción real la sesión leyó las secciones del kit con `leer_seccion.py`, pero escribió `L=...; python "$L" "$F" "$s"` y un bucle `for`; `sesion.py cobertura` no resolvía las variables, dijo INCOMPLETA y la sesión repitió las lecturas con la herramienta de lectura. Además, `/kit-adoptar` no corrió `indices.py comprobar` en un proyecto con 12 índices de carpeta, y las conclusiones fundadas en un hecho no leído (RK-168, tres casos) no tenían freno en los comandos que proponen. | Lo que se lee con una herramienta del kit cuenta aunque la orden use variables simples o un bucle; una conclusión sobre un hecho del proyecto o del kit se funda en haberlo leído, y si no, se dice inferido y se confirma antes de proponer o escribir. | La cobertura solo reconocía rutas escritas a la vista; los comandos `kit-adoptar`, `kit-retomar` y `kit-revisar` no pedían distinguir lo leído de lo inferido; `kit-adoptar` no proponía poner al día los índices de carpeta. | `cobertura.py` expande asignaciones `NOMBRE=valor` y bucles `for x in ...; do ...; done` antes de reconocer qué archivo lee la orden (`expandir_variables`; no ejecuta nada ni entiende `$(...)`); dos pruebas nuevas, una de ellas reproduce la orden real y falla con el código anterior. Una frase en los tres comandos con la regla de lo leído frente a lo inferido, y en `kit-adoptar` una fila opcional que corre `indices.py comprobar` (solo lectura) y propone ponerlos al día si dice DIFERENCIAS. RK-168 se aplica solo en los comandos, por decisión de Felipe: no cambia la versión del kit ni obliga a adoptar de nuevo. | `Codigo/Herramientas_de_sesion/cobertura.py` y `pruebas/test_cobertura.py`; `Adaptadores/Comandos_del_kit/skills/kit-adoptar`, `kit-retomar` y `kit-revisar` (SKILL.md). |
+
+Flujo local 5 de 5 y coherencia en 0. Sin observar: la fila de índices de `/kit-adoptar` y la frase de lo inferido en una sesión real, y la cobertura con una orden de shell más compleja que variables simples y bucles. Hay que reinstalar los comandos con `instalar.py` para que otros proyectos los reciban.
+
 ## MK-246 — versión 3.24.0: /kit-reorganizar y la regla de estructura nombra la tabla de movimientos · 2026-11-09 · RK-173
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

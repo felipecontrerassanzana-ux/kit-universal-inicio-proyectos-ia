@@ -290,9 +290,39 @@ def herramientas(eventos: list[dict]) -> list[tuple[str, dict]]:
     return salida
 
 
+ASIGNACION = re.compile(r"(?:^|[;&\n])[ \t]*([A-Za-z_]\w*)=(\"[^\"\n]*\"|'[^'\n]*'|[^\s;&|\"']*)")
+BUCLE_FOR = re.compile(r"\bfor[ \t]+([A-Za-z_]\w*)[ \t]+in[ \t]+(.+?)[ \t]*;[ \t]*do[ \t]+(.*?)[ \t]*;[ \t]*done\b", re.DOTALL)
+VALOR_LISTA = re.compile(r"\"[^\"]*\"|'[^']*'|[^\s\"']+")
+
+
+def _sin_comillas(valor: str) -> str:
+    return valor[1:-1] if len(valor) >= 2 and valor[0] == valor[-1] and valor[0] in "\"'" else valor
+
+
+def _sustituir(texto: str, variables: dict[str, str]) -> str:
+    for nombre, valor in variables.items():
+        texto = re.sub(r"\$\{" + re.escape(nombre) + r"\}|\$" + re.escape(nombre) + r"(?!\w)", lambda _m, v=valor: v, texto)
+    return texto
+
+
+def expandir_variables(orden: str) -> str:
+    """Una orden de shell con variables simples (`L=ruta; python "$L" ...`) o un bucle `for s in a b; do ...; done`,
+    escrita con los valores a la vista, para reconocer qué archivo lee. No ejecuta nada ni entiende `$(...)`."""
+    variables: dict[str, str] = {}
+    for m in ASIGNACION.finditer(orden):
+        variables[m.group(1)] = _sustituir(_sin_comillas(m.group(2)), variables)
+    texto = _sustituir(orden, variables)
+
+    def desplegar(m: re.Match[str]) -> str:
+        valores = [_sin_comillas(v) for v in VALOR_LISTA.findall(m.group(2))]
+        return " ; ".join(_sustituir(m.group(3), {m.group(1): v}) for v in valores)
+
+    return BUCLE_FOR.sub(desplegar, texto)
+
+
 def segmentos(orden: str) -> list[list[str]]:
     partes = []
-    for trozo in re.split(r"&&|\|\||;|\||\n", orden):
+    for trozo in re.split(r"&&|\|\||;|\||\n", expandir_variables(orden)):
         try:
             fichas = shlex.split(trozo, posix=True)
         except ValueError:
