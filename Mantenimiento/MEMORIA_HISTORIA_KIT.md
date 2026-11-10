@@ -15,6 +15,7 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
+- 2026-11-10 · Sesión bh: 3.25.0 integrada en main y caso C-60
 - 2026-11-10 · 2026-11-10 — sesión bg: RK-176 y RK-27 (versión 3.25.0)
 - 2026-11-10 · descarta RK-168, cierra RK-18/29/44, corrige RK-169 y deja RK-176 y RK-27 para la próxima tanda
 - 2026-11-10 · Sesión be: cobertura con variables de shell, RK-168 en los comandos, verificador de enlaces, tabla de movimientos y reorden de WTP (MK-247 a MK-249, C-59)

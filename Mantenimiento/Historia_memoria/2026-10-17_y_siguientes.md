@@ -2,6 +2,12 @@
 
 Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). La entrada más reciente va primero.
 
+## 2026-11-10 · Sesión bh: 3.25.0 integrada en main y caso C-60
+
+Felipe autorizó integrar la rama de la 3.25.0 y corrió /kit-informe en Web Tu Punto de Inicio. El mantenimiento leyó el registro de esa sesión, el PDF y las decisiones del proyecto, y encontró que el comando llega a un PDF de borrador en una invocación, con cinco fallos de detalle (etapas sin decir, logo y color empaquetados, 26 marcas contadas y eran 27, defectos del PDF no reportados y una afirmación sin marca). Quedó como C-60 y RK-177.
+
+Estado que dejó de ser vigente: La rama rk-176-rk-27-v3-25 estaba sin integrar en main y la 3.25.0 sin observar en un proyecto real.
+
 ## 2026-11-10 · 2026-11-10 — sesión bg: RK-176 y RK-27 (versión 3.25.0)
 
 Felipe respondió a la retoma: pidió aplicar RK-176 y aprobó la redacción de RK-27; cerró RK-164, RK-158 y RK-161 (sin pruebas en los servidores de GitHub no hay cuota que vigilar); dijo que RK-169 se verá en Web Tecno y que el paso de estilo de `/kit-informe` necesitaba ajuste. Comprobado antes de responder a sus preguntas: RK-174 y RK-175 no están hechas (MK-248 y MK-249 fueron otros ajustes del mismo comando) y RK-165 y RK-167 no tienen un fallo observado que las cierre.

@@ -8,6 +8,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+### Agregado
+
+- Caso C-60, el primer uso real de /kit-informe 3.25.0, y RK-177 con las mejoras que mostró (MK-252) ([MK-252](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ### Cambiado
 
 - `/kit-informe` pregunta si el documento es un borrador, un preinforme o entrega de avance, o el informe final, proponiéndolo según los informes anteriores del proyecto (MK-251) ([MK-251](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).

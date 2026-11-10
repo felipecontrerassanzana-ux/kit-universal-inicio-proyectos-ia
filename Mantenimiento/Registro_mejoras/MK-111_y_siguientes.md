@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-252 — Caso C-60: /kit-informe de la 3.25.0 sobre el Preinforme 2 de un proyecto real, y RK-177 con los fallos que mostró · 2026-11-10 · RK-169
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| 2026-11-10: Felipe corrió /kit-informe 3.25.0 en Web Tu Punto de Inicio y pidió al mantenimiento verificar el chat. El registro de la sesión, el PDF, el texto y las decisiones del proyecto mostraron un comando que llega a un PDF de borrador en una invocación, con fallos de detalle. | MK-250 y MK-251: ronda única de preguntas, tipo de documento, PDF de borrador con «BORRADOR» y marcas visibles; el paso 1 manda decir las etapas antes de preguntar y el paso 2, preguntar el logo y el color. | La sesión no dijo las etapas al usuario, empaquetó logo y color en una opción, contó 26 marcas y eran 27, no vio que el PDF parte «72 / %» entre líneas ni el fondo cuadriculado del logo, y dejó sin marca una afirmación sobre lo que Felipe hace. | Se anota el caso C-60 con lo que hizo bien y lo que falló, se actualiza RK-169 con lo observado y se abre RK-177 con las mejoras de /kit-informe y del generador. No cambia ningún comando ni regla. | Mantenimiento/CASOS_DE_TRASPASO.md; Mantenimiento/ROADMAP_KIT.md; registro de mejoras, CHANGELOG, memoria, historia y bitácora |
+
+Solo registro. Sin cambio de versión. Las mejoras de RK-177 están sin hacer.
+
 ## MK-251 — /kit-informe pregunta qué es el documento (borrador, preinforme o informe final) según los informes anteriores · 2026-11-10
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
