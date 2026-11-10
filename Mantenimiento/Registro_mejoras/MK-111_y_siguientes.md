@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-248 — El verificador cuenta los enlaces entre ángulos con espacios y /kit-reorganizar muestra la tabla fila por fila y fija el nivel por pasos · 2026-11-10
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| C-59: el verificador de proyecto dio 11 enlaces rotos en tres registros y eran 14, porque su expresión no reconocía los destinos entre ángulos con espacios y paréntesis (`<Segundo preinforme … (borrador B).pdf>`); el mantenimiento dio el 11 por exacto sin contarlos. En el primer uso real de `/kit-reorganizar`, la sesión mostró la tabla agrupada por carpeta de destino y no fila por fila, y decidió el reparto por tema en el nivel intermedio sin decirlo, porque la línea de nivel del comando nombraba los dos niveles sin decir cuál rige al empezar. | Un enlace roto se cuenta aunque su destino lleve espacios y paréntesis entre ángulos; la tabla de un reorden se aprueba viéndola entera, y leer y decidir por tema pide el nivel más capaz. | `ENLACE` de `verificar_proyecto.py` solo aceptaba `[^)\s]+`; `kit-reorganizar` decía «intermedio para aplicar; el más capaz para decidir» sin fijar el paso en que cambia. | `ENLACE` acepta `<…>` con cualquier carácter salvo `>`; una prueba nueva con un destino entre ángulos, con espacios y paréntesis, que falla con el código anterior; contra Web Tu Punto de Inicio, ya sin rotos, da cero errores de enlaces. `kit-reorganizar`: el más capaz para los pasos 1 a 3 y el intermedio para aplicar (pasos 4 a 9), con el aviso al empezar si el modelo no es el más capaz, y la tabla se muestra completa, una fila por archivo o carpeta. | `Codigo/Verificador_de_proyecto/verificar_proyecto.py` y `pruebas/test_verificar_proyecto.py`; `Adaptadores/Comandos_del_kit/skills/kit-reorganizar/SKILL.md`; caso C-59 corregido (eran 14 y no 11) y ampliado con el reorden. |
+
+Flujo local y coherencia comprobados antes de integrar. Sin observar: `/kit-reorganizar` con las dos precisiones en el reorden real, y el verificador con otros formatos de enlace (referencias `[id]: ruta`, RK-174). Los comandos se reinstalan con `instalar.py`.
+
 ## MK-247 — La cobertura entiende variables y bucles de shell; los comandos distinguen lo leído de lo inferido y adoptar propone los índices · 2026-11-10 · RK-168
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

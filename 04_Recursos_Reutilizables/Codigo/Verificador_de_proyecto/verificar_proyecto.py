@@ -59,7 +59,7 @@ NOMBRES_DE_REGISTRO = ("HISTORIA", "DECISIONES", "CHANGELOG", "BITACORA", "BITÁ
 
 LINEA_DE_ESTADO = re.compile(r"^Estado:\s*(EN_EJECUCION|PAUSADO|TERMINADO|POR_CONFIRMAR)\b")
 MARCADOR_DE_RUTA = "[RUTA_DEL_KIT]"
-ENLACE = re.compile(r"(?<!\!)\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+ENLACE = re.compile(r"(?<!\!)\[[^\]]*\]\((<[^>\n]+>|[^)\s]+)(?:\s+\"[^\"]*\")?\)")
 ENCABEZADO = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 
 SECRETOS = (
