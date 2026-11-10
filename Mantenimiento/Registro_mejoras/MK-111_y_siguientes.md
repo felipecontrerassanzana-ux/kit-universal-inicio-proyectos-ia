@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-254 — Caso C-61 (/kit-informe con la 3.25.0 y el arreglo de MK-253 en un proyecto real) y RK-178 (formato de pesos en los gráficos) · 2026-11-10 · RK-178
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Felipe corrió `/kit-informe` de nuevo en Web Tu Punto de Inicio con el kit en `main` y pidió verificar el chat: el PDF de borrador v2 mostró «6613 pesos» en un gráfico, sin el formato chileno. | El generador de informes dibuja los gráficos con las cifras tal como vienen del Markdown; ninguna regla fija el formato de dinero. | El signo del peso chileno es `$` y los miles se separan con punto (`$6.613`); el gráfico escribió «6613 pesos». | Se registra el caso C-61 en el resumen y en su entrada, y la mejora RK-178 en el roadmap, sin tocar código; RK-177 y RK-169 reciben lo observado. | `Mantenimiento/CASOS_DE_TRASPASO.md`, `Mantenimiento/ROADMAP_KIT.md`, `Mantenimiento/MEMORIA_PERSISTENTE_KIT.md` |
+
+Leído por el mantenimiento en el registro de la sesión de WTP (13:15 a 13:27), en solo lectura. Salió bien: dijo las etapas antes de preguntar, contó 27 marcas por código, hizo una ronda de preguntas, usó el generador con el arreglo de MK-253 (27 espacios sin corte y `mix-blend-mode` en el HTML) y miró las 18 páginas. Sin observar: el logo en el PDF (es un `.jpg` sin transparencia); (e) no se pudo evaluar leyendo el chat. Pendiente de la siguiente tanda: RK-178.
+
 ## MK-253 — El generador de informes no separa un número de su «%» y funde el fondo blanco del logo en la portada · 2026-11-10 · RK-177
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
