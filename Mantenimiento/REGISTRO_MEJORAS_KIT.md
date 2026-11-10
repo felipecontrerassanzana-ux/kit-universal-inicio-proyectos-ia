@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-248 — El verificador cuenta los enlaces entre ángulos con espacios y /kit-reorganizar muestra la tabla fila por fila y fija el nivel por pasos · 2026-11-10
 - MK-247 — La cobertura entiende variables y bucles de shell; los comandos distinguen lo leído de lo inferido y adoptar propone los índices · 2026-11-10 · RK-168
 - MK-246 — versión 3.24.0: /kit-reorganizar y la regla de estructura nombra la tabla de movimientos · 2026-11-09 · RK-173
 - MK-245 — Publicación de la versión 3.23.0 · 2026-11-09

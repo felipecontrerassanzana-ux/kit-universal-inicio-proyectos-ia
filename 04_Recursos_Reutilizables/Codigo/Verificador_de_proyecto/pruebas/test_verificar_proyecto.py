@@ -180,6 +180,15 @@ class PruebasVerificador(unittest.TestCase):
         self.assertIn("tiene 3 enlaces rotos", hallazgos[0].mensaje)
         self.assertIn("README.md:1", hallazgos[0].donde)
 
+    def test_enlace_con_angulos_espacios_y_parentesis_se_comprueba(self) -> None:
+        # Fallo observado (C-59): un destino entre ángulos con espacios y paréntesis no se contaba como roto.
+        escribir(self.raiz, "README.md", "[roto](<Informe 2026 (borrador B).pdf>) [bien](<Otro informe (v2).md>)\n")
+        escribir(self.raiz, "Otro informe (v2).md", "x\n")
+        hallazgos = vp.verificar(self.raiz)
+        self.assertEqual(categorias(hallazgos), ["ERROR:enlaces"])
+        self.assertIn("Informe 2026 (borrador B).pdf", hallazgos[0].mensaje)
+        self.assertIn("que no existe", hallazgos[0].mensaje)
+
     def test_un_enlace_que_empieza_con_barra_no_es_relativo_y_se_ignora(self) -> None:
         escribir(self.raiz, "README.md", "[sitio](/assets/logo.png)\n")
         self.assertEqual(vp.verificar(self.raiz), [])

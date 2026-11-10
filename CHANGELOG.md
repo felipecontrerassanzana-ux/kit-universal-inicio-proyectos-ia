@@ -10,10 +10,12 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Cambiado
 
+- `/kit-reorganizar` pide el más capaz para leer y decidir por tema y muestra la tabla completa, fila por fila (MK-248) ([MK-248](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `/kit-adoptar`, `/kit-retomar` y `/kit-revisar` piden fundar una conclusión en haber leído el hecho, y `/kit-adoptar` propone poner al día los índices de carpeta (MK-247, RK-168) ([MK-247](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ### Corregido
 
+- El verificador de proyecto cuenta como rotos los enlaces con destino entre ángulos, espacios y paréntesis (MK-248, C-59) ([MK-248](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - La cobertura de lectura reconoce `leer_seccion.py` llamado con variables de shell o dentro de un bucle (MK-247, C-59) ([MK-247](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ## [3.24.0] - 2026-11-09
