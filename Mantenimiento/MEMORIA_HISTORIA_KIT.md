@@ -15,6 +15,7 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
+- 2026-11-09 · RK-173: /kit-reorganizar
 - 2026-11-09 · versión 3.23.0: mover_archivos.py (RK-171, RK-172) y la propuesta RK-173
 - 2026-11-09 · retoma y diseño de RK-171 y RK-172 (mover archivos sin romper enlaces)
 - 2026-11-09 · Charla de Web Tu Punto de Inicio leida y RK-170 (indices de carpeta con control mecanico)

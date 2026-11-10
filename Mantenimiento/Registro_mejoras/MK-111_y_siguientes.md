@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-246 — versión 3.24.0: /kit-reorganizar y la regla de estructura nombra la tabla de movimientos · 2026-11-09 · RK-173
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Pedir «haz el reordenamiento» no aseguraba que la sesión usara `mover_archivos.py`: la única mención estaba en la viñeta de los registros históricos del bloque 05, la memoria de un proyecto real traía un plan anterior con herramientas y nombres a mano, y RK-168 muestra sesiones que no encuentran lo que el kit trae (observación de Felipe, 2026-11-09) | Bloque 05 y plantilla 11: un reorden no se cierra con enlaces rotos que causó él, y el movimiento se anota en la tabla de movimientos que aplica `mover_archivos.py` (MK-244, RK-172) | La regla de estructura («ante ajustes autorizados, conserva fuentes y comprueba rutas») no decía con qué se mueve ni se reordena, y no había un comando que encadenara los pasos | Comando nuevo `/kit-reorganizar` con nueve pasos: línea base con `mover_archivos.py comprobar` e `indices.py mapa`, lectura de lo que decide el tema, tabla por tema aprobada por la persona, simulación, aplicación, dos commits, índices de carpeta al día y registro en la memoria. Una frase en la regla de estructura del bloque 05 y de la plantilla 11 nombra la tabla, la herramienta y el comando aunque el responsable no los nombre. Once comandos: pruebas de PowerShell del instalador, README, manual, guía de comandos, niveles de modelo y diagramas ajustados. Versión 3.24.0 (MENOR) | `skills/kit-reorganizar/SKILL.md`, `01_Inicio_Universal/05_AGENTS_PLANTILLA.md`, `Plantillas/11_AGENTS_BREVE.md`, `Comandos_del_kit/README.md`, `Claude_Code/MODELOS.md`, `probar-mantenimiento.ps1`, `probar-pasos.ps1`, `generar_diagramas.py` y `capas_del_kit_*.svg`, `ARQUITECTURA_DEL_KIT.md`, README y manual |
+
+Por indicación de Felipe («haz el 1»). Decide la pregunta 3 del borrador de RK-171: el comando se crea ya y se ajusta tras el primer reorden real, en vez de esperarlo. Comprobado: las dos órdenes que el comando manda ejecutar (`mover_archivos.py comprobar` e `indices.py mapa`) corren con esa sintaxis; las 27 pruebas de `instalar.py` (incluida la de que todas las rutas escritas en los comandos existen) y el comprobador de coherencia. No comprobado: el comando en una sesión real sobre un proyecto, el instalador con once comandos en un equipo limpio y los nombres que propone la IA al agrupar por tema.
+
 ## MK-245 — Publicación de la versión 3.23.0 · 2026-11-09
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

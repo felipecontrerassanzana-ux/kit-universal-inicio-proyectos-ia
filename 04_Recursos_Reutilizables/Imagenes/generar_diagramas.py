@@ -238,7 +238,7 @@ $marcadores
 
 CAPAS = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 400" width="912" height="400" role="img" aria-labelledby="titulo desc">
   <title id="titulo">Las capas del kit</title>
-  <desc id="desc">De arriba abajo: la persona escribe un comando y decide. Los comandos del kit, diez procedimientos instalados para Claude Code, ChatGPT Codex y OpenCode, llaman a las herramientas locales, escritas en Python y PowerShell sin dependencias externas. Las herramientas leen y escriben los archivos del proyecto bajo Git, que son la única fuente de verdad: reglas, memoria, decisiones, registros y entregables. A un lado, las reglas y el método, que son texto que lee la IA: el núcleo común, los métodos transversales y los módulos por tipo de proyecto.</desc>
+  <desc id="desc">De arriba abajo: la persona escribe un comando y decide. Los comandos del kit, once procedimientos instalados para Claude Code, ChatGPT Codex y OpenCode, llaman a las herramientas locales, escritas en Python y PowerShell sin dependencias externas. Las herramientas leen y escriben los archivos del proyecto bajo Git, que son la única fuente de verdad: reglas, memoria, decisiones, registros y entregables. A un lado, las reglas y el método, que son texto que lee la IA: el núcleo común, los métodos transversales y los módulos por tipo de proyecto.</desc>
 $marcadores
 
   <rect x="0.5" y="0.5" width="911" height="399" rx="16" fill="$fondo" stroke="$borde_fondo"/>
@@ -255,7 +255,7 @@ $marcadores
     <!-- Comandos -->
     <rect x="0" y="100" width="560" height="72" rx="12" fill="$caja" stroke="$borde_paso" stroke-width="1.4"/>
     <text x="280" y="126" font-size="15" font-weight="600" fill="$texto" text-anchor="middle">Comandos del kit</text>
-    <text x="280" y="145" font-size="12" fill="$texto_suave" text-anchor="middle">diez procedimientos que la persona invoca, instalados para</text>
+    <text x="280" y="145" font-size="12" fill="$texto_suave" text-anchor="middle">once procedimientos que la persona invoca, instalados para</text>
     <text x="280" y="161" font-size="12" fill="$texto_suave" text-anchor="middle">Claude Code, ChatGPT Codex y OpenCode</text>
     <line x1="280" y1="172" x2="280" y2="190" stroke="$flecha" stroke-width="1.8" marker-end="url(#gris)"/>
     <text x="292" y="185" font-size="11" fill="$texto_suave">llaman a</text>

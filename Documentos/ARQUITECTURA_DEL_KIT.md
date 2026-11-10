@@ -1,6 +1,6 @@
 # Arquitectura del Kit Universal de Inicio de Proyectos con IA
 
-Versión del kit 3.23.0 · 2026-11-09. Este documento explica cómo está construido el kit y por qué. Es para quien quiera entender qué implica adoptarlo: una persona de ingeniería que evalúa si confiar en él, quien lo mantiene, o quien lo quiere extender. No enseña a usarlo: para eso están el [README](../README.md) y el [manual de usuario](../MANUAL_USUARIO.md). Tampoco repite el inventario de archivos ni las cifras de cada versión, porque cambian con cada cambio; esas viven en el README y en el [CHANGELOG](../CHANGELOG.md).
+Versión del kit 3.24.0 · 2026-11-09. Este documento explica cómo está construido el kit y por qué. Es para quien quiera entender qué implica adoptarlo: una persona de ingeniería que evalúa si confiar en él, quien lo mantiene, o quien lo quiere extender. No enseña a usarlo: para eso están el [README](../README.md) y el [manual de usuario](../MANUAL_USUARIO.md). Tampoco repite el inventario de archivos ni las cifras de cada versión, porque cambian con cada cambio; esas viven en el README y en el [CHANGELOG](../CHANGELOG.md).
 
 Autoría: Felipe Contreras, con Claude.
 
@@ -33,7 +33,7 @@ El código es determinista, no consume contexto y no alucina. La IA aporta juici
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="04_Recursos_Reutilizables/Imagenes/capas_del_kit_oscuro.svg">
   <source media="(prefers-color-scheme: light)" srcset="04_Recursos_Reutilizables/Imagenes/capas_del_kit_claro.svg">
-  <img alt="Capas del kit, de arriba abajo: la persona escribe un comando y decide; los comandos del kit, diez procedimientos instalados para Claude Code, ChatGPT Codex y OpenCode, llaman a las herramientas locales, en Python y PowerShell sin dependencias externas; las herramientas leen y escriben los archivos del proyecto bajo Git, la única fuente de verdad (reglas, memoria, decisiones, registros y entregables). A un lado, las reglas y el método, texto que lee la IA: el núcleo común, los métodos transversales y los módulos por tipo de trabajo" src="../04_Recursos_Reutilizables/Imagenes/capas_del_kit_claro.svg">
+  <img alt="Capas del kit, de arriba abajo: la persona escribe un comando y decide; los comandos del kit, once procedimientos instalados para Claude Code, ChatGPT Codex y OpenCode, llaman a las herramientas locales, en Python y PowerShell sin dependencias externas; las herramientas leen y escriben los archivos del proyecto bajo Git, la única fuente de verdad (reglas, memoria, decisiones, registros y entregables). A un lado, las reglas y el método, texto que lee la IA: el núcleo común, los métodos transversales y los módulos por tipo de trabajo" src="../04_Recursos_Reutilizables/Imagenes/capas_del_kit_claro.svg">
 </picture>
 </p>
 
@@ -171,7 +171,7 @@ Una segunda IA que audite el repositorio no se acepta a ciegas: cada hallazgo se
 
 **Límites actuales.** El [README](../README.md) lleva la lista vigente de lo probado y lo no probado; aquí quedan los que son de diseño:
 
-- **Asimetría entre aplicaciones.** Los diez comandos se instalan en las tres aplicaciones, pero la medición de horas y tokens, el aviso por gancho y la cobertura comprobada por código leen hoy los registros de Claude Code. En OpenCode y en ChatGPT Codex la lectura se declara a mano. Está en investigación qué registro guarda cada una. Para Codex hay un gancho opcional que le dice a la IA qué modelo está en uso, con la traducción de niveles a sus modelos todavía provisional.
+- **Asimetría entre aplicaciones.** Los once comandos se instalan en las tres aplicaciones, pero la medición de horas y tokens, el aviso por gancho y la cobertura comprobada por código leen hoy los registros de Claude Code. En OpenCode y en ChatGPT Codex la lectura se declara a mano. Está en investigación qué registro guarda cada una. Para Codex hay un gancho opcional que le dice a la IA qué modelo está en uso, con la traducción de niveles a sus modelos todavía provisional.
 - **Uso real frente a pruebas.** Recibir, adoptar, revisar, retomar, redactar y cerrar tienen rodaje real, casi todo en Claude Code. Otros flujos se validaron en sesiones autónomas sobre copias y esperan su primer recorrido en un encargo real.
 - **Adopción gradual.** Una versión nueva del kit nunca se impone a un proyecto en marcha: la adopta la persona cuando decide, con `/kit-adoptar`. Los proyectos pueden seguir en versiones anteriores.
 - **Plataforma.** El instalador y el núcleo recuperable son de Windows. Las herramientas en Python no dependen del sistema.

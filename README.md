@@ -8,7 +8,7 @@ El kit propone una salida sencilla: que el proyecto viva en una carpeta de tu co
 
 Para que eso funcione, el kit reúne los métodos y las plantillas que indican qué escribir y cómo, unos comandos que guían a tu aplicación de IA paso a paso y, en Windows, un instalador que deja el equipo listo.
 
-**Versión metodológica: 3.23.0 · 2026-11-09 · Repositorio privado, de uso no comercial ([licencia](LICENSE)).**
+**Versión metodológica: 3.24.0 · 2026-11-09 · Repositorio privado, de uso no comercial ([licencia](LICENSE)).**
 
 [Cómo funciona](#cómo-funciona) · [Qué cambia](#qué-cambia-en-tu-forma-de-trabajar) · [Para quién es](#para-quién-es-y-qué-necesitas) · [Cómo empezar](#cómo-empezar) · [Los comandos](#los-comandos) · [Cómo se opera](#cómo-se-opera) · [Qué incluye](#qué-incluye) · [Estado y límites](#estado-y-límites) · [Manual de usuario](MANUAL_USUARIO.md) · [Arquitectura](Documentos/ARQUITECTURA_DEL_KIT.md)
 
@@ -84,6 +84,7 @@ Los comandos son la forma práctica de seguir ese ciclo sin tener que recordar c
 | `/kit-pausar` y `/kit-reactivar` | Cuando decides detener un proyecto y cuando decides retomarlo |
 | `/kit-redactar` | Cuando tienes que escribir o revisar un documento que leerá una persona: un README, un manual, una guía |
 | `/kit-informe` | Cuando tienes que entregar un informe a alguien de fuera del trabajo |
+| `/kit-reorganizar` | Cuando la documentación de un proyecto creció y hay que reordenarla por tema sin romper enlaces |
 
 La [guía de los comandos](04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/README.md) explica qué hace cada uno, y el [manual](MANUAL_USUARIO.md#el-ciclo-de-un-proyecto) cuenta cada momento del ciclo y cómo pedirlo con tus palabras. Claude Code tiene además un [adaptador](04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md) que bloquea la escritura en los proyectos pausados, crea accesos directos y calcula las horas y los tokens que consume cada proyecto. ChatGPT Codex tiene el suyo, con un [gancho opcional](04_Recursos_Reutilizables/Adaptadores/Codex/README.md) que le dice a la IA qué modelo está en uso.
 
@@ -196,7 +197,7 @@ Ejemplos de selección:
 
 ## Estado y límites
 
-- **Versión 3.23.0, del 2026-11-09.** El [CHANGELOG](CHANGELOG.md) cuenta qué cambió en cada versión.
+- **Versión 3.24.0, del 2026-11-09.** El [CHANGELOG](CHANGELOG.md) cuenta qué cambió en cada versión.
 - **Qué está probado.** Recibir, adoptar, revisar, retomar y cerrar sesiones con los comandos se observó en casos reales, casi todos en Claude Code; en OpenCode, solo la adopción, y en ChatGPT Codex, una prueba guiada del instalador y de los comandos de entrada y cierre. `/kit-redactar` se usó en este README y en el manual. El instalador se probó en dos equipos.
 - **Qué se probó sobre copias.** Retomar, cerrar, adoptar, iniciar, pausar y reactivar se ejecutaron en sesiones de Claude Code sin intervención, sobre copias de seis proyectos y uno de ensayo. En cada retoma se comprobó por código que la IA leyó todo lo exigido, y con preguntas de control que lo entendió. Esto no reemplaza el uso real. `/kit-iniciar`, `/kit-pausar` y `/kit-reactivar` todavía no se usan en un proyecto real, y `/kit-informe` se ejecutó solo sobre copias, sin un uso real todavía. Faltan además el traspaso de un proyecto copiado entre carpetas o hacia otra aplicación, y recibir o adoptar un proyecto con un modelo de ChatGPT Codex. Tampoco se ha visto en un proyecto real con código la herramienta de pruebas por alcance. Las revisiones de documentos, enlaces y sintaxis no equivalen a probar la metodología con otras personas, aplicaciones o entornos.
 - **Licencia de uso no comercial.** Puedes usar, copiar, adaptar y compartir el kit con atribución, sin venderlo ni cobrar por él. El detalle está en [LICENSE](LICENSE).

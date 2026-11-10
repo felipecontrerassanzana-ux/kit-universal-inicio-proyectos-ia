@@ -1,6 +1,6 @@
 # Manual de usuario del Kit Universal de Inicio de Proyectos con IA
 
-Versión del kit 3.23.0 · 2026-11-09. Este manual explica cómo conducir un proyecto con una IA usando el kit, sea cual sea la aplicación que uses. No hace falta programar.
+Versión del kit 3.24.0 · 2026-11-09. Este manual explica cómo conducir un proyecto con una IA usando el kit, sea cual sea la aplicación que uses. No hace falta programar.
 
 Por dónde empezar, según lo que necesites:
 
@@ -156,6 +156,7 @@ Cuando hay que informar a alguien de fuera del trabajo, como una gerencia, un du
 | Reactivar | `/kit-reactivar` | «Levanta la pausa con este alcance: [alcance]» |
 | Documento para personas | `/kit-redactar` | «Escribe [documento] para [lector] con la revisión editorial del método de narrativa del kit» |
 | Informe | `/kit-informe` | «Prepara un informe para [destinatario] según la plantilla 12 del kit» |
+| Reordenar archivos | `/kit-reorganizar` | «Reordena [carpeta] por tema sin romper enlaces» |
 
 Los comandos siguen cada paso sin que tengas que recordarlo. Los pedidos con tus palabras funcionan porque las reglas del proyecto están en `AGENTS.md`, pero dependen más de cómo los pidas. Los mismos comandos se instalan en ChatGPT Codex y en OpenCode, con el instalador del kit; en OpenCode se escriben con `@` (`@kit-retomar`). En OpenCode solo se ha observado la adopción, en dos proyectos, y sus fallos llevaron a ajustar los comandos. En ChatGPT Codex se probaron una vez, con ayuda, el instalador y los comandos de entrada y cierre; falta recibir o adoptar un proyecto con un modelo de Codex.
 

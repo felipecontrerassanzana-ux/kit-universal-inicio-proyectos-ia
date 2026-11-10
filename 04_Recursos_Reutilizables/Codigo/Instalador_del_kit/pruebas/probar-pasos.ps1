@@ -195,7 +195,7 @@ try {
         Exigir ($simulado.codigo -eq 0 -and -not (Test-Path -LiteralPath $destino)) "La simulación escribió o falló: $($simulado.texto)"
         $real = Ejecutar-Paso "04-instalar-comandos.ps1" @("-Aplicaciones", "claude-code", "-CarpetaDatos", (Join-Path $temporal "datos"), "-Destino", $destino)
         Exigir ($real.codigo -eq 0) "La instalación falló: $($real.texto)"
-        Exigir (@(Get-ChildItem -LiteralPath $destino -Directory).Count -ge 10) "No instaló los diez comandos"
+        Exigir (@(Get-ChildItem -LiteralPath $destino -Directory).Count -ge 11) "No instaló los once comandos"
         Exigir ((Ejecutar-Paso "04-instalar-comandos.ps1" @("-Aplicaciones", "claude-code", "-KitRaiz", $temporal)).codigo -eq 1) "Un kit vacío debe fallar"
     }
 

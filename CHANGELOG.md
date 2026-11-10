@@ -8,6 +8,26 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+## [3.24.0] - 2026-11-09
+
+Por qué MENOR: La regla de estructura del bloque 05 y de la plantilla 11 nombra la tabla de movimientos, mover_archivos.py y /kit-reorganizar (MK-246, RK-173): un reorden se hace con la herramienta que no deja enlaces rotos aunque el responsable no la nombre. El comando nuevo y los demás cambios sin publicar son herramientas y comandos y salen en la misma versión.
+
+### Agregado
+
+- `/kit-reorganizar`: reordena archivos de un proyecto por tema con la tabla de movimientos y `mover_archivos.py`, sin enlaces rotos, y deja los índices de carpeta al día (RK-173, MK-246) ([MK-246](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Cambiado
+
+- La regla de estructura del bloque 05 y de la plantilla 11 nombra la tabla de movimientos, `mover_archivos.py` y `/kit-reorganizar` para mover o reordenar archivos, aunque el responsable no los nombre ([MK-246](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Para adoptarla
+
+C:/Program Files/Git/kit-adoptar actualiza la regla de estructura del bloque de reglas y de la plantilla breve del proyecto (una frase). Para recibir /kit-reorganizar, reinstala los comandos con el instalador del kit o instalar.py.
+
+### Comprobación
+
+Las dos órdenes que el comando manda ejecutar corren con su sintaxis; 27 pruebas de instalar.py, incluida la de que las rutas de los comandos existen; comprobador de coherencia sin problemas. No se observó el comando en un reorden real.
+
 ## [3.23.0] - 2026-11-09
 
 Por qué MENOR: MK-244 precisó una regla del núcleo (RK-172): un registro histórico protege su contenido y no sus enlaces; si un archivo se mueve se corrige solo el destino del enlace y un reorden no se cierra con enlaces rotos que causó él. Las demás unidades sin publicar (MK-237 a MK-243) son herramientas y comandos y salen en la misma versión por la regla de agrupar.

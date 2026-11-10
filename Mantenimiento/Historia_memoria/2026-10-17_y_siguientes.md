@@ -2,6 +2,12 @@
 
 Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). La entrada más reciente va primero.
 
+## 2026-11-09 · RK-173: /kit-reorganizar
+
+Felipe pidió «haz el 1». Se creó el comando con nueve pasos y se precisó la regla de estructura del bloque 05 y de la plantilla 11. Se comprobó la sintaxis de las órdenes que manda ejecutar y las 27 pruebas de `instalar.py`; falta usarlo en un reorden real.
+
+Estado que dejó de ser vigente: Estado vigente de la sesión bc, que proponía RK-173 como primera acción.
+
 ## 2026-11-09 · versión 3.23.0: mover_archivos.py (RK-171, RK-172) y la propuesta RK-173
 
 Este apartado se reemplaza en cada cambio y no pasa de unos 10 KB (DK-052, que reemplazó el tope de 8 KB de DK-046). Lo fechado está en la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md), que no se reescribe.
