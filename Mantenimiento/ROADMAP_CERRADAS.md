@@ -4,6 +4,7 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-26 | Cerrada el 2026-11-10 por Felipe: observaba la versión 3.1.0, que ya quedó atrás; el kit va en la 3.25.0. |
 | RK-161 | Cerrada el 2026-11-10 por Felipe, por la misma razón que RK-158: sin pruebas en GitHub no hay cuota que cuidar. |
 | RK-158 | Cerrada el 2026-11-10 por Felipe: no se corre nada en los servidores de GitHub, solo se sube información, que no gasta cuota; no hace falta vigilarla. |
 | RK-164 | Cerrada el 2026-11-10 por Felipe: la IA no puede cambiar el modelo de la sesión con las herramientas vigentes; se revisará si aparece una vía. |

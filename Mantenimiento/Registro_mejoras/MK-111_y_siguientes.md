@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-251 — /kit-informe pregunta qué es el documento (borrador, preinforme o informe final) según los informes anteriores · 2026-11-10
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Felipe, 2026-11-10, sobre MK-250: el comando debía preguntar si el documento es un borrador, para dejarlo marcado, un preinforme o entrega de avance, si ya se hicieron anteriores, o el informe final. | MK-250 marcaba como «BORRADOR» todo PDF con marcas por confirmar y daba un nombre natural al entregable, sin distinguir qué tipo de documento era. | El comando no buscaba informes anteriores ni preguntaba el estado del documento, así que un preinforme de una serie se trataba igual que un informe final. | En la ronda única de preguntas de /kit-informe, antes que nada, el comando busca informes o preinformes anteriores del tema en los entregables y en la memoria y pregunta qué es el documento, proponiendo según esa búsqueda: borrador (queda marcado hasta que se apruebe), preinforme o entrega de avance (lleva número y fecha) o informe final. Mientras queden marcas, el PDF va con «BORRADOR»; el entregable lleva el nombre según lo elegido. La elección se registra en la memoria del proyecto. | 04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills/kit-informe/SKILL.md |
+
+Pedido de Felipe. Cambia solo un comando, sin cambio de versión. Sin observar en una sesión real. RK-26 cerrada por Felipe en la misma sesión.
+
 ## MK-250 — /kit-informe llega a un PDF de borrador en una invocación y la regla del mensaje mixto distingue una orden de un plan · 2026-11-10 · RK-176
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
