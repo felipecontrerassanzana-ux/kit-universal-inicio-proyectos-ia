@@ -52,6 +52,8 @@ def en_linea(texto: str) -> str:
 
     texto = re.sub(r"`([^`]+)`", guardar, texto)
     texto = html.escape(texto, quote=False)
+    # Un número y su «%» no se separan al cortar la línea (RK-177 d).
+    texto = re.sub(r"(\d) %", "\\1\u00a0%", texto)
     texto = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: f'<a href="{html.escape(m.group(2))}">{m.group(1)}</a>', texto)
     texto = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", texto)
     texto = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", texto)

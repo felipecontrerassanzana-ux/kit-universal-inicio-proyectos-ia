@@ -52,6 +52,15 @@ class PruebasMarkdown(unittest.TestCase):
 
 
 class PruebasPagina(unittest.TestCase):
+    def test_numero_y_porcentaje_no_se_separan(self) -> None:
+        h = gp.markdown_a_html("Cubre el 72 % de los casos.")
+        self.assertIn("72 %", h)
+        self.assertNotIn("72 %", h)
+
+    def test_tarjeta_de_cifras_no_separa_el_porcentaje(self) -> None:
+        import tema_visual as tv  # noqa: PLC0415
+        self.assertIn("72 %", tv.sin_corte("72 %"))
+
     def test_color_valido_e_invalido(self) -> None:
         self.assertEqual(gp.validar_color("#1A2b3C"), "#1A2b3C")
         with self.assertRaises(gp.ErrorDeUso):

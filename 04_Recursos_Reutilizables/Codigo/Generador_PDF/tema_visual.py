@@ -45,6 +45,11 @@ class ErrorTema(Exception):
 e = html.escape
 
 
+def sin_corte(texto: str) -> str:
+    """Une un número y su «%» con un espacio sin corte, para que la línea no los separe (RK-177 d)."""
+    return re.sub(r"(\d) %", "\\1\u00a0%", texto)
+
+
 # ---------------------------------------------------------------- color
 def _rgb(color: str) -> tuple[int, int, int]:
     return int(color[1:3], 16), int(color[3:5], 16), int(color[5:7], 16)
@@ -238,7 +243,7 @@ def bloque_a_html(tipo: str, lineas: list[str], base: Path, p: dict[str, str], m
         tarjetas = []
         for item in _items(lineas):
             grande, _, texto = item.partition("|")
-            tarjetas.append(f'<div class="kpi"><b>{e(grande.strip())}</b><span>{e(texto.strip())}</span></div>')
+            tarjetas.append(f'<div class="kpi"><b>{sin_corte(e(grande.strip()))}</b><span>{sin_corte(e(texto.strip()))}</span></div>')
         if not tarjetas:
             raise ErrorTema("Un bloque «cifras» necesita al menos una tarjeta «- cifra | texto».")
         return '<div class="kpis">' + "".join(tarjetas) + "</div>"
@@ -378,7 +383,7 @@ body {{ font-family: "Segoe UI", Arial, sans-serif; font-size: 10.3pt; line-heig
 .portada {{ height: 297mm; padding: 26mm 22mm 20mm; background: linear-gradient(160deg, {p["palido"]} 0%, #fff 55%); position: relative; break-after: page; page-break-after: always; overflow: hidden; }}
 .portada .circ1 {{ position: absolute; right: -40mm; top: -30mm; width: 120mm; height: 120mm; border-radius: 50%; background: {p["claro"]}; opacity: .35; }}
 .portada .circ2 {{ position: absolute; left: -35mm; bottom: -45mm; width: 110mm; height: 110mm; border-radius: 50%; background: {p["base"]}; opacity: .12; }}
-.portada img.logo {{ max-width: 46mm; max-height: 46mm; position: relative; display: block; }}
+.portada img.logo {{ max-width: 46mm; max-height: 46mm; position: relative; display: block; mix-blend-mode: multiply; }}
 .portada .marca {{ margin-top: 16mm; font-size: 10pt; letter-spacing: .18em; text-transform: uppercase; color: {p["base"]}; font-weight: 700; position: relative; }}
 .portada h1 {{ font-size: 30pt; line-height: 1.12; margin: 4mm 0 6mm; color: {TINTA}; position: relative; }}
 .portada .sub {{ font-size: 13.5pt; color: #3c4750; max-width: 130mm; position: relative; }}

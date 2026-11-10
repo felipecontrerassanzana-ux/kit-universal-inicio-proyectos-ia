@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-253 — El generador de informes no separa un número de su «%» y funde el fondo blanco del logo en la portada · 2026-11-10 · RK-177
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| C-60: en el PDF del informe real, «72 %» se partió entre dos líneas en la página 3 y el logo de la portada se vio como un cuadrado sobre el fondo degradado. | El tema visual es opcional y se revisa página por página (RK-169); no había una regla sobre cortes de línea ni sobre el fondo del logo. | `en_linea` y las tarjetas de cifras dejaban un espacio normal entre el número y «%», y la portada ponía el logo sin mezclarlo con el fondo. | Un espacio sin corte entre un dígito y «%» en el texto en línea (`generar_pdf.py`) y en las tarjetas de cifras (`tema_visual.sin_corte`); el logo de la portada con `mix-blend-mode: multiply`, que hace desaparecer un fondo blanco. Dos pruebas nuevas; 37 pruebas del generador y ruff en verde. | `04_Recursos_Reutilizables/Codigo/Generador_PDF/generar_pdf.py`, `tema_visual.py`, `pruebas/test_generar_pdf.py` |
+
+Parte (d) de RK-177. Observado: el HTML de un informe de ejemplo trae el espacio sin corte en el párrafo y en la tarjeta, y el estilo del logo. Sin observar: el PDF con el logo real; `multiply` funde un fondo blanco pero no un cuadriculado dibujado en la propia imagen (si el logo trae ese damero, hay que usar un PNG con transparencia real). Quedan (a), (b), (c) y (e), que esperan una segunda corrida real de `/kit-informe`. De RK-169, la reinstalación de los comandos para OpenCode está hecha: Codex y OpenCode comparten `~/.agents/skills/` y `sesion.py retomar` dio 11 comandos al día en la 3.25.0; falta el paso 8 (PDF final sin marcas), que se ve en la sesión del proyecto.
+
 ## MK-252 — Caso C-60: /kit-informe de la 3.25.0 sobre el Preinforme 2 de un proyecto real, y RK-177 con los fallos que mostró · 2026-11-10 · RK-169
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

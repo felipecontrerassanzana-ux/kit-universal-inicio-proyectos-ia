@@ -16,6 +16,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 - `/kit-informe` pregunta si el documento es un borrador, un preinforme o entrega de avance, o el informe final, proponiéndolo según los informes anteriores del proyecto (MK-251) ([MK-251](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
+### Corregido
+
+- El generador de informes une un número y su «%» con un espacio sin corte y funde el fondo blanco del logo en la portada visual (RK-177 d) ([MK-253](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ## [3.25.0] - 2026-11-10
 
 Por qué MENOR: La regla del mensaje mixto del bloque 05, de la plantilla 11 y del método de control de colaboración cambia (MK-250, RK-27): una orden es un verbo dirigido a la IA y un plan en primera persona no lo es; en un mensaje mixto se hace lo ordenado y se responde lo preguntado. Lo demás (comandos, herramientas y registros) no sube la versión.

@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-253 — El generador de informes no separa un número de su «%» y funde el fondo blanco del logo en la portada · 2026-11-10 · RK-177
 - MK-252 — Caso C-60: /kit-informe de la 3.25.0 sobre el Preinforme 2 de un proyecto real, y RK-177 con los fallos que mostró · 2026-11-10 · RK-169
 - MK-251 — /kit-informe pregunta qué es el documento (borrador, preinforme o informe final) según los informes anteriores · 2026-11-10
 - MK-250 — /kit-informe llega a un PDF de borrador en una invocación y la regla del mensaje mixto distingue una orden de un plan · 2026-11-10 · RK-176
