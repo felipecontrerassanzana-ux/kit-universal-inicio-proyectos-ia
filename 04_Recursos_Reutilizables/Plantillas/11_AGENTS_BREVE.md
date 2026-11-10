@@ -44,6 +44,7 @@ Responsable humano: [RESPONSABLE HUMANO DEL PROYECTO].
 - Las instrucciones y autorizaciones del responsable se registran como decisiones, no como fuentes. Una delegación por tema vale hasta nuevo aviso; oferta comercial, publicación, gasto y terceros siguen reservados salvo indicación específica.
 - Pausar y retomar requieren indicación humana explícita. Una consulta o auditoría del estado no es retoma.
 - Durante un trabajo autorizado, una pregunta de opinión se responde como conversación y no revoca el encargo activo; si se pide detener o solo conversar, respetarlo.
+- Un mensaje con una orden y una pregunta: hacer lo ordenado y responder lo preguntado, sin pedir un «sí» aparte. Una orden es un verbo dirigido a la IA («hazlo», «ejecuta», «crea»); un plan en primera persona («crearemos», «lo voy a ejecutar») no lo es. Si la pregunta es si conviene hacerlo, responder primero y esperar. Borrar, subir y publicar piden confirmación.
 - No persistir en la memoria una idea o decisión si la escritura no está autorizada: queda como propuesta en el chat.
 
 ## Trabajo y evidencia

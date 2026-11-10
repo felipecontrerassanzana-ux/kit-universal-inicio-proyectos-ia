@@ -2,6 +2,22 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-251 — /kit-informe pregunta qué es el documento (borrador, preinforme o informe final) según los informes anteriores · 2026-11-10
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Felipe, 2026-11-10, sobre MK-250: el comando debía preguntar si el documento es un borrador, para dejarlo marcado, un preinforme o entrega de avance, si ya se hicieron anteriores, o el informe final. | MK-250 marcaba como «BORRADOR» todo PDF con marcas por confirmar y daba un nombre natural al entregable, sin distinguir qué tipo de documento era. | El comando no buscaba informes anteriores ni preguntaba el estado del documento, así que un preinforme de una serie se trataba igual que un informe final. | En la ronda única de preguntas de /kit-informe, antes que nada, el comando busca informes o preinformes anteriores del tema en los entregables y en la memoria y pregunta qué es el documento, proponiendo según esa búsqueda: borrador (queda marcado hasta que se apruebe), preinforme o entrega de avance (lleva número y fecha) o informe final. Mientras queden marcas, el PDF va con «BORRADOR»; el entregable lleva el nombre según lo elegido. La elección se registra en la memoria del proyecto. | 04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills/kit-informe/SKILL.md |
+
+Pedido de Felipe. Cambia solo un comando, sin cambio de versión. Sin observar en una sesión real. RK-26 cerrada por Felipe en la misma sesión.
+
+## MK-250 — /kit-informe llega a un PDF de borrador en una invocación y la regla del mensaje mixto distingue una orden de un plan · 2026-11-10 · RK-176
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| 2026-11-10, Web Tu Punto de Inicio: Felipe contestó las preguntas de /kit-informe y no obtuvo nada que ver; el comando se detenía en el primer borrador con sus marcas y dejaba la parte gráfica para después de aprobar el texto. En el mismo proyecto, «crearemos uno para contrastar con Opus» se tomó como orden y Felipe respondió «no te dije ejecuta»; antes (C-57), un «hazlo» explícito dentro de un mensaje mixto costó una ronda de confirmación (RK-27). | El paso 6 de /kit-informe pedía la parte gráfica solo después de aprobar el texto. La regla del bloque 05 trataba todo mensaje con una instrucción y una pregunta como conversación y exigía un visto bueno antes de escribir. | El comando no entregaba nada visual hasta el final y no decía sus etapas; la regla del mensaje mixto no distinguía una orden de un plan en primera persona y fallaba en los dos sentidos. | /kit-informe: dice sus etapas al empezar, hace todas las preguntas (contenido y parte gráfica, incluida la opción de solo texto o texto y PDF de borrador) en una sola ronda, entrega con el primer borrador un PDF de borrador con las marcas visibles y «BORRADOR» en la cabecera y el nombre, genera el PDF final solo sin marcas y no genera PDF fuera del comando sin decirlo. Regla del mensaje mixto (bloque 05, plantilla 11 y método de control de colaboración): una orden es un verbo dirigido a la IA; un plan o una intención en primera persona no lo es; en un mensaje mixto se hace lo ordenado y se responde lo preguntado sin pedir un «sí» aparte; si la pregunta es si conviene hacerlo, se responde primero; borrar, subir y publicar piden confirmación. | 04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills/kit-informe/SKILL.md; 01_Inicio_Universal/05_AGENTS_PLANTILLA.md; 04_Recursos_Reutilizables/Plantillas/11_AGENTS_BREVE.md; 02_Metodos_Transversales/CONTROL_COLABORACION_Y_DECISIONES.md |
+
+Por indicación de Felipe (2026-11-10: «2 hazlo», «3 está bien»). RK-176 y RK-27 salen del roadmap. El generador de PDF no cambió: «BORRADOR» va en el título y en el nombre del archivo. Sin observar: /kit-informe con la ronda única y el PDF de borrador en una sesión real (RK-169 sigue abierta para ver el paso del estilo con un informe real) y la regla del mensaje mixto en uso.
+
 ## MK-249 — mover_archivos.py no cuenta su propia tabla como cambio sin guardar y explica la diferencia entre los totales de rotos · 2026-11-10
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

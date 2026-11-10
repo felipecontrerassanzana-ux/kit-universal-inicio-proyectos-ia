@@ -4,6 +4,12 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-26 | Cerrada el 2026-11-10 por Felipe: observaba la versión 3.1.0, que ya quedó atrás; el kit va en la 3.25.0. |
+| RK-161 | Cerrada el 2026-11-10 por Felipe, por la misma razón que RK-158: sin pruebas en GitHub no hay cuota que cuidar. |
+| RK-158 | Cerrada el 2026-11-10 por Felipe: no se corre nada en los servidores de GitHub, solo se sube información, que no gasta cuota; no hace falta vigilarla. |
+| RK-164 | Cerrada el 2026-11-10 por Felipe: la IA no puede cambiar el modelo de la sesión con las herramientas vigentes; se revisará si aparece una vía. |
+| RK-27 | Aplicada en MK-250 (2026-11-10), versión 3.25.0, con la aprobación de Felipe: una orden es un verbo dirigido a la IA; un plan en primera persona no lo es; en un mensaje mixto se hace lo ordenado y se responde lo preguntado. Falta verla en uso. |
+| RK-176 | Aplicada en MK-250 (2026-11-10), versión 3.25.0: `/kit-informe` hace una sola ronda de preguntas, de contenido y de parte gráfica, y entrega con el primer borrador un PDF de borrador con las marcas visibles. Falta verlo en una sesión real. |
 | RK-132 | Fuera de la cola del mantenimiento por decisión de Felipe el 2026-11-10: la invitación de colaboradores y verlos usar el kit es suya y no hace falta informarla al kit. |
 | RK-44 | Cerrada el 2026-11-10 por Felipe: la regla de ahorro de contexto ya está ajustada (versión 3.4.0, MK-089, MK-090, MK-117 y MK-197). |
 | RK-29 | Cerrada el 2026-11-10 por Felipe: `/kit-informe` ya se usó en informes reales de Web Tu Punto de Inicio (C-37, C-45 y las sesiones siguientes); la variante de propuesta para decidir se observó en el segundo preinforme (borradores A a D). |

@@ -2,6 +2,12 @@
 
 Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). La entrada más reciente va primero.
 
+## 2026-11-10 · 2026-11-10 — sesión bg: RK-176 y RK-27 (versión 3.25.0)
+
+Felipe respondió a la retoma: pidió aplicar RK-176 y aprobó la redacción de RK-27; cerró RK-164, RK-158 y RK-161 (sin pruebas en los servidores de GitHub no hay cuota que vigilar); dijo que RK-169 se verá en Web Tecno y que el paso de estilo de `/kit-informe` necesitaba ajuste. Comprobado antes de responder a sus preguntas: RK-174 y RK-175 no están hechas (MK-248 y MK-249 fueron otros ajustes del mismo comando) y RK-165 y RK-167 no tienen un fallo observado que las cierre.
+
+Estado que dejó de ser vigente: Qué sigue, en orden, de la sesión bf.
+
 ## 2026-11-10 · descarta RK-168, cierra RK-18/29/44, corrige RK-169 y deja RK-176 y RK-27 para la próxima tanda
 
 Este apartado se reemplaza en cada cambio y no pasa de unos 10 KB (DK-052, que reemplazó el tope de 8 KB de DK-046). Lo fechado está en la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md), que no se reescribe.
