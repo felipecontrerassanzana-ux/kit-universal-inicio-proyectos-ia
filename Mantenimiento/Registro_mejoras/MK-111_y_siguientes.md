@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-256 — Se publica la 3.25.1 para que quien actualiza con el instalador reciba MK-253 a MK-255 · 2026-11-10
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El instalador actualiza hasta la última etiqueta, no hasta la punta de main; la etiqueta v3.25.0 quedó 6 commits atrás y no traía el formato del dinero, el logo en círculo, las columnas de pantallas ni la regla del paso 8 de /kit-informe. | Ninguna regla del núcleo cambia: se publica una versión de corrección (PATCH) para que lo ya integrado llegue a quien baja el kit. | La regla de subir la versión solo con cambios del núcleo deja atrás a quien actualiza por etiqueta cuando hay cambios de herramientas y comandos que importan. | Versión 3.25.1: «Sin publicar» pasa a la versión en el CHANGELOG y se actualiza la versión en los documentos que la citan; etiqueta v3.25.1 subida a GitHub. | CHANGELOG.md; README.md; MANUAL_USUARIO.md; Documentos/ARQUITECTURA_DEL_KIT.md; PERFILES_DE_APLICACION.md; módulo de migración (README y anexo) |
+
+Probado con el flujo local en verde antes de publicar. Los comandos instalados se reinstalaron en la 3.25.1.
+
 ## MK-255 — El generador de informes formatea el dinero en los gráficos, recorta el logo en círculo y agranda las capturas; /kit-informe busca afirmaciones sin marca (C-62) · 2026-11-10 · RK-178
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
