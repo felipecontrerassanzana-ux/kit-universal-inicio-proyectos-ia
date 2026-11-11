@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-263 — /kit-reorganizar manda nombrar por patrón, en los índices, los registros que cambian en cada sesión; ejecución de C-65 verificada · 2026-11-11 · RK-170
 - MK-262 — /kit-reorganizar no pregunta qué carpeta reordenar: sin indicación, el alcance es el proyecto entero; Fable cuenta como nivel más capaz; caso C-65 · 2026-11-11 · RK-155
 - MK-261 — /kit-reorganizar ya no sugiere una ruta para la tabla de movimientos que choque con otra carpeta en Windows; caso C-64 · 2026-11-11 · RK-174
 - MK-260 — Los módulos de Python que el kit necesita tienen una lista única y se dejan instalados al instalar el kit, no se verifican en cada uso · 2026-11-11
