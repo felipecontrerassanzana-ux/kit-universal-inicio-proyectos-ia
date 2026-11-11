@@ -2,6 +2,12 @@
 
 Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). La entrada más reciente va primero.
 
+## 2026-11-11 · Estado al 2026-11-10 (sesión bk), antes de MK-258
+
+Faltaban RK-180 (instalar PyMuPDF desde el instalador) y RK-177 (b) (logo y color preguntados aparte).
+
+Estado que dejó de ser vigente: Quedaban pendientes RK-180 y RK-177 (b).
+
 ## 2026-11-10 · Sesión bk: RK-177 (c), caso C-63 y PyMuPDF como requisito (DK-057)
 
 Este apartado se reemplaza en cada cambio y no pasa de unos 10 KB (DK-052, que reemplazó el tope de 8 KB de DK-046). Lo fechado está en la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md), que no se reescribe.

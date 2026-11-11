@@ -102,10 +102,13 @@ function Buscar-Python {
 function Probar-ModuloPython {
     # ¿Ese intérprete importa el módulo? Lo ejecuta por su ruta; nunca lanza. PyMuPDF se importa como «pymupdf».
     param([Parameter(Mandatory = $true)][string]$Ruta, [string]$Modulo = "pymupdf")
+    # Sin Usar-StderrTolerante: el bloque que recibe no cuenta como uso de los parámetros para el analizador.
+    $anterior = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
     try {
-        Usar-StderrTolerante { & $Ruta -c "import $Modulo" 2>&1 | Out-Null }
+        & $Ruta -c "import $Modulo" 2>&1 | Out-Null
         return ($LASTEXITCODE -eq 0)
-    } catch { return $false }
+    } catch { return $false } finally { $ErrorActionPreference = $anterior }
 }
 
 function Buscar-PaqueteAppx {
