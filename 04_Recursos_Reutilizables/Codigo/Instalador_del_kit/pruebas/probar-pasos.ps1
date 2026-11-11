@@ -167,13 +167,27 @@ try {
     }
 
     Probar-Caso "Paso 02: con Python presente se omite; si falta, simula y nunca instala sin confirmación" {
-        $presente = Ejecutar-Paso "02-python.ps1"
-        Exigir ($presente.codigo -eq 0 -and $presente.texto -match "OMITIDO") "Debía omitir: $($presente.texto)"
+        # -Modulo sys: un módulo que todo Python importa, para no depender de que este equipo tenga PyMuPDF.
+        $presente = Ejecutar-Paso "02-python.ps1" @("-Modulo", "sys")
+        Exigir ($presente.codigo -eq 0 -and $presente.texto -match "OMITIDO: Python" -and $presente.texto -match "OMITIDO: sys ya se importa") "Debía omitir Python y el módulo: $($presente.texto)"
         $simulado = Ejecutar-Paso "02-python.ps1" @("-PythonMinimo", "99.0", "-Simular")
         Exigir ($simulado.codigo -eq 0 -and $simulado.texto -match "pymanager install default --yes") "La simulación no mostró la instalación con el gestor: $($simulado.texto)"
         $sinConfirmar = Ejecutar-Paso "02-python.ps1" @("-PythonMinimo", "99.0")
         Exigir ($sinConfirmar.codigo -eq 1 -and $sinConfirmar.texto -match "CONFIRMACI") "Sin confirmación debía fallar sin instalar: $($sinConfirmar.texto)"
         Exigir ($sinConfirmar.texto -notmatch "Instalando") "Sin confirmación empezó a instalar"
+    }
+
+    Probar-Caso "Paso 02: con Python pero sin PyMuPDF, simula, exige confirmación y nunca instala sin ella" {
+        # Un módulo que no existe recorre la rama de PyMuPDF sin instalar nada: pip no se llega a invocar.
+        $falso = "modulo_que_no_existe_kit_universal"
+        $simulado = Ejecutar-Paso "02-python.ps1" @("-Modulo", $falso, "-Simular")
+        Exigir ($simulado.codigo -eq 0 -and $simulado.texto -match "SIMULADO: instalaría $falso con: .* -m pip install $falso") "La simulación no mostró pip: $($simulado.texto)"
+        Exigir ($simulado.texto -notmatch "Instalando") "La simulación empezó a instalar"
+        $sinConfirmar = Ejecutar-Paso "02-python.ps1" @("-Modulo", $falso)
+        Exigir ($sinConfirmar.codigo -eq 1 -and $sinConfirmar.texto -match "CONFIRMACI") "Sin confirmación debía fallar: $($sinConfirmar.texto)"
+        Exigir ($sinConfirmar.texto -notmatch "Instalando") "Sin confirmación empezó a instalar"
+        $sinPython = Ejecutar-Paso "02-python.ps1" @("-PythonMinimo", "99.0", "-Simular")
+        Exigir ($sinPython.texto -match "después, pymupdf con: python -m pip install pymupdf") "Sin Python, la simulación debía anunciar también PyMuPDF: $($sinPython.texto)"
     }
 
     Probar-Caso "Paso 03: detecta sin cambiar nada y deja el resultado en JSON" {

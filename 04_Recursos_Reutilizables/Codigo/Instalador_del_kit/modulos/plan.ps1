@@ -229,6 +229,12 @@ function Probar-ExisteRuta {
     try { return [bool](Test-Path -LiteralPath $Ruta -PathType $Tipo -ErrorAction Stop) } catch { return $false }
 }
 
+function Falta-PyMuPDF {
+    # PyMuPDF es requisito del kit (DK-057). Falta solo si el diagnóstico lo comprobó y dijo que no (un equipo.json anterior no trae el dato).
+    param([object]$Equipo)
+    return [bool]($Equipo -and $Equipo.python -and $Equipo.PSObject.Properties["pymupdf"] -and $Equipo.pymupdf -eq $false)
+}
+
 function Obtener-AplicacionDe {
     param([object]$Apps, [string]$Id)
     if (-not $Apps) { return $null }
@@ -252,7 +258,7 @@ function Nueva-Propuesta {
             if ($app.detectada -and $app.PSObject.Properties["comandos"] -and $app.comandos.estado -ne "al día") { $comandos += [string]$app.id }
         }
     }
-    return (Nueva-Seleccion -InstalarGit (-not $Equipo.git) -FijarQuotepath $quotepathMal -InstalarPython (-not $Equipo.python) -ComandosApps $comandos)
+    return (Nueva-Seleccion -InstalarGit (-not $Equipo.git) -FijarQuotepath $quotepathMal -InstalarPython ((-not $Equipo.python) -or (Falta-PyMuPDF $Equipo)) -ComandosApps $comandos)
 }
 
 function Obtener-Pendientes {
@@ -282,6 +288,9 @@ function Obtener-Pendientes {
     if ($Seleccion.instalarPython -and -not $Equipo.python) {
         if ($Equipo.pymanager) { $pendientes += "Python, con el gestor oficial ya instalado: pymanager install default." }
         else { $pendientes += "Python Install Manager, con winget (paquete Python.PythonInstallManager), y Python con él." }
+        $pendientes += "PyMuPDF (requisito del kit, para los informes en PDF), con pip en ese Python: python -m pip install pymupdf."
+    } elseif ($Seleccion.instalarPython -and (Falta-PyMuPDF $Equipo)) {
+        $pendientes += "PyMuPDF (requisito del kit, para los informes en PDF), con pip en el Python ya instalado: python -m pip install pymupdf."
     }
     foreach ($id in @($Seleccion.instalarApps)) {
         $app = Obtener-AplicacionDe $Apps $id

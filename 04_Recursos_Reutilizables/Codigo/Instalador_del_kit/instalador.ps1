@@ -391,10 +391,12 @@ function Mostrar-Diagnostico {
     $c.TextoManual.Visibility = $(if ($opencode -and -not $opencode.detectada) { "Visible" } else { "Collapsed" })
     $c.TextoManual.ToolTip = "Su fabricante no ofrece una instalación que el instalador pueda comprobar. $((Obtener-EntradaCatalogo -Id 'opencode').manual)`n`nDespués, pulse «Volver a revisar»."
 
-    if ($equipo.python) { Poner-Insignia -Control $c.TextoPython -Texto "Python $($equipo.python.version)" -Tipo "ok" -Ayuda $equipo.python.ruta }
+    $faltaPyMuPDF = Falta-PyMuPDF $equipo
+    if ($equipo.python -and $faltaPyMuPDF) { Poner-Insignia -Control $c.TextoPython -Texto "Python $($equipo.python.version), sin PyMuPDF" -Tipo "falta" -Ayuda "$($equipo.python.ruta)`nPyMuPDF es requisito del kit: lo usan los informes en PDF." }
+    elseif ($equipo.python) { Poner-Insignia -Control $c.TextoPython -Texto "Python $($equipo.python.version)" -Tipo "ok" -Ayuda $equipo.python.ruta }
     else { Poner-Insignia -Control $c.TextoPython -Texto "Falta" -Tipo "falta" }
-    $c.ChkPython.Visibility = $(if ($equipo.python) { "Collapsed" } else { "Visible" })
-    $c.ChkPython.ToolTip = if ($equipo.pymanager) { "Con el gestor oficial de Python, que ya está en el equipo." } else { "Con el gestor oficial de Python (winget, paquete Python.PythonInstallManager)." }
+    $c.ChkPython.Visibility = $(if ($equipo.python -and -not $faltaPyMuPDF) { "Collapsed" } else { "Visible" })
+    $c.ChkPython.ToolTip = if ($equipo.python) { "Instala PyMuPDF, requisito del kit, con pip en el Python que ya está en el equipo." } elseif ($equipo.pymanager) { "Con el gestor oficial de Python, que ya está en el equipo; después, PyMuPDF con pip." } else { "Con el gestor oficial de Python (winget, paquete Python.PythonInstallManager); después, PyMuPDF con pip." }
     $c.ChkPython.IsChecked = $propuesta.instalarPython
     $configuracionGit = Obtener-ConfiguracionGitDe $equipo
     if ($equipo.git) { Poner-Insignia -Control $c.TextoGit -Texto "Instalado" -Tipo "ok" -Ayuda $equipo.git }

@@ -71,8 +71,12 @@ foreach ($aviso in $avisosEquipo) { Informar "AVISO" $aviso }
 
 $pymanager = Buscar-Comando "pymanager"
 $python = Buscar-Python
+$pymupdf = $null
 if ($python) {
     Informar "OK" "Python $($python.Version) en $($python.Ruta)"
+    $pymupdf = Probar-ModuloPython -Ruta $python.Ruta -Modulo "pymupdf"
+    if ($pymupdf) { Informar "OK" "PyMuPDF en ese Python" }
+    else { Informar "AVISO" "Ese Python no tiene PyMuPDF, requisito del kit para los informes en PDF; el paso 02 lo instala con su confirmación." }
 } elseif ($winget -or $pymanager) {
     Informar "AVISO" "No hay un Python 3.9 o posterior que responda; el paso 02 lo instala con su confirmación."
 } else {
@@ -114,6 +118,7 @@ if ($RutaResultado) {
         configuracionGit = $configuracionGit; modeloClaude = $modeloClaude
         escritura = $escritura; winget = [string]$winget; git = [string]$git; pymanager = [string]$pymanager
         python = $(if ($python) { [ordered]@{ ruta = $python.Ruta; version = [string]$python.Version } } else { $null })
+        pymupdf = $pymupdf
         gh = [string]$gh; glab = [string]$glab; navegador = $navegador
         carpetaProyectos = [ordered]@{ guardada = $carpetaGuardada; existe = $carpetaExiste }
     } | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath $RutaResultado -Encoding UTF8

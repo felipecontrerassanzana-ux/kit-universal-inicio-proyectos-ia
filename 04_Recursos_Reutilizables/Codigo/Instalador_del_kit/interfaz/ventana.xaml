@@ -238,7 +238,7 @@
               <TextBlock Style="{StaticResource Seccion}" Text="HERRAMIENTAS" Margin="0,14,0,8"/>
               <Border x:Name="FilaPython" Style="{StaticResource Fila}">
                 <DockPanel LastChildFill="False">
-                  <TextBlock DockPanel.Dock="Right" Style="{StaticResource Ayuda}" ToolTip="Necesario para los comandos del kit: se instalan con él, y las herramientas de inventario, redacción y PDF lo usan. Sin Python el kit funciona con pedidos en tus palabras, pero sin comandos.&#10;&#10;Se instala con el gestor oficial de python.org (winget, paquete Python.PythonInstallManager). No pide permiso de administrador."/>
+                  <TextBlock DockPanel.Dock="Right" Style="{StaticResource Ayuda}" ToolTip="Necesario para los comandos del kit: se instalan con él, y las herramientas de inventario, redacción y PDF lo usan. Sin Python el kit funciona con pedidos en tus palabras, pero sin comandos.&#10;&#10;Se instala con el gestor oficial de python.org (winget, paquete Python.PythonInstallManager). Instala además PyMuPDF con pip (requisito del kit, para los informes en PDF). No pide permiso de administrador."/>
                   <CheckBox x:Name="ChkPython" DockPanel.Dock="Right" Content="Instalar" Margin="16,0,0,0" VerticalAlignment="Center"/>
                   <TextBlock Style="{StaticResource Nombre}" Text="Python" Width="150"/>
                   <TextBlock x:Name="TextoPython" Style="{StaticResource Insignia}"/>
