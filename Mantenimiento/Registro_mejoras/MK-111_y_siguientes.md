@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-259 — PyMuPDF es requisito exigido por el kit, no solo ofrecido por el instalador de Windows (DK-057) · 2026-11-11
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| MK-258 hizo que el instalador de Windows instalara PyMuPDF, pero el kit seguía tolerando su ausencia: contar_marcas.py y generar_pdf.py avisaban «revísalo a mano» y salían bien, y el paso 8 de /kit-informe admitía no comprobar el PDF. Quien no usa el instalador de Windows (instalar.py, otro sistema) no lo recibía. Felipe lo señaló: un requisito declarado debe exigirse desde el kit, y el instalador es la ayuda para otras personas. | DK-057 (PyMuPDF es requisito del kit). Ninguna regla del núcleo cambia: son los comandos y las herramientas. | Un informe podía salir sin que nadie contara las marcas del PDF ni mirara sus páginas, que es lo que falló en C-60 y C-63. | kit-informe: el paso 1 comprueba que el Python importa pymupdf antes de preguntar nada; si falta, pide autorización para instalarlo con pip y, sin ella, se detiene sin generar ningún PDF; el paso 8 ya no admite la comprobación a mano. contar_marcas.py con --pdf y generar_pdf.py con --paginas-png fallan (código 2) y dicen la orden si falta PyMuPDF. instalar.py avisa al terminar si el Python no lo tiene y con --instalar-pymupdf lo instala con pip (el mismo Python que corre el instalador); simular no lo revisa. 5 pruebas nuevas de instalar.py y la de contar_marcas.py ajustada. READMEs del generador y de los comandos. | Adaptadores/Comandos_del_kit/ (instalar.py, pruebas/test_instalar.py, README.md, skills/kit-informe/SKILL.md); Codigo/Generador_PDF/ (contar_marcas.py, generar_pdf.py, pruebas/test_contar_marcas.py, README.md) |
+
+Probado: 32 pruebas de los comandos y 48 del generador, ruff y el comprobador de coherencia. Sin observar: instalar.py instalando PyMuPDF de verdad en un equipo que no lo tiene y /kit-informe deteniéndose en una corrida real sin PyMuPDF.
+
 ## MK-258 — El instalador instala PyMuPDF con el paso de Python y /kit-informe pregunta diseño, logo y color por separado · 2026-11-11 · RK-180
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

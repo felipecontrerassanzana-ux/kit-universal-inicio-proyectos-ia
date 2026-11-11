@@ -2,6 +2,12 @@
 
 Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). La entrada más reciente va primero.
 
+## 2026-11-11 · Estado al 2026-11-11, antes de MK-259
+
+PyMuPDF solo lo instalaba el instalador de Windows; el kit toleraba su ausencia.
+
+Estado que dejó de ser vigente: El kit toleraba la ausencia de PyMuPDF.
+
 ## 2026-11-11 · Estado al 2026-11-10 (sesión bk), antes de MK-258
 
 Faltaban RK-180 (instalar PyMuPDF desde el instalador) y RK-177 (b) (logo y color preguntados aparte).

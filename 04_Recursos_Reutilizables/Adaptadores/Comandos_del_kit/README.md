@@ -34,7 +34,7 @@ Lo que sigue es lo que el instalador hace por debajo, y sirve en cualquier siste
 python instalar.py
 ```
 
-Copia los comandos a la carpeta personal de skills de Claude Code (`~/.claude/skills/`), de modo que estén disponibles en cualquier proyecto del equipo, y escribe en ellos la ubicación real del kit y la versión del kit de la que vienen. Opciones: `--simular` muestra lo que haría sin escribir; `--desinstalar` los retira; `--destino` y `--kit` cambian las carpetas.
+Copia los comandos a la carpeta personal de skills de Claude Code (`~/.claude/skills/`), de modo que estén disponibles en cualquier proyecto del equipo, y escribe en ellos la ubicación real del kit y la versión del kit de la que vienen. Opciones: `--simular` muestra lo que haría sin escribir; `--desinstalar` los retira; `--destino` y `--kit` cambian las carpetas; `--instalar-pymupdf` instala PyMuPDF con pip si el Python no lo tiene. Al terminar, avisa si falta PyMuPDF: es requisito del kit, porque `/kit-informe` lo necesita para comprobar y mirar los PDF.
 
 Deja además la ubicación del kit en `~/.kit-universal/ruta.txt`. Junto a ella, el instalador del kit guarda `carpeta_proyectos.txt`, la carpeta donde la persona tiene sus proyectos (paso `01d`), que `sesion.py carpeta` lee y de la que `/kit-iniciar` parte para proponer dónde crear un proyecto; este script no la toca. Los archivos de reglas de los proyectos no llevan esa ruta, porque es de cada equipo y los proyectos viajan por GitHub o AnyDesk: remiten a ese archivo. Con `--destino` no se escribe, salvo que se indique `--archivo-ruta`; `--desinstalar` lo deja. `--versiones` avisa si falta o apunta a otra copia del kit.
 

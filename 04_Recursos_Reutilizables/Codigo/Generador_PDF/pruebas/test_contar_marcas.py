@@ -63,16 +63,15 @@ class PruebasContarMarcas(unittest.TestCase):
         self.assertEqual(2, codigo)
         self.assertIn("ERROR", salida)
 
-    def test_pdf_ilegible_sale_con_dos_o_avisa_falta_de_pymupdf(self) -> None:
+    def test_pdf_ilegible_o_sin_pymupdf_sale_con_dos(self) -> None:
         with tempfile.TemporaryDirectory() as carpeta:
             md = self.escribir(carpeta, "Listo.\n")
             pdf = Path(carpeta) / "roto.pdf"
             pdf.write_bytes(b"no es un pdf")
             codigo, salida = ejecutar(md, "--pdf", str(pdf))
-        if "falta PyMuPDF" in salida:
-            self.assertEqual(0, codigo)
-        else:
-            self.assertEqual(2, codigo)
+        # Con PyMuPDF, el PDF roto no se puede leer; sin él, la comprobación no se hizo: en los dos casos es 2.
+        self.assertEqual(2, codigo)
+        self.assertIn("ERROR", salida)
 
 
 if __name__ == "__main__":

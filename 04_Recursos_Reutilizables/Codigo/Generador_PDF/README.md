@@ -2,7 +2,7 @@
 
 Herramienta opcional. Convierte un informe escrito en Markdown en un HTML autónomo y lo imprime a PDF con Chrome o Edge sin interfaz. Sirve, por ejemplo, para la [plantilla de informe ejecutivo](../../Plantillas/12_INFORME_EJECUTIVO.md).
 
-Requiere Python 3.9 o posterior y Chrome o Edge instalado para el PDF. Para generar el HTML y el PDF no usa dependencias externas; `contar_marcas.py --pdf` y `--paginas-png` necesitan PyMuPDF (`python -m pip install pymupdf`), que el kit pide como requisito: sin él la comprobación del PDF queda a mano.
+Requiere Python 3.9 o posterior y Chrome o Edge instalado para el PDF. Para generar el HTML y el PDF no usa dependencias externas; `contar_marcas.py --pdf` y `--paginas-png` necesitan PyMuPDF (`python -m pip install pymupdf`), requisito del kit: sin él salen con error y no dan por hecha una comprobación que no hicieron. `/kit-informe` lo comprueba antes de empezar.
 
 ```text
 python generar_pdf.py informe.md --html informe.html --titulo "Título del informe"
@@ -45,7 +45,7 @@ Los elementos se piden dentro del Markdown con bloques que abren con `::: tipo` 
 
 **Se aplica solo.** Los títulos `## 3. Texto` y `## Anexo A. Texto` llevan el número o la letra en un círculo; en una tabla, las columnas cuyo encabezado dice «Recomendación» y «Respuesta» salen en verde y en amarillo (y «Sin recomendación» queda en gris), útil para una hoja de decisiones; cada página lleva el título y su número al pie.
 
-**Revisar todas las páginas.** `--paginas-png CARPETA` deja cada página como PNG si el equipo tiene PyMuPDF (`pip install pymupdf`); sin él, lo dice y no falla. Verlas todas, no una muestra: en una prueba, un número de sección quedó solo al pie de una página, un defecto que solo se vio mirando.
+**Revisar todas las páginas.** `--paginas-png CARPETA` deja cada página como PNG con PyMuPDF (`pip install pymupdf`), requisito del kit; sin él falla y lo dice. Verlas todas, no una muestra: en una prueba, un número de sección quedó solo al pie de una página, un defecto que solo se vio mirando.
 
 **Dos reglas del tema.** La portada ocupa una página entera y la siguiente empieza sola; es el único salto forzado. Los anexos no fuerzan página, por el cuidado de abajo. Y los gráficos dibujan lo que el informe declara: si una cifra no está en el informe, no hay gráfico.
 
@@ -60,7 +60,7 @@ python contar_marcas.py informe.md
 python contar_marcas.py informe.md --pdf informe.pdf
 ```
 
-Sale con 0 si no queda ninguna (`RESULTADO: SIN_MARCAS`), con 1 si queda alguna y con 2 si no puede leer un archivo. Con `--pdf` cuenta también las del PDF y las veces que dice «BORRADOR»; necesita PyMuPDF, requisito del kit, y, sin él, lo dice y no falla. Solo lee los archivos que se le pasan.
+Sale con 0 si no queda ninguna (`RESULTADO: SIN_MARCAS`), con 1 si queda alguna y con 2 si no puede leer un archivo. Con `--pdf` cuenta también las del PDF y las veces que dice «BORRADOR»; necesita PyMuPDF, requisito del kit, y sin él sale con 2. Solo lee los archivos que se le pasan.
 
 ## Cuidados con el PDF
 

@@ -285,6 +285,66 @@ class PruebasVersionYObsoletos(unittest.TestCase):
         self.assertIn("No hay comandos obsoletos", texto)
 
 
+class PruebasPyMuPDF(unittest.TestCase):
+    """PyMuPDF es requisito del kit (DK-057): el instalador de comandos avisa si falta y, si se le pide, lo instala."""
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.destino = Path(self._tmp.name) / "skills"
+
+    def correr(self, *extra: str, tiene: bool, retorno_pip: int = 0) -> tuple[int, str, list[list[str]]]:
+        llamadas: list[list[str]] = []
+
+        def falso_run(orden: list[str], **_: object) -> subprocess.CompletedProcess:
+            llamadas.append(orden)
+            return subprocess.CompletedProcess(orden, retorno_pip)
+
+        estado = {"tiene": tiene}
+
+        def falso_tiene() -> bool:
+            # Tras un pip que terminó bien, el módulo ya está.
+            return estado["tiene"] or (bool(llamadas) and retorno_pip == 0)
+
+        originales = (instalar.tiene_pymupdf, instalar.subprocess.run)
+        instalar.tiene_pymupdf, instalar.subprocess.run = falso_tiene, falso_run
+        try:
+            codigo, texto = ejecutar("--destino", str(self.destino), *extra)
+        finally:
+            instalar.tiene_pymupdf, instalar.subprocess.run = originales
+        return codigo, texto, llamadas
+
+    def test_con_pymupdf_no_avisa_ni_instala(self) -> None:
+        codigo, texto, llamadas = self.correr(tiene=True)
+        self.assertEqual(0, codigo, texto)
+        self.assertNotIn("PyMuPDF", texto)
+        self.assertEqual([], llamadas)
+
+    def test_sin_pymupdf_avisa_con_la_orden_y_no_instala(self) -> None:
+        codigo, texto, llamadas = self.correr(tiene=False)
+        self.assertEqual(0, codigo, texto)
+        self.assertIn("AVISO: falta PyMuPDF", texto)
+        self.assertIn("-m pip install pymupdf", texto)
+        self.assertEqual([], llamadas)
+
+    def test_con_la_bandera_lo_instala_con_pip_del_mismo_python(self) -> None:
+        codigo, texto, llamadas = self.correr("--instalar-pymupdf", tiene=False)
+        self.assertEqual(0, codigo, texto)
+        self.assertEqual([[sys.executable, "-m", "pip", "install", "pymupdf"]], llamadas)
+        self.assertIn("Correcto: PyMuPDF instalado", texto)
+
+    def test_si_pip_falla_sale_con_uno_y_lo_dice(self) -> None:
+        codigo, texto, _ = self.correr("--instalar-pymupdf", tiene=False, retorno_pip=1)
+        self.assertEqual(1, codigo, texto)
+        self.assertIn("no se pudo instalar PyMuPDF", texto)
+
+    def test_simular_no_revisa_ni_instala(self) -> None:
+        codigo, texto, llamadas = self.correr("--simular", "--instalar-pymupdf", tiene=False)
+        self.assertEqual(0, codigo, texto)
+        self.assertEqual([], llamadas)
+        self.assertNotIn("PyMuPDF", texto)
+
+
 class PruebasCodificacionDeSalida(unittest.TestCase):
     """La salida redirigida sale en UTF-8 aunque el entorno defina PYTHONIOENCODING y se use -I (RK-57)."""
 

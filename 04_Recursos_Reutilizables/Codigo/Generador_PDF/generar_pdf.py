@@ -214,11 +214,12 @@ def imprimir_pdf(navegador: str, html_ruta: Path, pdf_ruta: Path) -> None:
 
 
 def paginas_a_png(pdf: Path, carpeta: Path, dpi: int = 70) -> str:
-    """Deja cada página como PNG para mirarla. Necesita PyMuPDF; sin él, lo dice y no falla."""
+    """Deja cada página como PNG para mirarla. Necesita PyMuPDF, requisito del kit; sin él, falla y lo dice."""
     try:
         import pymupdf  # noqa: PLC0415
     except ImportError:
-        return "PNG: no se generaron, falta PyMuPDF (pip install pymupdf). Revise el PDF a mano."
+        raise ErrorDeUso("Falta PyMuPDF, requisito del kit, y sin él no se pueden mirar las páginas del PDF. "
+                         "Instálalo con: python -m pip install pymupdf") from None
     carpeta.mkdir(parents=True, exist_ok=True)
     with pymupdf.open(pdf) as doc:
         for i, pagina in enumerate(doc, 1):

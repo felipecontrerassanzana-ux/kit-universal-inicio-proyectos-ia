@@ -4,7 +4,7 @@ Un informe en borrador lleva la marca «[a confirmar por quien firma]» pegada a
 recomendación, compromiso o afirmación que nadie respaldó. Contarlas a ojo falla
 (RK-177 c: se dijeron 26 y eran 27), así que este script las cuenta y dice en qué
 línea está cada una. Con `--pdf` cuenta también las que quedaron en el PDF y si
-dice «BORRADOR» (necesita PyMuPDF; sin él lo dice y no falla).
+dice «BORRADOR» (necesita PyMuPDF, requisito del kit; sin él sale con 2 y no da por buena una comprobación que no hizo).
 
 Solo lee los archivos que se le pasan y no escribe nada. Código de salida: 0 si no
 queda ninguna marca; 1 si queda alguna; 2 si un archivo no se puede leer.
@@ -68,7 +68,9 @@ def main(argv: list[str] | None = None) -> int:
             print(f"ERROR: no se pudo leer {args.pdf}: {error}")
             return 2
         if pdf is None:
-            print("PDF: sin comprobar, falta PyMuPDF (pip install pymupdf). Revíselo a mano.")
+            print("ERROR: falta PyMuPDF, requisito del kit, y sin él el PDF no se puede comprobar. "
+                  "Instálalo con: python -m pip install pymupdf")
+            return 2
         else:
             en_pdf = len(MARCA.findall(pdf))
             print(f"MARCAS_EN_PDF: {en_pdf}")

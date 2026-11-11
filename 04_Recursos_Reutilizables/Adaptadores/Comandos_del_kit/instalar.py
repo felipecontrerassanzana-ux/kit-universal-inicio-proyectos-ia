@@ -23,7 +23,9 @@ Requiere Python 3.9 o posterior; no usa dependencias externas.
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -254,6 +256,31 @@ def versiones(destino: Path, kit: Path, archivo_ruta: Path | None = None) -> int
     return 0
 
 
+def tiene_pymupdf() -> bool:
+    """¿El Python que corre este instalador importa PyMuPDF? Solo busca el módulo; no lo carga."""
+    return importlib.util.find_spec("pymupdf") is not None
+
+
+def revisar_pymupdf(instalar_ahora: bool) -> int:
+    """PyMuPDF es requisito del kit (DK-057): lo usan los informes en PDF. Si falta, lo dice con la orden exacta
+    o, con --instalar-pymupdf, lo instala con pip. No cambia el resultado de la instalación de los comandos,
+    salvo que se pida instalarlo y pip falle."""
+    if tiene_pymupdf():
+        return 0
+    orden = [sys.executable, "-m", "pip", "install", "pymupdf"]
+    if not instalar_ahora:
+        print("AVISO: falta PyMuPDF, requisito del kit: sin él /kit-informe no genera ni comprueba PDF. "
+              f"Instálalo con: {' '.join(orden[1:])}  (o vuelve a ejecutar este instalador con --instalar-pymupdf)")
+        return 0
+    print("Instalando PyMuPDF con pip. Puede tardar un minuto.")
+    if subprocess.run(orden, check=False).returncode != 0 or not tiene_pymupdf():
+        print("ERROR: no se pudo instalar PyMuPDF; sin él /kit-informe no funciona. Instálalo a mano: "
+              f"{' '.join(orden[1:])}", file=sys.stderr)
+        return 1
+    print("Correcto: PyMuPDF instalado.")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Instala los comandos del kit en Claude Code, ChatGPT Codex u OpenCode.")
     parser.add_argument("--aplicacion", choices=sorted(APLICACIONES), default="claude-code",
@@ -270,6 +297,8 @@ def main(argv: list[str] | None = None) -> int:
                         help="Retira los comandos instalados con la marca del kit que el kit ya no tiene.")
     parser.add_argument("--versiones", action="store_true",
                         help="Lista la versión de cada comando instalado frente a la del kit.")
+    parser.add_argument("--instalar-pymupdf", action="store_true",
+                        help="Si este Python no tiene PyMuPDF (requisito del kit, para los informes en PDF), lo instala con pip.")
     args = parser.parse_args(argv)
 
     for flujo in (sys.stdout, sys.stderr):
@@ -292,7 +321,10 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     if args.versiones:
         return versiones(destino, kit, archivo_ruta)
-    return instalar(destino, kit, args.aplicacion, args.simular, archivo_ruta)
+    codigo = instalar(destino, kit, args.aplicacion, args.simular, archivo_ruta)
+    if codigo == 0 and not args.simular:
+        codigo = revisar_pymupdf(args.instalar_pymupdf)
+    return codigo
 
 
 if __name__ == "__main__":
