@@ -10,6 +10,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Agregado
 
+- PyMuPDF pasa a ser requisito del kit (DK-057): `entorno.py` lo detecta (`PYMUPDF`, y `pymupdf` en `requiere:`) y el manual lo lista; falta que el instalador lo instale (RK-180)
 - `contar_marcas.py` del generador de informes y los pasos 7 y 8 de `/kit-informe`, que cuentan las marcas «[a confirmar …]» por código (RK-177 c, C-63) ([MK-257](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ## [3.25.1] - 2026-11-10

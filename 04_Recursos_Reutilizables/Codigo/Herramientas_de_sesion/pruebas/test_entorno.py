@@ -90,6 +90,12 @@ class PruebasHerramientas(unittest.TestCase):
                          ["POWERSHELL_7: 7.6.9", "PSSCRIPTANALYZER: 1.25.0 en POWERSHELL_7"])
         self.assertEqual(en.powershell(ejecutor({}), hallar_ninguno, True), ["POWERSHELL_7: FALTA", "POWERSHELL_5: FALTA"])
 
+    def test_pymupdf_dice_la_version_o_como_instalarlo(self) -> None:
+        self.assertEqual(en.pymupdf(ejecutor({"": (0, b"1.28.2\n")})), ["PYMUPDF: 1.28.2"])
+        faltante = en.pymupdf(ejecutor({"": (1, b"ModuleNotFoundError: No module named 'pymupdf'\n")}))
+        self.assertEqual(faltante, ["PYMUPDF: FALTA (`python -m pip install pymupdf`)"])
+        self.assertEqual(en.pymupdf(ejecutor({})), faltante)
+
     def test_ruff_distingue_el_modulo_del_path(self) -> None:
         distintas = ejecutor({"-m ruff": (0, b"ruff 0.17.4\n"), "ruff --version": (0, b"ruff 0.16.1\n")})
         self.assertIn("versiones distintas", en.ruff(distintas, hallar_todos)[0])
@@ -112,7 +118,7 @@ class PruebasInforme(unittest.TestCase):
     def test_orden_fijo_y_nota_final_sin_nada_instalado(self) -> None:
         lineas = en.informe(ejecutor({}), hallar_ninguno, True)
         claves = [l.split(":")[0] for l in lineas]
-        self.assertEqual(claves, ["SISTEMA", "WSL", "PYTHON", "GIT", "GH", "POWERSHELL_7", "POWERSHELL_5", "RUFF", "nota"])
+        self.assertEqual(claves, ["SISTEMA", "WSL", "PYTHON", "GIT", "GH", "POWERSHELL_7", "POWERSHELL_5", "RUFF", "PYMUPDF", "nota"])
 
     def test_el_equipo_real_no_falla(self) -> None:
         lineas = en.informe()
@@ -123,7 +129,7 @@ class PruebasInforme(unittest.TestCase):
 
 ENTORNO = ["SISTEMA: Windows 11", "WSL: Ubuntu (predeterminada, Stopped, WSL 2)", "PYTHON: 3.14.5 (con pip, x)", "GIT: 2.55.0",
            "GH: 2.102.0, sin sesión", "POWERSHELL_7: 7.6.9", "POWERSHELL_5: 5.1.1",
-           "PSSCRIPTANALYZER: 1.25.0 en POWERSHELL_7, falta en POWERSHELL_5", "RUFF: FALTA"]
+           "PSSCRIPTANALYZER: 1.25.0 en POWERSHELL_7, falta en POWERSHELL_5", "RUFF: FALTA", "PYMUPDF: FALTA (`python -m pip install pymupdf`)"]
 
 
 class PruebasRequisitos(unittest.TestCase):
@@ -137,6 +143,11 @@ class PruebasRequisitos(unittest.TestCase):
     def test_un_parentesis_explicativo_no_es_un_requisito(self) -> None:
         texto = "- requiere: wsl, ruff (RK-162: `sesion.py retomar` cruza esta línea con el entorno)."
         self.assertEqual(en.requisitos_declarados(texto), ["wsl", "ruff"])
+
+    def test_pymupdf_se_cruza_como_requisito(self) -> None:
+        self.assertTrue(any(l.startswith("falta: pymupdf") for l in en.cruzar_requisitos(["pymupdf"], ENTORNO)))
+        con = ENTORNO[:-1] + ["PYMUPDF: 1.28.2"]
+        self.assertEqual(en.cruzar_requisitos(["pymupdf"], con)[0], "REQUISITOS: EN_ORDEN (declarados: pymupdf)")
 
     def test_avisa_de_lo_que_falta_y_de_lo_desconocido(self) -> None:
         lineas = en.cruzar_requisitos(["wsl", "gh-sesion", "psscriptanalyzer", "ruff", "docker"], ENTORNO)

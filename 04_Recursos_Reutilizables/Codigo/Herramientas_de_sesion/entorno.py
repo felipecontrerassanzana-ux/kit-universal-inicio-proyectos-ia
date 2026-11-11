@@ -7,7 +7,7 @@ Uso:
 Lo usa `sesion.py retomar` en su bloque «Entorno disponible» (RK-159). Detecta por código, en solo lectura y con
 un tope de pocos segundos por consulta: el sistema operativo; WSL con sus distribuciones y su estado (sin arrancarlas
 y sin contar las de Docker Desktop); Python, sus otras versiones instaladas y si tiene pip; Git; `gh` y si tiene
-sesión; PowerShell 7 y Windows PowerShell 5.1 con PSScriptAnalyzer; y ruff, como módulo de Python y en el PATH.
+sesión; PowerShell 7 y Windows PowerShell 5.1 con PSScriptAnalyzer; ruff, como módulo de Python y en el PATH; y PyMuPDF, que leen los PDF de los informes.
 
 Existe porque una retoma propuso «ver qué hay en este equipo para probarlo (WSL o Docker)» cuando `wsl -l -v` lo
 respondía al instante, y nada lo recordaba tras un `/clear`. Se detecta y no se escribe en la memoria, porque un
@@ -156,13 +156,20 @@ def ruff(correr: Ejecutor, hallar: Callable[[str], str | None]) -> list[str]:
     return [f"RUFF: {modulo or en_path} ({'`python -m ruff`' if modulo else '`ruff` del PATH'})"]
 
 
+def pymupdf(correr: Ejecutor) -> list[str]:
+    """PyMuPDF en el Python que ejecuta esta herramienta: lo piden `contar_marcas.py --pdf` y `--paginas-png` (RK-177 c)."""
+    r = correr([sys.executable, "-c", "import pymupdf; print(pymupdf.__version__)"], SEGUNDOS)
+    version = version_en(decodificar(r[1])) if r and r[0] == 0 else ""
+    return [f"PYMUPDF: {version}"] if version else ["PYMUPDF: FALTA (`python -m pip install pymupdf`)"]
+
+
 def informe(correr: Ejecutor = ejecutar, hallar: Callable[[str], str | None] = shutil.which,
             es_windows: bool | None = None) -> list[str]:
     """Las líneas del bloque «Entorno disponible». No escribe nada; las consultas van en paralelo."""
     windows = os.name == "nt" if es_windows is None else es_windows
     tareas = [lambda: sistema(), lambda: wsl(correr, hallar, windows), lambda: python(correr, hallar, windows),
               lambda: git(correr, hallar), lambda: gh(correr, hallar), lambda: powershell(correr, hallar, windows),
-              lambda: ruff(correr, hallar)]
+              lambda: ruff(correr, hallar), lambda: pymupdf(correr)]
     with ThreadPoolExecutor(max_workers=len(tareas)) as grupo:
         partes = list(grupo.map(lambda t: t(), tareas))
     lineas = [l for parte in partes for l in parte]
@@ -211,6 +218,8 @@ def _cumple(requisito: str, lineas: list[str]) -> bool | None:
         return hay("PSSCRIPTANALYZER", "falta en")
     if requisito == "ruff":
         return hay("RUFF", "FALTA")
+    if requisito == "pymupdf":
+        return hay("PYMUPDF", "FALTA")
     return None
 
 
@@ -233,7 +242,7 @@ def cruzar_requisitos(declarados: list[str], lineas: list[str]) -> list[str]:
 
 _CLAVES = {"wsl": "WSL", "python": "PYTHON", "git": "GIT", "gh": "GH", "gh-sesion": "GH", "powershell-7": "POWERSHELL_7",
            "pwsh": "POWERSHELL_7", "powershell-5.1": "POWERSHELL_5", "powershell-5": "POWERSHELL_5",
-           "psscriptanalyzer": "PSSCRIPTANALYZER", "ruff": "RUFF"}
+           "psscriptanalyzer": "PSSCRIPTANALYZER", "ruff": "RUFF", "pymupdf": "PYMUPDF"}
 
 
 def main() -> int:

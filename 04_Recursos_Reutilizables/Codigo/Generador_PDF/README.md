@@ -2,7 +2,7 @@
 
 Herramienta opcional. Convierte un informe escrito en Markdown en un HTML autónomo y lo imprime a PDF con Chrome o Edge sin interfaz. Sirve, por ejemplo, para la [plantilla de informe ejecutivo](../../Plantillas/12_INFORME_EJECUTIVO.md).
 
-Requiere Python 3.9 o posterior, sin dependencias externas, y Chrome o Edge instalado para el PDF.
+Requiere Python 3.9 o posterior y Chrome o Edge instalado para el PDF. Para generar el HTML y el PDF no usa dependencias externas; `contar_marcas.py --pdf` y `--paginas-png` necesitan PyMuPDF (`python -m pip install pymupdf`), que el kit pide como requisito: sin él la comprobación del PDF queda a mano.
 
 ```text
 python generar_pdf.py informe.md --html informe.html --titulo "Título del informe"
@@ -60,7 +60,7 @@ python contar_marcas.py informe.md
 python contar_marcas.py informe.md --pdf informe.pdf
 ```
 
-Sale con 0 si no queda ninguna (`RESULTADO: SIN_MARCAS`), con 1 si queda alguna y con 2 si no puede leer un archivo. Con `--pdf` cuenta también las del PDF y las veces que dice «BORRADOR»; necesita PyMuPDF y, sin él, lo dice y no falla. Solo lee los archivos que se le pasan.
+Sale con 0 si no queda ninguna (`RESULTADO: SIN_MARCAS`), con 1 si queda alguna y con 2 si no puede leer un archivo. Con `--pdf` cuenta también las del PDF y las veces que dice «BORRADOR»; necesita PyMuPDF, requisito del kit, y, sin él, lo dice y no falla. Solo lee los archivos que se le pasan.
 
 ## Cuidados con el PDF
 

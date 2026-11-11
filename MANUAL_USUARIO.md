@@ -35,7 +35,7 @@ Otras aplicaciones con acceso a archivos pueden funcionar, pero no tienen guía 
 | Obligatorio | Una de las tres aplicaciones, con su cuenta | Todo |
 | Obligatorio | Git | Llevar el historial de cada proyecto: cada trabajo terminado y cada cierre de sesión quedan como una versión, y se puede ver qué cambió o volver atrás. Funciona en tu equipo, sin cuenta ni internet |
 | Obligatorio para actualizar el kit | Una cuenta de GitHub con acceso al repositorio del kit | El kit se obtiene de un repositorio privado y se actualiza desde ahí; sin esa cuenta no hay actualizaciones. El instalador abre el inicio de sesión y no pide ni guarda tu contraseña |
-| Para los comandos y las herramientas | Python 3.9 o posterior; Chrome o Edge para generar PDF | Instalar los comandos del kit, hacer inventarios, revisar la redacción y generar informes en PDF |
+| Para los comandos y las herramientas | Python 3.9 o posterior, con el módulo PyMuPDF (`python -m pip install pymupdf`); Chrome o Edge para generar PDF | Instalar los comandos del kit, hacer inventarios, revisar la redacción y generar informes en PDF |
 
 Sin Python, el método funciona igual con pedidos en tus palabras, pero pierdes los comandos y las herramientas.
 
