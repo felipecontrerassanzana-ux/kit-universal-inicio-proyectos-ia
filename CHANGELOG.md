@@ -20,6 +20,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 - PyMuPDF deja de ser opcional en la práctica: `/kit-informe` lo comprueba al empezar y lo instala con autorización, `contar_marcas.py --pdf` y `--paginas-png` fallan si falta, e `instalar.py` avisa y, con `--instalar-pymupdf`, lo instala (DK-057) ([MK-259](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `/kit-informe` pregunta el diseño, el logo y el color cada uno por separado y la autorización del logo aparte (RK-177 b) ([MK-258](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
+### Corregido
+
+- `/kit-reorganizar` y el README de `Mover_proyecto` ya no sugieren `docs/MOVIMIENTOS.md` sin mirar que en Windows `docs/` y `Docs/` son la misma carpeta (C-64) ([MK-261](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ## [3.25.1] - 2026-11-10
 
 Por qué PARCHE: Los cambios de MK-253 a MK-255 (generador de informes y /kit-informe) no llegaban a quien actualiza con el instalador, que recibe hasta la última etiqueta.

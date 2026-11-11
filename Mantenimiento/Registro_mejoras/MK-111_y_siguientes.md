@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-261 — /kit-reorganizar ya no sugiere una ruta para la tabla de movimientos que choque con otra carpeta en Windows; caso C-64 · 2026-11-11 · RK-174
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| C-64 (Web Tecno): el comando y el README de `mover_archivos.py` sugerían `docs/MOVIMIENTOS.md`, pero en Windows `docs/` y `Docs/` son la misma carpeta y en ese proyecto `Docs/` guarda las fuentes originales, que no se tocan. La sesión lo halló sola antes de escribir. | La tabla de movimientos va donde el proyecto lleve su gobierno o su documentación, sin chocar con otra carpeta en otra capitalización ni caer en una que guarde fuentes; la ruta se dice en la propuesta y la confirma el usuario. | El paso 1 de `kit-reorganizar` y el README de `Mover_proyecto` fijaban `docs/MOVIMIENTOS.md` como ruta por defecto sin considerar mayúsculas ni el contenido de `docs/`. | Paso 1 de `kit-reorganizar` y README de `Mover_proyecto`: el nombre es `MOVIMIENTOS.md` y su carpeta se elige según el proyecto, con la advertencia de Windows. Comandos reinstalados para Claude Code y para Codex y OpenCode. `mover_archivos.py` no cambia: nunca tuvo una ruta por defecto. | `04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills/kit-reorganizar/SKILL.md`, `04_Recursos_Reutilizables/Codigo/Mover_proyecto/README.md`, `Mantenimiento/CASOS_DE_TRASPASO.md` |
+
+Prueba: sobre una copia de Web Tecno (DK-037), `mover_archivos.py` simuló y aplicó las 33 filas de la propuesta de la sesión (36 archivos reescritos, 539 rotos antes y después). Flujo local 3 de 3 y comprobador en 0. Sin observar: el skill con el texto nuevo en la ventana del proyecto; una corrida con `claude -p` desde Git Bash no sirvió (la `/` inicial se convierte en ruta).
+
 ## MK-260 — Los módulos de Python que el kit necesita tienen una lista única y se dejan instalados al instalar el kit, no se verifican en cada uso · 2026-11-11
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

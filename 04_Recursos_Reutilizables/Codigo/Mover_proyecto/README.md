@@ -86,7 +86,7 @@ python restos_de_ruta.py ANTES DESPUES CARPETA [CARPETA ...] [--registro RESULTA
 
 ## Mover archivos dentro de un proyecto (`mover_archivos.py`)
 
-Las herramientas anteriores mueven la carpeta del proyecto entera. Esta mueve archivos y carpetas **dentro** de él, para reordenar la documentación cuando crece, sin dejar enlaces rotos, tampoco en los registros históricos. Cada reorden se anota en una **tabla de movimientos** versionada en el proyecto, que se amplía y nunca se reescribe; la sugerida es `docs/MOVIMIENTOS.md`:
+Las herramientas anteriores mueven la carpeta del proyecto entera. Esta mueve archivos y carpetas **dentro** de él, para reordenar la documentación cuando crece, sin dejar enlaces rotos, tampoco en los registros históricos. Cada reorden se anota en una **tabla de movimientos** versionada en el proyecto, que se amplía y nunca se reescribe; se llama `MOVIMIENTOS.md` y va donde el proyecto lleve su gobierno o su documentación (aquí, `docs/`; no en una carpeta cuyo nombre solo cambie en mayúsculas de otra existente, porque en Windows son la misma, ni en una que guarde fuentes que no se tocan):
 
 ```markdown
 | Fecha | Antes | Después | Motivo |

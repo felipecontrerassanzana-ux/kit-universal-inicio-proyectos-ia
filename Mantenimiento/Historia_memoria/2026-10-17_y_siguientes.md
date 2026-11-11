@@ -2,6 +2,12 @@
 
 Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). La entrada más reciente va primero.
 
+## 2026-11-11 · Sesión bm: MK-261 y caso C-64 (Web Tecno)
+
+Leído el chat de Web Tecno: retoma correcta y propuesta de reorden de 33 filas sin escribir. La ruta sugerida `docs/MOVIMIENTOS.md` choca con `Docs/` en Windows; corregida en el comando y el README. La herramienta aplicó la tabla sobre una copia sin enlaces rotos nuevos. Anotado en RK-174 que las citas abreviadas `05/MAPA_SITIO` son un caso real.
+
+Estado que dejó de ser vigente: Estado vigente de la sesión bl
+
 ## 2026-11-11 · Estado al 2026-11-11, antes de MK-260
 
 PyMuPDF se exigía desde /kit-informe como un paso con preguntas; Pillow no estaba cubierto.
