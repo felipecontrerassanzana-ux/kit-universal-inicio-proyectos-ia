@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-257 — /kit-informe cuenta las marcas por código con contar_marcas.py y el paso 8 lo exige; caso C-63 (regeneración con la 3.25.1) · 2026-11-10 · RK-177
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| C-60 y C-63: contadas a ojo se dijeron 26 marcas «[a confirmar por quien firma]» y eran 27, y el error quedó escrito en el CHANGELOG y la bitácora de un proyecto real. En C-61 y C-62 la sesión las contó por código por iniciativa propia, no porque el comando lo mandara (RK-177 c). | Ninguna regla del núcleo cambia: es el comando /kit-informe y el generador de informes. | Los pasos 7 y 8 del comando decían «comprueba que no queda ninguna marca» sin dar con qué, y no había una herramienta que cuente y diga en qué línea está cada una. | contar_marcas.py (Generador_PDF): cuenta las marcas «[a confirmar …]» de un Markdown, aunque estén partidas entre líneas, con su línea; con --pdf cuenta también las del PDF y las veces que dice BORRADOR (PyMuPDF; sin él lo dice y no falla); sale con 0, 1 o 2. kit-informe: el paso 7 da el conteo por código con cada versión y el paso 8 exige RESULTADO: SIN_MARCAS en el texto y en el PDF. README del generador. 7 pruebas nuevas. Sobre el primer borrador real del Preinforme 2 da 27. | 04_Recursos_Reutilizables/Codigo/Generador_PDF/ (contar_marcas.py, README.md, pruebas/test_contar_marcas.py); Adaptadores/Comandos_del_kit/skills/kit-informe/SKILL.md; Mantenimiento/CASOS_DE_TRASPASO.md (C-63); Mantenimiento/ROADMAP_KIT.md (RK-177, RK-169, RK-179) |
+
+Probado con 7 pruebas, ruff, el borrador real (27) y un PDF generado con Edge, con y sin PyMuPDF (py -3.12 lo tiene; python 3.14 no). Sin observar: el comando exigiendo el conteo en una corrida real.
+
 ## MK-256 — Se publica la 3.25.1 para que quien actualiza con el instalador reciba MK-253 a MK-255 · 2026-11-10
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

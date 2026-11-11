@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-257 — /kit-informe cuenta las marcas por código con contar_marcas.py y el paso 8 lo exige; caso C-63 (regeneración con la 3.25.1) · 2026-11-10 · RK-177
 - MK-256 — Se publica la 3.25.1 para que quien actualiza con el instalador reciba MK-253 a MK-255 · 2026-11-10
 - MK-255 — El generador de informes formatea el dinero en los gráficos, recorta el logo en círculo y agranda las capturas; /kit-informe busca afirmaciones sin marca (C-62) · 2026-11-10 · RK-178
 - MK-254 — Caso C-61 (/kit-informe con la 3.25.0 y el arreglo de MK-253 en un proyecto real) y RK-178 (formato de pesos en los gráficos) · 2026-11-10 · RK-178

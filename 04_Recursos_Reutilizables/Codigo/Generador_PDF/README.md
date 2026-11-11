@@ -51,6 +51,17 @@ Los elementos se piden dentro del Markdown con bloques que abren con `::: tipo` 
 
 Origen: un informe real de un proyecto de Felipe armó este diseño sobre el generador. Aquí se reimplementó sin nada de ese proyecto, y cada informe declara lo suyo.
 
+## Contar las marcas «[a confirmar …]»
+
+Un borrador lleva esa marca pegada a cada afirmación que nadie respaldó. Contarlas a ojo falla (se dijeron 26 y eran 27), así que `contar_marcas.py` las cuenta y dice en qué línea está cada una:
+
+```text
+python contar_marcas.py informe.md
+python contar_marcas.py informe.md --pdf informe.pdf
+```
+
+Sale con 0 si no queda ninguna (`RESULTADO: SIN_MARCAS`), con 1 si queda alguna y con 2 si no puede leer un archivo. Con `--pdf` cuenta también las del PDF y las veces que dice «BORRADOR»; necesita PyMuPDF y, sin él, lo dice y no falla. Solo lee los archivos que se le pasan.
+
 ## Cuidados con el PDF
 
 - **No forzar saltos de página.** Un salto forzado deja páginas casi vacías cuando el texto anterior cambia de largo. El generador no admite saltos forzados: los títulos no quedan solos al pie y las filas de las tablas no se parten.

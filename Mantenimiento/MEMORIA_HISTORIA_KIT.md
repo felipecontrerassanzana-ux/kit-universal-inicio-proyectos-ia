@@ -15,6 +15,7 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
+- 2026-11-10 · Sesión bk (2026-11-10): RK-177 (c) y caso C-63
 - 2026-11-10 · RK-178, logo en círculo, versión 3.25.1
 - 2026-11-10 · MK-255 y el caso C-62
 - 2026-11-10 · Sesión bi: RK-177 (d) integrada en main (MK-253)

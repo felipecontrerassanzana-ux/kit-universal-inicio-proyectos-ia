@@ -2,6 +2,12 @@
 
 Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). La entrada más reciente va primero.
 
+## 2026-11-10 · Sesión bk (2026-11-10): RK-177 (c) y caso C-63
+
+Retoma, lectura del chat de Web Tu Punto de Inicio (regeneración del Preinforme 2 con la 3.25.1, caso C-63) y MK-257: `contar_marcas.py` y los pasos 7 y 8 de /kit-informe. El primer borrador real da 27 marcas, no 26. Anotado en el roadmap, sin aplicar: el halo del logo en círculo y las capturas de pantalla completa ilegibles en cuadrícula (RK-179).
+
+Estado que dejó de ser vigente: Estado vigente de la sesión bj.
+
 ## 2026-11-10 · RK-178, logo en círculo, versión 3.25.1
 
 Este apartado se reemplaza en cada cambio y no pasa de unos 10 KB (DK-052, que reemplazó el tope de 8 KB de DK-046). Lo fechado está en la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md), que no se reescribe.
