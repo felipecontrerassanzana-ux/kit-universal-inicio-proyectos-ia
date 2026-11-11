@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-263 — /kit-reorganizar manda nombrar por patrón, en los índices, los registros que cambian en cada sesión; ejecución de C-65 verificada · 2026-11-11 · RK-170
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| C-65 (Web Tecno, ejecución con Fable): el `INDICE.md` de la carpeta de gobierno nombró uno por uno la memoria, la historia, las decisiones, la bitácora y la tabla de movimientos, que cambian en cada sesión; `indices.py` los dará por vencidos en cada retoma y cada cierre hasta volver a sellar. La sesión lo avisó al terminar. | En un índice de carpeta, los registros que cambian en cada sesión se nombran con un patrón, que no lleva sello; uno por uno solo lo que tiene una descripción que vale mientras no cambie el archivo. | El paso 8 del comando mandaba sellar la carpeta sin distinguir los registros vivos, y el README de `indices.py` explica que lo nombrado por patrón no se sella pero no dice cuándo conviene. | Paso 8 de `kit-reorganizar`: los registros vivos van por patrón. Caso C-65 ampliado con la ejecución y su verificación. Comandos reinstalados para Claude Code y para Codex y OpenCode. | `04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills/kit-reorganizar/SKILL.md`, `Mantenimiento/CASOS_DE_TRASPASO.md` |
+
+Probado en una carpeta de ensayo: una fila `BITACORA_SESIONES*.md` no se sella y sigue EN_ORDEN al cambiar el archivo; una fila nombrada uno por uno pasa a VENCIDA. Flujo local y comprobador en verde. Sin observar: el paso 8 nuevo en un reorden real; en Web Tecno el índice ya escrito sigue con los registros uno por uno hasta que su sesión lo cambie.
+
 ## MK-262 — /kit-reorganizar no pregunta qué carpeta reordenar: sin indicación, el alcance es el proyecto entero; Fable cuenta como nivel más capaz; caso C-65 · 2026-11-11 · RK-155
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

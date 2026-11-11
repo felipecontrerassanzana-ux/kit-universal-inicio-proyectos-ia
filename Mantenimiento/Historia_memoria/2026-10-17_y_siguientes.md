@@ -2,6 +2,12 @@
 
 Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). La entrada más reciente va primero.
 
+## 2026-11-11 · Sesión bm: MK-263 y ejecución de C-65
+
+Fable aplicó en Web Tecno el reorden de 33 filas con un solo mensaje de Felipe; verificado en el proyecto en solo lectura (commits, 539 rotos antes y después, índices en orden, WEB-D-049 registrada). El índice de la carpeta de gobierno nombra uno por uno registros vivos; el paso 8 del comando ahora manda nombrarlos por patrón.
+
+Estado que dejó de ser vigente: Estado vigente de la sesión bm (MK-262)
+
 ## 2026-11-11 · Sesión bm: MK-262 y caso C-65
 
 Leído el chat de Web Tecno hecho con Fable 5.2: propuesta de 33 filas más fundada que la de Opus y con menos tokens (una muestra, sin precio). Felipe marcó que el comando no debe preguntar qué carpeta reordenar; corregido en el skill. Fable pasa a contar como nivel más capaz en MODELOS.md.
