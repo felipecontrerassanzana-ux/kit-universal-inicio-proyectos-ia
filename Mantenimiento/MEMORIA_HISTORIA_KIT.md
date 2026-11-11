@@ -15,6 +15,7 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
+- 2026-11-11 · Sesión bm: MK-262 y caso C-65
 - 2026-11-11 · Sesión bm: MK-261 y caso C-64 (Web Tecno)
 - 2026-11-11 · Estado al 2026-11-11, antes de MK-260
 - 2026-11-11 · MK-258 y MK-259: PyMuPDF exigido por el kit e instalado desde el instalador

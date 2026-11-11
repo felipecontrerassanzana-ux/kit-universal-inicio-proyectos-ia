@@ -16,7 +16,7 @@ Un modelo cuenta como del nivel si es el de la tabla o uno de su misma familia: 
 
 `/kit-cierre` figura en el nivel intermedio y no en el rápido por decisión del responsable: cerrar una sesión escribe el corte de la memoria, y de él depende la continuidad.
 
-Fable, que la documentación presenta como el modelo más capaz de Claude Code, queda fuera de la tabla a propósito. No es el predeterminado de ninguna cuenta, puede cobrarse con créditos de uso aparte del plan, y ninguna tarea del kit observada hasta ahora lo ha necesitado.
+Fable, que la documentación presenta como el modelo más capaz de Claude Code, queda fuera de la tabla a propósito. No es el predeterminado de ninguna cuenta, puede cobrarse con créditos de uso aparte del plan, y ninguna tarea del kit observada hasta ahora lo ha necesitado. Si una sesión ya corre con Fable, cuenta como nivel más capaz: los comandos que piden ese nivel no preguntan por cambiar de modelo, y los del nivel intermedio sí, porque Fable es de otro nivel. La primera comparación con Opus, en la misma tarea y con el mismo comando (caso C-65 del mantenimiento), dio una propuesta más fundada y menos tokens, con una sola muestra y sin precio conocido.
 
 `/kit-recibir` figura en el nivel más capaz por una prueba. Una recepción con Sonnet sobre un proyecto ya recibido con Opus siguió el procedimiento y respetó los permisos, pero leyó 24 de 28 archivos y afirmó una contradicción falsa: corrigió un dato que estaba bien. En una recepción, que es donde se establece qué es cierto antes de tomar un proyecto, ese error se hereda. Costó 0,40 dólares de precio de lista y 56 segundos. El detalle está en el caso C-10 del mantenimiento del kit.
 
