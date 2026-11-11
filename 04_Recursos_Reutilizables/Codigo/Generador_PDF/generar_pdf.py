@@ -144,7 +144,7 @@ def logo_en_linea(ruta: Path) -> str:
 
 
 def armar_html(cuerpo: str, titulo: str, color: str, logo: str | None, firmas: list[tuple[str, str]],
-               portada: dict[str, list[str]] | None = None, visual: bool = False) -> str:
+               portada: dict[str, list[str]] | None = None, visual: bool = False, logo_forma: str = "original") -> str:
     cabecera = f'<img class="logo" src="{logo}" alt="">' if logo else ""
     bloque_firma = ""
     if firmas:
@@ -156,7 +156,7 @@ def armar_html(cuerpo: str, titulo: str, color: str, logo: str | None, firmas: l
         arriba = (tema_visual.portada_html(portada, titulo, logo) if portada is not None
                   else f'<header>{cabecera}<div class="titulo">{html.escape(titulo)}</div></header>')
         return (f'<!doctype html>\n<html lang="es"><head><meta charset="utf-8"><title>{html.escape(titulo)}</title>\n'
-                f"<style>{tema_visual.css(color, titulo)}</style></head>\n<body>\n{arriba}\n<main>\n{cuerpo}\n{bloque_firma}\n</main>\n</body></html>\n")
+                f"<style>{tema_visual.css(color, titulo, logo_forma)}</style></head>\n<body>\n{arriba}\n<main>\n{cuerpo}\n{bloque_firma}\n</main>\n</body></html>\n")
     return f"""<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><title>{html.escape(titulo)}</title>
 <style>
@@ -243,6 +243,8 @@ def main(argv: list[str] | None = None) -> int:
                         help="sobrio: el diseño simple de siempre. visual: portada, tarjetas, cajas de color, gráficos y pantallas.")
     parser.add_argument("--paginas-png", metavar="CARPETA", help="Con --pdf, deja cada página como PNG para revisarla (necesita PyMuPDF).")
     parser.add_argument("--logo", help="Imagen del logo: PNG, JPG, SVG, GIF o WEBP. Se incrusta en el HTML.")
+    parser.add_argument("--logo-forma", choices=("original", "circulo"), default="original",
+                        help="circulo: recorta el logo en círculo (solo con --tema visual); sirve para un logo con fondo que no es blanco ni transparente.")
     parser.add_argument("--firma", action="append", default=[], metavar="NOMBRE|CARGO",
                         help="Bloque de firma; repetible. Ejemplo: --firma \"Nombre Apellido|Cargo\".")
     parser.add_argument("--navegador", help="Ruta de Chrome o Edge. Si se omite, se busca.")
@@ -278,7 +280,7 @@ def main(argv: list[str] | None = None) -> int:
             if re.search(r"^:::", texto, re.M):
                 raise ErrorDeUso("El Markdown usa bloques «:::»; ejecute con --tema visual.")
             cuerpo = markdown_a_html(texto)
-        documento = armar_html(cuerpo, args.titulo, color, logo, firmas, portada, visual)
+        documento = armar_html(cuerpo, args.titulo, color, logo, firmas, portada, visual, args.logo_forma)
         Path(args.html).write_text(documento, encoding="utf-8")
         print(f"HTML: {args.html}")
         if args.pdf:

@@ -10,6 +10,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Agregado
 
+- `--logo-forma circulo` en el generador y `columnas:` en el bloque `pantallas`; `/kit-informe` busca afirmaciones sin marca en la revisión final (MK-255, RK-177 y RK-169) ([MK-255](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Caso C-60, el primer uso real de /kit-informe 3.25.0, y RK-177 con las mejoras que mostró (MK-252) ([MK-252](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ### Cambiado
@@ -18,6 +19,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Corregido
 
+- El generador de informes da formato chileno a las cifras de los gráficos (`$6.613`, `1.234,5`) y no usa notación científica (MK-255, RK-178) ([MK-255](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - El generador de informes une un número y su «%» con un espacio sin corte y funde el fondo blanco del logo en la portada visual (RK-177 d) ([MK-253](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ## [3.25.0] - 2026-11-10

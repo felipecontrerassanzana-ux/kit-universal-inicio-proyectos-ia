@@ -16,7 +16,9 @@ Sintaxis, dentro del Markdown (un bloque abre con `::: tipo` en su línea y cier
     ::: barras        titulo:, pie:, unidad:, maximo:, series: A, B  y filas  Etiqueta | valor | valor2
     ::: flujo         titulo:, pie: y una línea por paso:  Paso | detalle
     ::: relacion      titulo:, pie:, origen: A | detalle, centro: B | detalle y una línea por destino: C | detalle
-    ::: pantallas     una línea por imagen:  carpeta/captura.png | Título | Descripción | alto-máximo-en-píxeles
+    ::: pantallas     columnas: 1 a 4 (opcional, por defecto 3) y una línea por imagen:  carpeta/captura.png | Título | Descripción | alto-máximo-en-píxeles
+
+Logo: con `--logo-forma circulo` se recorta en círculo (para un logo con fondo que no es blanco ni transparente).
 
 Portada: un bloque inicial entre líneas `---` con `marca:`, `subtitulo:`, `clave:` (repetible, «Grande | texto»),
 `para:`, `de:` y `fecha:`. El título es `--titulo`.
@@ -97,9 +99,28 @@ def imagen_en_linea(ruta: Path, base: Path, alto_max: int | None = None) -> str:
 
 
 # ---------------------------------------------------------------- gráficos
+MONEDA = {"$", "clp", "peso", "pesos"}
+
+
+def formato_valor(v: float, unidad: str = "") -> str:
+    """Formato chileno: punto de miles, coma decimal; con unidad de dinero (`$`, `CLP`, `pesos`) sale `$6.613` (RK-178)."""
+    entero, _, decimales = f"{abs(v):.10g}".partition(".")
+    if "e" in f"{abs(v):.10g}":  # cifras enormes: sin notación científica
+        entero, decimales = f"{abs(v):.0f}", ""
+    cuerpo = f"{int(entero):,}".replace(",", ".") + (("," + decimales) if decimales else "")
+    signo = "-" if v < 0 else ""
+    if unidad.strip().lower() in MONEDA:
+        return f"{signo}${cuerpo}"
+    return f"{signo}{cuerpo}" + (f" {unidad}" if unidad else "")
+
+
 def _numero(texto: str, linea: str) -> float:
+    t = texto.strip()
+    if re.fullmatch(r"-?\$?\d{1,3}(\.\d{3})+(,\d+)?", t):  # «6.613» o «1.234.567,5»: punto de miles
+        t = t.replace("$", "").replace(".", "")
+    t = t.replace("$", "")
     try:
-        return float(texto.strip().replace(",", "."))
+        return float(t.replace(",", "."))
     except ValueError as error:
         raise ErrorTema(f"Valor no numérico «{texto.strip()}» en: {linea}") from error
 
@@ -163,7 +184,7 @@ def grafico_barras(lineas: list[str], p: dict[str, str]) -> str:
         for k, v in enumerate(valores):
             w = max(2.0, (xmax - x0) * v / maximo)
             yy = y + k * (h_barra + 3)
-            texto = f"{v:g}".replace(".", ",") + (f" {unidad}" if unidad else "")
+            texto = formato_valor(v, unidad)
             s.append(f'<rect x="{x0}" y="{yy}" width="{w:.1f}" height="{h_barra}" rx="3" fill="{colores[k % 4]}"/>'
                      f'<text x="{x0 + w + 6:.1f}" y="{yy + 12.5}" font-size="11" font-weight="600" fill="{TINTA}">{e(texto)}</text>')
         y += h_fila
@@ -262,7 +283,14 @@ def bloque_a_html(tipo: str, lineas: list[str], base: Path, p: dict[str, str], m
         return grafico_relacion(lineas, p)
     if tipo == "pantallas":
         celdas = []
+        columnas = 3
         for linea in (x for x in lineas if x.strip()):
+            m_col = re.match(r"^columnas:\s*(\d+)\s*$", linea.strip())
+            if m_col:  # `columnas: 1` o `2` agranda las capturas; por defecto, 3
+                if not 1 <= int(m_col.group(1)) <= 4:
+                    raise ErrorTema("«columnas:» de pantallas va de 1 a 4.")
+                columnas = int(m_col.group(1))
+                continue
             partes = [x.strip() for x in linea.split("|")]
             if len(partes) < 2:
                 raise ErrorTema(f"Línea de pantallas sin título: {linea}")
@@ -272,7 +300,7 @@ def bloque_a_html(tipo: str, lineas: list[str], base: Path, p: dict[str, str], m
             celdas.append(f'<figure class="pant"><img src="{src}" alt="{e(partes[1])}"><figcaption><strong>{e(partes[1])}</strong>{desc}</figcaption></figure>')
         if not celdas:
             raise ErrorTema("Un bloque «pantallas» necesita al menos una imagen.")
-        return f'<div class="pantallas">{"".join(celdas)}</div>'
+        return f'<div class="pantallas" style="grid-template-columns: repeat({columnas}, 1fr)">{"".join(celdas)}</div>'
     raise ErrorTema(f"Tipo de bloque desconocido: {tipo}")
 
 
@@ -371,7 +399,7 @@ def posprocesar(cuerpo: str) -> str:
 
 
 # ---------------------------------------------------------------- estilo
-def css(color: str, titulo: str) -> str:
+def css(color: str, titulo: str, logo_forma: str = "original") -> str:
     p = paleta(color)
     pie = titulo.replace("\\", "\\\\").replace('"', '\\"').replace("\n", " ")
     return f"""
@@ -421,7 +449,7 @@ td.sinrec {{ color: {GRIS}; }} td.rec {{ background: #e8f5ec !important; font-we
 .graf {{ margin: 4mm 0; padding: 3mm 4mm; border: 1px solid {p["borde"]}; border-radius: 8px; background: #fff; break-inside: avoid; page-break-inside: avoid; }}
 .graf svg {{ width: 100%; height: auto; display: block; }} .gt {{ font-weight: 700; font-size: 10.3pt; color: {p["oscuro"]}; margin-bottom: 1.5mm; }}
 .pie {{ font-size: 8.3pt; color: {GRIS}; margin: 1.5mm 0 0; }}
-.pantallas {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: 4mm 0; align-items: start; }}
+.pantallas {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: 4mm 0; align-items: start; break-before: avoid; page-break-before: avoid; }}
 .pant {{ margin: 0; break-inside: avoid; page-break-inside: avoid; }} .pant img {{ width: 100%; display: block; border: 1px solid #cfdbe3; border-radius: 6px; }}
 .pant figcaption {{ font-size: 8.3pt; color: #3c4750; margin-top: 1.5mm; line-height: 1.3; }}
 .pasos {{ margin: 3mm 0; }} .paso {{ display: flex; gap: 4mm; align-items: flex-start; margin: 2.2mm 0; break-inside: avoid; }}
@@ -430,4 +458,7 @@ td.sinrec {{ color: {GRIS}; }} td.rec {{ background: #e8f5ec !important; font-we
 .firmas {{ break-inside: avoid; page-break-inside: avoid; display: flex; gap: 15mm; margin-top: 18mm; }}
 .firma {{ min-width: 70mm; }} .firma .linea {{ border-top: 1px solid #333; margin-bottom: 2mm; }} .firma .nombre {{ font-weight: 700; }}
 ul {{ padding-left: 5.5mm; }} code {{ background: #eef2f5; padding: 0 1mm; border-radius: 3px; }}
-"""
+""" + ("""
+.portada img.logo { width: 40mm; height: 40mm; max-width: none; max-height: none; object-fit: cover; border-radius: 50%; mix-blend-mode: normal; }
+header .logo { width: 18mm; height: 18mm; object-fit: cover; border-radius: 50%; }
+""" if logo_forma == "circulo" else "")

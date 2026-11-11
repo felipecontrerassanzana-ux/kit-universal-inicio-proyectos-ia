@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-255 — El generador de informes formatea el dinero en los gráficos, recorta el logo en círculo y agranda las capturas; /kit-informe busca afirmaciones sin marca (C-62) · 2026-11-10 · RK-178
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| C-62: en el PDF final del Preinforme 2 el gráfico de envío decía «6613 pesos» (RK-178; además, una cifra de un millón o más salía en notación científica); el logo real, un JPG con fondo gris, seguía viéndose como un cuadrado aunque MK-253 fundía el blanco (RK-177 d); con tres capturas por fila no se leían sus textos y un bloque de pantallas quedó separado de su párrafo (RK-169); y «los evalúo por separado» pasó sin marca por la revisión final (RK-177 e). | Ninguna regla del núcleo cambia: son el generador de informes y el comando /kit-informe. | El generador no daba formato chileno a las cifras, no tenía forma de ocultar un fondo de color del logo ni de agrandar las capturas, y el paso 8 del comando no mandaba buscar afirmaciones sobre lo que hace quien firma. | tema_visual.py: formato_valor (punto de miles, coma decimal, «$6.613» con unidad $, CLP o pesos; sin notación científica) y lectura de «6.613» como miles; columnas: 1 a 4 en pantallas y break-before: avoid; css con logo_forma circulo. generar_pdf.py: --logo-forma {original,circulo}. kit-informe: paso 6 propone el círculo y las columnas; paso 8 busca frase por frase las afirmaciones sin respaldo. README del generador. 41 pruebas (4 nuevas). | 04_Recursos_Reutilizables/Codigo/Generador_PDF/ (tema_visual.py, generar_pdf.py, README.md, pruebas/test_tema_visual.py); Adaptadores/Comandos_del_kit/skills/kit-informe/SKILL.md; Mantenimiento/CASOS_DE_TRASPASO.md (C-62) |
+
+Probado con 41 pruebas, ruff y una portada real renderizada con Edge y un logo sintético de fondo gris recortado en círculo. Sin observar: un informe y un logo reales. RK-177 (c) sigue sin ser exigido por el comando.
+
 ## MK-254 — Caso C-61 (/kit-informe con la 3.25.0 y el arreglo de MK-253 en un proyecto real) y RK-178 (formato de pesos en los gráficos) · 2026-11-10 · RK-178
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

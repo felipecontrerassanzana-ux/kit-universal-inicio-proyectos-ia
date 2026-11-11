@@ -2,6 +2,12 @@
 
 Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). La entrada más reciente va primero.
 
+## 2026-11-10 · MK-255 y el caso C-62
+
+Se leyó la sesión de Web Tu Punto de Inicio que hizo el PDF final del Preinforme 2. El logo real no se fundía con el fondo gris y la revisión final dejó pasar una afirmación sin marca. Se aplicó en una rama.
+
+Estado que dejó de ser vigente: RK-177 (d) figuraba hecha con MK-253 y faltaba ver el logo real; con el logo real falla y se resolvió con el recorte circular.
+
 ## 2026-11-10 · Sesión bi: RK-177 (d) integrada en main (MK-253)
 
 Este apartado se reemplaza en cada cambio y no pasa de unos 10 KB (DK-052, que reemplazó el tope de 8 KB de DK-046). Lo fechado está en la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md), que no se reescribe.

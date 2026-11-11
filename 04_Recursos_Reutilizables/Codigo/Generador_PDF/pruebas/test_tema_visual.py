@@ -68,6 +68,23 @@ class PruebasBloques(unittest.TestCase):
         dos = convertir("::: barras\nseries: X, Y\nA | 10 | 5\n:::\n")
         self.assertEqual(dos.count("<rect"), 2 + 2)  # dos barras y dos marcas de leyenda
 
+    def test_dinero_con_signo_y_punto_de_miles(self) -> None:  # RK-178
+        h = convertir("::: barras\nunidad: pesos\nEnvío | 6613\nOtro | 1234567\n:::\n")
+        self.assertIn("$6.613", h)
+        self.assertIn("$1.234.567", h)
+        self.assertNotIn("pesos", h)
+        self.assertNotIn("6613", h)
+        self.assertIn("$6.613", convertir("::: barras\nunidad: $\nA | 6.613\n:::\n"))  # también se lee con punto de miles
+
+    def test_formato_de_valores(self) -> None:
+        self.assertEqual(tv.formato_valor(1234.5), "1.234,5")
+        self.assertEqual(tv.formato_valor(12, "meses"), "12 meses")
+        self.assertEqual(tv.formato_valor(3500000, "CLP"), "$3.500.000")
+        self.assertEqual(tv.formato_valor(0.5), "0,5")
+        self.assertEqual(tv.formato_valor(1e9), "1.000.000.000")
+        self.assertEqual(tv._numero("1.234.567,5", "x"), 1234567.5)
+        self.assertEqual(tv._numero("3.5", "x"), 3.5)
+
     def test_las_barras_escalan_con_el_maximo_indicado(self) -> None:
         h = convertir("::: barras\nmaximo: 100\nA | 50\n:::\n")
         self.assertIn('width="225.0"', h)  # (560 - 110) * 50 / 100
@@ -91,6 +108,24 @@ class PruebasBloques(unittest.TestCase):
             h = convertir("::: pantallas\na.png | Inicio | Descripción\n:::\n", base)
             self.assertIn('src="data:image/', h)
             self.assertIn("<strong>Inicio</strong>", h)
+
+    def test_pantallas_con_columnas(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "a.png").write_bytes(PNG_1X1)
+            h = convertir("::: pantallas\ncolumnas: 2\na.png | Inicio | Descripción\n:::\n", Path(d))
+            self.assertIn("repeat(2, 1fr)", h)
+            self.assertEqual(h.count("<figure"), 1)  # la línea «columnas:» no es una imagen
+            self.assertIn("repeat(3, 1fr)", convertir("::: pantallas\na.png | Inicio\n:::\n", Path(d)))
+            with self.assertRaises(tv.ErrorTema):
+                convertir("::: pantallas\ncolumnas: 9\na.png | X\n:::\n", Path(d))
+
+    def test_logo_en_circulo_solo_si_se_pide(self) -> None:
+        normal = tv.css("#0077b6", "T")
+        circulo = tv.css("#0077b6", "T", "circulo")
+        self.assertNotIn("border-radius: 50%; mix-blend-mode: normal", normal)
+        self.assertIn("border-radius: 50%; mix-blend-mode: normal", circulo)
+        h = gp.armar_html("<p>x</p>", "T", "#0077b6", "data:image/png;base64,AA", [], {"marca": ["M"]}, True, "circulo")
+        self.assertIn("object-fit: cover", h)
 
     def test_pantallas_no_leen_fuera_de_la_carpeta(self) -> None:
         with tempfile.TemporaryDirectory() as d, tempfile.TemporaryDirectory() as fuera:

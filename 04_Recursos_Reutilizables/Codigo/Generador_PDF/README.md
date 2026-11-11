@@ -32,10 +32,14 @@ Los elementos se piden dentro del Markdown con bloques que abren con `::: tipo` 
 | `::: hecho`, `decidido`, `necesito`, `propongo`, `limites`, `fuera`, `nota` | Markdown normal | Caja de color con borde a la izquierda; `propongo` en verde, `limites` en ámbar, `decidido` y `fuera` en gris |
 | `::: cifras` | Una línea por tarjeta: `- 113 \| productos de ejemplo` | Fila de tarjetas con la cifra grande |
 | `::: pasos` | Lista numerada o con viñetas | Pasos con un círculo numerado |
-| `::: barras` | `titulo:`, `pie:`, `unidad:`, `maximo:`, `series: A, B` y filas `Etiqueta \| valor \| valor2` | Barras horizontales, una serie o varias, con leyenda |
+| `::: barras` | `titulo:`, `pie:`, `unidad:`, `maximo:`, `series: A, B` y filas `Etiqueta \| valor \| valor2` | Barras horizontales, una serie o varias, con leyenda. Las cifras salen en formato chileno (`1.234,5`); con `unidad: $`, `CLP` o `pesos` salen como `$6.613`. Los valores se leen con coma decimal y, si traen punto con tres dígitos después (`6.613`), como miles |
 | `::: flujo` | `titulo:`, `pie:` y una línea por paso: `Paso \| detalle` | Cadena de cajas con flechas |
 | `::: relacion` | `titulo:`, `pie:`, `origen: A \| detalle`, `centro: B \| detalle` y un destino por línea | Una entidad que pasa por un centro hacia varios destinos |
 | `::: pantallas` | Una línea por imagen: `carpeta/captura.png \| Título \| Descripción \| alto-máximo` | Capturas en cuadrícula con su texto. Solo lee imágenes dentro de la carpeta del informe |
+
+**Logo en círculo.** `--logo-forma circulo` recorta el logo en círculo, en la portada y en la cabecera. Sirve para un logo con fondo gris o de color, que con el fondo blanco de siempre se ve como un cuadrado.
+
+**Pantallas.** El bloque `::: pantallas` acepta una primera línea `columnas: 1`, `2`, `3` o `4` (por defecto 3); con una o dos columnas las capturas salen más grandes y se leen sus textos. Además, el bloque intenta no quedar separado del párrafo que lo antecede.
 
 **Portada.** Un bloque al inicio del Markdown, entre líneas `---`, con `marca:`, `subtitulo:`, `clave:` (hasta tres, «Grande \| texto»), `para:`, `de:` y `fecha:`. El título es `--titulo`. Sin ese bloque, el informe lleva el encabezado simple con el logo.
 
