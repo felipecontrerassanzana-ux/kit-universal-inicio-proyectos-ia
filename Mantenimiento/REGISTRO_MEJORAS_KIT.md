@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-260 — Los módulos de Python que el kit necesita tienen una lista única y se dejan instalados al instalar el kit, no se verifican en cada uso · 2026-11-11
 - MK-259 — PyMuPDF es requisito exigido por el kit, no solo ofrecido por el instalador de Windows (DK-057) · 2026-11-11
 - MK-258 — El instalador instala PyMuPDF con el paso de Python y /kit-informe pregunta diseño, logo y color por separado · 2026-11-11 · RK-180
 - MK-257 — /kit-informe cuenta las marcas por código con contar_marcas.py y el paso 8 lo exige; caso C-63 (regeneración con la 3.25.1) · 2026-11-10 · RK-177

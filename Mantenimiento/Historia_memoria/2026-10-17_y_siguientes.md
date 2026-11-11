@@ -2,6 +2,12 @@
 
 Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). La entrada más reciente va primero.
 
+## 2026-11-11 · Estado al 2026-11-11, antes de MK-260
+
+PyMuPDF se exigía desde /kit-informe como un paso con preguntas; Pillow no estaba cubierto.
+
+Estado que dejó de ser vigente: El kit comprobaba PyMuPDF en cada uso de /kit-informe y Pillow no se instalaba.
+
 ## 2026-11-11 · MK-258 y MK-259: PyMuPDF exigido por el kit e instalado desde el instalador
 
 Este apartado se reemplaza en cada cambio y no pasa de unos 10 KB (DK-052, que reemplazó el tope de 8 KB de DK-046). Lo fechado está en la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md), que no se reescribe.

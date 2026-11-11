@@ -88,7 +88,10 @@ def imagen_en_linea(ruta: Path, base: Path, alto_max: int | None = None) -> str:
         from PIL import Image  # noqa: PLC0415
     except ImportError:
         return f"data:{tipo};base64,{base64.b64encode(datos).decode('ascii')}"
-    im = Image.open(io.BytesIO(datos)).convert("RGB")
+    try:
+        im = Image.open(io.BytesIO(datos)).convert("RGB")
+    except (OSError, ValueError) as error:  # Pillow lanza OSError con una imagen cortada o dañada
+        raise ErrorTema(f"No se pudo leer la imagen {ruta.name}: {error}") from error
     if alto_max:
         im = im.crop((0, 0, im.width, min(alto_max, im.height)))
     if im.width > 900:

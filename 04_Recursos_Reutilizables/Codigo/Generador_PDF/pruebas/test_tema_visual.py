@@ -15,8 +15,8 @@ import generar_pdf as gp  # noqa: E402
 import tema_visual as tv  # noqa: E402
 
 PNG_1X1 = bytes.fromhex(
-    "89504e470d0a1a0a0000000d4948445200000001000000010806000000"
-    "1f15c4890000000d49444154789c6360000002000154a24f5d0000000049454e44ae426082")
+    "89504e470d0a1a0a0000000d4948445200000001000000010802000000"
+    "907753de0000000c49444154789c63f8cfc0000003010100c9fe92ef0000000049454e44ae426082")
 
 
 def convertir(texto: str, base: Path | None = None) -> str:
@@ -108,6 +108,16 @@ class PruebasBloques(unittest.TestCase):
             h = convertir("::: pantallas\na.png | Inicio | Descripción\n:::\n", base)
             self.assertIn('src="data:image/', h)
             self.assertIn("<strong>Inicio</strong>", h)
+
+    def test_imagen_danada_con_pillow_da_un_error_claro_y_no_un_oserror(self) -> None:
+        try:
+            import PIL  # noqa: F401, PLC0415
+        except ImportError:
+            self.skipTest("sin Pillow la imagen se incrusta tal cual y no se lee")
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "rota.png").write_bytes(PNG_1X1[:40])
+            with self.assertRaisesRegex(tv.ErrorTema, "No se pudo leer la imagen rota.png"):
+                convertir("::: pantallas\nrota.png | Inicio\n:::\n", Path(d))
 
     def test_pantallas_con_columnas(self) -> None:
         with tempfile.TemporaryDirectory() as d:
