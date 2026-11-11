@@ -111,6 +111,14 @@ function Probar-ModuloPython {
     } catch { return $false } finally { $ErrorActionPreference = $anterior }
 }
 
+function Obtener-ModulosPython {
+    # La lista única de módulos de Python que el kit necesita (Codigo/modulos_python.json). Sin el archivo, lista vacía.
+    param([Parameter(Mandatory = $true)][string]$KitRaiz)
+    $ruta = Join-Path $KitRaiz "04_Recursos_Reutilizables\Codigo\modulos_python.json"
+    if (-not (Test-Path -LiteralPath $ruta -PathType Leaf)) { return @() }
+    return @((Get-Content -LiteralPath $ruta -Raw -Encoding UTF8 | ConvertFrom-Json).modulos)
+}
+
 function Buscar-PaqueteAppx {
     # Ubicación de un paquete de la tienda instalado para el usuario, o $null.
     param([Parameter(Mandatory = $true)][string]$Nombre)

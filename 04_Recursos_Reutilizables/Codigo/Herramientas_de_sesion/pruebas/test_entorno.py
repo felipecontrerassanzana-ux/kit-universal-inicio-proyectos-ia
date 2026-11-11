@@ -96,6 +96,13 @@ class PruebasHerramientas(unittest.TestCase):
         self.assertEqual(faltante, ["PYMUPDF: FALTA (`python -m pip install pymupdf`)"])
         self.assertEqual(en.pymupdf(ejecutor({})), faltante)
 
+    def test_pillow_sale_de_la_lista_unica_de_modulos_y_se_cruza_como_requisito(self) -> None:
+        self.assertEqual([m["paquete"] for m in en.modulos_requeridos()], ["pymupdf", "pillow"])
+        self.assertEqual(en.modulo_python(ejecutor({"": (0, b"12.3.0\n")}), "PIL", "pillow"), ["PILLOW: 12.3.0"])
+        self.assertEqual(en.modulo_python(ejecutor({}), "PIL", "pillow"), ["PILLOW: FALTA (`python -m pip install pillow`)"])
+        self.assertTrue(any(l.startswith("falta: pillow") for l in en.cruzar_requisitos(["pillow"], ENTORNO + ["PILLOW: FALTA"])))
+        self.assertEqual(en.cruzar_requisitos(["pillow"], ENTORNO + ["PILLOW: 12.3.0"])[0], "REQUISITOS: EN_ORDEN (declarados: pillow)")
+
     def test_ruff_distingue_el_modulo_del_path(self) -> None:
         distintas = ejecutor({"-m ruff": (0, b"ruff 0.17.4\n"), "ruff --version": (0, b"ruff 0.16.1\n")})
         self.assertIn("versiones distintas", en.ruff(distintas, hallar_todos)[0])
@@ -118,7 +125,7 @@ class PruebasInforme(unittest.TestCase):
     def test_orden_fijo_y_nota_final_sin_nada_instalado(self) -> None:
         lineas = en.informe(ejecutor({}), hallar_ninguno, True)
         claves = [l.split(":")[0] for l in lineas]
-        self.assertEqual(claves, ["SISTEMA", "WSL", "PYTHON", "GIT", "GH", "POWERSHELL_7", "POWERSHELL_5", "RUFF", "PYMUPDF", "nota"])
+        self.assertEqual(claves, ["SISTEMA", "WSL", "PYTHON", "GIT", "GH", "POWERSHELL_7", "POWERSHELL_5", "RUFF", "PYMUPDF", "PILLOW", "nota"])
 
     def test_el_equipo_real_no_falla(self) -> None:
         lineas = en.informe()

@@ -229,10 +229,11 @@ function Probar-ExisteRuta {
     try { return [bool](Test-Path -LiteralPath $Ruta -PathType $Tipo -ErrorAction Stop) } catch { return $false }
 }
 
-function Falta-PyMuPDF {
-    # PyMuPDF es requisito del kit (DK-057). Falta solo si el diagnóstico lo comprobó y dijo que no (un equipo.json anterior no trae el dato).
+function Obtener-ModulosFaltantes {
+    # Los módulos de Python del kit (Codigo/modulos_python.json) que el diagnóstico comprobó y no están. Un equipo.json anterior no trae el dato: nada falta.
     param([object]$Equipo)
-    return [bool]($Equipo -and $Equipo.python -and $Equipo.PSObject.Properties["pymupdf"] -and $Equipo.pymupdf -eq $false)
+    if ($Equipo -and $Equipo.python -and $Equipo.PSObject.Properties["modulosFaltantes"] -and $Equipo.modulosFaltantes) { return @($Equipo.modulosFaltantes) }
+    return @()
 }
 
 function Obtener-AplicacionDe {
@@ -258,7 +259,7 @@ function Nueva-Propuesta {
             if ($app.detectada -and $app.PSObject.Properties["comandos"] -and $app.comandos.estado -ne "al día") { $comandos += [string]$app.id }
         }
     }
-    return (Nueva-Seleccion -InstalarGit (-not $Equipo.git) -FijarQuotepath $quotepathMal -InstalarPython ((-not $Equipo.python) -or (Falta-PyMuPDF $Equipo)) -ComandosApps $comandos)
+    return (Nueva-Seleccion -InstalarGit (-not $Equipo.git) -FijarQuotepath $quotepathMal -InstalarPython ((-not $Equipo.python) -or (@(Obtener-ModulosFaltantes $Equipo).Count -gt 0)) -ComandosApps $comandos)
 }
 
 function Obtener-Pendientes {
@@ -288,9 +289,9 @@ function Obtener-Pendientes {
     if ($Seleccion.instalarPython -and -not $Equipo.python) {
         if ($Equipo.pymanager) { $pendientes += "Python, con el gestor oficial ya instalado: pymanager install default." }
         else { $pendientes += "Python Install Manager, con winget (paquete Python.PythonInstallManager), y Python con él." }
-        $pendientes += "PyMuPDF (requisito del kit, para los informes en PDF), con pip en ese Python: python -m pip install pymupdf."
-    } elseif ($Seleccion.instalarPython -and (Falta-PyMuPDF $Equipo)) {
-        $pendientes += "PyMuPDF (requisito del kit, para los informes en PDF), con pip en el Python ya instalado: python -m pip install pymupdf."
+        $pendientes += "Los módulos de Python que el kit necesita (lista en Codigo/modulos_python.json: PyMuPDF para los informes en PDF y Pillow para el logo), con pip en ese Python."
+    } elseif ($Seleccion.instalarPython -and @(Obtener-ModulosFaltantes $Equipo).Count -gt 0) {
+        $pendientes += "Los módulos de Python que el kit necesita y este Python no tiene ($((@(Obtener-ModulosFaltantes $Equipo)) -join ', ')), con pip: python -m pip install $((@(Obtener-ModulosFaltantes $Equipo)) -join ' ')."
     }
     foreach ($id in @($Seleccion.instalarApps)) {
         $app = Obtener-AplicacionDe $Apps $id

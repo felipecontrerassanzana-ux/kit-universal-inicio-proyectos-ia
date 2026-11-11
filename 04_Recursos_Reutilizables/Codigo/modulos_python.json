@@ -1,0 +1,7 @@
+{
+  "descripcion": "Módulos de Python que el kit necesita y que no vienen con Python. Es la única lista: la leen el instalador de Windows (paso 02), instalar.py y entorno.py. Para agregar uno, se agrega aquí.",
+  "modulos": [
+    {"modulo": "pymupdf", "paquete": "pymupdf", "para": "contar las marcas y mirar las páginas de los informes en PDF (contar_marcas.py y generar_pdf.py; DK-057)"},
+    {"modulo": "PIL", "paquete": "pillow", "para": "achicar y recortar el logo en la portada de los informes (tema_visual.py)"}
+  ]
+}

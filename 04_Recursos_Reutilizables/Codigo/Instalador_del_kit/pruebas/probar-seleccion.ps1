@@ -36,14 +36,14 @@ function Ejecutar-Paso {
     return [PSCustomObject]@{ codigo = $LASTEXITCODE; texto = (@($salida) -join "`n") }
 }
 function Nuevo-Equipo {
-    param([bool]$Git = $true, [bool]$Python = $true, [string]$Quotepath = "false", [int]$Fallos = 0, [bool]$Gestor = $false, [object]$PyMuPDF = $null)
+    param([bool]$Git = $true, [bool]$Python = $true, [string]$Quotepath = "false", [int]$Fallos = 0, [bool]$Gestor = $false, [string[]]$Faltan = $null)
     $equipo = [PSCustomObject]@{
         fallos = $Fallos; git = $(if ($Git) { "C:\git.exe" } else { "" }); pymanager = $(if ($Gestor) { "C:\pymanager.exe" } else { "" }); gh = ""; glab = ""
         python = $(if ($Python) { [PSCustomObject]@{ ruta = "C:\python.exe"; version = "3.12.10" } } else { $null })
         configuracionGit = [PSCustomObject]@{ disponible = $Git; nombre = $Git; correo = $Git; quotepath = $(if ($Git) { $Quotepath } else { "" }) }
     }
     # Un equipo.json anterior no trae el dato; solo se agrega si la prueba lo pide.
-    if ($null -ne $PyMuPDF) { $equipo | Add-Member -NotePropertyName pymupdf -NotePropertyValue $PyMuPDF }
+    if ($null -ne $Faltan) { $equipo | Add-Member -NotePropertyName modulosFaltantes -NotePropertyValue @($Faltan) }
     return $equipo
 }
 function Nueva-App {
@@ -90,14 +90,14 @@ try {
         Exigir ((@(Obtener-Pendientes -Equipo $conGestor -Seleccion $con -Apps $apps) -join " ") -match "gestor oficial ya instalado") "Con el gestor presente debía usarlo"
     }
 
-    Probar-Caso "Python sin PyMuPDF: se propone instalarlo, se dice qué se hará y no se propone si ya está o si el dato no vino" {
+    Probar-Caso "Python sin módulos del kit: se propone instalarlos, se dice qué se hará y no se propone si ya están o si el dato no vino" {
         $apps = Nuevas-Apps @((Nueva-App "claude-code" "Claude Code" $true "al día" "los 9 en la versión 3.3.2"))
-        $sin = Nuevo-Equipo -PyMuPDF $false
+        $sin = Nuevo-Equipo -Faltan @("pymupdf", "pillow")
         $p = Nueva-Propuesta -Equipo $sin -Apps $apps
-        Exigir ($p.instalarPython) "Con Python pero sin PyMuPDF debía proponer el paso de Python"
-        Exigir ((@(Obtener-Pendientes -Equipo $sin -Seleccion $p -Apps $apps) -join " ") -match "PyMuPDF .* python -m pip install pymupdf") "Lo que se hará no nombra PyMuPDF"
-        Exigir (-not (Nueva-Propuesta -Equipo (Nuevo-Equipo -PyMuPDF $true) -Apps $apps).instalarPython) "Con PyMuPDF no debía proponer nada"
-        Exigir (-not (Nueva-Propuesta -Equipo (Nuevo-Equipo) -Apps $apps).instalarPython) "Un equipo.json sin el dato no debe proponer PyMuPDF"
+        Exigir ($p.instalarPython) "Con Python pero sin los módulos debía proponer el paso de Python"
+        Exigir ((@(Obtener-Pendientes -Equipo $sin -Seleccion $p -Apps $apps) -join " ") -match "pymupdf, pillow.*python -m pip install pymupdf pillow") "Lo que se hará no nombra PyMuPDF"
+        Exigir (-not (Nueva-Propuesta -Equipo (Nuevo-Equipo -Faltan @()) -Apps $apps).instalarPython) "Con los módulos no debía proponer nada"
+        Exigir (-not (Nueva-Propuesta -Equipo (Nuevo-Equipo) -Apps $apps).instalarPython) "Un equipo.json sin el dato no debe proponer los módulos"
         $plan = @(Nuevo-PlanInstalacion -CarpetaPasos $pasos -Confirmado $true -InstalarPython $true -OmitirAccesoGithub $true)
         Exigir ((($plan | ForEach-Object { $_.id }) -join ",") -eq "00,02") "El plan con solo Python debía ser 00,02: $(($plan | ForEach-Object { $_.id }) -join ',')"
     }

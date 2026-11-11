@@ -7,7 +7,7 @@ Uso:
 Lo usa `sesion.py retomar` en su bloque «Entorno disponible» (RK-159). Detecta por código, en solo lectura y con
 un tope de pocos segundos por consulta: el sistema operativo; WSL con sus distribuciones y su estado (sin arrancarlas
 y sin contar las de Docker Desktop); Python, sus otras versiones instaladas y si tiene pip; Git; `gh` y si tiene
-sesión; PowerShell 7 y Windows PowerShell 5.1 con PSScriptAnalyzer; ruff, como módulo de Python y en el PATH; y PyMuPDF, que leen los PDF de los informes.
+sesión; PowerShell 7 y Windows PowerShell 5.1 con PSScriptAnalyzer; ruff, como módulo de Python y en el PATH; y los módulos de Python que el kit necesita (`Codigo/modulos_python.json`: PyMuPDF y Pillow, para los informes).
 
 Existe porque una retoma propuso «ver qué hay en este equipo para probarlo (WSL o Docker)» cuando `wsl -l -v` lo
 respondía al instante, y nada lo recordaba tras un `/clear`. Se detecta y no se escribe en la memoria, porque un
@@ -18,6 +18,7 @@ documentación oficial no describe; por eso se decodifica según lo que llegue.
 from __future__ import annotations
 
 import importlib.util
+import json
 import os
 import platform
 import re
@@ -26,6 +27,7 @@ import subprocess
 import sys
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 SEGUNDOS = 10
 # Una línea de PowerShell que da su versión y la de PSScriptAnalyzer, separadas por «|».
@@ -156,11 +158,26 @@ def ruff(correr: Ejecutor, hallar: Callable[[str], str | None]) -> list[str]:
     return [f"RUFF: {modulo or en_path} ({'`python -m ruff`' if modulo else '`ruff` del PATH'})"]
 
 
-def pymupdf(correr: Ejecutor) -> list[str]:
-    """PyMuPDF en el Python que ejecuta esta herramienta: lo piden `contar_marcas.py --pdf` y `--paginas-png` (RK-177 c)."""
-    r = correr([sys.executable, "-c", "import pymupdf; print(pymupdf.__version__)"], SEGUNDOS)
+def modulos_requeridos() -> list[dict[str, str]]:
+    """La lista única de módulos de Python que el kit necesita (`Codigo/modulos_python.json`); vacía si no se puede leer."""
+    ruta = Path(__file__).resolve().parents[1] / "modulos_python.json"
+    try:
+        return list(json.loads(ruta.read_text(encoding="utf-8"))["modulos"])
+    except (OSError, ValueError, KeyError):
+        return []
+
+
+def modulo_python(correr: Ejecutor, modulo: str, paquete: str) -> list[str]:
+    """Un módulo de Python del kit en el Python que ejecuta esta herramienta: dice su versión o cómo instalarlo."""
+    clave = paquete.upper()
+    r = correr([sys.executable, "-c", f"import {modulo}, importlib.metadata as m; print(m.version('{paquete}'))"], SEGUNDOS)
     version = version_en(decodificar(r[1])) if r and r[0] == 0 else ""
-    return [f"PYMUPDF: {version}"] if version else ["PYMUPDF: FALTA (`python -m pip install pymupdf`)"]
+    return [f"{clave}: {version}"] if version else [f"{clave}: FALTA (`python -m pip install {paquete}`)"]
+
+
+def pymupdf(correr: Ejecutor) -> list[str]:
+    """PyMuPDF: lo piden `contar_marcas.py --pdf` y `--paginas-png` (RK-177 c, DK-057)."""
+    return modulo_python(correr, "pymupdf", "pymupdf")
 
 
 def informe(correr: Ejecutor = ejecutar, hallar: Callable[[str], str | None] = shutil.which,
@@ -169,7 +186,8 @@ def informe(correr: Ejecutor = ejecutar, hallar: Callable[[str], str | None] = s
     windows = os.name == "nt" if es_windows is None else es_windows
     tareas = [lambda: sistema(), lambda: wsl(correr, hallar, windows), lambda: python(correr, hallar, windows),
               lambda: git(correr, hallar), lambda: gh(correr, hallar), lambda: powershell(correr, hallar, windows),
-              lambda: ruff(correr, hallar), lambda: pymupdf(correr)]
+              lambda: ruff(correr, hallar)]
+    tareas += [(lambda m=m: modulo_python(correr, m["modulo"], m["paquete"])) for m in modulos_requeridos()]
     with ThreadPoolExecutor(max_workers=len(tareas)) as grupo:
         partes = list(grupo.map(lambda t: t(), tareas))
     lineas = [l for parte in partes for l in parte]
@@ -218,8 +236,9 @@ def _cumple(requisito: str, lineas: list[str]) -> bool | None:
         return hay("PSSCRIPTANALYZER", "falta en")
     if requisito == "ruff":
         return hay("RUFF", "FALTA")
-    if requisito == "pymupdf":
-        return hay("PYMUPDF", "FALTA")
+    for modulo in modulos_requeridos():
+        if requisito == modulo["paquete"]:
+            return hay(modulo["paquete"].upper(), "FALTA")
     return None
 
 
@@ -242,7 +261,7 @@ def cruzar_requisitos(declarados: list[str], lineas: list[str]) -> list[str]:
 
 _CLAVES = {"wsl": "WSL", "python": "PYTHON", "git": "GIT", "gh": "GH", "gh-sesion": "GH", "powershell-7": "POWERSHELL_7",
            "pwsh": "POWERSHELL_7", "powershell-5.1": "POWERSHELL_5", "powershell-5": "POWERSHELL_5",
-           "psscriptanalyzer": "PSSCRIPTANALYZER", "ruff": "RUFF", "pymupdf": "PYMUPDF"}
+           "psscriptanalyzer": "PSSCRIPTANALYZER", "ruff": "RUFF", "pymupdf": "PYMUPDF", "pillow": "PILLOW"}
 
 
 def main() -> int:

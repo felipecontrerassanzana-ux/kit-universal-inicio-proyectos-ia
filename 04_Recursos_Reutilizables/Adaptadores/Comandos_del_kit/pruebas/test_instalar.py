@@ -10,15 +10,18 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import instalar  # noqa: E402
 
 
-def ejecutar(*argumentos: str) -> tuple[int, str]:
+def ejecutar(*argumentos: str, interactivo: bool = False) -> tuple[int, str]:
     salida = io.StringIO()
-    with contextlib.redirect_stdout(salida), contextlib.redirect_stderr(salida):
+    # Nunca se pregunta de verdad por los módulos de Python: una prueba no debe esperar una respuesta en la terminal.
+    with contextlib.redirect_stdout(salida), contextlib.redirect_stderr(salida), \
+            mock.patch.object(instalar, "es_interactivo", lambda: interactivo):
         codigo = instalar.main(list(argumentos))
     return codigo, salida.getvalue()
 
@@ -285,64 +288,74 @@ class PruebasVersionYObsoletos(unittest.TestCase):
         self.assertIn("No hay comandos obsoletos", texto)
 
 
-class PruebasPyMuPDF(unittest.TestCase):
-    """PyMuPDF es requisito del kit (DK-057): el instalador de comandos avisa si falta y, si se le pide, lo instala."""
+class PruebasModulosDelKit(unittest.TestCase):
+    """Los módulos de Python del kit (PyMuPDF y Pillow, DK-057) se dejan instalados al instalar el kit."""
 
     def setUp(self) -> None:
         self._tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self._tmp.cleanup)
         self.destino = Path(self._tmp.name) / "skills"
 
-    def correr(self, *extra: str, tiene: bool, retorno_pip: int = 0) -> tuple[int, str, list[list[str]]]:
+    def correr(self, *extra: str, faltan: list[str], retorno_pip: int = 0, interactivo: bool = False,
+               respuesta: str = "n") -> tuple[int, str, list[list[str]]]:
         llamadas: list[list[str]] = []
+        lista = [{"modulo": p, "paquete": p, "para": f"usar {p}"} for p in faltan]
 
         def falso_run(orden: list[str], **_: object) -> subprocess.CompletedProcess:
             llamadas.append(orden)
             return subprocess.CompletedProcess(orden, retorno_pip)
 
-        estado = {"tiene": tiene}
+        def falso_faltantes(_kit: Path) -> list[dict[str, str]]:
+            # Tras un pip que terminó bien, ya no falta ninguno.
+            return [] if (llamadas and retorno_pip == 0) else lista
 
-        def falso_tiene() -> bool:
-            # Tras un pip que terminó bien, el módulo ya está.
-            return estado["tiene"] or (bool(llamadas) and retorno_pip == 0)
-
-        originales = (instalar.tiene_pymupdf, instalar.subprocess.run)
-        instalar.tiene_pymupdf, instalar.subprocess.run = falso_tiene, falso_run
-        try:
-            codigo, texto = ejecutar("--destino", str(self.destino), *extra)
-        finally:
-            instalar.tiene_pymupdf, instalar.subprocess.run = originales
+        with mock.patch.object(instalar, "modulos_faltantes", falso_faltantes), \
+                mock.patch.object(instalar.subprocess, "run", falso_run), \
+                mock.patch("builtins.input", lambda _msg="": respuesta):
+            codigo, texto = ejecutar("--destino", str(self.destino), *extra, interactivo=interactivo)
         return codigo, texto, llamadas
 
-    def test_con_pymupdf_no_avisa_ni_instala(self) -> None:
-        codigo, texto, llamadas = self.correr(tiene=True)
+    def test_la_lista_unica_trae_pymupdf_y_pillow(self) -> None:
+        self.assertEqual(["pymupdf", "pillow"], [m["paquete"] for m in instalar.modulos_requeridos(instalar.RAIZ_KIT)])
+
+    def test_sin_faltantes_no_avisa_ni_instala(self) -> None:
+        codigo, texto, llamadas = self.correr(faltan=[])
         self.assertEqual(0, codigo, texto)
-        self.assertNotIn("PyMuPDF", texto)
+        self.assertNotIn("módulos", texto)
         self.assertEqual([], llamadas)
 
-    def test_sin_pymupdf_avisa_con_la_orden_y_no_instala(self) -> None:
-        codigo, texto, llamadas = self.correr(tiene=False)
+    def test_sin_persona_avisa_con_la_orden_y_no_instala(self) -> None:
+        codigo, texto, llamadas = self.correr(faltan=["pymupdf", "pillow"])
         self.assertEqual(0, codigo, texto)
-        self.assertIn("AVISO: falta PyMuPDF", texto)
-        self.assertIn("-m pip install pymupdf", texto)
+        self.assertIn("AVISO: faltan módulos de Python que el kit necesita (pymupdf, pillow)", texto)
+        self.assertIn("-m pip install pymupdf pillow", texto)
         self.assertEqual([], llamadas)
 
-    def test_con_la_bandera_lo_instala_con_pip_del_mismo_python(self) -> None:
-        codigo, texto, llamadas = self.correr("--instalar-pymupdf", tiene=False)
+    def test_con_la_bandera_instala_todos_con_pip_del_mismo_python(self) -> None:
+        codigo, texto, llamadas = self.correr("--instalar-modulos", faltan=["pymupdf", "pillow"])
         self.assertEqual(0, codigo, texto)
-        self.assertEqual([[sys.executable, "-m", "pip", "install", "pymupdf"]], llamadas)
-        self.assertIn("Correcto: PyMuPDF instalado", texto)
+        self.assertEqual([[sys.executable, "-m", "pip", "install", "pymupdf", "pillow"]], llamadas)
+        self.assertIn("Correcto: pymupdf, pillow instalados", texto)
+
+    def test_con_una_persona_pregunta_e_instala_solo_si_dice_que_si(self) -> None:
+        codigo, texto, llamadas = self.correr(faltan=["pillow"], interactivo=True, respuesta="s")
+        self.assertEqual(0, codigo, texto)
+        self.assertEqual([[sys.executable, "-m", "pip", "install", "pillow"]], llamadas)
+        codigo, texto, llamadas = self.correr(faltan=["pillow"], interactivo=True, respuesta="n")
+        self.assertEqual(0, codigo, texto)
+        self.assertEqual([], llamadas)
+        self.assertIn("AVISO", texto)
 
     def test_si_pip_falla_sale_con_uno_y_lo_dice(self) -> None:
-        codigo, texto, _ = self.correr("--instalar-pymupdf", tiene=False, retorno_pip=1)
+        codigo, texto, _ = self.correr("--instalar-modulos", faltan=["pymupdf"], retorno_pip=1)
         self.assertEqual(1, codigo, texto)
-        self.assertIn("no se pudo instalar PyMuPDF", texto)
+        self.assertIn("no se pudieron instalar pymupdf", texto)
 
     def test_simular_no_revisa_ni_instala(self) -> None:
-        codigo, texto, llamadas = self.correr("--simular", "--instalar-pymupdf", tiene=False)
+        codigo, texto, llamadas = self.correr("--simular", "--instalar-modulos", faltan=["pymupdf"])
         self.assertEqual(0, codigo, texto)
         self.assertEqual([], llamadas)
-        self.assertNotIn("PyMuPDF", texto)
+        self.assertNotIn("módulos", texto)
 
 
 class PruebasCodificacionDeSalida(unittest.TestCase):

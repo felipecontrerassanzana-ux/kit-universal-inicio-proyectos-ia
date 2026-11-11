@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import importlib.util
+import json
 import re
 import subprocess
 import sys
@@ -256,28 +257,48 @@ def versiones(destino: Path, kit: Path, archivo_ruta: Path | None = None) -> int
     return 0
 
 
-def tiene_pymupdf() -> bool:
-    """¿El Python que corre este instalador importa PyMuPDF? Solo busca el módulo; no lo carga."""
-    return importlib.util.find_spec("pymupdf") is not None
+def modulos_requeridos(kit: Path) -> list[dict[str, str]]:
+    """La lista única de módulos de Python que el kit necesita (Codigo/modulos_python.json); vacía si no se puede leer."""
+    try:
+        return list(json.loads((kit / "04_Recursos_Reutilizables" / "Codigo" / "modulos_python.json").read_text(encoding="utf-8"))["modulos"])
+    except (OSError, ValueError, KeyError):
+        return []
 
 
-def revisar_pymupdf(instalar_ahora: bool) -> int:
-    """PyMuPDF es requisito del kit (DK-057): lo usan los informes en PDF. Si falta, lo dice con la orden exacta
-    o, con --instalar-pymupdf, lo instala con pip. No cambia el resultado de la instalación de los comandos,
-    salvo que se pida instalarlo y pip falle."""
-    if tiene_pymupdf():
+def modulos_faltantes(kit: Path) -> list[dict[str, str]]:
+    """Los módulos del kit que el Python que corre este instalador no importa. Solo busca el módulo; no lo carga."""
+    return [m for m in modulos_requeridos(kit) if importlib.util.find_spec(m["modulo"]) is None]
+
+
+def es_interactivo() -> bool:
+    return sys.stdin is not None and sys.stdin.isatty()
+
+
+def revisar_modulos(kit: Path, instalar_ahora: bool) -> int:
+    """Los módulos de Python que el kit necesita (PyMuPDF y Pillow, DK-057) son parte del kit: este instalador los deja
+    instalados. Si faltan, con --instalar-modulos los instala con pip; sin la bandera y con una persona delante, pregunta;
+    sin nadie, avisa con la orden exacta. Nada se instala sin que la persona lo haya aceptado. No cambia el resultado de
+    la instalación de los comandos, salvo que se pida instalarlos y pip falle."""
+    faltan = modulos_faltantes(kit)
+    if not faltan:
         return 0
-    orden = [sys.executable, "-m", "pip", "install", "pymupdf"]
+    paquetes = [m["paquete"] for m in faltan]
+    orden = [sys.executable, "-m", "pip", "install", *paquetes]
+    if not instalar_ahora and es_interactivo():
+        print("Faltan módulos de Python que el kit necesita:")
+        for m in faltan:
+            print(f"  {m['paquete']}: {m['para']}")
+        instalar_ahora = input("¿Los instalo ahora con pip? [s/N] ").strip().lower() in ("s", "si", "sí", "y", "yes")
     if not instalar_ahora:
-        print("AVISO: falta PyMuPDF, requisito del kit: sin él /kit-informe no genera ni comprueba PDF. "
-              f"Instálalo con: {' '.join(orden[1:])}  (o vuelve a ejecutar este instalador con --instalar-pymupdf)")
+        print(f"AVISO: faltan módulos de Python que el kit necesita ({', '.join(paquetes)}): sin ellos /kit-informe no funciona. "
+              f"Instálalos con: {' '.join(orden[1:])}  (o vuelve a ejecutar este instalador con --instalar-modulos)")
         return 0
-    print("Instalando PyMuPDF con pip. Puede tardar un minuto.")
-    if subprocess.run(orden, check=False).returncode != 0 or not tiene_pymupdf():
-        print("ERROR: no se pudo instalar PyMuPDF; sin él /kit-informe no funciona. Instálalo a mano: "
-              f"{' '.join(orden[1:])}", file=sys.stderr)
+    print(f"Instalando {', '.join(paquetes)} con pip. Puede tardar un minuto.")
+    if subprocess.run(orden, check=False).returncode != 0 or modulos_faltantes(kit):
+        print(f"ERROR: no se pudieron instalar {', '.join(paquetes)}; sin ellos /kit-informe no funciona. "
+              f"Instálalos a mano: {' '.join(orden[1:])}", file=sys.stderr)
         return 1
-    print("Correcto: PyMuPDF instalado.")
+    print(f"Correcto: {', '.join(paquetes)} instalados.")
     return 0
 
 
@@ -297,8 +318,8 @@ def main(argv: list[str] | None = None) -> int:
                         help="Retira los comandos instalados con la marca del kit que el kit ya no tiene.")
     parser.add_argument("--versiones", action="store_true",
                         help="Lista la versión de cada comando instalado frente a la del kit.")
-    parser.add_argument("--instalar-pymupdf", action="store_true",
-                        help="Si este Python no tiene PyMuPDF (requisito del kit, para los informes en PDF), lo instala con pip.")
+    parser.add_argument("--instalar-modulos", action="store_true",
+                        help="Si este Python no tiene los módulos que el kit necesita (PyMuPDF y Pillow, para los informes), los instala con pip sin preguntar.")
     args = parser.parse_args(argv)
 
     for flujo in (sys.stdout, sys.stderr):
@@ -323,7 +344,7 @@ def main(argv: list[str] | None = None) -> int:
         return versiones(destino, kit, archivo_ruta)
     codigo = instalar(destino, kit, args.aplicacion, args.simular, archivo_ruta)
     if codigo == 0 and not args.simular:
-        codigo = revisar_pymupdf(args.instalar_pymupdf)
+        codigo = revisar_modulos(kit, args.instalar_modulos)
     return codigo
 
 
