@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-262 — /kit-reorganizar no pregunta qué carpeta reordenar: sin indicación, el alcance es el proyecto entero; Fable cuenta como nivel más capaz; caso C-65 · 2026-11-11 · RK-155
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| C-65 (Web Tecno): con Fable, y antes con Opus (C-64), el comando preguntó qué carpeta reordenar aunque se invoca desde el proyecto y el reorden, el análisis y los índices son del proyecto entero. Felipe lo marcó como lo que no debe pasar. Además `MODELOS.md` dejaba a Fable fuera de la tabla sin decir qué hace un comando con él. | Invocar `/kit-reorganizar` ya es la decisión de reordenar el proyecto: sin carpeta ni tema, el alcance es el proyecto entero, el mapa dice qué carpetas pasan el umbral y el usuario aprueba o quita filas al ver la tabla. Una sesión con Fable cuenta como nivel más capaz. | El encargo del skill decía «carpeta o tema, según el usuario (vacío si no lo indicó)» y no decía qué hacer si venía vacío; el paso 3 pedía solo aprobar la tabla. Las dos sesiones leyeron el vacío como falta de dato y preguntaron. | `kit-reorganizar`: tras el encargo, párrafo que fija el alcance por defecto, prohíbe preguntar la carpeta y manda dejar fuera lo que no conviene mover, diciéndolo con su motivo. `Claude_Code/MODELOS.md`: Fable cuenta como nivel más capaz y se anota la primera comparación. Caso C-65 y evidencia nueva en RK-155. Comandos reinstalados para Claude Code y para Codex y OpenCode. | `04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills/kit-reorganizar/SKILL.md`, `04_Recursos_Reutilizables/Adaptadores/Claude_Code/MODELOS.md`, `Mantenimiento/CASOS_DE_TRASPASO.md`, `Mantenimiento/ROADMAP_KIT.md` |
+
+Flujo local y comprobador en verde. Sin observar: el skill con el texto de MK-261 y MK-262 en la ventana de Web Tecno (que no pregunte la carpeta y que diga dónde irá la tabla); el costo en dinero de Fable.
+
 ## MK-261 — /kit-reorganizar ya no sugiere una ruta para la tabla de movimientos que choque con otra carpeta en Windows; caso C-64 · 2026-11-11 · RK-174
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
