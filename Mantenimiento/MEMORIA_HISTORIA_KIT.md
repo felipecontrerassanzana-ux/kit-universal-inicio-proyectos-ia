@@ -15,6 +15,7 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
+- 2026-11-11 · MK-258 y MK-259: PyMuPDF exigido por el kit e instalado desde el instalador
 - 2026-11-11 · Estado al 2026-11-11, antes de MK-259
 - 2026-11-11 · Estado al 2026-11-10 (sesión bk), antes de MK-258
 - 2026-11-10 · Sesión bk: RK-177 (c), caso C-63 y PyMuPDF como requisito (DK-057)
