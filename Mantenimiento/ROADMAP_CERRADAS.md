@@ -4,6 +4,7 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-177 | Cerrada el 2026-11-11 con C-66 (MK-264): sus cinco partes se vieron en uso. (d) en MK-253 y MK-255 (C-62 y C-63), (c) en MK-257, (e) en MK-255 (C-63) y (b), el diseño, el logo y el color en preguntas separadas con la autorización del logo citada de D-078, en la corrida real de Web Tu Punto de Inicio. La parte (a), decir las etapas antes de preguntar, volvió a fallar y pasa a RK-181. |
 | RK-180 | Aplicada en MK-258: el paso 02-python.ps1 instala PyMuPDF con pip y confirmación, con simulación, registro y pruebas en PowerShell 7 y 5.1; falta ver la instalación real y la casilla en la ventana. |
 | RK-178 | Aplicada en MK-255: formato chileno de las cifras de los gráficos. |
 | RK-26 | Cerrada el 2026-11-10 por Felipe: observaba la versión 3.1.0, que ya quedó atrás; el kit va en la 3.25.0. |
