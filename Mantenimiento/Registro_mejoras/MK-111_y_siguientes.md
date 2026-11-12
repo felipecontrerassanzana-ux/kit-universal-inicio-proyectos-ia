@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-264 — Caso C-66 (`/kit-informe` de la 3.25.1 con Fable en Web Tu Punto de Inicio), RK-177 cerrada y RK-181 nueva · 2026-11-11 · RK-177
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| RK-177 esperaba ver en una corrida real que `/kit-informe` pregunte el logo y el color por separado del diseño; la sesión de Felipe en Web Tu Punto de Inicio la hizo el 2026-11-11 y nadie la había leído. | AGENTS.md: cada resultado de un comando sobre un proyecto real se anota como caso, y lo propuesto y no aplicado va al roadmap con su evidencia. | El caso no estaba anotado, RK-177 seguía abierta por su parte (b) y no había registro de que las etapas del paso 1 fallaran una segunda vez. | Caso C-66 con su fila del resumen; RK-177 cerrada; RK-181 (decir las etapas antes de preguntar); datos nuevos en RK-179, RK-169 y RK-155; memoria al día. | `Mantenimiento/CASOS_DE_TRASPASO.md`, `ROADMAP_KIT.md`, `ROADMAP_CERRADAS.md`, `MEMORIA_PERSISTENTE_KIT.md`, el registro de mejoras y `CHANGELOG.md`. |
+
+Se leyó el registro de la sesión de Web Tu Punto de Inicio (mensajes, comandos y resultados; no las imágenes de las páginas), `~/.claude/settings.json`, el `AGENTS.md` del proyecto y el consumo con `consumo_por_proyecto.py`. Una conclusión se corrigió antes de escribirla: que la sesión hiciera un commit sin proponerlo parecía un fallo del paso 7 y no lo es, porque el `AGENTS.md` del proyecto autoriza un commit por unidad de trabajo (D-056); el texto del comando no cambia. Sin observar: la legibilidad de las capturas a tamaño real y el PDF final de esa v3, que espera las 9 marcas de Felipe.
+
 ## MK-263 — /kit-reorganizar manda nombrar por patrón, en los índices, los registros que cambian en cada sesión; ejecución de C-65 verificada · 2026-11-11 · RK-170
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
