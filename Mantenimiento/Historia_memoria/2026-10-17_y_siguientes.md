@@ -2,6 +2,12 @@
 
 Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). La entrada más reciente va primero.
 
+## 2026-11-12 · Caso C-67 y RK-182 (sesión bn)
+
+Felipe pidió leer el chat de Babu, donde corrió `/kit-iniciar` en una carpeta vacía y después declaró el propósito (ordenar el histórico de una charla para un abogado). Se anotó el caso C-67: el mínimo y la estructura `[INCOMPLETO]` funcionaron; la bandeja con 273 archivos entró al historial de Git por un `git add -A`, y la cobertura se leyó una vez de la carpeta del kit. Se abrió RK-182.
+
+Estado que dejó de ser vigente: La memoria del kit tenía sin observar el iniciador con la regla de estructura pendiente, y RK-07 no tenía ningún uso real de `/kit-iniciar`.
+
 ## 2026-11-11 · Caso C-66 y cierre de RK-177 (sesión bn)
 
 Felipe pidió leer el chat de Web Tu Punto de Inicio. La sesión del 2026-11-11 a las 22:46 retomó con Sonnet y corrió `/kit-informe` con Fable para una nueva versión del Preinforme 2: cobertura INCOMPLETA repetida hasta COMPLETA, diseño, logo y color en preguntas separadas con la autorización del logo citada de D-078, 9 marcas contadas por código en texto y PDF y un borrador de 24 páginas con el PDF aprobado intacto. No dijo las etapas antes de preguntar. `/model fable` dejó Fable como modelo predeterminado en `settings.json`, contra DK-055. Se anotó el caso C-66, se cerró RK-177 y se abrió RK-181.

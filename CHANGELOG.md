@@ -10,6 +10,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Agregado
 
+- Caso C-67: primer uso real de `/kit-iniciar` (Babu); RK-182 anotada (la bandeja de aportes y Git) ([MK-265](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Caso C-66: `/kit-informe` de la 3.25.1 con Fable en una corrida real, con diseño, logo y color preguntados por separado; RK-177 cerrada y RK-181 anotada (decir las etapas antes de preguntar) ([MK-264](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - El instalador del kit instala PyMuPDF (requisito del kit) con el paso de Python y su casilla de Inicio (RK-180, DK-057) ([MK-258](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - PyMuPDF pasa a ser requisito del kit (DK-057): `entorno.py` lo detecta (`PYMUPDF`, y `pymupdf` en `requiere:`) y el manual lo lista; falta que el instalador lo instale (RK-180)

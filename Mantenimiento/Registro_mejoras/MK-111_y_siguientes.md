@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-265 — Caso C-67 (`/kit-iniciar` de la 3.25.1 en Babu, primer uso real) y RK-182, la bandeja de aportes y Git · 2026-11-12 · RK-182
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Felipe pidió leer el chat de Babu, el primer uso real de `/kit-iniciar`, para evaluar los ajustes hechos al comando y anotar lo que falte. | AGENTS.md: cada resultado de un comando sobre un proyecto real se anota como caso, y lo propuesto y no aplicado va al roadmap con su evidencia. MK-227 manda dejar la estructura pendiente con marca `[INCOMPLETO]`. | El kit no dice cómo se commitea en un proyecto con bandeja de aportes ni si los originales entran en Git, y no avisa de la conversión de finales de línea sobre material de evidencia. | Caso C-67 con su fila del resumen; RK-182 nueva; datos nuevos en RK-07 y RK-77; memoria al día. | `Mantenimiento/CASOS_DE_TRASPASO.md`, `ROADMAP_KIT.md`, `MEMORIA_PERSISTENTE_KIT.md`, el registro de mejoras y `CHANGELOG.md`. |
+
+Se leyó el registro de la sesión de Babu hasta el segundo commit (mensajes, comandos y resultados). Lo que se vio en uso: el mínimo fijo y la regla de estructura pendiente con marca (RK-150, MK-227) funcionaron y la sesión no analizó nada sin indicación. Lo que falló: un `git add -A` metió en el historial local los 273 archivos de la bandeja, y la cobertura se leyó una vez desde la carpeta del kit. Sin observar: el trabajo con los 137 audios y la carga de `AGENTS.md` en una sesión nueva de Babu. No se cambió ningún texto de comando: RK-182 espera una decisión de Felipe.
+
 ## MK-264 — Caso C-66 (`/kit-informe` de la 3.25.1 con Fable en Web Tu Punto de Inicio), RK-177 cerrada y RK-181 nueva · 2026-11-11 · RK-177
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
