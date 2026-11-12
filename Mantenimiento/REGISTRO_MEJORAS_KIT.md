@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-265 — Caso C-67 (`/kit-iniciar` de la 3.25.1 en Babu, primer uso real) y RK-182, la bandeja de aportes y Git · 2026-11-12 · RK-182
 - MK-264 — Caso C-66 (`/kit-informe` de la 3.25.1 con Fable en Web Tu Punto de Inicio), RK-177 cerrada y RK-181 nueva · 2026-11-11 · RK-177
 - MK-263 — /kit-reorganizar manda nombrar por patrón, en los índices, los registros que cambian en cada sesión; ejecución de C-65 verificada · 2026-11-11 · RK-170
 - MK-262 — /kit-reorganizar no pregunta qué carpeta reordenar: sin indicación, el alcance es el proyecto entero; Fable cuenta como nivel más capaz; caso C-65 · 2026-11-11 · RK-155

@@ -15,6 +15,7 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
+- 2026-11-12 · Caso C-67 y RK-182 (sesión bn)
 - 2026-11-11 · Caso C-66 y cierre de RK-177 (sesión bn)
 - 2026-11-11 · Sesión bm: MK-261 a MK-263, casos C-64 y C-65 (Web Tecno, Opus y Fable)
 - 2026-11-11 · Sesión bm: MK-263 y ejecución de C-65
