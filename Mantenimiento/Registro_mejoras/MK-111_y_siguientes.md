@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-271 — Modelos y consumo de Codex primero; evaluación y cierre diferido · 2026-11-13 · RK-187
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La recomendación de Astra no contrastó consumo, medidor y avisos del ciclo transversal. | Medir antes de optimizar; capacidad por tarea; evidencia por sesión. DK-059 prioriza evaluar y difiere implementar. | Medidor solo Claude; gancho Codex solo modelo; corregir atribución no implementa medición nativa. | C-71 con evidencia y límites; DK-059 y RK-187; modelos y umbrales candidatos, sin aprobar. Sin cambios de código o configuración. | Memoria, decisiones, roadmap, casos y registros del mantenimiento. |
+
+Evaluación y registro por Codex, gpt-6.1-sol; priorización y diferimiento por Felipe. Evidencia, fuentes y límites en C-71. No se acredita equivalencia con Opus ni aceptación de modelos o umbrales. Comprobación del cierre: cero problemas en 132 documentos; flujo local documental 2/2 en PowerShell 7 y 5.1, 17,3 s; git diff --check sin errores. No se repitieron las suites de código porque solo cambiaron registros, ni se ejecutó GitHub Actions; no acredita funcionamiento de ganchos nuevos ni aceptación de modelos.
+
 ## MK-270 — Prioridad alta para validar el cumplimiento operativo de Codex · 2026-11-13 · RK-186
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

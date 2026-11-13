@@ -21,6 +21,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Cambiado
 
+- Modelos y consumo de Codex como prioridad previa a reparaciones ([MK-271](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `/kit-reorganizar` manda nombrar por patrón, en los índices de carpeta, los registros que cambian en cada sesión, para que no queden vencidos en cada retoma y cierre (C-65) ([MK-263](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Los módulos de Python que el kit necesita (PyMuPDF y Pillow) tienen una lista única, `Codigo/modulos_python.json`, y se dejan instalados al instalar el kit: el instalador de Windows y `instalar.py` (con `--instalar-modulos`) los instalan, `entorno.py` los detecta y `/kit-informe` solo lo confirma en silencio (DK-057) ([MK-260](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - PyMuPDF deja de ser opcional en la práctica: `/kit-informe` lo comprueba al empezar y lo instala con autorización, `contar_marcas.py --pdf` y `--paginas-png` fallan si falta, e `instalar.py` avisa y, con `--instalar-pymupdf`, lo instala (DK-057) ([MK-259](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).

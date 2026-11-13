@@ -68,6 +68,12 @@ Creado el 2026-10-17, al terminar de adoptar la versión 3.0.0 en el propio mant
 
 | DK-058 | 2026-11-13 | Conducción por cualquier agente que ejecute el kit, con los mismos límites; ver apartado propio | Mantenimiento | Felipe, al continuar RK-184: «Cualquier agente que ejecute el kit, con los mismos límites» |
 
+| DK-059 | 2026-11-13 | Modelos, razonamiento y consumo antes de reparar; conservar medidor, avisos y skills transversales. Implementación diferida a la próxima tanda; modelos y umbrales sin aprobar | Prioridad del mantenimiento | Felipe: «antes de cualquier reparación debemos establecer bien el modelo pero acotado al consumo»; «lo dejamos para la siguiente tanda» |
+
+## DK-059 · Modelos y consumo antes de reparaciones
+
+2026-11-13. Felipe prioriza formular modelo y razonamiento según capacidad y consumo, incluyendo medidor, gancho de aviso y skills del ciclo transversal. Autorizó evaluar en solo lectura y difirió implementar a la siguiente tanda para evitar una conversación larga. RK-186 queda detrás de RK-187. No aprobó las combinaciones Sol Medium, Sol High o Astra Low, ni umbrales 80/90 %, propuestos por Codex. No se configura ni se declara equivalencia con Opus por esta decisión. Integración y publicación conservan sus condiciones vigentes.
+
 ## DK-058 · Conducción independiente de la aplicación
 
 2026-11-13. Felipe autorizó «Cualquier agente que ejecute el kit, con los mismos límites», al continuar el plan RK-184. Desde esta decisión, la delegación de DK-015 corresponde al agente que ejecute el mantenimiento del kit, sea Claude Code, Codex u otra aplicación. Conserva el alcance delegado y todos los reservados, las condiciones de publicación y cuota y las excepciones ya acotadas; no concede acceso técnico ni nuevos permisos sobre proyectos usuarios. La aplicación efectiva se comprueba en cada sesión y no se deduce de quién condujo la anterior. Esta precisión no reescribe el texto histórico de DK-015.
