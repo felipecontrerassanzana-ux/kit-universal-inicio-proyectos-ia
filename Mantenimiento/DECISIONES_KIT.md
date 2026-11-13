@@ -70,6 +70,10 @@ Creado el 2026-10-17, al terminar de adoptar la versión 3.0.0 en el propio mant
 
 | DK-059 | 2026-11-13 | Modelos, razonamiento y consumo antes de reparar; conservar medidor, avisos y skills transversales. Implementación diferida a la próxima tanda; modelos y umbrales sin aprobar | Prioridad del mantenimiento | Felipe: «antes de cualquier reparación debemos establecer bien el modelo pero acotado al consumo»; «lo dejamos para la siguiente tanda» |
 
+## DK-062 · Conservar el plan de equivalencia operativa Claude–Codex para la próxima tanda
+
+2026-11-13. Felipe pidió registrar para la próxima tanda el plan formulado tras los fallos críticos: tomar la dinámica comprobada con Claude como referencia y adaptar Codex para cumplir las mismas obligaciones del kit. Autoriza este registro en los documentos existentes. Plan y aceptación en RK-186 del roadmap; evidencia en la ampliación de C-72. El plan conserva como propuesta la reordenación entre RK-186 y RK-187: antes de implementar se concilia el pedido de atención inmediata con DK-059. No aprueba por esta anotación cambios del núcleo, modelos adicionales, umbrales, integración o publicación. Sol Medium sigue aprobado por DK-060.
+
 ## DK-061 · Registrar incumplimientos y respetar la estructura documental existente
 
 2026-11-13. Felipe ordenó analizar y registrar los incumplimientos de esta sesión para su reparación, en los documentos responsables existentes, sin crear archivos adicionales por preferencia de la IA. Reafirma que el kit rige y controla la actuación de la IA. Alcance de esta unidad: registro y análisis, consolidación de propuestas en el roadmap y actualización de memoria; no autoriza por sí solo modificar el núcleo, implementar ganchos/medidor o integrar la tanda de continuidad. C-72 conserva hechos, causas sustentadas y límites; RK-186/RK-187, reparaciones y propuestas. No se convierte una hipótesis sobre Sol Low en causa comprobada.

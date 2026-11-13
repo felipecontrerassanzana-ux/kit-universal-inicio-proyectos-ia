@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-274 — Plan de equivalencia operativa Claude–Codex para próxima tanda · 2026-11-13
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Fallos reales de Codex exigen adaptar su operatividad al contrato del kit | Continuidad persistente y adaptadores con obligaciones comunes | Trasladar instrucciones no acredita igualdad de conducta entre plataformas | DK-062; plan de seis pasos y aceptación en roadmap, ampliación de C-72 y memoria | Decisiones, roadmap, casos, memoria y registros existentes |
+
+Solo registro del plan para próxima tanda. Reordenación de prioridades propuesta; implementación, equivalencia e integración pendientes. No crea archivos adicionales.
+
 ## MK-273 — Registro de incumplimientos y consolidación documental · 2026-11-13
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
