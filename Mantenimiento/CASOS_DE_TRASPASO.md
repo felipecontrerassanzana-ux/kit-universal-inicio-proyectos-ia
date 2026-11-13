@@ -8,6 +8,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 
 | Caso | Fecha | Proyecto | Comando | Resultado |
 |---|---|---|---|---|
+| C-68 | 2026-11-13 | Kit Universal, mantenimiento desde Codex en VS Code | `kit-cierre` y recomendación de `/new` | Felipe envió `/new` y permaneció en el chat. La IA había generalizado documentación de la app de escritorio a la extensión. Se comprobó `chatgpt.newChat` en los manifiestos instalados y la documentación oficial de la extensión; se indicó la paleta de VS Code. Falta confirmar la apertura real. RK-185, relacionado con RK-184 |
 | C-01 | 2026-10-12 | MultiAI-Work-Methodology | `/kit-recibir` | Informe correcto; aceptado el 2026-10-13, conducción a Claude Code por excepción |
 | C-02 | 2026-10-13 | Web Tu Punto de Inicio | `/kit-recibir` | Recibido; conducción a Claude Code |
 | C-03 | 2026-10-13 | Web Tu Punto de Inicio | `/kit-adoptar` | Adoptado 2.5.27 desde 2.5.19 |
@@ -77,6 +78,14 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-10 | 2026-10-14 | MultiAI-Work-Methodology | `/kit-recibir`, prueba con el modelo intermedio | Procedimiento correcto; una contradicción falsa y cobertura menor. La recepción queda en el nivel más capaz |
 
 Proyectos recibidos hasta ahora: tres de trece. Todos los casos ocurrieron en sesiones nuevas de Claude Code abiertas sobre la carpeta del proyecto, con el responsable humano escribiendo el comando.
+
+## C-68 · Kit Universal · conversación nueva desde Codex en VS Code
+
+2026-11-13. Tras preparar el plan RK-184 y ejecutar el cierre documental con pendientes de Git, la IA indicó usar `/new` como equivalente de `/clear` en Claude. Felipe envió `/new` y siguió en esta conversación; pidió comprobar el origen de la instrucción y registrar el fallo.
+
+La IA había consultado una referencia oficial de la aplicación de escritorio, pero no comprobó su correspondencia con la extensión. La consulta local posterior encontró `chatgpt.newChat`, título «New Chat in ChatGPT Sidebar», en los manifiestos de las versiones instaladas 26.1106.51428 y 26.1111.21308. Ctrl+N tiene la condición `chatgpt.supportsNewChatKeyShortcut`. La documentación oficial de la extensión también describe ese comando. Se indicó Ctrl+Shift+P y «Codex: New Chat in ChatGPT Sidebar».
+
+Límite: no se observó todavía la apertura de la conversación nueva. No se concluye que `/new` falle en toda modalidad de Codex. Queda RK-185: identificar cliente y versión antes de indicar cómo abrir o compactar una conversación; conciliar cierre, memoria, manual y perfiles. Detalle y fuentes en el [plan de continuidad](Borradores/PLAN_CONTINUIDAD_ENTRE_APLICACIONES.md#comando-de-conversación-según-el-cliente-de-codex).
 
 ## C-01 · MultiAI-Work-Methodology · `/kit-recibir`
 
