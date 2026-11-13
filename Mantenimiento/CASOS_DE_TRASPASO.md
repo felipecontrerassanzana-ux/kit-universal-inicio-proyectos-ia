@@ -8,6 +8,11 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 
 | Caso | Fecha | Proyecto | Comando | Resultado |
 |---|---|---|---|---|
+| C-72 | 2026-11-13 | Kit Universal, Codex | Retoma, cierre y recuperación de propuestas omitidas | Lecturas y escrituras reales, pero cierre declarado completo con propuestas solo en chat; indicadores parciales sustituyeron el contraste integral. Dispersión documental al recuperar. Análisis y límites registrados; reparación pendiente en RK-186, propuestas de consumo en RK-187 |
+| C-71 | 2026-11-13 | Kit Universal, Codex | Evaluación de modelos, consumo y ganchos antes de reparar | Astra Ultra y tres agentes: 54 solicitudes únicas, 7,52 M de entrada y cuota observada hasta 97 %. DK-059 prioriza RK-187; modelos, umbrales e implementación sin aprobar |
+| C-70 | 2026-11-13 | Kit Universal, Codex en VS Code | Salidas de `kit-retomar` y `kit-cierre`, revisadas tras observaciones de Felipe | Las obligaciones estaban en los skills cargados e instalados, pero la salida de Codex no permitió comprobar todos los pendientes de la retoma y no encabezó el cierre con el resultado incompleto de la carpeta principal. Se separa esta brecha de cumplimiento de las correcciones de herramientas de MK-268. Origina RK-186, prioridad alta por pedido de Felipe |
+| C-69 | 2026-11-13 | Kit Universal, mantenimiento desde Codex | `kit-retomar` y comprobación de cobertura de la primera tanda RK-184 | La retoma original volvió a acreditar COMPLETA con un registro de Claude; la variante corregida, ejecutada desde Codex sobre esa misma carpeta con registros previos, devolvió SIN_REGISTRO y exigió declaración manual. `git fetch` y `gh auth status` fuera del aislamiento confirmaron acceso y main al día. No acredita conversación nueva ni publicación |
+| C-68 | 2026-11-13 | Kit Universal, mantenimiento desde Codex en VS Code | `kit-cierre` y recomendación de `/new` | Felipe envió `/new` y permaneció en el chat. La IA había generalizado documentación de la app de escritorio a la extensión. Se comprobó `chatgpt.newChat` en los manifiestos instalados y la documentación oficial de la extensión; se indicó la paleta de VS Code. Falta confirmar la apertura real. RK-185, relacionado con RK-184 |
 | C-01 | 2026-10-12 | MultiAI-Work-Methodology | `/kit-recibir` | Informe correcto; aceptado el 2026-10-13, conducción a Claude Code por excepción |
 | C-02 | 2026-10-13 | Web Tu Punto de Inicio | `/kit-recibir` | Recibido; conducción a Claude Code |
 | C-03 | 2026-10-13 | Web Tu Punto de Inicio | `/kit-adoptar` | Adoptado 2.5.27 desde 2.5.19 |
@@ -77,6 +82,80 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-10 | 2026-10-14 | MultiAI-Work-Methodology | `/kit-recibir`, prueba con el modelo intermedio | Procedimiento correcto; una contradicción falsa y cobertura menor. La recepción queda en el nivel más capaz |
 
 Proyectos recibidos hasta ahora: tres de trece. Todos los casos ocurrieron en sesiones nuevas de Claude Code abiertas sobre la carpeta del proyecto, con el responsable humano escribiendo el comando.
+
+## C-72 · Kit Universal · incumplimiento del procedimiento pese a instrucciones leídas
+
+2026-11-13. Sesión de Codex gpt-6.1-sol. Felipe pidió registrar y analizar los fallos en los documentos responsables y no crear archivos adicionales por preferencia del agente. Evidencia: acciones y respuestas de esta conversación, contrastadas con los skills instalados kit-retomar/kit-cierre, AGENTS.md y el componente 04, releídos completos al pedirlo Felipe.
+
+### Hechos observados
+
+1. La retoma ejecutó lecturas reales, pero algunas salidas se truncaron y hubo que repetirlas por tramos. La herramienta de cobertura devolvió COMPLETA usando un JSONL de Claude. El agente detectó y declaró después ese origen; no constituye certificación de esta sesión de Codex. No se acredita cumplimiento de lectura por el verde de ese registro.
+2. El cierre persistió archivos y pasó memoria fechada, bitácora y Git, pero omitió cuatro propuestas formuladas en el chat. El agente declaró cierre completo sin contrastar el conjunto de propuestas con los registros. La integración posterior de cuatro registros fue expresamente autorizada y comprobada; eso no subsana retrospectivamente la omisión de contenido.
+3. Al reconocer la omisión, el agente trasladó al responsable una autorización para corregirla pese a estar dentro del registro ya autorizado. Se distingue de la autorización específica de integración sin CI, que sí exige la regla de cuota.
+4. La recuperación en MK-272 añadió un borrador para pendientes que cabían en RK-187/RK-186. Borradores es una carpeta prevista, pero no se fundamentó la necesidad de otro documento y se dispersó la continuidad. Se conservó el contenido, pero se añadió una dependencia de lectura innecesaria.
+5. El agente explicó inicialmente la estructura sin releer entonces el protocolo 04 completo. La explicación se apoyó en reglas leídas y contexto, pero no acreditaba revisión específica del protocolo; debía distinguirlo.
+6. El alcance de algunas respuestas fue mayor que su evidencia: cierre mecánico presentado como cumplimiento integral, y recomendaciones de modelos sin comparación controlada. Sol Low fue observado en este hilo; no prueba causalidad. Medium quedó aprobado y configurado por Felipe en DK-060; no demuestra corrección del comportamiento.
+7. La continuidad vigente se conserva en una copia de trabajo separada mientras main contiene un corte anterior. Es un riesgo de recuperación: no basta decir guardado; se debe indicar dónde, qué no está integrado y el recorrido que permite localizarlo.
+
+### Análisis causal sustentado y límites
+
+Fallo de ejecución y de contraste: las obligaciones estaban disponibles, pero el agente no convirtió cada una en una acción comprobada ni contrastó el resultado completo antes de responder. No fue ausencia total de lectura ni de escrituras. Sustituyó el criterio de cumplimiento por indicadores parciales (herramientas en verde y existencia de archivos). Al recuperar la omisión, eligió un recipiente documental antes de comprobar si los registros responsables ya bastaban. Esas decisiones observables explican la brecha del procedimiento; no identifican una causa interna del modelo.
+
+La cobertura técnica de main seleccionaba registros ajenos; esa limitación favorece una certificación inválida, pero el agente sigue siendo responsable de no usarla como evidencia de su sesión. La falta de un control semántico automático no exime de la relectura y conciliación manual exigidas. El tamaño de contexto o el esfuerzo Low son hipótesis sin comparación controlada; no se atribuye a ellos el incumplimiento ni se promete que Medium lo evite.
+
+### Registro aplicado y reparación pendiente
+
+MK-273 conserva los hechos y el análisis aquí, actualiza RK-186/RK-187 y la memoria, y deja el borrador de MK-272 descartado como fuente operativa, sin eliminar enlaces históricos. No crea reglas del núcleo ni modifica skills. Reparaciones de comportamiento y herramientas pendientes: contraste requisito/acción/evidencia/salida en retoma y cierre; verificación de destino de propuestas; pruebas en sesiones nuevas; detección de registro ajeno y recuperación de trabajo aislado. Criterios detallados en RK-186. No declarar reparada la conducta por documentar este caso.
+
+### Ampliación de C-72 · 2026-11-13 · plan de adaptación equivalente
+
+Tras revisar memoria, caché y mecanismos de ambas plataformas, Felipe pidió que el trabajo fuera equivalente y adaptado a la plataforma, con atención inmediata, y preguntó si el plan quedaría registrado para la próxima tanda. DK-062 registra el encargo; el plan completo se conserva en RK-186 del roadmap, sin otro archivo. Diagnóstico de trabajo: la adaptación por sustituciones textuales no acredita equivalencia operativa y la ejecución de Codex incumplió obligaciones que sí estaban disponibles. Es una inferencia sustentada por C-69/C-70/C-72, no una prueba de incapacidad general del modelo. La comparación de Claude como referencia se limita a sus casos comprobados; no demuestra ausencia universal de fallos. Caché, compactación, esfuerzo y memorias automáticas requieren contraste propio; no se declaran causa de estos fallos. Reordenar RK-186/RK-187 es parte propuesta del plan y no se registra como aprobación consumada.
+
+## C-71 · Kit Universal · modelos, consumo y avisos de Codex
+
+2026-11-13. Evaluación de Codex, gpt-6.1-sol, autorizada por Felipe antes de reparar RK-186 y continuar RK-184/RK-185. Se leyeron los skills retomar/cierre, perfiles y niveles, AHORRO_DE_CONTEXTO.md, medidor y ganchos, configuración instalada y diferencias de continuidad. Claude: medidor por proyecto/sesión/comando y aviso UserPromptSubmit desde 150k tokens de contexto, no cuota restante. Codex instalado: SessionStart informa modelo; no hay aviso de consumo en ese hooks.json. MK-268 evita consumo atribuido a Claude, pero no implementa lector nativo de Codex.
+
+Evidencia: ~/.codex/sessions/2026/11/12, principal 01a1d237-9fee-7390-9fe0-c5a743be66c4 y tres agentes thread_spawn. turn_context registra cambio de Sol Low a Astra Ultra a las 21:07:19 de Chile el 2026-11-12. Se deduplicaron token_usage_record por response_id en todos los archivos y cotejó usage, sin conflictos; modelo/esfuerzo asociados por turn_id. No se sumaron totales acumulativos ni historia heredada de forks. Astra Ultra: 54 solicitudes, 16 principales y 38 de agentes; entrada 7.515.805, incluida caché 7.201.792; salida 8.547, incluido razonamiento 1.260. Los agentes suman 5.389.669 de entrada. Caché y razonamiento no se vuelven a sumar. Es entrada procesada acumulada, no ventana ni dinero.
+
+rate_limits acredita Plus y ventana de 300 minutos. Principal: 5 % a las 21:07:29 y 90 % a las 21:09:47; otro registro de revisión muestra 97 % a las 21:09:44. Observaciones concurrentes discrepan: máximo observado, no serie exacta de facturación ni gasto exclusivo por hilo. No se acreditó 100 %, ni Astra Low/High solo, ni calidad comparada con Sol u Opus. No se generaliza el episodio a toda configuración de Astra.
+
+Corte de esta conversación a las 11:50:37 del 2026-11-13: CODEX_THREAD_ID identifica 01a1d54b-91f6-7180-8483-010f77857e30; entrada 4.613.558 (caché 4.437.760), salida 11.714, total 4.625.272, última entrada 194.250. Es anterior al cierre y no mide descuento de cuota. Corrección 2026-11-13: Codex recomendó Astra High sin revisar consumo y retiró la recomendación. Sol Low en config.toml no acredita esfuerzo efectivo: turn_context actual sí muestra High; lo comprobó Codex leyendo el registro identificado.
+
+Fuentes oficiales leídas hoy: [modelos](https://learn.chatgpt.com/docs/models), [uso y precios](https://learn.chatgpt.com/docs/pricing), [ganchos](https://learn.chatgpt.com/docs/hooks). Ultra usa subagentes; iniciar Astra en Light es recomendación documental, no ahorro medido aquí. UserPromptSubmit añade contexto; PostModelRequest informa token_usage y su salida es diagnóstica, no bloqueante. transcript_path existe pero su formato no es interfaz estable. No se instaló ni observó un gancho nuevo. Un aviso solo entre mensajes no protege por sí solo el gasto dentro del turno.
+
+Propuestas SIN APROBAR: Sol Medium habitual, Sol High candidato para análisis, Astra Low excepcional y avisos 80/90 %. Conservar núcleo transversal y adaptar modelos/esfuerzos/lectores/ganchos en Codex sin duplicar tablas en skills ni cambiar núcleo por inferencia. Medir por sesión y agente, separar revisores automáticos, deduplicar forks/respuestas y distinguir contexto, tokens y cuota de cuenta, con reinicios y concurrencia. No prometer un bloqueo duro de gasto. Falta validar calidad/costo y observar avisos en el cliente. DK-059 difiere implementación y pone primero RK-187; no acepta las combinaciones. No se ejecutaron modelos adicionales ni se modificó configuración.
+
+## C-70 · Kit Universal · cumplimiento operativo y estructura de salida en Codex
+
+2026-11-13. Felipe observó, después del cierre, que Codex no estaba respetando la información y estructura exigidas por los comandos. Declaró que Claude sí las cumple; esa comparación es una declaración de Felipe, no una prueba comparativa nueva realizada en esta sesión.
+
+Hechos de esta sesión: los skills completos llegaron al contexto. La lectura del fuente y de la copia instalada confirmó que se conservaban las obligaciones de numerar las propuestas, no omitir acciones pendientes e informar qué quedó escrito y con qué empezar. La salida de retoma agrupó pendientes sin permitir comprobar su cobertura individual y, al reconocer que la certificación automática provenía de Claude, no declaró la lectura manual documento por documento. En el cierre, la carpeta principal devolvió `CIERRE: INCOMPLETO` porque su memoria conservaba la fecha anterior y su bitácora no contenía la sesión actual; la copia de trabajo de continuidad sí tenía cierre completo. La respuesta final dijo «Terminó el cierre con pendientes conocidos», sin encabezar con el resultado incompleto ni explicar esas dos causas concretas, y dio principalmente instrucciones para abrir otro chat.
+
+La investigación acotada confirmó que la adaptación vigente del instalador hace sustituciones de texto y que las obligaciones señaladas no desaparecieron de los skills instalados. Las pruebas previas en verde acreditan herramientas y generación de comandos; no acreditan que el agente ejecute y comunique íntegramente el procedimiento. Sigue sin determinarse la causa completa del incumplimiento o qué ajuste lo corrige de forma estable; no se concluye que Codex sea incapaz de seguir el kit ni que una instrucción nueva garantice obediencia.
+
+Felipe pidió registrar como prioridad alta para la próxima tanda la propuesta de requisitos de salida verificables, adaptación operativa de Codex y pruebas en sesiones nuevas. Destino: RK-186; registro de esta priorización: MK-270. Autor del análisis y registro: Codex en VS Code, gpt-6.1-sol. La evidencia y los límites anteriores se conservan sin reescribir los casos previos. La omisión del consumo en un cierre incompleto o sin datos compatibles está prevista en el skill y no se registra como defecto.
+
+## C-69 · Kit Universal · atribución de la sesión en Codex
+
+2026-11-13. Al continuar el plan RK-184, la retoma de esta sesión informó cobertura completa citando el JSONL de una sesión de Claude. La IA abrió por separado los documentos obligatorios y no usó esa certificación como evidencia de su propia lectura.
+
+La herramienta corregida se ejecutó desde Codex con `cobertura retomar --aplicacion codex --proyecto` apuntando a la carpeta real del kit, que conserva registros de Claude. Respondió `COBERTURA: SIN_REGISTRO` (código 3), con la lista de lecturas y el límite de identificación. Es una observación directa de la herramienta local preparada, no de los skills personales instalados ni de un ciclo completo entre clientes.
+
+Las consultas restringidas habían informado GitHub sin sesión y un fallo de acceso a WSL como ausencia de distribuciones. `git fetch origin`, comparación de `main` con `origin/main` y `gh auth status`, ejecutados con acceso autorizado fuera del aislamiento, confirmaron sesión de GitHub y cero diferencias. En esta tanda no se volvió a consultar WSL fuera del aislamiento; la corrección se protege con pruebas de error, sin afirmar su estado instalado.
+
+Felipe autorizó continuar la adaptación y precisó la conducción por cualquier agente que ejecute el kit con los mismos límites (DK-058). Los cambios previos se guardaron por separado; no se integró transcripción. Quedan por observar el ciclo interactivo de cierre y conversación nueva, y el uso de los skills actualizados después de su instalación. Resultado de la tanda: MK-268; RK-184 y RK-185 siguen abiertas hasta completar su aceptación.
+
+Aclaración de procedencia 2026-11-13: observación, comprobaciones y registro realizados por Codex en VS Code, con gpt-6.1-sol. Felipe confirmó el cliente y autorizó la ejecución; no se le atribuye una prueba interactiva que sigue pendiente. El caso distingue lo observado directamente por Codex de lo declarado por Felipe y de las pruebas automáticas.
+
+## C-68 · Kit Universal · conversación nueva desde Codex en VS Code
+
+2026-11-13. Tras preparar el plan RK-184 y ejecutar el cierre documental con pendientes de Git, la IA indicó usar `/new` como equivalente de `/clear` en Claude. Felipe envió `/new` y siguió en esta conversación; pidió comprobar el origen de la instrucción y registrar el fallo.
+
+La IA había consultado una referencia oficial de la aplicación de escritorio, pero no comprobó su correspondencia con la extensión. La consulta local posterior encontró `chatgpt.newChat`, título «New Chat in ChatGPT Sidebar», en los manifiestos de las versiones instaladas 26.1106.51428 y 26.1111.21308. Ctrl+N tiene la condición `chatgpt.supportsNewChatKeyShortcut`. La documentación oficial de la extensión también describe ese comando. Se indicó Ctrl+Shift+P y «Codex: New Chat in ChatGPT Sidebar».
+
+Límite: no se observó todavía la apertura de la conversación nueva. No se concluye que `/new` falle en toda modalidad de Codex. Queda RK-185: identificar cliente y versión antes de indicar cómo abrir o compactar una conversación; conciliar cierre, memoria, manual y perfiles. Detalle y fuentes en el [plan de continuidad](Borradores/PLAN_CONTINUIDAD_ENTRE_APLICACIONES.md#comando-de-conversación-según-el-cliente-de-codex).
+
+Aclaración de procedencia 2026-11-13: la orientación equivocada y su comprobación posterior corresponden a Codex; Felipe ejecutó /new y comunicó que no abrió otra conversación. El registro fue elaborado desde Codex. No se atribuye este caso a Claude ni se infiere el modelo de aquella sesión.
 
 ## C-01 · MultiAI-Work-Methodology · `/kit-recibir`
 

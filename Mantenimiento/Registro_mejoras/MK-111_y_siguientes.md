@@ -2,6 +2,86 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-274 — Plan de equivalencia operativa Claude–Codex para próxima tanda · 2026-11-13
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Fallos reales de Codex exigen adaptar su operatividad al contrato del kit | Continuidad persistente y adaptadores con obligaciones comunes | Trasladar instrucciones no acredita igualdad de conducta entre plataformas | DK-062; plan de seis pasos y aceptación en roadmap, ampliación de C-72 y memoria | Decisiones, roadmap, casos, memoria y registros existentes |
+
+Solo registro del plan para próxima tanda. Reordenación de prioridades propuesta; implementación, equivalencia e integración pendientes. No crea archivos adicionales.
+
+## MK-273 — Registro de incumplimientos y consolidación documental · 2026-11-13
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Cierre declaró cumplimiento integral con propuestas omitidas y recuperación documental dispersa | Skills retomar/cierre y componente 04 exigen lecturas, persistencia por tipo y contraste final | Acciones parciales y verde mecánico sustituyeron el criterio completo | C-72 y DK-061; causas verificables y límites; propuestas consolidadas en RK-186/RK-187; borrador descartado como fuente operativa | Casos, decisiones, roadmap, memoria y registros existentes; borrador previo marcado como descartado |
+
+Registro y consolidación, no reparación del comportamiento ni modificación del núcleo. No se demuestra causalidad con Sol Low. No se crearon archivos adicionales en el repositorio.
+
+## MK-272 — Sol Medium predeterminado y propuestas omitidas recuperadas · 2026-11-13
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El cierre dejó propuestas solo en el chat y el responsable detectó la omisión | Persistir propuestas y pendientes antes de cerrar | La comprobación mecánica no acredita cumplimiento semántico del agente | DK-060 y configuración de Codex Medium; propuestas pendientes conservadas para RK-187 y evidencia para RK-186 | Memoria, decisiones, roadmap y borrador de próxima tanda; configuración local del usuario fuera de Git |
+
+Sol Medium aplicado por orden de Felipe; Astra, avisos y medidor pendientes. No se demuestra causalidad entre Low y el incumplimiento. No se integra código ni se publica la tanda.
+
+## MK-271 — Modelos y consumo de Codex primero; evaluación y cierre diferido · 2026-11-13 · RK-187
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La recomendación de Astra no contrastó consumo, medidor y avisos del ciclo transversal. | Medir antes de optimizar; capacidad por tarea; evidencia por sesión. DK-059 prioriza evaluar y difiere implementar. | Medidor solo Claude; gancho Codex solo modelo; corregir atribución no implementa medición nativa. | C-71 con evidencia y límites; DK-059 y RK-187; modelos y umbrales candidatos, sin aprobar. Sin cambios de código o configuración. | Memoria, decisiones, roadmap, casos y registros del mantenimiento. |
+
+Evaluación y registro por Codex, gpt-6.1-sol; priorización y diferimiento por Felipe. Evidencia, fuentes y límites en C-71. No se acredita equivalencia con Opus ni aceptación de modelos o umbrales. Comprobación del cierre: cero problemas en 132 documentos; flujo local documental 2/2 en PowerShell 7 y 5.1, 17,3 s; git diff --check sin errores. No se repitieron las suites de código porque solo cambiaron registros, ni se ejecutó GitHub Actions; no acredita funcionamiento de ganchos nuevos ni aceptación de modelos.
+
+## MK-270 — Prioridad alta para validar el cumplimiento operativo de Codex · 2026-11-13 · RK-186
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Felipe observó que Codex no comunicó íntegramente la retoma y el cierre conforme a las instrucciones disponibles, aunque las pruebas de herramientas estaban en verde. | Los lineamientos transversales y las obligaciones de cada comando gobiernan ejecución y salida; adaptar una aplicación conserva ese alcance. | No se ha validado el cumplimiento observable de Codex por requisito; cargar el skill y probar el código no acredita seguirlo. | Se registra C-70 y RK-186 con prioridad alta para la próxima tanda; memoria y aviso de continuidad la sitúan primero. Se propone investigar, adaptar y comprobar; no se implementa todavía. | Roadmap, casos, memoria, registro de mejoras, CHANGELOG e historial de continuidad. |
+
+Pedido explícito de Felipe después del cierre: registrar lo propuesto como prioridad alta para la próxima tanda. Propuesta y registro por Codex en VS Code, gpt-6.1-sol; priorización decidida por Felipe. Criterios previstos: requisitos de entrada, acciones, evidencia y salida de cada comando; adaptación operativa específica sin debilitar el núcleo común; prueba en sesiones nuevas con pendientes numerosos, cierre incompleto y copia de trabajo distinta de la carpeta principal; contraste requisito por requisito sin omisiones ni declaración indebida de finalización. Repetir los casos tras ajustar y distinguir funcionamiento de herramientas, conducta del agente y comparación entre servicios. Las causas completas y la eficacia de ajustes siguen sin determinar; esta unidad solo registra la prioridad, no acredita una solución.
+
+## MK-269 — Procedencia explícita de las contribuciones de Codex · 2026-11-13
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La memoria identificaba a Codex, pero las mejoras y propuestas no distinguían de forma expresa al agente que propuso, implementó y comprobó la tanda. | Conservar origen de las contribuciones y separar decisiones humanas de trabajo y evidencia de la IA. | Mencionar Codex como objeto del fallo no acredita que elaboró la contribución. | Aclaraciones fechadas en MK-266/267/268 y C-68/69; procedencia explícita en RK-184/185, plan y memoria; sin reescribir los antecedentes ni adjudicar trabajo previo de Claude. | Memoria; roadmap; plan de continuidad; casos; registro de mejoras y continuidad asociada. |
+
+Pedido de Felipe: dejar explícito que Codex realizó la contribución para que Claude pueda reconocerla al retomar. Ejecutado y registrado por Codex en VS Code, gpt-6.1-sol. Se distingue autorización/decisión humana de propuesta, implementación, comprobación y registro por Codex, y se conservan los límites de evidencia y los pendientes. El modelo actual no se atribuye a sesiones anteriores. Cambio documental: no modifica código, versión, permisos ni el estado de integración. Comprobación: cero problemas en 132 documentos y 2/2 ejecuciones documentales del flujo local en verde (PowerShell 7 y 5.1; 22,9 s).
+
+## MK-268 — Primera tanda de continuidad entre aplicaciones y conducción neutral · 2026-11-13 · RK-184
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Codex acreditaba lectura y consumo con registros de Claude; consultas restringidas se presentaban como ausencias; /new se generalizaba entre clientes. | Continuidad desde archivos, permisos por alcance y evidencia de esta sesión; DK-058 precisa la conducción neutral sin ampliar los reservados. | Selección del último JSONL por carpeta, cierre ligado a --actual de Claude y sustitución global de /clear. | Cobertura y consumo solo con registro explícito y compatible; fallback manual y SIN_DATOS. Consultas fallidas sin ausencia falsa. Contexto en skills, conversación nueva por cliente y conciliación de núcleo, plantilla, manual y versiones. | Componentes 04/05/06; plantilla 11; adaptadores y comandos; Herramientas_de_sesion; README, manual, arquitectura y registros. |
+
+Primera tanda local, sin publicación ni instalación personal. Regresiones nuevas de identidad y acceso; consumo de un registro explícito; generación temporal de skills y comprobador. El flujo local y sus resultados finales se anotan al cerrar. C-69 observa SIN_REGISTRO desde Codex sobre la carpeta real con registros previos de Claude. Revisión editorial de las secciones afectadas y control automático de redacción: candidatos generales de longitud y repetición, sin reescritura de las partes ajenas. Falta comprensión por una persona ajena y recorridos interactivos de cierre, conversación nueva, pausa y recuperación por cliente. Los registros explícitos son una declaración del adaptador, no una certificación independiente de identidad. No se incorporó el avance previo de transcripción a esta unidad.
+
+Comprobación final 2026-11-13: rama aislada desde main, 38/38 ejecuciones del flujo local en 584,1 s, incluidas ambas versiones de PowerShell; comprobador sin problemas en 132 documentos. Siete regresiones nuevas de identidad/acceso, 16 pruebas de consumo y 34 del instalador en verde. Generados los once skills de cada aplicación en carpetas temporales; no se reinstalaron perfiles personales. El usuario confirmó VS Code. Cuota no comprobada: API sin alcance suficiente y Computer Use detenido por no poder determinar la URL con confianza; no se modificaron permisos. Integración, instalación, aceptación interactiva y publicación pendientes según sus condiciones.
+
+Aclaración de procedencia 2026-11-13, solicitada por Felipe: propuesta, implementación de esta tanda, comprobaciones y registro realizados por Codex en la extensión de VS Code, con gpt-6.1-sol. Felipe autorizó la ejecución y decidió la conducción neutral (DK-058); esa autorización no equivale a aceptación de los recorridos interactivos ni a integración o publicación. La contribución se limita a los cambios descritos en esta entrada: no atribuye a Codex la autoría del código y los documentos preexistentes de Claude ni del avance previo de transcripción. Pendientes y límites conservan sus responsables y condiciones.
+
+## MK-267 — Registro del comando de nueva conversación según cliente de Codex · 2026-11-13 · RK-185
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La IA indicó /new con documentación de escritorio sin comprobar su aplicación a VS Code; Felipe lo envió y permaneció en el chat. | Perfiles por aplicación y capacidades comprobadas; plan RK-184. | Distinguir también el cliente: extensión, escritorio y terminal. | Caso C-68 y ampliación del plan; documentación de comandos y skills queda pendiente, sin modificar copias instaladas. | Mantenimiento/CASOS_DE_TRASPASO.md; Mantenimiento/Borradores/PLAN_CONTINUIDAD_ENTRE_APLICACIONES.md; registros asociados. |
+
+Felipe pidió registrar el fallo para la documentación y la detección de Codex. Comprobación local y oficial: chatgpt.newChat en la extensión, accesible por la paleta; Ctrl+N condicionado al foco/contexto. Falta observar apertura real. Se corrige la indicación vigente de la memoria sin reescribir su historia.
+
+Aclaración de procedencia 2026-11-13: contribución de Codex, correspondiente a la comprobación y el registro del fallo de orientación de conversación del caso C-68, por encargo de Felipe. Los antecedentes conservados sitúan estas unidades en sesiones previas de Codex; no se les asigna el modelo de la sesión actual. La autoría del trabajo anterior de Claude se conserva y la preparación no se confunde con implementación o aceptación.
+
+## MK-266 — Plan de continuidad operativa entre aplicaciones · 2026-11-13 · RK-184
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La retoma en Codex puede atribuir cobertura y consumo a registros de Claude; hay instrucciones y permisos nominales que dificultan la continuidad en una misma carpeta. | Núcleo común, memoria única y adaptadores por aplicación; RK-32, RK-42, RK-88 y RK-130. | Los skills se generan para Codex, pero algunas herramientas mantienen supuestos de Claude. Cambiar de aplicación no debe exigir un traspaso documental completo por rutina. | Plan abierto con seis etapas, alcance, dependencias, criterios de aceptación y decisiones pendientes. Se documenta; no se implementa ni se amplían permisos. | Mantenimiento/Borradores/PLAN_CONTINUIDAD_ENTRE_APLICACIONES.md; registros de mantenimiento asociados. |
+
+Pedido de Felipe: armar el plan de acción para la adaptación. El plan reúne evidencia de esta auditoría, incluido el falso positivo de cobertura, la atribución de consumo, los falsos negativos de entorno y las contradicciones de instrucciones. La comparación directa dio once skills instalados iguales a su generación para Codex; falta kit-transcribir. La corrida completa anterior sobre una copia pasó 39 de 39 ejecuciones en 499,9 s y el comprobador dio cero problemas en 133 documentos. No equivale a probar todos los recorridos interactivos. Implementación y alcance de conducción pendientes de aprobación. Documento: [plan abierto](../Borradores/PLAN_CONTINUIDAD_ENTRE_APLICACIONES.md).
+
+Aclaración de procedencia 2026-11-13: contribución de Codex, correspondiente a la auditoría y la redacción de la propuesta de continuidad, por encargo de Felipe. Los antecedentes conservados sitúan estas unidades en sesiones previas de Codex; no se les asigna el modelo de la sesión actual. La autoría del trabajo anterior de Claude se conserva y la preparación no se confunde con implementación o aceptación.
+
 ## MK-265 — Caso C-67 (`/kit-iniciar` de la 3.25.1 en Babu, primer uso real) y RK-182, la bandeja de aportes y Git · 2026-11-12 · RK-182
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
