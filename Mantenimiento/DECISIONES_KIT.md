@@ -8,6 +8,7 @@ Creado el 2026-10-17, al terminar de adoptar la versión 3.0.0 en el propio mant
 
 | ID | Fecha | Decisión | Alcance | Fuente |
 |---|---|---|---|---|
+| DK-066 | 2026-11-13 | Integrar y reinstalar la tanda preparada con validación local | Integración e instalación; aceptación conductual pendiente | Felipe: «integra y reinstala» |
 | DK-065 | 2026-11-13 | Política Sol Medium, excepciones High/Astra y avisos 80/90 % | Implementación; eficacia pendiente de medir | Aprobación explícita de Felipe en esta sesión |
 | DK-064 | 2026-11-13 | Hacer RK-187 y RK-186 en ese orden, con Astra para el diseño | Trabajo de ambos asuntos; elecciones concretas e integración sujetas a sus límites | Órdenes de Felipe en esta sesión |
 | DK-001 | 2026-10-12 | Los proyectos siguen en `Documents/Proyectos IA/ChatGPT/`; la carpeta no se renombra, porque hay rutas absolutas en documentos y scripts | Ubicación de los proyectos | Continuidad, sección 1 |
@@ -71,6 +72,10 @@ Creado el 2026-10-17, al terminar de adoptar la versión 3.0.0 en el propio mant
 | DK-058 | 2026-11-13 | Conducción por cualquier agente que ejecute el kit, con los mismos límites; ver apartado propio | Mantenimiento | Felipe, al continuar RK-184: «Cualquier agente que ejecute el kit, con los mismos límites» |
 
 | DK-059 | 2026-11-13 | Modelos, razonamiento y consumo antes de reparar; conservar medidor, avisos y skills transversales. Implementación diferida a la próxima tanda; modelos y umbrales sin aprobar | Prioridad del mantenimiento | Felipe: «antes de cualquier reparación debemos establecer bien el modelo pero acotado al consumo»; «lo dejamos para la siguiente tanda» |
+
+## DK-066 · Integrar y reinstalar la tanda de consumo y operatividad
+
+2026-11-13. Felipe ordenó «integra y reinstala» sobre la tanda preparada, con validación local y sin CI por cuota agotada. Autoriza su integración e instalación; no acredita aceptación en conversaciones nuevas ni comparación de modelos. Se registran el resultado y los límites de esa ejecución en la misma pasada.
 
 ## DK-065 · Política de modelos y avisos de consumo aprobada
 

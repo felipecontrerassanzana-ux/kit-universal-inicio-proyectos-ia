@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-279 — Integración e instalación comprobada de la tanda Codex · 2026-11-13
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Implementación validada pendiente de integración e instalación personal. | DK-066, autorización expresa de Felipe. | Las pruebas de código no acreditan aceptación conductual. | Integración autorizada y reinstalación de once skills Codex y once Claude, con comparación exacta sin diferencias. | Decisiones, memoria y registros de mantenimiento; copias personales de skills. |
+
+Integración comprobada por GitHub y main sincronizada. Instalador ejecutado para Codex y Claude. Comparación con contenido_para de los 22 SKILL.md: cero diferencias. Se mantiene aceptación en conversaciones nuevas y comparación de modelos pendiente. No se publicó una versión ni se ejecutó un cierre por esta orden.
+
 ## MK-278 — Conexión del consumo y correcciones operativas del adaptador Codex · 2026-11-13
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
