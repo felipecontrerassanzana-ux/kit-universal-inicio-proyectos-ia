@@ -1,0 +1,79 @@
+"""Identidad, acumulados y vigencia de los avisos de cuota."""
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from datetime import datetime, timezone
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import consumo_sesion as cs  # noqa: E402
+
+
+class Consumo(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.raiz = Path(self.tmp.name)
+        self.registro = self.raiz / "sesion.jsonl"
+        self.ahora = datetime(2026, 11, 13, tzinfo=timezone.utc)
+        self.meta = {"type": "session_meta", "payload": {"id": "actual", "cwd": str(self.raiz), "source": "vscode"}}
+        self.uso = {"timestamp": self.ahora.isoformat(), "type": "event_msg", "payload": {
+            "type": "token_count", "info": {"total_token_usage": {
+                "input_tokens": 100, "cached_input_tokens": 80, "output_tokens": 20, "reasoning_output_tokens": 10}},
+            "rate_limits": {"primary": {"used_percent": 90, "window_minutes": 300,
+                                        "resets_at": self.ahora.timestamp() + 3600}}}}
+
+    def ejecutar(self, eventos=None, sesion="actual", ahora=None):
+        self.registro.write_text("\n".join(json.dumps(e) for e in (eventos or [self.meta, self.uso])), encoding="utf-8")
+        return cs.leer(self.registro, sesion, self.raiz, ahora or self.ahora)
+
+    def test_acumulados_repetidos_no_se_suman(self):
+        resultado = self.ejecutar([self.meta, self.uso, self.uso])
+        self.assertEqual(resultado["total_hilo"]["input_tokens"], 100)
+        self.assertEqual(resultado["total_hilo"]["output_tokens"], 20)
+        self.assertEqual(resultado["avisos"][0]["umbral"], 90)
+
+    def test_aviso_se_reserva_una_vez_y_reinicio_habilita_otro(self):
+        datos = self.ejecutar()
+        carpeta = self.raiz / "avisos"
+        self.assertEqual(len(cs.avisos_nuevos(datos, carpeta)), 1)
+        self.assertEqual(cs.avisos_nuevos(datos, carpeta), [])
+        datos["avisos"][0]["reinicio"] += 300
+        self.assertEqual(len(cs.avisos_nuevos(datos, carpeta)), 1)
+
+    def test_sesion_ajena(self):
+        with self.assertRaises(ValueError):
+            self.ejecutar(sesion="otra")
+
+    def test_fork(self):
+        self.meta["payload"]["forked_from_id"] = "padre"
+        with self.assertRaises(ValueError):
+            self.ejecutar()
+
+    def test_guardian(self):
+        self.meta["payload"]["source"] = {"subagent": {"other": "guardian"}}
+        with self.assertRaises(ValueError):
+            self.ejecutar()
+
+    def test_cuota_vencida(self):
+        resultado = self.ejecutar(ahora=datetime(2026, 11, 13, 0, 6, tzinfo=timezone.utc))
+        self.assertFalse(resultado["cuota_vigente"])
+        self.assertEqual(resultado["avisos"], [])
+
+    def test_sin_cuota(self):
+        self.uso["payload"].pop("rate_limits")
+        self.assertEqual(self.ejecutar()["avisos"], [])
+
+    def test_cache_inconsistente(self):
+        self.uso["payload"]["info"]["total_token_usage"]["cached_input_tokens"] = 101
+        with self.assertRaises(ValueError):
+            self.ejecutar()
+
+    def test_sin_identidad(self):
+        with self.assertRaises(ValueError):
+            self.ejecutar([self.uso])
+
+
+if __name__ == "__main__":
+    unittest.main()

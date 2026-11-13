@@ -42,6 +42,8 @@ Ejecutor = Callable[[list[str], int], "tuple[int, bytes] | None"]
 def ejecutar(orden: list[str], segundos: int = SEGUNDOS) -> tuple[int, bytes] | None:
     try:
         r = subprocess.run(orden, capture_output=True, timeout=segundos, stdin=subprocess.DEVNULL)
+    except PermissionError:
+        return 126, b"access denied"
     except (OSError, subprocess.TimeoutExpired):
         return None
     return r.returncode, r.stdout + r.stderr
@@ -88,6 +90,8 @@ def wsl(correr: Ejecutor, hallar: Callable[[str], str | None], es_windows: bool)
     if r is None:
         return ["WSL: SIN_RESPUESTA (no respondió a tiempo)"]
     texto = decodificar(r[1])
+    if r[0] != 0 and not any(x in texto.lower() for x in ("no installed distributions", "no tiene distribuciones", "no hay distribuciones")):
+        return ["WSL: SIN_COMPROBAR (la consulta falló; no acredita ausencia ni requiere instalar)"]
     distros = distribuciones_wsl(texto) if r[0] == 0 else []
     if not distros:
         primera = next((l.strip() for l in texto.splitlines() if l.strip()), "sin salida")
@@ -122,7 +126,9 @@ def gh(correr: Ejecutor, hallar: Callable[[str], str | None]) -> list[str]:
     r = correr(["gh", "--version"], SEGUNDOS)
     version = version_en(decodificar(r[1])) if r else "sin respuesta"
     s = correr(["gh", "auth", "status"], SEGUNDOS)
-    sesion = "sesión sin comprobar" if s is None else ("con sesión" if s[0] == 0 else "sin sesión")
+    sesion = "sesión sin comprobar" if s is None or s[0] != 0 else "con sesión"
+    if s and s[0] != 0 and any(x in decodificar(s[1]).lower() for x in ("not logged into any", "no has iniciado sesión")):
+        sesion = "sin sesión"
     return [f"GH: {version}, {sesion}"]
 
 
@@ -244,15 +250,20 @@ def _cumple(requisito: str, lineas: list[str]) -> bool | None:
 
 def cruzar_requisitos(declarados: list[str], lineas: list[str]) -> list[str]:
     """Las líneas del bloque «Requisitos del proyecto» al cruzar lo declarado con el entorno detectado."""
-    faltan, desconocidos = [], []
+    faltan, desconocidos, sin_comprobar = [], [], []
     for requisito in declarados:
+        linea = _linea(lineas, _CLAVES.get(requisito, requisito.upper())) or ""
+        if any(x in linea for x in ("SIN_COMPROBAR", "SIN_RESPUESTA", "sesión sin comprobar", "sin respuesta")):
+            sin_comprobar.append(requisito)
+            continue
         cumple = _cumple(requisito, lineas)
         if cumple is None:
             desconocidos.append(requisito)
         elif not cumple:
             faltan.append(requisito)
-    salida = [f"REQUISITOS: {'FALTAN' if faltan else 'EN_ORDEN'} (declarados: {', '.join(declarados)})"]
+    salida = [f"REQUISITOS: {'FALTAN' if faltan else 'SIN_COMPROBAR' if sin_comprobar else 'EN_ORDEN'} (declarados: {', '.join(declarados)})"]
     salida += [f"falta: {r} ({_linea(lineas, _CLAVES.get(r, r.upper())) or 'no aparece en el entorno detectado'})" for r in faltan]
+    salida += [f"sin comprobar: {r} (consulta fallida o sin acceso; no acredita ausencia)" for r in sin_comprobar]
     salida += [f"desconocido: «{r}» no es un requisito que se detecte (valen: {', '.join(sorted(_CLAVES))}); se dice, no se ignora" for r in desconocidos]
     if faltan:
         salida.append("nota: dilo en el informe por su efecto sobre el trabajo que se propone, sin nombrar la línea del entorno")

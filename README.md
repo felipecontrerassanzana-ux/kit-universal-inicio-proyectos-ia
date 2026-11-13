@@ -203,3 +203,5 @@ Ejemplos de selección:
 - **Licencia de uso no comercial.** Puedes usar, copiar, adaptar y compartir el kit con atribución, sin venderlo ni cobrar por él. El detalle está en [LICENSE](LICENSE).
 
 Si quieres proponer una mejora, [CONTRIBUTING](.github/CONTRIBUTING.md) explica cómo.
+
+El [adaptador Codex](04_Recursos_Reutilizables/Adaptadores/Codex/README.md) incluye una consulta de consumo del hilo identificado y avisos de cuota al 80/90 %. La aceptación del ciclo completo en sesiones nuevas sigue pendiente; la cobertura manual no se sustituye por registros de otra aplicación.

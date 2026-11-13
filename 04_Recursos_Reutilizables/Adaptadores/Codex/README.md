@@ -32,3 +32,9 @@ Se desactiva quitando el bloque, o desde `/hooks`. Si cambia la definición del 
 - Que la extensión de VS Code de Codex cargue ganchos: la página de ganchos solo nombra la terminal y la aplicación de escritorio.
 - Con qué shell ejecuta Codex el comando en Windows: la página no lo dice. El comando del ejemplo (`python -I "ruta"`) se probó a mano en `cmd.exe`, PowerShell 7 y Windows PowerShell 5.1, no dentro de Codex.
 - Que la persona vea la línea: la documentación habla de contexto para la IA («developer context») y no dice si la interfaz la muestra.
+
+## Lectura explícita de consumo (experimental)
+
+`python -I consumo_sesion.py REGISTRO --sesion ID --proyecto CARPETA` lee un JSONL de Codex cuya identidad y proyecto deben coincidir. No descubre la sesión por fecha. Devuelve el último acumulado del hilo y el último pedido sin sumarlos, más la cuota observada y avisos al 80/90 %. Datos de más de cinco minutos no generan avisos. El porcentaje corresponde a la cuenta, con posible actividad concurrente, y no se calcula desde tokens.
+
+El ciclo la consulta con `sesion.py consumo --aplicacion codex` y `sesion.py cierre --aplicacion codex --consumo`. La identidad procede de CODEX_THREAD_ID o CODEX_SESSION_ID; si falta, informa SIN_DATOS. La consulta del ciclo conserva avisos en `~/.kit-universal/avisos-codex/`, una reserva atómica por hilo, límite, ventana y umbral. La CLI directa activa esa reserva con `--avisos-dir CARPETA`. Los comandos generados indican consultar antes y después de tandas largas y comunicar avisos nuevos. No hay un gancho automático ni bloqueo durante una solicitud del modelo. Rechaza forks y subagentes hasta disponer de atribución fiable. El esquema JSONL es interno y puede cambiar: un formato incompatible produce SIN_DATOS. La aprobación de la política no acredita comparación de modelos ni que el cliente muestre avisos dentro del turno.

@@ -2,6 +2,30 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-278 — Conexión del consumo y correcciones operativas del adaptador Codex · 2026-11-13
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Medidor aislado y atribución de registros ajenos. | DK-064 y DK-065; RK-187 antes de RK-186. | Conexión y cumplimiento verificable pendientes. | Consulta de consumo, reserva de avisos, recuperación de correcciones de identidad y capacidades, instrucciones de ejecución completas por cliente. | Adaptadores Codex/Claude/Comandos; Herramientas_de_sesion; mapa de pruebas y documentación. |
+
+Procedencia: correcciones previas Codex MK-268 recuperadas por archivo; conexión y reserva implementadas en esta sesión con Astra. Observados consumo con identidad, cobertura SIN_REGISTRO e instalación temporal de once skills. Aceptación en sesiones nuevas y comparación controlada siguen pendientes. Flujo por alcance en curso al registrar; no acredita conducta completa.
+
+## MK-277 — Lector experimental de consumo Codex con identidad explícita · 2026-11-13
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| No había lector propio y la cuota no debía inferirse desde tokens. | RK-187 y aprobación DK-065. | Conexión al ciclo, deduplicación de avisos y aceptación pendientes. | Lector de acumulado por hilo y cuota con fecha; avisos 80/90 %, rechazo de forks y agentes. | Adaptadores/Codex/consumo_sesion.py, pruebas/test_consumo_sesion.py, README; decisiones, roadmap y memoria. |
+
+18 pruebas del adaptador pasan fuera del aislamiento; ruff y comprobador sin problemas. Lectura real: 84 % en ventana de 300 minutos y 43 % en 10080 minutos, observado 2026-11-13 13:22 America/Santiago. Aviso mostrado en esta conversación por ejecución explícita; no acredita gancho automático. El flujo completo sigue en ejecución al registrar. No se declara terminada RK-187 ni RK-186.
+
+## MK-276 — Diseño verificable de modelos, consumo y cumplimiento Codex · 2026-11-13
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Medición y cumplimiento pendientes; retoma actual repite atribución ajena. | DK-059 y DK-064; preservar obligaciones y permisos. | Diseño sin comparación ni aceptación conductual. | Contrato de medición, política propuesta y matriz de seis escenarios en el roadmap existente. | Roadmap, decisiones y registros de mantenimiento. |
+
+Diseño preparado con gpt-6-astra. No acredita implementación, pruebas de comportamiento ni equivalencia con Claude. Documentación oficial consultada; registros existentes y código inspeccionados. Política alternativa y umbrales requieren decisión.
+
 ## MK-275 — Evidencia de pregunta convertida en orden de cierre · 2026-11-13
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
@@ -1333,3 +1357,7 @@ Por indicación de Felipe: «si hay mejoras sustanciales hazlas, porque es parte
 | `REGISTRO_MEJORAS_KIT.md` pesaba 249 KB en un solo archivo, y el roadmap cargaba la tabla de mejoras cerradas, de modo que consultar el mantenimiento costaba más de lo necesario (RK-45) | Ahorro de contexto: leer según el tamaño (MK-089, MK-090) | Un registro que solo crece no tenía forma de leerse por partes | El registro pasa a ser un índice de una línea por sección (10 KB) y el texto se traslada sin cambios a seis tramos de 30 a 57 KB en `Registro_mejoras/`, más este, que se abre porque el último ya pasaba de 40 KB. El índice dice cómo se busca y dónde va una entrada nueva. Las mejoras cerradas del roadmap pasan a `ROADMAP_CERRADAS.md` y el roadmap queda con lo vigente | `REGISTRO_MEJORAS_KIT.md`, `Registro_mejoras/`, `ROADMAP_KIT.md`, `ROADMAP_CERRADAS.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `AGENTS.md` |
 
 Por indicación de Felipe, con la condición de no perder contexto. Comprobado con scripts: las 119 secciones del archivo único están cada una, íntegra y una sola vez, en algún tramo; los 45 enlaces del CHANGELOG que apuntaban a una entrada ahora apuntan a su tramo, y se ajustaron cinco rutas relativas de un tramo que quedó un nivel más abajo; un recorrido de los enlaces relativos y anclas de todos los `.md` dio 0 rotos antes y después. El cálculo de anclas imita el de GitHub y no se comprobó en GitHub. MK-065 quedó al final de su tramo, donde estaba en el archivo único.
+
+### Comprobación posterior de MK-278 · 2026-11-13
+
+Flujo local: 20 de 20 grupos en verde, 706,8 s. Tras conciliar instrucciones, generador 34/34 y adaptador Codex 19/19. Mapa de dependencias y herramientas de mantenimiento 116/116. Comprobador: cero problemas en 133 documentos. La aceptación conductual en conversaciones nuevas sigue pendiente.

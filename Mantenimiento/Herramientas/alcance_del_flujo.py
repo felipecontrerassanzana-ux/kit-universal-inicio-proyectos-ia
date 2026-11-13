@@ -78,6 +78,7 @@ BANCO = "Mantenimiento/Banco_de_pruebas"
 DEPENDENCIAS: dict[str, dict[str, str]] = {
     SESION: {
         MUDANZA: "estado_proyecto.py importa restos_de_ruta.py y llama a mover_proyecto.py (auditoría `restos:` de la retoma)",
+        "04_Recursos_Reutilizables/Adaptadores/Codex": "sesion.py ejecuta el lector de consumo Codex",
         CLAUDE_CODE: "sesion.py ejecuta consumo_por_proyecto.py en el cierre y escribir_estado.py lee pausa.settings.json",
         INDICES: "sesion.py importa indices.py para el bloque de la retoma y el aviso del cierre (RK-170)",
     },

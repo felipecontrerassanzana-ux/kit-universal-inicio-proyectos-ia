@@ -71,6 +71,23 @@ class PruebasConsumo(unittest.TestCase):
             {"estado": estado, "original_borrado": borrado, "antes": antes, "despues": despues}), encoding="utf-8")
         return carpeta
 
+    def test_registro_actual_no_elige_otra_sesion_de_la_misma_carpeta(self) -> None:
+        actual = self.sesion([respuesta("actual", 40_000, modelo="claude-actual")], nombre="actual")
+        self.sesion([respuesta("ajena", 900_000, modelo="claude-ajena")], nombre="otra")
+        salida = io.StringIO()
+        with contextlib.redirect_stdout(salida):
+            self.assertEqual(cp.main(["--registro-actual", str(actual), "--actual", CARPETA]), 0)
+        self.assertIn("modelo actual", salida.getvalue())
+        self.assertNotIn("ajena", salida.getvalue())
+        self.assertNotIn("proyecto entero:", salida.getvalue())
+
+    def test_registro_actual_inaccesible_no_recurre_a_otra_sesion(self) -> None:
+        self.sesion([respuesta("ajena", 900_000)])
+        salida = io.StringIO()
+        with contextlib.redirect_stdout(salida):
+            self.assertEqual(cp.main(["--registro-actual", str(self.registros / "no-existe"), "--actual", CARPETA]), 0)
+        self.assertIn("CONSUMO: SIN_DATOS", salida.getvalue())
+
     def test_sesion_copiada_por_una_mudanza_cuenta_una_vez(self) -> None:
         self.sesion([respuesta("a", 40_000), respuesta("b", 50_000)], carpeta="vieja")
         self.sesion([respuesta("a", 40_000), respuesta("b", 50_000)], carpeta="nueva")
