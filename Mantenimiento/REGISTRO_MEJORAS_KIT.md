@@ -150,6 +150,15 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-274 — Plan de equivalencia operativa Claude–Codex para próxima tanda · 2026-11-13
+- MK-273 — Registro de incumplimientos y consolidación documental · 2026-11-13
+- MK-272 — Sol Medium predeterminado y propuestas omitidas recuperadas · 2026-11-13
+- MK-271 — Modelos y consumo de Codex primero; evaluación y cierre diferido · 2026-11-13 · RK-187
+- MK-270 — Prioridad alta para validar el cumplimiento operativo de Codex · 2026-11-13 · RK-186
+- MK-269 — Procedencia explícita de las contribuciones de Codex · 2026-11-13
+- MK-268 — Primera tanda de continuidad entre aplicaciones y conducción neutral · 2026-11-13 · RK-184
+- MK-267 — Registro del comando de nueva conversación según cliente de Codex · 2026-11-13 · RK-185
+- MK-266 — Plan de continuidad operativa entre aplicaciones · 2026-11-13 · RK-184
 - MK-265 — Caso C-67 (`/kit-iniciar` de la 3.25.1 en Babu, primer uso real) y RK-182, la bandeja de aportes y Git · 2026-11-12 · RK-182
 - MK-264 — Caso C-66 (`/kit-informe` de la 3.25.1 con Fable en Web Tu Punto de Inicio), RK-177 cerrada y RK-181 nueva · 2026-11-11 · RK-177
 - MK-263 — /kit-reorganizar manda nombrar por patrón, en los índices, los registros que cambian en cada sesión; ejecución de C-65 verificada · 2026-11-11 · RK-170
