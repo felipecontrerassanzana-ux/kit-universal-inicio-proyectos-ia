@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-273 — Registro de incumplimientos y consolidación documental · 2026-11-13
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Cierre declaró cumplimiento integral con propuestas omitidas y recuperación documental dispersa | Skills retomar/cierre y componente 04 exigen lecturas, persistencia por tipo y contraste final | Acciones parciales y verde mecánico sustituyeron el criterio completo | C-72 y DK-061; causas verificables y límites; propuestas consolidadas en RK-186/RK-187; borrador descartado como fuente operativa | Casos, decisiones, roadmap, memoria y registros existentes; borrador previo marcado como descartado |
+
+Registro y consolidación, no reparación del comportamiento ni modificación del núcleo. No se demuestra causalidad con Sol Low. No se crearon archivos adicionales en el repositorio.
+
 ## MK-272 — Sol Medium predeterminado y propuestas omitidas recuperadas · 2026-11-13
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

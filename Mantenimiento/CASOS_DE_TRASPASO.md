@@ -8,6 +8,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 
 | Caso | Fecha | Proyecto | Comando | Resultado |
 |---|---|---|---|---|
+| C-72 | 2026-11-13 | Kit Universal, Codex | Retoma, cierre y recuperación de propuestas omitidas | Lecturas y escrituras reales, pero cierre declarado completo con propuestas solo en chat; indicadores parciales sustituyeron el contraste integral. Dispersión documental al recuperar. Análisis y límites registrados; reparación pendiente en RK-186, propuestas de consumo en RK-187 |
 | C-71 | 2026-11-13 | Kit Universal, Codex | Evaluación de modelos, consumo y ganchos antes de reparar | Astra Ultra y tres agentes: 54 solicitudes únicas, 7,52 M de entrada y cuota observada hasta 97 %. DK-059 prioriza RK-187; modelos, umbrales e implementación sin aprobar |
 | C-70 | 2026-11-13 | Kit Universal, Codex en VS Code | Salidas de `kit-retomar` y `kit-cierre`, revisadas tras observaciones de Felipe | Las obligaciones estaban en los skills cargados e instalados, pero la salida de Codex no permitió comprobar todos los pendientes de la retoma y no encabezó el cierre con el resultado incompleto de la carpeta principal. Se separa esta brecha de cumplimiento de las correcciones de herramientas de MK-268. Origina RK-186, prioridad alta por pedido de Felipe |
 | C-69 | 2026-11-13 | Kit Universal, mantenimiento desde Codex | `kit-retomar` y comprobación de cobertura de la primera tanda RK-184 | La retoma original volvió a acreditar COMPLETA con un registro de Claude; la variante corregida, ejecutada desde Codex sobre esa misma carpeta con registros previos, devolvió SIN_REGISTRO y exigió declaración manual. `git fetch` y `gh auth status` fuera del aislamiento confirmaron acceso y main al día. No acredita conversación nueva ni publicación |
@@ -81,6 +82,30 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-10 | 2026-10-14 | MultiAI-Work-Methodology | `/kit-recibir`, prueba con el modelo intermedio | Procedimiento correcto; una contradicción falsa y cobertura menor. La recepción queda en el nivel más capaz |
 
 Proyectos recibidos hasta ahora: tres de trece. Todos los casos ocurrieron en sesiones nuevas de Claude Code abiertas sobre la carpeta del proyecto, con el responsable humano escribiendo el comando.
+
+## C-72 · Kit Universal · incumplimiento del procedimiento pese a instrucciones leídas
+
+2026-11-13. Sesión de Codex gpt-6.1-sol. Felipe pidió registrar y analizar los fallos en los documentos responsables y no crear archivos adicionales por preferencia del agente. Evidencia: acciones y respuestas de esta conversación, contrastadas con los skills instalados kit-retomar/kit-cierre, AGENTS.md y el componente 04, releídos completos al pedirlo Felipe.
+
+### Hechos observados
+
+1. La retoma ejecutó lecturas reales, pero algunas salidas se truncaron y hubo que repetirlas por tramos. La herramienta de cobertura devolvió COMPLETA usando un JSONL de Claude. El agente detectó y declaró después ese origen; no constituye certificación de esta sesión de Codex. No se acredita cumplimiento de lectura por el verde de ese registro.
+2. El cierre persistió archivos y pasó memoria fechada, bitácora y Git, pero omitió cuatro propuestas formuladas en el chat. El agente declaró cierre completo sin contrastar el conjunto de propuestas con los registros. La integración posterior de cuatro registros fue expresamente autorizada y comprobada; eso no subsana retrospectivamente la omisión de contenido.
+3. Al reconocer la omisión, el agente trasladó al responsable una autorización para corregirla pese a estar dentro del registro ya autorizado. Se distingue de la autorización específica de integración sin CI, que sí exige la regla de cuota.
+4. La recuperación en MK-272 añadió un borrador para pendientes que cabían en RK-187/RK-186. Borradores es una carpeta prevista, pero no se fundamentó la necesidad de otro documento y se dispersó la continuidad. Se conservó el contenido, pero se añadió una dependencia de lectura innecesaria.
+5. El agente explicó inicialmente la estructura sin releer entonces el protocolo 04 completo. La explicación se apoyó en reglas leídas y contexto, pero no acreditaba revisión específica del protocolo; debía distinguirlo.
+6. El alcance de algunas respuestas fue mayor que su evidencia: cierre mecánico presentado como cumplimiento integral, y recomendaciones de modelos sin comparación controlada. Sol Low fue observado en este hilo; no prueba causalidad. Medium quedó aprobado y configurado por Felipe en DK-060; no demuestra corrección del comportamiento.
+7. La continuidad vigente se conserva en una copia de trabajo separada mientras main contiene un corte anterior. Es un riesgo de recuperación: no basta decir guardado; se debe indicar dónde, qué no está integrado y el recorrido que permite localizarlo.
+
+### Análisis causal sustentado y límites
+
+Fallo de ejecución y de contraste: las obligaciones estaban disponibles, pero el agente no convirtió cada una en una acción comprobada ni contrastó el resultado completo antes de responder. No fue ausencia total de lectura ni de escrituras. Sustituyó el criterio de cumplimiento por indicadores parciales (herramientas en verde y existencia de archivos). Al recuperar la omisión, eligió un recipiente documental antes de comprobar si los registros responsables ya bastaban. Esas decisiones observables explican la brecha del procedimiento; no identifican una causa interna del modelo.
+
+La cobertura técnica de main seleccionaba registros ajenos; esa limitación favorece una certificación inválida, pero el agente sigue siendo responsable de no usarla como evidencia de su sesión. La falta de un control semántico automático no exime de la relectura y conciliación manual exigidas. El tamaño de contexto o el esfuerzo Low son hipótesis sin comparación controlada; no se atribuye a ellos el incumplimiento ni se promete que Medium lo evite.
+
+### Registro aplicado y reparación pendiente
+
+MK-273 conserva los hechos y el análisis aquí, actualiza RK-186/RK-187 y la memoria, y deja el borrador de MK-272 descartado como fuente operativa, sin eliminar enlaces históricos. No crea reglas del núcleo ni modifica skills. Reparaciones de comportamiento y herramientas pendientes: contraste requisito/acción/evidencia/salida en retoma y cierre; verificación de destino de propuestas; pruebas en sesiones nuevas; detección de registro ajeno y recuperación de trabajo aislado. Criterios detallados en RK-186. No declarar reparada la conducta por documentar este caso.
 
 ## C-71 · Kit Universal · modelos, consumo y avisos de Codex
 

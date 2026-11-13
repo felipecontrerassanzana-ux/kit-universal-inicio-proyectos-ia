@@ -15,6 +15,7 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
+- 2026-11-13 · Fallos de cumplimiento y consolidación en registros responsables
 - 2026-11-13 · Sol Medium y propuestas recuperadas del cierre
 - 2026-11-13 · Modelos y consumo antes de reparaciones, DK-059
 - 2026-11-13 · Prioridad alta de la proxima tanda: cumplimiento operativo de Codex

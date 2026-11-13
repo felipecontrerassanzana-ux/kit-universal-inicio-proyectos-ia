@@ -70,6 +70,10 @@ Creado el 2026-10-17, al terminar de adoptar la versión 3.0.0 en el propio mant
 
 | DK-059 | 2026-11-13 | Modelos, razonamiento y consumo antes de reparar; conservar medidor, avisos y skills transversales. Implementación diferida a la próxima tanda; modelos y umbrales sin aprobar | Prioridad del mantenimiento | Felipe: «antes de cualquier reparación debemos establecer bien el modelo pero acotado al consumo»; «lo dejamos para la siguiente tanda» |
 
+## DK-061 · Registrar incumplimientos y respetar la estructura documental existente
+
+2026-11-13. Felipe ordenó analizar y registrar los incumplimientos de esta sesión para su reparación, en los documentos responsables existentes, sin crear archivos adicionales por preferencia de la IA. Reafirma que el kit rige y controla la actuación de la IA. Alcance de esta unidad: registro y análisis, consolidación de propuestas en el roadmap y actualización de memoria; no autoriza por sí solo modificar el núcleo, implementar ganchos/medidor o integrar la tanda de continuidad. C-72 conserva hechos, causas sustentadas y límites; RK-186/RK-187, reparaciones y propuestas. No se convierte una hipótesis sobre Sol Low en causa comprobada.
+
 ## DK-060 · Sol Medium predeterminado y recuperación de propuestas omitidas
 
 2026-11-13. Felipe ordenó dejar Sol con esfuerzo Medium como predeterminado y anotar lo omitido para la próxima tanda. Se configura gpt-6.1-sol con model_reasoning_effort medium en el equipo. Esta decisión aprueba ese predeterminado de Codex; no cambia Claude ni el núcleo universal y no demuestra que Low causara el fallo del cierre. Se registran las propuestas restantes sin aprobar ni implementar en [el borrador de la próxima tanda](Borradores/PROPUESTAS_MODELOS_CONSUMO_Y_CIERRE.md). RK-187 sigue antes de RK-186. No se autoriza por esta decisión Astra, umbrales de avisos ni la integración de la tanda de continuidad.

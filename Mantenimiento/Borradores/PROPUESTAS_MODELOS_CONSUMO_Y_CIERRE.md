@@ -1,6 +1,8 @@
 # Propuestas para la siguiente tanda: modelos, consumo y cierre
 
-Estado: abierto. Origen: RK-187 (modelos y consumo), RK-186 (cumplimiento operativo), MK-272. Destino de lo confirmado: adaptador Codex, skills del ciclo, herramientas y registros responsables. No modifica el núcleo por inferencia.
+Estado: descartado como documento operativo el 2026-11-13 (DK-061, MK-273). El contenido vigente se consolidó en RK-187 y RK-186 del [roadmap](../ROADMAP_KIT.md); decisiones en DK-060/061 y hechos en C-72. Se conserva este texto como antecedente, sin nuevas actualizaciones. No se lee como pendiente vigente.
+
+Estado original: abierto. Origen: RK-187 (modelos y consumo), RK-186 (cumplimiento operativo), MK-272. Destino de lo confirmado: adaptador Codex, skills del ciclo, herramientas y registros responsables. No modifica el núcleo por inferencia.
 Fecha: 2026-11-13. Autor: Codex, gpt-6.1-sol; decisiones del responsable humano en DK-060.
 
 ## Aprobado y aplicado
