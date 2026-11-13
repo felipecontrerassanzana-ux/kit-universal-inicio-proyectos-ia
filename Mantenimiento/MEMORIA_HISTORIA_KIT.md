@@ -15,6 +15,7 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
+- 2026-11-13 · Validacion final de la primera tanda de continuidad
 - 2026-11-13 · Primera tanda de continuidad y conduccion neutral
 - 2026-11-13 · Conducción neutral y primera tanda de continuidad entre aplicaciones
 - Corrección 2026-11-13: se indicó /new; en VS Code corresponde chatgpt.newChat; comprobado en manifiestos y fuente oficial

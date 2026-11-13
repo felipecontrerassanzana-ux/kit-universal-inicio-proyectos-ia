@@ -10,6 +10,8 @@ Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más rec
 
 Primera tanda local, sin publicación ni instalación personal. Regresiones nuevas de identidad y acceso; consumo de un registro explícito; generación temporal de skills y comprobador. El flujo local y sus resultados finales se anotan al cerrar. C-69 observa SIN_REGISTRO desde Codex sobre la carpeta real con registros previos de Claude. Revisión editorial de las secciones afectadas y control automático de redacción: candidatos generales de longitud y repetición, sin reescritura de las partes ajenas. Falta comprensión por una persona ajena y recorridos interactivos de cierre, conversación nueva, pausa y recuperación por cliente. Los registros explícitos son una declaración del adaptador, no una certificación independiente de identidad. No se incorporó el avance previo de transcripción a esta unidad.
 
+Comprobación final 2026-11-13: rama aislada desde main, 38/38 ejecuciones del flujo local en 584,1 s, incluidas ambas versiones de PowerShell; comprobador sin problemas en 132 documentos. Siete regresiones nuevas de identidad/acceso, 16 pruebas de consumo y 34 del instalador en verde. Generados los once skills de cada aplicación en carpetas temporales; no se reinstalaron perfiles personales. El usuario confirmó VS Code. Cuota no comprobada: API sin alcance suficiente y Computer Use detenido por no poder determinar la URL con confianza; no se modificaron permisos. Integración, instalación, aceptación interactiva y publicación pendientes según sus condiciones.
+
 ## MK-267 — Registro del comando de nueva conversación según cliente de Codex · 2026-11-13 · RK-185
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
