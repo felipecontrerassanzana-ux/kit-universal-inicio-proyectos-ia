@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-280 — Criterio de revisiones proporcionales registrado · 2026-11-13
 - MK-279 — Integración e instalación comprobada de la tanda Codex · 2026-11-13
 - MK-278 — Conexión del consumo y correcciones operativas del adaptador Codex · 2026-11-13
 - MK-277 — Lector experimental de consumo Codex con identidad explícita · 2026-11-13

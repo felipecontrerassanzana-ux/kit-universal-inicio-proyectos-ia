@@ -25,6 +25,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Cambiado
 
+- Criterio registrado para justificar y acotar revisiones ([MK-280](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Integración e instalación verificadas de los adaptadores del ciclo ([MK-279](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Modelos y consumo de Codex como prioridad previa a reparaciones ([MK-271](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `/kit-reorganizar` manda nombrar por patrón, en los índices de carpeta, los registros que cambian en cada sesión, para que no queden vencidos en cada retoma y cierre (C-65) ([MK-263](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).

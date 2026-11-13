@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-280 — Criterio de revisiones proporcionales registrado · 2026-11-13
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Pruebas amplias y repetidas sin justificar siempre su necesidad frente al cambio. | DK-067: razonar antes de revisar y reutilizar evidencia válida. | Selección por carpeta y textos demasiado amplia; auditoría RK-165 pendiente. | Registro de indicación humana y evidencia en decisiones, caso C-72, roadmap y memoria. | Decisiones, casos, roadmap y registros de mantenimiento. |
+
+Solo registro autorizado; no modifica código, núcleo, selector ni comandos. No se corren suites por esta anotación: se relee el diff y se usa una sola comprobación estructural de enlaces/índices de unidad.py, justificada por las inserciones en registros enlazados. No acredita comportamiento reparado.
+
 ## MK-279 — Integración e instalación comprobada de la tanda Codex · 2026-11-13
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
