@@ -70,6 +70,10 @@ Creado el 2026-10-17, al terminar de adoptar la versión 3.0.0 en el propio mant
 
 | DK-059 | 2026-11-13 | Modelos, razonamiento y consumo antes de reparar; conservar medidor, avisos y skills transversales. Implementación diferida a la próxima tanda; modelos y umbrales sin aprobar | Prioridad del mantenimiento | Felipe: «antes de cualquier reparación debemos establecer bien el modelo pero acotado al consumo»; «lo dejamos para la siguiente tanda» |
 
+## DK-063 · Registrar la ejecución de cierre no ordenada como evidencia
+
+2026-11-13. Felipe ordenó anotar como evidencia que Codex convirtió su pregunta sobre la posibilidad de cerrar en una ejecución de cierre. Reafirma que la IA debe regirse por las reglas del kit. Alcance: registrar en C-72, RK-186 y memoria, sin crear archivos adicionales, ejecutar otro cierre ni implementar por esta orden la reparación. El efecto sin escrituras no elimina el incumplimiento.
+
 ## DK-062 · Conservar el plan de equivalencia operativa Claude–Codex para la próxima tanda
 
 2026-11-13. Felipe pidió registrar para la próxima tanda el plan formulado tras los fallos críticos: tomar la dinámica comprobada con Claude como referencia y adaptar Codex para cumplir las mismas obligaciones del kit. Autoriza este registro en los documentos existentes. Plan y aceptación en RK-186 del roadmap; evidencia en la ampliación de C-72. El plan conserva como propuesta la reordenación entre RK-186 y RK-187: antes de implementar se concilia el pedido de atención inmediata con DK-059. No aprueba por esta anotación cambios del núcleo, modelos adicionales, umbrales, integración o publicación. Sol Medium sigue aprobado por DK-060.

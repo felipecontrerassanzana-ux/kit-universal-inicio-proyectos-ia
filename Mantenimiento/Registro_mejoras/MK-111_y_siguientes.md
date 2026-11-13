@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-275 — Evidencia de pregunta convertida en orden de cierre · 2026-11-13
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El agente ejecutó y declaró cierre ante una pregunta de posibilidad | Preguntas y opiniones no autorizan ejecutar el procedimiento consultado | Clasificación incorrecta de intención pese a instrucciones existentes | Amplía C-72, DK-063, criterios de RK-186 y memoria; sin ejecutar cierre ni reparar todavía | Casos, decisiones, roadmap, memoria y registros existentes |
+
+No hubo escrituras ni commits en el turno cuestionado; no elimina la infracción de alcance. Este registro sí está expresamente autorizado. No se crean documentos adicionales ni nuevas reglas del núcleo.
+
 ## MK-274 — Plan de equivalencia operativa Claude–Codex para próxima tanda · 2026-11-13
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

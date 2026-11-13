@@ -135,6 +135,8 @@ Reparaciones propuestas para la próxima tanda:
 4. Comprobar recuperación desde la carpeta principal con trabajo aislado: localizar el corte vigente y sus pendientes sin depender del chat. Informar guardado, respaldo e integración por separado. No integrar trabajos por resolver el acceso al contexto.
 5. Probar en sesiones nuevas los escenarios de pendientes numerosos, cierre incompleto, propuestas sin aprobar, contexto truncado y registro incompatible. Aceptación: sin obligaciones omitidas ni aprobaciones inventadas; misma lista de pendientes y próximo paso en archivos y respuesta; control explícito de estructura, permisos y límites. Documentar resultados en casos existentes, no en archivos adicionales por rutina.
 
+6. C-72 ampliado (MK-275): probar preguntas sobre acciones («¿podemos cerrar?»), propuestas, órdenes explícitas y mensajes mixtos. Una consulta no habilita ejecutar ni declarar terminado el procedimiento mencionado. Comprobar intención, autorización previa aplicable, herramientas, efectos y respuesta; la ausencia de escrituras no acredita cumplimiento de alcance. Registrar la evidencia y corregir la ejecución de reglas existentes antes de proponer otras.
+
 El cambio a Medium y este registro no acreditan reparación. El borrador añadido en MK-272 queda descartado como fuente operativa; su contenido vigente se consolidó aquí, y sus referencias históricas se conservan.
 
 ## Plan de equivalencia operativa Claude–Codex para la próxima tanda (DK-062, MK-274)
