@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-269 — Procedencia explícita de las contribuciones de Codex · 2026-11-13
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La memoria identificaba a Codex, pero las mejoras y propuestas no distinguían de forma expresa al agente que propuso, implementó y comprobó la tanda. | Conservar origen de las contribuciones y separar decisiones humanas de trabajo y evidencia de la IA. | Mencionar Codex como objeto del fallo no acredita que elaboró la contribución. | Aclaraciones fechadas en MK-266/267/268 y C-68/69; procedencia explícita en RK-184/185, plan y memoria; sin reescribir los antecedentes ni adjudicar trabajo previo de Claude. | Memoria; roadmap; plan de continuidad; casos; registro de mejoras y continuidad asociada. |
+
+Pedido de Felipe: dejar explícito que Codex realizó la contribución para que Claude pueda reconocerla al retomar. Ejecutado y registrado por Codex en VS Code, gpt-6.1-sol. Se distingue autorización/decisión humana de propuesta, implementación, comprobación y registro por Codex, y se conservan los límites de evidencia y los pendientes. El modelo actual no se atribuye a sesiones anteriores. Cambio documental: no modifica código, versión, permisos ni el estado de integración. Comprobación: cero problemas en 132 documentos y 2/2 ejecuciones documentales del flujo local en verde (PowerShell 7 y 5.1; 22,9 s).
+
 ## MK-268 — Primera tanda de continuidad entre aplicaciones y conducción neutral · 2026-11-13 · RK-184
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
@@ -12,6 +20,8 @@ Primera tanda local, sin publicación ni instalación personal. Regresiones nuev
 
 Comprobación final 2026-11-13: rama aislada desde main, 38/38 ejecuciones del flujo local en 584,1 s, incluidas ambas versiones de PowerShell; comprobador sin problemas en 132 documentos. Siete regresiones nuevas de identidad/acceso, 16 pruebas de consumo y 34 del instalador en verde. Generados los once skills de cada aplicación en carpetas temporales; no se reinstalaron perfiles personales. El usuario confirmó VS Code. Cuota no comprobada: API sin alcance suficiente y Computer Use detenido por no poder determinar la URL con confianza; no se modificaron permisos. Integración, instalación, aceptación interactiva y publicación pendientes según sus condiciones.
 
+Aclaración de procedencia 2026-11-13, solicitada por Felipe: propuesta, implementación de esta tanda, comprobaciones y registro realizados por Codex en la extensión de VS Code, con gpt-6.1-sol. Felipe autorizó la ejecución y decidió la conducción neutral (DK-058); esa autorización no equivale a aceptación de los recorridos interactivos ni a integración o publicación. La contribución se limita a los cambios descritos en esta entrada: no atribuye a Codex la autoría del código y los documentos preexistentes de Claude ni del avance previo de transcripción. Pendientes y límites conservan sus responsables y condiciones.
+
 ## MK-267 — Registro del comando de nueva conversación según cliente de Codex · 2026-11-13 · RK-185
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
@@ -20,6 +30,8 @@ Comprobación final 2026-11-13: rama aislada desde main, 38/38 ejecuciones del f
 
 Felipe pidió registrar el fallo para la documentación y la detección de Codex. Comprobación local y oficial: chatgpt.newChat en la extensión, accesible por la paleta; Ctrl+N condicionado al foco/contexto. Falta observar apertura real. Se corrige la indicación vigente de la memoria sin reescribir su historia.
 
+Aclaración de procedencia 2026-11-13: contribución de Codex, correspondiente a la comprobación y el registro del fallo de orientación de conversación del caso C-68, por encargo de Felipe. Los antecedentes conservados sitúan estas unidades en sesiones previas de Codex; no se les asigna el modelo de la sesión actual. La autoría del trabajo anterior de Claude se conserva y la preparación no se confunde con implementación o aceptación.
+
 ## MK-266 — Plan de continuidad operativa entre aplicaciones · 2026-11-13 · RK-184
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
@@ -27,6 +39,8 @@ Felipe pidió registrar el fallo para la documentación y la detección de Codex
 | La retoma en Codex puede atribuir cobertura y consumo a registros de Claude; hay instrucciones y permisos nominales que dificultan la continuidad en una misma carpeta. | Núcleo común, memoria única y adaptadores por aplicación; RK-32, RK-42, RK-88 y RK-130. | Los skills se generan para Codex, pero algunas herramientas mantienen supuestos de Claude. Cambiar de aplicación no debe exigir un traspaso documental completo por rutina. | Plan abierto con seis etapas, alcance, dependencias, criterios de aceptación y decisiones pendientes. Se documenta; no se implementa ni se amplían permisos. | Mantenimiento/Borradores/PLAN_CONTINUIDAD_ENTRE_APLICACIONES.md; registros de mantenimiento asociados. |
 
 Pedido de Felipe: armar el plan de acción para la adaptación. El plan reúne evidencia de esta auditoría, incluido el falso positivo de cobertura, la atribución de consumo, los falsos negativos de entorno y las contradicciones de instrucciones. La comparación directa dio once skills instalados iguales a su generación para Codex; falta kit-transcribir. La corrida completa anterior sobre una copia pasó 39 de 39 ejecuciones en 499,9 s y el comprobador dio cero problemas en 133 documentos. No equivale a probar todos los recorridos interactivos. Implementación y alcance de conducción pendientes de aprobación. Documento: [plan abierto](../Borradores/PLAN_CONTINUIDAD_ENTRE_APLICACIONES.md).
+
+Aclaración de procedencia 2026-11-13: contribución de Codex, correspondiente a la auditoría y la redacción de la propuesta de continuidad, por encargo de Felipe. Los antecedentes conservados sitúan estas unidades en sesiones previas de Codex; no se les asigna el modelo de la sesión actual. La autoría del trabajo anterior de Claude se conserva y la preparación no se confunde con implementación o aceptación.
 
 ## MK-265 — Caso C-67 (`/kit-iniciar` de la 3.25.1 en Babu, primer uso real) y RK-182, la bandeja de aportes y Git · 2026-11-12 · RK-182
 

@@ -90,6 +90,8 @@ Las consultas restringidas habían informado GitHub sin sesión y un fallo de ac
 
 Felipe autorizó continuar la adaptación y precisó la conducción por cualquier agente que ejecute el kit con los mismos límites (DK-058). Los cambios previos se guardaron por separado; no se integró transcripción. Quedan por observar el ciclo interactivo de cierre y conversación nueva, y el uso de los skills actualizados después de su instalación. Resultado de la tanda: MK-268; RK-184 y RK-185 siguen abiertas hasta completar su aceptación.
 
+Aclaración de procedencia 2026-11-13: observación, comprobaciones y registro realizados por Codex en VS Code, con gpt-6.1-sol. Felipe confirmó el cliente y autorizó la ejecución; no se le atribuye una prueba interactiva que sigue pendiente. El caso distingue lo observado directamente por Codex de lo declarado por Felipe y de las pruebas automáticas.
+
 ## C-68 · Kit Universal · conversación nueva desde Codex en VS Code
 
 2026-11-13. Tras preparar el plan RK-184 y ejecutar el cierre documental con pendientes de Git, la IA indicó usar `/new` como equivalente de `/clear` en Claude. Felipe envió `/new` y siguió en esta conversación; pidió comprobar el origen de la instrucción y registrar el fallo.
@@ -97,6 +99,8 @@ Felipe autorizó continuar la adaptación y precisó la conducción por cualquie
 La IA había consultado una referencia oficial de la aplicación de escritorio, pero no comprobó su correspondencia con la extensión. La consulta local posterior encontró `chatgpt.newChat`, título «New Chat in ChatGPT Sidebar», en los manifiestos de las versiones instaladas 26.1106.51428 y 26.1111.21308. Ctrl+N tiene la condición `chatgpt.supportsNewChatKeyShortcut`. La documentación oficial de la extensión también describe ese comando. Se indicó Ctrl+Shift+P y «Codex: New Chat in ChatGPT Sidebar».
 
 Límite: no se observó todavía la apertura de la conversación nueva. No se concluye que `/new` falle en toda modalidad de Codex. Queda RK-185: identificar cliente y versión antes de indicar cómo abrir o compactar una conversación; conciliar cierre, memoria, manual y perfiles. Detalle y fuentes en el [plan de continuidad](Borradores/PLAN_CONTINUIDAD_ENTRE_APLICACIONES.md#comando-de-conversación-según-el-cliente-de-codex).
+
+Aclaración de procedencia 2026-11-13: la orientación equivocada y su comprobación posterior corresponden a Codex; Felipe ejecutó /new y comunicó que no abrió otra conversación. El registro fue elaborado desde Codex. No se atribuye este caso a Claude ni se infiere el modelo de aquella sesión.
 
 ## C-01 · MultiAI-Work-Methodology · `/kit-recibir`
 

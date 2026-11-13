@@ -4,6 +4,8 @@ Estado: abierto; primera tanda autorizada el 2026-11-13, en implementación y ve
 Fecha: 2026-11-13. Origen: RK-184; reúne las brechas de RK-32 (uso en las tres aplicaciones), RK-42 (perfiles ejecutables), RK-88 (cobertura) y RK-130 (identificación del modelo).
 Destino de lo confirmado: núcleo de continuidad, adaptadores, comandos y herramientas afectados; resultados en el registro de mejoras y casos del mantenimiento.
 
+Procedencia actualizada el 2026-11-13: plan y auditoría preparados por Codex en sesiones anteriores; primera tanda implementada y comprobada por Codex en VS Code con gpt-6.1-sol. El responsable humano solicitó el plan, autorizó continuar y decidió la conducción neutral. El trabajo previo de Claude conserva su procedencia; las pruebas de la tanda no equivalen a aceptación interactiva o publicación. Los detalles históricos y límites están en MK-266 a MK-269 y C-68/C-69 del mantenimiento.
+
 ## Resultado buscado
 
 el responsable humano debe poder abrir un mismo proyecto con Claude Code, Codex u OpenCode y continuar desde sus archivos. La aplicación selecciona su adaptador y declara sus capacidades reales. El proyecto conserva una memoria, sus decisiones, sus permisos y su historial; cambiar de aplicación sobre esa misma carpeta no exige copiar contexto ni realizar una recepción completa por rutina.

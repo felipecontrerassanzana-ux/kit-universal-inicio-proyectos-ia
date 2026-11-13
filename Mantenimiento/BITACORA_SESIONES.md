@@ -105,3 +105,4 @@ Una línea por sesión de trabajo: fecha, hora de cierre y qué se hizo. La dura
 | 2026-11-13 | 09:41 | MK-267 / RK-185, caso C-68: registrado fallo de /new y orientación por cliente; corregida memoria, apertura real por confirmar |
 | 2026-11-13 | 10:36 | MK-268, DK-058 y C-69: primera tanda de continuidad preparada y aislada; pruebas locales, aceptacion interactiva e integracion pendientes |
 | 2026-11-13 | 10:47 | Validacion final MK-268: 38 de 38 ejecuciones en 584,1 s y comprobador limpio; cuota sin comprobar, integracion e instalacion pendientes |
+| 2026-11-13 | 10:57 | MK-269: Codex en VS Code explicita su contribucion; decisiones de Felipe, antecedentes de Claude y limites conservados |

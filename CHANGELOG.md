@@ -27,6 +27,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Corregido
 
+- Procedencia explicita de las contribuciones de Codex en continuidad, propuestas y casos de uso ([MK-269](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Primera tanda de continuidad entre aplicaciones: atribución de lectura y consumo, consultas sin acceso y orientación de conversación por cliente ([MK-268](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `/kit-reorganizar` ya no pregunta qué carpeta reordenar: sin indicación, reordena el proyecto entero; `MODELOS.md` dice que una sesión con Fable cuenta como nivel más capaz (C-65) ([MK-262](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `/kit-reorganizar` y el README de `Mover_proyecto` ya no sugieren `docs/MOVIMIENTOS.md` sin mirar que en Windows `docs/` y `Docs/` son la misma carpeta (C-64) ([MK-261](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
