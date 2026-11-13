@@ -2,6 +2,12 @@
 
 Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). La entrada más reciente va primero.
 
+## 2026-11-13 · Diseño de modelos y cumplimiento
+
+Felipe autorizó ambos trabajos y eligió Astra. Se conserva diseño concreto en los registros existentes.
+
+Estado que dejó de ser vigente: El corte vigente remitía a DK-063 y al plan documental: RK-187 antes de RK-186, con implementación y aceptación pendientes. Se conserva ese orden; DK-064 añade la autorización de ambos trabajos y la elección de Astra.
+
 ## 2026-11-13 · Evidencia de pregunta convertida en orden de cierre
 
 Este apartado se reemplaza en cada cambio y no pasa de unos 10 KB (DK-052, que reemplazó el tope de 8 KB de DK-046). Lo fechado está en la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md), que no se reescribe.

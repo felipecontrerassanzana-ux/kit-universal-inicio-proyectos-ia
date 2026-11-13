@@ -8,6 +8,8 @@ Creado el 2026-10-17, al terminar de adoptar la versión 3.0.0 en el propio mant
 
 | ID | Fecha | Decisión | Alcance | Fuente |
 |---|---|---|---|---|
+| DK-065 | 2026-11-13 | Política Sol Medium, excepciones High/Astra y avisos 80/90 % | Implementación; eficacia pendiente de medir | Aprobación explícita de Felipe en esta sesión |
+| DK-064 | 2026-11-13 | Hacer RK-187 y RK-186 en ese orden, con Astra para el diseño | Trabajo de ambos asuntos; elecciones concretas e integración sujetas a sus límites | Órdenes de Felipe en esta sesión |
 | DK-001 | 2026-10-12 | Los proyectos siguen en `Documents/Proyectos IA/ChatGPT/`; la carpeta no se renombra, porque hay rutas absolutas en documentos y scripts | Ubicación de los proyectos | Continuidad, sección 1 |
 | DK-002 | 2026-10-12 | Todo proyecto, nuevo o antiguo, tiene un acceso directo que abre VS Code en su carpeta | Regla de uso del adaptador | Historia, MK-046; continuidad, sección 1 |
 | DK-003 | 2026-10-13 | El kit sigue sirviendo para pegar en un chat que no lee archivos, con un solo bloque completo de reglas y no seis | Núcleo | Historia, decisiones del 2026-10-13, respuesta 1 |
@@ -69,6 +71,14 @@ Creado el 2026-10-17, al terminar de adoptar la versión 3.0.0 en el propio mant
 | DK-058 | 2026-11-13 | Conducción por cualquier agente que ejecute el kit, con los mismos límites; ver apartado propio | Mantenimiento | Felipe, al continuar RK-184: «Cualquier agente que ejecute el kit, con los mismos límites» |
 
 | DK-059 | 2026-11-13 | Modelos, razonamiento y consumo antes de reparar; conservar medidor, avisos y skills transversales. Implementación diferida a la próxima tanda; modelos y umbrales sin aprobar | Prioridad del mantenimiento | Felipe: «antes de cualquier reparación debemos establecer bien el modelo pero acotado al consumo»; «lo dejamos para la siguiente tanda» |
+
+## DK-065 · Política de modelos y avisos de consumo aprobada
+
+2026-11-13. Felipe eligió «Aprobar política y umbrales»: conservar Sol Medium, usar Sol High solo ante fallos verificables y Astra Light/Low para diseño complejo; avisar al 80 % y 90 % por ventana, sin bloqueo del gasto. Autoriza implementar estas elecciones. No acredita eficacia, comparación controlada ni visibilidad de avisos dentro del turno.
+
+## DK-064 · Ejecutar modelos y consumo antes de cumplimiento operativo
+
+2026-11-13. Felipe ordenó «haz 1 y 2», correspondientes a RK-187 y RK-186, en ese orden. Ante la elección del nivel de modelo respondió «Cambiar al más capaz» y, ya con gpt-6-astra, «continua». Autoriza trabajar ambos asuntos; mantiene la secuencia de DK-059. Las alternativas de modelos, los umbrales y la integración sin CI conservan su aprobación específica. Diseño concreto en el roadmap, MK-276; implementación y aceptación pendientes.
 
 ## DK-063 · Registrar la ejecución de cierre no ordenada como evidencia
 

@@ -150,6 +150,8 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-277 — Lector experimental de consumo Codex con identidad explícita · 2026-11-13
+- MK-276 — Diseño verificable de modelos, consumo y cumplimiento Codex · 2026-11-13
 - MK-275 — Evidencia de pregunta convertida en orden de cierre · 2026-11-13
 - MK-274 — Plan de equivalencia operativa Claude–Codex para próxima tanda · 2026-11-13
 - MK-273 — Registro de incumplimientos y consolidación documental · 2026-11-13

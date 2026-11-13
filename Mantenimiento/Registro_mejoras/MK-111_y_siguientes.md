@@ -2,6 +2,22 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-277 — Lector experimental de consumo Codex con identidad explícita · 2026-11-13
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| No había lector propio y la cuota no debía inferirse desde tokens. | RK-187 y aprobación DK-065. | Conexión al ciclo, deduplicación de avisos y aceptación pendientes. | Lector de acumulado por hilo y cuota con fecha; avisos 80/90 %, rechazo de forks y agentes. | Adaptadores/Codex/consumo_sesion.py, pruebas/test_consumo_sesion.py, README; decisiones, roadmap y memoria. |
+
+18 pruebas del adaptador pasan fuera del aislamiento; ruff y comprobador sin problemas. Lectura real: 84 % en ventana de 300 minutos y 43 % en 10080 minutos, observado 2026-11-13 13:22 America/Santiago. Aviso mostrado en esta conversación por ejecución explícita; no acredita gancho automático. El flujo completo sigue en ejecución al registrar. No se declara terminada RK-187 ni RK-186.
+
+## MK-276 — Diseño verificable de modelos, consumo y cumplimiento Codex · 2026-11-13
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Medición y cumplimiento pendientes; retoma actual repite atribución ajena. | DK-059 y DK-064; preservar obligaciones y permisos. | Diseño sin comparación ni aceptación conductual. | Contrato de medición, política propuesta y matriz de seis escenarios en el roadmap existente. | Roadmap, decisiones y registros de mantenimiento. |
+
+Diseño preparado con gpt-6-astra. No acredita implementación, pruebas de comportamiento ni equivalencia con Claude. Documentación oficial consultada; registros existentes y código inspeccionados. Política alternativa y umbrales requieren decisión.
+
 ## MK-275 — Evidencia de pregunta convertida en orden de cierre · 2026-11-13
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

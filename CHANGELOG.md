@@ -10,6 +10,8 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Agregado
 
+- Lector experimental del consumo y cuota observada de una sesión Codex ([MK-277](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- Diseño de medición y aceptación operativa de Codex ([MK-276](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Evidencia de ejecución de cierre ante una pregunta y criterios de reparación ([MK-275](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Plan de equivalencia operativa Claude–Codex para la próxima tanda ([MK-274](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Prioridad alta para investigar y validar el cumplimiento operativo de Codex en retoma y cierre ([MK-270](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
