@@ -157,6 +157,7 @@ Cuando hay que informar a alguien de fuera del trabajo, como una gerencia, un du
 | Documento para personas | `/kit-redactar` | «Escribe [documento] para [lector] con la revisión editorial del método de narrativa del kit» |
 | Informe | `/kit-informe` | «Prepara un informe para [destinatario] según la plantilla 12 del kit» |
 | Reordenar archivos | `/kit-reorganizar` | «Reordena [carpeta] por tema sin romper enlaces» |
+| Pasar audios a texto | `/kit-transcribir` | «Transcribe los audios de [carpeta] con la herramienta de transcripción del kit, sin tocar los originales» |
 
 Los comandos siguen cada paso sin que tengas que recordarlo. Los pedidos con tus palabras funcionan porque las reglas del proyecto están en `AGENTS.md`, pero dependen más de cómo los pidas. Los mismos comandos se instalan en ChatGPT Codex y en OpenCode, con el instalador del kit; en OpenCode se escriben con `@` (`@kit-retomar`). En OpenCode solo se ha observado la adopción, en dos proyectos, y sus fallos llevaron a ajustar los comandos. En ChatGPT Codex se probaron una vez, con ayuda, el instalador y los comandos de entrada y cierre; falta recibir o adoptar un proyecto con un modelo de Codex.
 

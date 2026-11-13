@@ -129,16 +129,19 @@ def cmd_transcribir(entradas: list[str], salida: str, idioma: str, modelo: str, 
         return 3
     archivos, avisos = reunir_entradas(entradas, recursivo)
     for aviso in avisos:
-        print(f"AVISO: {aviso}")
+        print(f"AVISO: {aviso}", flush=True)  # antes de la salida del motor, que es otro proceso
     if not archivos:
         print("SIN_ARCHIVOS: no hay nada que transcribir")
         return 2
+    # Una entrada que no existe no detiene a las demás, pero el resultado no puede ser 0: quien pidió tres archivos
+    # y recibió dos tiene que saberlo por el código de salida y no solo por una línea entre otras.
+    faltan = any(aviso.startswith("no existe: ") for aviso in avisos)
     orden = [str(python_del_entorno()), str(AQUI / "motor_faster_whisper.py"), *[str(a) for a in archivos],
              "--salida", salida, "--modelos", str(carpeta_del_entorno() / "modelos"), "--modelo", modelo,
              "--dispositivo", dispositivo]
     if idioma:
         orden += ["--idioma", idioma]
-    return ejecutar(orden)
+    return ejecutar(orden) or (1 if faltan else 0)
 
 
 def main(argv: list[str] | None = None) -> int:

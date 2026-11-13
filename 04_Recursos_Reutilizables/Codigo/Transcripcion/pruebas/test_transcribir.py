@@ -185,6 +185,18 @@ class Ordenes(unittest.TestCase):
         self.assertEqual(orden[orden.index("--idioma") + 1], "es")
         self.assertEqual(orden[orden.index("--modelos") + 1], str(self.raiz / "entorno" / "modelos"))
 
+    def test_una_entrada_que_no_existe_no_detiene_a_las_demas_pero_sale_con_1(self):
+        audio = self.raiz / "nota.opus"
+        audio.write_bytes(b"x")
+        ordenes = []
+        with mock.patch.object(t, "version_del_motor", return_value="1.2.1"):
+            codigo, texto = self.salida(t.cmd_transcribir, [str(audio), str(self.raiz / "falta.ogg")], "s", "", "small", "auto",
+                                        False, lambda o: ordenes.append(o) or 0)
+        self.assertEqual(codigo, 1)
+        self.assertIn("AVISO: no existe", texto)
+        self.assertIn(str(audio), ordenes[0])
+        self.assertNotIn(str(self.raiz / "falta.ogg"), ordenes[0])
+
 
 class Versiones(unittest.TestCase):
     def test_av_queda_por_debajo_de_la_19(self):

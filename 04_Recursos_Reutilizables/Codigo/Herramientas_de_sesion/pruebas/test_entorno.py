@@ -103,6 +103,42 @@ class PruebasHerramientas(unittest.TestCase):
         self.assertTrue(any(l.startswith("falta: pillow") for l in en.cruzar_requisitos(["pillow"], ENTORNO + ["PILLOW: FALTA"])))
         self.assertEqual(en.cruzar_requisitos(["pillow"], ENTORNO + ["PILLOW: 12.3.0"])[0], "REQUISITOS: EN_ORDEN (declarados: pillow)")
 
+    def test_transcripcion_pregunta_al_python_de_su_entorno_propio(self) -> None:
+        carpeta = Path("C:/x/transcripcion")
+        correr = ejecutor({"": (0, b"1.2.1\n")})
+        linea = en.transcripcion(correr, True, carpeta)[0]
+        self.assertTrue(linea.startswith("TRANSCRIPCION: faster-whisper 1.2.1 (entorno propio en "), linea)
+        self.assertTrue(correr.vistas[0].startswith(str(carpeta / "venv" / "Scripts/python.exe")), correr.vistas)
+        en.transcripcion(correr, False, carpeta)
+        self.assertTrue(correr.vistas[1].startswith(str(carpeta / "venv" / "bin/python")), correr.vistas)
+        for sin_motor in (ejecutor({}), ejecutor({"": (1, b"PackageNotFoundError: faster-whisper\n")})):
+            falta = en.transcripcion(sin_motor, True, carpeta)[0]
+            self.assertTrue(falta.startswith("TRANSCRIPCION: FALTA (opcional"), falta)
+            self.assertIn("transcribir.py instalar", falta)
+
+    def test_la_carpeta_de_transcripcion_es_la_de_la_herramienta(self) -> None:
+        """La regla está escrita dos veces (aquí y en `transcribir.py`): si una cambia sin la otra, la detección miente."""
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "Transcripcion"))
+        import transcribir
+
+        anterior = en.os.environ.pop("KIT_TRANSCRIPCION_DIR", None)
+        try:
+            self.assertEqual(en.carpeta_de_transcripcion(), transcribir.carpeta_del_entorno())
+            en.os.environ["KIT_TRANSCRIPCION_DIR"] = "C:/otra"
+            self.assertEqual(en.carpeta_de_transcripcion(), transcribir.carpeta_del_entorno())
+            self.assertEqual(en.carpeta_de_transcripcion(), Path("C:/otra"))
+        finally:
+            en.os.environ.pop("KIT_TRANSCRIPCION_DIR", None)
+            if anterior is not None:
+                en.os.environ["KIT_TRANSCRIPCION_DIR"] = anterior
+
+    def test_transcripcion_se_cruza_como_requisito(self) -> None:
+        con = ENTORNO + ["TRANSCRIPCION: faster-whisper 1.2.1 (entorno propio en x)"]
+        self.assertEqual(en.cruzar_requisitos(["transcripcion"], con)[0], "REQUISITOS: EN_ORDEN (declarados: transcripcion)")
+        sin = en.cruzar_requisitos(["transcripcion"], ENTORNO + ["TRANSCRIPCION: FALTA (opcional)"])
+        self.assertEqual(sin[0], "REQUISITOS: FALTAN (declarados: transcripcion)")
+        self.assertTrue(sin[1].startswith("falta: transcripcion (TRANSCRIPCION: FALTA"), sin)
+
     def test_ruff_distingue_el_modulo_del_path(self) -> None:
         distintas = ejecutor({"-m ruff": (0, b"ruff 0.17.4\n"), "ruff --version": (0, b"ruff 0.16.1\n")})
         self.assertIn("versiones distintas", en.ruff(distintas, hallar_todos)[0])
@@ -125,7 +161,7 @@ class PruebasInforme(unittest.TestCase):
     def test_orden_fijo_y_nota_final_sin_nada_instalado(self) -> None:
         lineas = en.informe(ejecutor({}), hallar_ninguno, True)
         claves = [l.split(":")[0] for l in lineas]
-        self.assertEqual(claves, ["SISTEMA", "WSL", "PYTHON", "GIT", "GH", "POWERSHELL_7", "POWERSHELL_5", "RUFF", "PYMUPDF", "PILLOW", "nota"])
+        self.assertEqual(claves, ["SISTEMA", "WSL", "PYTHON", "GIT", "GH", "POWERSHELL_7", "POWERSHELL_5", "RUFF", "PYMUPDF", "PILLOW", "TRANSCRIPCION", "nota"])
 
     def test_el_equipo_real_no_falla(self) -> None:
         lineas = en.informe()

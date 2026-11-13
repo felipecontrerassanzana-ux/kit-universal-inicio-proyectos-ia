@@ -70,6 +70,7 @@ MUDANZA = "04_Recursos_Reutilizables/Codigo/Mover_proyecto"
 NUCLEO = "04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows"
 VERIFICADOR = "04_Recursos_Reutilizables/Codigo/Verificador_de_proyecto"
 INDICES = "04_Recursos_Reutilizables/Codigo/Indices_de_carpeta"
+TRANSCRIPCION = "04_Recursos_Reutilizables/Codigo/Transcripcion"
 BANCO = "Mantenimiento/Banco_de_pruebas"
 
 # Herramienta que depende -> {prefijo de lo que usa: por qué}. Un prefijo que es una herramienta entera cuenta solo su
@@ -80,6 +81,7 @@ DEPENDENCIAS: dict[str, dict[str, str]] = {
         MUDANZA: "estado_proyecto.py importa restos_de_ruta.py y llama a mover_proyecto.py (auditoría `restos:` de la retoma)",
         CLAUDE_CODE: "sesion.py ejecuta consumo_por_proyecto.py en el cierre y escribir_estado.py lee pausa.settings.json",
         INDICES: "sesion.py importa indices.py para el bloque de la retoma y el aviso del cierre (RK-170)",
+        TRANSCRIPCION: "entorno.py repite la regla de la carpeta del entorno de transcribir.py y test_entorno.py las contrasta (RK-183)",
     },
     BANCO: {
         VERIFICADOR: "copiar_proyecto.py importa verificar_proyecto",
