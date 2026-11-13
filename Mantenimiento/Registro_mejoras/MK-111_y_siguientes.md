@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-270 — Prioridad alta para validar el cumplimiento operativo de Codex · 2026-11-13 · RK-186
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Felipe observó que Codex no comunicó íntegramente la retoma y el cierre conforme a las instrucciones disponibles, aunque las pruebas de herramientas estaban en verde. | Los lineamientos transversales y las obligaciones de cada comando gobiernan ejecución y salida; adaptar una aplicación conserva ese alcance. | No se ha validado el cumplimiento observable de Codex por requisito; cargar el skill y probar el código no acredita seguirlo. | Se registra C-70 y RK-186 con prioridad alta para la próxima tanda; memoria y aviso de continuidad la sitúan primero. Se propone investigar, adaptar y comprobar; no se implementa todavía. | Roadmap, casos, memoria, registro de mejoras, CHANGELOG e historial de continuidad. |
+
+Pedido explícito de Felipe después del cierre: registrar lo propuesto como prioridad alta para la próxima tanda. Propuesta y registro por Codex en VS Code, gpt-6.1-sol; priorización decidida por Felipe. Criterios previstos: requisitos de entrada, acciones, evidencia y salida de cada comando; adaptación operativa específica sin debilitar el núcleo común; prueba en sesiones nuevas con pendientes numerosos, cierre incompleto y copia de trabajo distinta de la carpeta principal; contraste requisito por requisito sin omisiones ni declaración indebida de finalización. Repetir los casos tras ajustar y distinguir funcionamiento de herramientas, conducta del agente y comparación entre servicios. Las causas completas y la eficacia de ajustes siguen sin determinar; esta unidad solo registra la prioridad, no acredita una solución.
+
 ## MK-269 — Procedencia explícita de las contribuciones de Codex · 2026-11-13
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

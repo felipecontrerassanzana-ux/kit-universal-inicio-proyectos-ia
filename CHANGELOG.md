@@ -10,6 +10,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Agregado
 
+- Prioridad alta para investigar y validar el cumplimiento operativo de Codex en retoma y cierre ([MK-270](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Caso y pendiente de documentación para abrir una conversación según el cliente de Codex ([MK-267](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Plan de adaptación para continuidad operativa entre Claude Code, Codex y OpenCode ([MK-266](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Caso C-67: primer uso real de `/kit-iniciar` (Babu); RK-182 anotada (la bandeja de aportes y Git) ([MK-265](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).

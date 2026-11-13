@@ -8,6 +8,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 
 | Caso | Fecha | Proyecto | Comando | Resultado |
 |---|---|---|---|---|
+| C-70 | 2026-11-13 | Kit Universal, Codex en VS Code | Salidas de `kit-retomar` y `kit-cierre`, revisadas tras observaciones de Felipe | Las obligaciones estaban en los skills cargados e instalados, pero la salida de Codex no permitió comprobar todos los pendientes de la retoma y no encabezó el cierre con el resultado incompleto de la carpeta principal. Se separa esta brecha de cumplimiento de las correcciones de herramientas de MK-268. Origina RK-186, prioridad alta por pedido de Felipe |
 | C-69 | 2026-11-13 | Kit Universal, mantenimiento desde Codex | `kit-retomar` y comprobación de cobertura de la primera tanda RK-184 | La retoma original volvió a acreditar COMPLETA con un registro de Claude; la variante corregida, ejecutada desde Codex sobre esa misma carpeta con registros previos, devolvió SIN_REGISTRO y exigió declaración manual. `git fetch` y `gh auth status` fuera del aislamiento confirmaron acceso y main al día. No acredita conversación nueva ni publicación |
 | C-68 | 2026-11-13 | Kit Universal, mantenimiento desde Codex en VS Code | `kit-cierre` y recomendación de `/new` | Felipe envió `/new` y permaneció en el chat. La IA había generalizado documentación de la app de escritorio a la extensión. Se comprobó `chatgpt.newChat` en los manifiestos instalados y la documentación oficial de la extensión; se indicó la paleta de VS Code. Falta confirmar la apertura real. RK-185, relacionado con RK-184 |
 | C-01 | 2026-10-12 | MultiAI-Work-Methodology | `/kit-recibir` | Informe correcto; aceptado el 2026-10-13, conducción a Claude Code por excepción |
@@ -79,6 +80,16 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-10 | 2026-10-14 | MultiAI-Work-Methodology | `/kit-recibir`, prueba con el modelo intermedio | Procedimiento correcto; una contradicción falsa y cobertura menor. La recepción queda en el nivel más capaz |
 
 Proyectos recibidos hasta ahora: tres de trece. Todos los casos ocurrieron en sesiones nuevas de Claude Code abiertas sobre la carpeta del proyecto, con el responsable humano escribiendo el comando.
+
+## C-70 · Kit Universal · cumplimiento operativo y estructura de salida en Codex
+
+2026-11-13. Felipe observó, después del cierre, que Codex no estaba respetando la información y estructura exigidas por los comandos. Declaró que Claude sí las cumple; esa comparación es una declaración de Felipe, no una prueba comparativa nueva realizada en esta sesión.
+
+Hechos de esta sesión: los skills completos llegaron al contexto. La lectura del fuente y de la copia instalada confirmó que se conservaban las obligaciones de numerar las propuestas, no omitir acciones pendientes e informar qué quedó escrito y con qué empezar. La salida de retoma agrupó pendientes sin permitir comprobar su cobertura individual y, al reconocer que la certificación automática provenía de Claude, no declaró la lectura manual documento por documento. En el cierre, la carpeta principal devolvió `CIERRE: INCOMPLETO` porque su memoria conservaba la fecha anterior y su bitácora no contenía la sesión actual; la copia de trabajo de continuidad sí tenía cierre completo. La respuesta final dijo «Terminó el cierre con pendientes conocidos», sin encabezar con el resultado incompleto ni explicar esas dos causas concretas, y dio principalmente instrucciones para abrir otro chat.
+
+La investigación acotada confirmó que la adaptación vigente del instalador hace sustituciones de texto y que las obligaciones señaladas no desaparecieron de los skills instalados. Las pruebas previas en verde acreditan herramientas y generación de comandos; no acreditan que el agente ejecute y comunique íntegramente el procedimiento. Sigue sin determinarse la causa completa del incumplimiento o qué ajuste lo corrige de forma estable; no se concluye que Codex sea incapaz de seguir el kit ni que una instrucción nueva garantice obediencia.
+
+Felipe pidió registrar como prioridad alta para la próxima tanda la propuesta de requisitos de salida verificables, adaptación operativa de Codex y pruebas en sesiones nuevas. Destino: RK-186; registro de esta priorización: MK-270. Autor del análisis y registro: Codex en VS Code, gpt-6.1-sol. La evidencia y los límites anteriores se conservan sin reescribir los casos previos. La omisión del consumo en un cierre incompleto o sin datos compatibles está prevista en el skill y no se registra como defecto.
 
 ## C-69 · Kit Universal · atribución de la sesión en Codex
 
