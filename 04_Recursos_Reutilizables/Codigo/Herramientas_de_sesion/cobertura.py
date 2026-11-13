@@ -228,13 +228,15 @@ def normal(ruta: Path | str) -> str:
     return os.path.normcase(texto).replace("\\", "/").lower()
 
 
-def ubicar_registro(raiz: Path, registros: Path = REGISTROS) -> Path | None:
-    """El registro más reciente de Claude Code para esta carpeta."""
+def ubicar_registro(raiz: Path, registros: Path = REGISTROS, sesion_id: str | None = None) -> Path | None:
+    """Registro de una sesión identificada; una carpeta y su fecha no identifican la sesión actual."""
+    if not sesion_id or Path(sesion_id).name != sesion_id or sesion_id in (".", ".."):
+        return None
     clave = re.sub(r"[^A-Za-z0-9]", "-", str(raiz)).lower()
     if not registros.is_dir():
         return None
     archivos = [a for d in registros.iterdir() if d.is_dir() and d.name.lower() == clave for a in d.glob("*.jsonl")]
-    return max(archivos, key=lambda a: a.stat().st_mtime) if archivos else None
+    return next((a for a in archivos if a.stem == sesion_id), None)
 
 
 def eventos_de(archivo: Path) -> list[dict]:
@@ -476,7 +478,7 @@ def evaluar(raiz: Path, comando: str, registro: Path | None, kit: Path = KIT) ->
     lista = requisitos(raiz, comando, kit)
     if registro is None or not registro.is_file():
         return (["COBERTURA: SIN_REGISTRO",
-                 "nota: no hay registro de Claude Code para esta carpeta; declara a mano qué leíste entero, qué en parte y qué no.",
+                 "nota: no hay registro identificado de esta sesión compatible con la comprobación; declara a mano qué leíste entero, qué en parte y qué no. No se seleccionan registros antiguos por carpeta o fecha.",
                  "Lo que hay que leer:"] + [f"- {describir(r)}" for r in lista]), 3
     leido = lecturas(desde_el_comando(eventos_de(registro), comando), lista)
     hechos, faltas, consultas, avisos = [], [], [], []

@@ -4,6 +4,8 @@ from __future__ import annotations
 import argparse
 from datetime import datetime, timezone
 import json
+import hashlib
+import os
 from pathlib import Path
 
 
@@ -13,7 +15,11 @@ def leer(registro: Path, sesion: str, proyecto: Path, ahora=None) -> dict:
     ultimo = None
     for linea in registro.read_text(encoding="utf-8").splitlines():
         evento = json.loads(linea)
+        if not isinstance(evento, dict):
+            raise ValueError("Evento incompatible")
         payload = evento.get("payload", {})
+        if not isinstance(payload, dict):
+            raise ValueError("Contenido de evento incompatible")
         if evento.get("type") == "session_meta":
             if payload.get("id") != sesion or Path(payload.get("cwd", "")).resolve() != proyecto.resolve():
                 raise ValueError("Identidad o proyecto no coincide")
@@ -21,6 +27,8 @@ def leer(registro: Path, sesion: str, proyecto: Path, ahora=None) -> dict:
                 raise ValueError("Fork o subagente: atribución independiente pendiente")
             identificado = True
         if evento.get("type") == "event_msg" and payload.get("type") == "token_count":
+            if not identificado:
+                raise ValueError("Uso anterior a la identidad del registro")
             if payload.get("info"):
                 ultimo = evento
     if not identificado or ultimo is None:
@@ -57,14 +65,47 @@ def leer(registro: Path, sesion: str, proyecto: Path, ahora=None) -> dict:
             "limite": "Acumulado del hilo, sin sumar caché ni razonamiento; cuota compartida. No bloquea gasto."}
 
 
+def avisos_nuevos(datos: dict, carpeta: Path) -> list[dict]:
+    """Reserva atómica por hilo, límite, ventana y umbral; no almacena conversaciones."""
+    carpeta.mkdir(parents=True, exist_ok=True)
+    nuevos = []
+    for aviso in datos["avisos"]:
+        clave = json.dumps([datos["sesion"], datos["cuota_observada"].get("limit_id"),
+                            aviso["ventana"], aviso["reinicio"], aviso["umbral"]])
+        ruta = carpeta / (hashlib.sha256(clave.encode()).hexdigest() + ".json")
+        try:
+            with ruta.open("x", encoding="utf-8") as archivo:
+                json.dump({"fecha": datos["fecha"], "aviso": aviso}, archivo)
+        except FileExistsError:
+            continue
+        nuevos.append(aviso)
+    return nuevos
+
+
+def localizar(sesion: str, registros: Path) -> Path:
+    if not sesion or any(c not in "0123456789abcdef-" for c in sesion.lower()):
+        raise ValueError("Identificador de sesión ausente o inválido")
+    candidatos = list(registros.rglob("*" + sesion + ".jsonl"))
+    if len(candidatos) != 1:
+        raise ValueError("No hay un único registro para la sesión identificada")
+    return candidatos[0]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("registro", type=Path)
-    parser.add_argument("--sesion", required=True)
+    parser.add_argument("registro", type=Path, nargs="?")
+    parser.add_argument("--avisos-dir", type=Path)
+    parser.add_argument("--sesion", default=os.environ.get("CODEX_THREAD_ID") or os.environ.get("CODEX_SESSION_ID"))
     parser.add_argument("--proyecto", required=True, type=Path)
     args = parser.parse_args()
+    import sys
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     try:
-        salida = leer(args.registro, args.sesion, args.proyecto)
+        registro = args.registro or localizar(args.sesion, Path.home() / ".codex" / "sessions")
+        salida = leer(registro, args.sesion, args.proyecto)
+        if args.avisos_dir:
+            salida["avisos"] = avisos_nuevos(salida, args.avisos_dir)
     except (OSError, ValueError, KeyError, TypeError) as error:
         print(json.dumps({"estado": "SIN_DATOS", "motivo": str(error)}, ensure_ascii=False))
         return 2

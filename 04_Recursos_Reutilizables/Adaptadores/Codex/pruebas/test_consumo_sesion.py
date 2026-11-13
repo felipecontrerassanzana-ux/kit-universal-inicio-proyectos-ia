@@ -34,6 +34,14 @@ class Consumo(unittest.TestCase):
         self.assertEqual(resultado["total_hilo"]["output_tokens"], 20)
         self.assertEqual(resultado["avisos"][0]["umbral"], 90)
 
+    def test_aviso_se_reserva_una_vez_y_reinicio_habilita_otro(self):
+        datos = self.ejecutar()
+        carpeta = self.raiz / "avisos"
+        self.assertEqual(len(cs.avisos_nuevos(datos, carpeta)), 1)
+        self.assertEqual(cs.avisos_nuevos(datos, carpeta), [])
+        datos["avisos"][0]["reinicio"] += 300
+        self.assertEqual(len(cs.avisos_nuevos(datos, carpeta)), 1)
+
     def test_sesion_ajena(self):
         with self.assertRaises(ValueError):
             self.ejecutar(sesion="otra")

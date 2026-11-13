@@ -72,10 +72,8 @@ REEMPLAZOS_NEUTROS = [
      "que lee los registros de la aplicación, y di en una línea su contexto actual y la entrada procesada de la sesión y, en otra, "
      "el total del proyecto (la línea «proyecto entero»: sesiones, entrada procesada y salida, sin las horas); "
      "si no hay Python o dice `SIN_DATOS`, omítelo.", ""),
-    # Codex (app, extensión y terminal) y OpenCode abren la conversación nueva con /new; /clear es de Claude Code (y de la terminal de Codex).
-    ("`/clear`", "`/new`"),
-    # En la aplicación de escritorio de Codex, /new solo aparece dentro de una conversación local ya empezada y fuera de un proyecto de ChatGPT.
-    ("puedes hacer `/new`»", "puedes hacer `/new` (si el menú no lo muestra, el botón «New chat» o Ctrl+N)»"),
+    # La acción de conversación nueva depende del cliente; no se generaliza /new a la extensión de VS Code.
+    ("`/clear`", "la acción de conversación nueva indicada en NIVELES_DE_MODELO.md para el cliente actual"),
     ("Claude Code", "esta aplicación"),
     ("`/kit-", "`kit-"),
     ("$ARGUMENTS", "el texto que el usuario escribió junto al comando"),
@@ -142,6 +140,34 @@ def contenido_para(carpeta: Path, aplicacion: str, ruta_kit: str, version: str) 
     texto = (carpeta / "SKILL.md").read_text(encoding="utf-8")
     if aplicacion != "claude-code":
         texto = neutralizar(texto)
+    perfil = (
+        "Contexto de ejecución: identifica aplicación y cliente actuales por evidencia de esta sesión, sin deducirlos "
+        "del modelo ni de la conducción histórica. Cambiar de aplicación sobre la misma carpeta conserva memoria, "
+        "decisiones, alcance y pausa; no exige recepción por rutina. Para `sesion.py cobertura` y `sesion.py cierre`, "
+        f"pasa `--aplicacion {aplicacion}`. Solo con Claude Code y un registro identificado de esta sesión pasa "
+        "`--sesion RUTA`; nunca elijas el JSONL más reciente por carpeta. Si falta ese registro, declara la lectura "
+        "a mano y omite consumo y horas; no uses registros de otra sesión. Antes de recomendar conversación nueva "
+        "o compactación, identifica el cliente y consulta NIVELES_DE_MODELO.md; cerrar el kit no ejecuta esa acción."
+    )
+    if aplicacion != "claude-code":
+        perfil = perfil.replace("Solo con Claude Code y un registro identificado de esta sesión pasa ",
+                                "Esta aplicación aún no tiene lector compatible: no pases ")
+    if aplicacion == "codex":
+        perfil = perfil.replace("Esta aplicación aún no tiene lector compatible", "Esta aplicación aún no tiene lector de cobertura compatible")
+        perfil = perfil.replace("declara la lectura a mano y omite consumo y horas", "declara la lectura a mano; las horas no se calculan y el consumo tiene su lector propio")
+        perfil += (
+            " Antes de actuar, distingue consulta, propuesta y orden explícita: preguntar si se puede cerrar no "
+            "autoriza ejecutar cierre. En retoma contrasta todos los pendientes de memoria y prioridad alta con "
+            "la respuesta; en cierre concilia propuestas y decisiones con sus destinos y relee el estado final. "
+            "Un resultado mecánico no acredita cumplimiento integral ni aceptación. Para consultar consumo sin "
+            "cerrar usa `sesion.py consumo --aplicacion codex`; identifica el hilo con CODEX_THREAD_ID o "
+            "CODEX_SESSION_ID de esta ejecución. No elijas el último registro por fecha. Antes de una tanda "
+            "larga y al terminarla consulta esa orden y comunica sus avisos nuevos con fecha y reinicio; "
+            "no garantiza avisos durante una llamada del modelo. Conserva Sol Medium; High solo ante un fallo "
+            "verificable y Astra Light/Low para diseño complejo, conforme a las decisiones del proyecto. "
+            "No cambies el modelo por tu cuenta."
+        )
+    texto = texto.replace(MARCA, MARCA + "\n\n" + perfil, 1)
     texto = texto.replace(MARCA, MARCA + "\n" + MARCA_VERSION + version + " -->", 1)
     return texto.replace(MARCADOR_RUTA, ruta_kit)
 

@@ -173,7 +173,7 @@ class PruebasOtrasAplicaciones(unittest.TestCase):
             self.assertIn("modo reducido", contenido, nombre)
             self.assertIn("AVISO DEL KIT: el modelo en uso en esta sesión es", contenido, nombre)
         cierre = (self.destino / "kit-cierre" / "SKILL.md").read_text(encoding="utf-8")
-        self.assertIn("puedes hacer `/new` (si el menú no lo muestra, el botón «New chat» o Ctrl+N)", cierre)
+        self.assertIn("cliente actual", cierre)
         self.assertTrue((instalar.ORIGEN.parent.parent / "NIVELES_DE_MODELO.md").is_file())
 
     def test_los_comandos_de_entrada_comprueban_la_carpeta_y_no_inventan(self) -> None:
@@ -197,7 +197,7 @@ class PruebasOtrasAplicaciones(unittest.TestCase):
         self.instalar()
         contenido = (self.destino / "kit-cierre" / "SKILL.md").read_text(encoding="utf-8")
         self.assertNotIn("`/clear`", contenido)
-        self.assertIn("`/new`", contenido)
+        self.assertIn("cliente actual", contenido)
 
     def test_las_rutas_instaladas_existen(self) -> None:
         import re

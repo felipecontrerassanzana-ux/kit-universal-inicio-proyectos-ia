@@ -184,3 +184,7 @@ El 2026-11-03 se ejecutó la orden instalada en `/kit-cierre` desde bash, Window
 El 2026-11-03 se dividió, en una carpeta temporal, la historia de la memoria del propio kit tal como estaba antes de dividirla a mano (68 KB, 72 entradas): quedó en dos tramos de unos 37 y 28 KB y un índice de 4 KB, y una comprobación independiente (otro código, sin reutilizar el de la herramienta) halló las 72 entradas idénticas en los tramos. No se ha usado en un proyecto real.
 
 El 2026-11-03 se ejecutó, sobre una copia temporal de un proyecto real con Git, el flujo completo: se registró su ubicación, se movió la carpeta, `ubicacion` dijo `MOVIDA` con la carpeta anterior, se ejecutó la orden de `mover_proyecto.py` que esa salida sugiere, se registró y quedó `IGUAL`; el proyecto original no varió. Con un proyecto real sin Git la salida fue `SIN_IDENTIDAD`, como debe. `retomar` se ejecutó con la orden tal como queda en el comando instalado sobre el propio kit y sobre un proyecto real. No se ha usado en una sesión real con `/kit-retomar` y `/kit-cierre`.
+
+### Consumo e identidad por aplicación
+
+`sesion.py consumo --aplicacion codex` consulta el registro del hilo identificado por el entorno, sin ejecutar cierre. Conserva avisos por ventana en el equipo. La cobertura de Codex devuelve SIN_REGISTRO mientras no haya lector compatible: se declara manualmente. Claude requiere un registro explícito de esta sesión mediante `--sesion`; no se elige el último por fecha. Consultas denegadas de GitHub o WSL se informan sin atribuir ausencia.

@@ -71,7 +71,7 @@ class PruebasHerramientas(unittest.TestCase):
     def test_gh_con_y_sin_sesion(self) -> None:
         version = (0, b"gh version 2.102.0 (2026-09-30)\nhttps://github.com/cli/cli/releases/tag/v2.102.0\n")
         self.assertEqual(en.gh(ejecutor({"gh --version": version, "gh auth": (0, b"")}), hallar_todos), ["GH: 2.102.0, con sesión"])
-        self.assertEqual(en.gh(ejecutor({"gh --version": version, "gh auth": (1, b"")}), hallar_todos), ["GH: 2.102.0, sin sesión"])
+        self.assertEqual(en.gh(ejecutor({"gh --version": version, "gh auth": (1, b"")}), hallar_todos), ["GH: 2.102.0, sesión sin comprobar"])
         self.assertEqual(en.gh(ejecutor({"gh --version": version, "gh auth": None}), hallar_todos), ["GH: 2.102.0, sesión sin comprobar"])
         self.assertTrue(en.gh(ejecutor({}), hallar_ninguno)[0].startswith("GH: FALTA"))
 

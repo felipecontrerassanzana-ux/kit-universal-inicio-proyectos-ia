@@ -93,7 +93,10 @@ def informe(kit: Path = KIT, segundos: int = SEGUNDOS, inicio: Path | None = Non
         else:
             codigo, _, error = git(kit, "fetch", "--quiet", "--tags", "origin", segundos=segundos)
             if codigo != 0:
-                if AUTENTICACION.search(error):
+                if re.search(r"permission denied|access denied|acceso denegado|FETCH_HEAD.*denied", error, re.I):
+                    lineas += ["KIT_GITHUB: SIN_COMPROBAR",
+                               "nota: la consulta no tuvo acceso suficiente en este entorno; no acredita falta de sesión o invitación. No se pudo comprobar si el kit está al día"]
+                elif AUTENTICACION.search(error):
                     lineas += ["KIT_GITHUB: SIN_ACCESO",
                                "nota: no hay acceso al repositorio del kit; sin él no hay actualizaciones. Iniciar sesión en GitHub (instalador del kit, Mantenimiento, «Conectar con GitHub») y pedir al responsable la invitación como colaborador"]
                 else:

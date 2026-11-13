@@ -338,6 +338,7 @@ def main(argv: list[str] | None = None) -> int:
                              "anteriores a una mudanza; repetible. Por defecto, el del usuario.")
     parser.add_argument("--actual", nargs="?", const=".", metavar="CARPETA",
                         help="Solo la sesión más reciente del proyecto de esa carpeta (por defecto, la actual), en pocas líneas.")
+    parser.add_argument("--registro-actual", type=Path, help="registro explícito de la sesión actual; no seleccionar por fecha")
     args = parser.parse_args(argv)
 
     for flujo in (sys.stdout, sys.stderr):
@@ -347,6 +348,18 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 flujo.reconfigure(errors="backslashreplace")
 
+    if args.registro_actual:
+        try:
+            actual = leer_sesion(args.registro_actual)
+            carpeta = str(Path(args.actual or ".").resolve())
+            if not actual.inicio or not actual.respuestas:
+                raise ValueError("registro sin consumo")
+            lineas = informar_actual([actual], carpeta, args.larga)
+            print("\n".join(l for l in lineas if not l.startswith("proyecto entero:")))
+            return 0
+        except (OSError, ValueError) as error:
+            print(f"CONSUMO: SIN_DATOS\nnota: {error}")
+            return 0
     registros = Path(args.registros).expanduser()
     if not registros.is_dir():
         print(f"Error: no existe la carpeta de registros {registros}", file=sys.stderr)
