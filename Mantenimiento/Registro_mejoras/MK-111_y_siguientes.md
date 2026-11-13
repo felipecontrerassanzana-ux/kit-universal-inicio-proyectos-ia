@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-272 — Sol Medium predeterminado y propuestas omitidas recuperadas · 2026-11-13
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El cierre dejó propuestas solo en el chat y el responsable detectó la omisión | Persistir propuestas y pendientes antes de cerrar | La comprobación mecánica no acredita cumplimiento semántico del agente | DK-060 y configuración de Codex Medium; propuestas pendientes conservadas para RK-187 y evidencia para RK-186 | Memoria, decisiones, roadmap y borrador de próxima tanda; configuración local del usuario fuera de Git |
+
+Sol Medium aplicado por orden de Felipe; Astra, avisos y medidor pendientes. No se demuestra causalidad entre Low y el incumplimiento. No se integra código ni se publica la tanda.
+
 ## MK-271 — Modelos y consumo de Codex primero; evaluación y cierre diferido · 2026-11-13 · RK-187
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

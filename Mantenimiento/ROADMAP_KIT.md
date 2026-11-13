@@ -111,3 +111,7 @@ Las mejoras aplicadas o descartadas están en [mejoras cerradas](ROADMAP_CERRADA
 - Subir la versión solo cuando cambia una regla del núcleo.
 - Integrar en la rama principal antes de adoptar en un proyecto.
 - No agregar una regla sin un fallo observado que la justifique.
+
+## Actualización 2026-11-13: DK-060 y MK-272
+
+Sol Medium predeterminado aprobado y configurado. Continúan sin aprobar los demás cambios de RK-187. Propuestas completas, orden y aceptación en [el borrador de la próxima tanda](Borradores/PROPUESTAS_MODELOS_CONSUMO_Y_CIERRE.md). RK-186 incorpora el nuevo caso de cierre mecánicamente completo con propuestas omitidas y la petición innecesaria de permiso para corregirlas; no se atribuye causalidad al esfuerzo Low.

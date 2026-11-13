@@ -70,6 +70,10 @@ Creado el 2026-10-17, al terminar de adoptar la versión 3.0.0 en el propio mant
 
 | DK-059 | 2026-11-13 | Modelos, razonamiento y consumo antes de reparar; conservar medidor, avisos y skills transversales. Implementación diferida a la próxima tanda; modelos y umbrales sin aprobar | Prioridad del mantenimiento | Felipe: «antes de cualquier reparación debemos establecer bien el modelo pero acotado al consumo»; «lo dejamos para la siguiente tanda» |
 
+## DK-060 · Sol Medium predeterminado y recuperación de propuestas omitidas
+
+2026-11-13. Felipe ordenó dejar Sol con esfuerzo Medium como predeterminado y anotar lo omitido para la próxima tanda. Se configura gpt-6.1-sol con model_reasoning_effort medium en el equipo. Esta decisión aprueba ese predeterminado de Codex; no cambia Claude ni el núcleo universal y no demuestra que Low causara el fallo del cierre. Se registran las propuestas restantes sin aprobar ni implementar en [el borrador de la próxima tanda](Borradores/PROPUESTAS_MODELOS_CONSUMO_Y_CIERRE.md). RK-187 sigue antes de RK-186. No se autoriza por esta decisión Astra, umbrales de avisos ni la integración de la tanda de continuidad.
+
 ## DK-059 · Modelos y consumo antes de reparaciones
 
 2026-11-13. Felipe prioriza formular modelo y razonamiento según capacidad y consumo, incluyendo medidor, gancho de aviso y skills del ciclo transversal. Autorizó evaluar en solo lectura y difirió implementar a la siguiente tanda para evitar una conversación larga. RK-186 queda detrás de RK-187. No aprobó las combinaciones Sol Medium, Sol High o Astra Low, ni umbrales 80/90 %, propuestos por Codex. No se configura ni se declara equivalencia con Opus por esta decisión. Integración y publicación conservan sus condiciones vigentes.
