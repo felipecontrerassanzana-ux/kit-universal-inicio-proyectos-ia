@@ -4,6 +4,8 @@ Recurso opcional, común a Claude Code, ChatGPT Codex y OpenCode. Reúne los com
 
 Lo que solo vale para Claude Code, como el bloqueo de escritura para proyectos pausados, los accesos directos y el cálculo de horas, está en el [adaptador de Claude Code](../Claude_Code/README.md).
 
+Los skills declaran el contexto de ejecución y remiten a la acción de conversación nueva del cliente actual. Codex para VS Code usa la paleta (`chatgpt.newChat`), no una sustitución universal de `/clear` por `/new`. La lectura y el consumo solo se acreditan con un registro identificado de la sesión y compatible con su aplicación.
+
 ## Comandos
 
 | Comando | Cuándo usarlo | Qué hace |

@@ -1,0 +1,92 @@
+"""Regresiones RK-184: no acreditar una sesión con evidencia de otra."""
+import io
+import json
+import os
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import sesion  # noqa: E402
+import cobertura  # noqa: E402
+import entorno  # noqa: E402
+
+
+class Continuidad(unittest.TestCase):
+    def test_codex_no_usa_registro_de_claude_aunque_se_indique(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = Path(tmp)
+            registro = raiz / "claude.jsonl"
+            registro.write_text(json.dumps({"cwd": str(raiz)}), encoding="utf-8")
+            with patch.object(sesion.subprocess, "run") as correr:
+                self.assertIsNone(sesion.registro_actual(raiz, "codex", registro))
+                self.assertEqual(sesion.consumo_de_la_sesion(raiz, "codex", registro)[0], "CONSUMO: SIN_DATOS")
+                correr.assert_not_called()
+            with redirect_stdout(io.StringIO()) as salida:
+                codigo = sesion.main(["cobertura", "retomar", "--proyecto", tmp,
+                                      "--aplicacion", "codex", "--sesion", str(registro)])
+            self.assertEqual(codigo, 3)
+            self.assertIn("SIN_REGISTRO", salida.getvalue())
+
+    def test_dos_sesiones_en_una_carpeta_no_se_eligen_por_fecha(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = Path(tmp) / "proyecto"
+            registros = Path(tmp) / "registros"
+            clave = cobertura.re.sub(r"[^A-Za-z0-9]", "-", str(raiz)).lower()
+            carpeta = registros / clave
+            carpeta.mkdir(parents=True)
+            for nombre in ("una", "otra"):
+                (carpeta / (nombre + ".jsonl")).write_text("{}", encoding="utf-8")
+            self.assertIsNone(cobertura.ubicar_registro(raiz, registros))
+            self.assertEqual(cobertura.ubicar_registro(raiz, registros, "una"), carpeta / "una.jsonl")
+
+    def test_registro_sin_carpeta_o_de_otro_proyecto_se_rechaza(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = Path(tmp)
+            registro = raiz / "sesion.jsonl"
+            for evento in ({}, {"cwd": str(raiz / "otro")}):
+                registro.write_text(json.dumps(evento), encoding="utf-8")
+                self.assertIsNone(sesion.registro_actual(raiz, "claude-code", registro))
+
+    def test_registro_sin_acceso_no_impide_el_cierre_documental(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = Path(tmp)
+            registro = raiz / "sesion.jsonl"
+            registro.write_text("{}", encoding="utf-8")
+            with patch.object(cobertura, "eventos_de", side_effect=PermissionError("denegado")):
+                self.assertIsNone(sesion.registro_actual(raiz, "claude-code", registro))
+                self.assertEqual(sesion.consumo_de_la_sesion(raiz, "claude-code", registro)[0], "CONSUMO: SIN_DATOS")
+
+    def test_codex_actual_prevalece_sobre_declaracion_claude(self):
+        with patch.dict(os.environ, {"CODEX_THREAD_ID": "actual"}):
+            self.assertEqual(sesion.aplicacion_actual("claude-code"), "codex")
+
+    def test_fetch_denegado_no_recomienda_iniciar_sesion(self):
+        import estado_kit
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = Path(tmp)
+            (raiz / ".git").mkdir()
+            (raiz / "README.md").write_text("Versión metodológica: 3.25.1", encoding="utf-8")
+            def git(carpeta, *args, **kwargs):
+                return (128, "", "cannot open .git/FETCH_HEAD: Permission denied") if args[0] == "fetch" else (0, "origin", "")
+            with patch.object(estado_kit, "git", git):
+                informe = "\n".join(estado_kit.informe(raiz, inicio=raiz))
+            self.assertIn("KIT_GITHUB: SIN_COMPROBAR", informe)
+            self.assertNotIn("Iniciar sesión", informe)
+
+    def test_acceso_denegado_no_es_ausencia(self):
+        def correr(orden, segundos):
+            return (1, b"Access denied")
+        self.assertIn("SIN_COMPROBAR", entorno.wsl(correr, lambda _: "wsl", True)[0])
+        lineas = entorno.gh(correr, lambda _: "gh")
+        self.assertIn("sesión sin comprobar", lineas[0])
+        informe = entorno.cruzar_requisitos(["wsl", "gh-sesion"], lineas + ["WSL: SIN_COMPROBAR"])
+        self.assertTrue(informe[0].startswith("REQUISITOS: SIN_COMPROBAR"))
+        self.assertFalse(any(l.startswith("falta:") for l in informe))
+
+
+if __name__ == "__main__":
+    unittest.main()

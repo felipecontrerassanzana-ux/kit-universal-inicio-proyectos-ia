@@ -9,6 +9,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -40,7 +41,7 @@ class Base(unittest.TestCase):
             destino.parent.mkdir(parents=True, exist_ok=True)
             destino.write_text(texto, encoding="utf-8")
         self.registro = Path(self._tmp.name) / "sesion.jsonl"
-        self.eventos: list[dict] = []
+        self.eventos: list[dict] = [{"cwd": str(self.raiz)}]
         self.n = 0
 
     def tearDown(self) -> None:
@@ -351,8 +352,8 @@ class Evaluacion(Base):
         self.usuario("<command-name>/kit-retomar</command-name>")
         self.registro.write_text("\n".join(json.dumps(e) for e in self.eventos), encoding="utf-8")
         salida = io.StringIO()
-        with redirect_stdout(salida), redirect_stderr(io.StringIO()):
-            codigo = sesion.main(["cobertura", "retomar", "--proyecto", str(self.raiz), "--sesion", str(self.registro)])
+        with patch.object(sesion, "aplicacion_actual", return_value="claude-code"), redirect_stdout(salida), redirect_stderr(io.StringIO()):
+            codigo = sesion.main(["cobertura", "retomar", "--proyecto", str(self.raiz), "--sesion", str(self.registro), "--aplicacion", "claude-code"])
         self.assertEqual(codigo, 1)
         self.assertIn("COBERTURA: INCOMPLETA", salida.getvalue())
 
@@ -365,7 +366,8 @@ class Ubicacion(unittest.TestCase):
             carpeta = registros / ("".join(c if c.isalnum() else "-" for c in str(raiz)).upper())
             carpeta.mkdir(parents=True)
             (carpeta / "a.jsonl").write_text("{}", encoding="utf-8")
-            self.assertEqual(cb.ubicar_registro(raiz, registros), carpeta / "a.jsonl")
+            self.assertIsNone(cb.ubicar_registro(raiz, registros))
+            self.assertEqual(cb.ubicar_registro(raiz, registros, "a"), carpeta / "a.jsonl")
             self.assertIsNone(cb.ubicar_registro(Path(tmp) / "Otro", registros))
 
 

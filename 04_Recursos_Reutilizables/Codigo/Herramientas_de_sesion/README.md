@@ -4,6 +4,8 @@ Recurso opcional. Hace en código lo mecánico del cierre de una sesión y del m
 
 Requiere Python 3.9 o posterior, sin dependencias externas. Funciona en Windows, macOS y Linux.
 
+La cobertura y el consumo no seleccionan registros por fecha. Usa `--aplicacion claude-code --sesion RUTA` solo si la sesión actual identificó ese registro y su carpeta coincide; sin identificación, o con `--aplicacion codex` u `opencode`, la cobertura devuelve `SIN_REGISTRO` y el consumo `SIN_DATOS`. Esto exige declarar la lectura a mano, no impide cerrar el trabajo documental. La identidad declarada por el adaptador es evidencia de entrada, no una certificación independiente; un archivo arbitrario no acredita pertenecer a la sesión. Las consultas de WSL o GitHub que fallan quedan sin comprobar y no se presentan como una ausencia.
+
 ## `bitacora`
 
 Agrega una línea a `BITACORA_SESIONES.md` con la fecha y la hora de cierre. **Las toma del reloj del equipo y no admite otras**: en una sesión real la IA escribió una hora inventada, y esta orden existe para que eso no pase.

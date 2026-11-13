@@ -15,6 +15,11 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
+- 2026-11-13 · Primera tanda de continuidad y conduccion neutral
+- 2026-11-13 · Conducción neutral y primera tanda de continuidad entre aplicaciones
+- Corrección 2026-11-13: se indicó /new; en VS Code corresponde chatgpt.newChat; comprobado en manifiestos y fuente oficial
+- 2026-11-13 · Cierre documental del plan; Git y alcance de implementación pendientes
+- 2026-11-13 · Plan RK-184; corte previo conservado, actualización de evidencia y conducción pendiente
 - 2026-11-12 · Transcripción de audio (RK-183): herramienta y motor con faster-whisper probados, en rama sin integrar
 - 2026-11-12 · Sesión bn: casos C-66 y C-67, RK-177 cerrada, RK-181 y RK-182 abiertas
 - 2026-11-12 · Caso C-67 y RK-182 (sesión bn)

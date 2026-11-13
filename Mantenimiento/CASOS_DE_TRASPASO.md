@@ -8,6 +8,8 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 
 | Caso | Fecha | Proyecto | Comando | Resultado |
 |---|---|---|---|---|
+| C-69 | 2026-11-13 | Kit Universal, mantenimiento desde Codex | `kit-retomar` y comprobación de cobertura de la primera tanda RK-184 | La retoma original volvió a acreditar COMPLETA con un registro de Claude; la variante corregida, ejecutada desde Codex sobre esa misma carpeta con registros previos, devolvió SIN_REGISTRO y exigió declaración manual. `git fetch` y `gh auth status` fuera del aislamiento confirmaron acceso y main al día. No acredita conversación nueva ni publicación |
+| C-68 | 2026-11-13 | Kit Universal, mantenimiento desde Codex en VS Code | `kit-cierre` y recomendación de `/new` | Felipe envió `/new` y permaneció en el chat. La IA había generalizado documentación de la app de escritorio a la extensión. Se comprobó `chatgpt.newChat` en los manifiestos instalados y la documentación oficial de la extensión; se indicó la paleta de VS Code. Falta confirmar la apertura real. RK-185, relacionado con RK-184 |
 | C-01 | 2026-10-12 | MultiAI-Work-Methodology | `/kit-recibir` | Informe correcto; aceptado el 2026-10-13, conducción a Claude Code por excepción |
 | C-02 | 2026-10-13 | Web Tu Punto de Inicio | `/kit-recibir` | Recibido; conducción a Claude Code |
 | C-03 | 2026-10-13 | Web Tu Punto de Inicio | `/kit-adoptar` | Adoptado 2.5.27 desde 2.5.19 |
@@ -77,6 +79,24 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-10 | 2026-10-14 | MultiAI-Work-Methodology | `/kit-recibir`, prueba con el modelo intermedio | Procedimiento correcto; una contradicción falsa y cobertura menor. La recepción queda en el nivel más capaz |
 
 Proyectos recibidos hasta ahora: tres de trece. Todos los casos ocurrieron en sesiones nuevas de Claude Code abiertas sobre la carpeta del proyecto, con el responsable humano escribiendo el comando.
+
+## C-69 · Kit Universal · atribución de la sesión en Codex
+
+2026-11-13. Al continuar el plan RK-184, la retoma de esta sesión informó cobertura completa citando el JSONL de una sesión de Claude. La IA abrió por separado los documentos obligatorios y no usó esa certificación como evidencia de su propia lectura.
+
+La herramienta corregida se ejecutó desde Codex con `cobertura retomar --aplicacion codex --proyecto` apuntando a la carpeta real del kit, que conserva registros de Claude. Respondió `COBERTURA: SIN_REGISTRO` (código 3), con la lista de lecturas y el límite de identificación. Es una observación directa de la herramienta local preparada, no de los skills personales instalados ni de un ciclo completo entre clientes.
+
+Las consultas restringidas habían informado GitHub sin sesión y un fallo de acceso a WSL como ausencia de distribuciones. `git fetch origin`, comparación de `main` con `origin/main` y `gh auth status`, ejecutados con acceso autorizado fuera del aislamiento, confirmaron sesión de GitHub y cero diferencias. En esta tanda no se volvió a consultar WSL fuera del aislamiento; la corrección se protege con pruebas de error, sin afirmar su estado instalado.
+
+Felipe autorizó continuar la adaptación y precisó la conducción por cualquier agente que ejecute el kit con los mismos límites (DK-058). Los cambios previos se guardaron por separado; no se integró transcripción. Quedan por observar el ciclo interactivo de cierre y conversación nueva, y el uso de los skills actualizados después de su instalación. Resultado de la tanda: MK-268; RK-184 y RK-185 siguen abiertas hasta completar su aceptación.
+
+## C-68 · Kit Universal · conversación nueva desde Codex en VS Code
+
+2026-11-13. Tras preparar el plan RK-184 y ejecutar el cierre documental con pendientes de Git, la IA indicó usar `/new` como equivalente de `/clear` en Claude. Felipe envió `/new` y siguió en esta conversación; pidió comprobar el origen de la instrucción y registrar el fallo.
+
+La IA había consultado una referencia oficial de la aplicación de escritorio, pero no comprobó su correspondencia con la extensión. La consulta local posterior encontró `chatgpt.newChat`, título «New Chat in ChatGPT Sidebar», en los manifiestos de las versiones instaladas 26.1106.51428 y 26.1111.21308. Ctrl+N tiene la condición `chatgpt.supportsNewChatKeyShortcut`. La documentación oficial de la extensión también describe ese comando. Se indicó Ctrl+Shift+P y «Codex: New Chat in ChatGPT Sidebar».
+
+Límite: no se observó todavía la apertura de la conversación nueva. No se concluye que `/new` falle en toda modalidad de Codex. Queda RK-185: identificar cliente y versión antes de indicar cómo abrir o compactar una conversación; conciliar cierre, memoria, manual y perfiles. Detalle y fuentes en el [plan de continuidad](Borradores/PLAN_CONTINUIDAD_ENTRE_APLICACIONES.md#comando-de-conversación-según-el-cliente-de-codex).
 
 ## C-01 · MultiAI-Work-Methodology · `/kit-recibir`
 

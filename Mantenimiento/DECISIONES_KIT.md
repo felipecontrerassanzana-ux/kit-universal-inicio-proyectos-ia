@@ -66,6 +66,12 @@ Creado el 2026-10-17, al terminar de adoptar la versión 3.0.0 en el propio mant
 | DK-034 | 2026-10-27 | `/kit-cierre` se declara funcional y observado: el mantenimiento del kit cierra cada sesión con él y la siguiente retoma desde los archivos con `/kit-retomar`, muchas veces y sin pérdida de continuidad (bitácora de sesiones). Se declara así en el README y en la guía de los comandos | Estado de los comandos | Esta conversación: «si es un cierre y luego retoma es porque ya se ha realizado muchas veces y funciona como se debe así que lo declaro funcional y tiene que quedar declarado» |
 | DK-033 | 2026-10-27 | RK-50 se cierra: avisar a la otra persona de las atribuciones no es una determinación del mantenimiento. Lo que queda de RK-49, la copia generada para compartir, no es determinante ni lo conduce el mantenimiento: Felipe decide cuándo y cómo. Ninguna de las dos va en la cola de pendientes | Atribuciones y distribución | Esta conversación: «cierra rk 50 no es una determinación informar eso; rk49 no es determinante, no es algo que tenga que ver contigo, eso lo decido yo cuándo y cómo» |
 
+| DK-058 | 2026-11-13 | Conducción por cualquier agente que ejecute el kit, con los mismos límites; ver apartado propio | Mantenimiento | Felipe, al continuar RK-184: «Cualquier agente que ejecute el kit, con los mismos límites» |
+
+## DK-058 · Conducción independiente de la aplicación
+
+2026-11-13. Felipe autorizó «Cualquier agente que ejecute el kit, con los mismos límites», al continuar el plan RK-184. Desde esta decisión, la delegación de DK-015 corresponde al agente que ejecute el mantenimiento del kit, sea Claude Code, Codex u otra aplicación. Conserva el alcance delegado y todos los reservados, las condiciones de publicación y cuota y las excepciones ya acotadas; no concede acceso técnico ni nuevos permisos sobre proyectos usuarios. La aplicación efectiva se comprueba en cada sesión y no se deduce de quién condujo la anterior. Esta precisión no reescribe el texto histórico de DK-015.
+
 ## DK-015 · Delegación del mantenimiento
 
 Vigente hasta nuevo aviso. Sustituye, como forma de registro, a la autorización del 2026-10-12 que la memoria resumía como «cambios necesarios en el kit e integrarlos en la rama principal»; no cambia su alcance.

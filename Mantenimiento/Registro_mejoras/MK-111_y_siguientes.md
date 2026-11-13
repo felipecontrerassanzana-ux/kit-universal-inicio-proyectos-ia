@@ -2,6 +2,30 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-268 — Primera tanda de continuidad entre aplicaciones y conducción neutral · 2026-11-13 · RK-184
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Codex acreditaba lectura y consumo con registros de Claude; consultas restringidas se presentaban como ausencias; /new se generalizaba entre clientes. | Continuidad desde archivos, permisos por alcance y evidencia de esta sesión; DK-058 precisa la conducción neutral sin ampliar los reservados. | Selección del último JSONL por carpeta, cierre ligado a --actual de Claude y sustitución global de /clear. | Cobertura y consumo solo con registro explícito y compatible; fallback manual y SIN_DATOS. Consultas fallidas sin ausencia falsa. Contexto en skills, conversación nueva por cliente y conciliación de núcleo, plantilla, manual y versiones. | Componentes 04/05/06; plantilla 11; adaptadores y comandos; Herramientas_de_sesion; README, manual, arquitectura y registros. |
+
+Primera tanda local, sin publicación ni instalación personal. Regresiones nuevas de identidad y acceso; consumo de un registro explícito; generación temporal de skills y comprobador. El flujo local y sus resultados finales se anotan al cerrar. C-69 observa SIN_REGISTRO desde Codex sobre la carpeta real con registros previos de Claude. Revisión editorial de las secciones afectadas y control automático de redacción: candidatos generales de longitud y repetición, sin reescritura de las partes ajenas. Falta comprensión por una persona ajena y recorridos interactivos de cierre, conversación nueva, pausa y recuperación por cliente. Los registros explícitos son una declaración del adaptador, no una certificación independiente de identidad. No se incorporó el avance previo de transcripción a esta unidad.
+
+## MK-267 — Registro del comando de nueva conversación según cliente de Codex · 2026-11-13 · RK-185
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La IA indicó /new con documentación de escritorio sin comprobar su aplicación a VS Code; Felipe lo envió y permaneció en el chat. | Perfiles por aplicación y capacidades comprobadas; plan RK-184. | Distinguir también el cliente: extensión, escritorio y terminal. | Caso C-68 y ampliación del plan; documentación de comandos y skills queda pendiente, sin modificar copias instaladas. | Mantenimiento/CASOS_DE_TRASPASO.md; Mantenimiento/Borradores/PLAN_CONTINUIDAD_ENTRE_APLICACIONES.md; registros asociados. |
+
+Felipe pidió registrar el fallo para la documentación y la detección de Codex. Comprobación local y oficial: chatgpt.newChat en la extensión, accesible por la paleta; Ctrl+N condicionado al foco/contexto. Falta observar apertura real. Se corrige la indicación vigente de la memoria sin reescribir su historia.
+
+## MK-266 — Plan de continuidad operativa entre aplicaciones · 2026-11-13 · RK-184
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La retoma en Codex puede atribuir cobertura y consumo a registros de Claude; hay instrucciones y permisos nominales que dificultan la continuidad en una misma carpeta. | Núcleo común, memoria única y adaptadores por aplicación; RK-32, RK-42, RK-88 y RK-130. | Los skills se generan para Codex, pero algunas herramientas mantienen supuestos de Claude. Cambiar de aplicación no debe exigir un traspaso documental completo por rutina. | Plan abierto con seis etapas, alcance, dependencias, criterios de aceptación y decisiones pendientes. Se documenta; no se implementa ni se amplían permisos. | Mantenimiento/Borradores/PLAN_CONTINUIDAD_ENTRE_APLICACIONES.md; registros de mantenimiento asociados. |
+
+Pedido de Felipe: armar el plan de acción para la adaptación. El plan reúne evidencia de esta auditoría, incluido el falso positivo de cobertura, la atribución de consumo, los falsos negativos de entorno y las contradicciones de instrucciones. La comparación directa dio once skills instalados iguales a su generación para Codex; falta kit-transcribir. La corrida completa anterior sobre una copia pasó 39 de 39 ejecuciones en 499,9 s y el comprobador dio cero problemas en 133 documentos. No equivale a probar todos los recorridos interactivos. Implementación y alcance de conducción pendientes de aprobación. Documento: [plan abierto](../Borradores/PLAN_CONTINUIDAD_ENTRE_APLICACIONES.md).
+
 ## MK-265 — Caso C-67 (`/kit-iniciar` de la 3.25.1 en Babu, primer uso real) y RK-182, la bandeja de aportes y Git · 2026-11-12 · RK-182
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

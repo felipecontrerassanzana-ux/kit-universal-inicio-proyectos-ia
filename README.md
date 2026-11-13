@@ -12,6 +12,8 @@ Para que eso funcione, el kit reúne los métodos y las plantillas que indican q
 
 [Cómo funciona](#cómo-funciona) · [Qué cambia](#qué-cambia-en-tu-forma-de-trabajar) · [Para quién es](#para-quién-es-y-qué-necesitas) · [Cómo empezar](#cómo-empezar) · [Los comandos](#los-comandos) · [Cómo se opera](#cómo-se-opera) · [Qué incluye](#qué-incluye) · [Estado y límites](#estado-y-límites) · [Manual de usuario](MANUAL_USUARIO.md) · [Arquitectura](Documentos/ARQUITECTURA_DEL_KIT.md)
 
+El cambio de aplicación sobre la misma carpeta continúa con `kit-retomar`, desde las mismas fuentes y permisos. La cobertura automática y el consumo requieren un registro identificado de la sesión compatible con el adaptador; en Codex y OpenCode se declara la lectura manualmente y no se atribuye consumo de Claude.
+
 ## Cómo funciona
 
 Todo gira en torno a esa carpeta. Un proyecto entra al kit una sola vez, por el camino que corresponde a su origen, y desde ese momento cada sesión de trabajo repite el mismo ciclo: retomar lo que dice la carpeta, trabajar y dejarla al día al cerrar.

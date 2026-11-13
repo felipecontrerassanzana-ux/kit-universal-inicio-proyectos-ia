@@ -100,7 +100,7 @@ Si todavía solo quieres explorar una idea, dilo:
 
 ### Recibir un proyecto que viene de otra aplicación
 
-Cuando un proyecto ya existe y lo conducía otra IA, se recibe en su lugar, sin copiarlo. Tiene tres pasos, en este orden:
+Si solo cambias de aplicación sobre la misma carpeta de un proyecto que ya sigue el kit, usa `kit-retomar`: conserva la memoria, las decisiones, el alcance autorizado y la pausa. No hace falta recibirlo de nuevo. Una recepción corresponde cuando hay que comprender y evaluar un proyecto todavía no recibido, o cuando el encargo pide revisar su conducción. Tiene tres pasos, en este orden:
 
 1. **Recibir:** la IA inventaría la carpeta, lee las reglas, la memoria y las decisiones que encuentre, y te informa en qué estado está. No cambia nada.
 2. **Adoptar:** te propone, en una tabla, qué le falta al proyecto para seguir el kit y cómo agregarlo sin reorganizarlo. Las reglas propias del proyecto se conservan.
@@ -175,7 +175,7 @@ Los comandos siguen cada paso sin que tengas que recordarlo. Los pedidos con tus
 
 Investigar y guardar son dos acciones distintas; si quieres ambas, pídelas juntas. Publicar o implementar se autoriza aparte.
 
-Si en un mismo mensaje pides algo y preguntas qué opina la IA, ella responde la pregunta, te muestra lo que haría y espera tu visto bueno. Si quieres que lo haga sin más, pídelo sin preguntar.
+Si en un mensaje das una orden explícita y además preguntas una opinión, la IA hace lo ordenado dentro de su alcance y responde la pregunta. Si preguntas si conviene hacerlo, responde primero y espera tu decisión.
 
 ### Explica el encargo
 
@@ -304,7 +304,7 @@ El modelo se elige en la aplicación y no queda en los archivos; en Claude Code 
 
 `/clear` (o `/new`) y una ventana nueva cuestan lo mismo al empezar. Para retomar no uses `/resume`: vuelve a cargar la conversación vieja y con ella su costo, y la continuidad ya la da `/kit-retomar` desde los archivos. `/compact` es distinto: resume la conversación y sigue en ella, útil cuando el mismo tema continúa.
 
-En las otras aplicaciones el ciclo es el mismo; cambia el comando que abre una conversación nueva: `/new` en ChatGPT Codex (en su aplicación de escritorio, `Ctrl+N` también; el chat anterior queda en la lista de conversaciones y se puede volver a abrir) y en OpenCode. La lista por aplicación está en [NIVELES_DE_MODELO.md](04_Recursos_Reutilizables/Adaptadores/NIVELES_DE_MODELO.md).
+En las otras aplicaciones el ciclo es el mismo; cambia la acción que abre una conversación nueva según el cliente: en Codex para VS Code, Ctrl+Shift+P → «Codex: New Chat in ChatGPT Sidebar»; en la terminal de Codex, `/new`; en el escritorio, «New chat»; en OpenCode, `/new`. Compactar resume el chat actual y borrar elimina historial: son acciones distintas del cierre del kit. La lista por aplicación está en [NIVELES_DE_MODELO.md](04_Recursos_Reutilizables/Adaptadores/NIVELES_DE_MODELO.md).
 
 ## Glosario
 

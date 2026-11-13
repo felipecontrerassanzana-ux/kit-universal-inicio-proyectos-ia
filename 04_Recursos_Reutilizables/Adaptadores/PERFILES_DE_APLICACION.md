@@ -4,6 +4,12 @@ v0.6 · 2026-10-13 · referencia kit 3.25.1. Desde esta versión el archivo vive
 
 «Trabajo sobre el equipo» significa, para este módulo, acceso autorizado a carpetas, lectura/escritura de archivos y ejecución de comandos. No significa necesariamente ejecución de código directamente en Windows: el agente puede usar WSL, contenedor o entorno remoto con acceso mediado a archivos. Un chat o aplicación de escritorio por sí solos no acreditan esos tres requisitos.
 
+## Contexto efectivo de ejecución
+
+Aplicación, cliente, modelo, sesión y permisos son datos distintos. Usar evidencia de esta ejecución o la declaración explícita del adaptador, nunca la última conducción de la memoria ni la mera existencia de registros. `sesion.py cobertura` y `sesion.py cierre --consumo` admiten `--aplicacion`; solo Claude Code dispone de lector de registros y requiere `--sesion RUTA` identificada por la sesión actual, con carpeta coincidente. No se selecciona el JSONL más reciente. Codex, OpenCode y aplicación desconocida declaran lectura manual y consumo no disponible hasta disponer de soporte verificado. La pausa escrita conserva su autoridad aunque la aplicación no tenga un bloqueo técnico equivalente.
+
+En Codex para VS Code, abrir conversación con la paleta y `chatgpt.newChat`; en terminal, `/new`. Cerrar documentalmente, abrir conversación, compactar y borrar historial son acciones diferentes. Consulta oficial 2026-11-13: [comandos IDE](https://learn.chatgpt.com/docs/ide/commands) y [terminal](https://learn.chatgpt.com/docs/developer-commands). Falta observar los recorridos interactivos en cada cliente; estos perfiles no los acreditan.
+
 ## Método y registro de fuentes
 
 Se consultaron páginas oficiales por producto: instrucciones/carga, acceso/herramientas, permisos y entorno. Método: navegación y extracción textual, localizadores de sección; sin inspección de interfaces instaladas, pruebas funcionales o cargas de proyectos. La fecha de consulta no es fecha de publicación; páginas actualizadas pueden describir despliegues distintos de una instalación concreta. Documentado → inferencia de adaptación → comprobación pendiente se distinguen en cada perfil. No copiar ejemplos de configuración entre versiones ni usar una recomendación web como autorización.

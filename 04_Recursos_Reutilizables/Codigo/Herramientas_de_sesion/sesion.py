@@ -188,12 +188,34 @@ def preparar_cierre(raiz: Path, marcas: Path, ahora: datetime, sin_cambios: bool
     return lineas
 
 
-def consumo_de_la_sesion(raiz: Path) -> list[str]:
-    """Las líneas de `consumo_por_proyecto.py --actual`; si no se pueden obtener, lo dice sin hacer fallar el cierre."""
+def aplicacion_actual(explicita: str | None = None) -> str:
+    """La declaración del adaptador y señales de esta ejecución; nunca registros antiguos ni el modelo."""
+    if os.environ.get("CODEX_THREAD_ID") or os.environ.get("CODEX_SESSION_ID"):
+        return "codex"  # Una señal actual de Codex impide seleccionar registros de Claude.
+    return explicita or ("claude-code" if os.environ.get("CLAUDECODE") == "1" else "desconocida")
+
+
+def registro_actual(raiz: Path, aplicacion: str, registro: Path | None) -> Path | None:
+    """Solo el registro declarado por la sesión Claude actual y perteneciente a esta carpeta."""
+    if aplicacion != "claude-code" or registro is None or not registro.is_file():
+        return None
+    try:
+        eventos = cobertura.eventos_de(registro)
+    except OSError:
+        return None
+    carpetas = {cobertura.normal(e["cwd"]) for e in eventos if isinstance(e.get("cwd"), str)}
+    return registro.resolve() if carpetas == {cobertura.normal(raiz)} else None
+
+
+def consumo_de_la_sesion(raiz: Path, aplicacion: str = "desconocida", registro: Path | None = None) -> list[str]:
+    """Consumo del registro actual explícito y compatible; sin identificación no se mide."""
+    registro = registro_actual(raiz, aplicacion, registro)
+    if registro is None:
+        return ["CONSUMO: SIN_DATOS", "nota: no hay un registro identificado de esta sesión; no se usa el más reciente de otra sesión o aplicación"]
     if not CONSUMO.is_file():
         return ["CONSUMO: SIN_DATOS", f"nota: no está {CONSUMO.name} junto a esta herramienta"]
     try:
-        salida = subprocess.run([sys.executable, "-I", str(CONSUMO), "--actual", str(raiz)], capture_output=True, timeout=60)
+        salida = subprocess.run([sys.executable, "-I", str(CONSUMO), "--registro-actual", str(registro), "--actual", str(raiz)], capture_output=True, timeout=60)
     except (OSError, subprocess.TimeoutExpired) as error:
         return ["CONSUMO: SIN_DATOS", f"nota: no se pudo medir ({error})"]
     texto = salida.stdout.decode("utf-8", errors="replace").strip()
@@ -250,8 +272,12 @@ def main(argumentos: list[str] | None = None) -> int:
     c = sub.add_parser("cobertura", help="dice si la sesión leyó lo que el comando exige leer")
     c.add_argument("comando", choices=cobertura.COMANDOS, help="comando del kit cuya lectura se comprueba")
     c.add_argument("--proyecto", type=Path, default=Path.cwd(), help="carpeta del proyecto")
-    c.add_argument("--sesion", type=Path, help="registro de la sesión (por defecto, el más reciente de esta carpeta)")
+    c.add_argument("--sesion", type=Path, help="registro de la sesión Claude actual, identificado por el adaptador; nunca se elige el más reciente")
     c.add_argument("--kit", type=Path, default=cobertura.KIT, help="carpeta del kit")
+    for parser in (c, sub.choices["cierre"]):
+        parser.add_argument("--aplicacion", choices=("claude-code", "codex", "opencode", "desconocida"),
+                            help="aplicación de esta ejecución; no se deduce de los registros ni del modelo")
+    sub.choices["cierre"].add_argument("--sesion", type=Path, help="registro de la sesión Claude actual, identificado por el adaptador")
     args = analizador.parse_args(argumentos)
     raiz = args.proyecto.resolve()
     if args.orden == "carpeta":
@@ -264,7 +290,7 @@ def main(argumentos: list[str] | None = None) -> int:
             if not raiz.is_dir():
                 raise ErrorDeUso(f"{raiz} no es una carpeta")
             raiz, _ = estado_proyecto.raiz_del_proyecto(raiz)
-            registro = args.sesion.resolve() if args.sesion else cobertura.ubicar_registro(raiz)
+            registro = registro_actual(raiz, aplicacion_actual(args.aplicacion), args.sesion)
             lineas, codigo = cobertura.evaluar(raiz, args.comando, registro, args.kit.resolve())
         except (ErrorDeUso, cobertura.ErrorDeUso, OSError, ValueError) as error:
             print(f"Error: {error}", file=sys.stderr)
@@ -330,7 +356,7 @@ def main(argumentos: list[str] | None = None) -> int:
                         raiz_marca, args.marcas, datetime.now(), [l[len("falta: "):] for l in lineas if l.startswith("falta: ")]):
                     lineas.append("La marca queda con estos pendientes: la próxima retoma dirá CIERRE_PENDIENTE, no interrumpido.")
                 if completo and args.consumo:
-                    lineas += consumo_de_la_sesion(raiz)
+                    lineas += consumo_de_la_sesion(raiz, aplicacion_actual(args.aplicacion), args.sesion)
         except (ErrorDeUso, estado_proyecto.ErrorDeUso) as error:
             print(f"Error: {error}", file=sys.stderr)
             return 2
