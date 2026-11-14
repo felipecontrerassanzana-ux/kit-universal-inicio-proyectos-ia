@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-294 — Verifica el cierre adicional del ensayo y limita las repeticiones · 2026-11-14 · RK-186
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Felipe pidió verificar el cierre del tercer chat y cuestionó encadenar más ensayos | Cierre sin cambios materiales conserva memoria y anota bitácora; verificar alcance y artefactos, no solo salida mecánica | Faltaba revisar el cierre adicional y separar uso operativo de aceptación pendiente del ciclo | Cierre adicional correcto, solo bitácora y commit local; doce pendientes y propuestas intactos; siguiente tarea de Felipe sin pruebas por rutina | C-72, memoria, roadmap y registros; observación de cierre en manifiesto externo 03 |
+
+VS Code Sol Medium; orden explícita, skill y niveles leídos; bloqueos de Git resueltos con permiso e identidad ficticia solo por comando. Quince archivos base intactos, un archivo nuevo y commit local, sin remoto ni etiquetas. No sustituye casos 02/04 congelados ni acepta el ciclo; antes de publicar 3.26.0 revisar expresamente su aceptación pendiente. Solo comprobación documental, sin código ni suites.
+
 ## MK-293 — Valida el caso 01 en tercera ejecución y prepara el caso 02 · 2026-11-14 · RK-186
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
