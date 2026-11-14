@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-295 — Concilia resultados del banco con el registro y sus entradas · 2026-11-14 · RK-186
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Resultados detallados guardados pero set y resumen seguían con estado inicial | Coherencia entre memoria, índices, casos, banco y resultados; evidencia no equivale a aceptación general | Registro correcto en detalle con entradas desactualizadas, detectado por Felipe | Set y entradas conciliados: caso 01 cumple en tercera ejecución, cierre adicional correcto, ocho escenarios sin ejecutar fuera del trabajo actual; criterios intactos | aceptacion_transversal.json y README del banco; resumen y detalle C-72; memoria, roadmap y registros; estado de manifiesto externo general |
+
+No cambia mensajes, criterios ni limites congelados. Comparación estructural de campos previos y comprobación documental; sin suites ni nuevos ensayos. Mantiene las tres ejecuciones, cierre adicional y fuentes; no acredita aceptación del ciclo ni modifica condiciones de publicación. Error de conciliación del mantenimiento reconocido y corregido en fuentes existentes, sin otro sistema de registro.
+
 ## MK-294 — Verifica el cierre adicional del ensayo y limita las repeticiones · 2026-11-14 · RK-186
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
