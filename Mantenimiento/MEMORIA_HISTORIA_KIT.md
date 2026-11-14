@@ -15,6 +15,7 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
+- 2026-11-14 · Primera copia de aceptación fuera de Temp; acceso del cliente pendiente
 - 2026-11-14 · Corrección de autorización general (DK-074, MK-287)
 - 2026-11-14 · Cierre: aceptación sin ejecutar, acceso y aviso de longitud pendientes
 - 2026-11-14 · Aceptación preparada para Codex en VS Code y efectos comunes en Claude (DK-072, MK-285)
