@@ -15,6 +15,7 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
+- 2026-11-14 · Aceptación preparada para Codex en VS Code y efectos comunes en Claude (DK-072, MK-285)
 - 2026-11-14 · Propuesta 3.26.0 y límites de acciones (DK-071, MK-284)
 - 2026-11-14 · Selección proporcional implementada (DK-070, MK-283, RK-165)
 - 2026-11-14 · Pruebas locales y uso de GitHub separados (DK-069, C-73, MK-282)

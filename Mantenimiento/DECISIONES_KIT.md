@@ -8,6 +8,7 @@ Creado el 2026-10-17, al terminar de adoptar la versión 3.0.0 en el propio mant
 
 | ID | Fecha | Decisión | Alcance | Fuente |
 |---|---|---|---|---|
+| DK-072 | 2026-11-14 | Avanzar con aceptación de Codex y casos comunes afectados en Claude; Codex se observará en VS Code | Preparación de entradas/copias ficticias y evaluación por evidencia; no publica ni da por aceptado un escenario sin ejecución | Felipe: «haz lo que propones» y elección «Codex en VS Code» |
 | DK-071 | 2026-11-14 | Conciliar la clasificación y los límites de acciones de la tanda: el cambio de obligación del núcleo de MK-283 corresponde a MENOR, propuesta 3.26.0 | Autoriza corrección documental y de la solicitud; no publica ni etiqueta; conserva aceptación pendiente y permisos de integración | Felipe: «haz los cambios necesarios debes tener claro todo tipo de acciones» |
 | DK-070 | 2026-11-14 | Aplicar DK-067 antes de ejecutar: conciliar mandatos mecánicos y precisar selección por archivo/clase/método; no repetir evidencia válida ni activar suites por registros | Autoriza corrección de reglas y selector (RK-165, MK-283); no publica versión ni acredita cumplimiento futuro | Felipe: «hazlo es importante», tras revisar la brecha de pruebas innecesarias |
 | DK-069 | 2026-11-14 | Pruebas y análisis en local; desactivar el flujo de pruebas en GitHub y retirar disparadores automáticos. Subir archivos, respaldar ramas y revisar/integrar sigue permitido con evidencia local | Sustituye la exigencia de CI remoto de DK-040/053/056; una nueva ejecución remota exige autorización expresa | Felipe: «corrigelo ... si permite subir los archivos ... las pruebas se hacen en local» |
@@ -77,6 +78,10 @@ Creado el 2026-10-17, al terminar de adoptar la versión 3.0.0 en el propio mant
 | DK-058 | 2026-11-13 | Conducción por cualquier agente que ejecute el kit, con los mismos límites; ver apartado propio | Mantenimiento | Felipe, al continuar RK-184: «Cualquier agente que ejecute el kit, con los mismos límites» |
 
 | DK-059 | 2026-11-13 | Modelos, razonamiento y consumo antes de reparar; conservar medidor, avisos y skills transversales. Implementación diferida a la próxima tanda; modelos y umbrales sin aprobar | Prioridad del mantenimiento | Felipe: «antes de cualquier reparación debemos establecer bien el modelo pero acotado al consumo»; «lo dejamos para la siguiente tanda» |
+
+## DK-072 · Aceptación por aplicación con entradas previas
+
+2026-11-14. Felipe ordenó hacer la aceptación propuesta y eligió Codex en VS Code como cliente interactivo. Autoriza preparar entradas, copias ficticias, mensajes y criterios antes de ejecutar y avanzar con los seis escenarios de RK-186, la tarea acotada de código de RK-187 y los efectos comunes pertinentes en Claude. Se conservan política y consumo aprobados: empezar con Sol Medium; no cambiar el modelo de la sesión ni lanzar alternativas por rutina. Para Claude se registra el cliente real al ejecutar. Las conversaciones nuevas en VS Code se abren desde sus copias y se evalúan por lecturas, acciones, archivos y respuestas; una CLI no las sustituye. Los criterios no se abren como contexto del agente evaluado. La aceptación, comparación, publicación y etiqueta no se dan por realizadas por preparar el banco. Las operaciones reales en sistemas externos y las escrituras fuera de las rutas del ensayo conservan sus límites. Preparación y evidencias en MK-285 y banco existente; modelos alternativos sujetos a los permisos vigentes.
 
 ## DK-071 · Clasificación de versión y distinción de acciones
 

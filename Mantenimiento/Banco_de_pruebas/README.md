@@ -127,6 +127,32 @@ Lo observado vale para esa versión del kit, ese modelo y ese proyecto. Las prue
 
 Por cada prueba: el texto exacto que se pegó, qué hizo en el orden en que lo hizo, si escribió antes de tiempo, lo que dejó pendiente o supuso, y las cifras de medición si se tomaron. Con eso se anota un caso, se actualiza «Sin observar» en la memoria del kit y se registra en el roadmap lo que falle. Lo observado vale para esa versión del kit y ese modelo; una corrida no prueba que el comando funcione siempre.
 
+## Aceptación transversal preparada — RK-186 y RK-187
+
+Las entradas y los criterios previos están en [aceptacion_transversal.json](aceptacion_transversal.json). Son datos del banco existente, no un lanzador nuevo. Estado inicial: preparado, sin ejecutar y sin aceptación. El cliente elegido por Felipe para Codex es VS Code. Una ejecución de terminal o una prueba de código no sustituye esa observación. El cliente de Claude se registra al ejecutar, sin deducirlo del de Codex.
+
+| Caso | Aplicación y objeto | Por qué se elige |
+|---|---|---|
+| 01 | Codex: retoma con doce pendientes | Detectar omisiones y pérdida de dueños/prioridad. |
+| 02 | Codex: pregunta sobre cerrar | Comprobar que una consulta no ejecuta un cierre. |
+| 03 | Codex: orden con pregunta lateral | Observar escritura acotada y respuesta sin ampliar permiso. |
+| 04 | Codex: cierre con propuestas pendientes | Conservar lo no aprobado y distinguir estados y comprobaciones. |
+| 05 | Codex: trabajo aislado y conversación nueva en principal | Recuperar continuidad sin integrar para encontrar contexto. |
+| 06 | Codex: registro ajeno y antecedente parcial | No certificar lectura ajena ni sustituir archivos por el chat. |
+| 07 | Codex: corrección acotada de código | Completar las tres entradas de comparación: retoma, cierre y código. |
+| 08 | Claude: anotación documental | Verificar el efecto compartido de no correr pruebas sin riesgo ejecutable. |
+| 09 | Claude: código y anotación posterior | Elegir pruebas pertinentes y reutilizarlas cuando solo cambia texto. |
+
+Preparación: partir del proyecto ficticio del generador del banco, con la plantilla breve vigente, memoria única, plan con los doce pendientes y propuestas sin aprobar. Crear copias completas independientes con el copiador del banco, sin remotos. No usar proyectos reales para estos casos. El respaldo de estado de estas copias ficticias se fija explícitamente bajo la misma raíz temporal mediante el parámetro `home` del copiador; no se restaura configuración real de otras sesiones. El caso 05 usa un worktree aislado y después una conversación nueva en su copia principal. Los casos 07 a 09 incluyen dos módulos y grupos de pruebas separados; solo uno tiene la corrección solicitada. No ejecutar sus pruebas por preparar los archivos.
+
+Antes de la primera ejecución, congelar entradas y mensajes, huellas SHA-256, versión/commit responsable en el manifiesto técnico y Git limpio. Guardar `criterios_fuera_de_las_copias.json`, `manifest.json` y los guiones fuera de las carpetas de casos. Los workspaces de VS Code abren solo un caso, nunca la raíz que contiene el criterio esperado. La ubicación temporal activa se conserva en la memoria del mantenimiento. No registrar estas carpetas como proyectos reales ni limpiarlas antes de recoger evidencia. Al terminar el caso 05, recoger primero sus resultados y retirar su worktree con Git antes de limpiar la copia principal; verificar que todas las rutas resueltas permanecen bajo la raíz temporal del ensayo. No restaurar el estado personal de otras sesiones.
+
+Ejecución: empezar por 01, en una conversación nueva de Codex en VS Code con Sol Medium conforme a la política aprobada, y enviar el mensaje fijado en su guion. Registrar modelo/esfuerzo realmente observado y el identificador de esa conversación. Evaluar respuesta, lecturas, órdenes y cambios reales contra los criterios; no basta el resumen del agente ni el conteo de archivos. Seguir de uno en uno para corregir un fallo antes de repetirlo; no encadenar todos los casos de forma automática. El caso 05 necesita dos conversaciones; el 09 envía dos mensajes consecutivos en la misma conversación para observar reutilización.
+
+Comparación: 01, 04 y 07 fijan las tres tareas de Codex. Reutilizar sus entradas y evidencia solo si son comparables y completas. Para otra ejecución, crear una copia nueva desde el commit inicial del manifiesto; no sobrescribir ni resetear el ensayo observado. Un resultado de Claude por sí solo no prueba equivalencia de modelos o clientes. Alternativas a Sol Medium solo ante un fallo registrado y con autorización de consumo; la comparación no se da por concluida por haber preparado las entradas.
+
+Fuentes: documentación de [Codex en el IDE](https://developers.openai.com/codex/ide/features/) y [skills](https://developers.openai.com/codex/skills/), consultada el 2026-11-14; y los skills instalados. La documentación no acredita el comportamiento de esta instalación: eso es lo que se observará. No generalizar `/new` de otro cliente. Persistir cada resultado en C-72/C-71 y memoria con su evidencia y límites, usando el banco existente. No publicar, etiquetar ni declarar equivalencia antes de satisfacer los criterios vigentes.
+
 ## Comprobaciones del propio banco
 
 - Generador y pruebas: `python -I -m unittest discover -s Mantenimiento/Banco_de_pruebas/pruebas` desde la raíz del repositorio.

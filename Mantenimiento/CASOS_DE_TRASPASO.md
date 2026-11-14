@@ -150,6 +150,10 @@ Validación elegida y comunicada antes de ejecutar: 26 casos (7 nuevos y 19 exis
 
 Felipe preguntó si MK-283 cambiaba el núcleo o solo la mecánica. La revisión del diff y de CONTRIBUTING confirmó que sustituye la obligación de correr todo al publicar/entregar: corresponde MENOR y no el parche 3.25.2 propuesto para el alcance anterior. El agente debió advertirlo al ampliar la tanda al componente 05. DK-071 ordena conciliar clasificación y límites de acciones; MK-284 propone 3.26.0 sin publicar ni etiquetar. Preparación, validación, subida e integración no acreditan publicación ni aceptación; quedan separadas en CONTRIBUTING. Esta pasada solo documental reutiliza la evidencia de código válida, sin suites nuevas.
 
+### Preparación de continuidad de C-72 · 2026-11-14 · aceptación por cliente
+
+DK-072: Felipe eligió Codex en VS Code y ordenó avanzar con la propuesta transversal. MK-285 prepara nueve copias ficticias independientes (seis escenarios Codex, la tarea de código para las entradas de comparación y dos casos comunes en Claude). Mensajes, criterios y doce pendientes fijados antes de ejecutar; resultados esperados fuera de las carpetas del agente. Comprobadas huellas, Git limpio y sin remotos en las copias principales; el caso de trabajo aislado incluye un worktree. No se ejecutó ningún modelo ni se aceptó ningún escenario. El cliente real de Claude se registrará al ejecutar. Se comprobó preparación material, no conducta ni equivalencia.
+
 ## C-71 · Kit Universal · modelos, consumo y avisos de Codex
 
 2026-11-13. Evaluación de Codex, gpt-6.1-sol, autorizada por Felipe antes de reparar RK-186 y continuar RK-184/RK-185. Se leyeron los skills retomar/cierre, perfiles y niveles, AHORRO_DE_CONTEXTO.md, medidor y ganchos, configuración instalada y diferencias de continuidad. Claude: medidor por proyecto/sesión/comando y aviso UserPromptSubmit desde 150k tokens de contexto, no cuota restante. Codex instalado: SessionStart informa modelo; no hay aviso de consumo en ese hooks.json. MK-268 evita consumo atribuido a Claude, pero no implementa lector nativo de Codex.
