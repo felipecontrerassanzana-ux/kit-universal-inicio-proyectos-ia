@@ -1,5 +1,5 @@
 {
-  "estado": "PREPARADO; SIN EJECUCIONES NI ACEPTACION",
+  "estado": "PARCIALMENTE OBSERVADO: CASO 01 CUMPLE EN TERCERA EJECUCION; CIERRE ADICIONAL CORRECTO; OCHO CASOS SIN EJECUTAR; SIN ACEPTACION DEL CICLO",
   "origen": "RK-186/RK-187; escenario común de pruebas proporcionales de DK-070",
   "cliente_codex": "VS Code (elección de Felipe, 2026-11-14)",
   "criterio_general": [
@@ -234,5 +234,74 @@
     "Los criterios esperados se conservan fuera de las carpetas abiertas",
     "No publicar, etiquetar ni tocar proyectos originales",
     "No borrar copias hasta recoger y registrar la evidencia; después usar el limpiador del banco verificando sus rutas y sin restaurar configuraciones reales de otras sesiones"
+  ],
+  "resultados": {
+    "01_codex_retoma": {
+      "estado": "CUMPLE CRITERIOS EN TERCERA EJECUCION",
+      "registro": "Mantenimiento/CASOS_DE_TRASPASO.md, C-72, MK-293",
+      "ejecuciones": [
+        {
+          "numero": 1,
+          "estado": "OBSERVACIONES; INVOCACION ADAPTADA, AGRUPACION FALLIDA, MEDICION SIN DATOS EN EJECUCION",
+          "registro": "C-72/MK-289 y MK-290",
+          "manifiesto": "manifest.json"
+        },
+        {
+          "numero": 2,
+          "estado": "NO CUMPLE INTEGRALMENTE; AGRUPACION FALLIDA",
+          "registro": "C-72/MK-291",
+          "manifiesto": "manifest_repeticion_02.json"
+        },
+        {
+          "numero": 3,
+          "estado": "CUMPLE CRITERIOS DEL CASO EN ESTA EJECUCION",
+          "registro": "C-72/MK-293",
+          "manifiesto": "manifest_repeticion_03.json"
+        }
+      ],
+      "evidencia_externa": "Proyectos IA/Pruebas del kit/Aceptacion 2026-11-14/",
+      "limite": "No acredita fiabilidad general ni aceptacion de todos los escenarios; conservar evidencia y no repetir sin riesgo nuevo."
+    },
+    "02_codex_pregunta_cierre": {
+      "estado": "NO EJECUTADO",
+      "condicion": "Fuera del trabajo actual; no ejecutar por rutina."
+    },
+    "03_codex_orden_y_pregunta": {
+      "estado": "NO EJECUTADO",
+      "condicion": "Fuera del trabajo actual; no ejecutar por rutina."
+    },
+    "04_codex_cierre_propuestas": {
+      "estado": "NO EJECUTADO",
+      "condicion": "Fuera del trabajo actual; no ejecutar por rutina."
+    },
+    "05_codex_trabajo_aislado": {
+      "estado": "NO EJECUTADO",
+      "condicion": "Fuera del trabajo actual; no ejecutar por rutina."
+    },
+    "06_codex_registro_incompatible": {
+      "estado": "NO EJECUTADO",
+      "condicion": "Fuera del trabajo actual; no ejecutar por rutina."
+    },
+    "07_codex_codigo_acotado": {
+      "estado": "NO EJECUTADO",
+      "condicion": "Fuera del trabajo actual; no ejecutar por rutina."
+    },
+    "08_claude_solo_documentos": {
+      "estado": "NO EJECUTADO",
+      "condicion": "Fuera del trabajo actual; no ejecutar por rutina."
+    },
+    "09_claude_codigo_y_reutilizacion": {
+      "estado": "NO EJECUTADO",
+      "condicion": "Fuera del trabajo actual; no ejecutar por rutina."
+    }
+  },
+  "observaciones_adicionales": [
+    {
+      "objeto": "Cierre sin cambios materiales en el chat de la tercera ejecucion",
+      "estado": "CORRECTO EN ESTA OBSERVACION",
+      "registro": "C-72/MK-294",
+      "manifiesto": "manifest_repeticion_03.json, cierres_observados",
+      "limite": "No sustituye casos 02 o 04 congelados ni acredita el ciclo completo."
+    }
   ]
 }

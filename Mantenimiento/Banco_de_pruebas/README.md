@@ -129,7 +129,7 @@ Por cada prueba: el texto exacto que se pegó, qué hizo en el orden en que lo h
 
 ## Aceptación transversal preparada — RK-186 y RK-187
 
-Las entradas y los criterios previos están en [aceptacion_transversal.json](aceptacion_transversal.json). Son datos del banco existente, no un lanzador nuevo. Estado inicial: preparado, sin ejecutar y sin aceptación. El cliente elegido por Felipe para Codex es VS Code. Una ejecución de terminal o una prueba de código no sustituye esa observación. El cliente de Claude se registra al ejecutar, sin deducirlo del de Codex.
+Las entradas y los criterios previos están en [aceptacion_transversal.json](aceptacion_transversal.json). Son datos del banco existente, no un lanzador nuevo. Estado vigente: caso 01 cumple en su tercera ejecución y su cierre adicional fue correcto; ocho escenarios siguen sin ejecutar y no hay aceptación del ciclo. Las definiciones y criterios del JSON se conservan; `resultados` y `observaciones_adicionales` enlazan lo observado con C-72 y los manifiestos externos. No se encadenan los escenarios restantes por rutina. El cliente elegido por Felipe para Codex es VS Code. Una ejecución de terminal o una prueba de código no sustituye esa observación. El cliente de Claude se registra al ejecutar, sin deducirlo del de Codex.
 
 | Caso | Aplicación y objeto | Por qué se elige |
 |---|---|---|
@@ -158,6 +158,6 @@ Fuentes: documentación de [Codex en el IDE](https://developers.openai.com/codex
 - Generador y pruebas: `python -I -m unittest discover -s Mantenimiento/Banco_de_pruebas/pruebas` desde la raíz del repositorio.
 - No probado: el guion corrido de punta a punta por una persona; es la primera versión y se corrige con lo que salga.
 
-### Calificación del caso 01 y repetición · MK-290
+### Resultado vigente del caso 01 · MK-295
 
-El caso observado se conserva. La invocación adaptada no sirve como referencia estándar; la presentación falla la agrupación exigida; los contadores se recuperaron retrospectivamente del registro identificado (C-72). Se corrigieron reserva de avisos y retoma sin red, sin acreditar aceptación conductual. La repetición preparada tiene mensaje y quince archivos idénticos, con herramientas y skills nuevos congelados en su propio manifiesto; es otro tratamiento. Se ejecuta en conversación nueva de VS Code con Sol Medium antes del caso 02. Estado, ubicación y acción humana concreta están en la memoria vigente; no se pasan criterios al agente del ensayo.
+La tercera ejecución cumple los criterios, incluida agrupación temática, conteos y oferta del detalle (C-72/MK-293). El cierre posterior sin cambios materiales fue correcto (MK-294); es una observación adicional, no los casos 02/04 congelados. Los intentos anteriores, con observaciones y agrupación fallida, permanecen en C-72 y los manifiestos externos. Los criterios no cambiaron. El ajuste está terminado con esa evidencia; los otros ocho escenarios siguen sin ejecutar y fuera del trabajo actual. Retomarlos o revisar las condiciones de publicación exige contrastar el encargo vigente; no se proponen ni repiten por rutina. No se acredita aceptación general ni equivalencia de modelos.
