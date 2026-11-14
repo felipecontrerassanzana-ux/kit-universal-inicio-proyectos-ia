@@ -1,6 +1,6 @@
 # Pruebas por alcance
 
-Recurso opcional con una herramienta, `pruebas_por_alcance.py`. Dice qué pruebas de un proyecto protegen lo que cambió y, si se le pide, las corre. Así, mientras se trabaja, no se corre la suite entera por cada cambio, y antes de publicar o entregar se corre todo.
+Recurso opcional con una herramienta, `pruebas_por_alcance.py`. Dice qué pruebas de un proyecto protegen lo que cambió y, si se le pide, las corre. La selección es una ayuda conservadora: antes de ejecutarla hay que revisar el riesgo del cambio y los resultados anteriores que sigan siendo válidos. Publicar o entregar no exige por sí solo correr todo.
 
 Requiere Python 3.9 o posterior, sin dependencias externas. Funciona en Windows, macOS y Linux. Para saber qué cambió usa Git; sin Git corre todo.
 
@@ -25,7 +25,7 @@ Las rutas son relativas a la raíz y con `/`; una que termina en `/` es una carp
 ```text
 python pruebas_por_alcance.py --local --correr      # lo que cambió en el equipo frente a la rama principal del remoto
 python pruebas_por_alcance.py --base REF --correr   # lo que cambió de REF a HEAD (una solicitud de revisión)
-python pruebas_por_alcance.py --todo --correr       # todo, antes de publicar o entregar
+python pruebas_por_alcance.py --todo --correr       # todo, solo con un motivo que justifique ese alcance
 python pruebas_por_alcance.py --local --explicar    # qué correría y por qué, sin correr
 python pruebas_por_alcance.py --guardia             # lo declarado frente a las importaciones de Python
 ```

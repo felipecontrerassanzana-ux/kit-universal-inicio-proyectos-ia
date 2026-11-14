@@ -37,26 +37,21 @@ def grupo(nombre, cambiados, todo=False) -> list[str]:
 
 
 class PruebasLoQueCorreSegunLoQueCambio(unittest.TestCase):
-    def test_solo_documentos_corre_solo_la_prueba_de_las_guias_y_en_el_grupo_documentos(self) -> None:
+    def test_documentos_sin_cambio_del_visor_no_disparan_conversion_global(self) -> None:
         cambiados = ["README.md", "Mantenimiento/ROADMAP_KIT.md", "CHANGELOG.md", "01_Inicio_Universal/05_AGENTS_PLANTILLA.md"]
-        self.assertEqual(todas(cambiados), [INS])
-        self.assertEqual(grupo("documentos", cambiados), [INS])
-        for nombre in ("mudanza", "sesion", "powershell", "demas"):
-            self.assertEqual(grupo(nombre, cambiados), [], nombre)
-        elegidas, _ = af.seleccionar(cambiados, "", CARPETAS)
-        self.assertEqual((elegidas[INS].scripts, elegidas[INS].entera), ({"probar-guias.ps1"}, False))
+        self.assertEqual(todas(cambiados), [])
         self.assertEqual(grupo("analisis", cambiados), ["no"])
 
     def test_una_imagen_o_un_texto_no_corren_nada(self) -> None:
         self.assertEqual(todas(["04_Recursos_Reutilizables/Imagenes/ciclo.svg", "notas.txt"]), [])
 
     def test_el_documento_de_una_herramienta_no_corre_sus_pruebas(self) -> None:
-        self.assertEqual(todas(["04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/README.md"]), [INS])
-        self.assertEqual(todas(["04_Recursos_Reutilizables/Codigo/Mover_proyecto/README.md"]), [INS])
+        self.assertEqual(todas(["04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/README.md"]), [])
+        self.assertEqual(todas(["04_Recursos_Reutilizables/Codigo/Mover_proyecto/README.md"]), [])
 
     def test_un_comando_corre_las_pruebas_de_los_comandos_y_la_de_las_guias(self) -> None:
         cambiados = ["04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills/kit-retomar/SKILL.md"]
-        self.assertEqual(grupo("documentos", cambiados), [CMD, INS])
+        self.assertEqual(grupo("documentos", cambiados), [CMD])
         self.assertEqual(grupo("demas", cambiados), [])
         self.assertEqual(grupo("analisis", cambiados), ["no"])
 
@@ -156,7 +151,7 @@ class PruebasLoQueCorreSegunLoQueCambio(unittest.TestCase):
 
     def test_los_documentos_de_github_y_el_codigo_del_flujo_corren_solo_lo_suyo(self) -> None:
         """RK-157: el CONTRIBUTING es un documento; el selector y el comprobador son código de `Mantenimiento/Herramientas`."""
-        self.assertEqual(todas([".github/CONTRIBUTING.md"]), [INS])  # solo probar-guias.ps1, que lee todo .md
+        self.assertEqual(todas([".github/CONTRIBUTING.md"]), [])
         for archivo in ("Mantenimiento/Herramientas/alcance_del_flujo.py", "Mantenimiento/Herramientas/comprobar_kit.py"):
             self.assertEqual(todas([archivo]), [MAN], archivo)
             self.assertEqual(grupo("analisis", [archivo]), ["no"], archivo)  # ruff los mira siempre, en Linux
@@ -191,8 +186,8 @@ class PruebasElResumen(unittest.TestCase):
         self.assertIn(f"- `{BAN}`: depende de `04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion`", texto)
 
     def test_dice_que_parte_corre(self) -> None:
-        texto = af.resumen("documentos", ["README.md"], False, CARPETAS)
-        self.assertIn(f"- `{INS}` (solo `probar-guias.ps1`): cambió `README.md` y su prueba `probar-guias.ps1` lo lee", texto)
+        texto = af.resumen("documentos", [".github/workflows/comprobar.yml"], False, CARPETAS, local=True)
+        self.assertIn("(solo `test_alcance_del_flujo.py`)", texto)
 
     def test_dice_cuando_no_corre_nada_y_cuando_corre_todo(self) -> None:
         self.assertIn("No corre nada", af.resumen("mudanza", ["README.md"], False, CARPETAS))
@@ -259,6 +254,11 @@ class PruebasLaGuardiaDelMapa(unittest.TestCase):
                 self.assertTrue(not script or (af.RAIZ / herramienta / "pruebas" / script).is_file(), script)
         for archivo in list(af.REFERENCIAS_SIN_DEPENDENCIA) + list(af.DE_UNA_HERRAMIENTA) + list(af.SIN_PRUEBAS):
             self.assertTrue((af.RAIZ / archivo).is_file(), archivo)
+        for codigo, prueba in af.PRUEBAS_POR_ARCHIVO.items():
+            self.assertTrue((af.RAIZ / codigo).is_file(), codigo)
+            herramienta = af.herramienta_de(codigo, self.herramientas)
+            self.assertIsNotNone(herramienta)
+            self.assertTrue((af.RAIZ / herramienta / "pruebas" / prueba).is_file(), prueba)
 
     def test_la_deteccion_ve_un_import_y_una_ruta_y_no_un_mensaje(self) -> None:
         with tempfile.TemporaryDirectory() as t:
@@ -377,7 +377,7 @@ class PruebasLaBaseEnElEquipo(unittest.TestCase):
         subprocess.run(["git", "-C", str(raiz), "-c", "user.name=t", "-c", "user.email=t@t", *args], capture_output=True, check=True)
 
     def _correr(self, raiz: Path, *args: str) -> subprocess.CompletedProcess:
-        return subprocess.run([sys.executable, "-I", str(Path(af.__file__)), "todos", "--local", "--raiz", str(raiz), *args],
+        return subprocess.run([sys.executable, "-I", str(Path(af.__file__)), "todos", "--local", "--raiz", str(raiz), "--motivo", "Prueba de conservación de la base y la marca local", *args],
                               capture_output=True)
 
     def _repo(self, tmp: str) -> Path:
@@ -450,6 +450,100 @@ class PruebasElFlujoYLaHerramienta(unittest.TestCase):
         for trabajo in json.loads(plan["matriz"])["include"]:
             self.assertIn(trabajo["grupo"], self.grupos)
             self.assertIn(trabajo["interprete"], ("",) + af.INTERPRETES_DE_POWERSHELL)
+
+
+class PruebasSeleccionProporcional(unittest.TestCase):
+    def _muestra(self, raiz: Path) -> tuple[str, dict[str, str]]:
+        carpeta = raiz / "H/pruebas"
+        carpeta.mkdir(parents=True)
+        (carpeta / "test_a.py").write_text(
+            "import unittest\nclass Casos(unittest.TestCase):\n"
+            "    def test_bien(self): pass\n"
+            "    def test_bien_otro(self): self.fail('NO DEBE CORRER')\n", encoding="utf-8")
+        return "H/pruebas/test_a.py", {"H/pruebas": "python"}
+
+    def test_cambiar_prueba_python_o_selector_no_elige_toda_la_carpeta(self) -> None:
+        for ruta in (f"{MAN}/test_alcance_del_flujo.py", f"{af.HERRAMIENTAS_DEL_MANTENIMIENTO}/alcance_del_flujo.py"):
+            elegidas, _ = af.seleccionar([ruta], "", CARPETAS)
+            self.assertEqual((elegidas[MAN].scripts, elegidas[MAN].entera), ({"test_alcance_del_flujo.py"}, False))
+        # Un helper no identificado sigue exigiendo la carpeta completa.
+        elegidas, _ = af.seleccionar([f"{MAN}/ayuda.py"], "", CARPETAS)
+        self.assertTrue(elegidas[MAN].entera)
+
+    def test_valida_archivo_clase_metodo_y_elimina_solapamientos(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = Path(tmp)
+            archivo, carpetas = self._muestra(raiz)
+            seleccion = af.seleccion_explicita([archivo + "::Casos.test_bien"], raiz, carpetas)
+            self.assertEqual(seleccion, {"H/pruebas": {"test_a.py::Casos.test_bien"}})
+            for mas_general in (archivo + "::Casos", archivo):
+                seleccion = af.seleccion_explicita([archivo + "::Casos.test_bien", mas_general], raiz, carpetas)
+                self.assertEqual(sum(map(len, seleccion.values())), 1)
+
+    def test_rechaza_rutas_y_casos_inexistentes_sin_importar(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = Path(tmp)
+            archivo, carpetas = self._muestra(raiz)
+            for caso in ("Otra", "Casos.test_ausente", "Casos.*", "Casos.test_bien::otro"):
+                with self.assertRaises(ValueError):
+                    af.seleccion_explicita([archivo + "::" + caso], raiz, carpetas)
+            for ruta in ("../fuera.py", str((raiz / archivo).resolve()), "H/pruebas/no_existe.py"):
+                with self.assertRaises(ValueError):
+                    af.seleccion_explicita([ruta], raiz, carpetas)
+
+    def test_sin_motivo_no_ejecuta_y_no_consulta_git(self) -> None:
+        with mock.patch.object(af, "foto_del_arbol") as foto, mock.patch.object(af, "correr") as correr:
+            with self.assertRaises(SystemExit) as error:
+                af.main(["todos", "--local", "--correr"])
+            self.assertEqual(error.exception.code, 2)
+            foto.assert_not_called()
+            correr.assert_not_called()
+
+    def test_seleccion_explicita_no_se_combina_con_todo_ni_otro_grupo(self) -> None:
+        for args in (["todos", "--todo"], ["sesion"]):
+            with self.assertRaises(SystemExit) as error:
+                af.main([*args, "--prueba", "no_importa.py"])
+            self.assertEqual(error.exception.code, 2)
+
+    def test_ordenes_de_python_respetan_archivo_clase_y_metodo(self) -> None:
+        ordenes = af.ordenes("H/pruebas", "python", Path("."), Path("logs"),
+                             scripts={"test_a.py", "test_b.py::Casos", "test_c.py::Casos.test_uno"})
+        self.assertEqual(len(ordenes), 3)
+        self.assertEqual([o[o.index("-p") + 1] for _, o, _ in ordenes], ["test_a.py", "test_b.py", "test_c.py"])
+        self.assertNotIn("-k", ordenes[0][1])
+        self.assertEqual(ordenes[1][1][-1], "*.Casos.*")
+        self.assertEqual(ordenes[2][1][-1], "*.Casos.test_uno")
+
+    def test_ejecucion_real_omite_el_otro_metodo_y_no_deja_marca_global(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = PruebasLaUltimaCorridaVerde()._repo(tmp)
+            archivo, _ = self._muestra(raiz)
+            marca = raiz / ".git" / af.MARCA_VERDE
+            marca.write_text("marca anterior", encoding="utf-8")
+            orden = [sys.executable, "-I", str(Path(af.__file__)), "todos", "--local", "--raiz", str(raiz),
+                     "--prueba", archivo + "::Casos.test_bien", "--motivo", "Probar aislamiento de método y conservación de marca", "--correr"]
+            bien = subprocess.run(orden, capture_output=True)
+            self.assertEqual(bien.returncode, 0, bien.stderr.decode())
+            self.assertIn("No deja marca global", bien.stdout.decode())
+            self.assertNotIn("NO DEBE CORRER", bien.stdout.decode())
+            self.assertEqual(marca.read_text(encoding="utf-8"), "marca anterior")
+            orden[orden.index(archivo + "::Casos.test_bien")] = archivo + "::Casos.test_bien_otro"
+            mal = subprocess.run(orden, capture_output=True)
+            self.assertEqual(mal.returncode, 1)
+            self.assertIn("NO DEBE CORRER", mal.stdout.decode())
+
+    def test_cero_pruebas_no_cuenta_como_validacion(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = Path(tmp)
+            carpeta = raiz / "H/pruebas"
+            carpeta.mkdir(parents=True)
+            (carpeta / "test_vacio.py").write_text("# sin casos\n", encoding="utf-8")
+            salida: list[str] = []
+            bien, _ = af.correr(["H/pruebas"], {"H/pruebas": "python"}, raiz, salida.append,
+                               scripts={"H/pruebas": {"test_vacio.py"}})
+            self.assertFalse(bien)
+            self.assertIn("Selección sin pruebas ejecutadas", "\n".join(salida))
+
 
 
 class PruebasElPlanDelFlujo(unittest.TestCase):

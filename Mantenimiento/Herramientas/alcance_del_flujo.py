@@ -1,6 +1,7 @@
 """Selecciona y ejecuta las pruebas locales del mantenimiento (DK-069, RK-144).
 
-Uso: python -I Mantenimiento/Herramientas/alcance_del_flujo.py GRUPO --local [--todo] [--correr | --explicar]
+Uso: python -I Mantenimiento/Herramientas/alcance_del_flujo.py todos --local --explicar
+     python -I Mantenimiento/Herramientas/alcance_del_flujo.py todos --local --prueba RUTA[::CLASE.METODO] --correr --motivo "riesgo y cobertura"
 
 GRUPO: documentos, mudanza, sesion, powershell, demas, todos, analisis o plan. Las pruebas de Python se ejecutan con
 unittest; PowerShell se comprueba en PowerShell 7 y Windows PowerShell 5.1. Sin --correr solo muestra la selección.
@@ -15,10 +16,11 @@ Cómo se elige, por herramienta (una carpeta con `pruebas/` que tiene `test_*.py
 
 - Un archivo pertenece a la herramienta más profunda que lo contiene. Si cambia su código, corren sus pruebas y las de
   las herramientas que dependen de ella (DEPENDENCIAS), también de forma transitiva. Si cambian solo sus pruebas, corren
-  solo ellas (si es un `probar-*.ps1`, solo ese script).
-- Un archivo que no es código corre solo las pruebas que lo leen (ARCHIVOS_QUE_LEEN_LAS_PRUEBAS: los SKILL.md, todo `.md`
-  para la prueba de las guías del instalador y el flujo para la prueba que lo contrasta con esta herramienta); lo demás
-  que importa de los documentos (enlaces, versiones) lo vigila el comprobador de coherencia, que corre siempre.
+  solo esos archivos (test_*.py o probar-*.ps1). --prueba permite concretar clase o método; --motivo es obligatorio
+  al correr. Una selección explícita no deja marca verde global ni acredita cobertura de lo omitido.
+- Un archivo que no es código propone solo las pruebas que lo leen con un contrato ejecutable (SKILL.md y YAML).
+  Una anotación de Markdown no activa la conversión global del visor: solo si el cambio afecta formato o comportamiento
+  se elige su comprobación pertinente. Los enlaces y versiones se verifican con el comprobador, sin suites por rutina.
   SIN_PRUEBAS son archivos sin pruebas propias (solo el análisis), entre ellos `.gitignore`, que no cambia lo que se
   descarga ni lo lee ninguna prueba.
 - Todo corre con --todo, si cambia un archivo sin herramienta conocida o si Git no puede dar la diferencia.
@@ -83,14 +85,19 @@ DEPENDENCIAS: dict[str, dict[str, str]] = {
 HERRAMIENTAS_DEL_MANTENIMIENTO = "Mantenimiento/Herramientas"
 FLUJO = ".github/workflows/"
 
-# Archivos que no son código y que leen las pruebas de una herramienta: herramienta -> [(prefijo, o "*.md" para todos,
-# script o "" para todas sus pruebas, por qué)]. Lo que solo piden estos archivos corre en el grupo `documentos`, dentro
-# del trabajo de coherencia del flujo, que corre siempre: una solicitud de solo documentos no abre trabajos nuevos.
+# Entradas no ejecutables con contrato probado: herramienta -> [(prefijo, archivo de prueba o vacío para carpeta, por qué)].
+# Los registros Markdown no son por sí solos un riesgo del visor. Una revisión explícita puede elegir probar-guias.ps1
+# si el cambio de formato o del visor la justifica, en ambos intérpretes de PowerShell.
 ARCHIVOS_QUE_LEEN_LAS_PRUEBAS: dict[str, tuple[tuple[str, str, str], ...]] = {
     COMANDOS: ((COMANDOS + "/skills/", "", "test_instalar.py instala los SKILL.md reales y comprueba su texto"),),
-    INSTALADOR: (("*.md", "probar-guias.ps1", "convierte todos los .md del kit, como la pestaña Guías"),),
-    HERRAMIENTAS_DEL_MANTENIMIENTO: ((FLUJO, "", "test_alcance_del_flujo.py contrasta el flujo con las opciones y la salida "
+    HERRAMIENTAS_DEL_MANTENIMIENTO: ((FLUJO, "test_alcance_del_flujo.py", "test_alcance_del_flujo.py contrasta el flujo con las opciones y la salida "
                                                  "de esta herramienta"),),
+}
+
+# Mapa acotado auditado en RK-165. Fuera de él se conserva la selección conservadora por herramienta;
+# --prueba permite precisarla tras razonar el riesgo, sin acreditar una corrida global.
+PRUEBAS_POR_ARCHIVO = {
+    HERRAMIENTAS_DEL_MANTENIMIENTO + "/alcance_del_flujo.py": "test_alcance_del_flujo.py",
 }
 
 # Archivos que no pertenecen a una herramienta y pertenecen a una (un lanzador en la raíz).
@@ -238,9 +245,9 @@ def seleccionar(cambiados: list[str] | None, todo: str, carpetas: dict[str, str]
             continue  # SIN_PRUEBAS: lo demás ya hizo correr todo
         if es_prueba_de(ruta, duena):
             nombre = ruta.rsplit("/", 1)[-1]
-            anotar(duena, f"cambió su prueba `{ruta}`", nombre if re.fullmatch(r"probar-.*\.ps1", nombre) else "")
+            anotar(duena, f"cambió su prueba `{ruta}`", nombre if re.fullmatch(r"(?:probar-.*\.ps1|test_.*\.py)", nombre) else "")
             continue
-        anotar(duena, f"cambió `{ruta}`")
+        anotar(duena, f"cambió `{ruta}`", PRUEBAS_POR_ARCHIVO.get(ruta, ""))
         afectadas.setdefault(duena, f"cambió `{ruta}`")
         for dependiente, usos in DEPENDENCIAS.items():
             for prefijo, porque in usos.items():
@@ -421,8 +428,19 @@ def _en_github() -> bool:
 
 def ordenes(carpeta: str, tipo: str, raiz: Path, logs: Path, interpretes: tuple[str, ...] = INTERPRETES_DE_POWERSHELL,
             scripts: set[str] | None = None) -> list[tuple[str, list[str], Path]]:
-    """(nombre, orden, carpeta desde donde se corre) de cada prueba de la carpeta; `scripts` limita los probar-*.ps1."""
+    """Órdenes locales. Python admite archivo.py::Clase.metodo; sin selección explícita descubre la carpeta."""
     if tipo == "python":
+        if scripts:
+            lista = []
+            for seleccion in sorted(scripts):
+                archivo, _, caso = seleccion.partition("::")
+                orden = [sys.executable, "-I", "-m", "unittest", "discover", "-s", ".", "-p", archivo, "-v"]
+                if caso:
+                    # El punto final fija el nombre completo; no coincide con otro método que comparta prefijo.
+                    patron = f"*.{caso}" if "." in caso else f"*.{caso}.*"
+                    orden += ["-k", patron]
+                lista.append((f"{carpeta}/{seleccion}", orden, raiz / carpeta))
+            return lista
         return [(carpeta, [sys.executable, "-I", "-m", "unittest", "discover", "-s", ".", "-v"], raiz / carpeta)]
     lista = []
     for script in sorted((raiz / carpeta).glob("probar-*.ps1")):
@@ -437,6 +455,36 @@ def ordenes(carpeta: str, tipo: str, raiz: Path, logs: Path, interpretes: tuple[
     return lista
 
 
+def seleccion_explicita(pruebas: list[str], raiz: Path, carpetas: dict[str, str]) -> dict[str, set[str]]:
+    """Valida sin importar ni ejecutar pruebas; no acepta rutas ajenas ni casos inexistentes que darían cero pruebas."""
+    elegidas: dict[str, set[str]] = {}
+    for prueba in pruebas:
+        ruta, _, caso = prueba.partition("::")
+        archivo = (raiz / ruta).resolve()
+        if Path(ruta).is_absolute() or not archivo.is_relative_to(raiz.resolve()) or not archivo.is_file():
+            raise ValueError(f"prueba fuera del repositorio o inexistente: {ruta}")
+        carpeta = archivo.parent.relative_to(raiz.resolve()).as_posix()
+        tipo = carpetas.get(carpeta)
+        if tipo == "python" and re.fullmatch(r"test_\w+\.py", archivo.name):
+            if caso:
+                if not re.fullmatch(r"\w+(?:\.test_\w+)?", caso):
+                    raise ValueError(f"caso inválido: {caso}")
+                clase, _, metodo = caso.partition(".")
+                arbol = ast.parse(archivo.read_text(encoding="utf-8-sig"))
+                clases = [n for n in arbol.body if isinstance(n, ast.ClassDef) and n.name == clase]
+                metodos = [n.name for c in clases for n in c.body if isinstance(n, ast.FunctionDef) and n.name.startswith("test")]
+                if not metodos or (metodo and metodo not in metodos):
+                    raise ValueError(f"clase o método de prueba inexistente: {caso}")
+        elif tipo != "powershell" or caso or not re.fullmatch(r"probar-.*\.ps1", archivo.name):
+            raise ValueError(f"no es una prueba seleccionable: {prueba}")
+        elegidas.setdefault(carpeta, set()).add(archivo.name + (f"::{caso}" if caso else ""))
+    for carpeta, casos in elegidas.items():
+        elegidas[carpeta] = {caso for caso in casos if not any(
+            otro != caso and (caso.startswith(otro + "::") or ("::" in otro and caso.startswith(otro + ".")))
+            for otro in casos)}
+    return elegidas
+
+
 def correr(carpetas: list[str], tipos: dict[str, str], raiz: Path, escribir=print,
            interpretes: tuple[str, ...] = INTERPRETES_DE_POWERSHELL,
            scripts: dict[str, set[str]] | None = None) -> tuple[bool, list[tuple[str, bool, float]]]:
@@ -449,6 +497,9 @@ def correr(carpetas: list[str], tipos: dict[str, str], raiz: Path, escribir=prin
                 try:
                     r = subprocess.run(orden, cwd=desde, capture_output=True)
                     salida, codigo = (r.stdout + r.stderr).decode("utf-8", "replace"), r.returncode
+                    if tipos[carpeta] == "python" and re.search(r"\bRan 0 tests?\b", salida):
+                        salida += "\nSelección sin pruebas ejecutadas: no acredita validación.\n"
+                        codigo = 1
                 except OSError as error:
                     salida, codigo = f"no se pudo ejecutar: {error}", 127
                 segundos = time.monotonic() - inicio
@@ -533,6 +584,9 @@ def analizador() -> argparse.ArgumentParser:
     ap.add_argument("--local", action="store_true", help="comparar el árbol de trabajo, con lo no guardado y lo nuevo")
     ap.add_argument("--todo", action="store_true", help="correr todo el grupo sin mirar qué cambió")
     ap.add_argument("--correr", action="store_true", help="correr las pruebas elegidas, no solo listarlas")
+    ap.add_argument("--motivo", default="", help="riesgo del cambio y por qué las pruebas elegidas lo cubren; obligatorio al correr")
+    ap.add_argument("--prueba", action="append", default=[], metavar="RUTA[::CLASE.METODO]",
+                    help="selección razonada por archivo, clase o método (repetible; grupo todos; no deja marca global)")
     ap.add_argument("--resumen", default="", help="archivo al que agregar, en Markdown, qué corre y por qué")
     ap.add_argument("--explicar", action="store_true", help="imprimir qué corre y por qué, en vez de la lista de carpetas")
     ap.add_argument("--interprete", choices=INTERPRETES_DE_POWERSHELL, action="append",
@@ -542,7 +596,12 @@ def analizador() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    args = analizador().parse_args(argv)
+    ap = analizador()
+    args = ap.parse_args(argv)
+    if args.correr and not args.motivo.strip():
+        ap.error("--correr requiere --motivo: identifica el riesgo del cambio y la comprobación que lo cubre")
+    if args.prueba and (args.grupo != "todos" or args.todo):
+        ap.error("--prueba se usa con el grupo todos y sin --todo")
     raiz = Path(args.raiz)
     todo: bool | str = "--todo: corrida manual o rama que publica" if args.todo else False
     foto: str | None = None
@@ -564,6 +623,13 @@ def main(argv: list[str] | None = None) -> int:
     else:
         cambiados = archivos_cambiados(args.base, raiz) if args.base else None
     carpetas = carpetas_de_pruebas(raiz)
+    parciales_explicitos = None
+    if args.prueba:
+        try:
+            parciales_explicitos = seleccion_explicita(args.prueba, raiz, carpetas)
+        except (ValueError, OSError, SyntaxError) as error:
+            ap.error(str(error))
+        foto = None  # Una selección parcial nunca acredita el árbol completo, aunque todas las elegidas pasen.
     if args.grupo == "plan":  # líneas `clave=valor`, listas para `$GITHUB_OUTPUT`
         plan = plan_del_flujo(cambiados, todo, carpetas)
         sys.stdout.buffer.write("".join(f"{k}={v}\n" for k, v in plan.items()).encode("utf-8"))
@@ -573,6 +639,13 @@ def main(argv: list[str] | None = None) -> int:
     interpretes = tuple(args.interprete or INTERPRETES_DE_POWERSHELL)
     titulo = f"{args.grupo} ({', '.join(interpretes)})" if args.grupo == "powershell" and args.interprete else ""
     texto_resumen = resumen(args.grupo, cambiados, todo, carpetas, titulo, local)
+    if parciales_explicitos is not None:
+        lineas = sorted(parciales_explicitos)
+        texto_resumen = "### Selección explícita de pruebas\n\n" + "\n".join(
+            f"- `{carpeta}/{caso}`" for carpeta, casos in sorted(parciales_explicitos.items()) for caso in sorted(casos))
+        texto_resumen += "\n\nNo deja marca global ni acredita las pruebas omitidas.\n"
+    if args.motivo.strip():
+        texto_resumen += f"\nMotivo: {args.motivo.strip()}\n"
 
     def agregar_al_resumen(texto: str) -> None:
         if args.resumen:
@@ -596,7 +669,7 @@ def main(argv: list[str] | None = None) -> int:
                 guardar_marca_verde(raiz, foto)
             return 0
         elegidas, _ = elegidas_del_grupo(args.grupo, cambiados, todo, carpetas, local)
-        parciales = {c: e.scripts for c, e in elegidas.items() if not e.entera}
+        parciales = parciales_explicitos if parciales_explicitos is not None else {c: e.scripts for c, e in elegidas.items() if not e.entera}
         bien, resultados = correr(lineas, carpetas, raiz, escribir, interpretes, parciales)
         total = sum(s for _, _, s in resultados)
         cierre = f"{sum(p for _, p, _ in resultados)} de {len(resultados)} pasaron, en {total:.1f} s."

@@ -10,8 +10,8 @@ los grupos que corresponden. Uso, desde la raíz del proyecto:
 Sin --correr imprime los nombres de los grupos que corresponden (uno por línea; nada si no toca ninguno). Con --correr
 ejecuta la orden de cada grupo desde la raíz y termina en 1 si alguna falla. --explicar imprime qué corre y por qué.
 --base compara con un commit (lo que cambió de REF a HEAD); --local compara el árbol de trabajo, con lo no guardado y lo
-nuevo, contra la rama principal del remoto (`origin/HEAD`, o `origin/main` u `origin/master`) o contra --base; --todo corre todo sin mirar qué cambió, que es lo que se hace antes de
-publicar o entregar.
+nuevo, contra la rama principal del remoto (`origin/HEAD`, o `origin/main` u `origin/master`) o contra --base; --todo corre todo sin mirar qué cambió; usarlo solo si el riesgo o la aceptación exige ese alcance,
+no por publicar o entregar.
 
 Cómo se elige:
 
@@ -325,7 +325,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--base", default="", help="commit contra el que se compara (lo que cambió de BASE a HEAD; con --local, por omisión la rama principal del remoto: origin/HEAD, o origin/main u origin/master)")
     modo = ap.add_mutually_exclusive_group()
     modo.add_argument("--local", action="store_true", help="comparar el árbol de trabajo, con lo no guardado y lo nuevo")
-    modo.add_argument("--todo", action="store_true", help="correr todos los grupos sin mirar qué cambió (antes de publicar o entregar)")
+    modo.add_argument("--todo", action="store_true", help="correr todos los grupos sin mirar qué cambió (requiere justificación del alcance)")
     ap.add_argument("--correr", action="store_true", help="correr los grupos elegidos, no solo listarlos")
     ap.add_argument("--explicar", action="store_true", help="imprimir qué corre y por qué, en vez de la lista de grupos")
     ap.add_argument("--guardia", action="store_true", help="comprobar que `depende_de` coincide con las importaciones del código Python")

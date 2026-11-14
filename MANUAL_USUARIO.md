@@ -120,7 +120,7 @@ Al empezar cada sesión, la IA lee enteros, sin importar su tamaño, los documen
 
 Durante la sesión pides, apruebas y revisas. Las secciones «Cómo pedir las cosas» y «Cómo revisar lo que hace la IA» explican cómo hacerlo.
 
-Si el proyecto tiene código con pruebas, la IA declara en un archivo `pruebas.json` qué pruebas protegen qué código y, mientras trabaja, corre solo las que corresponden a lo que cambió. Corre todas antes de publicar o entregar, y te dice qué corrió y qué no: un cambio sin pruebas asociadas no prueba nada. Se apoya en la herramienta opcional de [pruebas por alcance](04_Recursos_Reutilizables/Codigo/Pruebas_por_alcance/README.md); un proyecto que ya sigue el kit adopta esta regla con `/kit-adoptar`.
+Si el proyecto tiene código con pruebas, la IA declara en un archivo `pruebas.json` qué pruebas protegen qué código y, mientras trabaja, corre solo las que corresponden a lo que cambió. Antes de ejecutarlas, explica qué podría fallar con el cambio y qué pruebas lo detectarían; aprovecha los resultados anteriores que sigan siendo válidos. Publicar o entregar no obliga por sí solo a repetir todas: una revisión completa necesita un motivo concreto. Te dice qué comprobó y qué queda sin comprobar. Se apoya en la herramienta opcional de [pruebas por alcance](04_Recursos_Reutilizables/Codigo/Pruebas_por_alcance/README.md); un proyecto que ya sigue el kit adopta esta regla con `/kit-adoptar`.
 
 ### Cerrar la sesión
 

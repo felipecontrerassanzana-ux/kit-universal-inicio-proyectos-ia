@@ -39,7 +39,7 @@ Hay tres formas. Como referencia local, el kit queda separado y en solo lectura,
 
 ## Registros del mantenimiento
 
-Son de quienes mantienen el kit y se leen desde `AGENTS.md`; un proyecto que usa el kit no los necesita. El repositorio es privado, usa la rama `main` y trae plantillas de incidencias y solicitudes de revisión. Las comprobaciones se hacen en local con `python -I Mantenimiento/Herramientas/comprobar_kit.py` y `python -I Mantenimiento/Herramientas/alcance_del_flujo.py todos --local --correr`, que selecciona las pruebas por los cambios. Se justifican alcance, resultados y límites (DK-067). GitHub se usa para subir archivos, respaldar ramas, revisar e integrar; la cuota de Actions no impide esas operaciones. El flujo remoto de pruebas está desactivado y sin disparadores automáticos; reactivarlo o ejecutarlo requiere una nueva autorización expresa (DK-069). No se exige CI remoto para integrar lo comprobado localmente.
+Son de quienes mantienen el kit y se leen desde `AGENTS.md`; un proyecto que usa el kit no los necesita. El repositorio es privado, usa la rama `main` y trae plantillas de incidencias y solicitudes de revisión. Las comprobaciones se hacen en local con `python -I Mantenimiento/Herramientas/comprobar_kit.py` y `python -I Mantenimiento/Herramientas/alcance_del_flujo.py todos --local --explicar`, que propone pruebas según los cambios. Antes de correr, justificar riesgo y cobertura; precisar con `--prueba ruta/test_archivo.py::Clase.metodo` y ejecutar con `--correr --motivo "riesgo y cobertura"`. Reutilizar evidencia válida y no repetirla dentro de suites mayores. Publicar o entregar no obliga por sí solo a correr todo (DK-067/070). GitHub se usa para subir archivos, respaldar ramas, revisar e integrar; la cuota de Actions no impide esas operaciones. El flujo remoto de pruebas está desactivado y sin disparadores automáticos; reactivarlo o ejecutarlo requiere una nueva autorización expresa (DK-069). No se exige CI remoto para integrar lo comprobado localmente.
 
 - [Memoria persistente](../Mantenimiento/MEMORIA_PERSISTENTE_KIT.md), con su [historia](../Mantenimiento/MEMORIA_HISTORIA_KIT.md), un índice cuyo detalle está en sus tramos, en `Mantenimiento/Historia_memoria/`: estado vigente, alcance autorizado y pendientes.
 - [Decisiones](../Mantenimiento/DECISIONES_KIT.md) del responsable, con la delegación del mantenimiento y lo reservado.
@@ -88,6 +88,25 @@ Integrar una versión en la rama principal antes de adoptarla en un proyecto usu
 ## Seguimiento de mejoras
 
 Usar el [registro de mejoras](../Mantenimiento/REGISTRO_MEJORAS_KIT.md), que dice en qué tramo va una entrada nueva, para relacionar problema, regla existente, brecha, propuesta, archivos y comprobación. Conservar estados y fundamentos. Separar preparación local, integración y publicación; la adopción en cada proyecto requiere su propio alcance y autorización.
+
+## Efecto y autorización de cada acción
+
+Antes de actuar, identificar el efecto solicitado y el permiso vigente para él. Un resultado no autoriza automáticamente el siguiente; tampoco se vuelve a pedir permiso para un paso que ya está autorizado. La delegación del mantenimiento conserva sus reservados y los controles de aprobación de la aplicación.
+
+| Acción | Resultado y límite |
+|---|---|
+| Consultar o diagnosticar | Leer y responder; no crea cambios por una pregunta de opinión. |
+| Registrar o implementar | Escribir en los archivos y rutas autorizados; no acredita pruebas ni aceptación. |
+| Verificar | Comprobar el riesgo concreto del cambio con alcance razonado; conservar resultados y límites. |
+| Guardar | Crear un commit local; no lo respalda en el remoto. |
+| Subir | Enviar archivos o ramas al remoto; no integra, no publica una versión ni ejecuta pruebas de Actions desactivadas. |
+| Integrar | Incorporar lo revisado a la rama principal dentro del permiso vigente; no publica una versión ni acredita aceptación pendiente. |
+| Preparar una versión | Clasificar MAYOR/MENOR/PARCHE y proponer alcance, adopción y comprobaciones; mantener «Sin publicar» y la última versión publicada. |
+| Publicar y etiquetar | Publicar formaliza la versión y concilia sus referencias; etiquetar fija el punto de distribución tras integrar. Son acciones distintas, con la autorización requerida para cada una. |
+| Reinstalar o adoptar | Reinstalar actualiza las copias personales de comandos; adoptar cambia un proyecto en su propia sesión y con sus permisos. Una cosa no demuestra la otra. |
+| Cerrar, borrar o revertir | Cerrar requiere una orden de cierre y conciliar continuidad; borrar o revertir exige comprobar objeto, preservación y permiso. No se deducen de terminar una implementación. |
+
+Si un alcance inicialmente mecánico termina cambiando una obligación del núcleo, volver a clasificar antes de integrar o proponer publicación. Por ejemplo: sustituir «correr todo al entregar» por una decisión según riesgo es MENOR; mejorar solo el selector es PARCHE. La tanda conjunta toma MENOR. Los errores de clasificación se corrigen con una anotación fechada, preservando el registro anterior.
 
 ## Casos y roadmap
 
