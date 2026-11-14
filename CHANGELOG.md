@@ -27,6 +27,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Cambiado
 
+- Caso de retoma con doce pendientes validado en tercera ejecución; siguiente escenario preparado ([MK-293](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Evaluación de repetición de retoma: mejoras técnicas observadas y fallo de agrupación pendiente ([MK-291](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Continuidad de cierre y propuesta de publicación conciliadas ([MK-281](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Criterio registrado para justificar y acotar revisiones ([MK-280](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
