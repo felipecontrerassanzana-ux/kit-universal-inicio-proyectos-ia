@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-283 — Selección razonada de pruebas antes de ejecutar · 2026-11-14 · RK-165
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Repetición de las 58 pruebas del selector dentro de mantenimiento pese a DK-067; las órdenes mecánicas y la selección por carpeta facilitaron el incumplimiento. | DK-067/070: justificar cambio, fallo posible, comprobación y evidencia reutilizable antes de ejecutar; no correr por rutina ni repetir suites válidas. | AGENTS exigía ejecutar el flujo al integrar, el núcleo pedía todas al entregar, Python se ejecutaba por carpeta y cualquier Markdown disparaba la conversión global. | Conciliados núcleo, plantilla breve, manual, recursos y mantenimiento. Selector permite --prueba por archivo/clase/método, --motivo obligatorio al correr, deduplicación de selecciones solapadas, parciales sin marca global y fallo si Python ejecuta cero casos. Eliminada dependencia global de Markdown; mapa auditado del selector a su archivo de pruebas. | AGENTS, CONTRIBUTING, núcleo 05, plantilla 11, README y manual, recurso Pruebas_por_alcance (documentación y ayuda), selector y sus pruebas, decisiones, C-72, roadmap y registros. |
+
+Auditoría sin ejecutar suites de tres tandas: registro proporcional, cero grupos; corrección de pruebas locales, solo test_alcance_del_flujo.py; continuidad transversal, conserva dependencias y selección conservadora. Se eligieron y comunicaron 26 casos (7 nuevos, 19 existentes), todos en verde, 6,5 s. Revisión posterior: octavo caso nuevo contra cero ejecuciones y repetición justificada solo del caso real afectado; 2/2, 1,6 s. Total 27 casos distintos y 28 ejecuciones. No se corren suites completas, guías, instalador ni mudanza por esta modificación. Ruff sobre los tres Python editados y comprobación documental final; cambios de Pruebas_por_alcance.py solo en ayuda y docstring, sin cambio funcional. Fuente oficial de selección unittest (-p/-k): https://docs.python.org/3/library/unittest.html, consultada 2026-11-14; ejecución real observada. No deja marca verde global ni acredita mínimo automático de todo el mapa o cumplimiento futuro: RK-186 conserva aceptación conductual. Corrección de textos contradictorios con DK-067, sin publicación ni etiqueta; versión publicada sigue 3.25.1 y propuesta de publicación pendiente.
+
 ## MK-282 — Pruebas solo locales y subidas a GitHub preservadas · 2026-11-14
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

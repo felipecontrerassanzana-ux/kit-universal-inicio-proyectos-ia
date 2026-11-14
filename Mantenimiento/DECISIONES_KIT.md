@@ -8,6 +8,7 @@ Creado el 2026-10-17, al terminar de adoptar la versión 3.0.0 en el propio mant
 
 | ID | Fecha | Decisión | Alcance | Fuente |
 |---|---|---|---|---|
+| DK-070 | 2026-11-14 | Aplicar DK-067 antes de ejecutar: conciliar mandatos mecánicos y precisar selección por archivo/clase/método; no repetir evidencia válida ni activar suites por registros | Autoriza corrección de reglas y selector (RK-165, MK-283); no publica versión ni acredita cumplimiento futuro | Felipe: «hazlo es importante», tras revisar la brecha de pruebas innecesarias |
 | DK-069 | 2026-11-14 | Pruebas y análisis en local; desactivar el flujo de pruebas en GitHub y retirar disparadores automáticos. Subir archivos, respaldar ramas y revisar/integrar sigue permitido con evidencia local | Sustituye la exigencia de CI remoto de DK-040/053/056; una nueva ejecución remota exige autorización expresa | Felipe: «corrigelo ... si permite subir los archivos ... las pruebas se hacen en local» |
 | DK-068 | 2026-11-13 | Cierre de sesión con continuidad documental y pendientes conservados | No pausa el mantenimiento ni aprueba publicar 3.25.2 | Invocación explícita de kit-cierre |
 | DK-067 | 2026-11-13 | Justificar necesidad y alcance de revisiones antes de ejecutarlas o repetirlas; texto sin efecto funcional no dispara suites por sí solo | Criterio de revisión y registro; auditoría del selector pendiente | Pedido explícito de Felipe en esta conversación |
@@ -75,6 +76,10 @@ Creado el 2026-10-17, al terminar de adoptar la versión 3.0.0 en el propio mant
 | DK-058 | 2026-11-13 | Conducción por cualquier agente que ejecute el kit, con los mismos límites; ver apartado propio | Mantenimiento | Felipe, al continuar RK-184: «Cualquier agente que ejecute el kit, con los mismos límites» |
 
 | DK-059 | 2026-11-13 | Modelos, razonamiento y consumo antes de reparar; conservar medidor, avisos y skills transversales. Implementación diferida a la próxima tanda; modelos y umbrales sin aprobar | Prioridad del mantenimiento | Felipe: «antes de cualquier reparación debemos establecer bien el modelo pero acotado al consumo»; «lo dejamos para la siguiente tanda» |
+
+## DK-070 · Materializar la selección razonada de comprobaciones
+
+2026-11-14. Felipe ordenó aplicar las dos correcciones propuestas tras auditar el incumplimiento de DK-067: conciliar las instrucciones que exigían suites por integrar/publicar/entregar y completar RK-165 con selección más precisa. Antes de ejecutar, identificar cambio, fallo posible, comprobación que lo detecta y evidencia reutilizable; comunicar el alcance. No correr pruebas sin riesgo pertinente ni repetirlas dentro de suites mayores. Suites completas solo por impacto transversal, incertidumbre o aceptación concreta, con fundamento previo; publicar, entregar o cambiar la configuración no es motivo suficiente. Se autoriza conciliar núcleo, plantilla breve, manual, guías y mantenimiento e implementar selección explícita por archivo/clase/método, motivo obligatorio y ausencia de marca global para selecciones parciales. Las pruebas de código no acreditan conducta futura; esa aceptación sigue en RK-186. Complementa DK-067 y sustituye los mandatos mecánicos incompatibles; no autoriza publicar ni etiquetar. Conserva DK-069: pruebas locales y subidas de archivos permitidas.
 
 ## DK-069 · Pruebas locales y publicación de archivos separadas
 
