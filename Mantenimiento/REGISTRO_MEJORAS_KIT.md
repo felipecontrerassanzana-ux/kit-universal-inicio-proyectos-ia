@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-288 — Prepara una sola copia de aceptación fuera de Temp sin acreditar acceso del cliente · 2026-11-14 · RK-189
 - MK-287 — Autorización general de aceptación y publicación aclarada · 2026-11-14
 - MK-286 — Cierre con preparación no aceptada y acceso por resolver · 2026-11-14
 - MK-285 — Aceptación transversal preparada por cliente, sin ejecuciones · 2026-11-14

@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-288 — Prepara una sola copia de aceptación fuera de Temp sin acreditar acceso del cliente · 2026-11-14 · RK-189
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Se volvió a indicar Temp pese al bloqueo informado de VS Code | DK-072/074 y RK-189: comprobar primero una copia desde el cliente real | La lectura ampliada del mantenimiento se confundió con solución al acceso de VS Code | Copia fiel del caso 01 en Proyectos IA, sin modificar herramientas, originales ni permisos globales; acceso desde cliente todavía pendiente | Memoria vigente, roadmap, C-72 y registros de esta unidad; copia, workspace, guion y manifiesto técnicos fuera del repositorio |
+
+Preparación local de una sola copia ficticia mediante copiar_proyecto.py con home ficticio aislado. Coinciden las 15 huellas iniciales; Git limpio y sin remoto. No se ejecutaron pruebas del proyecto ni escenarios interactivos. La ruta activa se conserva en memoria. No acredita aceptación, acceso desde la nueva ventana ni publicación. Procedencia: corrección de Felipe y preparación/verificación de Codex en VS Code.
+
 ## MK-287 — Autorización general de aceptación y publicación aclarada · 2026-11-14
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

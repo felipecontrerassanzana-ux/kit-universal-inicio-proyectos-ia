@@ -164,6 +164,10 @@ Antes del cierre, el hilo propio identificado registró source=vscode, originato
 
 DK-073 autoriza cierre con comprobación previa del estado de integración; no publicación. Próxima tanda: resolver primero ubicación y acceso real de un único caso; después observar y evaluar sus acciones, sin ejecutar los nueve por rutina. Preparación, validación de código, aceptación e integración/publicación siguen separadas.
 
+### Corrección de acceso de C-72 · 2026-11-14 · MK-288
+
+En una retoma nueva, el mantenimiento comprobó la lectura de Temp fuera del aislamiento y después volvió a indicar ese workspace a Felipe. Felipe recordó que VS Code no podía leer allí. La lectura ampliada del mantenimiento no acredita acceso del cliente evaluado; RK-189 sigue abierto. Se preparó solo el caso 01 fuera de Temp, en Proyectos IA/Pruebas del kit/Aceptacion 2026-11-14, mediante el copiador existente, sin cambiar su restricción ni tocar originales. Quince huellas coinciden con el manifiesto inicial; copia fiel, Git limpio, sin remoto, workspace relativo con una sola carpeta y guion fuera del caso. No se ejecutó el escenario ni se observó acceso desde una conversación nueva. La ubicación activa y el próximo control quedan en memoria y roadmap; la preparación original se conserva.
+
 ## C-71 · Kit Universal · modelos, consumo y avisos de Codex
 
 2026-11-13. Evaluación de Codex, gpt-6.1-sol, autorizada por Felipe antes de reparar RK-186 y continuar RK-184/RK-185. Se leyeron los skills retomar/cierre, perfiles y niveles, AHORRO_DE_CONTEXTO.md, medidor y ganchos, configuración instalada y diferencias de continuidad. Claude: medidor por proyecto/sesión/comando y aviso UserPromptSubmit desde 150k tokens de contexto, no cuota restante. Codex instalado: SessionStart informa modelo; no hay aviso de consumo en ese hooks.json. MK-268 evita consumo atribuido a Claude, pero no implementa lector nativo de Codex.
