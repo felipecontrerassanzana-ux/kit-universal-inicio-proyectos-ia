@@ -38,6 +38,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Corregido
 
+- Retoma sin consulta remota y contadores conservados ante fallos en la reserva de avisos; repetición de aceptación preparada ([MK-290](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Ubicación del primer ensayo de aceptación fuera de Temp, con acceso desde el cliente aún pendiente ([MK-288](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Autorización general de aceptación y publicación aclarada; lo pendiente es completar ejecución y criterios ([MK-287](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Continuidad de aceptación preparada, acceso al cliente pendiente y distinción de avisos de modelo, cuota y conversación larga ([MK-286](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).

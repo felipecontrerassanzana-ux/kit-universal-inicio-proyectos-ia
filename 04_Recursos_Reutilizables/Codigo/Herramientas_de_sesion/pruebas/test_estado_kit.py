@@ -37,6 +37,16 @@ class PruebasVersion(unittest.TestCase):
 
 
 class PruebasAcceso(unittest.TestCase):
+    def test_sin_red_no_invoca_git_y_conserva_comandos(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = Path(tmp)
+            (raiz / "README.md").write_text(readme("3.25.1"), encoding="utf-8")
+            with mock.patch.object(ek, "git", side_effect=AssertionError("no debe invocar Git")):
+                texto = "\n".join(ek.informe(raiz, inicio=raiz, sin_red=True))
+            self.assertIn("KIT_GITHUB: SIN_COMPROBAR", texto)
+            self.assertIn("--sin-red", texto)
+            self.assertIn("COMANDOS: SIN_INSTALAR", texto)
+
     def test_los_mensajes_de_autenticacion_se_distinguen_de_la_red(self) -> None:
         for texto in ("remote: Repository not found.", "fatal: Authentication failed for 'https://github.com/x/y/'",
                       "fatal: could not read Username for 'https://github.com': terminal prompts disabled",

@@ -294,6 +294,8 @@ def main(argumentos: list[str] | None = None) -> int:
     medidor.add_argument("--proyecto", type=Path, default=Path.cwd())
     medidor.add_argument("--aplicacion", choices=("codex", "claude-code", "opencode", "desconocida"))
     medidor.add_argument("--sesion", type=Path)
+    sub.choices["retomar"].add_argument("--sin-red", action="store_true",
+                                       help="omitir la consulta remota de actualizaciones del kit")
     args = analizador.parse_args(argumentos)
     raiz = args.proyecto.resolve()
     if args.orden == "consumo":
@@ -346,7 +348,7 @@ def main(argumentos: list[str] | None = None) -> int:
                 lineas = estado_proyecto.informe_ubicacion(raiz, args.registro, args.registrar, hoy)
             elif args.orden == "retomar":
                 lineas = estado_proyecto.informe_retomar(raiz, args.registro, hoy, args.marcas, args.carpeta_proyectos)
-                lineas += ["", "## Versión del kit y sus actualizaciones", "", *estado_kit.informe()]
+                lineas += ["", "## Versión del kit y sus actualizaciones", "", *estado_kit.informe(sin_red=args.sin_red)]
                 lineas_entorno = entorno.informe()
                 lineas += ["", "## Entorno disponible", "", *lineas_entorno]
                 declarados = declarados_en_la_memoria(raiz)

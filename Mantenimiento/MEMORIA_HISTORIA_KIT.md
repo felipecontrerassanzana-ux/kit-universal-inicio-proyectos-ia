@@ -15,6 +15,7 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
+- 2026-11-14 · Calificación de observaciones y preparación de repetición del caso 01
 - 2026-11-14 · Cierre de sesión: caso 01 con observaciones
 - 2026-11-14 · Caso 01 evaluado con observaciones y conjunto conservado
 - 2026-11-14 · Primera copia de aceptación fuera de Temp; acceso del cliente pendiente

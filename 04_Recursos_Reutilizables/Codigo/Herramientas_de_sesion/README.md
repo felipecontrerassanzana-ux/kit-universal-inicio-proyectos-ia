@@ -188,3 +188,7 @@ El 2026-11-03 se ejecutó, sobre una copia temporal de un proyecto real con Git,
 ### Consumo e identidad por aplicación
 
 `sesion.py consumo --aplicacion codex` consulta el registro del hilo identificado por el entorno, sin ejecutar cierre. Conserva avisos por ventana en el equipo. La cobertura de Codex devuelve SIN_REGISTRO mientras no haya lector compatible: se declara manualmente. Claude requiere un registro explícito de esta sesión mediante `--sesion`; no se elige el último por fecha. Consultas denegadas de GitHub o WSL se informan sin atribuir ausencia.
+
+### Retoma con red prohibida
+
+`sesion.py retomar --sin-red` omite la consulta remota de actualizaciones del kit, conserva la lectura local y los comandos instalados y declara GitHub sin comprobar. No sustituye el aislamiento de red del equipo ni autoriza otras conexiones.

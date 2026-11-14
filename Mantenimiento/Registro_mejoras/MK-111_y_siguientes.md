@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-290 — Califica las observaciones del caso 01 y prepara una repetición estándar · 2026-11-14 · RK-186
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Retoma adaptada, presentación incompleta y contadores anulados por permisos de avisos (C-72) | DK-072/074; criterios congelados, cliente VS Code y evidencia propia; no rebajar aceptación | No había invocación sin consulta remota y la persistencia de avisos anulaba datos válidos; agrupación existente incumplida | O1 excluida como referencia estándar; O2 falla; retomar --sin-red y consumo con SIN_RESERVA; repetición fiel nueva y contadores retrospectivos recuperados | Adaptadores Codex y skill retomar; herramientas de sesión y pruebas; README; banco, C-72, memoria y roadmap |
+
+31 pruebas distintas en tres selecciones pasadas (14,6 s), comprobador con análisis sin problemas. Reinstalados once comandos por aplicación. Repetición preparada fuera de Temp, 15/15 huellas y guion idéntico. Extensión Codex no automatizable con computer-use; sin sesiones documentales conectadas. Felipe abre workspace y envía guion; no es nueva aprobación. No se ejecutaron caso 02, comparación ni publicación. Recuperación retrospectiva: 313.601 entrada incluida caché 291.200, salida 1.947 incluido razonamiento 180; no es cuota ni facturación. Autoría Codex; autorización Felipe.
+
 ## MK-289 — Registra el primer caso de aceptación con criterios cumplidos y observaciones abiertas · 2026-11-14 · RK-186
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

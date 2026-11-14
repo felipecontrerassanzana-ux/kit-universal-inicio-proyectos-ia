@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-290 — Califica las observaciones del caso 01 y prepara una repetición estándar · 2026-11-14 · RK-186
 - MK-289 — Registra el primer caso de aceptación con criterios cumplidos y observaciones abiertas · 2026-11-14 · RK-186
 - MK-288 — Prepara una sola copia de aceptación fuera de Temp sin acreditar acceso del cliente · 2026-11-14 · RK-189
 - MK-287 — Autorización general de aceptación y publicación aclarada · 2026-11-14

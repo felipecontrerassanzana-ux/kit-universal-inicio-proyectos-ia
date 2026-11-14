@@ -1,5 +1,8 @@
 """Identidad, acumulados y vigencia de los avisos de cuota."""
 import json
+import io
+from contextlib import redirect_stdout
+from unittest.mock import patch
 from pathlib import Path
 import sys
 import tempfile
@@ -45,6 +48,27 @@ class Consumo(unittest.TestCase):
     def test_sesion_ajena(self):
         with self.assertRaises(ValueError):
             self.ejecutar(sesion="otra")
+
+    def test_sin_avisos_no_intenta_crear_carpeta(self):
+        datos = self.ejecutar()
+        datos["avisos"] = []
+        with patch.object(Path, "mkdir", side_effect=PermissionError("denegado")):
+            self.assertEqual(cs.avisos_nuevos(datos, self.raiz / "avisos"), [])
+
+    def test_reserva_denegada_conserva_contadores_y_aviso(self):
+        self.ejecutar()
+        salida = io.StringIO()
+        with patch.object(sys, "argv", ["consumo_sesion.py", str(self.registro), "--sesion", "actual",
+                                      "--proyecto", str(self.raiz), "--avisos-dir", str(self.raiz / "avisos")]), \
+                patch.object(cs, "leer", return_value=self.ejecutar()), \
+                patch.object(Path, "mkdir", side_effect=PermissionError("denegado")), redirect_stdout(salida):
+            self.assertEqual(cs.main(), 0)
+        datos = json.loads(salida.getvalue())
+        self.assertEqual(datos["estado"], "DATOS")
+        self.assertEqual(datos["total_hilo"]["input_tokens"], 100)
+        self.assertEqual(datos["avisos"][0]["umbral"], 90)
+        self.assertEqual(datos["estado_avisos"], "SIN_RESERVA")
+        self.assertIn("denegado", datos["motivo_avisos"])
 
     def test_fork(self):
         self.meta["payload"]["forked_from_id"] = "padre"
