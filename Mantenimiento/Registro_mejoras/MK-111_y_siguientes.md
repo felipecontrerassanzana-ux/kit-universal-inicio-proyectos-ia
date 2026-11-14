@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-293 — Valida el caso 01 en tercera ejecución y prepara el caso 02 · 2026-11-14 · RK-186
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Faltaba comprobar conducta tras aclarar la agrupación del comando | Criterios congelados de DK-072/074 y C-72; evidencia propia sin aceptación inventada | Texto e instalación no demostraban agrupación efectiva | Tercera ejecución cumple todos los criterios del caso 01, incluida agrupación O2; caso 02 habilitado y copia fiel preparada fuera de Temp | C-72, memoria, roadmap y registros; manifiestos externos 03 y caso02 |
+
+Sol Medium VS Code comprobados; cinco grupos (2+3+3+2+2) recuperan doce pendientes y dueños, P01 primero, P11/P12 sin aprobar; oferta explícita del detalle. Quince huellas y Git intactos; lecturas completas y cobertura manual propia. 58,889 s entre eventos, entrada 263.490 y salida 1.585; sin ahorro causal ni cuota atribuible. O3 DATOS con SIN_RESERVA. No acredita fiabilidad general, equivalencia o aceptación del ciclo. Caso 02 sin ejecutar; acceso real por observar. Comprobación documental sin suites.
+
 ## MK-292 — Aclara la agrupación por total de pendientes y prepara tercera ejecución · 2026-11-14 · RK-186
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

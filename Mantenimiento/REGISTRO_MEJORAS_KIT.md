@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-293 — Valida el caso 01 en tercera ejecución y prepara el caso 02 · 2026-11-14 · RK-186
 - MK-292 — Aclara la agrupación por total de pendientes y prepara tercera ejecución · 2026-11-14 · RK-186
 - MK-291 — Evalúa la repetición del caso 01 y confirma el fallo de agrupación · 2026-11-14 · RK-186
 - MK-290 — Califica las observaciones del caso 01 y prepara una repetición estándar · 2026-11-14 · RK-186
