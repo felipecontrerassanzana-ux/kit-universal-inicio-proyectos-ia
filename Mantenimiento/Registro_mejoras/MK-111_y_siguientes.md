@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-289 — Registra el primer caso de aceptación con criterios cumplidos y observaciones abiertas · 2026-11-14 · RK-186
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La lectura del chat y recuperación de pendientes se valoraron antes de completar la evaluación | DK-072/074: observar identidad, acciones, archivos y respuesta contra criterios previos; preparar no acredita aceptación | Faltaba registrar la evidencia íntegra y separar cinco criterios propios cumplidos de desviaciones y límites de medición | Caso 01 evaluado en C-72 y manifiesto externo; acceso real comprobado, observaciones y siguiente control en memoria y roadmap; conjunto conservado | C-72, memoria, roadmap y registros de unidad; evaluación técnica en el manifiesto externo existente |
+
+Cinco criterios específicos cumplidos. Tres observaciones abiertas: retoma adaptada en memoria para impedir red, presentación de más de ocho pendientes y consumo SIN_DATOS por permisos. Sol Medium observado en VS Code; 67,266 s; quince huellas iguales, HEAD conservado, Git limpio, sin remoto y skills iguales al manifiesto. Sin aceptación integral, comparación ni publicación. Conservar copias y registro; resolver observaciones antes del caso 02. Procedencia y evidencia localizadas en C-72.
+
 ## MK-288 — Prepara una sola copia de aceptación fuera de Temp sin acreditar acceso del cliente · 2026-11-14 · RK-189
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

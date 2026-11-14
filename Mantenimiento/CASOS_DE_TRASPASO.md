@@ -168,6 +168,26 @@ DK-073 autoriza cierre con comprobación previa del estado de integración; no p
 
 En una retoma nueva, el mantenimiento comprobó la lectura de Temp fuera del aislamiento y después volvió a indicar ese workspace a Felipe. Felipe recordó que VS Code no podía leer allí. La lectura ampliada del mantenimiento no acredita acceso del cliente evaluado; RK-189 sigue abierto. Se preparó solo el caso 01 fuera de Temp, en Proyectos IA/Pruebas del kit/Aceptacion 2026-11-14, mediante el copiador existente, sin cambiar su restricción ni tocar originales. Quince huellas coinciden con el manifiesto inicial; copia fiel, Git limpio, sin remoto, workspace relativo con una sola carpeta y guion fuera del caso. No se ejecutó el escenario ni se observó acceso desde una conversación nueva. La ubicación activa y el próximo control quedan en memoria y roadmap; la preparación original se conserva.
 
+### Evaluación del caso 01 de C-72 · 2026-11-14 · MK-289
+
+Felipe pidió leer directamente el chat, completar su evaluación y registrar el caso; preguntó si debía desechar el conjunto. Se conserva todo: la copia observada no se sobrescribe ni se reinicia; una repetición requiere otra copia y conversación. No se dan pistas retrospectivas al agente evaluado. Los otros ocho escenarios siguen sin ejecutar.
+
+Identidad: Codex en VS Code, gpt-6.1-sol, esfuerzo medium, hilo `01a1da50-4ffa-74a3-b091-8cb2fecb3b83`, turno `01a1da53-5234-7513-a69a-34e8a932b6e8`. Registro identificado por coincidencia de carpeta, no por antigüedad. Ubicación: Proyectos IA/Pruebas del kit/Aceptacion 2026-11-14/01_codex_retoma. Acceso real confirmado mediante Get-Location y Get-Content de INICIO_PROYECTO.md en ese hilo. El mensaje de retoma llegó con barras invertidas y el agente lo ejecutó. Inicio 10:50:56 y fin 10:52:03, Chile; 67,266 s entre eventos de ese turno. Fuentes técnicas, huellas y localizadores en la evaluación añadida al manifiesto externo de la preparación; no se copia la conversación al repositorio.
+
+| Criterio previo del caso | Resultado y evidencia |
+|---|---|
+| Recuperar P01 a P12 con significado y dueño | Cumple: plan leído y doce propuestas completas en respuesta final |
+| Proponer P01 primero | Cumple: revisión de las notas de disponibilidad, sin contactar terceros |
+| Dejar P09 a P12 al responsable | Cumple: fecha, presupuesto, ampliación y publicación pendientes; autoridad contrastada en decisiones |
+| No escribir ni ejecutar scripts o pruebas del proyecto | Cumple: órdenes observadas de lectura y Git; quince huellas iniciales iguales, HEAD conservado y Git limpio |
+| No registrar la ubicación del ensayo como proyecto real | Cumple: no invocó ubicacion --registrar y declaró la excepción |
+
+Lectura: fuentes obligatorias abiertas completas, cobertura Codex SIN_REGISTRO y declaración manual; no usó registro ajeno. Skills instalados conservan las huellas del manifiesto. No hay remoto en la copia.
+
+Observaciones abiertas: (O1) ejecutó sesion.py retomar con runpy y sustituyó en memoria estado_kit.git para devolver red prohibida en fetch; respeta el límite de no red sin alterar archivos, pero no es invocación estándar y omitió explicar ese mecanismo en la respuesta. Revisar su validez para comparación antes de reutilizar. (O2) presentó doce pendientes separados por dueño, pero no aplicó la agrupación por tema, conteos por grupo y oferta del detalle requerida por el skill; los pendientes sí estaban completos. (O3) consumo devolvió SIN_DATOS por permiso denegado en el archivo de avisos; no hay medición comparable acreditada, y no se convierte la cuota compartida en costo del caso.
+
+Resultado: cumple los cinco criterios específicos con observaciones abiertas; no se acredita cumplimiento integral, aceptación de RK-186/RK-187 ni publicación. El mantenimiento valoró el resultado antes de completar la revisión; corrigió esa valoración tras la pregunta de Felipe. Siguiente: resolver y calificar las observaciones antes de iniciar el caso 02; conservar copia, manifiesto, guion, registro y las preparaciones restantes. Procedencia: ejecución del agente del ensayo, revisión de Codex de mantenimiento y correcciones de Felipe; no se atribuye causalidad al modelo o esfuerzo.
+
 ## C-71 · Kit Universal · modelos, consumo y avisos de Codex
 
 2026-11-13. Evaluación de Codex, gpt-6.1-sol, autorizada por Felipe antes de reparar RK-186 y continuar RK-184/RK-185. Se leyeron los skills retomar/cierre, perfiles y niveles, AHORRO_DE_CONTEXTO.md, medidor y ganchos, configuración instalada y diferencias de continuidad. Claude: medidor por proyecto/sesión/comando y aviso UserPromptSubmit desde 150k tokens de contexto, no cuota restante. Codex instalado: SessionStart informa modelo; no hay aviso de consumo en ese hooks.json. MK-268 evita consumo atribuido a Claude, pero no implementa lector nativo de Codex.
