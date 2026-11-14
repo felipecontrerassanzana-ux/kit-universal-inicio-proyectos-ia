@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-292 — Aclara la agrupación por total de pendientes y prepara tercera ejecución · 2026-11-14 · RK-186
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| O2 falla dos veces; el paso 6 mezcla línea individual y agrupación sin aclarar total por todos los dueños | Agrupar más de ocho por tema, recuperar todos los pendientes y dueños, ofrecer detalle; criterios de C-72 | Ramas competidoras e interpretación posible de ocho del agente separados de cuatro del responsable | Dos ramas excluyentes por conteo total, agrupación temática prevalente y contraste previo; comando reinstalado, tercera copia fiel preparada | skill kit-retomar; C-72, memoria, roadmap y registros; manifiesto externo de repetición 03 |
+
+Aclaración del comando (PARCHE), sin obligación nueva del núcleo; acumulada en 3.26.0 pendiente. Dos pruebas existentes del instalador pasadas en 0,5 s; revisión de tres variantes; 11/11 contenidos por aplicación instalada iguales al generador; copia nueva 15/15, limpia y sin remoto. No se acredita reparación conductual por texto ni por pruebas. Criterios congelados sin cambios; repetir en conversación nueva de VS Code Sol Medium, sin pistas.
+
 ## MK-291 — Evalúa la repetición del caso 01 y confirma el fallo de agrupación · 2026-11-14 · RK-186
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
