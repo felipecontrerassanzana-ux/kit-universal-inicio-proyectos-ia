@@ -8,6 +8,7 @@ Creado el 2026-10-17, al terminar de adoptar la versión 3.0.0 en el propio mant
 
 | ID | Fecha | Decisión | Alcance | Fuente |
 |---|---|---|---|---|
+| DK-068 | 2026-11-13 | Cierre de sesión con continuidad documental y pendientes conservados | No pausa el mantenimiento ni aprueba publicar 3.25.2 | Invocación explícita de kit-cierre |
 | DK-067 | 2026-11-13 | Justificar necesidad y alcance de revisiones antes de ejecutarlas o repetirlas; texto sin efecto funcional no dispara suites por sí solo | Criterio de revisión y registro; auditoría del selector pendiente | Pedido explícito de Felipe en esta conversación |
 | DK-066 | 2026-11-13 | Integrar y reinstalar la tanda preparada con validación local | Integración e instalación; aceptación conductual pendiente | Felipe: «integra y reinstala» |
 | DK-065 | 2026-11-13 | Política Sol Medium, excepciones High/Astra y avisos 80/90 % | Implementación; eficacia pendiente de medir | Aprobación explícita de Felipe en esta sesión |
@@ -73,6 +74,10 @@ Creado el 2026-10-17, al terminar de adoptar la versión 3.0.0 en el propio mant
 | DK-058 | 2026-11-13 | Conducción por cualquier agente que ejecute el kit, con los mismos límites; ver apartado propio | Mantenimiento | Felipe, al continuar RK-184: «Cualquier agente que ejecute el kit, con los mismos límites» |
 
 | DK-059 | 2026-11-13 | Modelos, razonamiento y consumo antes de reparar; conservar medidor, avisos y skills transversales. Implementación diferida a la próxima tanda; modelos y umbrales sin aprobar | Prioridad del mantenimiento | Felipe: «antes de cualquier reparación debemos establecer bien el modelo pero acotado al consumo»; «lo dejamos para la siguiente tanda» |
+
+## DK-068 · Cerrar la sesión conservando pendientes y propuestas
+
+2026-11-13. Felipe invocó explícitamente kit-cierre. Reiteró la orden el 2026-11-14 tras quedar el cierre interrumpido por el tamaño del estado. Autoriza conciliar los registros y la memoria, guardar el cierre y verificarlo. La publicación 3.25.2 es una propuesta pendiente; esta orden no autoriza publicar ni etiquetar. Se conservan aceptación conductual, comparación de modelos y conciliación de la regla de versiones pendientes. No es pausa ni cierre del mantenimiento.
 
 ## DK-067 · Razonar la necesidad y alcance de cada revisión
 
