@@ -4,6 +4,14 @@ v0.6 · 2026-10-13 · referencia kit 3.25.1. Desde esta versión el archivo vive
 
 «Trabajo sobre el equipo» significa, para este módulo, acceso autorizado a carpetas, lectura/escritura de archivos y ejecución de comandos. No significa necesariamente ejecución de código directamente en Windows: el agente puede usar WSL, contenedor o entorno remoto con acceso mediado a archivos. Un chat o aplicación de escritorio por sí solos no acreditan esos tres requisitos.
 
+## Contexto efectivo de ejecución
+
+Aplicación, cliente, modelo, sesión y permisos son datos distintos. Usar evidencia de esta ejecución o la declaración explícita del adaptador, nunca la última conducción de la memoria ni la mera existencia de registros. La pausa escrita conserva su autoridad aunque la aplicación no tenga un bloqueo técnico equivalente.
+
+`sesion.py cobertura` y `sesion.py cierre --consumo` admiten `--aplicacion`. Para cobertura, solo Claude Code dispone de lector compatible y requiere `--sesion RUTA` identificada por la sesión actual, con carpeta coincidente; no se selecciona el JSONL más reciente. Codex y OpenCode declaran la lectura a mano. El consumo de Codex tiene su lector propio, con el hilo identificado por el entorno; Claude requiere su registro explícito. Sin identidad, acceso o soporte fiable se declara la medición no disponible. El [README de las herramientas de sesión](../Codigo/Herramientas_de_sesion/README.md#consumo-e-identidad-por-aplicación) precisa las órdenes.
+
+La acción de conversación nueva depende del cliente; consultar [NIVELES_DE_MODELO.md](NIVELES_DE_MODELO.md#cómo-abrir-una-conversación-nueva-en-cada-aplicación). Cerrar documentalmente, abrir conversación, compactar y borrar historial son acciones diferentes. La [documentación oficial del IDE](https://learn.chatgpt.com/docs/ide/commands), consultada el 2026-11-14, conserva `chatgpt.newChat`; documentar esa acción no acredita su ejecución en cada cliente.
+
 ## Método y registro de fuentes
 
 Se consultaron páginas oficiales por producto: instrucciones/carga, acceso/herramientas, permisos y entorno. Método: navegación y extracción textual, localizadores de sección; sin inspección de interfaces instaladas, pruebas funcionales o cargas de proyectos. La fecha de consulta no es fecha de publicación; páginas actualizadas pueden describir despliegues distintos de una instalación concreta. Documentado → inferencia de adaptación → comprobación pendiente se distinguen en cada perfil. No copiar ejemplos de configuración entre versiones ni usar una recomendación web como autorización.

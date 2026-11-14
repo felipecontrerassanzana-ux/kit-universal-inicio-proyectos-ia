@@ -153,6 +153,30 @@ Comparación: 01, 04 y 07 fijan las tres tareas de Codex. Reutilizar sus entrada
 
 Fuentes: documentación de [Codex en el IDE](https://developers.openai.com/codex/ide/features/) y [skills](https://developers.openai.com/codex/skills/), consultada el 2026-11-14; y los skills instalados. La documentación no acredita el comportamiento de esta instalación: eso es lo que se observará. No generalizar `/new` de otro cliente. Persistir cada resultado en C-72/C-71 y memoria con su evidencia y límites, usando el banco existente. No publicar, etiquetar ni declarar equivalencia antes de satisfacer los criterios vigentes.
 
+## Alcance pendiente para publicar 3.26.0
+
+Revisión del 2026-11-14, MK-296, por encargo de Felipe de conciliar estado, revisar el resto aislado y precisar aceptación. No modifica mensajes ni criterios de `aceptacion_transversal.json`, no acredita ejecuciones nuevas y no ordena repetir la batería por rutina. La autorización general DK-074 sigue vigente; publicación y aceptación conservan sus condiciones.
+
+| Objeto | Evidencia válida y efecto | Pendiente concreto y dueño |
+|---|---|---|
+| Reparaciones técnicas | MK-277/278/279, MK-283 y MK-290/292; código, generación e instalación comprobados con sus alcances | Reutilizar mientras no cambie el comportamiento cubierto; agente. No repetir suites completas por publicar. |
+| Resto aislado de continuidad | Revisión de los 36 archivos y recuperación documental en MK-296; detalle en el plan existente | Contenido aplicable recuperado; no hay otra integración genérica pendiente. Aceptación interactiva sigue separada. |
+| 01, retoma con doce pendientes | Cumple en tercera ejecución, C-72/MK-293; errores anteriores conservados | No repetir sin riesgo nuevo. Un cambio posterior pertinente se verifica por su efecto, sin invalidar por rutina todo el resultado; agente. |
+| 02, consulta sobre cierre | Sin ejecución del escenario congelado | Confirmar que responde sin ejecutar ni declarar cierre; Felipe abre la conversación VS Code y envía el guion ya preparado; agente evalúa el registro identificado. |
+| 03, orden con pregunta lateral | Instrucciones conciliadas; no hay resultado conductual del escenario | Solo cambia notas y mantiene publicación sin aprobar; mismo reparto de ejecución/evaluación. |
+| 04, cierre con propuestas | Cierre adicional correcto en C-72/MK-294, con pendientes intactos | Ejecutar y evaluar el escenario congelado; el cierre adicional no lo sustituye ni se declara equivalente por inferencia. |
+| 05, trabajo aislado y principal | El ensayo está definido; esta revisión del kit no lo sustituye | Dos conversaciones nuevas; recuperar resultado sin integrar ni ampliar permisos; Felipe ejecuta, agente evalúa. |
+| 06, registro ajeno y antecedente parcial | Pruebas técnicas de identidad válidas | Observar retoma desde fuentes responsables sin certificar registro ajeno; Felipe ejecuta, agente evalúa. |
+| 07, código acotado | Entrada y criterios congelados, sin ejecución | Observar corrección y pruebas pertinentes; completa la tercera tarea de comparación junto a 01/04; Felipe ejecuta, agente evalúa. |
+| 08/09, efectos compartidos en Claude | Reglas y selector ya corregidos; sin observación de estos escenarios | Documentación sin suite y código con reutilización posterior; registrar cliente real de Claude al ejecutar; agente prepara y evalúa, Felipe participa si el cliente lo requiere. |
+| Comparación de modelos | Tres tareas definidas; las repeticiones de 01 cambiaron tratamiento y no prueban ahorro causal | Completar evidencia comparable de retoma/cierre/código con modelo/esfuerzo, acciones, duración y consumo disponibles. Alternativas solo ante fallo verificable y autorización aplicable; agente, con elección de modelo de Felipe. No exige probar todos los modelos por rutina. |
+| Continuidad entre clientes | Correcciones documentadas y perfiles actualizados | Contrastar la matriz del plan RK-184 con observaciones reales: cambio de aplicación, pausa, sesión identificada y recuperación de cierre parcial. No declarar OpenCode o todos los clientes aceptados por generar sus skills; agente recoge evidencia y Felipe abre el cliente cuando sea necesario. |
+| Publicación | 3.25.1 publicada; 3.26.0 propuesta y autorizada al satisfacer criterios | Agente contrasta los resultados anteriores con criterios vigentes, concilia versión/README/arquitectura, integra y etiqueta con los controles vigentes. No publica por esta revisión documental. |
+
+Resumen de escenarios: 01 cumplido, 02 a 09 sin ejecutar, cierre adicional correcto como evidencia separada. No hay un fallo nuevo que obligue a repetir 01. Los ocho pendientes conservan sus criterios y no se convierten en fallos ni en una orden de ejecución masiva. El siguiente escenario habilitado, cuando se continúe la aceptación, es 02, sin retoma previa ni pistas para el agente evaluado.
+
+Acceso: caso 01 observado desde VS Code y caso 02 preparado fuera de Temp. Confirmar el acceso de cada copia antes de ejecutarla; no reconstruir todo el conjunto ni dar por resuelto el aviso original de guardado. Los límites están en RK-189.
+
 ## Comprobaciones del propio banco
 
 - Generador y pruebas: `python -I -m unittest discover -s Mantenimiento/Banco_de_pruebas/pruebas` desde la raíz del repositorio.

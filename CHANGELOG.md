@@ -41,6 +41,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Corregido
 
+- Conciliación de continuidad entre aplicaciones y de reparaciones comprobadas frente a aceptación pendiente ([MK-296](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Estados del banco y resumen de casos conciliados con las evaluaciones ya realizadas ([MK-295](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Agrupación de retoma aclarada por total de pendientes, con prioridad sobre la enumeración individual ([MK-292](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Retoma sin consulta remota y contadores conservados ante fallos en la reserva de avisos; repetición de aceptación preparada ([MK-290](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
