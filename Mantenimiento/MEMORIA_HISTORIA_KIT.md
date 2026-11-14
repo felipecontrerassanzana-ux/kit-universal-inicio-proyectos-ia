@@ -15,6 +15,7 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
+- 2026-11-14 · Cierre de sesion con ajuste y resultados conciliados
 - 2026-11-14 · Resultados de pruebas conciliados en set y entradas
 - 2026-11-14 · Cierre adicional verificado; continuar con otra tarea
 - 2026-11-14 · Caso 01 cumple en tercera ejecución; caso 02 preparado
