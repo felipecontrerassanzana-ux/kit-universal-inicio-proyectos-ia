@@ -8,6 +8,8 @@ Creado el 2026-10-17, al terminar de adoptar la versión 3.0.0 en el propio mant
 
 | ID | Fecha | Decisión | Alcance | Fuente |
 |---|---|---|---|---|
+| DK-068 | 2026-11-13 | Cierre de sesión con continuidad documental y pendientes conservados | No pausa el mantenimiento ni aprueba publicar 3.25.2 | Invocación explícita de kit-cierre |
+| DK-067 | 2026-11-13 | Justificar necesidad y alcance de revisiones antes de ejecutarlas o repetirlas; texto sin efecto funcional no dispara suites por sí solo | Criterio de revisión y registro; auditoría del selector pendiente | Pedido explícito de Felipe en esta conversación |
 | DK-066 | 2026-11-13 | Integrar y reinstalar la tanda preparada con validación local | Integración e instalación; aceptación conductual pendiente | Felipe: «integra y reinstala» |
 | DK-065 | 2026-11-13 | Política Sol Medium, excepciones High/Astra y avisos 80/90 % | Implementación; eficacia pendiente de medir | Aprobación explícita de Felipe en esta sesión |
 | DK-064 | 2026-11-13 | Hacer RK-187 y RK-186 en ese orden, con Astra para el diseño | Trabajo de ambos asuntos; elecciones concretas e integración sujetas a sus límites | Órdenes de Felipe en esta sesión |
@@ -72,6 +74,14 @@ Creado el 2026-10-17, al terminar de adoptar la versión 3.0.0 en el propio mant
 | DK-058 | 2026-11-13 | Conducción por cualquier agente que ejecute el kit, con los mismos límites; ver apartado propio | Mantenimiento | Felipe, al continuar RK-184: «Cualquier agente que ejecute el kit, con los mismos límites» |
 
 | DK-059 | 2026-11-13 | Modelos, razonamiento y consumo antes de reparar; conservar medidor, avisos y skills transversales. Implementación diferida a la próxima tanda; modelos y umbrales sin aprobar | Prioridad del mantenimiento | Felipe: «antes de cualquier reparación debemos establecer bien el modelo pero acotado al consumo»; «lo dejamos para la siguiente tanda» |
+
+## DK-068 · Cerrar la sesión conservando pendientes y propuestas
+
+2026-11-13. Felipe invocó explícitamente kit-cierre. Reiteró la orden el 2026-11-14 tras quedar el cierre interrumpido por el tamaño del estado. Autoriza conciliar los registros y la memoria, guardar el cierre y verificarlo. La publicación 3.25.2 es una propuesta pendiente; esta orden no autoriza publicar ni etiquetar. Se conservan aceptación conductual, comparación de modelos y conciliación de la regla de versiones pendientes. No es pausa ni cierre del mantenimiento.
+
+## DK-067 · Razonar la necesidad y alcance de cada revisión
+
+2026-11-13. Felipe pidió dejar registrado que las revisiones y pruebas deben elegirse razonando su necesidad frente a la modificación concreta: no ejecutar prueba tras prueba por cambios de texto que pueden no necesitarlas. Antes de repetir una comprobación, identificar qué comportamiento, obligación, enlace o formato pudo afectarse y qué incertidumbre resolverá. Reutilizar la evidencia que siga válida y agrupar las ediciones antes de verificar. Una corrección de redacción o una anotación de estado sin efecto funcional no justifica por sí sola suites de código, conversión de todos los documentos ni otra corrida completa. Si el selector amplía por una base ajena o una dependencia demasiado gruesa, revisar la causa antes de aceptar ese alcance; el resultado del selector no sustituye el juicio. Mantener comprobaciones necesarias ante cambios de comportamiento, rutas, interfaces, reglas o evidencia invalidada. Alcance de esta orden: registrar el criterio, el exceso observado y la mejora pendiente en los documentos existentes; no implementar ahora el cambio del selector ni del núcleo. Evidencia en C-72; auditoría pendiente en RK-165.
 
 ## DK-066 · Integrar y reinstalar la tanda de consumo y operatividad
 
