@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-286 — Cierre con preparación no aceptada y acceso por resolver · 2026-11-14
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La conversación creció sin advertencia manual temprana y la preparación de pruebas en Temp no se verificó desde el cliente; hay que preservar límites y pendientes antes de continuar. | DK-073 autoriza cierre y comprobación previa del estado de integración. DK-067/070: no repetir suites por registros. Preparación no acredita accesibilidad, ejecución ni aceptación. | MK-285 comprobó copias y huellas pero no acceso efectivo de VS Code. Se confundió la expectativa de aviso por longitud con el gancho de modelo y la cuota; faltó conducción temprana de conversación nueva. | Cierre y continuidad conciliados: nueve casos sin ejecutar; bloqueo de acceso/guardado informado, sin descartar trabajo; RK-189 propone resolver ubicación y comprobar primero un solo caso. RK-187 conserva revisar aviso de conversación larga. Límites de computer-use, registros y caché explicitados; publicación y etiqueta pendientes. | Decisiones, C-72, roadmap, memoria e historia por sesion.py estado, bitácora y registros; tanda de preparación y cierre agrupada para revisión. |
+
+El punto 1 se contrastó con Git: correcciones de pruebas locales y proporcionales ya integradas; documentación de preparación respaldada aparte y agrupada con el cierre. No se publican 3.26.0 ni etiqueta por la referencia al punto 1. Todos los escenarios siguen sin ejecución ni aceptación. La lectura aislada de Temp fue denegada; con acceso ampliado se vio herencia bloqueada/ACL privada, sin probar prohibición general de VS Code ni causa exacta del bloqueo. El aviso de guardar no se observó ni resolvió y no se descartó contenido. La guía computer-use dice «Do not automate ... Codex extensions within Windows apps»; no se operó esa extensión. Gancho inspeccionado: SessionStart de modelo, no consumo. Cuota del hilo a las 09:45 Chile: 61 %/71 %, sin umbral 80/90; última entrada de ese corte 384.228 tokens, sin confundirla con cuota o contexto restante. No hubo aviso temprano manual de longitud. Cierre solo documental: cero pruebas nuevas; se reutilizan MK-283/284/285 con sus límites y se comprueban estructura, enlaces y estado final. La verificación de cierre debe distinguir pendientes de aceptación no bloqueantes de guardado/integración pendiente; no declarar completo por una salida mecánica si falta continuidad real.
+
 ## MK-285 — Aceptación transversal preparada por cliente, sin ejecuciones · 2026-11-14
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
