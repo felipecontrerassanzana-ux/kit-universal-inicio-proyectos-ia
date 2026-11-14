@@ -8,6 +8,7 @@ Creado el 2026-10-17, al terminar de adoptar la versión 3.0.0 en el propio mant
 
 | ID | Fecha | Decisión | Alcance | Fuente |
 |---|---|---|---|---|
+| DK-074 | 2026-11-14 | Aclaración: la autorización general para completar la aceptación y publicar 3.26.0 al satisfacer los criterios ya está dada; falta ejecución, no otra aprobación del objetivo | Corrige la interpretación de falta de permiso en memoria y DK-071/073; conserva validación, límites y controles de aprobación concretos | Felipe: «no entiendo ... si te dije que lo hicieras» y «anotalo entonces» |
 | DK-073 | 2026-11-14 | Cerrar la sesión y comprobar antes el estado de integración del punto 1, resolviendo lo necesario | Cierre y continuidad de la tanda preparada; no sustituye aceptación ni autoriza publicar/etiquetar 3.26.0 | Felipe: «hazlo pero antes ve haz el punto 1 si fuese necesario» |
 | DK-072 | 2026-11-14 | Avanzar con aceptación de Codex y casos comunes afectados en Claude; Codex se observará en VS Code | Preparación de entradas/copias ficticias y evaluación por evidencia; no publica ni da por aceptado un escenario sin ejecución | Felipe: «haz lo que propones» y elección «Codex en VS Code» |
 | DK-071 | 2026-11-14 | Conciliar la clasificación y los límites de acciones de la tanda: el cambio de obligación del núcleo de MK-283 corresponde a MENOR, propuesta 3.26.0 | Autoriza corrección documental y de la solicitud; no publica ni etiqueta; conserva aceptación pendiente y permisos de integración | Felipe: «haz los cambios necesarios debes tener claro todo tipo de acciones» |
@@ -79,6 +80,10 @@ Creado el 2026-10-17, al terminar de adoptar la versión 3.0.0 en el propio mant
 | DK-058 | 2026-11-13 | Conducción por cualquier agente que ejecute el kit, con los mismos límites; ver apartado propio | Mantenimiento | Felipe, al continuar RK-184: «Cualquier agente que ejecute el kit, con los mismos límites» |
 
 | DK-059 | 2026-11-13 | Modelos, razonamiento y consumo antes de reparar; conservar medidor, avisos y skills transversales. Implementación diferida a la próxima tanda; modelos y umbrales sin aprobar | Prioridad del mantenimiento | Felipe: «antes de cualquier reparación debemos establecer bien el modelo pero acotado al consumo»; «lo dejamos para la siguiente tanda» |
+
+## DK-074 · Autorización general aclarada para la próxima tanda
+
+2026-11-14. Felipe aclaró que ya había ordenado completar el trabajo, incluida su aceptación y publicación, y pidió registrar esta aclaración. La autorización general existe: resolver los bloqueos, ejecutar y evaluar las pruebas pertinentes y publicar 3.26.0 cuando se satisfagan los criterios acordados, dentro de los permisos vigentes. No volver a presentar el objetivo completo como pendiente de autorización humana. Lo pendiente es su ejecución y evidencia: acceso real a una copia, observación de los escenarios en el cliente elegido y comparación controlada. No declarar aceptación sin resultados ni reducir criterios para ocultar fallos; los límites de herramientas y controles de aprobación de acciones concretas siguen vigentes y se explican por su causa real. Este pedido autoriza registrar la aclaración, no afirma que las pruebas o la publicación ya ocurrieron. Corrige y sustituye la interpretación de ausencia de autorización general de publicación que quedó en la memoria y en los registros DK-071/073, conservados como antecedentes. No implica distribuir públicamente el repositorio privado, cambiar licencia, ampliar gastos ni modificar proyectos originales.
 
 ## DK-073 · Cierre con comprobación previa de integración
 

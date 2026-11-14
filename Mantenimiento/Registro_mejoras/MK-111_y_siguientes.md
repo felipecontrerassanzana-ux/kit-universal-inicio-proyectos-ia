@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-287 — Autorización general de aceptación y publicación aclarada · 2026-11-14
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Tras el cierre, la memoria aún decía publicación sin autorizar pese a la aclaración de Felipe sobre el objetivo ya ordenado. | DK-074: conservar autorización general vigente y distinguir permiso, ejecución, aceptación y publicación; no inventar resultados ni reducir criterios. | La aclaración estaba solo en el chat y la próxima retoma podía volver a pedir autorización del objetivo completo. | Nueva decisión DK-074 y memoria alineada: autorización general ya dada; completar bloqueos y validación y publicar 3.26.0 al satisfacer criterios. Se preservan controles de acciones concretas, restricciones y registros previos. | DECISIONES_KIT.md, MEMORIA_PERSISTENTE_KIT.md, historia y su índice, registro de mejoras y CHANGELOG. |
+
+Corrección documental expresa; cero pruebas de código nuevas, sin ejecución de modelos, publicación ni etiqueta. Se revisan decisión/memoria, sustituciones y enlaces/índices mediante unidad.py; se reutiliza evidencia ejecutable previa. La validación y aceptación siguen pendientes por falta de ejecución, no por otra autorización general. Los bloqueos de ubicación y cliente siguen en RK-189/RK-186. No se amplían distribución pública, licencia, gasto ni proyectos originales.
+
 ## MK-286 — Cierre con preparación no aceptada y acceso por resolver · 2026-11-14
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

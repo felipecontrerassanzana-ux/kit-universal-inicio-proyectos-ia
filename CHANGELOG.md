@@ -37,6 +37,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Corregido
 
+- Autorización general de aceptación y publicación aclarada; lo pendiente es completar ejecución y criterios ([MK-287](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Continuidad de aceptación preparada, acceso al cliente pendiente y distinción de avisos de modelo, cuota y conversación larga ([MK-286](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Clasificación de la tanda como propuesta MENOR 3.26.0 y distinción entre preparar, subir, integrar, publicar y etiquetar ([MK-284](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Pruebas proporcionales con motivo previo, selección concreta y reutilización de evidencia; conciliadas las instrucciones que exigían suites por rutina ([MK-283](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
