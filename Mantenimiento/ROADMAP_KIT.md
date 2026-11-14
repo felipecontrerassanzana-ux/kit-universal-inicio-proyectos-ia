@@ -198,6 +198,10 @@ Actualización de esta tanda: Felipe aprobó expresamente la política y umbrale
 Avance MK-278: implementada la consulta del medidor desde sesion.py consumo y cierre, con hilo del entorno y reservas atómicas de avisos por hilo/límite/ventana/umbral. Reutilizadas por archivo las correcciones de RK-184/185 (autoría Codex, MK-268): cobertura explícita, entorno sin falsas ausencias, consumo Claude identificado y conversación nueva según cliente. Generación Codex incorpora control de intención, conciliación integral y consulta de consumo. Instalación de los once comandos comprobada en destino temporal. Observado en esta sesión: cobertura Codex SIN_REGISTRO y consumo del hilo correcto; cuota actualizada 37 %/52 % tras reinicio. Pendientes de aceptación: seis conversaciones nuevas del diseño, comparación controlada de modelos e instalación personal tras integración. No hay aviso automático durante una solicitud del modelo. Las pruebas de herramientas no acreditan esos pendientes.
 
 
+## Aclaración de agrupación aplicada · 2026-11-14 · MK-292
+
+C-72: paso 6 corregido para contar todos los pendientes antes de separar dueños; hasta ocho, línea individual; más de ocho, grupos temáticos numerados con conteos, códigos, significados y oferta del detalle, con prioridad sobre la línea individual. Aclaración instalada y validada en generación; no reparación conductual acreditada. Tercera ejecución fiel preparada con criterios y guion conservados, nuevo manifiesto externo y acción de Felipe en memoria. Evaluarla antes del caso 02. Los resultados previos se conservan; no se repiten por rutina ni se cambian criterios.
+
 ## Resultado de la repetición · 2026-11-14 · MK-291
 
 C-72: invocación estándar sin red y contadores con SIN_RESERVA observados; agrupación O2 FALLA otra vez pese al skill leído. Los doce pendientes y sus dueños están completos. Copias y evidencias conservadas, sin aceptación ni comparación causal. Resolver ejecución de la agrupación antes de otra repetición; caso 02 sigue bloqueado por ese criterio. La preparación de MK-290 ya fue ejecutada, no vuelve a proponerse como pendiente.
