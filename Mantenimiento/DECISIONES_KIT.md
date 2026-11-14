@@ -8,6 +8,7 @@ Creado el 2026-10-17, al terminar de adoptar la versión 3.0.0 en el propio mant
 
 | ID | Fecha | Decisión | Alcance | Fuente |
 |---|---|---|---|---|
+| DK-071 | 2026-11-14 | Conciliar la clasificación y los límites de acciones de la tanda: el cambio de obligación del núcleo de MK-283 corresponde a MENOR, propuesta 3.26.0 | Autoriza corrección documental y de la solicitud; no publica ni etiqueta; conserva aceptación pendiente y permisos de integración | Felipe: «haz los cambios necesarios debes tener claro todo tipo de acciones» |
 | DK-070 | 2026-11-14 | Aplicar DK-067 antes de ejecutar: conciliar mandatos mecánicos y precisar selección por archivo/clase/método; no repetir evidencia válida ni activar suites por registros | Autoriza corrección de reglas y selector (RK-165, MK-283); no publica versión ni acredita cumplimiento futuro | Felipe: «hazlo es importante», tras revisar la brecha de pruebas innecesarias |
 | DK-069 | 2026-11-14 | Pruebas y análisis en local; desactivar el flujo de pruebas en GitHub y retirar disparadores automáticos. Subir archivos, respaldar ramas y revisar/integrar sigue permitido con evidencia local | Sustituye la exigencia de CI remoto de DK-040/053/056; una nueva ejecución remota exige autorización expresa | Felipe: «corrigelo ... si permite subir los archivos ... las pruebas se hacen en local» |
 | DK-068 | 2026-11-13 | Cierre de sesión con continuidad documental y pendientes conservados | No pausa el mantenimiento ni aprueba publicar 3.25.2 | Invocación explícita de kit-cierre |
@@ -76,6 +77,10 @@ Creado el 2026-10-17, al terminar de adoptar la versión 3.0.0 en el propio mant
 | DK-058 | 2026-11-13 | Conducción por cualquier agente que ejecute el kit, con los mismos límites; ver apartado propio | Mantenimiento | Felipe, al continuar RK-184: «Cualquier agente que ejecute el kit, con los mismos límites» |
 
 | DK-059 | 2026-11-13 | Modelos, razonamiento y consumo antes de reparar; conservar medidor, avisos y skills transversales. Implementación diferida a la próxima tanda; modelos y umbrales sin aprobar | Prioridad del mantenimiento | Felipe: «antes de cualquier reparación debemos establecer bien el modelo pero acotado al consumo»; «lo dejamos para la siguiente tanda» |
+
+## DK-071 · Clasificación de versión y distinción de acciones
+
+2026-11-14. Felipe ordenó hacer los cambios necesarios tras revisar si la tanda afectaba núcleo, documentos o mecánica. MK-283 modifica la obligación del componente 05: ya no manda correr todas las pruebas por publicar o entregar; exige decidir antes por riesgo y evidencia. Según la tabla vigente de CONTRIBUTING corresponde MENOR, propuesta 3.26.0, y esa clasificación rige la tanda acumulada. Sustituye la propuesta de parche 3.25.2 de RK-188/MK-281 para el alcance actual, sin reescribir esos antecedentes. Si solo cambiara la mecánica del selector, sería PARCHE. Se autoriza conciliar reglas de mantenimiento, propuesta, memoria, registros y solicitud de revisión; no cambiar todavía la versión publicada, publicar ni etiquetar. Preparar, comprobar, guardar, subir, integrar, publicar, etiquetar, reinstalar, adoptar y cerrar son acciones distintas: conservar permisos vigentes y no inferir una de otra. La aceptación pendiente de RK-186 y la condición de publicación se mantienen. Una aprobación automática denegada requiere resolver el permiso concreto; no eludirla con otro medio.
 
 ## DK-070 · Materializar la selección razonada de comprobaciones
 

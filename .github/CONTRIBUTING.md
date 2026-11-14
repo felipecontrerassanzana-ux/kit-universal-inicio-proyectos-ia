@@ -89,6 +89,25 @@ Integrar una versión en la rama principal antes de adoptarla en un proyecto usu
 
 Usar el [registro de mejoras](../Mantenimiento/REGISTRO_MEJORAS_KIT.md), que dice en qué tramo va una entrada nueva, para relacionar problema, regla existente, brecha, propuesta, archivos y comprobación. Conservar estados y fundamentos. Separar preparación local, integración y publicación; la adopción en cada proyecto requiere su propio alcance y autorización.
 
+## Efecto y autorización de cada acción
+
+Antes de actuar, identificar el efecto solicitado y el permiso vigente para él. Un resultado no autoriza automáticamente el siguiente; tampoco se vuelve a pedir permiso para un paso que ya está autorizado. La delegación del mantenimiento conserva sus reservados y los controles de aprobación de la aplicación.
+
+| Acción | Resultado y límite |
+|---|---|
+| Consultar o diagnosticar | Leer y responder; no crea cambios por una pregunta de opinión. |
+| Registrar o implementar | Escribir en los archivos y rutas autorizados; no acredita pruebas ni aceptación. |
+| Verificar | Comprobar el riesgo concreto del cambio con alcance razonado; conservar resultados y límites. |
+| Guardar | Crear un commit local; no lo respalda en el remoto. |
+| Subir | Enviar archivos o ramas al remoto; no integra, no publica una versión ni ejecuta pruebas de Actions desactivadas. |
+| Integrar | Incorporar lo revisado a la rama principal dentro del permiso vigente; no publica una versión ni acredita aceptación pendiente. |
+| Preparar una versión | Clasificar MAYOR/MENOR/PARCHE y proponer alcance, adopción y comprobaciones; mantener «Sin publicar» y la última versión publicada. |
+| Publicar y etiquetar | Publicar formaliza la versión y concilia sus referencias; etiquetar fija el punto de distribución tras integrar. Son acciones distintas, con la autorización requerida para cada una. |
+| Reinstalar o adoptar | Reinstalar actualiza las copias personales de comandos; adoptar cambia un proyecto en su propia sesión y con sus permisos. Una cosa no demuestra la otra. |
+| Cerrar, borrar o revertir | Cerrar requiere una orden de cierre y conciliar continuidad; borrar o revertir exige comprobar objeto, preservación y permiso. No se deducen de terminar una implementación. |
+
+Si un alcance inicialmente mecánico termina cambiando una obligación del núcleo, volver a clasificar antes de integrar o proponer publicación. Por ejemplo: sustituir «correr todo al entregar» por una decisión según riesgo es MENOR; mejorar solo el selector es PARCHE. La tanda conjunta toma MENOR. Los errores de clasificación se corrigen con una anotación fechada, preservando el registro anterior.
+
 ## Casos y roadmap
 
 Cada uso de un comando sobre un proyecto real se anota en [casos reales](../Mantenimiento/CASOS_DE_TRASPASO.md) cuando ocurre: contexto, qué funcionó, qué falló y qué cambió en el kit. Una mejora propuesta y no aplicada se anota en el [roadmap](../Mantenimiento/ROADMAP_KIT.md) con el caso que la sostiene, y sale de ahí, a las [mejoras cerradas](../Mantenimiento/ROADMAP_CERRADAS.md), cuando se aplica o se descarta. No dejar una mejora propuesta solo en una conversación.

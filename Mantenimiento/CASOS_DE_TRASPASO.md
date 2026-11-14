@@ -146,6 +146,10 @@ DK-070 autoriza conciliar reglas e implementar la precisión pendiente. MK-283 e
 
 Validación elegida y comunicada antes de ejecutar: 26 casos (7 nuevos y 19 existentes) para selección, resúmenes, CLI, ejecución y marcas, todos en verde en 6,5 s. Una revisión posterior detectó el riesgo de cero casos; añadido un octavo caso nuevo y repetido solo el caso de ejecución real afectado por ese control: dos en verde, 1,6 s. Total 27 casos distintos, 28 ejecuciones; sin suites completas de mantenimiento ni conversiones de guías. La ejecución de PowerShell no cambió: se contrastó su construcción de órdenes, sin afirmar una prueba nueva del instalador. Ruff y revisión documental complementan esos resultados. La reparación conductual en sesiones nuevas permanece pendiente en RK-186.
 
+### Ampliación de C-72 · 2026-11-14 · alcance nuclear y clasificación de versión
+
+Felipe preguntó si MK-283 cambiaba el núcleo o solo la mecánica. La revisión del diff y de CONTRIBUTING confirmó que sustituye la obligación de correr todo al publicar/entregar: corresponde MENOR y no el parche 3.25.2 propuesto para el alcance anterior. El agente debió advertirlo al ampliar la tanda al componente 05. DK-071 ordena conciliar clasificación y límites de acciones; MK-284 propone 3.26.0 sin publicar ni etiquetar. Preparación, validación, subida e integración no acreditan publicación ni aceptación; quedan separadas en CONTRIBUTING. Esta pasada solo documental reutiliza la evidencia de código válida, sin suites nuevas.
+
 ## C-71 · Kit Universal · modelos, consumo y avisos de Codex
 
 2026-11-13. Evaluación de Codex, gpt-6.1-sol, autorizada por Felipe antes de reparar RK-186 y continuar RK-184/RK-185. Se leyeron los skills retomar/cierre, perfiles y niveles, AHORRO_DE_CONTEXTO.md, medidor y ganchos, configuración instalada y diferencias de continuidad. Claude: medidor por proyecto/sesión/comando y aviso UserPromptSubmit desde 150k tokens de contexto, no cuota restante. Codex instalado: SessionStart informa modelo; no hay aviso de consumo en ese hooks.json. MK-268 evita consumo atribuido a Claude, pero no implementa lector nativo de Codex.

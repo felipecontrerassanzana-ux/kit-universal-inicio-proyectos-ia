@@ -2,7 +2,7 @@
 
 Este archivo registra los cambios notables de cada versión del kit, la más reciente primero. Sigue el formato de [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0/): una entrada por versión con su fecha, y los cambios agrupados por tipo (Agregado, Cambiado, Obsoleto, Eliminado, Corregido y Seguridad). La numeración `MAYOR.MENOR.PARCHE` es la del kit y se explica en [CONTRIBUTING](.github/CONTRIBUTING.md#numeración-de-versiones): mide qué le cambia a un proyecto que ya sigue el kit.
 
-Cada versión dice además qué tiene que hacer un proyecto para adoptarla y cómo se comprobó. Los cambios que no suben la versión (comandos, herramientas, registros del mantenimiento) se anotan en «Sin publicar» con una línea que enlaza su entrada del [registro de mejoras](Mantenimiento/REGISTRO_MEJORAS_KIT.md), y pasan a la versión siguiente cuando se publica.
+Cada versión dice además qué tiene que hacer un proyecto para adoptarla y cómo se comprobó. Los cambios de una tanda se acumulan sin número nuevo en «Sin publicar» con una línea que enlaza su entrada del [registro de mejoras](Mantenimiento/REGISTRO_MEJORAS_KIT.md), y pasan juntos a la versión que corresponda por su efecto cuando se publique, según la tabla de CONTRIBUTING.
 
 Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escribieron. Las versiones anteriores y las unidades sin cambio de versión hasta el 2026-11-02 están, sin cambios, en [cambios anteriores](Documentos/CHANGELOG_ANTERIOR.md).
 
@@ -36,6 +36,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Corregido
 
+- Clasificación de la tanda como propuesta MENOR 3.26.0 y distinción entre preparar, subir, integrar, publicar y etiquetar ([MK-284](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Pruebas proporcionales con motivo previo, selección concreta y reutilización de evidencia; conciliadas las instrucciones que exigían suites por rutina ([MK-283](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Pruebas del mantenimiento solo locales, sin disparadores automáticos de Actions; subidas y revisión de archivos preservadas ([MK-282](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Atribución de sesiones y conexión del medidor Codex con avisos persistentes ([MK-278](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
