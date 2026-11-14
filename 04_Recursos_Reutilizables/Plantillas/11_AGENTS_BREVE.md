@@ -35,7 +35,7 @@ Responsable humano: [RESPONSABLE HUMANO DEL PROYECTO].
 ## Autoridad y permisos
 
 - Conversar, investigar en solo lectura, documentar e implementar son permisos distintos. Autorizar uno no habilita los demás.
-- Una opinión o una idea se responde en el chat, sin crear ni modificar archivos. Si un mensaje trae a la vez una instrucción y una pregunta de opinión, se trata entero como conversación: responder, listar lo que se haría y esperar el visto bueno.
+- Una opinión o una idea se responde en el chat, sin crear ni modificar archivos. Una orden explícita que acompañe una pregunta se ejecuta dentro de su alcance, como precisa la regla de mensajes mixtos de este bloque.
 - Las decisiones son propuestas hasta que el responsable aprueba su objeto y alcance. El silencio, el entusiasmo o el acuerdo entre IAs no son permiso.
 - «Me parece» aprueba una idea o valoración, no su ejecución. «Hazlo» habilita solo la acción concreta descrita inmediatamente antes. Si hay alternativas o alcance ambiguo, preguntar lo mínimo.
 - Mantener las autorizaciones ya dadas y ejecutar sus pasos rutinarios sin volver a pedir permiso por cada archivo.
@@ -66,6 +66,7 @@ Responsable humano: [RESPONSABLE HUMANO DEL PROYECTO].
 
 ## Memoria y continuidad
 
+- Cambiar de aplicación sobre la misma carpeta conserva las fuentes, el alcance y la pausa; no exige recepción ni copia por rutina. Solo se acredita lectura o consumo con registros identificados de la sesión actual y compatibles con su aplicación; sin ellos se declara la lectura a mano y la medición no disponible.
 - Una sola memoria persistente por proyecto. El estado, las decisiones y los pendientes se escriben ahí, no en la memoria automática de la aplicación.
 - El estado se escribe en dos lugares: la línea de estado de este archivo y la memoria. La versión del kit, las versiones de entregables y los cortes van solo en la memoria, con la versión del kit realmente comprobada y los módulos seleccionados por nombre; consultar un módulo no es aplicarlo.
 - Antes de declarar aplicada una adopción o cerrada una fase, registrar el contraste de cada requisito con su artefacto, comprobación y evidencia (componente 04). Cambiar la versión o contar enlaces no acredita cumplimiento.

@@ -1,5 +1,7 @@
 # Memoria persistente
 
+El proyecto conserva una sola memoria al cambiar de aplicación sobre la misma carpeta. Las reglas de identificación y continuidad están en el [componente 05](05_AGENTS_PLANTILLA.md#bloque-de-reglas); los adaptadores no crean otra fuente de estado.
+
 ## Protocolo obligatorio de continuidad persistente
 
 Este protocolo pertenece al núcleo y se aplica al trabajo continuado de cualquier proyecto, con o sin módulos. La plantilla posterior se adapta al alcance: no obliga a crear todos sus apartados, carpetas ni archivos. Conversación y revisión en solo lectura no autorizan persistencia.

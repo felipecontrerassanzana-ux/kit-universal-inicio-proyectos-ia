@@ -1,5 +1,7 @@
 # Reanudación y traspaso entre IAs
 
+Cambiar de aplicación sobre la misma carpeta usa esta retoma y las fuentes comunes; no exige una recepción o copia por rutina. Se conservan permisos y pausa; el cambio no amplía delegaciones personales. El [bloque de reglas](05_AGENTS_PLANTILLA.md#bloque-de-reglas) y los [perfiles](../04_Recursos_Reutilizables/Adaptadores/PERFILES_DE_APLICACION.md#contexto-efectivo-de-ejecución) precisan la identificación de sesión y los límites de la cobertura.
+
 ## Prompt de reanudación
 
 ```text

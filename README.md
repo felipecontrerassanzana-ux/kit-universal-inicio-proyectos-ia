@@ -14,6 +14,8 @@ Para que eso funcione, el kit reúne los métodos y las plantillas que indican q
 
 ## Cómo funciona
 
+Si cambias de aplicación sobre la misma carpeta de un proyecto que ya sigue el kit, continúa con `kit-retomar`, desde las mismas fuentes, permisos y pausa. La cobertura y el consumo dependen del soporte y de la identificación de la sesión en cada adaptador.
+
 Todo gira en torno a esa carpeta. Un proyecto entra al kit una sola vez, por el camino que corresponde a su origen, y desde ese momento cada sesión de trabajo repite el mismo ciclo: retomar lo que dice la carpeta, trabajar y dejarla al día al cerrar.
 
 <p align="center">
@@ -206,4 +208,4 @@ Si quieres proponer una mejora, [CONTRIBUTING](.github/CONTRIBUTING.md) explica 
 
 El [adaptador Codex](04_Recursos_Reutilizables/Adaptadores/Codex/README.md) incluye una consulta de consumo del hilo identificado y avisos de cuota al 80/90 %. La aceptación del ciclo completo en sesiones nuevas sigue pendiente; la cobertura manual no se sustituye por registros de otra aplicación.
 
-Entre los cambios aún sin publicar están la retoma con consulta de actualizaciones omitida cuando se prohíbe red y la conservación de los contadores de consumo si falla la reserva de avisos. La repetición interactiva de aceptación sigue pendiente.
+Entre los cambios aún sin publicar están la retoma con consulta de actualizaciones omitida cuando se prohíbe red y la conservación de los contadores de consumo si falla la reserva de avisos. La retoma con pendientes numerosos y un cierre adicional se observaron correctamente en Codex para VS Code; la aceptación del ciclo completo y la comparación controlada siguen pendientes.

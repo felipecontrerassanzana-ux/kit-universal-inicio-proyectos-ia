@@ -1,8 +1,24 @@
 # Plan de adaptación para continuidad entre aplicaciones
 
-Estado: abierto; primera tanda autorizada el 2026-11-13, en implementación y verificación local; publicación pendiente.
+Estado: abierto solo para aceptación y publicación; implementación y recuperación documental conciliadas en MK-296 (2026-11-14). El levantamiento fechado de abajo se conserva como antecedente; el estado vigente es el de esta sección y la memoria.
 Fecha: 2026-11-13. Origen: RK-184; reúne las brechas de RK-32 (uso en las tres aplicaciones), RK-42 (perfiles ejecutables), RK-88 (cobertura) y RK-130 (identificación del modelo).
 Destino de lo confirmado: núcleo de continuidad, adaptadores, comandos y herramientas afectados; resultados en el registro de mejoras y casos del mantenimiento.
+
+## Revisión del trabajo aislado · 2026-11-14 · MK-296
+
+Se contrastaron los 36 archivos cambiados por la tanda aislada contra su base y contra el contenido vigente, sin integrar su historial completo. Procedencia: implementación original de Codex, MK-268/269; revisión y adaptación actual de Codex, por orden de Felipe «haz los 3».
+
+| Conjunto | Archivos | Resultado de la revisión |
+|---|---:|---|
+| Código y pruebas | 11 | Las correcciones de identidad, cobertura, acceso y generación ya están recuperadas. Consumo Claude, cobertura, entorno y sus pruebas pertinentes coinciden; instalar.py, sesion.py, estado_kit.py y test_continuidad.py tienen avances posteriores que se conservan: medidor Codex, control de intención y retoma sin red. No se recupera código antiguo ni se elimina la prueba de propagación de sin-red. |
+| Núcleo, plantillas y documentación distribuida | 12 | Modelos Codex, niveles y README de sesión ya tienen las correcciones o avances posteriores. Se recuperan y adaptan los otros nueve: componentes 04/05/06, plantilla breve, perfiles, README de comandos, arquitectura, manual y README principal. Se conserva la regla vigente de pruebas proporcionales y se describe el lector de consumo Codex actual, en lugar del antiguo SIN_DATOS general. |
+| Mantenimiento e historial | 13 | Decisiones, casos, mejoras y antecedentes ya están registrados y ampliados. Se conservan; el borrador de propuestas descartado no vuelve a gobernar. Se actualizan solo fuentes vigentes y se añade esta revisión fechada, sin sustituir registros históricos por los de la tanda aislada. |
+
+Resultado: el resto aislado queda revisado y su contenido aplicable recuperado; no queda una integración genérica de RK-184/RK-185 como siguiente tarea. No se borra el trabajo aislado ni se incorpora transcripción. Esto acredita conciliación de contenido, no aceptación interactiva de todos los clientes.
+
+Brechas confirmadas: el manual aún trataba el cambio de aplicación como una recepción nueva y generalizaba /new; la plantilla breve contradecía la regla vigente de mensajes mixtos. Se concilian con el núcleo y los adaptadores existentes. El núcleo explicita continuidad sobre la misma carpeta sin ampliar permisos ni levantar pausas, como exigían C-68/C-69 y DK-058. Esta recuperación conserva la clasificación MENOR de la tanda acumulada 3.26.0; no cambia la versión publicada.
+
+Aceptación pendiente: consultar la matriz vigente del [banco](../Banco_de_pruebas/README.md#alcance-pendiente-para-publicar-3260). No repetir el caso 01 ya válido; el cierre adicional aporta evidencia, pero no sustituye los casos congelados 02/04. Las etapas y recomendaciones fechadas más abajo describen el diseño original, no trabajo de implementación por recomenzar.
 
 Procedencia actualizada el 2026-11-13: plan y auditoría preparados por Codex en sesiones anteriores; primera tanda implementada y comprobada por Codex en VS Code con gpt-6.1-sol. El responsable humano solicitó el plan, autorizó continuar y decidió la conducción neutral. El trabajo previo de Claude conserva su procedencia; las pruebas de la tanda no equivalen a aceptación interactiva o publicación. Los detalles históricos y límites están en MK-266 a MK-269 y C-68/C-69 del mantenimiento.
 

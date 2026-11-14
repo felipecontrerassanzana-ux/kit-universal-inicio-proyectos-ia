@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-296 — Concilia reparaciones, recupera documentación aislada y delimita aceptación · 2026-11-14 · RK-184
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La retoma mezclaba reparaciones aplicadas con aceptación pendiente; el resto aislado no estaba revisado y mantenía aclaraciones documentales sin recuperar. | DK-015/058, DK-067/070/074/075: cambios autorizados, continuidad desde archivos, evidencia proporcional y aceptación sin inferencias. | Código recuperado no equivalía a recuperar nueve documentos; filas vigentes seguían con estados antiguos y el resumen afirmó reparado todo sin contrastar ese resto. | Revisión de 36 archivos, recuperación adaptada de nueve documentos, estados conciliados y matriz existente del banco con evidencia, criterios y dueños; sin nuevos escenarios ni publicación. | Núcleo 04/05/06, plantilla breve, perfiles, README de comandos, arquitectura, manual y README; plan, banco, roadmap, decisiones DK-075, C-72 y memoria. |
+
+Procedencia de lo recuperado: Codex MK-268/269; adaptación actual Codex por orden de Felipe «haz los 3». Once archivos de código/pruebas ya recuperados o con avances posteriores; doce documentos distribuidos, tres cubiertos y nueve recuperados; trece de mantenimiento/historia conservados. Se preservan pruebas proporcionales y lector Codex, sin integrar rama entera ni transcripción. Efecto de la recuperación del núcleo: MENOR, dentro de 3.26.0 propuesta; publicada sigue 3.25.1. Validación documental y contraste del JSON congelado, sin suites por ausencia de cambio ejecutable; resultados anteriores reutilizados con límites. No se afirma aceptación nueva, comparación ni publicación; caso 01 y cierre adicional correctos, 02 a 09 sin ejecutar. Matriz del banco especifica controles y participación de Felipe en VS Code. No cambian skills fuente ni generación; no corresponde reinstalación por esta unidad.
+
 ## MK-295 — Concilia resultados del banco con el registro y sus entradas · 2026-11-14 · RK-186
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

@@ -6,6 +6,8 @@ Lo que solo vale para Claude Code, como el bloqueo de escritura para proyectos p
 
 ## Comandos
 
+Los skills declaran el contexto de ejecución y remiten a la acción de conversación nueva del cliente actual. La lectura y el consumo solo se acreditan con un registro identificado de la sesión y compatible con su aplicación. Las capacidades y límites están en los [perfiles](../PERFILES_DE_APLICACION.md#contexto-efectivo-de-ejecución).
+
 | Comando | Cuándo usarlo | Qué hace |
 |---|---|---|
 | `/kit-iniciar [propósito]` | Carpeta de un proyecto nuevo | Aplica el iniciador 00: etapa 0 si falta propósito, diagnóstico sin escribir |

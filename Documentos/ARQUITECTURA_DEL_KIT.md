@@ -4,6 +4,8 @@ Versión del kit 3.25.1 · 2026-11-10. Este documento explica cómo está constr
 
 Autoría: Felipe Contreras, con Claude.
 
+El estado del proyecto se comparte entre aplicaciones; el adaptador describe capacidades y el contexto efectivo identifica aplicación, cliente y sesión. Cambiar de cliente no duplica la memoria ni amplía permisos. Una comprobación de cobertura o consumo solo acredita la sesión identificada de su aplicación; sin soporte, se declara el límite.
+
 ## 1. El problema que resuelve
 
 Una consulta suelta a una IA no muestra sus límites. Un proyecto que dura semanas, abarca muchos archivos o toca sistemas reales sí los muestra, y son tres:
