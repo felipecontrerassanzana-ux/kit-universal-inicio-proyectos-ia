@@ -1,25 +1,25 @@
 name: Comprobar el kit
 
-# Corre, en cada solicitud de revisión, lo que AGENTS.md manda correr antes de integrar: el comprobador de coherencia, el
+# DK-069: flujo desactivado en GitHub; las pruebas se ejecutan en el equipo.
+# Sin disparadores automáticos. Se conserva la implementación para consulta histórica;
+# reactivarla o ejecutarla en servidores requiere una nueva autorización expresa de Felipe.
+# Subir archivos, abrir solicitudes e integrar no ejecuta este flujo.
+# Implementación conservada del comprobador de coherencia, el
 # análisis estático y las pruebas automáticas (de Python y los probar-*.ps1, en PowerShell 7 y en Windows PowerShell 5.1).
 # DK-053 y RK-144: solo las pruebas que protegen lo que cambió, por herramienta y con sus dependencias
 # (Mantenimiento/Herramientas/alcance_del_flujo.py, que también las corre y deja en el resumen de la corrida qué corrió y
 # por qué). RK-156 C (MK-231): el comprobador de coherencia, ruff y las pruebas de Python corren en Linux, que cuenta la
 # mitad de la cuota; Windows queda para lo que lo exige: los probar-*.ps1 (PowerShell 7 y Windows PowerShell 5.1) y el
 # analizador de PowerShell. RK-156 F: ya no corre en la etiqueta de versión, que repetía lo probado en la solicitud que
-# publica. Corre todo a mano (workflow_dispatch) y en la solicitud de una rama `publicar-*`, la que publica una versión.
+# publica. workflow_dispatch conserva una entrada manual, inutilizable mientras el flujo está desactivado.
 # No usa secretos y solo lee el repositorio.
 #
 # MK-228: la cuota gratuita de un repositorio privado (2000 minutos al mes, y uno de Windows cuenta por dos) se agotó con
 # unas 210 corridas en un mes. Cada trabajo de Windows cuesta al menos un minuto contado doble solo por arrancar, aunque no
 # tenga nada que correr. Por eso un primer trabajo en Linux (que cuenta uno) decide, con `alcance_del_flujo.py plan`, qué
-# trabajos de Windows arrancan, y los que no corresponden no se arrancan. Una solicitud en borrador no corre nada: se abre
-# lista, una por tanda, con el flujo local en verde (AGENTS.md, «Cuándo se sube a GitHub»).
+# trabajos de Windows arrancaban. Desde DK-069 no se ejecutan pruebas en servidores de GitHub.
 
 on:
-  pull_request:
-    branches: [main]
-    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
 
 permissions:

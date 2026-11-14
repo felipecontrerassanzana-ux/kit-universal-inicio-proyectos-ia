@@ -136,13 +136,13 @@ class PruebasLoQueCorreSegunLoQueCambio(unittest.TestCase):
         self.assertEqual(af.decidir("documentos", cambiados, False, CARPETAS, local=True), [MAN])
         self.assertEqual(af.decidir("analisis", cambiados, False, CARPETAS, local=True), ["no"])
         texto = af.resumen("todos", cambiados, False, CARPETAS, local=True)
-        self.assertIn("Queda para GitHub: cambió `.github/workflows/comprobar.yml`", texto)
+        self.assertIn("Flujo remoto desactivado (DK-069)", texto)
         self.assertIn("test_alcance_del_flujo.py contrasta el flujo", texto)
 
     def test_en_el_equipo_el_fin_de_linea_no_corre_nada_y_lo_avisa(self) -> None:
         self.assertEqual(af.decidir("todos", [".gitattributes"], False, CARPETAS, local=True), [])
-        self.assertIn("Queda para GitHub", af.resumen("todos", [".gitattributes"], False, CARPETAS, local=True))
-        self.assertNotIn("Queda para GitHub", af.resumen("todos", [".gitattributes"], False, CARPETAS))  # allí corre todo
+        self.assertIn("Requiere copia nueva local", af.resumen("todos", [".gitattributes"], False, CARPETAS, local=True))
+        self.assertNotIn("Requiere copia nueva local", af.resumen("todos", [".gitattributes"], False, CARPETAS))  # allí corre todo
 
     def test_en_el_equipo_un_archivo_desconocido_sigue_corriendo_todo(self) -> None:
         cambiados = [".github/workflows/comprobar.yml", "03_Modulos_Especializados/datos.json"]
@@ -421,6 +421,10 @@ class PruebasElFlujoYLaHerramienta(unittest.TestCase):
         cls.yaml = "\n".join(l for l in texto.splitlines() if not l.lstrip().startswith("#"))  # sin los comentarios
         cls.opciones = {o for accion in af.analizador()._actions for o in accion.option_strings}
         cls.grupos = set(next(a for a in af.analizador()._actions if a.dest == "grupo").choices)
+
+    def test_no_hay_disparadores_automaticos_de_pruebas_remotas(self) -> None:
+        eventos = self.yaml.split("on:\n", 1)[1].split("\npermissions:", 1)[0]
+        self.assertEqual(eventos.strip(), "workflow_dispatch:")
 
     def test_cada_llamada_usa_un_grupo_y_opciones_que_existen(self) -> None:
         llamadas = re.findall(r"alcance_del_flujo\.py\s+(\S+)", self.yaml)

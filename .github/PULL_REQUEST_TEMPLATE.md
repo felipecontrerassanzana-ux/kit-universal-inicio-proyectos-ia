@@ -12,7 +12,7 @@
 
 - [ ] Contenido neutral y sin secretos o datos particulares.
 - [ ] Rutas y dependencias comprobadas.
-- [ ] El flujo «Comprobar el kit» de GitHub pasó, o se explica por qué no.
+- [ ] Comprobador y pruebas pertinentes ejecutados en local, con resultados y límites indicados; no ejecutar pruebas en servidores de GitHub (DK-069).
 - [ ] Bloques copiables y permisos coherentes.
 - [ ] Historial, versión y changelog actualizados cuando corresponde.
 

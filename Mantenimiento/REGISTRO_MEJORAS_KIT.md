@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-282 — Pruebas solo locales y subidas a GitHub preservadas · 2026-11-14
 - MK-281 — Continuidad de cierre y publicación pendiente conciliadas · 2026-11-13
 - MK-280 — Criterio de revisiones proporcionales registrado · 2026-11-13
 - MK-279 — Integración e instalación comprobada de la tanda Codex · 2026-11-13
