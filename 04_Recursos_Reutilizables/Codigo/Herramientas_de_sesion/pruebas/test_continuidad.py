@@ -16,6 +16,18 @@ import entorno  # noqa: E402
 
 
 class Continuidad(unittest.TestCase):
+    def test_retomar_propaga_sin_red_y_conserva_el_valor_predeterminado(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for opciones, esperado in (([], False), (["--sin-red"], True)):
+                with patch.object(sesion.estado_proyecto, "informe_retomar", return_value=[]), \
+                        patch.object(sesion.estado_kit, "informe", return_value=[]) as informe, \
+                        patch.object(sesion.entorno, "informe", return_value=[]), \
+                        patch.object(sesion, "declarados_en_la_memoria", return_value=[]), \
+                        patch.object(sesion.indices, "lineas_para_sesion", return_value=[]), \
+                        redirect_stdout(io.StringIO()):
+                    self.assertEqual(sesion.main(["retomar", "--proyecto", tmp, *opciones]), 0)
+                informe.assert_called_once_with(sin_red=esperado)
+
     def test_codex_no_usa_registro_de_claude_aunque_se_indique(self):
         with tempfile.TemporaryDirectory() as tmp:
             raiz = Path(tmp)

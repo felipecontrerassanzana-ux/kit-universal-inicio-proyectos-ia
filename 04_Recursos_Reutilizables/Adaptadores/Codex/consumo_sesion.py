@@ -67,6 +67,8 @@ def leer(registro: Path, sesion: str, proyecto: Path, ahora=None) -> dict:
 
 def avisos_nuevos(datos: dict, carpeta: Path) -> list[dict]:
     """Reserva atómica por hilo, límite, ventana y umbral; no almacena conversaciones."""
+    if not datos["avisos"]:
+        return []
     carpeta.mkdir(parents=True, exist_ok=True)
     nuevos = []
     for aviso in datos["avisos"]:
@@ -105,7 +107,13 @@ def main():
         registro = args.registro or localizar(args.sesion, Path.home() / ".codex" / "sessions")
         salida = leer(registro, args.sesion, args.proyecto)
         if args.avisos_dir:
-            salida["avisos"] = avisos_nuevos(salida, args.avisos_dir)
+            try:
+                salida["avisos"] = avisos_nuevos(salida, args.avisos_dir)
+                salida["estado_avisos"] = "RESERVADOS"
+            except OSError as error:
+                salida["estado_avisos"] = "SIN_RESERVA"
+                salida["motivo_avisos"] = str(error)
+                salida["limite"] += " Avisos sin reserva: pueden repetirse."
     except (OSError, ValueError, KeyError, TypeError) as error:
         print(json.dumps({"estado": "SIN_DATOS", "motivo": str(error)}, ensure_ascii=False))
         return 2

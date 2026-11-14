@@ -75,7 +75,7 @@ def comandos_instalados(inicio: Path | None = None) -> dict[str, list[str]]:
     return resultado
 
 
-def informe(kit: Path = KIT, segundos: int = SEGUNDOS, inicio: Path | None = None) -> list[str]:
+def informe(kit: Path = KIT, segundos: int = SEGUNDOS, inicio: Path | None = None, *, sin_red: bool = False) -> list[str]:
     """Las líneas del bloque «Kit» de una retoma. No escribe nada."""
     lineas: list[str] = []
     try:
@@ -84,7 +84,10 @@ def informe(kit: Path = KIT, segundos: int = SEGUNDOS, inicio: Path | None = Non
         return ["KIT: SIN_LECTURA", f"nota: no se pudo leer {kit / 'README.md'}"]
     lineas.append(f"KIT_LOCAL: versión {local or 'desconocida'} en {kit}")
     atrasado = False
-    if not (kit / ".git").exists():
+    if sin_red:
+        lineas += ["KIT_GITHUB: SIN_COMPROBAR",
+                   "nota: consulta remota omitida por --sin-red; no se comprobó si el kit está al día"]
+    elif not (kit / ".git").exists():
         lineas += ["KIT_GITHUB: SIN_GIT", "nota: esta copia del kit no tiene Git, así que no puede recibir actualizaciones; el kit se obtiene con `git clone` (requisito)"]
     else:
         codigo, _, _ = git(kit, "remote", "get-url", "origin", segundos=5)

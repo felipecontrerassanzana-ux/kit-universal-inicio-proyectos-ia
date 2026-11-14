@@ -205,3 +205,5 @@ Ejemplos de selección:
 Si quieres proponer una mejora, [CONTRIBUTING](.github/CONTRIBUTING.md) explica cómo.
 
 El [adaptador Codex](04_Recursos_Reutilizables/Adaptadores/Codex/README.md) incluye una consulta de consumo del hilo identificado y avisos de cuota al 80/90 %. La aceptación del ciclo completo en sesiones nuevas sigue pendiente; la cobertura manual no se sustituye por registros de otra aplicación.
+
+Entre los cambios aún sin publicar están la retoma con consulta de actualizaciones omitida cuando se prohíbe red y la conservación de los contadores de consumo si falla la reserva de avisos. La repetición interactiva de aceptación sigue pendiente.

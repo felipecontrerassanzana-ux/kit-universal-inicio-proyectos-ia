@@ -157,3 +157,7 @@ Fuentes: documentación de [Codex en el IDE](https://developers.openai.com/codex
 
 - Generador y pruebas: `python -I -m unittest discover -s Mantenimiento/Banco_de_pruebas/pruebas` desde la raíz del repositorio.
 - No probado: el guion corrido de punta a punta por una persona; es la primera versión y se corrige con lo que salga.
+
+### Calificación del caso 01 y repetición · MK-290
+
+El caso observado se conserva. La invocación adaptada no sirve como referencia estándar; la presentación falla la agrupación exigida; los contadores se recuperaron retrospectivamente del registro identificado (C-72). Se corrigieron reserva de avisos y retoma sin red, sin acreditar aceptación conductual. La repetición preparada tiene mensaje y quince archivos idénticos, con herramientas y skills nuevos congelados en su propio manifiesto; es otro tratamiento. Se ejecuta en conversación nueva de VS Code con Sol Medium antes del caso 02. Estado, ubicación y acción humana concreta están en la memoria vigente; no se pasan criterios al agente del ensayo.
