@@ -8,6 +8,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 
 | Caso | Fecha | Proyecto | Comando | Resultado |
 |---|---|---|---|---|
+| C-73 | 2026-11-14 | Kit Universal, mantenimiento Codex | Auditoría de notificaciones de GitHub Actions | Las solicitudes listas seguían disparando el flujo pese a las pruebas locales; tres ejecuciones inspeccionadas bloquearon el trabajo inicial sin pasos y omitieron pruebas. DK-069: desactivar el flujo, retirar disparadores y mantener subidas e integración con evidencia local; MK-282 |
 | C-72 | 2026-11-13 | Kit Universal, Codex | Retoma, cierre y recuperación de propuestas omitidas | Lecturas y escrituras reales, pero cierre declarado completo con propuestas solo en chat; indicadores parciales sustituyeron el contraste integral. Dispersión documental al recuperar. Análisis y límites registrados; reparación pendiente en RK-186, propuestas de consumo en RK-187 |
 | C-71 | 2026-11-13 | Kit Universal, Codex | Evaluación de modelos, consumo y ganchos antes de reparar | Astra Ultra y tres agentes: 54 solicitudes únicas, 7,52 M de entrada y cuota observada hasta 97 %. DK-059 prioriza RK-187; modelos, umbrales e implementación sin aprobar |
 | C-70 | 2026-11-13 | Kit Universal, Codex en VS Code | Salidas de `kit-retomar` y `kit-cierre`, revisadas tras observaciones de Felipe | Las obligaciones estaban en los skills cargados e instalados, pero la salida de Codex no permitió comprobar todos los pendientes de la retoma y no encabezó el cierre con el resultado incompleto de la carpeta principal. Se separa esta brecha de cumplimiento de las correcciones de herramientas de MK-268. Origina RK-186, prioridad alta por pedido de Felipe |
@@ -82,6 +83,14 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-10 | 2026-10-14 | MultiAI-Work-Methodology | `/kit-recibir`, prueba con el modelo intermedio | Procedimiento correcto; una contradicción falsa y cobertura menor. La recepción queda en el nivel más capaz |
 
 Proyectos recibidos hasta ahora: tres de trece. Todos los casos ocurrieron en sesiones nuevas de Claude Code abiertas sobre la carpeta del proyecto, con el responsable humano escribiendo el comando.
+
+## C-73 · Kit Universal · pruebas remotas disparadas pese al acuerdo de pruebas locales
+
+2026-11-14. Felipe informó notificaciones y pidió verificar antes de seguir con versiones y aceptación. La auditoría de Actions encontró seis ejecuciones fallidas de pull_request entre el 13 y el 14 de noviembre. Se inspeccionaron los trabajos de las tres últimas: 43587999409 (14, 08:01 Chile), 43505230156 (13, 17:50) y 43504855345 (13, 17:47). En las tres, Alcance no ejecutó pasos y las pruebas quedaron omitidas. La última anotación informa bloqueo por pagos/límite; consistente con cuota agotada registrada, sin medir facturación ni afirmar minutos consumidos. La última ejecución precede a esta conversación; las consultas de esta sesión no la iniciaron.
+
+Causa comprobada: comprobar.yml escuchaba opened, synchronize, reopened y ready_for_review; el filtro de borrador solo omitía trabajos hasta marcar lista la solicitud. Integrar con evidencia local no impedía ese disparo. Las reglas vigentes aún exigían confirmación remota y no materializaban la intención de probar solo localmente. No se atribuye a un fallo de las pruebas del kit.
+
+Felipe ordenó corregir y confirmó que sí se deben subir los archivos modificados. DK-069 separa Git de Actions: pruebas en local y subidas/integración con evidencia local. Se desactivó el flujo remoto y se retiraron los eventos automáticos del YAML conservado. Implementación y validación de la corrección en MK-282. No se modifican notificaciones ni se borran ejecuciones históricas.
 
 ## C-72 · Kit Universal · incumplimiento del procedimiento pese a instrucciones leídas
 

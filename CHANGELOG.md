@@ -36,6 +36,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Corregido
 
+- Pruebas del mantenimiento solo locales, sin disparadores automáticos de Actions; subidas y revisión de archivos preservadas ([MK-282](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Atribución de sesiones y conexión del medidor Codex con avisos persistentes ([MK-278](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Registro de incumplimientos del cierre y consolidación de propuestas en sus registros responsables ([MK-273](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Registro de propuestas omitidas del cierre y decisión de Sol Medium predeterminado ([MK-272](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).

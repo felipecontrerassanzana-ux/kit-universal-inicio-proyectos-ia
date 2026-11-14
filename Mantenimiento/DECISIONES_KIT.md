@@ -8,6 +8,7 @@ Creado el 2026-10-17, al terminar de adoptar la versión 3.0.0 en el propio mant
 
 | ID | Fecha | Decisión | Alcance | Fuente |
 |---|---|---|---|---|
+| DK-069 | 2026-11-14 | Pruebas y análisis en local; desactivar el flujo de pruebas en GitHub y retirar disparadores automáticos. Subir archivos, respaldar ramas y revisar/integrar sigue permitido con evidencia local | Sustituye la exigencia de CI remoto de DK-040/053/056; una nueva ejecución remota exige autorización expresa | Felipe: «corrigelo ... si permite subir los archivos ... las pruebas se hacen en local» |
 | DK-068 | 2026-11-13 | Cierre de sesión con continuidad documental y pendientes conservados | No pausa el mantenimiento ni aprueba publicar 3.25.2 | Invocación explícita de kit-cierre |
 | DK-067 | 2026-11-13 | Justificar necesidad y alcance de revisiones antes de ejecutarlas o repetirlas; texto sin efecto funcional no dispara suites por sí solo | Criterio de revisión y registro; auditoría del selector pendiente | Pedido explícito de Felipe en esta conversación |
 | DK-066 | 2026-11-13 | Integrar y reinstalar la tanda preparada con validación local | Integración e instalación; aceptación conductual pendiente | Felipe: «integra y reinstala» |
@@ -74,6 +75,10 @@ Creado el 2026-10-17, al terminar de adoptar la versión 3.0.0 en el propio mant
 | DK-058 | 2026-11-13 | Conducción por cualquier agente que ejecute el kit, con los mismos límites; ver apartado propio | Mantenimiento | Felipe, al continuar RK-184: «Cualquier agente que ejecute el kit, con los mismos límites» |
 
 | DK-059 | 2026-11-13 | Modelos, razonamiento y consumo antes de reparar; conservar medidor, avisos y skills transversales. Implementación diferida a la próxima tanda; modelos y umbrales sin aprobar | Prioridad del mantenimiento | Felipe: «antes de cualquier reparación debemos establecer bien el modelo pero acotado al consumo»; «lo dejamos para la siguiente tanda» |
+
+## DK-069 · Pruebas locales y publicación de archivos separadas
+
+2026-11-14. Felipe ordenó corregir los disparos de GitHub Actions y aclaró que los archivos modificados sí deben subirse: el bloqueo de cuota afecta a las pruebas, no a Git. Las pruebas y el análisis del kit se ejecutan en el equipo; se desactiva «Comprobar el kit» en GitHub y se retiran sus disparadores automáticos. Se conserva su implementación sin ejecución como referencia. No lanzar, reintentar ni reactivar pruebas remotas sin una nueva autorización expresa, tampoco al renovarse la cuota. Subir ramas, abrir solicitudes e integrar con resultados locales continúa dentro de los permisos vigentes; no requiere una excepción por ausencia de CI. Sustituye ese requisito de DK-040, DK-053 y DK-056, sin alterar sus antecedentes ni autorizar publicaciones reservadas. Evidencia: C-73; corrección MK-282.
 
 ## DK-068 · Cerrar la sesión conservando pendientes y propuestas
 

@@ -1,31 +1,15 @@
-"""Dice qué pruebas protegen lo que cambió y, si se pide, las corre: en el flujo de GitHub y en el equipo (DK-053, RK-144).
+"""Selecciona y ejecuta las pruebas locales del mantenimiento (DK-069, RK-144).
 
-Es una herramienta del mantenimiento: no se comparte con el kit. El flujo corre en Linux el comprobador de coherencia, ruff
-y las pruebas de Python, y en Windows los probar-*.ps1 y el analizador de PowerShell (MK-231); esta herramienta decide qué
-corre y en qué sistema:
+Uso: python -I Mantenimiento/Herramientas/alcance_del_flujo.py GRUPO --local [--todo] [--correr | --explicar]
 
-    python -I Mantenimiento/Herramientas/alcance_del_flujo.py GRUPO [--base SHA | --local] [--todo] [--correr | --explicar] [--resumen ARCHIVO]
+GRUPO: documentos, mudanza, sesion, powershell, demas, todos, analisis o plan. Las pruebas de Python se ejecutan con
+unittest; PowerShell se comprueba en PowerShell 7 y Windows PowerShell 5.1. Sin --correr solo muestra la selección.
+--resumen ARCHIVO guarda el resumen Markdown. plan y el modo sin --local se conservan por compatibilidad con el
+flujo antiguo, desactivado; no ejecutan ni autorizan acciones remotas.
 
-GRUPO es `documentos`, `mudanza`, `sesion`, `powershell`, `demas`, `todos`, `analisis` o `plan` (los trabajos de Windows que
-el flujo debe arrancar, con el sistema de cada uno, como líneas `clave=valor` para `$GITHUB_OUTPUT`: lo corre un trabajo
-previo en Linux, que cuesta la mitad, para no arrancar los que no tienen nada que correr). `documentos` reúne lo que
-eligen solo los documentos que leen las pruebas y corre dentro del trabajo de coherencia. Sin --correr imprime las carpetas de pruebas
-que corresponden (una por línea; vacío si no toca nada); para `analisis` imprime `si` o `no`. Con --correr las corre
-(Python con unittest; los `probar-*.ps1` en PowerShell 7 y en Windows PowerShell 5.1) y termina en 1 si alguna falla.
---explicar imprime qué corre y por qué; --resumen lo agrega a ARCHIVO, en Markdown (en GitHub, `$GITHUB_STEP_SUMMARY`).
-
-Dos preguntas separadas (RK-160): contra qué se compara y dónde se prueba.
-
-- Contra qué. En GitHub, contra la base de la solicitud (--base SHA). En el equipo (--local), el árbol de trabajo, con lo no
-  guardado y lo nuevo, contra lo último que se probó en verde: la marca que deja `todos --correr` al pasar (una foto por
-  contenido en la carpeta de Git; RK-157); sin marca válida, contra la rama principal (`origin/main`), que se integró
-  probada. Ese «sin marca» corre una vez y deja la primera marca. `--local --base X` solo muestra la comparación con X
-  (por ejemplo `--base origin/main`, lo que correrá GitHub) y nunca deja la marca: dar por probado algo que no se corrió
-  era el riesgo de la antigua `--base HEAD`. Dice en la salida de error contra qué comparó.
-- Dónde. Algunos archivos solo se prueban en una copia nueva del repositorio en GitHub (SOLO_EN_GITHUB: el flujo, que
-  solo se ejecuta allí, y `.gitattributes`, que cambia los bytes de lo que se descarga y no los del árbol de trabajo). En
-  GitHub hacen correr todo; en el equipo no, porque correr todo aquí no los prueba: corren solo las pruebas que los leen
-  y el resumen dice que la prueba real queda para GitHub.
+--local compara el árbol de trabajo con la última corrida local en verde, por contenido; sin marca válida compara
+con origin/main. --base X solo compara con esa base y no deja marca. Los cambios de .gitattributes requieren una
+copia nueva local para comprobar los bytes descargados. El YAML remoto se inspecciona en local, sin ejecutarlo.
 
 Cómo se elige, por herramienta (una carpeta con `pruebas/` que tiene `test_*.py` o `probar-*.ps1`):
 
@@ -37,9 +21,8 @@ Cómo se elige, por herramienta (una carpeta con `pruebas/` que tiene `test_*.py
   que importa de los documentos (enlaces, versiones) lo vigila el comprobador de coherencia, que corre siempre.
   SIN_PRUEBAS son archivos sin pruebas propias (solo el análisis), entre ellos `.gitignore`, que no cambia lo que se
   descarga ni lo lee ninguna prueba.
-- Todo corre con --todo (una corrida manual o la rama `publicar-*` que publica una versión), en GitHub si cambia algo de
-  SOLO_EN_GITHUB, si cambia un archivo que no pertenece a ninguna herramienta conocida, o si Git no puede dar la
-  diferencia: ante la duda no se omite nada.
+- Todo corre con --todo, si cambia un archivo sin herramienta conocida o si Git no puede dar la diferencia.
+  El modo antiguo sin --local conserva su selección completa para archivos que exigen una copia nueva.
 
 DEPENDENCIAS se declara a mano, pero no puede envejecer en silencio: `referencias_entre_herramientas` encuentra en el
 código las referencias en ejecución de una herramienta a otra (un `import` o una constante sin espacios que nombra su
@@ -127,11 +110,8 @@ REFERENCIAS_SIN_DEPENDENCIA: dict[str, str] = {
     "Mantenimiento/Herramientas/pruebas/test_comprobar_kit.py": "arma la carpeta de los comandos en un árbol temporal",
 }
 
-# Lo que solo se prueba en una copia nueva del repositorio en GitHub (RK-160): el flujo, que solo se ejecuta allí, y el
-# fin de línea de `.gitattributes`, que cambia los bytes al descargar y no los del árbol de trabajo. En GitHub hacen correr
-# todo, para que cada trabajo arranque sobre esa copia; en el equipo, correr todo no los prueba. Los documentos de
-# `.github/` (CONTRIBUTING, plantillas) son documentos; `alcance_del_flujo.py` y `comprobar_kit.py` son código de una
-# herramienta y corren su suite y la de sus dependientes (RK-157).
+# Nombre histórico conservado por compatibilidad. DK-069: no se ejecuta en GitHub; .gitattributes se comprueba
+# en una copia nueva local y el YAML conservado se inspecciona mediante sus pruebas locales.
 SOLO_EN_GITHUB = (FLUJO, ".gitattributes")
 EXTENSIONES_DE_DOCUMENTO = (".md", ".png", ".svg", ".txt")
 EXTENSIONES_DE_POWERSHELL = (".ps1", ".psm1", ".psd1")  # lo que mira el analizador de PowerShell (Windows); ruff corre siempre, en Linux
@@ -340,10 +320,12 @@ def resumen(grupo: str, cambiados: list[str] | None, todo: bool | str, carpetas:
     lineas = [f"### Pruebas: {titulo or grupo}", ""]
     if cambiados is not None and not motivo:
         lineas += [f"Archivos cambiados: {len(cambiados)}.", ""]
-    pendientes = [c for c in cambiados or [] if solo_en_github(c)] if local and not motivo else []
+    pendientes = [c for c in cambiados or [] if c == ".gitattributes"] if local and not motivo else []
     if pendientes:
-        lineas += ["Queda para GitHub: cambió " + ", ".join(f"`{c}`" for c in pendientes) + ", que solo se prueba en una copia "
-                   "nueva del repositorio; correr todo aquí no lo prueba. Al abrir la solicitud, el flujo arranca todos los trabajos.", ""]
+        lineas += ["Requiere copia nueva local: cambió " + ", ".join(f"`{c}`" for c in pendientes) + ", que solo se prueba en una copia "
+                   "nueva del repositorio; correr todo aquí no lo prueba. El flujo remoto permanece desactivado (DK-069).", ""]
+    if local and any(c.startswith(FLUJO) for c in cambiados or []):
+        lineas += ["Flujo remoto desactivado (DK-069): el YAML se inspecciona con las pruebas locales, sin ejecutarlo en GitHub.", ""]
     if not elegidas:
         lineas.append("No corre nada: ningún cambio toca el código de estas herramientas ni lo que sus pruebas leen.")
     elif motivo:

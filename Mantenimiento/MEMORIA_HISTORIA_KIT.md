@@ -15,6 +15,7 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
+- 2026-11-14 · Pruebas locales y uso de GitHub separados (DK-069, C-73, MK-282)
 - 2026-11-14 · Cierre retomado: implementación instalada, criterio de revisiones y publicación pendiente
 - 2026-11-13 · Implementación de consumo y adaptación Codex
 - 2026-11-13 · Diseño de modelos y cumplimiento

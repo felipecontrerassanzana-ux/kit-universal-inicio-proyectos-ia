@@ -2,6 +2,16 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-282 — Pruebas solo locales y subidas a GitHub preservadas · 2026-11-14
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Las solicitudes listas seguían disparando Actions pese al acuerdo de probar en local; Felipe recibió notificaciones. | DK-069: pruebas y análisis en el equipo; subir archivos e integrar con evidencia local sigue permitido. DK-067: comprobaciones proporcionales. | Integrar sin CI no desactivaba el disparador pull_request; las instrucciones aún exigían confirmación remota. | Flujo Comprobar el kit desactivado en GitHub y eventos automáticos retirados del YAML conservado; reglas, plantilla y avisos locales conciliados; regresión contra nuevos disparadores. | .github/workflows/comprobar.yml, AGENTS.md, CONTRIBUTING, plantilla de revisión, selector y pruebas, decisiones, caso C-73 y registros. |
+
+GitHub confirmó disabled_manually antes de subir cambios. Las 58 pruebas del selector pasan en local; comprobador con análisis: cero problemas en 133 documentos. La primera corrida aislada falló por permisos de temporales, sin fallos de aserción; repetida con acceso local válido pasó. La marca verde previa incluía otra tanda: se usa origin/main como base explícita para validar solo esta corrección, sin renovar aquella marca. Validación restante por alcance en la misma unidad. No se ejecutan ni reintentan pruebas en servidores; no se publica versión. Revisado README: esta corrección interna no cambia su presentación, comandos ni requisitos. Implementación remota conservada sin ejecutar; su restauración requiere nueva autorización.
+
+Comprobación final 2026-11-14: flujo local con base explícita origin/main, 3 de 3 ejecuciones en verde (31,7 s): guías en PowerShell 7 y 5.1 y suite de mantenimiento. Comprobador completo con ruff y PSScriptAnalyzer: cero problemas en 133 documentos. El cambio del YAML se comprueba por inspección y regresión local; no se ejecuta su implementación remota conservada. Estado de desactivación remoto comprobado por API.
+
 ## MK-281 — Continuidad de cierre y publicación pendiente conciliadas · 2026-11-13
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
