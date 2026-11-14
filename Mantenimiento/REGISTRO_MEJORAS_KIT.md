@@ -150,6 +150,8 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-286 — Cierre con preparación no aceptada y acceso por resolver · 2026-11-14
+- MK-285 — Aceptación transversal preparada por cliente, sin ejecuciones · 2026-11-14
 - MK-284 — Clasificación MENOR y límites de acciones conciliados · 2026-11-14 · RK-188
 - MK-283 — Selección razonada de pruebas antes de ejecutar · 2026-11-14 · RK-165
 - MK-282 — Pruebas solo locales y subidas a GitHub preservadas · 2026-11-14
