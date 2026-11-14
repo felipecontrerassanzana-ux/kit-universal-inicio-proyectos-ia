@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-291 — Evalúa la repetición del caso 01 y confirma el fallo de agrupación · 2026-11-14 · RK-186
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La repetición solicitada debía comprobar O1/O2/O3 con evidencia propia | DK-072/074; criterios congelados y cero omisiones o aceptación inventada | La agrupación temática ya exigida sigue sin ejecutarse pese al skill leído | C-72 y manifiesto de repetición evaluados: O1 estándar, O3 con datos, O2 FALLA; integridad y consumo contrastados | C-72; manifiesto externo; memoria, roadmap y registros del mantenimiento |
+
+Identidad por carpeta exacta, Codex VS Code Sol Medium; quince huellas y Git intactos. Entrada 188.092 incluida caché 153.472; salida 1.369 incluido razonamiento 66; 47,061 s entre eventos. No es comparación causal. Mensaje con barras al final de líneas conservado como diferencia. No se inicia caso 02, no se publica ni se modifica código. Solo comprobaciones documentales.
+
 ## MK-290 — Califica las observaciones del caso 01 y prepara una repetición estándar · 2026-11-14 · RK-186
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

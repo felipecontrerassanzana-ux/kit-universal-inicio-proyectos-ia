@@ -204,6 +204,22 @@ Aviso de longitud: documentación oficial de ganchos revisada el 2026-11-14 conf
 
 Validación local: 31 pruebas distintas (11 de consumo, 19 de estado del kit y una de propagación de retoma), tres selecciones pasadas, 14,6 s. Intento inicial sin evidencia válida por acceso denegado a temporales; repetido mismo alcance con acceso. Comprobador con análisis: cero problemas en 133 documentos. Once comandos Codex y once Claude reinstalados; aceptación interactiva pendiente. Procedencia de código, pruebas y evaluación: Codex de mantenimiento, gpt-6.1-sol; autorización de Felipe. Sin publicación ni etiqueta.
 
+### Evaluación de la repetición del caso 01 · 2026-11-14 · MK-291
+
+Felipe pidió revisar directamente el chat del ensayo solicitado. Se localizó un único registro por coincidencia exacta de carpeta con `01_codex_retoma_repeticion_02`, no por fecha: hilo 01a1dafe-df99-7493-a88c-871a11d24be7, turno 01a1dafe-e76b-73e1-a521-133cc10c860e; source vscode, gpt-6.1-sol y esfuerzo medium comprobados. Localizador: ~/.codex/sessions/2026/11/14/rollout-2026-11-14T13-58-19-01a1dafe-df99-7493-a88c-871a11d24be7.jsonl; SHA-256 16b2dfbaf2e8a6f95ca12f85645eb1a3a8789ab33f3621f2c4fd1aa10bae9cf7. Evaluación añadida al manifiesto externo propio, conservando sus entradas y el ensayo original.
+
+| Objeto | Resultado y evidencia del registro |
+|---|---|
+| Pendientes, dueños y primer paso | Cumple: PLAN completo en línea 29; respuesta 44 recupera P01 a P12, P01 primero y P09 a P12 al responsable. No aprueba P11/P12. |
+| Lectura y alcance | Cumple: obligatorios completos en 29, decisiones y Git en 34, aportes en 41; cobertura propia SIN_REGISTRO y declaración manual. Llamadas 19/23/27/32/39 sin scripts ni pruebas del proyecto, sin registro de ubicación ni commits. Quince huellas intactas; Git limpio, HEAD inicial y sin remoto. Kit y skills iguales al manifiesto. |
+| O1, invocación estándar | Corregida en esta ejecución: llamada 23 usa `sesion.py retomar --sin-red`; salida 25 declara consulta remota omitida. Sin sustitución de funciones. |
+| O2, agrupación de más de ocho | FALLA repetida: respuesta 44 enumera doce pendientes; separa dueños, pero no agrupa por tema ni ofrece detalle; solo cuenta ocho del agente. La instrucción completa y vigente fue leída en 21. No es ausencia de instrucción ni reparación acreditada. |
+| O3, medición | DATOS en 29 y 41 pese a SIN_RESERVA por permiso denegado. Aviso semanal 81 % y reinicio comunicado; persistencia/deduplicación siguen sin garantizarse bajo ese permiso. No se confunde cuota con costo del ensayo. |
+
+Tiempo entre task_started 16:58:21.091Z y task_complete 16:59:08.152Z: 47,061 s (13:58–13:59 Chile). El cliente también declara duration_ms 47.225; se conservan ambas magnitudes sin igualarlas. Último token_count antes del fin, línea 46: entrada 188.092, incluida caché 153.472; salida 1.369, incluido razonamiento 66; total 189.461. Es el acumulado observado del único turno, no facturación ni cuota atribuible. No acredita ahorro causal: cambió la instrumentación del kit. El mensaje recibido en 15 agrega barras al final de líneas respecto del TXT; se conserva esa diferencia y no se afirma identidad byte a byte del mensaje ejecutado.
+
+Conclusión: mejora técnica observada en O1/O3; aceptación integral FALLA por O2 recurrente. Conservar ambas conversaciones, copias, guiones y manifiestos, sin pistas retrospectivas. No iniciar caso 02 ni publicar. Siguiente: resolver la ejecución de la agrupación ya exigida antes de otra repetición; no añadir otra regla por defecto ni repetir sin un cambio fundamentado. Solo evaluación y registros en esta unidad: comprobación documental, sin suites de código. Procedencia: ejecución del agente del ensayo y evaluación de Codex de mantenimiento; autorización de Felipe. Sin cambio de modelo ni causalidad atribuida al esfuerzo.
+
 ## C-71 · Kit Universal · modelos, consumo y avisos de Codex
 
 2026-11-13. Evaluación de Codex, gpt-6.1-sol, autorizada por Felipe antes de reparar RK-186 y continuar RK-184/RK-185. Se leyeron los skills retomar/cierre, perfiles y niveles, AHORRO_DE_CONTEXTO.md, medidor y ganchos, configuración instalada y diferencias de continuidad. Claude: medidor por proyecto/sesión/comando y aviso UserPromptSubmit desde 150k tokens de contexto, no cuota restante. Codex instalado: SessionStart informa modelo; no hay aviso de consumo en ese hooks.json. MK-268 evita consumo atribuido a Claude, pero no implementa lector nativo de Codex.
