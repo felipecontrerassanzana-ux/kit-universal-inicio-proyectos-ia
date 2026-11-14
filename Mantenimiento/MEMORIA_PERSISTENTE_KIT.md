@@ -1,6 +1,6 @@
 # Memoria persistente del mantenimiento del kit
 
-## Estado vigente — 2026-11-14, versión publicada 3.25.1 (caso 01 evaluado con observaciones; aceptación y publicación pendientes)
+## Estado vigente — 2026-11-14, versión publicada 3.25.1 (cierre de sesión; caso 01 con observaciones)
 
 Estado vigente de hasta 10 KB (DK-052); antecedentes en la [historia](MEMORIA_HISTORIA_KIT.md), sin reescribirlos.
 
