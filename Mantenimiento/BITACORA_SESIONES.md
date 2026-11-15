@@ -128,3 +128,4 @@ Una línea por sesión de trabajo: fecha, hora de cierre y qué se hizo. La dura
 | 2026-11-14 | 14:41 | MK-295: conciliación corregida en set, resumen C-72, banco, memoria y manifiesto; criterios previos intactos, 1 escenario con resultado y 8 sin ejecutar; sin pruebas nuevas |
 | 2026-11-14 | 14:45 | Cierre autorizado: ajuste de agrupación terminado, retoma y cierre observados, resultados conciliados en set y entradas; ocho escenarios sin ejecutar fuera del trabajo actual, sin nuevas pruebas ni publicación; siguiente tarea según Felipe |
 | 2026-11-14 | 14:57 | MK-296: tres ajustes autorizados por DK-075; 36 archivos revisados, nueve documentos recuperados, roadmap conciliado y aceptación delimitada; sin ensayos nuevos ni publicación |
+| 2026-11-14 | 22:01 | MK-297: consulta de cierre correcta en otra copia; cuatro criterios cumplidos, quince huellas intactas y desviaciones conservadas; sin cierre ejecutado ni aceptacion general |

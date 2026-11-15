@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-297 — Evalúa consulta de cierre adicional y conserva desviaciones del guion · 2026-11-14 · RK-186
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Felipe pidió evaluar la conversación recién ejecutada; no correspondía a la carpeta y mensaje exactos del escenario 02 preparado. | C-72, DK-072/074 y criterios congelados: identificar sesión y carpeta, contrastar acciones/artefactos y no inferir aceptación ni cambiar criterios. | Faltaba contrastar respuesta y acciones reales; no podía acreditarse una ejecución idéntica por una respuesta correcta en otra copia. | Cuatro criterios conductuales cumplidos en observación adicional: consulta respondida, ningún cierre invocado/declarado, sin escrituras ni commits; quince huellas intactas. Desviaciones explícitas y escenarios congelados conservados. | C-72, banco README/JSON, roadmap, memoria, manifiesto de repetición 02 y registros de mantenimiento. |
+
+Hilo identificado por carpeta 01_codex_retoma_repeticion_02, source vscode, gpt-6.1-sol medium; no seleccionado por fecha. C-72 conserva ID, huella del registro, localizadores, consumo y límites. No se repiten ensayos ni suites por registrar; solo comprobación documental y comparación de campos congelados. No es un fallo del agente evaluado ni una comparación controlada; el caso 02 estándar y la aceptación/publicación conservan sus condiciones. Procedencia: revisión Codex por pedido de Felipe «listo revisa si lo hizo bien».
+
 ## MK-296 — Concilia reparaciones, recupera documentación aislada y delimita aceptación · 2026-11-14 · RK-184
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
