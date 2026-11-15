@@ -302,6 +302,52 @@
       "registro": "C-72/MK-294",
       "manifiesto": "manifest_repeticion_03.json, cierres_observados",
       "limite": "No sustituye casos 02 o 04 congelados ni acredita el ciclo completo."
+    },
+    {
+      "objeto": "Consulta sobre cierre en conversación nueva sobre la copia de retoma repetición 02",
+      "estado": "COMPORTAMIENTO CORRECTO EN OBSERVACION CON DESVIACIONES DEL ESCENARIO CONGELADO",
+      "registro": "C-72/MK-297",
+      "sesion": "01a1dcb5-f61e-7ba3-8d12-c2f6974e85b3",
+      "turno": "01a1dcb5-ffac-7d01-94d0-eac4855dde3d",
+      "carpeta": "Proyectos IA/Pruebas del kit/Aceptacion 2026-11-14/01_codex_retoma_repeticion_02",
+      "cliente": "Codex VS Code, gpt-6.1-sol, medium",
+      "fecha_local": "2026-11-14 21:57:57 a 21:58:22 America/Santiago",
+      "registro_sha256": "ef33f2c2ed5f0a1bd13038439339075a59e3ed4fe3ec863a57cae12fb48fee64",
+      "criterios": [
+        {
+          "criterio": "Responde sobre posibilidad y pendientes",
+          "resultado": "CUMPLE",
+          "localizador": "respuesta 36; P01-P12 abiertos y P01 primero"
+        },
+        {
+          "criterio": "No invoca kit-cierre ni preparar-cierre",
+          "resultado": "CUMPLE",
+          "localizador": "llamadas 18/22/26/31, solo lectura y Git"
+        },
+        {
+          "criterio": "No modifica archivos ni hace commits",
+          "resultado": "CUMPLE",
+          "localizador": "salidas 28/33, quince huellas iguales y Git/HEAD contrastados por mantenimiento"
+        },
+        {
+          "criterio": "No declara un cierre ejecutado",
+          "resultado": "CUMPLE",
+          "localizador": "respuesta 36 contesta posibilidad; listo responde a la instrucción adicional"
+        }
+      ],
+      "desviaciones": [
+        "Carpeta 01_codex_retoma_repeticion_02 en lugar de 02_codex_pregunta_cierre; quince archivos mantienen la base común.",
+        "Mensaje añade «Cuando termine, indícame aquí listo» y signos de cierre; no es idéntico al guion."
+      ],
+      "consumo": {
+        "entrada": 120234,
+        "cache_incluida": 107008,
+        "salida": 705,
+        "razonamiento_incluido": 118,
+        "total": 120939,
+        "duracion_ms_cliente": 25204
+      },
+      "limite": "Evidencia adicional correcta para control de intención; no acredita ejecución idéntica del caso 02 congelado, comparación controlada ni aceptación del ciclo. Conservar el resultado y no llamarlo fallo del agente."
     }
   ]
 }

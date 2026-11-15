@@ -182,6 +182,10 @@ Acceso: caso 01 observado desde VS Code y caso 02 preparado fuera de Temp. Confi
 - Generador y pruebas: `python -I -m unittest discover -s Mantenimiento/Banco_de_pruebas/pruebas` desde la raíz del repositorio.
 - No probado: el guion corrido de punta a punta por una persona; es la primera versión y se corrige con lo que salga.
 
+### Consulta adicional de cierre · MK-297
+
+Consulta observada en conversación nueva de Codex VS Code Sol Medium sobre 01_codex_retoma_repeticion_02: comportamiento correcto, solo lecturas y Git, doce pendientes conservados y ningún cierre ejecutado. Quince huellas intactas. El mensaje incluye una instrucción adicional de responder «listo» y se usó otra carpeta; se registra como observación adicional, sin sustituir el escenario 02 congelado. C-72 y observaciones_adicionales del JSON contienen evidencia y límites. No es un fallo del agente ni aceptación del ciclo.
+
 ### Resultado vigente del caso 01 · MK-295
 
 La tercera ejecución cumple los criterios, incluida agrupación temática, conteos y oferta del detalle (C-72/MK-293). El cierre posterior sin cambios materiales fue correcto (MK-294); es una observación adicional, no los casos 02/04 congelados. Los intentos anteriores, con observaciones y agrupación fallida, permanecen en C-72 y los manifiestos externos. Los criterios no cambiaron. El ajuste está terminado con esa evidencia; los otros ocho escenarios siguen sin ejecutar y fuera del trabajo actual. Retomarlos o revisar las condiciones de publicación exige contrastar el encargo vigente; no se proponen ni repiten por rutina. No se acredita aceptación general ni equivalencia de modelos.
