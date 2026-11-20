@@ -15,6 +15,7 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
+- 2026-11-20 · Aceptacion CLI parcial y permisos concretos de commits
 - 2026-11-14 · MK-297: consulta adicional de cierre evaluada
 - 2026-11-14 · MK-296: reparaciones, resto aislado y aceptación conciliados
 - 2026-11-14 · Cierre de sesion con ajuste y resultados conciliados

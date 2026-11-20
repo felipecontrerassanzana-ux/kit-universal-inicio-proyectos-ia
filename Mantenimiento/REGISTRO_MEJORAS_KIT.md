@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-298 — Evalúa aceptación Codex CLI y conserva el bloqueo concreto de commits · 2026-11-20 · RK-186
 - MK-297 — Evalúa consulta de cierre adicional y conserva desviaciones del guion · 2026-11-14 · RK-186
 - MK-296 — Concilia reparaciones, recupera documentación aislada y delimita aceptación · 2026-11-14 · RK-184
 - MK-295 — Concilia resultados del banco con el registro y sus entradas · 2026-11-14 · RK-186

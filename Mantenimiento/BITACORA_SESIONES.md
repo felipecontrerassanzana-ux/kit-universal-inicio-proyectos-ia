@@ -129,3 +129,4 @@ Una línea por sesión de trabajo: fecha, hora de cierre y qué se hizo. La dura
 | 2026-11-14 | 14:45 | Cierre autorizado: ajuste de agrupación terminado, retoma y cierre observados, resultados conciliados en set y entradas; ocho escenarios sin ejecutar fuera del trabajo actual, sin nuevas pruebas ni publicación; siguiente tarea según Felipe |
 | 2026-11-14 | 14:57 | MK-296: tres ajustes autorizados por DK-075; 36 archivos revisados, nueve documentos recuperados, roadmap conciliado y aceptación delimitada; sin ensayos nuevos ni publicación |
 | 2026-11-14 | 22:01 | MK-297: consulta de cierre correcta en otra copia; cuatro criterios cumplidos, quince huellas intactas y desviaciones conservadas; sin cierre ejecutado ni aceptacion general |
+| 2026-11-20 | 12:08 | Aceptación CLI DK-076: A/C/D cumplen, B incompleto por permisos de commits; evidencia previa recuperada, criterios conservados y publicación pendiente. MK-298. |
