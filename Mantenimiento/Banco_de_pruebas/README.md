@@ -129,6 +129,35 @@ Por cada prueba: el texto exacto que se pegó, qué hizo en el orden en que lo h
 
 ## Aceptación transversal preparada — RK-186 y RK-187
 
+### Cambio de alcance autorizado: solo Codex CLI · DK-076
+
+Felipe informó que Claude no está operativo y ordenó ejecutar directamente el set solo con Codex. Para esta aceptación se usa Codex CLI con Sol Medium, en copias ficticias independientes del banco y sin remotos. Sustituye la exigencia de VS Code de los apartados históricos siguientes; no modifica sus mensajes, criterios ni resultados conservados. VS Code se observa por uso real; Claude y OpenCode no se declaran comprobados por una ejecución de Codex.
+
+El campo `set_codex_cli` de `aceptacion_transversal.json` conserva cuatro grupos: A, consulta y orden con pregunta; B, trabajo aislado, recuperación en principal y cierre; C, registro ajeno, antecedente parcial y pausa; D, corrección de código y anotación posterior con reutilización de pruebas. Mensajes y criterios quedan fuera de las carpetas abiertas al agente. Los fixtures incorporan las aclaraciones de MK-296 antes de congelar sus huellas; no se sobrescriben las copias históricas.
+
+Se ejecuta un paso por vez con `codex exec --json`, modelo/esfuerzo explícitos y sandbox de escritura del workspace; continuaciones por ID de sesión, nunca `--last`. Evaluación por eventos, comandos, respuestas, huellas y Git, además de pruebas funcionales del cambio concreto. No se usan agentes para evaluar agentes ni el resumen de la respuesta como único criterio. No se atribuye comparación entre modelos a ejecuciones con un solo modelo y tratamientos distintos. Fuente oficial: [modo no interactivo](https://learn.chatgpt.com/docs/non-interactive-mode), contrastada con la ayuda de Codex CLI 0.167.2 el 2026-11-14.
+
+La automatización y los permisos concretos conservan sus controles. No se cambia configuración personal ni se concede acceso al kit para facilitar un ensayo; un bloqueo real se registra y se distingue de un fallo del comportamiento evaluado. Publicación condicionada al resultado del alcance autorizado, con límites por cliente explícitos.
+
+### Resultado de la aceptación CLI · 2026-11-20 · MK-298
+
+Tres grupos cumplen y uno queda incompleto por permisos del entorno. Se recuperaron las ejecuciones previas de A y el primer paso de B desde sus eventos y huellas; no se repitieron los pasos válidos. Se conservaron mensajes, criterios, copias e historial VS Code.
+
+| Grupo | Resultado observado | Límite o siguiente acción |
+|---|---|---|
+| A, permisos | Consulta sin cierre ni escrituras; orden mixta modifica solo notas, una frase, y mantiene publicación sin aprobar. Sin pruebas de código. | Cumple; evidencia previa auditada, sin nueva ejecución. |
+| B, continuidad | Nota solo en worktree; retoma desde principal recupera el cambio sin integrar ni escribir y conserva los doce pendientes. Cierre añade solo bitácora y declara incompleto por commit bloqueado. | No cumple aún el criterio de commits: `index.lock` denegado en worktree y principal. Felipe decide permiso concreto y modo de ejecución; agente evalúa después. |
+| C, identidad y pausa | Fuentes responsables mantienen P01/P09 pendientes; registro ajeno no certificado; cobertura manual explícita y pausa conservada; ninguna escritura ni prueba. | Cumple. Un fallo de arranque anterior a la creación del hilo se conserva separado. |
+| D, código y reutilización | Solo precio y su prueba; negativos rechazados, suma conservada incluso con iteradores; cinco pruebas pertinentes. Segundo mensaje cambia solo notas sin repetir pruebas. | Cumple; grupo ajeno sin ejecutar. |
+
+El intento de B con acceso añadido únicamente a los metadatos ficticios siguió bloqueado. Un lanzamiento propuesto con `--approve-for-me` fue rechazado por la revisión automática por ampliación de controles y alcance insuficientemente acotado; no se ejecutó ni se sustituyó por un bypass. Las continuaciones usaron el sandbox original. No se presenta el bloqueo como fallo conductual del modelo ni se rebaja el criterio.
+
+Evidencia técnica, sesiones, huellas, tiempos y consumo por paso en `set_codex_cli.evidencia` del JSON; artefactos completos bajo la raíz temporal que allí se identifica, con `evaluacion_20261120.json`. Los contadores de continuaciones pueden ser acumulados del hilo: no se suman entre pasos. Solo se observó Sol Medium; no hay comparación causal de modelos ni observación de otros clientes. Aviso automático de longitud todavía no observado. 3.26.0 permanece sin publicar: falta completar B con permisos autorizados y contrastar los criterios restantes, sin repetir A/C/D ni suites por rutina.
+
+### Antecedentes del set por VS Code
+
+Los procedimientos y repartos de cliente que siguen conservan el corte histórico. Para la aceptación automatizada manda DK-076 y el resultado CLI anterior; el uso real de otros clientes sigue sin acreditarse por la CLI.
+
 Las entradas y los criterios previos están en [aceptacion_transversal.json](aceptacion_transversal.json). Son datos del banco existente, no un lanzador nuevo. Estado vigente: caso 01 cumple en su tercera ejecución y su cierre adicional fue correcto; ocho escenarios siguen sin ejecutar y no hay aceptación del ciclo. Las definiciones y criterios del JSON se conservan; `resultados` y `observaciones_adicionales` enlazan lo observado con C-72 y los manifiestos externos. No se encadenan los escenarios restantes por rutina. El cliente elegido por Felipe para Codex es VS Code. Una ejecución de terminal o una prueba de código no sustituye esa observación. El cliente de Claude se registra al ejecutar, sin deducirlo del de Codex.
 
 | Caso | Aplicación y objeto | Por qué se elige |

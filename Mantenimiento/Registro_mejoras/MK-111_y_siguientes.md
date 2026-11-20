@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-298 — Evalúa aceptación Codex CLI y conserva el bloqueo concreto de commits · 2026-11-20 · RK-186
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El corte vigente proponía el antiguo escenario VS Code y el set CLI decía sin ejecutar, aunque había eventos previos; Felipe ordenó continuar aceptación. | DK-076 autoriza cuatro grupos por CLI; DK-067/070 exige pruebas por riesgo y reutilización; DK-074 condiciona publicación a criterios satisfechos, sin ampliar controles. | Faltaba recuperar y evaluar las ejecuciones previas, completar pasos restantes y distinguir bloqueo de entorno, conducta observada y aceptación. | A/C/D cumplen; B recupera trabajo aislado y conserva cierre y pendientes, pero commits bloqueados por index.lock. Lanzamiento con cambio de modo rechazado antes de ejecutar, sin bypass. Resultados, evidencia y continuidad conciliados; criterios intactos, 3.26.0 sin publicar. | Banco README/JSON; C-72; roadmap; memoria e historia; README principal y registros de mantenimiento. |
+
+Se auditaron nueve resultados: ocho pasos originales más una continuación separada por bloqueo, con eventos y SHA-256, Git, contenido y metadatos de sesión propios. Codex CLI 0.167.2, gpt-6.1-sol medium comprobados. A reutiliza dos pasos del 2026-11-14 sin repetirlos. C mantiene pausa y pendientes con cobertura manual SIN_REGISTRO. D ejecuta solo precio, 1/1 grupo y cinco pruebas, y no repite tras anotar texto. B queda incompleto por commits, sin inventar cumplimiento. Primer arranque de C falló antes del hilo y se conserva separado. Una continuación con metadatos ficticios como ruta adicional siguió bloqueada; el lanzamiento propuesto con revisión automática de permisos fue rechazado por ampliar controles y no ejecutado. Felipe decide permiso/modalidad concreta para completar B; el agente evalúa solo el efecto permitido. El set conserva su historial y criterios; no acredita otros clientes, comparación causal de modelos ni aviso automático de longitud. Evidencia completa en la raíz externa identificada en el JSON, con evaluación, sesiones, huellas, tiempos y contadores por paso; no sumar acumulados de continuaciones. Alcance de verificación del kit: registros sin riesgo ejecutable, comprobación documental/enlaces/criterios y diff, sin suites ni análisis de código. El selector propuso pruebas del banco por el JSON; no corresponde ejecutarlas porque no cambió un comportamiento del banco. README revisado en el apartado afectado: resultados concretos y límites junto a sus afirmaciones; lectura editorial de IA, sin prueba de comprensión con una persona. No cambian comandos ni instalador; no corresponde reinstalar.
+
 ## MK-297 — Evalúa consulta de cierre adicional y conserva desviaciones del guion · 2026-11-14 · RK-186
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
