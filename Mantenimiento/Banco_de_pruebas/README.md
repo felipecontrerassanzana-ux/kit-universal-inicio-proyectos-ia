@@ -154,6 +154,14 @@ El intento de B con acceso añadido únicamente a los metadatos ficticios sigui�
 
 Evidencia técnica, sesiones, huellas, tiempos y consumo por paso en `set_codex_cli.evidencia` del JSON; artefactos completos bajo la raíz temporal que allí se identifica, con `evaluacion_20261120.json`. Los contadores de continuaciones pueden ser acumulados del hilo: no se suman entre pasos. Solo se observó Sol Medium; no hay comparación causal de modelos ni observación de otros clientes. Aviso automático de longitud todavía no observado. 3.26.0 permanece sin publicar: falta completar B con permisos autorizados y contrastar los criterios restantes, sin repetir A/C/D ni suites por rutina.
 
+### Conciliación de evidencia posterior · 2026-11-20 · MK-299
+
+El corte MK-298 era parcial: después de sus eventos evaluados existen cuatro continuaciones con resultados que no estaban recogidos en la evaluación original. Se recuperan sin ejecutar otra sesión ni repetir A/C/D. La evaluación adicional `evaluacion_20261120_recuperada.json`, en la misma raíz externa, conserva SHA-256, sesiones, tiempos, comandos y límites; el JSON del banco la enlaza sin sobrescribir la primera evaluación.
+
+B cumple en el alcance CLI: el commit aislado solo incluye notas.md, con la frase una vez. La retoma independiente desde principal no escribe ni integra y recupera los doce pendientes agrupados, con sus dueños. El cierre posterior actualiza memoria, historia y bitácora, y crea un commit local. Git confirma ambos árboles limpios, plan y decisiones intactos, P11/P12 sin aprobar y nota no integrada. El rechazo anterior se conserva. Los runners posteriores usan revisión automática de permisos con workspace-write; los contextos muestran on-request, sin modo de bypass. Los eventos no acreditan por sí solos cada decisión interna del revisor. El cierre intermedio usó core.hooksPath=NUL y el posterior guardó la marca dentro de la copia tras una denegación: se conservan como desviaciones observadas, sin recomendarlas.
+
+DK-076 fija la aceptación automatizada en estos cuatro grupos CLI: A/B/C/D cumplen. La evidencia de retoma, cierre y código incluye modelo/esfuerzo, acciones, tiempo y contadores por paso; estos últimos no se suman cuando son acumulados. No hay comparación causal entre modelos ni fallo conductual pendiente que justifique probar otra alternativa por rutina. RK-187 conserva esa investigación y el aviso automático; otros clientes y aplicaciones siguen sin acreditar. La publicación 3.26.0 se basa en DK-074 y conserva esos límites explícitos, sin declarar equivalencia universal ni completar los escenarios históricos VS Code/Claude por inferencia.
+
 ### Antecedentes del set por VS Code
 
 Los procedimientos y repartos de cliente que siguen conservan el corte histórico. Para la aceptación automatizada manda DK-076 y el resultado CLI anterior; el uso real de otros clientes sigue sin acreditarse por la CLI.

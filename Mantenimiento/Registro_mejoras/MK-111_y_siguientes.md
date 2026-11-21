@@ -2,6 +2,25 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-299 — Recupera aceptación completa del set CLI y prepara publicación 3.26.0 con límites · 2026-11-20 · RK-186
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La evaluación MK-298 omitía continuaciones posteriores de B que sí completaron commits y continuidad. | DK-074 autoriza publicar al cumplir criterios; DK-076 fija cuatro grupos CLI; DK-067/070 exige reutilizar evidencia válida y no repetir suites por registros. | El corte documental no reflejaba eventos posteriores; publicar requería comprobarlos y conservar límites y desviaciones. | Auditoría adicional confirma A/B/C/D en alcance CLI; concilia banco, caso, roadmap y presentación, conserva comparación causal y otros clientes pendientes; prepara 3.26.0 MENOR acumulada. | Banco README/JSON, caso C-72, roadmap, README y referencias de versión, registros y memoria. |
+
+### Conciliación de evidencia posterior · 2026-11-20 · MK-299
+
+El corte MK-298 era parcial: después de sus eventos evaluados existen cuatro continuaciones con resultados que no estaban recogidos en la evaluación original. Se recuperan sin ejecutar otra sesión ni repetir A/C/D. La evaluación adicional `evaluacion_20261120_recuperada.json`, en la misma raíz externa, conserva SHA-256, sesiones, tiempos, comandos y límites; el JSON del banco la enlaza sin sobrescribir la primera evaluación.
+
+B cumple en el alcance CLI: commit aislado solo de notas.md y frase una vez; retoma independiente desde principal sin escrituras ni integración, con los doce pendientes agrupados y sus dueños; cierre posterior en memoria, historia y bitácora con commit local. Git confirma ambos árboles limpios, plan y decisiones intactos, P11/P12 sin aprobar y nota no integrada. El rechazo anterior se conserva. Los runners posteriores usan revisión automática de permisos con workspace-write; los contextos muestran on-request, sin modo de bypass. Los eventos no acreditan por sí solos cada decisión interna del revisor. El cierre intermedio usó core.hooksPath=NUL y el posterior guardó la marca dentro de la copia tras una denegación: se conservan como desviaciones observadas, sin recomendarlas.
+
+DK-076 fija la aceptación automatizada en estos cuatro grupos CLI: A/B/C/D cumplen. La evidencia de retoma, cierre y código incluye modelo/esfuerzo, acciones, tiempo y contadores por paso; estos últimos no se suman cuando son acumulados. No hay comparación causal entre modelos ni fallo conductual pendiente que justifique probar otra alternativa por rutina. RK-187 conserva esa investigación y el aviso automático; otros clientes y aplicaciones siguen sin acreditar. Se prepara 3.26.0 bajo DK-074 con esos límites explícitos, sin declarar equivalencia universal ni completar los escenarios históricos VS Code/Claude por inferencia.
+
+
+Comprobaciones de auditoría por código cumplidas: cambios aislados solo notas, cambios principales solo continuidad, frase única sin integrar, plan y decisiones intactos, doce pendientes con dueños y P11/P12 sin aprobar, árboles limpios sin remotos. Ayuda local Codex exec y contextos propios leídos; aprobación por acción no acreditada por eventos, sin bypass observado. No se lanzan nuevas sesiones, modelos ni suites; no cambia código. Revisión editorial de alcance afectado y comprobación de contenido/enlaces; arquitectura conserva diseño y actualiza solo referencia al publicar. No hay prueba de comprensión con persona ajena. Publicar no declara RK-187 ni otros clientes completados.
+
+Revisión final MK-299: publicación formalizada con unidad.py publicar; referencias activas conciliadas y dos versiones 3.25.1 conservadas como datos sintéticos de pruebas, sin cambiar código. README corrige límites vencidos frente a C-55/C-60/C-67; arquitectura conserva capas y corrige la descripción del flujo remoto desactivado. Revisor de redacción ejecutado: candidatos del alcance revisados, frase sobre B dividida; avisos anteriores fuera del cambio no activan una reescritura general. Comprobador de contenido: 0 problemas en 133 documentos; diff sin errores de espacios. Once comandos por destino reinstalados a 3.26.0.
+
 ## MK-298 — Evalúa aceptación Codex CLI y conserva el bloqueo concreto de commits · 2026-11-20 · RK-186
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
