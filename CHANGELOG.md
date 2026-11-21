@@ -8,6 +8,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+## [3.26.0] - 2026-11-20
+
+Por qué MENOR: La tanda cambia obligaciones del núcleo sobre continuidad entre aplicaciones, autorización y selección razonada de verificaciones; reúne los cambios acumulados desde 3.25.1.
+
 ### Agregado
 
 - Evaluación de aceptación Codex CLI con tres grupos cumplidos y continuidad incompleta por permisos de commits ([MK-298](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
@@ -43,6 +47,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Corregido
 
+- Aceptación del set Codex CLI conciliada con las continuaciones que completaron la continuidad y sus commits, conservando límites y desviaciones ([MK-299](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Conciliación de continuidad entre aplicaciones y de reparaciones comprobadas frente a aceptación pendiente ([MK-296](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Estados del banco y resumen de casos conciliados con las evaluaciones ya realizadas ([MK-295](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Agrupación de retoma aclarada por total de pendientes, con prioridad sobre la enumeración individual ([MK-292](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
@@ -60,6 +65,14 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 - Primera tanda de continuidad entre aplicaciones: atribución de lectura y consumo, consultas sin acceso y orientación de conversación por cliente ([MK-268](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `/kit-reorganizar` ya no pregunta qué carpeta reordenar: sin indicación, reordena el proyecto entero; `MODELOS.md` dice que una sesión con Fable cuenta como nivel más capaz (C-65) ([MK-262](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - `/kit-reorganizar` y el README de `Mover_proyecto` ya no sugieren `docs/MOVIMIENTOS.md` sin mirar que en Windows `docs/` y `Docs/` son la misma carpeta (C-64) ([MK-261](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Para adoptarla
+
+Ejecutar /kit-adoptar en la propia sesión de cada proyecto para incorporar las reglas del núcleo. Actualizar el kit y reinstalar los comandos; no se modifican proyectos consumidores desde este mantenimiento. Los límites de observación por cliente y de cobertura manual se conservan.
+
+### Comprobación
+
+Evidencia local previa de herramientas reutilizada; set A/B/C/D de Codex CLI con Sol Medium contrastado por eventos propios, huellas, Git y contenido. B completado en continuaciones recuperadas, con desviaciones documentadas. Contenido y enlaces comprobados localmente. Sin suites repetidas ni GitHub Actions; sin acreditar otros clientes, comparación causal de modelos o aviso automático de longitud.
 
 ## [3.25.1] - 2026-11-10
 

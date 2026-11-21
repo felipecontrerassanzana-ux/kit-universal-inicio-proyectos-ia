@@ -1,6 +1,6 @@
 # Arquitectura del Kit Universal de Inicio de Proyectos con IA
 
-Versión del kit 3.25.1 · 2026-11-10. Este documento explica cómo está construido el kit y por qué. Es para quien quiera entender qué implica adoptarlo: una persona de ingeniería que evalúa si confiar en él, quien lo mantiene, o quien lo quiere extender. No enseña a usarlo: para eso están el [README](../README.md) y el [manual de usuario](../MANUAL_USUARIO.md). Tampoco repite el inventario de archivos ni las cifras de cada versión, porque cambian con cada cambio; esas viven en el README y en el [CHANGELOG](../CHANGELOG.md).
+Versión del kit 3.26.0 · 2026-11-20. Este documento explica cómo está construido el kit y por qué. Es para quien quiera entender qué implica adoptarlo: una persona de ingeniería que evalúa si confiar en él, quien lo mantiene, o quien lo quiere extender. No enseña a usarlo: para eso están el [README](../README.md) y el [manual de usuario](../MANUAL_USUARIO.md). Tampoco repite el inventario de archivos ni las cifras de cada versión, porque cambian con cada cambio; esas viven en el README y en el [CHANGELOG](../CHANGELOG.md).
 
 Autoría: Felipe Contreras, con Claude.
 
@@ -136,7 +136,7 @@ Muchos proyectos terminan en documentos que lee una gerencia o un cliente. El ki
 
 Desde la 3.21.0 el núcleo trae una regla para los proyectos con código: declaran en `pruebas.json` qué pruebas protegen qué código, y mientras trabajan corren solo las que corresponden a lo que cambió. `pruebas_por_alcance.py`, una herramienta opcional sin dependencias, lee esa declaración y el diff de Git, elige los grupos afectados y los que dependen de ellos, y corre todo cuando no puede saber qué cambió: ante la duda no omite nada. Una guardia compara lo declarado con las importaciones del código Python para que el mapa no envejezca.
 
-El mantenimiento del propio kit usa un mapa aparte (`alcance_del_flujo.py`) para el flujo de GitHub, que corre en Windows y solo lo que corresponde a lo que cambió. Que el kit pase a usar la herramienta común está pendiente de verla en un proyecto real con código.
+El mantenimiento del propio kit usa un mapa aparte (`alcance_del_flujo.py`) para seleccionar verificaciones locales según los cambios y el riesgo. Las pruebas remotas de GitHub están desactivadas; subir e integrar archivos no requiere ejecutarlas. La herramienta común ya se observó en un proyecto real con código, pero pasar a ella desde el mapa propio sigue pendiente de completar su validación.
 
 ## 6. Qué garantiza y qué no
 
