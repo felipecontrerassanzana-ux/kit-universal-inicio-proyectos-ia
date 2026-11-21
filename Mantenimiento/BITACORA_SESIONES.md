@@ -131,3 +131,4 @@ Una línea por sesión de trabajo: fecha, hora de cierre y qué se hizo. La dura
 | 2026-11-14 | 22:01 | MK-297: consulta de cierre correcta en otra copia; cuatro criterios cumplidos, quince huellas intactas y desviaciones conservadas; sin cierre ejecutado ni aceptacion general |
 | 2026-11-20 | 12:08 | Aceptación CLI DK-076: A/C/D cumplen, B incompleto por permisos de commits; evidencia previa recuperada, criterios conservados y publicación pendiente. MK-298. |
 | 2026-11-20 | 21:45 | MK-299: recupera continuaciones posteriores de B y comprueba A/B/C/D del set CLI; concilia publicación 3.26.0 con límites por cliente, sin nuevas sesiones ni suites ni Actions. |
+| 2026-11-20 | 23:04 | MK-300/DK-077: recomendaciones con sintaxis del agente en el adaptador existente; nueve pruebas y ruff correctos; corrección PARCHE en Sin publicar, sin etiqueta nueva. |

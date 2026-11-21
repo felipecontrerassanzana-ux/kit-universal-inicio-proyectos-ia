@@ -8,6 +8,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 
 | Caso | Fecha | Proyecto | Comando | Resultado |
 |---|---|---|---|---|
+| C-74 | 2026-11-20 | Kit Universal, Codex en VS Code | Recomendación al cerrar y consulta de Felipe | La respuesta recomendó /kit-retomar pese a que el manual distingue $kit-retomar o /skills para Codex. DK-077 autoriza corregir la salida en el adaptador, sin nuevo protocolo de identificación. MK-300: texto generado e instalación comprobados; cumplimiento futuro aún no observado. |
 | C-73 | 2026-11-14 | Kit Universal, mantenimiento Codex | Auditoría de notificaciones de GitHub Actions | Las solicitudes listas seguían disparando el flujo pese a las pruebas locales; tres ejecuciones inspeccionadas bloquearon el trabajo inicial sin pasos y omitieron pruebas. DK-069: desactivar el flujo, retirar disparadores y mantener subidas e integración con evidencia local; MK-282 |
 | C-72 | 2026-11-13 | Kit Universal, Codex | Retoma, cierre y recuperación de propuestas omitidas | Lecturas y escrituras reales, pero cierre declarado completo con propuestas solo en chat; indicadores parciales sustituyeron el contraste integral. Dispersión documental al recuperar. Análisis y límites registrados; reparación pendiente en RK-186, propuestas de consumo en RK-187  Actualización 2026-11-14, MK-295: caso 01 cumple en tercera ejecución (MK-293) y cierre adicional correcto (MK-294); ocho escenarios sin ejecutar, sin aceptación del ciclo. Resultados conciliados en el set del banco.  Actualización 2026-11-20, MK-298/DK-076: aceptación CLI A/C/D cumplen; B incompleto por permisos de commits, sin publicación. Actualización MK-299: continuaciones posteriores recuperadas; B cumple, con límites y desviaciones documentados. |
 | C-71 | 2026-11-13 | Kit Universal, Codex | Evaluación de modelos, consumo y ganchos antes de reparar | Astra Ultra y tres agentes: 54 solicitudes únicas, 7,52 M de entrada y cuota observada hasta 97 %. DK-059 prioriza RK-187; modelos, umbrales e implementación sin aprobar |
@@ -83,6 +84,14 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-10 | 2026-10-14 | MultiAI-Work-Methodology | `/kit-recibir`, prueba con el modelo intermedio | Procedimiento correcto; una contradicción falsa y cobertura menor. La recepción queda en el nivel más capaz |
 
 Proyectos recibidos hasta ahora: tres de trece. Todos los casos ocurrieron en sesiones nuevas de Claude Code abiertas sobre la carpeta del proyecto, con el responsable humano escribiendo el comando.
+
+## C-74 · Kit Universal · recomendación con sintaxis de otro agente
+
+2026-11-20. Al terminar la aceptación CLI, Codex recomendó `/kit-retomar`. Felipe preguntó por qué no se usaba la sintaxis de Codex y por la identificación del harness/interfaz. El manual ya distingue `$kit-retomar` o `/skills` para Codex CLI/VS Code y `@kit-retomar` para OpenCode. La sesión confirmó sus metadatos exactos `originator: codex_vscode`, `source: vscode`; Felipe confirmó VS Code. La respuesta confundió identificación técnica e interfaz y propuso después un procedimiento que Felipe consideró excesivo.
+
+DK-077 autoriza solo adaptar las recomendaciones al agente actual y precisar cliente cuando cambie la acción. MK-300 añade esa indicación al preámbulo del instalador existente: Claude conserva la barra; la copia compartida por Codex/OpenCode explica ambas sintaxis. No añade una regla del núcleo, detector ni procedimiento de arranque. Referencias: manual, sección de aplicaciones, y [documentación oficial de skills](https://learn.chatgpt.com/docs/build-skills), consultada en esta sesión: CLI/IDE usa $ o /skills, ChatGPT usa @; no generalizar una interfaz a otra.
+
+Comprobación: nueve pruebas existentes pertinentes de generación/instalación pasan; el primer intento aislado falló por permisos en temporales, no por una aserción, y se repitió el mismo alcance con acceso aprobado. Ruff del archivo sin problemas; comprobación de contenido y enlaces. Selección explícita conserva nueve pruebas aunque la base del reintento se amplíe; no deja marca global ni acredita suites ajenas. Revisión de instrucciones generadas e instalación personal; no se declara cumplimiento conductual futuro. La actualización es PARCHE acumulada en Sin publicar, sin nueva etiqueta autorizada.
 
 ## C-73 · Kit Universal · pruebas remotas disparadas pese al acuerdo de pruebas locales
 

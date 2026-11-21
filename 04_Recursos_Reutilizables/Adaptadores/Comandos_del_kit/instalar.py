@@ -167,6 +167,14 @@ def contenido_para(carpeta: Path, aplicacion: str, ruta_kit: str, version: str) 
             "verificable y Astra Light/Low para diseño complejo, conforme a las decisiones del proyecto. "
             "No cambies el modelo por tu cuenta."
         )
+    if aplicacion == "claude-code":
+        perfil += " Al recomendar un comando del kit, usa su sintaxis en esta aplicación, por ejemplo `/kit-retomar`."
+    else:
+        perfil += (
+            " Al recomendar un comando del kit, usa la sintaxis del agente actual: en Codex CLI/VS Code "
+            "`$kit-retomar` o el selector `/skills`; en OpenCode `@kit-retomar`. Aplica lo mismo a los demás "
+            "comandos. Solo precisa el cliente cuando la acción indicada cambie entre clientes."
+        )
     texto = texto.replace(MARCA, MARCA + "\n\n" + perfil, 1)
     texto = texto.replace(MARCA, MARCA + "\n" + MARCA_VERSION + version + " -->", 1)
     return texto.replace(MARCADOR_RUTA, ruta_kit)
