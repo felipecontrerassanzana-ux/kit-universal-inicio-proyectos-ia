@@ -8,6 +8,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+### Corregido
+
+- Recomendaciones de comandos con la sintaxis del agente que ejecuta ([MK-300](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ## [3.26.0] - 2026-11-20
 
 Por qué MENOR: La tanda cambia obligaciones del núcleo sobre continuidad entre aplicaciones, autorización y selección razonada de verificaciones; reúne los cambios acumulados desde 3.25.1.

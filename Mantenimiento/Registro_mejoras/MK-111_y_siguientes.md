@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-300 — Adapta la sintaxis recomendada al agente que ejecuta · 2026-11-20
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Codex recomendó /kit-retomar pese al manual con sintaxis propia; C-74. | DK-077 autoriza ajustar la salida mediante el adaptador existente, sin protocolo nuevo ni cambio nuclear. | El preámbulo generado no trasladaba la sintaxis de invocación a las recomendaciones. | Claude conserva /kit-; copia compartida Codex/OpenCode indica $kit- o /skills para Codex CLI/VS Code y @kit- para OpenCode. Precisar cliente solo cuando cambie la acción. | instalar.py y guía de comandos, README principal, DK-077, C-74 y registros de continuidad. |
+
+Cambio acotado de texto generado, nivel PARCHE según DK-051, acumulado en Sin publicar; no se publica ni etiqueta otra versión sin autorización. Sin nuevo detector ni regla nuclear. Nueve pruebas existentes pertinentes pasan (PruebasOtrasAplicaciones y test_instala_todas_y_sustituye_la_ruta), sin ejecutar suites de mudanza, sesión o PowerShell por dependencias gruesas. Primer intento aislado bloqueado por acceso a temporales; reintento del mismo alcance aprobado y correcto. Ruff solo instalar.py, diff y comprobador de contenido/enlaces. La base del reintento mostró 44 archivos, pero la selección explícita conservó las nueve pruebas y no amplió ejecución. Texto generado para los tres agentes revisado; la copia común distingue Codex/OpenCode porque comparten carpeta. Once comandos por destino personal reinstalados y contrastados byte por byte con el generador; no equivale a observar conducta futura. Comprobador: 0 problemas en 133 documentos. Revisión editorial proporcional de los párrafos de la guía y README; no prueba de comprensión con persona ajena.
+
 ## MK-299 — Recupera aceptación completa del set CLI y prepara publicación 3.26.0 con límites · 2026-11-20 · RK-186
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

@@ -208,4 +208,6 @@ Si quieres proponer una mejora, [CONTRIBUTING](.github/CONTRIBUTING.md) explica 
 
 El [adaptador Codex](04_Recursos_Reutilizables/Adaptadores/Codex/README.md) incluye una consulta de consumo del hilo identificado y avisos de cuota al 80/90 %. En copias ficticias con Codex CLI se comprobaron permisos acotados, continuidad del trabajo aislado hasta su commit y cierre, respeto de la pausa y pruebas pertinentes sin repetirlas tras cambiar solo texto. Los doce pendientes se conservaron sin integrar la rama aislada. Son resultados de cuatro grupos con Sol Medium; no acreditan otros clientes, equivalencia entre modelos ni avisos automáticos de longitud. La cobertura manual sigue siendo necesaria cuando no hay un registro compatible de la sesión.
 
+Los comandos instalados adaptan sus recomendaciones a la sintaxis del agente; la [guía de comandos](04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/README.md) detalla las formas de invocación.
+
 La tanda incorpora retoma sin consulta de actualizaciones cuando se prohíbe red y conservación de contadores si falla la reserva de avisos. En Codex para VS Code también se observaron una retoma con pendientes numerosos y un cierre adicional; la observación completa de ese cliente continúa pendiente.
