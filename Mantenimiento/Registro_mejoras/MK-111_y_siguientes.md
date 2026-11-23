@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-301 — Concilia pendientes y distingue implementación de observación · 2026-11-23
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La retoma mezclaba trabajo terminado, observaciones y cortes de publicación anteriores; Felipe ordenó una conciliación acotada. | Memoria como estado vigente, roadmap como pendientes y conservación de antecedentes; DK-015/058 y verificaciones proporcionales DK-067/070. | Plan con publicación pendiente pese a 3.26.0 publicada y pendientes sin distinción operativa clara. | Aclara implementación terminada de RK-184/185, observación por cliente y autoridad de los resultados CLI; organiza próxima acción, dependencias y propuestas sin cambiar prioridades ni cerrar observaciones. | Memoria, historia e índices; roadmap; plan de continuidad; README del banco; CHANGELOG; bitácora y registro de mejoras. |
+
+Contraste de Git y de la tanda aislada: diez archivos clave coinciden exactamente; diferencias revisadas conservan avances posteriores de código y documentación. Evidencia previa CLI A/B/C/D en MK-299 se reutiliza, sin nuevas ejecuciones ni aceptación de otros clientes. Revisión de contenido, enlaces e índices con comprobar_kit.py --sin-analisis; no hay cambios ejecutables ni suites de código. No se publica versión, etiqueta, modifica núcleo, cierra RK-184/185 ni inicia RK-77. La propuesta RK-77 queda como alternativa sin elección; próxima tarea registrada RK-183 con audio y visto bueno de Felipe para su parte dependiente.
+
 ## MK-300 — Adapta la sintaxis recomendada al agente que ejecuta · 2026-11-20
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

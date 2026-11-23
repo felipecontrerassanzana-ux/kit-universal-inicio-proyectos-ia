@@ -192,6 +192,8 @@ Fuentes: documentación de [Codex en el IDE](https://developers.openai.com/codex
 
 ## Alcance pendiente para publicar 3.26.0
 
+Nota vigente del 2026-11-23, MK-301: esta sección conserva el corte del 2026-11-14. La publicación 3.26.0 ya se completó con el set CLI autorizado por DK-076; manda la «Conciliación de evidencia posterior» de MK-299, arriba. Los escenarios históricos conservan entradas, criterios y resultados, pero no son una publicación bloqueada ni una orden de ejecutar el conjunto. Las observaciones de otros clientes se recogen al usarlos; comparación de modelos y aviso automático siguen separados en RK-187.
+
 Revisión del 2026-11-14, MK-296, por encargo de Felipe de conciliar estado, revisar el resto aislado y precisar aceptación. No modifica mensajes ni criterios de `aceptacion_transversal.json`, no acredita ejecuciones nuevas y no ordena repetir la batería por rutina. La autorización general DK-074 sigue vigente; publicación y aceptación conservan sus condiciones.
 
 | Objeto | Evidencia válida y efecto | Pendiente concreto y dueño |

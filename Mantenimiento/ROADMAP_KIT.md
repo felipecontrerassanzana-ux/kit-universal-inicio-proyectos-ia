@@ -12,6 +12,18 @@ Las propuestas de estructura se apoyan en la [revisión integral del 2026-10-13]
 - **Media:** un caso real lo mostró una vez, o reduce un costo conocido.
 - **Baja:** viene de una revisión documental, sin caso real que lo confirme.
 
+## Lectura operativa de los pendientes · 2026-11-23 · MK-301
+
+La prioridad expresa el impacto; no significa que exista una implementación pendiente o una acción habilitada hoy. Las filas conservan sus prioridades y evidencia. Para elegir trabajo, se distinguen:
+
+- **Trabajo preparado por terminar:** RK-183, transcripción, es la siguiente tarea registrada. El agente puede revisar y validar el conjunto final; calidad y tiempo reales requieren un audio de Felipe, y la integración conserva su visto bueno.
+- **Implementación terminada, observación pendiente:** RK-184/185, continuidad y conversación nueva por cliente, y las reparaciones de RK-186. El set Codex CLI está aceptado y la 3.26.0 publicada; no queda una integración genérica de las ramas antiguas. Agente recoge evidencia al usar otros clientes; Felipe participa cuando haya que abrirlos. No se reabre una batería por rutina.
+- **Esperan casos o condiciones:** RK-07/22/34/32, usos reales y pruebas guiadas de prioridad alta; RK-170/173, segundo reorden; RK-181, cuarto uso de informe; RK-179, otro informe con capturas. La observación de informe sin PyMuPDF y de su instalación necesita un equipo sin esa dependencia. Sus dueños y condiciones siguen en la memoria y en las filas correspondientes.
+- **Esperan decisiones o una sesión de otro proyecto:** Web Tecno; RK-182, bandeja frente a Git; RK-140/154, segunda investigación y citas; RK-135, app de escritorio; RK-153, división de registros en el piloto; RK-49, distribución y ubicación de mantenimiento. No se modifican proyectos usuarios desde aquí.
+- **Mejoras por elegir, sin nueva autorización de implementación:** RK-77, generación de la base de un proyecto, sigue como propuesta de prioridad baja. Esta conciliación no la eleva ni cambia la próxima tarea por inferencia. Los demás pendientes se conservan en sus filas; consumo y comparación permanecen en RK-187.
+
+Los desarrollos fechados posteriores son antecedentes. Para implementación, aceptación y publicación prevalecen el estado vigente de la memoria y el último resultado del banco, no una instrucción de un corte anterior.
+
 ## Versión 2.6.0
 
 Preparada en MK-055. Reúne los cambios que tocaban reglas del núcleo: RK-01, RK-02, RK-03, RK-04, RK-05 y RK-15. Queda por observar en uso.

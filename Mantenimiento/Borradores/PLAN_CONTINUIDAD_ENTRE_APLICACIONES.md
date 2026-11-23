@@ -1,8 +1,16 @@
 # Plan de adaptación para continuidad entre aplicaciones
 
-Estado: abierto solo para aceptación y publicación; implementación y recuperación documental conciliadas en MK-296 (2026-11-14). El levantamiento fechado de abajo se conserva como antecedente; el estado vigente es el de esta sección y la memoria.
+Estado: aplicado en su implementación y recuperación documental; quedan observaciones por cliente, no una integración pendiente. La versión 3.26.0 está publicada con aceptación limitada al set Codex CLI. El levantamiento fechado de abajo se conserva como antecedente; el estado vigente es el de esta sección y la memoria.
 Fecha: 2026-11-13. Origen: RK-184; reúne las brechas de RK-32 (uso en las tres aplicaciones), RK-42 (perfiles ejecutables), RK-88 (cobertura) y RK-130 (identificación del modelo).
 Destino de lo confirmado: núcleo de continuidad, adaptadores, comandos y herramientas afectados; resultados en el registro de mejoras y casos del mantenimiento.
+
+## Conciliación vigente · 2026-11-23 · MK-301
+
+Las correcciones de RK-184 (continuidad entre aplicaciones) y RK-185 (conversación nueva según cliente) están incorporadas. La comparación de la tanda aislada con el contenido actual confirma archivos coincidentes y avances posteriores que deben conservarse; no queda una rama antigua que deba fusionarse en bloque. El banco registra A/B/C/D del set Codex CLI como cumplidos en MK-299, bajo DK-076. No se repiten esas ejecuciones ni se presentan como observación de otros clientes.
+
+Lo pendiente de RK-184 es observar en el uso de otro cliente o aplicación la recuperación de decisiones y pendientes, el respeto de permisos y pausas y la atribución correcta de lectura y consumo. Lo pendiente de RK-185 es observar que la acción indicada abre una conversación distinta en el cliente usado y que permite retomar desde los archivos. El agente recoge la evidencia y Felipe abre o usa el cliente cuando haga falta; no hay una batería nueva ordenada ni se exige probar todos los clientes antes de continuar otro trabajo.
+
+La comparación controlada de modelos y el aviso automático de longitud siguen en RK-187; el aviso de guardado original, en RK-189. Son pendientes distintos de integrar las correcciones de continuidad. Las menciones de publicación pendiente y próximos escenarios en los cortes fechados siguientes describen su momento; no sustituyen la publicación 3.26.0 ni el resultado posterior del banco.
 
 ## Revisión del trabajo aislado · 2026-11-14 · MK-296
 
