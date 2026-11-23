@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-303 — Cierra la sesión conservando la depuración propuesta · 2026-11-23
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La continuidad decía otros ocho cierres y cinco correcciones sin identificar cada propuesta, lo que obligaba a reconstruir el chat. Felipe ordenó conciliar y cerrar la sesión. | kit-cierre: conciliar propuestas, decisiones y pendientes en sus destinos; preservar estado anterior, dueños y condiciones, sin ejecutar propuestas por una valoración favorable. | Pendientes conversados sin una lista recuperable con todos sus códigos y motivos. | Añade al roadmap ocho cierres propuestos, cinco correcciones y el límite de aceptación de RK-46; actualiza memoria, conserva el corte previo y registra cierre. | Roadmap, memoria/historia e índices, bitácora, registro de mejoras y CHANGELOG. |
+
+Cierre explícito posterior a una pregunta de revisión; no se cierra ningún RK ni se publica una versión. La lectura favorable del esquema anterior no acepta la actualización MK-302. Se conserva la siguiente tarea RK-183 con audio real y visto bueno de Felipe para la integración. Verificación previa válida: fetch, main sincronizada, 12 SVG iguales al generador, seis pares con igual texto, cuatro textos alternativos iguales y 0 problemas en 133 documentos. Se reutiliza la revisión visual de Chrome; sin cambios ejecutables, nuevas suites o Actions. La conciliación final se comprueba por contenido, enlaces y verificador de cierre con aplicación Codex e identidad de este hilo. La primera creación de marca falló por acceso; la repetición autorizada usa la ubicación oficial, sin desviar marcas ni modificar controles.
+
 ## MK-302 — Actualiza los diagramas al flujo vigente del kit · 2026-11-23 · RK-46
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

@@ -8,6 +8,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+### Cambiado
+
+- Continuidad del mantenimiento con propuestas de depuración identificadas y conservadas sin ejecutarlas ([MK-303](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ### Corregido
 
 - Diagramas y explicación del ciclo de sesiones conciliados con los permisos, cierre y soporte por aplicación vigentes ([MK-302](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).

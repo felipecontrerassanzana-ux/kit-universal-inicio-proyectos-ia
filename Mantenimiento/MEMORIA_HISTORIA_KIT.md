@@ -15,6 +15,7 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
+- 2026-11-23 · MK-303: cierre con propuestas de depuración identificadas
 - 2026-11-23 · MK-302: diagramas contrastados con el flujo vigente
 - 2026-11-23 · MK-301: conciliación de pendientes, corte anterior conservado
 - 2026-11-20 · MK-300: sintaxis de recomendaciones por agente
