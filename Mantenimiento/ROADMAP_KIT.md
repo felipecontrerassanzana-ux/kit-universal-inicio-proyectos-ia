@@ -12,6 +12,16 @@ Las propuestas de estructura se apoyan en la [revisión integral del 2026-10-13]
 - **Media:** un caso real lo mostró una vez, o reduce un costo conocido.
 - **Baja:** viene de una revisión documental, sin caso real que lo confirme.
 
+## Propuestas pendientes al cierre · 2026-11-23 · MK-303
+
+Felipe valoró favorablemente la depuración propuesta y confirmó que leyó el esquema anterior de RK-46, pero pidió compararlo con el flujo vigente antes de cerrarlo. Ordenó después usar el generador y cerrar esta sesión. No se interpreta esa valoración ni el cierre de sesión como ejecución de los cierres del roadmap o aceptación de los diagramas nuevos. Agente presenta la propuesta al retomar; Felipe decide su ejecución.
+
+- **Ocho cierres propuestos, sin aplicar:** RK-41, stderr, como aplicado en MK-086; RK-40, simulación/parámetros vacíos, cerrar solo la parte del kit aplicada en MK-085 y conservar aparte lo que corresponda al piloto. RK-52, soporte de picture, cerrar implementación conservando el límite visual histórico; RK-22, observación de la 3.0.0, absorber la reactivación pendiente en RK-07; RK-143, optimización de tiempos, cerrar la tanda realizada y dar por superada la espera de CI remoto; RK-138, agentes, cerrar la medición con n=1 sin generalizar a todo trabajo; RK-71, comparativa comercial, descartar por falta de necesidad concreta; RK-73, servidor MCP, descartar por falta de un problema que justifique su costo.
+- **RK-46, esquema del flujo:** actualización MK-302 terminada y verificada, no cerrada. Felipe leyó favorablemente el esquema anterior; eso no acepta la versión actual. La verificación posterior confirma fuente/SVG/textos alternativos y sincronización con GitHub; la revisión visual de Chrome sigue válida porque los archivos no cambiaron.
+- **Cinco correcciones propuestas, sin aplicar:** RK-47, consumo, ya tiene lector Codex y debe precisar qué queda para OpenCode y formatos anteriores; RK-64, división de casos, conserva 45 KB como si fuera tamaño actual aunque se midieron 248.076 bytes; RK-148, modelos, mezcla una elección anterior con idleCompaction, que es el pendiente vigente; RK-174, enlaces, contradice la regla que permite corregir solo destinos en históricos; RK-183, transcripción, enumera como faltantes piezas ya preparadas y debe diferenciar preparación, validación e integración.
+
+No se cambia ninguna prioridad ni se inicia otra mejora. Estas propuestas no bloquean cerrar la sesión; la próxima tarea registrada sigue siendo RK-183 y sus condiciones, a menos que Felipe elija primero esta depuración.
+
 ## Lectura operativa de los pendientes · 2026-11-23 · MK-301
 
 La prioridad expresa el impacto; no significa que exista una implementación pendiente o una acción habilitada hoy. Las filas conservan sus prioridades y evidencia. Para elegir trabajo, se distinguen:

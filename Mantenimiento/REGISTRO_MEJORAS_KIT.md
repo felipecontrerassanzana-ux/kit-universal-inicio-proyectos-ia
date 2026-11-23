@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-303 — Cierra la sesión conservando la depuración propuesta · 2026-11-23
 - MK-302 — Actualiza los diagramas al flujo vigente del kit · 2026-11-23 · RK-46
 - MK-301 — Concilia pendientes y distingue implementación de observación · 2026-11-23
 - MK-300 — Adapta la sintaxis recomendada al agente que ejecuta · 2026-11-20
