@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 360" width="912" height="360" role="img" aria-labelledby="titulo desc">
   <title id="titulo">Una sesión por dentro</title>
-  <desc id="desc">Una sesión tiene tres tramos. Retomar, con /kit-retomar: la IA lee la carpeta del proyecto, la compara con Git, te dice en qué quedó, propone cómo seguir y avisa si conviene otro modelo. Trabajar, por cada parte: tú pides, la IA propone, tú apruebas, la IA ejecuta y comprueba, y se guarda una versión; si lo que se hace es un documento para personas se usa /kit-redactar, y si es un informe, /kit-informe. Cerrar, con /kit-cierre: memoria al día, decisiones y bitácora, versión guardada y verificación de que todo quedó escrito; después puedes hacer /clear (o /new en Codex y OpenCode) y la sesión siguiente empieza en una conversación nueva.</desc>
+  <desc id="desc">Retomar lee las fuentes, contrasta Git e informa estado, permisos y pendientes. Trabajar ejecuta lo autorizado y propone lo que falta decidir. Cerrar actualiza memoria y registros, guarda con permiso vigente y verifica el resultado; informa lo pendiente. Tras un cierre completo, la persona abre otra conversación según su cliente y retoma desde los archivos. Los comandos se muestran sin prefijo.</desc>
   <defs>
     <marker id="gris" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#8c959f"/>
@@ -18,7 +18,7 @@
     <!-- Retomar -->
     <rect x="0" y="28" width="230" height="250" rx="12" fill="#ffffff" stroke="#8c959f" stroke-width="1.4"/>
     <text x="115" y="56" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">Retomar</text>
-    <text x="115" y="76" font-size="12" fill="#59636e" text-anchor="middle" font-family="Consolas, Menlo, monospace">/kit-retomar</text>
+    <text x="115" y="76" font-size="12" fill="#59636e" text-anchor="middle" font-family="Consolas, Menlo, monospace">kit-retomar</text>
     <g font-size="12.5" fill="#1f2328">
       <text x="18" y="112">• lee la carpeta del proyecto</text>
       <text x="18" y="136">• la compara con Git</text>
@@ -40,10 +40,10 @@
       <text x="425" y="104" fill="#1f2328">tú pides</text>
       <line x1="425" y1="112" x2="425" y2="121" stroke="#8c959f" stroke-width="1.5" marker-end="url(#gris)"/>
       <rect x="300" y="122" width="250" height="24" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
-      <text x="425" y="138" fill="#1f2328">la IA propone</text>
+      <text x="425" y="138" fill="#1f2328">propone si falta decidir</text>
       <line x1="425" y1="146" x2="425" y2="155" stroke="#8c959f" stroke-width="1.5" marker-end="url(#gris)"/>
       <rect x="300" y="156" width="250" height="24" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
-      <text x="425" y="172" fill="#1f2328">tú apruebas</text>
+      <text x="425" y="172" fill="#1f2328">autorizas lo que lo requiera</text>
       <line x1="425" y1="180" x2="425" y2="189" stroke="#8c959f" stroke-width="1.5" marker-end="url(#gris)"/>
       <rect x="300" y="190" width="250" height="24" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
       <text x="425" y="206" fill="#1f2328">la IA ejecuta y comprueba</text>
@@ -54,26 +54,27 @@
     <path d="M550,236 H584 V100 H554" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#gris)"/>
     <text x="602" y="168" font-size="11" fill="#59636e" text-anchor="middle" transform="rotate(-90 602 168)">otra parte</text>
 
-    <text x="440" y="268" font-size="11.5" fill="#59636e" text-anchor="middle">documento: <tspan font-family="Consolas, Menlo, monospace">/kit-redactar</tspan> · informe: <tspan font-family="Consolas, Menlo, monospace">/kit-informe</tspan></text>
+    <text x="440" y="268" font-size="11.5" fill="#59636e" text-anchor="middle">documento: kit-redactar · informe: kit-informe</text>
 
     <line x1="630" y1="153" x2="648" y2="153" stroke="#8c959f" stroke-width="1.8" marker-end="url(#gris)"/>
 
     <!-- Cerrar -->
     <rect x="650" y="28" width="230" height="250" rx="12" fill="#ffffff" stroke="#8c959f" stroke-width="1.4"/>
     <text x="765" y="56" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">Cerrar</text>
-    <text x="765" y="76" font-size="12" fill="#59636e" text-anchor="middle" font-family="Consolas, Menlo, monospace">/kit-cierre</text>
+    <text x="765" y="76" font-size="12" fill="#59636e" text-anchor="middle" font-family="Consolas, Menlo, monospace">kit-cierre</text>
     <g font-size="12.5" fill="#1f2328">
       <text x="668" y="112">• deja la memoria al día</text>
       <text x="668" y="136">• registra decisiones</text>
       <text x="680" y="154">y la bitácora</text>
       <text x="668" y="178">• guarda la versión</text>
-      <text x="668" y="202">• verifica que todo</text>
-      <text x="680" y="220">quedó escrito</text>
+      <text x="668" y="202">• comprueba el cierre</text>
+      <text x="680" y="220">e informa lo pendiente</text>
     </g>
-    <text x="765" y="258" font-size="12" font-weight="600" fill="#0969da" text-anchor="middle">puedes hacer <tspan font-family="Consolas, Menlo, monospace">/clear</tspan> o <tspan font-family="Consolas, Menlo, monospace">/new</tspan></text>
+    <text x="765" y="246" font-size="12" font-weight="600" fill="#0969da" text-anchor="middle">si está completo: nuevo chat</text>
+    <text x="765" y="265" font-size="11.5" fill="#59636e" text-anchor="middle">con la acción de tu cliente</text>
 
     <!-- A la sesión siguiente -->
     <path d="M765,278 V304 H115 V282" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#gris)"/>
-    <text x="440" y="322" font-size="11.5" fill="#59636e" text-anchor="middle">la sesión siguiente empieza en una conversación nueva y retoma desde los archivos</text>
+    <text x="440" y="322" font-size="11.5" fill="#59636e" text-anchor="middle">cierre completo → conversación nueva según cliente → retomar desde archivos</text>
   </g>
 </svg>

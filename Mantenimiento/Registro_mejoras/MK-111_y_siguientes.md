@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-302 — Actualiza los diagramas al flujo vigente del kit · 2026-11-23 · RK-46
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Felipe leyó el esquema anterior, pero pidió comparar lo publicado con el funcionamiento actual antes de cerrarlo y usar el método y generador del kit. | DIAGRAMAS_Y_MODELOS y NARRATIVA_Y_CONTINUIDAD_DE_LECTURA: contrastar representación, texto y fuentes; conservar fuente editable y revisar ambos temas. | Diagramas y explicaciones generalizaban recepción, sintaxis, apertura de conversación, cobertura y medición; esquema textual sin condición explícita de cierre completo. | Actualiza las plantillas de ciclo, sesión, ejecución/pausa y roles código/IA; regenera ocho SVG y concilia sus textos alternativos, README, manual y arquitectura. Conserva lógica de generación y diseño. | generar_diagramas.py, ocho SVG, README.md, MANUAL_USUARIO.md, ARQUITECTURA_DEL_KIT.md, roadmap y registros de continuidad. |
+
+Validación: ejecución del generador, 12 SVG XML válidos, seis pares claro/oscuro con igual texto, segunda generación idéntica y cuatro textos alternativos concordantes. Revisión visual de los ocho SVG afectados en Chrome headless con perfiles temporales: flechas, rótulos y legibilidad. El primer intento restringido de Chrome falló por acceso; renderización posterior autorizada correcta, sin cambiar controles. La primera revisión con PyMuPDF mostró limitaciones de marcadores/tspan; se corrigieron dos rótulos y se verificó el resultado en Chrome. Ruff del generador correcto; comprobar_kit.py --sin-analisis: 0 problemas en 133 documentos; diff sin errores. Selector no pide suites; solo cambian cadenas SVG y explicaciones, no los comandos ni la lógica del generador. Revisión editorial de secciones afectadas y textos alternativos; no es prueba nueva de cada cliente ni aceptación de la nueva versión por Felipe. Consultadas fuentes oficiales: [comandos por superficie](https://learn.chatgpt.com/docs/developer-commands) y [skills](https://learn.chatgpt.com/docs/build-skills), 2026-11-23. RK-46 no se cierra por inferencia; lectura anterior confirmada, aceptación de actualización pendiente. Los ocho cierres adicionales y cinco correcciones del backlog conservan la valoración favorable de Felipe, sin ejecutarse. Cambio editorial sin número nuevo, según CONTRIBUTING.
+
 ## MK-301 — Concilia pendientes y distingue implementación de observación · 2026-11-23
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

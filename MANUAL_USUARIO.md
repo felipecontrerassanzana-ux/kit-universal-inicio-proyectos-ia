@@ -114,7 +114,7 @@ Actualizar el kit no cambia los proyectos ya iniciados: cada uno adopta la versi
 
 ### Retomar una sesión
 
-Al empezar cada sesión, la IA lee enteros, sin importar su tamaño, los documentos que deciden cómo seguir. Son el estado vigente, el plan y lo que el proyecto manda leer al inicio. Un programa del kit reúne antes lo mecánico, por ejemplo si cambiaste la carpeta de lugar, y al final comprueba que la IA leyó todo lo exigido. Después la IA compara lo leído con los archivos reales y con lo último guardado en Git. Su informe empieza con el resultado de esa comprobación, para que veas de inmediato si algo quedó sin leer. Sigue en pocas líneas con el estado, qué trabajo está habilitado y si encontró diferencias. Al final te propone cómo seguir. Si el proyecto está pausado, no lo retoma por su cuenta.
+Al empezar cada sesión, la IA lee enteros, sin importar su tamaño, los documentos que deciden cómo seguir. Son el estado vigente, el plan y lo que el proyecto manda leer al inicio. Un programa del kit reúne antes lo mecánico, por ejemplo si cambiaste la carpeta de lugar, y al final comprueba las aperturas si hay un lector compatible y una sesión identificada; sin ese soporte, la IA declara la lectura manualmente. Después la IA compara lo leído con los archivos reales y con lo último guardado en Git. Si la cobertura no es completa o no hay lector compatible, el informe lo declara para que sepas qué quedó sin acreditar. Sigue en pocas líneas con el estado, qué trabajo está habilitado y si encontró diferencias. Al final te propone cómo seguir. Si el proyecto está pausado, no lo retoma por su cuenta.
 
 ### Trabajar
 
@@ -277,32 +277,39 @@ En Claude Code puedes activar además un [aviso opcional](04_Recursos_Reutilizab
 
 ### Cómo se encadenan las sesiones
 
-Abrir una conversación nueva en el mismo proyecto no pierde nada, porque el estado vive en los archivos del proyecto y no en el chat. El ciclo es:
+Una conversación nueva recupera lo que quedó guardado en los archivos del proyecto. Antes de abrirla, pide el cierre y comprueba su resultado. El ciclo es:
 
-1. **Empezar:** `/kit-retomar`. Lee las reglas y la memoria persistente del proyecto y te dice en qué quedó y qué sigue.
-2. **Trabajar** una sola tarea.
-3. **Cerrar:** `/kit-cierre`. Deja la memoria al día para la próxima sesión.
-4. **Empezar de nuevo,** en la misma ventana o en otra: en Claude Code, `/clear` abre una conversación vacía; la anterior queda guardada y vuelve con `/resume`. En ChatGPT Codex y en OpenCode se usa `/new`. Luego, otra vez `/kit-retomar`.
+1. **Retomar:** `kit-retomar` lee las fuentes obligatorias, contrasta el estado y propone qué sigue, conservando permisos y pausas.
+2. **Trabajar** una tarea dentro del alcance autorizado. La IA propone lo que requiera una decisión nueva.
+3. **Pedir el cierre:** `kit-cierre` actualiza memoria y registros, guarda con los permisos vigentes y comprueba el resultado. Si queda algo incompleto, lo informa para resolverlo antes de continuar.
+4. **Abrir una conversación nueva**, con la acción de tu aplicación y cliente, y volver a `kit-retomar`. Cerrar con el kit no abre el chat por ti. La [lista por cliente](04_Recursos_Reutilizables/Adaptadores/NIVELES_DE_MODELO.md#cómo-abrir-una-conversación-nueva-en-cada-aplicación) indica la acción correspondiente.
 
-```
-/kit-retomar  ->  trabajar una tarea  ->  /kit-cierre  ->  /clear o /new, o ventana nueva  ->  /kit-retomar ...
- lee archivos      tú pides y apruebas     escribe en los    vacía la conversación,     lee archivos
- del proyecto                              archivos          no el proyecto             del proyecto
+Los nombres de comandos se muestran sin prefijo. Claude Code usa `/`; Codex CLI/VS Code, `$` o `/skills`; OpenCode, `@`. La [guía de comandos](04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/README.md) explica su uso.
+
+```text
+Retomar desde archivos → trabajar una tarea → pedir cierre
+                                                ↓
+                                  comprobar resultado y pendientes
+                                                ↓
+                              cierre completo: conversación nueva
+                                  con la acción de tu cliente
+                                                ↓
+                                     retomar desde archivos
 ```
 
 Qué vive dónde, y qué pasa con ello al empezar una conversación nueva:
 
 | Qué | Dónde vive | En la conversación nueva |
 |---|---|---|
-| Reglas del proyecto | `AGENTS.md` y, si existe, `CLAUDE.md` | Se cargan de nuevo solas |
-| Estado, decisiones y pendientes | Memoria persistente del proyecto | Los lee `/kit-retomar`; están al día si cerraste con `/kit-cierre` |
+| Reglas del proyecto | `AGENTS.md` y, si existe, `CLAUDE.md` | Se cargan según el mecanismo de entrada configurado para la aplicación |
+| Estado, decisiones y pendientes | Memoria y registros responsables del proyecto | Los lee `kit-retomar`; el cierre debe dejarlos al día |
 | Cuándo y qué se hizo en cada sesión | Bitácora | Siguen ahí |
-| Cambios del proyecto | Archivos y, si hay Git, sus versiones | Siguen ahí |
-| Una idea conversada o una decisión sin registrar | Solo la conversación | Se pierde: regístrala antes con `/kit-cierre` |
+| Cambios del proyecto | Archivos y versiones en Git, requisito del kit | Siguen ahí |
+| Una idea conversada o una decisión sin registrar | Solo la conversación | No pasa automáticamente a los archivos; pide registrarla cuando corresponda, distinguiendo propuesta y decisión |
 
 El modelo se elige en la aplicación y no queda en los archivos; en Claude Code se cambia con `/model` (ver [MODELOS.md](04_Recursos_Reutilizables/Adaptadores/Claude_Code/MODELOS.md)). En ChatGPT Codex se elige con el control que está bajo el cuadro de texto (ver los [modelos de Codex](04_Recursos_Reutilizables/Adaptadores/Codex/MODELOS.md)). Codex no avisa qué modelo es el adecuado para cada comando: si un comando te dice que conviene otro nivel, cámbialo ahí.
 
-`/clear` (o `/new`) y una ventana nueva cuestan lo mismo al empezar. Para retomar no uses `/resume`: vuelve a cargar la conversación vieja y con ella su costo, y la continuidad ya la da `/kit-retomar` desde los archivos. `/compact` es distinto: resume la conversación y sigue en ella, útil cuando el mismo tema continúa.
+Para otra tarea, abre una conversación nueva y retoma desde los archivos. Reabrir el chat anterior trae su contexto; compactarlo resume y continúa en él. Son acciones distintas y su disponibilidad depende del cliente.
 
 En las otras aplicaciones el ciclo es el mismo; cambia la acción que abre una conversación nueva según el cliente. Consulta la lista por aplicación y cliente en [NIVELES_DE_MODELO.md](04_Recursos_Reutilizables/Adaptadores/NIVELES_DE_MODELO.md). Cerrar con el kit guarda la continuidad; abrir conversación, compactar y borrar historial son acciones diferentes.
 
