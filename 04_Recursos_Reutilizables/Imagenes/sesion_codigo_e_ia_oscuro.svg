@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 372" width="912" height="372" role="img" aria-labelledby="titulo desc">
   <title id="titulo">Qué hace el código y qué hace la IA en una sesión</title>
-  <desc id="desc">En cada tramo de una sesión, el código local hace lo mecánico y la IA el juicio. Al retomar, con /kit-retomar, el código reúne el estado y revisa Git, lista la lectura obligatoria y comprueba que cada documento se abrió de verdad; la IA lee entero lo que decide el rumbo, contrasta, informa y propone cómo seguir. Al trabajar, el código mide horas y tokens por proyecto y avisa si la conversación pasa de 150 mil tokens; la persona pide, la IA propone, la persona aprueba y la IA ejecuta y comprueba. Al cerrar, con /kit-cierre, el código cruza los pendientes del estado anterior con el nuevo, archiva sin duplicar la historia y detecta un cierre interrumpido; la IA redacta el nuevo estado vigente, registra decisiones y bitácora, y la persona autoriza el commit. La sesión siguiente empieza en una conversación nueva y retoma desde los archivos.</desc>
+  <desc id="desc">El código reúne estado, Git y lectura obligatoria. La cobertura automática exige lector compatible e identidad de sesión; sin ellos, la IA declara la lectura manual. Las mediciones dependen del adaptador, de la identidad y del acceso; no hay aviso automático universal de longitud. La IA lee, contrasta y ejecuta dentro del permiso vigente; propone lo que requiera decisión. Al cerrar, el código cruza pendientes, archiva el estado y verifica el cierre; la IA registra resultados y pendientes y guarda con el permiso vigente. Tras un cierre completo, la persona abre otra conversación según su cliente y retoma desde los archivos. Los comandos se muestran sin prefijo.</desc>
   <defs>
     <marker id="gris" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#6e7681"/>
@@ -18,14 +18,14 @@
     <!-- Retomar -->
     <rect x="0" y="28" width="262" height="268" rx="12" fill="#0d1117" stroke="#6e7681" stroke-width="1.4"/>
     <text x="131" y="56" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="middle">Retomar</text>
-    <text x="131" y="76" font-size="12" fill="#9198a1" text-anchor="middle" font-family="Consolas, Menlo, monospace">/kit-retomar</text>
+    <text x="131" y="76" font-size="12" fill="#9198a1" text-anchor="middle" font-family="Consolas, Menlo, monospace">kit-retomar</text>
     <rect x="14" y="90" width="234" height="104" rx="10" fill="#0c2d6b" stroke="#4493f8" stroke-width="1.4"/>
     <text x="28" y="108" font-size="11" font-weight="700" fill="#58a6ff" letter-spacing="0.8">EL CÓDIGO</text>
     <g font-size="12" fill="#cae8ff">
       <text x="28" y="128">• reúne el estado y revisa Git</text>
       <text x="28" y="146">• lista la lectura obligatoria</text>
-      <text x="28" y="164">• comprueba que se abrió de</text>
-      <text x="38" y="180">verdad cada documento</text>
+      <text x="28" y="164">• cobertura, si hay un lector</text>
+      <text x="38" y="180">compatible e identidad</text>
     </g>
     <rect x="14" y="204" width="234" height="80" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
     <text x="28" y="222" font-size="11" font-weight="700" fill="#9198a1" letter-spacing="0.8">LA IA</text>
@@ -44,16 +44,16 @@
     <rect x="323" y="90" width="234" height="104" rx="10" fill="#0c2d6b" stroke="#4493f8" stroke-width="1.4"/>
     <text x="337" y="108" font-size="11" font-weight="700" fill="#58a6ff" letter-spacing="0.8">EL CÓDIGO</text>
     <g font-size="12" fill="#cae8ff">
-      <text x="337" y="128">• mide horas y tokens por</text>
-      <text x="347" y="144">proyecto, sesión y comando</text>
-      <text x="337" y="164">• avisa si la conversación</text>
-      <text x="347" y="180">pasa de 150k tokens</text>
+      <text x="337" y="128">• mediciones según aplicación</text>
+      <text x="347" y="144">y sesión identificada</text>
+      <text x="337" y="164">• sin soporte, declara el límite</text>
+      <text x="347" y="180">sin prometer avisos automáticos</text>
     </g>
     <rect x="323" y="204" width="234" height="80" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
     <text x="337" y="222" font-size="11" font-weight="700" fill="#9198a1" letter-spacing="0.8">LA IA Y TÚ</text>
     <g font-size="12" fill="#e6edf3">
-      <text x="337" y="242">• tú pides, la IA propone</text>
-      <text x="337" y="260">• tú apruebas</text>
+      <text x="337" y="242">• la IA ejecuta lo autorizado</text>
+      <text x="337" y="260">• propone lo que falta decidir</text>
       <text x="337" y="278">• la IA ejecuta y comprueba</text>
     </g>
 
@@ -62,7 +62,7 @@
     <!-- Cerrar -->
     <rect x="618" y="28" width="262" height="268" rx="12" fill="#0d1117" stroke="#6e7681" stroke-width="1.4"/>
     <text x="749" y="56" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="middle">Cerrar</text>
-    <text x="749" y="76" font-size="12" fill="#9198a1" text-anchor="middle" font-family="Consolas, Menlo, monospace">/kit-cierre</text>
+    <text x="749" y="76" font-size="12" fill="#9198a1" text-anchor="middle" font-family="Consolas, Menlo, monospace">kit-cierre</text>
     <rect x="632" y="90" width="234" height="104" rx="10" fill="#0c2d6b" stroke="#4493f8" stroke-width="1.4"/>
     <text x="646" y="108" font-size="11" font-weight="700" fill="#58a6ff" letter-spacing="0.8">EL CÓDIGO</text>
     <g font-size="12" fill="#cae8ff">
@@ -76,11 +76,11 @@
     <g font-size="12" fill="#e6edf3">
       <text x="646" y="242">• la IA redacta el nuevo estado</text>
       <text x="646" y="260">• registra decisiones y bitácora</text>
-      <text x="646" y="278">• tú autorizas el commit</text>
+      <text x="646" y="278">• guarda con permiso vigente</text>
     </g>
 
     <!-- A la sesión siguiente -->
     <path d="M749,296 V322 H131 V300" fill="none" stroke="#6e7681" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#gris)"/>
-    <text x="440" y="340" font-size="11.5" fill="#9198a1" text-anchor="middle">la sesión siguiente empieza en una conversación nueva y retoma desde los archivos</text>
+    <text x="440" y="340" font-size="11.5" fill="#9198a1" text-anchor="middle">cierre completo → conversación nueva según cliente → retomar desde archivos</text>
   </g>
 </svg>

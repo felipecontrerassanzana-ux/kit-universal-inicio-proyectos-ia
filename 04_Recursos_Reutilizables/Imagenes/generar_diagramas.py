@@ -41,7 +41,7 @@ MARCADORES = """  <defs>
 
 CICLO = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 320" width="912" height="320" role="img" aria-labelledby="titulo desc">
   <title id="titulo">Ciclo de trabajo con el kit</title>
-  <desc id="desc">Un proyecto entra al kit una sola vez: si es nuevo con /kit-iniciar, si ya existe con /kit-adoptar y si viene de otra IA con /kit-recibir, luego /kit-adoptar y /kit-revisar. Eso crea los documentos en la carpeta del proyecto. Después, cada sesión retoma leyendo la carpeta, trabaja y cierra escribiendo en ella, y Git guarda una versión de cada trabajo terminado y de cada cierre; la sesión siguiente empieza en una conversación nueva.</desc>
+  <desc id="desc">Un proyecto nuevo empieza con kit-iniciar y uno existente adopta el kit con kit-adoptar. Si necesita recepción, kit-recibir lo diagnostica; adoptar y revisar se acuerdan según su situación. Cambiar de aplicación sobre la misma carpeta de un proyecto que ya sigue el kit solo requiere kit-retomar, conservando alcance y pausa. Cada sesión lee los archivos, trabaja dentro de lo autorizado y pide el cierre. Tras comprobar el cierre, se abre una conversación nueva según el cliente y se retoma desde los archivos. Los nombres de comandos se muestran sin prefijo; la sintaxis depende de la aplicación.</desc>
 $marcadores
 
   <rect x="0.5" y="0.5" width="911" height="319" rx="16" fill="$fondo" stroke="$borde_fondo"/>
@@ -49,50 +49,50 @@ $marcadores
   <g transform="translate(16,16)" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
 
     <!-- Entrar al kit, una sola vez -->
-    <text x="12" y="14" font-size="11.5" font-weight="700" fill="$rotulo" letter-spacing="0.8">UNA SOLA VEZ</text>
+    <text x="12" y="14" font-size="11.5" font-weight="700" fill="$rotulo" letter-spacing="0.8">ENTRADA SEGÚN EL PROYECTO</text>
     <rect x="0" y="26" width="290" height="252" rx="14" fill="none" stroke="$borde_caja" stroke-width="1.5" stroke-dasharray="6 5"/>
 
     <rect x="16" y="42" width="258" height="50" rx="10" fill="$caja" stroke="$borde_caja" stroke-width="1.2"/>
     <text x="32" y="63" font-size="14" font-weight="600" fill="$texto">Proyecto nuevo</text>
-    <text x="32" y="82" font-size="12" fill="$texto_suave" font-family="Consolas, Menlo, monospace">/kit-iniciar</text>
+    <text x="32" y="82" font-size="12" fill="$texto_suave" font-family="Consolas, Menlo, monospace">kit-iniciar</text>
 
     <rect x="16" y="102" width="258" height="50" rx="10" fill="$caja" stroke="$borde_caja" stroke-width="1.2"/>
     <text x="32" y="123" font-size="14" font-weight="600" fill="$texto">Proyecto existente</text>
-    <text x="32" y="142" font-size="12" fill="$texto_suave" font-family="Consolas, Menlo, monospace">/kit-adoptar</text>
+    <text x="32" y="142" font-size="12" fill="$texto_suave" font-family="Consolas, Menlo, monospace">kit-adoptar</text>
 
     <rect x="16" y="162" width="258" height="68" rx="10" fill="$caja" stroke="$borde_caja" stroke-width="1.2"/>
-    <text x="32" y="183" font-size="14" font-weight="600" fill="$texto">Viene de otra IA</text>
-    <text x="32" y="202" font-size="12" fill="$texto_suave" font-family="Consolas, Menlo, monospace">/kit-recibir → /kit-adoptar</text>
-    <text x="32" y="219" font-size="12" fill="$texto_suave" font-family="Consolas, Menlo, monospace">→ /kit-revisar</text>
+    <text x="32" y="183" font-size="14" font-weight="600" fill="$texto">Necesita recepción</text>
+    <text x="32" y="202" font-size="12" fill="$texto_suave" font-family="Consolas, Menlo, monospace">kit-recibir · diagnóstico</text>
+    <text x="32" y="219" font-size="12" fill="$texto_suave" font-family="Consolas, Menlo, monospace">adoptar y revisar según el caso</text>
 
-    <text x="145" y="258" font-size="12.5" font-style="italic" fill="$texto_suave" text-anchor="middle">la IA propone · tú apruebas</text>
+    <text x="145" y="258" font-size="12.5" font-style="italic" fill="$texto_suave" text-anchor="middle">con el permiso vigente</text>
 
     <!-- De la entrada a la carpeta -->
     <line x1="290" y1="226" x2="382" y2="226" stroke="$acento" stroke-width="1.8" marker-end="url(#acento)"/>
-    <text x="336" y="204" font-size="11" fill="$acento_texto" text-anchor="middle">crea los</text>
-    <text x="336" y="217" font-size="11" fill="$acento_texto" text-anchor="middle">documentos</text>
+    <text x="336" y="204" font-size="11" fill="$acento_texto" text-anchor="middle">organiza</text>
+    <text x="336" y="217" font-size="11" fill="$acento_texto" text-anchor="middle">los documentos</text>
 
     <!-- Cada sesión -->
     <text x="386" y="14" font-size="11.5" font-weight="700" fill="$rotulo" letter-spacing="0.8">EN CADA SESIÓN</text>
 
     <path d="M818,58 V42 H451 V54" fill="none" stroke="$flecha" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#gris)"/>
-    <text x="634" y="36" font-size="11.5" fill="$texto_suave" text-anchor="middle">la sesión siguiente empieza en una conversación nueva</text>
+    <text x="634" y="36" font-size="11.5" fill="$texto_suave" text-anchor="middle">cierre completo: conversación nueva según cliente</text>
 
     <rect x="386" y="58" width="130" height="64" rx="10" fill="$caja" stroke="$borde_paso" stroke-width="1.4"/>
     <text x="451" y="85" font-size="15" font-weight="600" fill="$texto" text-anchor="middle">Retomar</text>
-    <text x="451" y="105" font-size="12" fill="$texto_suave" text-anchor="middle" font-family="Consolas, Menlo, monospace">/kit-retomar</text>
+    <text x="451" y="105" font-size="12" fill="$texto_suave" text-anchor="middle" font-family="Consolas, Menlo, monospace">kit-retomar</text>
 
     <line x1="516" y1="90" x2="548" y2="90" stroke="$flecha" stroke-width="1.8" marker-end="url(#gris)"/>
 
     <rect x="550" y="58" width="176" height="64" rx="10" fill="$caja" stroke="$borde_paso" stroke-width="1.4"/>
     <text x="638" y="85" font-size="15" font-weight="600" fill="$texto" text-anchor="middle">Trabajar</text>
-    <text x="638" y="105" font-size="11.5" fill="$texto_suave" text-anchor="middle">la IA propone · tú apruebas</text>
+    <text x="638" y="105" font-size="11.5" fill="$texto_suave" text-anchor="middle">con el permiso vigente</text>
 
     <line x1="726" y1="90" x2="758" y2="90" stroke="$flecha" stroke-width="1.8" marker-end="url(#gris)"/>
 
     <rect x="760" y="58" width="116" height="64" rx="10" fill="$caja" stroke="$borde_paso" stroke-width="1.4"/>
     <text x="818" y="85" font-size="15" font-weight="600" fill="$texto" text-anchor="middle">Cerrar</text>
-    <text x="818" y="105" font-size="12" fill="$texto_suave" text-anchor="middle" font-family="Consolas, Menlo, monospace">/kit-cierre</text>
+    <text x="818" y="105" font-size="12" fill="$texto_suave" text-anchor="middle" font-family="Consolas, Menlo, monospace">kit-cierre</text>
 
     <!-- La carpeta del proyecto, puente entre sesiones -->
     <line x1="451" y1="194" x2="451" y2="124" stroke="$acento" stroke-width="1.8" marker-end="url(#acento)"/>
@@ -113,7 +113,7 @@ $marcadores
 
 SESION = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 360" width="912" height="360" role="img" aria-labelledby="titulo desc">
   <title id="titulo">Una sesión por dentro</title>
-  <desc id="desc">Una sesión tiene tres tramos. Retomar, con /kit-retomar: la IA lee la carpeta del proyecto, la compara con Git, te dice en qué quedó, propone cómo seguir y avisa si conviene otro modelo. Trabajar, por cada parte: tú pides, la IA propone, tú apruebas, la IA ejecuta y comprueba, y se guarda una versión; si lo que se hace es un documento para personas se usa /kit-redactar, y si es un informe, /kit-informe. Cerrar, con /kit-cierre: memoria al día, decisiones y bitácora, versión guardada y verificación de que todo quedó escrito; después puedes hacer /clear (o /new en Codex y OpenCode) y la sesión siguiente empieza en una conversación nueva.</desc>
+  <desc id="desc">Retomar lee las fuentes, contrasta Git e informa estado, permisos y pendientes. Trabajar ejecuta lo autorizado y propone lo que falta decidir. Cerrar actualiza memoria y registros, guarda con permiso vigente y verifica el resultado; informa lo pendiente. Tras un cierre completo, la persona abre otra conversación según su cliente y retoma desde los archivos. Los comandos se muestran sin prefijo.</desc>
 $marcadores
 
   <rect x="0.5" y="0.5" width="911" height="359" rx="16" fill="$fondo" stroke="$borde_fondo"/>
@@ -124,7 +124,7 @@ $marcadores
     <!-- Retomar -->
     <rect x="0" y="28" width="230" height="250" rx="12" fill="$caja" stroke="$borde_paso" stroke-width="1.4"/>
     <text x="115" y="56" font-size="15" font-weight="600" fill="$texto" text-anchor="middle">Retomar</text>
-    <text x="115" y="76" font-size="12" fill="$texto_suave" text-anchor="middle" font-family="Consolas, Menlo, monospace">/kit-retomar</text>
+    <text x="115" y="76" font-size="12" fill="$texto_suave" text-anchor="middle" font-family="Consolas, Menlo, monospace">kit-retomar</text>
     <g font-size="12.5" fill="$texto">
       <text x="18" y="112">• lee la carpeta del proyecto</text>
       <text x="18" y="136">• la compara con Git</text>
@@ -146,10 +146,10 @@ $marcadores
       <text x="425" y="104" fill="$texto">tú pides</text>
       <line x1="425" y1="112" x2="425" y2="121" stroke="$flecha" stroke-width="1.5" marker-end="url(#gris)"/>
       <rect x="300" y="122" width="250" height="24" rx="12" fill="$fondo" stroke="$borde_caja"/>
-      <text x="425" y="138" fill="$texto">la IA propone</text>
+      <text x="425" y="138" fill="$texto">propone si falta decidir</text>
       <line x1="425" y1="146" x2="425" y2="155" stroke="$flecha" stroke-width="1.5" marker-end="url(#gris)"/>
       <rect x="300" y="156" width="250" height="24" rx="12" fill="$fondo" stroke="$borde_caja"/>
-      <text x="425" y="172" fill="$texto">tú apruebas</text>
+      <text x="425" y="172" fill="$texto">autorizas lo que lo requiera</text>
       <line x1="425" y1="180" x2="425" y2="189" stroke="$flecha" stroke-width="1.5" marker-end="url(#gris)"/>
       <rect x="300" y="190" width="250" height="24" rx="12" fill="$fondo" stroke="$borde_caja"/>
       <text x="425" y="206" fill="$texto">la IA ejecuta y comprueba</text>
@@ -160,54 +160,55 @@ $marcadores
     <path d="M550,236 H584 V100 H554" fill="none" stroke="$flecha" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#gris)"/>
     <text x="602" y="168" font-size="11" fill="$texto_suave" text-anchor="middle" transform="rotate(-90 602 168)">otra parte</text>
 
-    <text x="440" y="268" font-size="11.5" fill="$texto_suave" text-anchor="middle">documento: <tspan font-family="Consolas, Menlo, monospace">/kit-redactar</tspan> · informe: <tspan font-family="Consolas, Menlo, monospace">/kit-informe</tspan></text>
+    <text x="440" y="268" font-size="11.5" fill="$texto_suave" text-anchor="middle">documento: kit-redactar · informe: kit-informe</text>
 
     <line x1="630" y1="153" x2="648" y2="153" stroke="$flecha" stroke-width="1.8" marker-end="url(#gris)"/>
 
     <!-- Cerrar -->
     <rect x="650" y="28" width="230" height="250" rx="12" fill="$caja" stroke="$borde_paso" stroke-width="1.4"/>
     <text x="765" y="56" font-size="15" font-weight="600" fill="$texto" text-anchor="middle">Cerrar</text>
-    <text x="765" y="76" font-size="12" fill="$texto_suave" text-anchor="middle" font-family="Consolas, Menlo, monospace">/kit-cierre</text>
+    <text x="765" y="76" font-size="12" fill="$texto_suave" text-anchor="middle" font-family="Consolas, Menlo, monospace">kit-cierre</text>
     <g font-size="12.5" fill="$texto">
       <text x="668" y="112">• deja la memoria al día</text>
       <text x="668" y="136">• registra decisiones</text>
       <text x="680" y="154">y la bitácora</text>
       <text x="668" y="178">• guarda la versión</text>
-      <text x="668" y="202">• verifica que todo</text>
-      <text x="680" y="220">quedó escrito</text>
+      <text x="668" y="202">• comprueba el cierre</text>
+      <text x="680" y="220">e informa lo pendiente</text>
     </g>
-    <text x="765" y="258" font-size="12" font-weight="600" fill="$acento_texto" text-anchor="middle">puedes hacer <tspan font-family="Consolas, Menlo, monospace">/clear</tspan> o <tspan font-family="Consolas, Menlo, monospace">/new</tspan></text>
+    <text x="765" y="246" font-size="12" font-weight="600" fill="$acento_texto" text-anchor="middle">si está completo: nuevo chat</text>
+    <text x="765" y="265" font-size="11.5" fill="$texto_suave" text-anchor="middle">con la acción de tu cliente</text>
 
     <!-- A la sesión siguiente -->
     <path d="M765,278 V304 H115 V282" fill="none" stroke="$flecha" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#gris)"/>
-    <text x="440" y="322" font-size="11.5" fill="$texto_suave" text-anchor="middle">la sesión siguiente empieza en una conversación nueva y retoma desde los archivos</text>
+    <text x="440" y="322" font-size="11.5" fill="$texto_suave" text-anchor="middle">cierre completo → conversación nueva según cliente → retomar desde archivos</text>
   </g>
 </svg>
 """
 
 ESTADOS = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 280" width="912" height="280" role="img" aria-labelledby="titulo desc">
   <title id="titulo">Estados de un proyecto</title>
-  <desc id="desc">Un proyecto sin el kit entra en ejecución con /kit-iniciar, /kit-adoptar o /kit-recibir. En ejecución, cada sesión retoma, trabaja y cierra. Con /kit-pausar pasa a pausado, donde no se hace trabajo nuevo y retomar solo informa la pausa; vuelve a ejecución con /kit-reactivar, con el alcance que decidas. Cuando sale una versión nueva del kit, el proyecto la adopta con /kit-adoptar, cuando tú lo decides y sin reorganizarse.</desc>
+  <desc id="desc">Vista de ejecución y pausa, no catálogo completo de estados. La entrada mediante kit-iniciar, kit-adoptar o kit-recibir depende del diagnóstico y conserva el estado y los permisos existentes. Cambiar de aplicación no levanta una pausa. En ejecución, cada sesión retoma, trabaja dentro del alcance autorizado y cierra. kit-pausar registra la pausa; solo se realizan excepciones expresamente autorizadas. kit-reactivar registra la decisión humana y su alcance. Una versión nueva se adopta por decisión de la persona, sin reorganizar el proyecto.</desc>
 $marcadores
 
   <rect x="0.5" y="0.5" width="911" height="279" rx="16" fill="$fondo" stroke="$borde_fondo"/>
 
   <g transform="translate(16,16)" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
-    <text x="12" y="14" font-size="11.5" font-weight="700" fill="$rotulo" letter-spacing="0.8">ESTADOS DE UN PROYECTO</text>
+    <text x="12" y="14" font-size="11.5" font-weight="700" fill="$rotulo" letter-spacing="0.8">EJECUCIÓN Y PAUSA</text>
 
     <!-- Sin el kit -->
     <rect x="0" y="70" width="180" height="96" rx="12" fill="$caja" stroke="$borde_caja" stroke-width="1.2" stroke-dasharray="6 5"/>
-    <text x="90" y="110" font-size="14.5" font-weight="600" fill="$texto" text-anchor="middle">Sin el kit</text>
-    <text x="90" y="132" font-size="12" fill="$texto_suave" text-anchor="middle">nuevo, existente</text>
-    <text x="90" y="149" font-size="12" fill="$texto_suave" text-anchor="middle">o de otra IA</text>
+    <text x="90" y="110" font-size="14.5" font-weight="600" fill="$texto" text-anchor="middle">Entrada al kit</text>
+    <text x="90" y="132" font-size="12" fill="$texto_suave" text-anchor="middle">conserva el estado</text>
+    <text x="90" y="149" font-size="12" fill="$texto_suave" text-anchor="middle">y los permisos</text>
 
     <g font-size="11.5" fill="$acento_texto" text-anchor="middle" font-family="Consolas, Menlo, monospace">
-      <text x="260" y="78">/kit-iniciar</text>
-      <text x="260" y="94">/kit-adoptar</text>
-      <text x="260" y="110">/kit-recibir</text>
+      <text x="260" y="78">kit-iniciar</text>
+      <text x="260" y="94">kit-adoptar</text>
+      <text x="260" y="110">kit-recibir</text>
     </g>
     <line x1="180" y1="122" x2="338" y2="122" stroke="$acento" stroke-width="1.8" marker-end="url(#acento)"/>
-    <text x="260" y="140" font-size="11" fill="$texto_suave" text-anchor="middle">entra una sola vez</text>
+    <text x="260" y="140" font-size="11" fill="$texto_suave" text-anchor="middle">si se autoriza trabajar</text>
 
     <!-- En ejecución -->
     <rect x="340" y="70" width="200" height="96" rx="12" fill="$carpeta" stroke="$acento" stroke-width="2"/>
@@ -217,20 +218,20 @@ $marcadores
 
     <!-- Pausar y reactivar -->
     <line x1="540" y1="96" x2="698" y2="96" stroke="$flecha" stroke-width="1.8" marker-end="url(#gris)"/>
-    <text x="619" y="86" font-size="11.5" fill="$texto_suave" text-anchor="middle" font-family="Consolas, Menlo, monospace">/kit-pausar</text>
+    <text x="619" y="86" font-size="11.5" fill="$texto_suave" text-anchor="middle" font-family="Consolas, Menlo, monospace">kit-pausar</text>
     <line x1="700" y1="142" x2="542" y2="142" stroke="$flecha" stroke-width="1.8" marker-end="url(#gris)"/>
-    <text x="619" y="162" font-size="11.5" fill="$texto_suave" text-anchor="middle" font-family="Consolas, Menlo, monospace">/kit-reactivar</text>
+    <text x="619" y="162" font-size="11.5" fill="$texto_suave" text-anchor="middle" font-family="Consolas, Menlo, monospace">kit-reactivar</text>
     <text x="619" y="177" font-size="11" fill="$texto_suave" text-anchor="middle">con el alcance que decidas</text>
 
     <!-- Pausado -->
     <rect x="700" y="70" width="180" height="96" rx="12" fill="$caja" stroke="$borde_paso" stroke-width="1.4"/>
     <text x="790" y="110" font-size="14.5" font-weight="600" fill="$texto" text-anchor="middle">Pausado</text>
-    <text x="790" y="132" font-size="12" fill="$texto_suave" text-anchor="middle">sin trabajo nuevo;</text>
-    <text x="790" y="149" font-size="12" fill="$texto_suave" text-anchor="middle">retomar solo informa</text>
+    <text x="790" y="132" font-size="12" fill="$texto_suave" text-anchor="middle">excepciones autorizadas;</text>
+    <text x="790" y="149" font-size="12" fill="$texto_suave" text-anchor="middle">retomar conserva la pausa</text>
 
     <!-- Versión nueva del kit -->
     <path d="M400,166 V208 H480 V170" fill="none" stroke="$flecha" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#gris)"/>
-    <text x="440" y="228" font-size="12" fill="$texto" text-anchor="middle">versión nueva del kit: <tspan font-family="Consolas, Menlo, monospace" fill="$acento_texto">/kit-adoptar</tspan></text>
+    <text x="440" y="228" font-size="12" fill="$texto" text-anchor="middle">versión nueva del kit: kit-adoptar</text>
     <text x="440" y="245" font-size="11" fill="$texto_suave" text-anchor="middle">cuando tú lo decides, sin reorganizar el proyecto</text>
   </g>
 </svg>
@@ -291,7 +292,7 @@ $marcadores
 
 SESION_CODIGO = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 372" width="912" height="372" role="img" aria-labelledby="titulo desc">
   <title id="titulo">Qué hace el código y qué hace la IA en una sesión</title>
-  <desc id="desc">En cada tramo de una sesión, el código local hace lo mecánico y la IA el juicio. Al retomar, con /kit-retomar, el código reúne el estado y revisa Git, lista la lectura obligatoria y comprueba que cada documento se abrió de verdad; la IA lee entero lo que decide el rumbo, contrasta, informa y propone cómo seguir. Al trabajar, el código mide horas y tokens por proyecto y avisa si la conversación pasa de 150 mil tokens; la persona pide, la IA propone, la persona aprueba y la IA ejecuta y comprueba. Al cerrar, con /kit-cierre, el código cruza los pendientes del estado anterior con el nuevo, archiva sin duplicar la historia y detecta un cierre interrumpido; la IA redacta el nuevo estado vigente, registra decisiones y bitácora, y la persona autoriza el commit. La sesión siguiente empieza en una conversación nueva y retoma desde los archivos.</desc>
+  <desc id="desc">El código reúne estado, Git y lectura obligatoria. La cobertura automática exige lector compatible e identidad de sesión; sin ellos, la IA declara la lectura manual. Las mediciones dependen del adaptador, de la identidad y del acceso; no hay aviso automático universal de longitud. La IA lee, contrasta y ejecuta dentro del permiso vigente; propone lo que requiera decisión. Al cerrar, el código cruza pendientes, archiva el estado y verifica el cierre; la IA registra resultados y pendientes y guarda con el permiso vigente. Tras un cierre completo, la persona abre otra conversación según su cliente y retoma desde los archivos. Los comandos se muestran sin prefijo.</desc>
 $marcadores
 
   <rect x="0.5" y="0.5" width="911" height="371" rx="16" fill="$fondo" stroke="$borde_fondo"/>
@@ -302,14 +303,14 @@ $marcadores
     <!-- Retomar -->
     <rect x="0" y="28" width="262" height="268" rx="12" fill="$caja" stroke="$borde_paso" stroke-width="1.4"/>
     <text x="131" y="56" font-size="15" font-weight="600" fill="$texto" text-anchor="middle">Retomar</text>
-    <text x="131" y="76" font-size="12" fill="$texto_suave" text-anchor="middle" font-family="Consolas, Menlo, monospace">/kit-retomar</text>
+    <text x="131" y="76" font-size="12" fill="$texto_suave" text-anchor="middle" font-family="Consolas, Menlo, monospace">kit-retomar</text>
     <rect x="14" y="90" width="234" height="104" rx="10" fill="$carpeta" stroke="$acento" stroke-width="1.4"/>
     <text x="28" y="108" font-size="11" font-weight="700" fill="$acento_texto" letter-spacing="0.8">EL CÓDIGO</text>
     <g font-size="12" fill="$carpeta_titulo">
       <text x="28" y="128">• reúne el estado y revisa Git</text>
       <text x="28" y="146">• lista la lectura obligatoria</text>
-      <text x="28" y="164">• comprueba que se abrió de</text>
-      <text x="38" y="180">verdad cada documento</text>
+      <text x="28" y="164">• cobertura, si hay un lector</text>
+      <text x="38" y="180">compatible e identidad</text>
     </g>
     <rect x="14" y="204" width="234" height="80" rx="10" fill="$fondo" stroke="$borde_caja" stroke-width="1.2"/>
     <text x="28" y="222" font-size="11" font-weight="700" fill="$rotulo" letter-spacing="0.8">LA IA</text>
@@ -328,16 +329,16 @@ $marcadores
     <rect x="323" y="90" width="234" height="104" rx="10" fill="$carpeta" stroke="$acento" stroke-width="1.4"/>
     <text x="337" y="108" font-size="11" font-weight="700" fill="$acento_texto" letter-spacing="0.8">EL CÓDIGO</text>
     <g font-size="12" fill="$carpeta_titulo">
-      <text x="337" y="128">• mide horas y tokens por</text>
-      <text x="347" y="144">proyecto, sesión y comando</text>
-      <text x="337" y="164">• avisa si la conversación</text>
-      <text x="347" y="180">pasa de 150k tokens</text>
+      <text x="337" y="128">• mediciones según aplicación</text>
+      <text x="347" y="144">y sesión identificada</text>
+      <text x="337" y="164">• sin soporte, declara el límite</text>
+      <text x="347" y="180">sin prometer avisos automáticos</text>
     </g>
     <rect x="323" y="204" width="234" height="80" rx="10" fill="$fondo" stroke="$borde_caja" stroke-width="1.2"/>
     <text x="337" y="222" font-size="11" font-weight="700" fill="$rotulo" letter-spacing="0.8">LA IA Y TÚ</text>
     <g font-size="12" fill="$texto">
-      <text x="337" y="242">• tú pides, la IA propone</text>
-      <text x="337" y="260">• tú apruebas</text>
+      <text x="337" y="242">• la IA ejecuta lo autorizado</text>
+      <text x="337" y="260">• propone lo que falta decidir</text>
       <text x="337" y="278">• la IA ejecuta y comprueba</text>
     </g>
 
@@ -346,7 +347,7 @@ $marcadores
     <!-- Cerrar -->
     <rect x="618" y="28" width="262" height="268" rx="12" fill="$caja" stroke="$borde_paso" stroke-width="1.4"/>
     <text x="749" y="56" font-size="15" font-weight="600" fill="$texto" text-anchor="middle">Cerrar</text>
-    <text x="749" y="76" font-size="12" fill="$texto_suave" text-anchor="middle" font-family="Consolas, Menlo, monospace">/kit-cierre</text>
+    <text x="749" y="76" font-size="12" fill="$texto_suave" text-anchor="middle" font-family="Consolas, Menlo, monospace">kit-cierre</text>
     <rect x="632" y="90" width="234" height="104" rx="10" fill="$carpeta" stroke="$acento" stroke-width="1.4"/>
     <text x="646" y="108" font-size="11" font-weight="700" fill="$acento_texto" letter-spacing="0.8">EL CÓDIGO</text>
     <g font-size="12" fill="$carpeta_titulo">
@@ -360,12 +361,12 @@ $marcadores
     <g font-size="12" fill="$texto">
       <text x="646" y="242">• la IA redacta el nuevo estado</text>
       <text x="646" y="260">• registra decisiones y bitácora</text>
-      <text x="646" y="278">• tú autorizas el commit</text>
+      <text x="646" y="278">• guarda con permiso vigente</text>
     </g>
 
     <!-- A la sesión siguiente -->
     <path d="M749,296 V322 H131 V300" fill="none" stroke="$flecha" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#gris)"/>
-    <text x="440" y="340" font-size="11.5" fill="$texto_suave" text-anchor="middle">la sesión siguiente empieza en una conversación nueva y retoma desde los archivos</text>
+    <text x="440" y="340" font-size="11.5" fill="$texto_suave" text-anchor="middle">cierre completo → conversación nueva según cliente → retomar desde archivos</text>
   </g>
 </svg>
 """

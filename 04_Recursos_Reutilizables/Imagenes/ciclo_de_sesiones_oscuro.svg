@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 320" width="912" height="320" role="img" aria-labelledby="titulo desc">
   <title id="titulo">Ciclo de trabajo con el kit</title>
-  <desc id="desc">Un proyecto entra al kit una sola vez: si es nuevo con /kit-iniciar, si ya existe con /kit-adoptar y si viene de otra IA con /kit-recibir, luego /kit-adoptar y /kit-revisar. Eso crea los documentos en la carpeta del proyecto. Después, cada sesión retoma leyendo la carpeta, trabaja y cierra escribiendo en ella, y Git guarda una versión de cada trabajo terminado y de cada cierre; la sesión siguiente empieza en una conversación nueva.</desc>
+  <desc id="desc">Un proyecto nuevo empieza con kit-iniciar y uno existente adopta el kit con kit-adoptar. Si necesita recepción, kit-recibir lo diagnostica; adoptar y revisar se acuerdan según su situación. Cambiar de aplicación sobre la misma carpeta de un proyecto que ya sigue el kit solo requiere kit-retomar, conservando alcance y pausa. Cada sesión lee los archivos, trabaja dentro de lo autorizado y pide el cierre. Tras comprobar el cierre, se abre una conversación nueva según el cliente y se retoma desde los archivos. Los nombres de comandos se muestran sin prefijo; la sintaxis depende de la aplicación.</desc>
   <defs>
     <marker id="gris" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#6e7681"/>
@@ -15,50 +15,50 @@
   <g transform="translate(16,16)" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
 
     <!-- Entrar al kit, una sola vez -->
-    <text x="12" y="14" font-size="11.5" font-weight="700" fill="#9198a1" letter-spacing="0.8">UNA SOLA VEZ</text>
+    <text x="12" y="14" font-size="11.5" font-weight="700" fill="#9198a1" letter-spacing="0.8">ENTRADA SEGÚN EL PROYECTO</text>
     <rect x="0" y="26" width="290" height="252" rx="14" fill="none" stroke="#30363d" stroke-width="1.5" stroke-dasharray="6 5"/>
 
     <rect x="16" y="42" width="258" height="50" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1.2"/>
     <text x="32" y="63" font-size="14" font-weight="600" fill="#e6edf3">Proyecto nuevo</text>
-    <text x="32" y="82" font-size="12" fill="#9198a1" font-family="Consolas, Menlo, monospace">/kit-iniciar</text>
+    <text x="32" y="82" font-size="12" fill="#9198a1" font-family="Consolas, Menlo, monospace">kit-iniciar</text>
 
     <rect x="16" y="102" width="258" height="50" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1.2"/>
     <text x="32" y="123" font-size="14" font-weight="600" fill="#e6edf3">Proyecto existente</text>
-    <text x="32" y="142" font-size="12" fill="#9198a1" font-family="Consolas, Menlo, monospace">/kit-adoptar</text>
+    <text x="32" y="142" font-size="12" fill="#9198a1" font-family="Consolas, Menlo, monospace">kit-adoptar</text>
 
     <rect x="16" y="162" width="258" height="68" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1.2"/>
-    <text x="32" y="183" font-size="14" font-weight="600" fill="#e6edf3">Viene de otra IA</text>
-    <text x="32" y="202" font-size="12" fill="#9198a1" font-family="Consolas, Menlo, monospace">/kit-recibir → /kit-adoptar</text>
-    <text x="32" y="219" font-size="12" fill="#9198a1" font-family="Consolas, Menlo, monospace">→ /kit-revisar</text>
+    <text x="32" y="183" font-size="14" font-weight="600" fill="#e6edf3">Necesita recepción</text>
+    <text x="32" y="202" font-size="12" fill="#9198a1" font-family="Consolas, Menlo, monospace">kit-recibir · diagnóstico</text>
+    <text x="32" y="219" font-size="12" fill="#9198a1" font-family="Consolas, Menlo, monospace">adoptar y revisar según el caso</text>
 
-    <text x="145" y="258" font-size="12.5" font-style="italic" fill="#9198a1" text-anchor="middle">la IA propone · tú apruebas</text>
+    <text x="145" y="258" font-size="12.5" font-style="italic" fill="#9198a1" text-anchor="middle">con el permiso vigente</text>
 
     <!-- De la entrada a la carpeta -->
     <line x1="290" y1="226" x2="382" y2="226" stroke="#4493f8" stroke-width="1.8" marker-end="url(#acento)"/>
-    <text x="336" y="204" font-size="11" fill="#58a6ff" text-anchor="middle">crea los</text>
-    <text x="336" y="217" font-size="11" fill="#58a6ff" text-anchor="middle">documentos</text>
+    <text x="336" y="204" font-size="11" fill="#58a6ff" text-anchor="middle">organiza</text>
+    <text x="336" y="217" font-size="11" fill="#58a6ff" text-anchor="middle">los documentos</text>
 
     <!-- Cada sesión -->
     <text x="386" y="14" font-size="11.5" font-weight="700" fill="#9198a1" letter-spacing="0.8">EN CADA SESIÓN</text>
 
     <path d="M818,58 V42 H451 V54" fill="none" stroke="#6e7681" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#gris)"/>
-    <text x="634" y="36" font-size="11.5" fill="#9198a1" text-anchor="middle">la sesión siguiente empieza en una conversación nueva</text>
+    <text x="634" y="36" font-size="11.5" fill="#9198a1" text-anchor="middle">cierre completo: conversación nueva según cliente</text>
 
     <rect x="386" y="58" width="130" height="64" rx="10" fill="#0d1117" stroke="#6e7681" stroke-width="1.4"/>
     <text x="451" y="85" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="middle">Retomar</text>
-    <text x="451" y="105" font-size="12" fill="#9198a1" text-anchor="middle" font-family="Consolas, Menlo, monospace">/kit-retomar</text>
+    <text x="451" y="105" font-size="12" fill="#9198a1" text-anchor="middle" font-family="Consolas, Menlo, monospace">kit-retomar</text>
 
     <line x1="516" y1="90" x2="548" y2="90" stroke="#6e7681" stroke-width="1.8" marker-end="url(#gris)"/>
 
     <rect x="550" y="58" width="176" height="64" rx="10" fill="#0d1117" stroke="#6e7681" stroke-width="1.4"/>
     <text x="638" y="85" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="middle">Trabajar</text>
-    <text x="638" y="105" font-size="11.5" fill="#9198a1" text-anchor="middle">la IA propone · tú apruebas</text>
+    <text x="638" y="105" font-size="11.5" fill="#9198a1" text-anchor="middle">con el permiso vigente</text>
 
     <line x1="726" y1="90" x2="758" y2="90" stroke="#6e7681" stroke-width="1.8" marker-end="url(#gris)"/>
 
     <rect x="760" y="58" width="116" height="64" rx="10" fill="#0d1117" stroke="#6e7681" stroke-width="1.4"/>
     <text x="818" y="85" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="middle">Cerrar</text>
-    <text x="818" y="105" font-size="12" fill="#9198a1" text-anchor="middle" font-family="Consolas, Menlo, monospace">/kit-cierre</text>
+    <text x="818" y="105" font-size="12" fill="#9198a1" text-anchor="middle" font-family="Consolas, Menlo, monospace">kit-cierre</text>
 
     <!-- La carpeta del proyecto, puente entre sesiones -->
     <line x1="451" y1="194" x2="451" y2="124" stroke="#4493f8" stroke-width="1.8" marker-end="url(#acento)"/>

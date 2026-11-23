@@ -1,10 +1,11 @@
 # Memoria persistente del mantenimiento del kit
 
-## Estado vigente — 2026-11-23, versión 3.26.0 (MK-301: pendientes conciliados)
+## Estado vigente — 2026-11-23, versión 3.26.0 (MK-302: diagramas del flujo actualizados)
 
 Estado vigente de hasta 10 KB (DK-052); antecedentes en la [historia](MEMORIA_HISTORIA_KIT.md), sin reescribirlos.
 
-- **MK-301:** por orden de Felipe, conciliados estados y pendientes del mantenimiento. RK-184/185 tienen implementación terminada y observación pendiente por cliente; no queda integración genérica. La 3.26.0 está publicada. Se corrige la entrada operativa del plan y se señala el corte histórico del banco, sin alterar resultados ni criterios. Solo registros; no cambia el núcleo, la prioridad ni se inicia RK-77.
+- **MK-302 / RK-46:** Felipe confirmó la lectura favorable del esquema anterior y pidió compararlo con el flujo vigente, usando el método y generador existentes. Actualizados cuatro diagramas (ocho SVG), README, manual y arquitectura: recepción según diagnóstico, permiso vigente, cierre comprobado, conversación nueva según cliente y límites de cobertura/medición. Revisión visual en Chrome de ambos temas, XML/textos alternativos/regeneración correctos; ruff y comprobador correctos. Sin cambio de núcleo ni versión nueva. Falta aceptación de esta revisión por Felipe; no se deduce de la lectura anterior. Los otros ocho cierres y las cinco correcciones del backlog siguen propuestos, sin orden de ejecución.
+- **MK-301:** pendientes conciliados; RK-184/185 implementados, observación por cliente separada de integración y publicación. Cortes anteriores en historia.
 
 - **MK-300 / DK-077 / C-74:** Felipe autorizó adaptar las recomendaciones a la sintaxis del agente mediante el preámbulo existente. Claude /kit-, Codex CLI/VS Code $kit- o /skills, OpenCode @kit-. Cliente solo si cambia la acción; sin nuevo protocolo ni regla nuclear. Nueve pruebas pertinentes y ruff correctos; contenido generado revisado y once comandos por destino reinstalados y contrastados byte por byte con el generador. Conducta futura sin acreditar. Mejora PARCHE en Sin publicar; versión publicada 3.26.0, sin autorización nueva para publicar o etiquetar otro número.
 
@@ -12,7 +13,7 @@ Estado vigente de hasta 10 KB (DK-052); antecedentes en la [historia](MEMORIA_HI
 - **RK-187, consumo y longitud:** contadores por paso en el banco; en continuaciones pueden ser acumulados y no se suman. Comparación controlada y aviso automático de longitud pendientes; conducción manual vigente. No se instala otro gancho ni se promete aviso dentro del turno. Caché no sustituye continuidad; no atribuir fallos a Low ni reparación al cambio de modelo.
 
 - **RK-183, transcripción, pendiente:** el avance previo está guardado por separado, sin integrar. Incluye herramienta y motor, detección del entorno, comando, README y pruebas preparadas. No forma parte de esta tanda ni de la copia de trabajo de continuidad. Falta registrar y validar su árbol final, comprobar calidad y tiempo con audio real de WhatsApp, integrar con el visto bueno de Felipe y reinstalar comandos. Se conserva la decisión de herramienta opcional con entorno propio y faster-whisper; av<19 evita el fallo observado con PyAV 19. Detalle y evidencia previa en el roadmap y la historia. [INCOMPLETO]
-- Sin publicar: MK-300, corrección PARCHE de recomendaciones por agente. RK-179 y RK-183 siguen pendientes y no se declaran aplicados; MK-301, conciliación documental de pendientes sin cambio de versión.
+- Sin publicar: MK-300, corrección PARCHE de recomendaciones por agente. RK-179 y RK-183 siguen pendientes y no se declaran aplicados; MK-301, conciliación documental de pendientes sin cambio de versión; MK-302, actualización editorial de diagramas y flujo sin versión nueva.
 - **DK-069 / C-73 / MK-282:** pruebas solo locales; flujo remoto desactivado, sin disparadores. Subir e integrar con evidencia local está permitido; ejecutar pruebas remotas exige nueva autorización. Evidencia previa en sus registros; cuota de Actions agotada no impide Git.
 - **RK-146 / C-55:** `pruebas.json` del piloto con 20 grupos, 72,6 s frente a unos 170 s, 19 de 20 roturas detectadas. Falta `--todo --correr` con su tiempo, el código 1 y una solicitud real con CI.
 - **RK-140:** método escrito, provisional y sin skill. Falta una segunda investigación de otro tema (lo dice Felipe); al cerrarla, borrar `_Pruebas` con sus registros en `~/.claude/projects/`. RK-154 (`verificar_citas.py`) falta usarla en una investigación real.
