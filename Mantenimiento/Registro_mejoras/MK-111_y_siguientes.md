@@ -2,6 +2,16 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-305 — Contraste de criterios heredados al adoptar · 2026-11-24
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| C-75: una adopción conservó un recorte anterior bajo 4 KiB como criterio sin exponer el máximo orientativo vigente ni su alcance | kit-adoptar exige mostrar contradicciones y el componente 04 contrastar aplicación con evidencia | Conservación automática de criterios fuera de AGENTS y confusión entre orden puntual y particularidad vigente | Precisar contraste por origen, alcance y vigencia; diferencias, efecto y recomendación en la propuesta; autoridad humana y aceptación conservadas. PARCHE del comando, sin cambio de núcleo | kit-adoptar/SKILL.md; README principal y de comandos; manual; registros de mantenimiento |
+
+Procedencia: análisis propio del mantenimiento sobre C-75; no se incorpora código ni texto de implementación de otro proyecto. DK-079 autoriza el ajuste. Tres métodos existentes del instalador pasan (0,9 s) tras bloqueo inicial de Temp y reintento con acceso; no se repite aceptación CLI. Revisión editorial acotada a los párrafos cambiados y su contexto, con candidatos automáticos ajenos al cambio conservados; sin validación visual nueva ni comprensión con personas. Contraste de generación para tres aplicaciones e instalación personal se comprueban antes de integrar. Falta conducta futura y corrección del proyecto en su propia sesión (RK-190).
+
+Verificación final 2026-11-24: contenido generado para Claude Code, Codex y OpenCode conserva los siete criterios contrastados (origen, alcance/vigencia, criterio anterior/fuente, efecto, autoridad humana, máximo sin relleno y aceptación previa). Reinstaladas las dos carpetas personales; kit-adoptar coincide exactamente con la variante generada. Comprobador sin análisis: 0 problemas en 133 documentos; diff sin errores. Sin pruebas de código/configuración porque no cambiaron; sin observación conductual nueva.
+
 ## MK-304 — Depura los pendientes documentales del mantenimiento · 2026-11-24
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
