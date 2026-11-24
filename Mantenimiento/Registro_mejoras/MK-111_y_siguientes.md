@@ -2,6 +2,16 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-306 — Publicación del PARCHE 3.26.1 · 2026-11-24
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Las correcciones integradas de MK-300 a MK-305 aún no llegan a otros equipos por la última etiqueta | DK-051/071: versión por efecto, publicación y etiqueta separadas de integración; autorización expresa DK-080 | Comandos personales actualizados, pero distribución todavía en 3.26.0 | Publicar 3.26.1 como PARCHE, conciliar referencias y reinstalar comandos; etiqueta después de integrar | CHANGELOG, README, manual, arquitectura, cabeceras de referencia, decisiones y registros |
+
+DK-080 autoriza publicar y etiquetar. Se reutiliza evidencia local de MK-300 a MK-305, incluida la revisión visual de MK-302 y las tres comprobaciones pertinentes del instalador de MK-305. No cambian código, configuración, diagramas ni obligaciones del núcleo. Comprobar contenido y referencias con comprobar_kit.py --sin-analisis, diff y generación/instalación con versión nueva; sin suites de código ni Actions. No incluye RK-179/RK-183, no acepta RK-46 ni acredita conducta futura de RK-190. La distribución se comprueba por la etiqueta remota después de integrar.
+
+Verificación final 2026-11-24: siete referencias distribuidas de versión conciliadas; búsqueda de 3.26.0 fuera de históricos y mantenimiento sin resultados. Los 11 comandos de cada carpeta personal coinciden exactamente con la generación 3.26.1. El selector no propone pruebas: solo referencias y registros. Comprobador sin análisis y diff sin errores. La autorización de etiqueta es DK-080; su resultado se consulta en Git.
+
 ## MK-305 — Contraste de criterios heredados al adoptar · 2026-11-24
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
