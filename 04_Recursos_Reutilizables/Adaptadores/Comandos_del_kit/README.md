@@ -11,7 +11,7 @@ Los skills declaran el contexto de ejecución y remiten a la acción de conversa
 | Comando | Cuándo usarlo | Qué hace |
 |---|---|---|
 | `/kit-iniciar [propósito]` | Carpeta de un proyecto nuevo | Aplica el iniciador 00: etapa 0 si falta propósito, diagnóstico sin escribir |
-| `/kit-adoptar [contexto]` | Proyecto existente que no sigue el kit, o sigue una versión anterior | Propone qué crear o ajustar sin mover nada y conservando sus reglas propias; escribe solo tras aceptación |
+| `/kit-adoptar [contexto]` | Proyecto existente que no sigue el kit, o sigue una versión anterior | Contrasta criterios anteriores con el kit vigente y propone adecuaciones y particularidades justificadas, sin mover nada; escribe solo tras aceptación |
 | `/kit-recibir` | Proyecto que conducía otra aplicación | Inventario, lectura, informe de recepción y, tras aceptación, nota de sucesión. No adopta el kit |
 | `/kit-revisar [foco]` | Después de recibir un proyecto y antes de trabajarlo; en uno pausado, al retomarlo | Lee completo lo vigente, por partes, y deja una revisión escrita en el proyecto: cobertura, mapa, diferencias, riesgos y preguntas. No corrige |
 | `/kit-retomar [encargo]` | Inicio de una sesión en un proyecto ya recibido | Lee enteros la línea de estado, la entrada, el estado vigente de la memoria y lo que el orden de arranque del proyecto manda leer, y comprueba con `sesion.py cobertura` que no le faltó nada. Después compara con los archivos, informa empezando por esa comprobación y propone cómo seguir: el encargo de hoy o la primera acción registrada, con el nivel de modelo si cambia. No levanta pausas: si encuentra una, sugiere `/kit-reactivar` |

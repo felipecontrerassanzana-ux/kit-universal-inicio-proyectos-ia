@@ -14,6 +14,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Corregido
 
+- Contraste de criterios anteriores y adecuaciones en kit-adoptar ([MK-305](Mantenimiento/Registro_mejoras/MK-111_y_siguientes.md)) ([MK-305](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Pendientes documentales del mantenimiento depurados, con cierres acotados y límites conservados ([MK-304](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Diagramas y explicación del ciclo de sesiones conciliados con los permisos, cierre y soporte por aplicación vigentes ([MK-302](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Estados y pendientes del mantenimiento conciliados, con implementación y observación por cliente diferenciadas ([MK-301](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).

@@ -8,6 +8,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 
 | Caso | Fecha | Proyecto | Comando | Resultado |
 |---|---|---|---|---|
+| C-75 | 2026-11-24 | Web Tecno, Codex en VS Code | kit-adoptar 3.19.0 a 3.26.0 y consulta posterior | Adopción aplicada; contraste incompleto: conservó bajo 4 KiB sin exponer el máximo orientativo vigente de 10 KB ni distinguir el recorte puntual. Reconocido en el chat; DK-079 autoriza corregir el comando, MK-305. Corrección del proyecto y conducta futura pendientes de confirmar. |
 | C-74 | 2026-11-20 | Kit Universal, Codex en VS Code | Recomendación al cerrar y consulta de Felipe | La respuesta recomendó /kit-retomar pese a que el manual distingue $kit-retomar o /skills para Codex. DK-077 autoriza corregir la salida en el adaptador, sin nuevo protocolo de identificación. MK-300: texto generado e instalación comprobados; cumplimiento futuro aún no observado. |
 | C-73 | 2026-11-14 | Kit Universal, mantenimiento Codex | Auditoría de notificaciones de GitHub Actions | Las solicitudes listas seguían disparando el flujo pese a las pruebas locales; tres ejecuciones inspeccionadas bloquearon el trabajo inicial sin pasos y omitieron pruebas. DK-069: desactivar el flujo, retirar disparadores y mantener subidas e integración con evidencia local; MK-282 |
 | C-72 | 2026-11-13 | Kit Universal, Codex | Retoma, cierre y recuperación de propuestas omitidas | Lecturas y escrituras reales, pero cierre declarado completo con propuestas solo en chat; indicadores parciales sustituyeron el contraste integral. Dispersión documental al recuperar. Análisis y límites registrados; reparación pendiente en RK-186, propuestas de consumo en RK-187  Actualización 2026-11-14, MK-295: caso 01 cumple en tercera ejecución (MK-293) y cierre adicional correcto (MK-294); ocho escenarios sin ejecutar, sin aceptación del ciclo. Resultados conciliados en el set del banco.  Actualización 2026-11-20, MK-298/DK-076: aceptación CLI A/C/D cumplen; B incompleto por permisos de commits, sin publicación. Actualización MK-299: continuaciones posteriores recuperadas; B cumple, con límites y desviaciones documentados. |
@@ -84,6 +85,16 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-10 | 2026-10-14 | MultiAI-Work-Methodology | `/kit-recibir`, prueba con el modelo intermedio | Procedimiento correcto; una contradicción falsa y cobertura menor. La recepción queda en el nivel más capaz |
 
 Proyectos recibidos hasta ahora: tres de trece. Todos los casos ocurrieron en sesiones nuevas de Claude Code abiertas sobre la carpeta del proyecto, con el responsable humano escribiendo el comando.
+
+## C-75 · Web Tecno · criterio heredado conservado sin contraste en la adopción
+
+El mantenimiento leyó el chat identificado por su carpeta y metadatos: Codex en VS Code, hilo `01a20fc7-ba63-7d82-9973-f7c8fd2bf8bb`, registro local del 2026-11-24. Tramo de propuesta, aceptación y adopción: 23:00–23:10 UTC; consulta y rectificación: 23:11–23:13 UTC. Se contrastó con la memoria y la entrada de adopción WEB-D-050 de su historia, y con la orden original del 2026-11-11 conservada en Claude, hilo `ff502e64-d135-4c60-a3fa-8d15e7175083`.
+
+La propuesta mostraba una contradicción de mensajes mixtos, pero no la diferencia de criterio de memoria. Tras la aceptación, el registro de adopción acreditaba «memoria bajo 4 KiB». Felipe preguntó por el aumento del kit. La respuesta primero trató el recorte anterior como límite propio; después reconoció que la orden de recortar una entrega no prueba una regla permanente y que faltó exponer la adecuación. El componente 04 propone unos 10 KB como máximo, no como tamaño ideal que deba llenarse. La memoria pequeña no incumple por tamaño; el contraste y su explicación fueron insuficientes.
+
+La redacción anterior de kit-adoptar decía que las reglas del kit se suman y no reemplazan las propias. Ya exigía mostrar contradicciones y el núcleo exige contraste con evidencia: hubo un fallo de ejecución, favorecido por una instrucción de conservación demasiado general. No se atribuye causalidad al modelo ni se invalida toda la evidencia de la adopción.
+
+Felipe llevará el ajuste de memoria a la sesión del proyecto y autoriza corregir aquí el comando (DK-079). MK-305 distingue origen, alcance y vigencia y exige exponer adecuaciones aun si el tamaño cumple ambos límites. Solo se leyeron los originales. Falta confirmar la corrección de Web Tecno en su sesión y observar una adopción con el comando corregido; seguimiento RK-190. No se acredita aceptación completa de Codex ni de otros clientes.
 
 ## C-74 · Kit Universal · recomendación con sintaxis de otro agente
 

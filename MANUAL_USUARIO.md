@@ -103,7 +103,7 @@ Si todavía solo quieres explorar una idea, dilo:
 Si solo cambias de aplicación sobre la misma carpeta de un proyecto que ya sigue el kit, usa `kit-retomar`: conserva la memoria, las decisiones, el alcance autorizado y la pausa. No hace falta recibirlo de nuevo. Una recepción corresponde cuando hay que comprender y evaluar un proyecto todavía no recibido, o cuando el encargo pide revisar su conducción. Tiene tres pasos, en este orden:
 
 1. **Recibir:** la IA inventaría la carpeta, lee las reglas, la memoria y las decisiones que encuentre, y te informa en qué estado está. No cambia nada.
-2. **Adoptar:** te propone, en una tabla, qué le falta al proyecto para seguir el kit y cómo agregarlo sin reorganizarlo. Las reglas propias del proyecto se conservan.
+2. **Adoptar:** te propone, en una tabla, qué le falta al proyecto para seguir el kit y qué criterios anteriores conviene actualizar, sin reorganizarlo. Contrasta las particularidades del proyecto con el método vigente y te explica cuáles recomienda conservar y por qué; tú decides las diferencias antes de que escriba.
 3. **Revisar:** lee el proyecto entero y escribe una revisión, para que quien lo conduce tenga una visión completa y no solo el último corte.
 
 ### Actualizar un proyecto a una versión nueva del kit
@@ -111,6 +111,8 @@ Si solo cambias de aplicación sobre la misma carpeta de un proyecto que ya sigu
 Primero está el kit mismo. Cuando sale una versión nueva, el instalador lo avisa al abrirse y `/kit-retomar` también. En la pestaña Mantenimiento del instalador, «Actualizar el kit» trae la última versión publicada y reinstala los comandos; solo funciona si el kit se copió con Git y tu cuenta de GitHub tiene acceso a su repositorio.
 
 Actualizar el kit no cambia los proyectos ya iniciados: cada uno adopta la versión nueva cuando tú lo decides, con el mismo paso de adoptar. La IA lee qué cambió en el kit desde la versión que declara el proyecto y te propone solo lo necesario, sin renombrar ni reorganizar lo existente. Entre lo que revisa están la ruta del kit o un marcador sin resolver que haya quedado escrito en las reglas del proyecto, y los registros históricos que ya pasan de unos 200 KB.
+
+También distingue las decisiones que siguen vigentes de los criterios heredados de una versión anterior y de los pedidos para una entrega concreta. Si antes pediste recortar una memoria, ese pedido no se convierte por sí solo en un límite permanente: la adopción contrasta su alcance con el máximo orientativo vigente y te propone el criterio que conviene usar. La memoria puede crecer si necesita conservar contexto actual, sin alargarla para llenar ese máximo.
 
 ### Retomar una sesión
 
