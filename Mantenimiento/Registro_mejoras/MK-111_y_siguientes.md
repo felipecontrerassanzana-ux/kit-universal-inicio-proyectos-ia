@@ -2,6 +2,16 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-304 — Depura los pendientes documentales del mantenimiento · 2026-11-24
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El roadmap conserva implementaciones terminadas y descripciones superadas; MK-303 dejó ocho cierres y cinco correcciones propuestos. | DK-078 autoriza aplicar la tanda; los históricos se conservan y los cierres distinguen implementación, observación y aceptación. | Pendientes duplicados, tamaños y umbrales antiguos, y avance preparado presentado como faltante. | Ocho cierres con límites; cinco filas corregidas; seguimiento externo del piloto y observación visual del instalador conservados. RK-46 sigue pendiente de aceptación; próxima tarea RK-183 sin cambiar. | Mantenimiento/ROADMAP_KIT.md, ROADMAP_CERRADAS.md, DECISIONES_KIT.md, MEMORIA_PERSISTENTE_KIT.md y registros de unidad. |
+
+Autorización: Felipe, «hazlo», sobre los ocho cierres y cinco correcciones detallados en el chat. Evidencia reutilizada: MK-085/086/097/210, medición RK-138 en la historia del 2026-11-07, MK-277/278 y consulta de consumo identificada, regla 8 vigente y tamaños medidos (casos 248.076 bytes; changelog anterior 96.345 bytes), bloque 05 sobre enlaces históricos y lectura del conjunto separado de transcripción. Alcance de comprobación: contenido, enlaces y consistencia de los registros; sin riesgo ejecutable, no se repiten suites ni observaciones visuales. No se publica versión, no se acepta RK-46, no se divide ningún histórico ni se integra RK-183. Corrección 2026-11-24: RK-64 decía 45 KB y umbral de 60 KB; son 248.076 bytes y unos 200 KB según medición y regla 8 vigentes. Corrección 2026-11-24: RK-174 trataba reparar destinos históricos como reescribirlos; el bloque 05 permite cambiar solo destinos, sin una palabra del registro. Correcciones verificadas por IA contra archivos. Al trasladar el estado anterior a la historia se ajustaron únicamente los destinos relativos de sus dos enlaces; se conserva el texto.
+
+Comprobación local de MK-304 (2026-11-24): comprobador documental sin análisis, 0 problemas en 133 documentos; ocho cierres únicos fuera de la tabla abierta, cinco filas corregidas conservadas, historia anterior íntegra y memoria dentro de 10 KB. El selector final no requiere pruebas de código; `git diff --check` sin hallazgos. README revisado: esta tanda no cambia presentación, requisitos, comandos ni versión y no necesita ajuste.
+
 ## MK-303 — Cierra la sesión conservando la depuración propuesta · 2026-11-23
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
