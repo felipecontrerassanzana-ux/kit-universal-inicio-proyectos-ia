@@ -4,6 +4,14 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-73 | Descartada por Felipe, DK-078/MK-304 (2026-11-24): no hay un problema observado que justifique construir un servidor MCP del kit. |
+| RK-71 | Descartada por Felipe, DK-078/MK-304 (2026-11-24): no hay una necesidad concreta para una comparativa comercial en el README. |
+| RK-138 | Cerrada la medición n=1 por DK-078/MK-304 (2026-11-24): 950k frente a 294k de entrada, 3,2 veces más con tres agentes, en lecturas de documentos distintos. No generalizar a tareas encadenadas ni acreditar causalidad o ahorro para todo trabajo. |
+| RK-143 | Cerrada la tanda realizada en MK-210 y sus mediciones registradas; DK-078/MK-304 (2026-11-24). La espera de CI remoto queda superada por DK-069: pruebas locales y flujo remoto desactivado. No implica una optimización universal ni nuevas mediciones. |
+| RK-22 | Cerrada por absorción en RK-07, DK-078/MK-304 (2026-11-24): la recepción y el cierre ya tienen casos; la reactivación real pendiente se observa con RK-07, sin darla por comprobada. |
+| RK-52 | Implementación aplicada en MK-097; cierre documental autorizado en DK-078/MK-304 (2026-11-24). La observación en la ventana del instalador sigue pendiente en RK-34 y el roadmap; no se acredita ejecución nueva en PowerShell 5.1. |
+| RK-41 | Aplicada en MK-086; cierre documental autorizado en DK-078/MK-304 (2026-11-24). Se reutiliza la evidencia registrada de stderr y códigos de salida, con sus límites; sin pruebas nuevas. |
+| RK-40 | Aplicada en el kit en MK-085; cierre documental autorizado en DK-078/MK-304 (2026-11-24). La corrección del piloto se confirma en su propia sesión, sin acreditarla aquí; seguimiento en el roadmap. |
 | RK-188 | Aplicada la conciliación en MK-284 (2026-11-14), DK-071: reglas vigentes alineadas con DK-051 y propuesta 3.26.0 (MENOR) por el cambio nuclear de MK-283. Sustituye la propuesta anterior 3.25.2; publicación, etiqueta y aceptación continúan pendientes en memoria. |
 | RK-165 | Aplicada en MK-283 (2026-11-14), DK-070: auditadas tres tandas, eliminada conversión por cualquier Markdown, selección Python por archivo/clase/método, motivo obligatorio, parciales sin marca global y rechazo de cero casos. La selección automática restante es conservadora y requiere juicio; cumplimiento conductual sigue en RK-186. |
 | RK-177 | Cerrada el 2026-11-11 con C-66 (MK-264): sus cinco partes se vieron en uso. (d) en MK-253 y MK-255 (C-62 y C-63), (c) en MK-257, (e) en MK-255 (C-63) y (b), el diseño, el logo y el color en preguntas separadas con la autorización del logo citada de D-078, en la corrida real de Web Tu Punto de Inicio. La parte (a), decir las etapas antes de preguntar, volvió a fallar y pasa a RK-181. |
