@@ -1,10 +1,10 @@
 # Memoria persistente del mantenimiento del kit
 
-## Estado vigente — 2026-11-24, versión 3.26.1 (MK-306: publicación del PARCHE)
+## Estado vigente — 2026-11-25, versión 3.26.1 (cierre de MK-305/306)
 
 Estado vigente de hasta 10 KB (DK-052); antecedentes en la [historia](MEMORIA_HISTORIA_KIT.md), sin reescribirlos.
 
-- **MK-306 / DK-080:** publicación autorizada de 3.26.1 PARCHE, con MK-300 a MK-305; referencias conciliadas y evidencia local reutilizada. La etiqueta de distribución se comprueba en Git. No incluye RK-179/RK-183 ni acepta RK-46; RK-190 conserva observación futura. Versiones de módulos sin cambios.
+- **MK-306 / DK-080:** 3.26.1 PARCHE publicada, con MK-300 a MK-305; referencias conciliadas y evidencia local reutilizada. Etiqueta remota verificada contra el contenido integrado; 11 comandos por carpeta personal coinciden con la generación 3.26.1. No incluye RK-179/RK-183 ni acepta RK-46; RK-190 conserva observación futura. Versiones de módulos sin cambios.
 - **MK-305 / DK-079 / C-75:** corregido kit-adoptar: contrasta criterios anteriores por origen, alcance y vigencia, distingue instrucciones puntuales y expone adecuaciones y excepciones antes de escribir; máximo orientativo no es tamaño a llenar. Manual y presentaciones conciliados. Tres métodos del instalador pasan; variantes de tres aplicaciones y copias personales comprobadas; coherencia sin problemas. Incluido en el PARCHE 3.26.1. Falta observar conducta corregida y confirmar ajuste de Web Tecno en su propia sesión: RK-190, prioridad media, agente con Felipe.
 - **MK-304 / DK-078:** depuración aplicada: ocho cierres RK-40/41/52/22/143/138/71/73 y cinco descripciones RK-47/64/148/174/183; límites en roadmap/cerradas. RK-07 conserva pausa/reactivación reales; RK-34 incluye visor RK-52. Seguimiento externo del piloto RK-40, división de casos RK-64, aceptación RK-46 y validación RK-183 conservan condiciones.
 - **MK-302 / RK-46:** cuatro diagramas (ocho SVG), README, manual y arquitectura actualizados y revisados en claro/oscuro; evidencia de generación, XML, texto alternativo y comprobador en su registro. Falta aceptación actual de Felipe; la lectura favorable era de la versión anterior. Sin versión nueva.
