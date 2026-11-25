@@ -15,6 +15,7 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
+- 2026-11-25 · Cierre: publicación 3.26.1 comprobada y pendientes conservados
 - 2026-11-24 · MK-306: publicación autorizada de 3.26.1
 - 2026-11-24 · MK-305: contraste de criterios al adoptar y C-75
 - 2026-11-24 · MK-304: depuración documental autorizada y aplicada
