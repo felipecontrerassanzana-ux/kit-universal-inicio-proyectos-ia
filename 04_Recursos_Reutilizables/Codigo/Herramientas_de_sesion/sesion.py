@@ -63,6 +63,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import subprocess
 import sys
 from datetime import datetime
@@ -96,13 +97,8 @@ class ErrorDeUso(Exception):
 
 
 def buscar(raiz: Path, nombre: str) -> Path | None:
-    """El archivo con ese nombre más cercano a la raíz del proyecto."""
-    encontrados = []
-    for carpeta, subcarpetas, nombres in os.walk(raiz):
-        subcarpetas[:] = [d for d in subcarpetas if d not in EXCLUIDAS]
-        if nombre in nombres:
-            encontrados.append(Path(carpeta) / nombre)
-    return min(encontrados, key=lambda p: len(p.parts), default=None)
+    """Busca un registro vigente sin seleccionar copias históricas por cercanía."""
+    return estado_proyecto.mas_cercano(raiz, re.escape(nombre), solo_vigentes=True)
 
 
 def declarados_en_la_memoria(raiz: Path) -> list[str]:
@@ -116,7 +112,7 @@ def declarados_en_la_memoria(raiz: Path) -> list[str]:
 
 
 def ubicar_bitacora(raiz: Path) -> Path:
-    existente = buscar(raiz, NOMBRE)
+    existente = estado_proyecto.ubicar_bitacora(raiz)
     if existente:
         return existente
     memoria = estado_proyecto.ubicar_memoria(raiz)
@@ -392,7 +388,7 @@ def main(argumentos: list[str] | None = None) -> int:
             print(f"La bitácora ya tiene hoy una línea con ese texto en {archivo.relative_to(raiz).as_posix()}; no se agregó otra.")
             return 0
         linea = agregar(archivo, args.texto, ahora, args.simular)
-    except ErrorDeUso as error:
+    except (ErrorDeUso, estado_proyecto.ErrorDeUso) as error:
         print(f"Error: {error}", file=sys.stderr)
         return 2
     print(("Simulado, no se escribió en " if args.simular else "Agregado a ") + archivo.relative_to(raiz).as_posix() + ":")

@@ -8,10 +8,10 @@ Escribe en cada comando instalado la versión del kit de la que viene, para sabe
 cuáles quedaron atrás. Con --versiones las lista; con --retirar-obsoletos retira
 los comandos instalados con la marca del kit que el kit ya no tiene.
 
-Para Claude Code instala el texto tal cual en ~/.claude/skills/. Para ChatGPT
-Codex y OpenCode, que leen ~/.agents/skills/, instala una versión sin lo propio
-de Claude Code, con agents/openai.yaml para que Codex no ejecute el comando por
-su cuenta y con el metadato de OpenCode que lo ofrece como /comando.
+Para Claude Code instala el texto en ~/.claude/skills/. ChatGPT Codex recibe su
+perfil en ~/.agents/skills/, con agents/openai.yaml para impedir la invocación
+implícita. OpenCode recibe el suyo en ~/.config/opencode/skills/, con su metadato
+para que la persona lo invoque explícitamente mediante @nombre.
 
 Deja además la ubicación de este kit en ~/.kit-universal/ruta.txt. Los proyectos no
 llevan esa ruta en sus archivos de reglas, porque es de cada equipo y viajan por
@@ -43,7 +43,7 @@ RAIZ_KIT = AQUI.parents[2]
 APLICACIONES = {
     "claude-code": Path.home() / ".claude" / "skills",
     "codex": Path.home() / ".agents" / "skills",
-    "opencode": Path.home() / ".agents" / "skills",
+    "opencode": Path.home() / ".config" / "opencode" / "skills",
 }
 OPENAI_YAML = "policy:\n  allow_implicit_invocation: false\n"
 CAMPOS_SOLO_CLAUDE = ("disable-model-invocation:", "argument-hint:")
@@ -112,7 +112,7 @@ def version_instalada(archivo: Path) -> str | None:
     return encontrada.group(1) if encontrada else None
 
 
-def neutralizar(texto: str) -> str:
+def neutralizar(texto: str, aplicacion: str = "opencode") -> str:
     """Quita del texto de un comando lo que solo funciona en Claude Code."""
     inicio = texto.index("---\n") + 4
     fin = texto.index("\n---\n", inicio)
@@ -133,13 +133,14 @@ def neutralizar(texto: str) -> str:
     for i, frase in enumerate(FRASES_CON_CLAUDE_CODE):
         cuerpo = cuerpo.replace(f"\x00{i}\x00", frase)
     cabecera_texto = "\n".join(cabecera).replace("Claude Code", "esta aplicación")
-    return "---\n" + cabecera_texto + "\n" + METADATOS_OPENCODE + "---\n" + cuerpo
+    metadatos = METADATOS_OPENCODE if aplicacion == "opencode" else ""
+    return "---\n" + cabecera_texto + "\n" + metadatos + "---\n" + cuerpo
 
 
 def contenido_para(carpeta: Path, aplicacion: str, ruta_kit: str, version: str) -> str:
     texto = (carpeta / "SKILL.md").read_text(encoding="utf-8")
     if aplicacion != "claude-code":
-        texto = neutralizar(texto)
+        texto = neutralizar(texto, aplicacion)
     perfil = (
         "Contexto de ejecución: identifica aplicación y cliente actuales por evidencia de esta sesión, sin deducirlos "
         "del modelo ni de la conducción histórica. Cambiar de aplicación sobre la misma carpeta conserva memoria, "
@@ -208,10 +209,14 @@ def instalar(destino: Path, kit: Path, aplicacion: str, simular: bool, archivo_r
         if not simular:
             objetivo.parent.mkdir(parents=True, exist_ok=True)
             objetivo.write_text(contenido, encoding="utf-8", newline="\n")
-            if aplicacion != "claude-code":
-                yaml = objetivo.parent / "agents" / "openai.yaml"
+            yaml = objetivo.parent / "agents" / "openai.yaml"
+            if aplicacion == "codex":
                 yaml.parent.mkdir(exist_ok=True)
                 yaml.write_text(OPENAI_YAML, encoding="utf-8", newline="\n")
+            elif yaml.is_file() and yaml.read_text(encoding="utf-8") == OPENAI_YAML:
+                yaml.unlink()
+                if not any(yaml.parent.iterdir()):
+                    yaml.parent.rmdir()
         print(f"{'simulado' if simular else accion:<11}/{carpeta.name}  ->  {objetivo}")
     print(f"Aplicación: {aplicacion}. Kit referenciado: {ruta_kit} (versión {version})")
     if not simular:
@@ -339,7 +344,7 @@ def revisar_modulos(kit: Path, instalar_ahora: bool) -> int:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Instala los comandos del kit en Claude Code, ChatGPT Codex u OpenCode.")
     parser.add_argument("--aplicacion", choices=sorted(APLICACIONES), default="claude-code",
-                        help="Aplicación de destino. Codex y OpenCode comparten ~/.agents/skills/. Por defecto, claude-code.")
+                        help="Aplicación de destino, con carpeta y perfil propios. Por defecto, claude-code.")
     parser.add_argument("--destino", default=None,
                         help="Carpeta de skills. Por defecto, la personal del usuario para la aplicación elegida.")
     parser.add_argument("--kit", default=str(RAIZ_KIT), help="Raíz del kit que los comandos deben referenciar.")

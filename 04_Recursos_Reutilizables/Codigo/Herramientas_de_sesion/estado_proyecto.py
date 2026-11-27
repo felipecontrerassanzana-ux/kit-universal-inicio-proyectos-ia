@@ -259,12 +259,25 @@ def leer(ruta: Path) -> str:
     return ruta.read_text(encoding="utf-8", errors="replace")
 
 
-def mas_cercano(raiz: Path, patron: str) -> Path | None:
+CARPETAS_DE_COPIAS = {
+    "historico", "histórico", "historicos", "históricos", "historial", "archivo", "archivado", "archivados",
+    "congelado", "congelados", "obsoleto", "obsoletos", "old", "_old",
+}
+
+
+def mas_cercano(raiz: Path, patron: str, *, solo_vigentes: bool = False) -> Path | None:
     """El archivo con ese nombre más cercano a la raíz, sin carpetas excluidas."""
     encontrados = []
     for carpeta, subcarpetas, nombres in os.walk(raiz):
-        subcarpetas[:] = [d for d in subcarpetas if d not in EXCLUIDAS]
+        subcarpetas[:] = [d for d in subcarpetas if d not in EXCLUIDAS
+                         and (not solo_vigentes or d.casefold() not in CARPETAS_DE_COPIAS)]
         encontrados += [Path(carpeta) / n for n in nombres if re.fullmatch(patron, n, re.IGNORECASE)]
+    if solo_vigentes and encontrados:
+        profundidad = min(len(p.parts) for p in encontrados)
+        cercanos = sorted(p for p in encontrados if len(p.parts) == profundidad)
+        if len(cercanos) > 1:
+            raise ErrorDeUso("Registros ambiguos; no se elige ni se escribe uno por orden de carpetas: "
+                             + ", ".join(p.relative_to(raiz).as_posix() for p in cercanos))
     return min(encontrados, key=lambda p: len(p.parts), default=None)
 
 
@@ -296,10 +309,20 @@ def ubicar_memoria(raiz: Path) -> Path | None:
             candidato = raiz / m.group(1).strip()
             if candidato.is_file():
                 return candidato
-    exacta = mas_cercano(raiz, r"MEMORIA_PERSISTENTE\.md")
+    exacta = mas_cercano(raiz, r"MEMORIA_PERSISTENTE\.md", solo_vigentes=True)
     if exacta:
         return exacta
-    return mas_cercano(raiz, r"(?!.*PLANTILLA)MEMORIA_PERSISTENTE[\w-]*\.md")
+    return mas_cercano(raiz, r"(?!.*PLANTILLA)MEMORIA_PERSISTENTE[\w-]*\.md", solo_vigentes=True)
+
+
+def ubicar_bitacora(raiz: Path) -> Path | None:
+    """Prefiere la bitácora junto a la memoria vigente; el descubrimiento automático evita copias."""
+    memoria = ubicar_memoria(raiz)
+    if memoria:
+        junto = memoria.parent / "BITACORA_SESIONES.md"
+        if junto.is_file():
+            return junto
+    return mas_cercano(raiz, r"BITACORA_SESIONES\.md", solo_vigentes=True)
 
 
 def estado_vigente(texto: str) -> str | None:
@@ -512,7 +535,7 @@ def informe_retomar(carpeta: Path, archivo_registro: Path, hoy: date, marcas: Pa
             nota = " · registro histórico de más de 60 KB: no se lee entero" if etiqueta in ("Decisiones", "Bitácora", "CHANGELOG", "Historia") and tamano > TOPE_REGISTRO \
                 else (" · de más de 20 KB: se lee por secciones" if tamano > TOPE_DOCUMENTO else "")
             salida.append(f"- {etiqueta}: `{ruta.relative_to(raiz).as_posix()}` {kb(tamano)}{nota}")
-    bitacora = mas_cercano(raiz, r"BITACORA_SESIONES\.md")
+    bitacora = ubicar_bitacora(raiz)
     if bitacora:
         ultimas = [l for l in leer(bitacora).split("\n") if (l.startswith("|") and not l.startswith(("| Fecha", "|---")))
                    or LINEA_DE_BITACORA_EN_LISTA.match(l)][-3:]
@@ -544,7 +567,7 @@ def informe_cierre(carpeta: Path, hoy: date, sin_cambios: bool = False) -> tuple
         if texto_estado is not None and len(texto_estado.encode("utf-8")) > TOPE_ESTADO:
             (avisos if sin_cambios else faltan).append(
                 f"el estado vigente pesa {len(texto_estado.encode('utf-8'))} bytes y debería caber en unos {TOPE_ESTADO}")
-    bitacora = mas_cercano(raiz, r"BITACORA_SESIONES\.md")
+    bitacora = ubicar_bitacora(raiz)
     if not bitacora:
         faltan.append("no hay `BITACORA_SESIONES.md`")
     elif not any(l.startswith(f"| {hoy.isoformat()} |") or ((m := LINEA_DE_BITACORA_EN_LISTA.match(l)) and m.group(1) == hoy.isoformat())

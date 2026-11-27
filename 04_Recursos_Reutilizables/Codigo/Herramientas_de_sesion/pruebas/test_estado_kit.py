@@ -29,6 +29,14 @@ def git(carpeta: Path, *args: str) -> None:
 
 
 class PruebasVersion(unittest.TestCase):
+    def test_detecta_los_comandos_en_la_carpeta_propia_de_opencode(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            casa = Path(tmp)
+            carpeta = casa / ".config" / "opencode" / "skills" / "kit-retomar"
+            carpeta.mkdir(parents=True)
+            (carpeta / "SKILL.md").write_text(comando("3.26.1"), encoding="utf-8")
+            self.assertEqual(ek.comandos_instalados(casa), {str(carpeta.parent): ["3.26.1"]})
+
     def test_lee_la_version_del_encabezado(self) -> None:
         self.assertEqual(ek.version_de(readme("3.19.1")), "3.19.1")
 

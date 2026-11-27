@@ -373,9 +373,8 @@ function Mostrar-Diagnostico {
             }
             Poner-Insignia -Control $comandosApp[$id] -Texto $etiqueta -Tipo $tipo -Ayuda "Comandos del kit: $($estadoComandos.detalle)."
         } else { Poner-Insignia -Control $comandosApp[$id] -Texto "" }
-        $comparte = if ($id -eq "codex") { "`n`nComparte la carpeta de comandos con OpenCode: instalarlos para una sirve para las dos." } elseif ($id -eq "opencode") { "`n`nComparte la carpeta de comandos con ChatGPT Codex: instalarlos para una sirve para las dos." } else { "" }
         $detalle = if ($instalada) { "Instalada: $($app.evidencia)." } else { "No está instalada." }
-        $textosApp[$id].ToolTip = "$detalle`n`n$($entrada.nota)$(if ($estadoComandos) { "`n`nComandos del kit: $($estadoComandos.estado), $($estadoComandos.detalle)." })$comparte"
+        $textosApp[$id].ToolTip = "$detalle`n`n$($entrada.nota)$(if ($estadoComandos) { "`n`nComandos del kit: $($estadoComandos.estado), $($estadoComandos.detalle)." })"
         $casillas[$id].IsChecked = ($propuesta.comandosApps -contains $id)
         if ($instalada -or ($estadoComandos -and $estadoComandos.estado -ne "no instalados")) { $script:appsMantenimiento += $id }
     }

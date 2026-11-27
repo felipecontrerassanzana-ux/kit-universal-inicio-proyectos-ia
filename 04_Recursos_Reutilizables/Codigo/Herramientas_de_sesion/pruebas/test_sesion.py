@@ -52,6 +52,55 @@ class PruebasBitacora(unittest.TestCase):
         sesion.agregar(archivo, "Nueva.", AHORA)
         self.assertEqual(archivo.read_text(encoding="utf-8"), TABLA + "| 2026-11-03 | 18:07 | Nueva. |\n")
 
+    def test_no_escribe_en_la_copia_historica_mas_cercana(self) -> None:
+        historica = self.raiz / "Historico" / sesion.NOMBRE
+        vigente = self.raiz / "Documentos" / "05 Decisiones" / sesion.NOMBRE
+        for archivo in (historica, vigente):
+            archivo.parent.mkdir(parents=True)
+            archivo.write_text(TABLA, encoding="utf-8")
+        with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            codigo = sesion.main(["bitacora", "Trabajo vigente.", "--proyecto", str(self.raiz)])
+        self.assertEqual(codigo, 0)
+        self.assertEqual(historica.read_text(encoding="utf-8"), TABLA)
+        self.assertIn("Trabajo vigente.", vigente.read_text(encoding="utf-8"))
+        self.assertEqual(sesion.estado_proyecto.ubicar_bitacora(self.raiz), vigente)
+        self.assertEqual(sesion.buscar(self.raiz, sesion.NOMBRE), vigente)
+
+    def test_prefiere_la_bitacora_junto_a_la_memoria_declarada(self) -> None:
+        (self.raiz / "AGENTS.md").write_text(
+            "Estado: EN_EJECUCION. Detalle en `Documentos/MEMORIA_PERSISTENTE.md`.\n", encoding="utf-8")
+        documentos = self.raiz / "Documentos"
+        documentos.mkdir()
+        (documentos / "MEMORIA_PERSISTENTE.md").write_text("# Memoria\n", encoding="utf-8")
+        for archivo in (self.raiz / sesion.NOMBRE, documentos / sesion.NOMBRE):
+            archivo.write_text(TABLA, encoding="utf-8")
+        self.assertEqual(sesion.ubicar_bitacora(self.raiz), documentos / sesion.NOMBRE)
+
+    def test_no_confunde_archivos_del_proyecto_con_una_copia(self) -> None:
+        carpeta = self.raiz / "Archivos_del_proyecto"
+        carpeta.mkdir()
+        archivo = carpeta / sesion.NOMBRE
+        archivo.write_text(TABLA, encoding="utf-8")
+        self.assertEqual(sesion.ubicar_bitacora(self.raiz), archivo)
+
+    def test_bitacoras_ambiguas_no_se_modifican(self) -> None:
+        archivos = [self.raiz / n / sesion.NOMBRE for n in ("a", "b")]
+        for archivo in archivos:
+            archivo.parent.mkdir()
+            archivo.write_text(TABLA, encoding="utf-8")
+        salida = io.StringIO()
+        with redirect_stdout(io.StringIO()), redirect_stderr(salida):
+            codigo = sesion.main(["bitacora", "No debe escribirse.", "--proyecto", str(self.raiz)])
+        self.assertEqual(codigo, 2)
+        self.assertIn("ambiguos", salida.getvalue())
+        self.assertTrue(all(a.read_text(encoding="utf-8") == TABLA for a in archivos))
+
+    def test_solo_copia_historica_crea_la_bitacora_fuera_de_ella(self) -> None:
+        historica = self.raiz / "Congelado" / sesion.NOMBRE
+        historica.parent.mkdir()
+        historica.write_text(TABLA, encoding="utf-8")
+        self.assertEqual(sesion.ubicar_bitacora(self.raiz), self.raiz / sesion.NOMBRE)
+
     def test_conserva_los_saltos_de_linea_crlf(self) -> None:
         archivo = self.raiz / sesion.NOMBRE
         archivo.write_bytes(TABLA.replace("\n", "\r\n").encode("utf-8"))

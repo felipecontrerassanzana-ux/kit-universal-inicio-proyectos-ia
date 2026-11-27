@@ -303,12 +303,9 @@ function Obtener-Pendientes {
         }
     }
     $comandos = @($Seleccion.comandosApps)
-    # Codex y OpenCode comparten la carpeta ~/.agents/skills: una sola instalación cubre a los dos.
-    $compartida = @($comandos | Where-Object { $_ -in @("codex", "opencode") })
     foreach ($id in $comandos) {
-        if ($id -eq "opencode" -and $compartida.Count -eq 2) { continue }
         $app = Obtener-AplicacionDe $Apps $id
-        $nombre = if ($id -eq "codex" -and $compartida.Count -eq 2) { "ChatGPT Codex y OpenCode, que comparten carpeta" } elseif ($app) { $app.nombre } else { $id }
+        $nombre = if ($app) { $app.nombre } else { $id }
         $estado = if ($app -and $app.PSObject.Properties["comandos"]) { $app.comandos } else { $null }
         $como = if (-not $estado) { "se instalan" }
             elseif ($estado.estado -eq "al día") { "se reinstalan; ya estaban al día" }

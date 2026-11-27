@@ -13,7 +13,7 @@ python sesion.py bitacora "Lo que se hizo en la sesión, en una frase." [--proye
 ```
 
 - Sin `--proyecto`, trabaja sobre la carpeta actual.
-- Si el proyecto ya tiene un `BITACORA_SESIONES.md`, usa el más cercano a la raíz. Si no, lo crea junto a `MEMORIA_PERSISTENTE.md` o, si tampoco existe, en la raíz.
+- Prefiere la bitácora junto a la memoria vigente; si no existe allí, busca la más cercana a la raíz fuera de carpetas de copias históricas. Una referencia explícita a la memoria prevalece sobre el nombre de su carpeta. Si dos candidatas quedan a igual distancia, informa la ambigüedad y no escribe. Si no hay bitácora vigente, la crea junto a la memoria o, si tampoco existe, en la raíz.
 - La línea queda como `| 2026-11-03 | 18:07 | frase |`. El texto se reduce a una sola línea y las barras verticales se escapan para no romper la tabla.
 - Conserva los saltos de línea del archivo (LF o CRLF) y no cambia nada más que esa línea nueva al final.
 - `--simular` muestra la línea sin escribirla.

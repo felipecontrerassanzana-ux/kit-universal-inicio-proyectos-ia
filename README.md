@@ -73,7 +73,7 @@ El [manual](MANUAL_USUARIO.md#antes-de-empezar) explica cada paso con más detal
 
 ## Los comandos
 
-Los comandos son la forma práctica de seguir ese ciclo sin tener que recordar cada paso. Se escriben en el chat de tu aplicación (en OpenCode, con `@` en lugar de `/`; en Codex, con `$`), se ejecutan solo cuando tú los pides y cada uno avisa si le conviene un modelo de IA más capaz o uno más rápido.
+Los comandos son la forma práctica de seguir ese ciclo sin tener que recordar cada paso. Cada aplicación recibe sus propias instrucciones al instalarlos; si usas Codex y OpenCode, marca ambas para conservar los dos perfiles por separado. Se escriben en el chat de tu aplicación (en OpenCode, con `@` en lugar de `/`; en Codex, con `$`), se ejecutan solo cuando tú los pides y cada uno avisa si le conviene un modelo de IA más capaz o uno más rápido.
 
 | Comando | Cuándo usarlo |
 |---|---|

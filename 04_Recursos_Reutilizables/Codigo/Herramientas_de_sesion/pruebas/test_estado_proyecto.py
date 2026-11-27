@@ -281,6 +281,29 @@ class PruebasRetomar(Base):
 
 
 class PruebasCierre(Base):
+    def test_no_acredita_la_linea_de_hoy_desde_una_copia_historica(self) -> None:
+        self.proyecto_con_git()
+        (self.proyecto / "Documentos" / "BITACORA_SESIONES.md").unlink()
+        self.escribir("Historico/BITACORA_SESIONES.md", "| 2026-11-03 | 10:00 | Copia. |\n")
+        self.escribir("Documentos/05 Decisiones/BITACORA_SESIONES.md", "| 2026-11-02 | 10:00 | Antes. |\n")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "copias de prueba")
+        lineas, completo = ep.informe_cierre(self.proyecto, HOY)
+        self.assertFalse(completo)
+        self.assertIn("falta: la bitácora no tiene la línea de esta sesión (hoy)", lineas)
+
+    def test_memoria_declarada_prevalece_sobre_nombres_de_carpeta(self) -> None:
+        self.escribir("AGENTS.md", "Estado: EN_EJECUCION. Detalle en `Archivo/MEMORIA_PERSISTENTE.md`.\n")
+        self.escribir("Archivo/MEMORIA_PERSISTENTE.md", memoria())
+        self.escribir("Archivo/BITACORA_SESIONES.md", "| 2026-11-03 | 10:00 | Vigente declarada. |\n")
+        self.assertEqual(ep.ubicar_memoria(self.proyecto), self.proyecto / "Archivo" / "MEMORIA_PERSISTENTE.md")
+        self.assertEqual(ep.ubicar_bitacora(self.proyecto), self.proyecto / "Archivo" / "BITACORA_SESIONES.md")
+
+    def test_memoria_descubierta_no_sale_de_una_copia_historica(self) -> None:
+        self.escribir("Historico/MEMORIA_PERSISTENTE.md", memoria())
+        self.escribir("Documentos/estado/MEMORIA_PERSISTENTE.md", memoria())
+        self.assertEqual(ep.ubicar_memoria(self.proyecto), self.proyecto / "Documentos" / "estado" / "MEMORIA_PERSISTENTE.md")
+
     def test_un_cierre_completo(self) -> None:
         self.proyecto_con_git()
         lineas, completo = ep.informe_cierre(self.proyecto, HOY)

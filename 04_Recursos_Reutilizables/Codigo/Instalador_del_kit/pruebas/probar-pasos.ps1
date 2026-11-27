@@ -52,7 +52,9 @@ try {
 
     Probar-Caso "Módulo: carpetas de comandos y lista de aplicaciones" {
         Exigir ((Obtener-CarpetaComandos -Aplicacion "claude-code") -like "*\.claude\skills") "Ruta de Claude Code incorrecta"
-        Exigir ((Obtener-CarpetaComandos -Aplicacion "codex") -eq (Obtener-CarpetaComandos -Aplicacion "opencode")) "Codex y OpenCode comparten carpeta"
+        Exigir ((Obtener-CarpetaComandos -Aplicacion "codex") -like "*\.agents\skills") "Ruta de Codex incorrecta"
+        Exigir ((Obtener-CarpetaComandos -Aplicacion "opencode") -like "*\.config\opencode\skills") "Ruta de OpenCode incorrecta"
+        Exigir ((Obtener-CarpetaComandos -Aplicacion "codex") -ne (Obtener-CarpetaComandos -Aplicacion "opencode")) "Los perfiles no deben sobrescribirse"
         Exigir ((Separar-Lista "claude-code, codex;opencode").Count -eq 3) "La lista no se separó en tres"
         Exigir ((Separar-Lista "").Count -eq 0) "Una lista vacía debe dar cero elementos"
     }

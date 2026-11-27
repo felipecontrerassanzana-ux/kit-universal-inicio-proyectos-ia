@@ -25,9 +25,10 @@ function Obtener-VersionKit {
 }
 
 function Obtener-CarpetaComandos {
-    # Misma tabla que APLICACIONES en instalar.py: Codex y OpenCode comparten carpeta.
+    # Misma tabla que APLICACIONES en instalar.py: cada aplicación tiene su destino.
     param([Parameter(Mandatory = $true)][ValidateSet("claude-code", "codex", "opencode")][string]$Aplicacion)
     if ($Aplicacion -eq "claude-code") { return (Join-Path $env:USERPROFILE ".claude\skills") }
+    if ($Aplicacion -eq "opencode") { return (Join-Path $env:USERPROFILE ".config\opencode\skills") }
     return (Join-Path $env:USERPROFILE ".agents\skills")
 }
 
