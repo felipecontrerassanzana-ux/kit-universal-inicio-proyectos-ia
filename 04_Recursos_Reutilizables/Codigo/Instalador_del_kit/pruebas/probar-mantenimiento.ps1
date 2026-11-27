@@ -252,7 +252,7 @@ try {
         Exigir ($real.texto -match "Python: " -and $real.texto -match "antes: 0" -and $real.texto -match "después: 11") "El log debía decir el Python usado y cuántos comandos había antes y después: $($real.texto)"
     }
 
-    Probar-Caso "Paso 04: Codex y OpenCode comparten carpeta y el log lo explica" {
+    Probar-Caso "Paso 04: avisa si se fuerza un destino común de pruebas" {
         $destino = Join-Path $temporal "comandos-compartidos"
         $r = Ejecutar-Paso "04-instalar-comandos.ps1" @("-Aplicaciones", "codex,opencode", "-Destino", $destino, "-CarpetaDatos", (Join-Path $temporal "datos-compartidos"))
         Exigir ($r.codigo -eq 0 -and $r.texto -match "AVISO: opencode comparte la carpeta con codex") "Debía avisar que la carpeta se comparte: $($r.texto)"
@@ -406,11 +406,13 @@ try {
         Exigir (-not (Test-Path (Join-Path $par.trabajo "tres.txt"))) "Consultar no debe cambiar los archivos del kit"
         $sinConsulta = Obtener-EstadoGitKit -Raiz $par.trabajo
         Exigir ($sinConsulta.acceso -eq "") "Sin -Buscar no se consulta nada"
-        Ejecutar-Git $par.trabajo @("remote", "set-url", "origin", (Join-Path $par.trabajo "..
-o-existe.git")) | Out-Null
+        Ejecutar-Git $par.trabajo @("remote", "set-url", "origin", (Join-Path $par.trabajo "..\no-existe.git")) | Out-Null
         $inalcanzable = Ejecutar-Paso "01c-acceso-github.ps1" $raiz
         Exigir ($inalcanzable.codigo -eq 1 -and $inalcanzable.texto -match "no se pudo consultar") "Un remoto inalcanzable debía fallar sin colgarse: $($inalcanzable.texto)"
-        Exigir ((Obtener-EstadoGitKit -Raiz $par.trabajo -Buscar).acceso -eq "sin-red") "Un remoto inalcanzable debía clasificarse sin-red"
+        $sinRed = Obtener-EstadoGitKit -Raiz $par.trabajo -Buscar
+        Exigir ($sinRed.acceso -eq "sin-red" -and $null -eq $sinRed.atras) "Sin consulta no debe haber un atraso aparentemente vigente"
+        $noActualiza = Ejecutar-Paso "13-actualizar-kit.ps1" @("-KitRaiz", $par.trabajo, "-Confirmado")
+        Exigir ($noActualiza.codigo -eq 1 -and $noActualiza.texto -match "NO SE ACTUALIZA" -and $noActualiza.texto -notmatch "ya está al día") "Sin acceso al remoto no se puede declarar al día: $($noActualiza.texto)"
         Ejecutar-Git $par.trabajo @("remote", "remove", "origin") | Out-Null
         $sinRemoto = Ejecutar-Paso "01c-acceso-github.ps1" $raiz
         Exigir ($sinRemoto.codigo -eq 1 -and $sinRemoto.texto -match "no tiene el remoto") "Sin remoto debía decirlo: $($sinRemoto.texto)"
@@ -424,6 +426,31 @@ o-existe.git")) | Out-Null
         Exigir (($avisos -join " ") -match "Conectar con GitHub") "El aviso de falta de acceso debía indicar cómo conectar"
         $espera = Invocar-GitConTope -Git (Buscar-Comando "git") -Raiz $par.trabajo -Argumentos @("--version") -Segundos 10
         Exigir ($espera.Codigo -eq 0 -and $espera.Salida -match "git version") "Invocar-GitConTope no devolvió la salida: $($espera.Error)"
+    }
+
+    Probar-Caso "Paso 13: rechaza estados de acceso no comprobado antes de comparar o actualizar" {
+        # Script real con su frontera de consulta simulada: no usa red ni credenciales del usuario.
+        $copia = Join-Path $temporal "actualizador-acceso"
+        New-Item -ItemType Directory -Path (Join-Path $copia "pasos") -Force | Out-Null
+        New-Item -ItemType Directory -Path (Join-Path $copia "modulos") -Force | Out-Null
+        $paso = Join-Path $copia "pasos\13-actualizar-kit.ps1"
+        Copy-Item -LiteralPath (Join-Path $instalador "pasos\13-actualizar-kit.ps1") -Destination $paso
+        Escribir-Archivo (Join-Path $copia "modulos\comun.ps1") "# Sin dependencias externas."
+        Escribir-Archivo (Join-Path $copia "modulos\mantenimiento.ps1") @'
+function Obtener-EstadoGitKit {
+    param([string]$Raiz, [switch]$Buscar)
+    [PSCustomObject]@{ disponible = $true; principal = $true; limpio = $true; remoto = $true;
+        rama = "main"; nombrePrincipal = "main"; acceso = (Get-Content -LiteralPath (Join-Path $PSScriptRoot "acceso.txt"));
+        detalleAcceso = "consulta fallida de prueba"; atras = 0; adelante = 0; etiqueta = "v1.0.0" }
+}
+'@
+        foreach ($acceso in @("sin-acceso", "sin-red", "sin-remoto", "")) {
+            Escribir-Archivo (Join-Path $copia "modulos\acceso.txt") $acceso
+            $salida = & $interprete -NoProfile -ExecutionPolicy Bypass -File $paso -KitRaiz $copia -Confirmado 2>&1
+            $codigo = $LASTEXITCODE
+            $texto = @($salida) -join "`n"
+            Exigir ($codigo -eq 1 -and $texto -match "NO SE ACTUALIZA" -and $texto -notmatch "ya está al día") "El acceso '$acceso' no debía permitir actualizar: $texto"
+        }
     }
 
     Probar-Caso "Plan de mantenimiento: cada acción, y solo las que cambian archivos llevan confirmación" {

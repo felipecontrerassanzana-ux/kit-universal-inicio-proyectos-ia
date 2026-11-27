@@ -192,6 +192,36 @@ class PruebasOtrasAplicaciones(unittest.TestCase):
             yaml = self.destino / nombre / "agents" / "openai.yaml"
             self.assertEqual(yaml.read_text(encoding="utf-8"), "policy:\n  allow_implicit_invocation: false\n")
 
+    def test_los_destinos_por_defecto_no_colisionan_y_conservan_sus_perfiles(self) -> None:
+        casa = Path(self._tmp.name)
+        destinos = {"claude-code": casa / ".claude" / "skills", "codex": casa / ".agents" / "skills",
+                    "opencode": casa / ".config" / "opencode" / "skills"}
+        self.assertEqual(len(set(instalar.APLICACIONES.values())), 3)
+        self.assertEqual(instalar.APLICACIONES["opencode"].parts[-3:], (".config", "opencode", "skills"))
+        with mock.patch.object(instalar, "APLICACIONES", destinos), \
+                mock.patch.object(instalar, "ARCHIVO_RUTA", casa / "ruta.txt"):
+            for app in ("codex", "opencode", "codex", "opencode"):
+                codigo, texto = ejecutar("--aplicacion", app)
+                self.assertEqual(codigo, 0, texto)
+        for nombre in (p.name for p in instalar.skills_del_kit()):
+            codex = destinos["codex"] / nombre / "SKILL.md"
+            opencode = destinos["opencode"] / nombre / "SKILL.md"
+            self.assertIn("--aplicacion codex", codex.read_text(encoding="utf-8"))
+            self.assertNotIn("opencode/autoinvoke", codex.read_text(encoding="utf-8"))
+            self.assertIn("--aplicacion opencode", opencode.read_text(encoding="utf-8"))
+            self.assertIn("opencode/autoinvoke", opencode.read_text(encoding="utf-8"))
+            self.assertTrue((codex.parent / "agents" / "openai.yaml").is_file())
+            self.assertFalse((opencode.parent / "agents" / "openai.yaml").exists())
+
+    def test_opencode_retira_solo_el_yaml_que_instalo_el_kit(self) -> None:
+        self.instalar("codex")
+        propio = self.destino / "kit-retomar" / "agents" / "openai.yaml"
+        ajeno = self.destino / "kit-cierre" / "agents" / "openai.yaml"
+        ajeno.write_text("policy: propia\n", encoding="utf-8")
+        self.instalar("opencode")
+        self.assertFalse(propio.exists())
+        self.assertEqual(ajeno.read_text(encoding="utf-8"), "policy: propia\n")
+
     def test_codex_y_opencode_abren_la_conversacion_con_new(self) -> None:
         """Caso C-46: en la app de Codex no hay /clear; /new abre una conversación nueva (también en OpenCode)."""
         self.instalar()

@@ -102,14 +102,14 @@ try {
         Exigir ((($plan | ForEach-Object { $_.id }) -join ",") -eq "00,02") "El plan con solo Python debía ser 00,02: $(($plan | ForEach-Object { $_.id }) -join ',')"
     }
 
-    Probar-Caso "Este tipo de equipo: Claude al día no se propone, Codex sin comandos sí, y Codex con OpenCode van juntos" {
+    Probar-Caso "Este tipo de equipo: Claude al día no se propone y Codex y OpenCode se instalan por separado" {
         $equipo = Nuevo-Equipo
         $apps = Nuevas-Apps @((Nueva-App "claude-code" "Claude Code" $true "al día" "los 9 en la versión 3.3.2"), (Nueva-App "codex" "ChatGPT Codex" $true), (Nueva-App "opencode" "OpenCode" $true))
         $p = Nueva-Propuesta -Equipo $equipo -Apps $apps
         Exigir ((($p.comandosApps) -join ",") -eq "codex,opencode") "Debía proponer los comandos solo donde faltan: $($p.comandosApps -join ',')"
         Exigir (-not $p.instalarGit -and -not $p.instalarPython -and -not $p.fijarQuotepath) "No debía proponer lo que ya está"
         $texto = @(Obtener-Pendientes -Equipo $equipo -Seleccion $p -Apps $apps)
-        Exigir ($texto.Count -eq 1 -and $texto[0] -match "ChatGPT Codex y OpenCode, que comparten carpeta") "Codex y OpenCode deben ir en una sola línea: $($texto -join ' | ')"
+        Exigir ($texto.Count -eq 2 -and $texto[0] -match "ChatGPT Codex" -and $texto[1] -match "OpenCode") "Debe haber una instalación por aplicación: $($texto -join ' | ')"
         $reinstalar = Nueva-Seleccion -ComandosApps @("claude-code")
         Exigir ((@(Obtener-Pendientes -Equipo $equipo -Seleccion $reinstalar -Apps $apps) -join " ") -match "se reinstalan; ya estaban al día") "Marcar una aplicación al día debe decir que se reinstala"
         $atrasada = Nuevas-Apps @((Nueva-App "claude-code" "Claude Code" $true "atrasados" "9 en 3.3.1; el kit está en 3.3.2"))

@@ -8,6 +8,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+### Corregido
+
+- Perfiles de comandos por aplicación, selección de bitácoras vigentes y diagnóstico de actualización sin acceso remoto ([MK-307](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ## [3.26.1] - 2026-11-24
 
 Por qué PARCHE: Corrige los comandos de adopción y las recomendaciones por agente, junto con ajustes editoriales y registros acumulados, sin cambiar obligaciones del núcleo.

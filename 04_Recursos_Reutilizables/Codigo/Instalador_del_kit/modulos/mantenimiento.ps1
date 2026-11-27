@@ -91,6 +91,11 @@ function Obtener-EstadoGitKit {
     Usar-StderrTolerante { & $git -C $Raiz rev-parse --verify --quiet "origin/$($estado.nombrePrincipal)" 2>$null | Out-Null }
     if ($LASTEXITCODE -eq 0) {
         $estado.remoto = $true
+        if ($Buscar -and $estado.acceso -ne "ok") {
+            $estado.atras = $null
+            $estado.adelante = $null
+            return [PSCustomObject]$estado
+        }
         $cuenta = @(Usar-StderrTolerante { & $git -C $Raiz rev-list --left-right --count "HEAD...origin/$($estado.nombrePrincipal)" 2>$null })
         if ($LASTEXITCODE -eq 0 -and $cuenta.Count -gt 0) {
             $partes = ([string]$cuenta[0]) -split "\s+"
@@ -117,6 +122,7 @@ function Obtener-AvisosGitKit {
     elseif (-not $Estado.principal) { $avisos += "El kit está en la rama '$($Estado.rama)', no en la principal ('$($Estado.nombrePrincipal)'). Un proyecto que lo adopte o lo revise ve lo que esa rama tenga, no lo integrado." }
     if (-not $Estado.limpio) { $avisos += "El kit tiene $($Estado.cambios) cambio(s) sin confirmar." }
     if ($Estado.acceso -eq "sin-acceso") { $avisos += "Sin acceso al repositorio del kit en GitHub: esta copia no recibirá actualizaciones, y es un requisito del kit. Inicie sesión con «Conectar con GitHub» (en Mantenimiento, o al instalar) y pida al responsable la invitación como colaborador." }
+    if ($Estado.acceso -eq "sin-red") { $avisos += "No se pudo consultar GitHub; no se sabe si el kit está al día. Vuelva a intentarlo cuando tenga acceso." }
     if ($Estado.principal -and $Estado.atras -gt 0) { $avisos += "La copia del kit va $($Estado.atras) commit(s) detrás de $(if ($Estado.etiqueta) { "la última versión publicada ($($Estado.etiqueta))" } else { 'el remoto' }): se actualiza desde Mantenimiento." }
     return $avisos
 }

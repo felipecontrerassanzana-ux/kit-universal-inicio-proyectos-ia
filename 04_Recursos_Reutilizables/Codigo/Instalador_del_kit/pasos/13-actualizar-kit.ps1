@@ -21,6 +21,16 @@ if (-not $estado.disponible) { Write-Host "No se puede actualizar el kit: $($est
 Write-Host "Kit en $KitRaiz, rama '$($estado.rama)'."
 if (-not $estado.principal) { Write-Host "NO SE ACTUALIZA: el kit está en la rama '$($estado.rama)', no en la principal ('$($estado.nombrePrincipal)'). Cámbiela a mano si corresponde."; exit 1 }
 if (-not $estado.limpio) { Write-Host "NO SE ACTUALIZA: el kit tiene $($estado.cambios) cambio(s) sin confirmar."; exit 1 }
+if ($estado.acceso -ne "ok") {
+    if ($estado.acceso -eq "sin-acceso") {
+        Write-Host "NO SE ACTUALIZA: GitHub rechazó el acceso al repositorio. Revise «Conectar con GitHub» en Mantenimiento."
+    } elseif ($estado.acceso -eq "sin-remoto") {
+        Write-Host "NO SE ACTUALIZA: la copia del kit no tiene el remoto origin."
+    } else {
+        Write-Host "NO SE ACTUALIZA: no se pudo consultar GitHub ($($estado.detalleAcceso)). No se sabe si el kit está al día."
+    }
+    exit 1
+}
 if (-not $estado.remoto) { Write-Host "NO SE ACTUALIZA: la copia no tiene un remoto con la rama '$($estado.nombrePrincipal)'."; exit 1 }
 if ($estado.adelante -gt 0) { Write-Host "NO SE ACTUALIZA: la copia tiene $($estado.adelante) commit(s) que el remoto no tiene."; exit 1 }
 $destino = if ($estado.etiqueta) { $estado.etiqueta } else { "origin/$($estado.nombrePrincipal)" }

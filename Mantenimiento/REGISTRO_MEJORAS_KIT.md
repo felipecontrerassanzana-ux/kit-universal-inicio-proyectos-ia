@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-307 — Separa perfiles por aplicación y protege bitácoras y actualización · 2026-11-27
 - MK-306 — Publicación del PARCHE 3.26.1 · 2026-11-24
 - MK-305 — Contraste de criterios heredados al adoptar · 2026-11-24
 - MK-304 — Depura los pendientes documentales del mantenimiento · 2026-11-24

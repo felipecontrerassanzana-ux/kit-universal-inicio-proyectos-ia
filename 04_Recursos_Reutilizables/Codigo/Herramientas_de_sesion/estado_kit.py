@@ -30,9 +30,9 @@ VERSION_COMANDO = re.compile(r"<!-- kit-universal:version ([^ >]+) -->")
 
 
 def carpetas_de_comandos(inicio: Path | None = None) -> list[Path]:
-    """Dónde instalan los comandos las tres aplicaciones (Claude Code; Codex y OpenCode comparten una)."""
+    """Carpetas de instalación propias de Claude Code, Codex y OpenCode."""
     base = inicio or Path.home()
-    return [base / ".claude" / "skills", base / ".agents" / "skills"]
+    return [base / ".claude" / "skills", base / ".agents" / "skills", base / ".config" / "opencode" / "skills"]
 
 
 def version_de(texto: str) -> str:
