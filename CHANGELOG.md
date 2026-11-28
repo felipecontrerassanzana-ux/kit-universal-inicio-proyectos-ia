@@ -8,6 +8,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+### Cambiado
+
+- Divide el registro de casos sin resumir sus entradas y completa el bloque 2 ([MK-315](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ### Corregido
 
 - Prerrequisitos de registros y recuperación de la secuencia pendiente de aportes ([MK-314](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).

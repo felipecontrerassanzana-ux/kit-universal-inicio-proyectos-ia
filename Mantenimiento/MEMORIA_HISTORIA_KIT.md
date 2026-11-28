@@ -15,6 +15,7 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-11-28 en adelante](Historia_memoria/2026-11-28_y_siguientes.md)
 
+- 2026-11-28 · Bloque 2 completado y observación humana del gancho · MK-315
 - 2026-11-28 · Recuperación del orden de aportes y antecedentes del roadmap · MK-314
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
