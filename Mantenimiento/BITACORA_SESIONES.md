@@ -147,3 +147,4 @@ Una línea por sesión de trabajo: fecha, hora de cierre y qué se hizo. La dura
 | 2026-11-28 | 07:33 | MK-310: aceptacion de transcripcion registrada y RK-183 cerrado; tanda 4 solicitada, politica de bandejas pendiente de elegir |
 | 2026-11-28 | 07:39 | MK-311 / DK-087: tanda 4 aplicada; modalidad de bandeja por proyecto en nucleo y plantilla breve, base aprobada e inventario SHA-256; validacion local proporcional; MENOR sin publicar |
 | 2026-11-28 | 08:01 | MK-312 / DK-088: bloque 5 completado; recorrido por referencias y gancho tolerante a fechas incompatibles; seis pruebas locales pasan; activacion y observacion personal pendientes |
+| 2026-11-28 | 08:09 | MK-313 / DK-089: publicacion MENOR 3.27.0; gancho Codex configurado con respaldo y ejecucion directa real; aprobacion y observacion del cliente pendientes; comandos reinstalados |

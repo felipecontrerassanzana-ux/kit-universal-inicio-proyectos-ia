@@ -150,6 +150,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-313 — Publicacion MENOR 3.27.0 y configuracion personal del gancho · 2026-11-28 · RK-187
 - MK-312 — Completa el bloque 5 de consumo y cuota sobre MK-308 · 2026-11-28 · RK-187
 - MK-311 — Aplica tanda 4 de bandejas y base aprobada por proyecto · 2026-11-28
 - MK-310 — Registra la aceptación del audio real y cierra RK-183 · 2026-11-28 · RK-183
