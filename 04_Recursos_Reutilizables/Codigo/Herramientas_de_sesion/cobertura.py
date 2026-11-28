@@ -477,9 +477,11 @@ def faltantes(necesario: tuple[int, int], leidos: list[tuple[int, int]]) -> list
 
 def evaluar(raiz: Path, comando: str, registro: Path | None, kit: Path = KIT) -> tuple[list[str], int]:
     """(líneas del informe, código): 0 completa, 1 incompleta, 3 sin registro."""
+    if comando == "iniciar" and (raiz / "00_INICIADOR_PARA_ORQUESTADOR.md").is_file():
+        return [f"proyecto_evaluado: {raiz.resolve()}", "Error: iniciar se evalúa desde el proyecto, nunca desde el kit"], 2
     lista = requisitos(raiz, comando, kit)
     if registro is None or not registro.is_file():
-        return (["COBERTURA: SIN_REGISTRO",
+        return (["COBERTURA: SIN_REGISTRO", f"proyecto_evaluado: {raiz.resolve()}",
                  "nota: no hay registro identificado de esta sesión compatible con la comprobación; declara a mano qué leíste entero, qué en parte y qué no. No se seleccionan registros antiguos por carpeta o fecha.",
                  "Lo que hay que leer:"] + [f"- {describir(r)}" for r in lista]), 3
     leido = lecturas(desde_el_comando(eventos_de(registro), comando), lista)
@@ -522,7 +524,7 @@ def evaluar(raiz: Path, comando: str, registro: Path | None, kit: Path = KIT) ->
             detalle += "; hubo una lectura con `sed` sin rango de líneas, que no se puede contar"
         (faltas if r.obligatorio else consultas).append(f"{etiqueta}: {detalle}")
     completa = not faltas
-    salida = [f"COBERTURA: {'COMPLETA' if completa else 'INCOMPLETA'} ({comando})", f"registro: {registro}"]
+    salida = [f"COBERTURA: {'COMPLETA' if completa else 'INCOMPLETA'} ({comando})", f"proyecto_evaluado: {raiz.resolve()}", f"registro: {registro}"]
     salida += ([f"ok: {h}" for h in hechos] + [f"falta: {f}" for f in faltas] + [f"consulta sin leer: {c}" for c in consultas]
                + [f"aviso: {a}" for a in avisos])
     if not completa:

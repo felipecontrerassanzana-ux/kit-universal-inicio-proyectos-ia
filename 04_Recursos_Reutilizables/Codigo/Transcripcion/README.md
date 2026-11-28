@@ -65,7 +65,7 @@ Con `small` en la CPU, un audio de 17 segundos tardó unos 8 segundos, con el mo
 
 Los modelos se bajan de Hugging Face y la velocidad varía mucho: el mismo día, `tiny` (unos 75 MB) tardó 59 y 210 segundos en dos descargas, y la de `small` llegó a unos 17 KB por segundo, con cortes, y se abandonó; a esa velocidad habría tardado horas. Esa prueba se hizo copiando la carpeta del modelo desde otra ubicación del equipo a `modelos/`, y funcionó sin red. No se probó si una descarga interrumpida se reanuda sola al repetir la orden.
 
-Ensayo con grabación real en español: Opus de 76,08 s, modelo `small` en CPU, 9 segmentos y ninguno marcado de baja confianza. Tardó 127,75 s con descarga/carga inicial y 30,27 s en una segunda ejecución sin red. El original conservó su SHA-256. Esto comprueba ejecución y tiempo; falta contrastar la fidelidad con el audio, por lo que no acredita calidad en español.
+Ensayo con grabación real en español: Opus de 76,08 s, modelo `small` en CPU, 9 segmentos y ninguno marcado de baja confianza. Tardó 127,75 s con descarga/carga inicial y 30,27 s en una segunda ejecución sin red. El original conservó su SHA-256. Esto comprueba ejecución y tiempo; la persona confirmó la fidelidad de ese audio. Es un solo caso aceptado y no una medida general de calidad en español.
 
 Falta probar audios largos, ruido y varios hablantes, una tarjeta de NVIDIA, macOS y Linux y modelos distintos de `tiny` y `small`. La revisión editorial es de IA; falta lectura por una persona ajena al desarrollo.
 

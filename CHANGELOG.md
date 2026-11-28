@@ -10,7 +10,12 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Agregado
 
+- Política de bandejas por proyecto y generación de base desde un plan aprobado ([MK-311](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Transcripción local opcional preparada y validada técnicamente; aceptación e integración pendientes ([MK-309](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Cambiado
+
+- Aceptación del ensayo real de transcripción registrada y pendiente de RK-183 cerrado ([MK-310](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ### Corregido
 

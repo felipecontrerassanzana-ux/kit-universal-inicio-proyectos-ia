@@ -150,6 +150,8 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-111](Registro_mejoras/MK-111_y_siguientes.md)
 
+- MK-311 — Aplica tanda 4 de bandejas y base aprobada por proyecto · 2026-11-28
+- MK-310 — Registra la aceptación del audio real y cierra RK-183 · 2026-11-28 · RK-183
 - MK-309 — Prepara la tanda 3 de transcripción local con audio real · 2026-11-27 · RK-183
 - MK-308 — Completa la tanda 2 de identidad, consumo preventivo y herramientas locales · 2026-11-27 · RK-191
 - MK-307 — Separa perfiles por aplicación y protege bitácoras y actualización · 2026-11-27

@@ -4,6 +4,10 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-60 | Aplicada en MK-311: plantilla breve distingue software y documental; generador selecciona encabezado o ningún CHANGELOG sin inventar entregas. |
+| RK-77 | Aplicada en MK-311: base desde plan aprobado con simulación, creación exclusiva y selección explícita de ausentes al adoptar. Archivos existentes requieren conciliación humana; sin fusión automática. Observación real en RK-191. |
+| RK-182 | Aplicada en MK-311/DK-087: modalidades acordadas por proyecto, integridad y preservación, agregado por rutas revisadas y guarda de carpeta. No modifica Babu ni su historial. Observación real conservada en RK-191. |
+| RK-183 | Aplicada en MK-309, integrada y comandos reinstalados; audio real aceptado por Felipe en DK-086, registrado en MK-310. Alcance limitado a C-76; observación del skill en otros clientes no acreditada. |
 | RK-73 | Descartada por Felipe, DK-078/MK-304 (2026-11-24): no hay un problema observado que justifique construir un servidor MCP del kit. |
 | RK-71 | Descartada por Felipe, DK-078/MK-304 (2026-11-24): no hay una necesidad concreta para una comparativa comercial en el README. |
 | RK-138 | Cerrada la medición n=1 por DK-078/MK-304 (2026-11-24): 950k frente a 294k de entrada, 3,2 veces más con tres agentes, en lecturas de documentos distintos. No generalizar a tareas encadenadas ni acreditar causalidad o ahorro para todo trabajo. |

@@ -198,3 +198,5 @@ El 2026-11-03 se ejecutó, sobre una copia temporal de un proyecto real con Git,
 ### Retoma con red prohibida
 
 `sesion.py retomar --sin-red` omite la consulta remota de actualizaciones del kit, conserva la lectura local y los comandos instalados y declara GitHub sin comprobar. No sustituye el aislamiento de red del equipo ni autoriza otras conexiones.
+
+La [base del proyecto y recepción de aportes](BASE_PROYECTO.md) se genera desde un plan aprobado con `base_proyecto.py`; simula primero y conserva archivos existentes. Su inventario calcula SHA-256 y contrasta un respaldo local sin tocar los originales.

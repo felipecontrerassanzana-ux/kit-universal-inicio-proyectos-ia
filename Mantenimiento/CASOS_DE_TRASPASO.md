@@ -91,6 +91,8 @@ Proyectos recibidos hasta ahora: tres de trece. Todos los casos ocurrieron en se
 
 2026-11-27. Felipe autorizó la tanda 3, indicó un Opus externo y aprobó instalar el motor y descargar small (DK-084). faster-whisper 1.2.1 y av 18.1.1 quedaron en el entorno dedicado. El ensayo se ejecutó fuera del repositorio: audio de 76,08 s, 9 segmentos, ninguno marcado de baja confianza; código 0. Primera ejecución de 127,75 s (90,3 s de descarga/carga); segunda de 30,27 s con HF_HUB_OFFLINE=1, también con código 0. La huella del original se conservó. Audio, texto, JSON y logs permanecen fuera de Git; no se copia contenido ni nombres propios. La ausencia de marcas no acredita exactitud: falta revisión humana de fidelidad. No se observó el skill en otra conversación ni se acredita aceptación del comando. Registro técnico: MK-309.
 
+Actualización registrada el 2026-11-28, DK-086: Felipe confirma «esta bien la transcripcion». Aceptada la fidelidad del audio de este ensayo; no se extiende a otras grabaciones ni acredita observación del skill. Integración y reinstalación de doce comandos realizadas y comprobadas en el cierre anterior; no se repiten.
+
 ## C-75 · Web Tecno · criterio heredado conservado sin contraste en la adopción
 
 El mantenimiento leyó el chat identificado por su carpeta y metadatos: Codex en VS Code, hilo `01a20fc7-ba63-7d82-9973-f7c8fd2bf8bb`, registro local del 2026-11-24. Tramo de propuesta, aceptación y adopción: 23:00–23:10 UTC; consulta y rectificación: 23:11–23:13 UTC. Se contrastó con la memoria y la entrada de adopción WEB-D-050 de su historia, y con la orden original del 2026-11-11 conservada en Claude, hilo `ff502e64-d135-4c60-a3fa-8d15e7175083`.
