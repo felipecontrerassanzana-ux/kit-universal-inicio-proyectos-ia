@@ -144,3 +144,5 @@ Una línea por sesión de trabajo: fecha, hora de cierre y qué se hizo. La dura
 | 2026-11-27 | 14:52 | MK-307 / DK-081: separa perfiles Codex/OpenCode, protege bitácoras vigentes y corrige actualización sin acceso remoto; validación local proporcional y PARCHE sin publicar. |
 | 2026-11-27 | 21:17 | MK-308 / DK-082: tanda 2 aplicada con validación local proporcional; ganchos preparados sin activar, comandos reinstalados y PARCHE sin publicar. |
 | 2026-11-27 | 21:31 | Tanda 3 de transcripcion preparada y validada localmente; audio real procesado fuera del repositorio; fidelidad e integracion pendientes de Felipe |
+| 2026-11-28 | 07:33 | MK-310: aceptacion de transcripcion registrada y RK-183 cerrado; tanda 4 solicitada, politica de bandejas pendiente de elegir |
+| 2026-11-28 | 07:39 | MK-311 / DK-087: tanda 4 aplicada; modalidad de bandeja por proyecto en nucleo y plantilla breve, base aprobada e inventario SHA-256; validacion local proporcional; MENOR sin publicar |

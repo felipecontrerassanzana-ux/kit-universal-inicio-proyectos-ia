@@ -344,3 +344,7 @@ Para profundizar:
 - la [pausa](01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md);
 - la [seguridad](.github/SECURITY.md);
 - para copiar un proyecto a otra carpeta, la [guía de traspasos](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/GUIA_USUARIO_TRASPASOS.md).
+
+## Bandeja de aportes al iniciar o adoptar
+
+Antes de agregar originales a Git, elige cómo respaldarlos: en Git después de revisarlos, o fuera de Git con un respaldo declarado y comprobado. El índice de recepción permanece versionado en ambos casos. La IA conserva los originales y registra su huella SHA-256 para comprobar integridad. La [guía de base y aportes](04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/BASE_PROYECTO.md) explica la simulación y la creación de archivos ausentes; tus archivos existentes requieren una propuesta de conciliación.

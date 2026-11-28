@@ -2,6 +2,24 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-311 — Aplica tanda 4 de bandejas y base aprobada por proyecto · 2026-11-28
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| C-67 agregó originales sin clasificar y C-43/C-67 repitieron escrituras manuales de la base | DK-087, modalidades acordadas por proyecto, núcleo 05 y plantilla breve; DK-067/069/070 | Sin política de respaldo e integridad ni creación determinista y sin identificación de carpeta en cobertura | Política nuclear de bandeja, inventario y contraste SHA-256, base aprobada con simulación y selección de ausentes; cobertura identifica proyecto y bloquea iniciar desde kit | Componente 05, plantilla 11, iniciador, skills iniciar/adoptar, base_proyecto.py y pruebas, cobertura.py, BASE_PROYECTO.md, README, manual y registros responsables |
+
+DK-087: Felipe elige modalidad por proyecto y alcance nuclear. MENOR acumulada sin publicar; no modifica proyectos usuarios ni reescribe historial. Código reimplementado desde las secciones 3.1/3.2 del bloque 4 de los aportes, sin importar código externo. La base crea solo destinos ausentes: adopción selecciona destinos con solo y concilia los existentes fuera del generador; no es un mezclador automático. El plan exige memoria y fuentes aprobadas, modalidad y respaldo externo declarado; declarar no acredita existencia ni integridad. Inventario de solo lectura emite fecha, ruta, bytes, SHA-256, modalidad y revisión para incorporar al registro existente; compara copias locales. Prueba con Git real y rutas con espacios: README/registro conservados, originales excluidos y -text efectivo con core.autocrlf. Validación local: 8 casos nuevos (6 iniciales y 2 adicionales), 25 pruebas de cobertura, 36 de generación de comandos y 4 guardias del mapa. Ruff y comprobador global con análisis: 0 problemas. No cambió código PowerShell; no se repiten suites Windows ajenas al riesgo. Observación real de iniciar/adoptar con esta política sigue pendiente en RK-191. Revisión editorial IA del contenido afectado, sin lector externo. Fuentes oficiales Git consultadas el 2026-11-28: https://git-scm.com/docs/gitignore y https://git-scm.com/docs/gitattributes. No autoriza expansión transversal, publicación o etiquetas.
+
+Ampliación 2026-11-28: noveno caso del generador cubre plan JSON inválido y memoria superpuesta con reglas o README de bandeja; pasa sin crear archivos. Se mantiene la evidencia previa; ruff final sin problemas.
+
+## MK-310 — Registra la aceptación del audio real y cierra RK-183 · 2026-11-28 · RK-183
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La aceptación comunicada por Felipe no se había persistido | DK-086 y control de estados del componente 04; no generalizar aceptación | Memoria, caso y guía aún presentaban fidelidad pendiente | Aceptación del audio concreto registrada, límites preservados y RK-183 cerrado | Decisiones, caso C-76, memoria e historia, roadmap y cerradas, guía de transcripción, README y registros de unidad |
+
+Felipe confirmó «esta bien la transcripcion» y ordenó registrar esa aceptación. La tanda 3 fue integrada y se reinstalaron los doce comandos en Claude Code/Codex; Git acredita la integración y la salida del instalador del cierre anterior acredita la reinstalación. Se conserva toda la evidencia técnica previa sin repetir ensayos. La confirmación solo acepta la fidelidad del audio de C-76, no una calidad universal ni observación del skill en otros clientes. Revisión de contenido y enlaces; sin cambio ejecutable. Publicación sigue reservada. La orden de continuar con tanda 4 se atiende por separado, con sus decisiones de política pendientes.
+
 ## MK-309 — Prepara la tanda 3 de transcripción local con audio real · 2026-11-27 · RK-183
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

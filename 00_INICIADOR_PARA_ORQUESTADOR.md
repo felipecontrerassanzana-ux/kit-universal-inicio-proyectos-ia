@@ -74,6 +74,8 @@ Distingue hechos comprobados, declaraciones del responsable, inferencias, antece
 - Después del diagnóstico, aplica las autorizaciones recibidas dentro de su alcance y registra memoria, decisiones, preguntas y roadmap.
 - La metodología conserva el historial sustantivo y sus fundamentos, mantiene un corte vigente claro y permite pausar y retomar sin depender del chat. No traslades decisiones, contenidos ni permisos de otros proyectos.
 - No incorpores secretos ni datos sensibles fuera del alcance autorizado. Puedes documentar información real legítima, con su finalidad y sus fuentes; en demostraciones usa datos sintéticos o anonimizados.
+Bandeja y base por código: acordar con la persona la modalidad de la bandeja (originales revisados en Git, o índice versionado y originales excluidos con respaldo externo declarado), conforme al componente 05. Preparar el plan aprobado para `Codigo/Herramientas_de_sesion/base_proyecto.py` del kit y seguir su guía en `Codigo/Herramientas_de_sesion/BASE_PROYECTO.md`: simular `crear PLAN.json --proyecto RUTA` y aplicar con `--aplicar` solo tras aprobar los destinos y contenidos. No reemplaza el diagnóstico ni decide la memoria. En adopción, seleccionar explícitamente solo destinos ausentes; los archivos existentes se concilian en la propuesta y nunca se sobrescriben con el generador. El inventario `aportes` calcula bytes y SHA-256 sin tocar originales y contrasta el respaldo externo; incorporar sus datos al registro de recepción sin perder entradas anteriores.
+
 ```
 
 ## Uso posterior
