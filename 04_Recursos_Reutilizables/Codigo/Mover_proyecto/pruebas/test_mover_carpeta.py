@@ -320,3 +320,33 @@ class PruebasRechazos(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class EquipoTandaDos(unittest.TestCase):
+    def test_carpeta_y_ganchos_con_respaldo(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            base = home / ".kit-universal"
+            base.mkdir()
+            (base / "carpeta_proyectos.txt").write_text("C:/antes\n", encoding="utf-8")
+            mc.actualizar_kit_universal(home, "C:/antes", "C:/despues", True)
+            self.assertIn("despues", (base / "carpeta_proyectos.txt").read_text())
+            ruta = home / ".codex/hooks.json"
+            ruta.parent.mkdir()
+            original = json.dumps({"command": "python C:/antes/kit/aviso.py"}).encode()
+            ruta.write_bytes(original)
+            mc.reescribir_equipo_de_claude(home, "C:/antes", "C:/despues", True, home / "equipo/claude")
+            self.assertIn("despues", json.loads(ruta.read_text())["command"])
+            self.assertEqual((home / "equipo/codex/hooks.json").read_bytes(), original)
+
+    def test_reinstala_solo_aplicacion_preexistente(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            skill = home / ".agents/skills/kit-retomar/SKILL.md"
+            skill.parent.mkdir(parents=True)
+            skill.write_text("<!-- kit-universal:adaptador-claude-code -->")
+            with mock.patch.object(Path, "is_file", return_value=True), mock.patch.object(mc.subprocess, "run") as run:
+                run.return_value.returncode = 0
+                mc.reinstalar_comandos(str(home), home)
+                self.assertEqual(run.call_count, 1)
+                self.assertIn("codex", run.call_args.args[0])

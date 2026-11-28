@@ -52,6 +52,12 @@ Ninguna de las tres comprende el contenido: la IA lee el resultado y decide.
 
 Las tres buscan la memoria persistente primero en la que nombra la línea de estado de `AGENTS.md` («Detalle en `ruta`»), después en `MEMORIA_PERSISTENTE.md` y, si no hay, en otro `MEMORIA_PERSISTENTE…md` que no sea una plantilla. Antes solo buscaban el nombre exacto, y en un proyecto con otro nombre decían que no había memoria.
 
+## Consumo preventivo al abrir y cerrar
+
+`retomar` y `preparar-cierre` aceptan `--aplicacion` y `--sesion` con las mismas garantías de identidad que cobertura y cierre. Retomar conserva la primera referencia del hilo y el último retomar por separado en `~/.kit-universal/sesiones-base/`, sin conversaciones; fuera del proyecto. La escritura es exclusiva y atómica: si la base está ocupada o dañada, avisa y no la reemplaza. Se conserva al cerrar para que reabrir el mismo hilo no cambie su apertura.
+
+Solo aparecen avisos de apertura desde 100k tokens observados o cuota vigente desde 80 %. Preparar el cierre informa `MARGEN_CIERRE`: atención desde 150k o 80 %, crítico desde 250k o 90 %. Consulta porcentajes vigentes, aunque sus avisos ya estén reservados, e identifica cada ventana por límite, duración y reinicio. Las comparaciones son de cuota de cuenta compartida, sin atribuir gasto a una tarea. Claude no registra cuota: se consulta `/usage` si hace falta. No garantiza que alcance para terminar ni evita un corte. Sin datos identificados informa `SIN_DATOS` y se conserva el procedimiento normal.
+
 ## `preparar-cierre` y `cierre --consumo`: el cierre en dos llamadas (RK-120)
 
 Un cierre gastaba respuestas en pasos que no piden juicio. Dos órdenes los agrupan; el commit, la redacción del estado y los controles de pendientes (`CIERRE_INTERRUMPIDO`, `CIERRE_PENDIENTE`, el aviso de lo que sale del estado) siguen siendo de la IA y de la persona.
@@ -62,7 +68,7 @@ python sesion.py cierre --consumo [--proyecto RUTA] [--sin-cambios]
 ```
 
 - **`preparar-cierre`** pone la marca de cierre en curso (lo mismo que `cierre --iniciar`; con `--sin-cambios` no la pone) y muestra `git status -sb` y `git diff --stat`. Es lo primero que hace `/kit-cierre`. Solo escribe la marca, fuera del proyecto.
-- **`cierre --consumo`** verifica como siempre y, si el resultado es `CIERRE: COMPLETO`, agrega las líneas de `consumo_por_proyecto.py --actual` (contexto de la sesión, entrada procesada, total del proyecto). Si no se pueden medir, dice `CONSUMO: SIN_DATOS` y no hace fallar el cierre; si el cierre queda incompleto, no mide.
+- **`cierre --consumo`** verifica como siempre y, si el resultado es `CIERRE: COMPLETO`, agrega las líneas de `consumo_por_proyecto.py --actual` (contexto y entrada procesada de la sesión identificada). Si no se pueden medir, dice `CONSUMO: SIN_DATOS` y no hace fallar el cierre; si el cierre queda incompleto, no mide.
 
 Sin medir todavía cuánto ahorra: la cifra de la propuesta (de 4 a 2 respuestas por cierre) sale de una mediana de 25 cierres, no de uno con estas órdenes. El caso donde se midió está en el [roadmap](../../../Mantenimiento/ROADMAP_KIT.md) (RK-120).
 

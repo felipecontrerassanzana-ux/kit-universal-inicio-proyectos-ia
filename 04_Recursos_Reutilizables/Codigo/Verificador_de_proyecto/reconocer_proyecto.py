@@ -226,7 +226,7 @@ def seccion_documentos(raiz: Path, todos: list[Path]) -> list[str]:
 
 
 def seccion_hallazgos(raiz: Path, todos: list[Path]) -> list[str]:
-    todos_los_hallazgos = vp.verificar(raiz)
+    todos_los_hallazgos = vp.verificar(raiz, todos=todos)
     errores = sum(h.nivel == "ERROR" for h in todos_los_hallazgos)
     # los enlaces rotos de las carpetas históricas son cortes congelados: se resumen en una línea
     congelados = [h for h in todos_los_hallazgos if h.categoria == "enlaces" and h.nivel == "AVISO"]

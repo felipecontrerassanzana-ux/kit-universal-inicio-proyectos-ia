@@ -102,3 +102,30 @@ class Continuidad(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MargenPreventivo(unittest.TestCase):
+    def test_base_inmutable_y_danada_no_se_pisa(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = Path(tmp)
+            foto = {"sesion": "hilo", "aplicacion": "codex", "fecha": "primera", "ventanas": {},
+                    "entrada_acumulada": 100, "ultimo_contexto_observado": 100}
+            with patch.object(sesion, "BASE_SESIONES", raiz / "bases"), patch.object(sesion, "instantanea_consumo", return_value=foto):
+                sesion.registrar_base_en_retomar(raiz, "codex")
+                ruta = sesion.ruta_base(raiz, foto)
+                foto["fecha"] = "segunda"
+                sesion.registrar_base_en_retomar(raiz, "codex")
+                d = json.loads(ruta.read_text(encoding="utf-8"))
+                self.assertEqual(d["apertura_hilo"]["fecha"], "primera")
+                self.assertEqual(d["ultimo_retomar"]["fecha"], "segunda")
+                ruta.write_bytes(b"{roto}")
+                self.assertIn("SIN_GUARDAR", " ".join(sesion.registrar_base_en_retomar(raiz, "codex")))
+                self.assertEqual(ruta.read_bytes(), b"{roto}")
+
+    def test_cuota_directa_sin_avisos_y_ventanas_independientes(self):
+        foto = {"sesion": "hilo", "aplicacion": "codex", "ultimo_contexto_observado": 120000,
+                "ventanas": {"secondary": {"used_percent": 94, "resets_at": 9999999999, "window_minutes": 10080}}}
+        with tempfile.TemporaryDirectory() as tmp, patch.object(sesion, "instantanea_consumo", return_value=foto):
+            lineas = sesion.diagnosticar_margen_cierre(Path(tmp), "codex")
+            self.assertEqual(lineas[0], "MARGEN_CIERRE: CRITICO")
+            self.assertIn("secondary 94%", " ".join(lineas))

@@ -62,6 +62,10 @@ inexistente o un archivo que no termina en una tabla de bitácora.
 from __future__ import annotations
 
 import argparse
+import json
+import hashlib
+import importlib.util
+import tempfile
 import os
 import re
 import subprocess
@@ -205,6 +209,7 @@ def registro_actual(raiz: Path, aplicacion: str, registro: Path | None) -> Path 
 
 def consumo_de_la_sesion(raiz: Path, aplicacion: str = "desconocida", registro: Path | None = None) -> list[str]:
     """Consumo del registro actual explícito y compatible; sin identificación no se mide."""
+    raiz, _ = estado_proyecto.raiz_del_proyecto(raiz)
     if aplicacion == "codex":
         medidor = CONSUMO.parent.parent / "Codex" / "consumo_sesion.py"
         orden = [sys.executable, "-I", str(medidor), "--proyecto", str(raiz),
@@ -230,6 +235,134 @@ def consumo_de_la_sesion(raiz: Path, aplicacion: str = "desconocida", registro: 
     if salida.returncode != 0 or not texto:
         return ["CONSUMO: SIN_DATOS", "nota: la medición falló o no devolvió nada"]
     return texto.splitlines()
+
+
+BASE_SESIONES = Path.home() / ".kit-universal" / "sesiones-base"
+
+
+def cargar_medidor(ruta):
+    nombre = "_kit_" + ruta.stem
+    if nombre not in sys.modules:
+        spec = importlib.util.spec_from_file_location(nombre, ruta)
+        modulo = importlib.util.module_from_spec(spec)
+        sys.modules[nombre] = modulo
+        try:
+            spec.loader.exec_module(modulo)
+        except Exception:
+            sys.modules.pop(nombre, None)
+            raise
+    return sys.modules[nombre]
+
+
+def instantanea_consumo(raiz, aplicacion, registro=None):
+    """Fotografía identificada; no reserva avisos ni atribuye cuota a la tarea."""
+    raiz, _ = estado_proyecto.raiz_del_proyecto(raiz)
+    try:
+        if aplicacion == "codex":
+            cs = cargar_medidor(CONSUMO.parent.parent / "Codex" / "consumo_sesion.py")
+            identidad = os.environ.get("CODEX_THREAD_ID") or os.environ.get("CODEX_SESSION_ID")
+            datos = cs.leer(registro or cs.localizar(identidad, Path.home() / ".codex/sessions"), identidad, raiz)
+            ultimo = datos.get("ultimo_pedido") or {}
+            ctx = ultimo.get("input_tokens")
+            if type(ctx) is not int or ctx < 0:
+                return None
+            ventanas = {}
+            cuota = datos.get("cuota_observada") or {}
+            if datos.get("cuota_vigente"):
+                for nombre in ("primary", "secondary"):
+                    v = cuota.get(nombre)
+                    if not isinstance(v, dict):
+                        continue
+                    pct, rst, minutos = (v.get(k) for k in ("used_percent", "resets_at", "window_minutes"))
+                    if (type(pct) in (int, float) and 0 <= pct <= 100
+                            and type(rst) in (int, float) and rst > datetime.now().timestamp()
+                            and type(minutos) in (int, float) and minutos > 0):
+                        ventanas[nombre] = dict(v, limit_id=cuota.get("limit_id"))
+            return {"sesion": identidad, "aplicacion": aplicacion, "fecha": datos["fecha"],
+                    "entrada_acumulada": datos["total_hilo"]["input_tokens"],
+                    "ultimo_contexto_observado": ctx, "ventanas": ventanas}
+        ruta = registro_actual(raiz, aplicacion, registro)
+        if ruta is not None:
+            datos = cargar_medidor(CONSUMO).leer_sesion(ruta)
+            return {"sesion": str(ruta), "aplicacion": aplicacion, "fecha": datetime.now().isoformat(),
+                    "entrada_acumulada": datos.entrada,
+                    "ultimo_contexto_observado": datos.tramos[-1].contexto_final if datos.tramos else 0,
+                    "ventanas": {}}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return None
+    return None
+
+
+def ruta_base(raiz, foto):
+    raiz, _ = estado_proyecto.raiz_del_proyecto(raiz)
+    clave = json.dumps([foto["aplicacion"], foto["sesion"], cobertura.normal(raiz)])
+    return BASE_SESIONES / (hashlib.sha256(clave.encode()).hexdigest() + ".json")
+
+
+def registrar_base_en_retomar(raiz, aplicacion, registro=None):
+    """Referencia inicial inmutable por hilo y proyecto, con escritura exclusiva y atómica."""
+    foto = instantanea_consumo(raiz, aplicacion, registro)
+    if foto is None:
+        return []
+    ruta = ruta_base(raiz, foto)
+    bloqueo = ruta.with_suffix(".lock")
+    adquirido = False
+    lineas = []
+    try:
+        ruta.parent.mkdir(parents=True, exist_ok=True)
+        with bloqueo.open("x"):
+            adquirido = True
+        datos = json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else {}
+        if not isinstance(datos, dict):
+            raise ValueError("base incompatible")
+        datos.setdefault("apertura_hilo", foto)
+        datos["ultimo_retomar"] = foto
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=ruta.parent, delete=False) as f:
+            temporal = Path(f.name)
+            json.dump(datos, f, ensure_ascii=False)
+        try:
+            os.replace(temporal, ruta)
+        finally:
+            temporal.unlink(missing_ok=True)
+    except (OSError, ValueError):
+        lineas.append("BASE_SESION: SIN_GUARDAR (ocupada, ilegible o sin permiso; no se reemplazó)")
+    finally:
+        if adquirido:
+            bloqueo.unlink(missing_ok=True)
+    if foto["ultimo_contexto_observado"] >= 100000:
+        lineas.append(f"AVISO_APERTURA_CONTEXTO: {foto['ultimo_contexto_observado']} tokens observados (orientativo)")
+    for nombre, v in foto["ventanas"].items():
+        if v["used_percent"] >= 80:
+            reinicio = datetime.fromtimestamp(v["resets_at"]).astimezone().isoformat(timespec="minutes")
+            lineas.append(f"AVISO_APERTURA_CUOTA: cuenta compartida {nombre} {v['used_percent']:g}%; reinicia {reinicio}")
+    return lineas
+
+
+def diagnosticar_margen_cierre(raiz, aplicacion, registro=None):
+    foto = instantanea_consumo(raiz, aplicacion, registro)
+    if foto is None:
+        return ["MARGEN_CIERRE: SIN_DATOS"]
+    ctx = foto["ultimo_contexto_observado"]
+    pct = max((v["used_percent"] for v in foto["ventanas"].values()), default=0)
+    nivel = "CRITICO" if pct >= 90 or (pct >= 85 and ctx >= 150000) or ctx >= 250000 else "ATENCION" if pct >= 80 or ctx >= 150000 else "EN_RANGO"
+    lineas = [f"MARGEN_CIERRE: {nivel}", f"ultimo_contexto_observado: {ctx} tokens (orientativo)"]
+    try:
+        base = json.loads(ruta_base(raiz, foto).read_text(encoding="utf-8"))
+        referencia = base["ultimo_retomar"]["ventanas"]
+    except (OSError, ValueError, KeyError, TypeError):
+        referencia = {}
+    for nombre, v in foto["ventanas"].items():
+        anterior = referencia.get(nombre) if isinstance(referencia, dict) else None
+        nota = ""
+        if isinstance(anterior, dict) and all(anterior.get(k) == v.get(k) for k in ("limit_id", "window_minutes")):
+            nota = (f"; cuenta al retomar {anterior['used_percent']:g}%" if anterior.get("resets_at") == v["resets_at"]
+                    else "; ciclo de ventana reiniciado durante la sesión")
+        reinicio = datetime.fromtimestamp(v["resets_at"]).astimezone().isoformat(timespec="minutes")
+        minutos = max(0, int((v["resets_at"] - datetime.now().timestamp()) / 60))
+        lineas.append(f"cuota_cuenta_compartida: {nombre} {v['used_percent']:g}%{nota}; reinicia {reinicio}, en {minutos} min")
+    if aplicacion == "claude-code":
+        lineas.append("cuota_cuenta: NO_VISIBLE_EN_REGISTRO; consultar /usage si hace falta")
+    return lineas
 
 
 def main(argumentos: list[str] | None = None) -> int:
@@ -282,10 +415,11 @@ def main(argumentos: list[str] | None = None) -> int:
     c.add_argument("--proyecto", type=Path, default=Path.cwd(), help="carpeta del proyecto")
     c.add_argument("--sesion", type=Path, help="registro de la sesión Claude actual, identificado por el adaptador; nunca se elige el más reciente")
     c.add_argument("--kit", type=Path, default=cobertura.KIT, help="carpeta del kit")
-    for parser in (c, sub.choices["cierre"]):
+    for parser in (c, sub.choices["cierre"], sub.choices["retomar"], sub.choices["preparar-cierre"]):
         parser.add_argument("--aplicacion", choices=("claude-code", "codex", "opencode", "desconocida"),
                             help="aplicación de esta ejecución; no se deduce de los registros ni del modelo")
-    sub.choices["cierre"].add_argument("--sesion", type=Path, help="registro de la sesión Claude actual, identificado por el adaptador")
+    for nombre in ("cierre", "retomar", "preparar-cierre"):
+        sub.choices[nombre].add_argument("--sesion", type=Path)
     medidor = sub.add_parser("consumo", help="consulta consumo de la sesión identificada sin cerrar")
     medidor.add_argument("--proyecto", type=Path, default=Path.cwd())
     medidor.add_argument("--aplicacion", choices=("codex", "claude-code", "opencode", "desconocida"))
@@ -353,8 +487,10 @@ def main(argumentos: list[str] | None = None) -> int:
                 de_los_indices = indices.lineas_para_sesion(estado_proyecto.raiz_del_proyecto(raiz)[0])
                 if de_los_indices:
                     lineas += ["", "## Índices de carpeta", "", *de_los_indices]
+                lineas += registrar_base_en_retomar(raiz, aplicacion_actual(args.aplicacion), args.sesion)
             elif args.orden == "preparar-cierre":
                 lineas = preparar_cierre(raiz, args.marcas, datetime.now(), args.sin_cambios)
+                lineas += diagnosticar_margen_cierre(raiz, aplicacion_actual(args.aplicacion), args.sesion)
             elif args.iniciar:
                 raiz_marca, _ = estado_proyecto.raiz_del_proyecto(raiz)
                 inicio = estado_proyecto.poner_marca(raiz_marca, args.marcas, datetime.now())

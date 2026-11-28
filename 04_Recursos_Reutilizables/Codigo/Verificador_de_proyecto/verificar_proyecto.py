@@ -59,7 +59,7 @@ NOMBRES_DE_REGISTRO = ("HISTORIA", "DECISIONES", "CHANGELOG", "BITACORA", "BITÁ
 
 LINEA_DE_ESTADO = re.compile(r"^Estado:\s*(EN_EJECUCION|PAUSADO|TERMINADO|POR_CONFIRMAR)\b")
 MARCADOR_DE_RUTA = "[RUTA_DEL_KIT]"
-ENLACE = re.compile(r"(?<!\!)\[[^\]]*\]\((<[^>\n]+>|[^)\s]+)(?:\s+\"[^\"]*\")?\)")
+ENLACE = re.compile(r"!?\[[^\]]*\]\((<[^>\n]+>|[^)\s]+)(?:\s+\"[^\"]*\")?\)")
 ENCABEZADO = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 
 SECRETOS = (
@@ -298,8 +298,14 @@ def valor_sospechoso(valor: str) -> bool:
 
 def comprobar_secretos(raiz: Path, todos: list[Path]) -> list[Hallazgo]:
     hallazgos = []
+    if (git_en(raiz, "rev-parse", "--is-inside-work-tree") or b"").strip() == b"true":
+        salida = git_en(raiz, "ls-files", "--cached", "--others", "--exclude-standard", "-z")
+        if salida is not None:
+            permitidos = {p for p in salida.decode("utf-8", "replace").split("\0") if p}
+            todos = [p for p in todos if p.relative_to(raiz).as_posix() in permitidos]
+    codigo = {".py", ".ps1", ".psm1", ".js", ".mjs", ".cjs", ".ts", ".tsx", ".sh", ".php", ".cmd", ".bat"}
     for ruta in todos:
-        if not es_texto(ruta) or ruta.stat().st_size > TOPE_ESCANEO:
+        if not (es_texto(ruta) or ruta.suffix.lower() in codigo) or ruta.stat().st_size > TOPE_ESCANEO:
             continue
         for n, linea in enumerate(leer(ruta).split("\n"), 1):
             tipo = next((nombre for nombre, patron in SECRETOS if patron.search(linea)), None)

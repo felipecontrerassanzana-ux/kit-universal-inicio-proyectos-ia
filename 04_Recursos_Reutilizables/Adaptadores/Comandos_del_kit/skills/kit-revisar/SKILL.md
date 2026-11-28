@@ -6,6 +6,10 @@ argument-hint: "[foco o límite de la revisión]"
 ---
 <!-- kit-universal:adaptador-claude-code -->
 
+Antes de actuar, comprueba con herramienta que la carpeta de trabajo exista en disco. Si ya no existe, detente e indica que hay que abrir la aplicación en la carpeta vigente del proyecto.
+
+En las órdenes `sesion.py retomar`, `cobertura`, `preparar-cierre` y `cierre`, añade los argumentos de aplicación y de registro indicados en el contexto de ejecución. Sin ruta identificada por el gancho actual, omite `--sesion` y declara la lectura manual; nunca busques el último JSONL por fecha.
+
 Nivel de modelo: más capaz. Si el modelo de esta sesión es de otro nivel según `{{RUTA_DEL_KIT}}/04_Recursos_Reutilizables/Adaptadores/Claude_Code/MODELOS.md`, dilo en una línea antes de empezar, pregunta si cambio de modelo o sigo, con el cuadro de opciones de la aplicación si lo tiene (en Claude Code, la herramienta de preguntas, con las dos opciones y sin repetir la pregunta en el chat), y espera la respuesta. No puedes cambiar el modelo de la sesión: `/model` lo ejecuta la persona. Si cambio, indica cómo hacerlo solo para esta sesión: `/model` sin nada más y, en el selector, la tecla `s` sobre el modelo; escribir `/model` seguido del nombre cambia también el predeterminado de las sesiones siguientes. Si ya es de este nivel, no digas nada sobre el modelo.
 
 Encargo: revisión integral del proyecto de la carpeta de trabajo actual, para que quien lo conduce tenga una visión propia y completa, más allá del corte que leyó al recibirlo. No es una retoma ni una corrección.

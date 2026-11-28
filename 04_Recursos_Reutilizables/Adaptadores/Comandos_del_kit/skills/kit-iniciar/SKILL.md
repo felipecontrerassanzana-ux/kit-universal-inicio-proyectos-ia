@@ -6,6 +6,8 @@ argument-hint: "[propósito del proyecto, si ya se conoce]"
 ---
 <!-- kit-universal:adaptador-claude-code -->
 
+En las órdenes `sesion.py retomar`, `cobertura`, `preparar-cierre` y `cierre`, añade los argumentos de aplicación y de registro indicados en el contexto de ejecución. Sin ruta identificada por el gancho actual, omite `--sesion` y declara la lectura manual; nunca busques el último JSONL por fecha.
+
 Nivel de modelo: más capaz. Si el modelo de esta sesión es de otro nivel según `{{RUTA_DEL_KIT}}/04_Recursos_Reutilizables/Adaptadores/Claude_Code/MODELOS.md`, dilo en una línea antes de empezar, pregunta si cambio de modelo o sigo, con el cuadro de opciones de la aplicación si lo tiene (en Claude Code, la herramienta de preguntas, con las dos opciones y sin repetir la pregunta en el chat), y espera la respuesta. No puedes cambiar el modelo de la sesión: `/model` lo ejecuta la persona. Si cambio, indica cómo hacerlo solo para esta sesión: `/model` sin nada más y, en el selector, la tecla `s` sobre el modelo; escribir `/model` seguido del nombre cambia también el predeterminado de las sesiones siguientes. Si ya es de este nivel, no digas nada sobre el modelo.
 
 Encargo: recepción nueva de un proyecto en la carpeta de trabajo actual.

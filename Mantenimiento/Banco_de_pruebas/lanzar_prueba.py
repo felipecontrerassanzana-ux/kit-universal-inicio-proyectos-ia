@@ -102,8 +102,9 @@ def cobertura(comando: str, copia: Path, registro: Path | None) -> tuple[str, bo
         return None
     if registro is None:
         return "COBERTURA: SIN_REGISTRO (no se encontró el registro de la sesión)", False
-    resultado = subprocess.run([sys.executable, "-I", str(SESION_PY), "cobertura", corto, "--proyecto", str(copia), "--sesion", str(registro)],
-                               capture_output=True)
+    resultado = subprocess.run([sys.executable, "-I", str(SESION_PY), "cobertura", corto, "--proyecto", str(copia), "--aplicacion", "claude-code", "--sesion", str(registro)],
+                               capture_output=True, env={k: v for k, v in os.environ.items()
+                                                         if k not in ("CODEX_THREAD_ID", "CODEX_SESSION_ID", "CLAUDECODE")})
     texto = resultado.stdout.decode("utf-8", "replace").strip()
     return texto, texto.startswith("COBERTURA: COMPLETA")
 

@@ -194,7 +194,7 @@ function Leer-RaizDeComando {
     # La raíz del kit que quedó escrita en un comando instalado: aparece antes de MANUAL_USUARIO.md
     # o de MODELOS.md en la línea del nivel de modelo.
     param([string]$Texto)
-    $encontrada = [regex]::Match($Texto, '`([^`\r\n]+?)/(?:MANUAL_USUARIO\.md|04_Recursos_Reutilizables/Adaptadores/Claude_Code/MODELOS\.md)`')
+    $encontrada = [regex]::Match($Texto, '`([^`\r\n]+?)/(?:MANUAL_USUARIO\.md|04_Recursos_Reutilizables/Adaptadores/(?:Claude_Code/MODELOS|NIVELES_DE_MODELO)\.md)`')
     if ($encontrada.Success) { return $encontrada.Groups[1].Value }
     return ""
 }

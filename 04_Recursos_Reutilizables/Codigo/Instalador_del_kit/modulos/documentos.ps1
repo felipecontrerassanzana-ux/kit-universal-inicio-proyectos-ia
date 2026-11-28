@@ -13,8 +13,12 @@ function Obtener-ListaGuias {
         @{ titulo = "Qué es el kit"; ruta = (Join-Path $KitRaiz "README.md") },
         @{ titulo = "Arquitectura del kit"; ruta = (Join-Path $KitRaiz "Documentos\ARQUITECTURA_DEL_KIT.md") },
         @{ titulo = "Comandos del kit"; ruta = (Join-Path $adaptadores "Comandos_del_kit\README.md") },
-        @{ titulo = "Niveles de modelo"; ruta = (Join-Path $adaptadores "Claude_Code\MODELOS.md") },
+        @{ titulo = "Niveles de modelo"; ruta = (Join-Path $adaptadores "NIVELES_DE_MODELO.md") },
         @{ titulo = "Claude Code"; ruta = (Join-Path $adaptadores "Claude_Code\README.md") },
+        @{ titulo = "Ahorro de contexto"; ruta = (Join-Path $adaptadores "AHORRO_DE_CONTEXTO.md") },
+        @{ titulo = "Modelos de Claude Code"; ruta = (Join-Path $adaptadores "Claude_Code\MODELOS.md") },
+        @{ titulo = "ChatGPT Codex"; ruta = (Join-Path $adaptadores "Codex\README.md") },
+        @{ titulo = "Modelos de Codex"; ruta = (Join-Path $adaptadores "Codex\MODELOS.md") },
         @{ titulo = "Perfiles de aplicación"; ruta = (Join-Path $adaptadores "PERFILES_DE_APLICACION.md") },
         @{ titulo = "Cambios del kit"; ruta = (Join-Path $KitRaiz "CHANGELOG.md") },
         @{ titulo = "Instalador, detalle técnico"; ruta = (Join-Path $CarpetaInstalador "README.md") }
