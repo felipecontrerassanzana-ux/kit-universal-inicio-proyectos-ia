@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-312 — Completa el bloque 5 de consumo y cuota sobre MK-308 · 2026-11-28 · RK-187
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El diagnostico guardaba la apertura pero no mostraba su recorrido; una fecha de reinicio fuera de rango podia abortar el gancho | DK-088, DK-015/058, RK-187 y validacion proporcional DK-067/070 | Bloque 5 ya aplicado en MK-308; faltaban recorrido por referencias y tolerancia a OverflowError | Recorrido desde apertura y ultimo retomar, acumulados no comparables explicitos y gancho silencioso ante fechas fuera de rango | sesion.py, test_continuidad.py, aviso_consumo.py, test_aviso_consumo.py, README del kit y de herramientas de sesion; registros responsables |
+
+Felipe denomina tanda 5 al archivo del bloque 5 (DK-088); el indice original lo denomina tanda 2B. Contraste directo con MK-308: apertura dual, margen preventivo, lectura directa de cuota, gancho opcional, raiz normalizada y paso 7 corregido ya estaban aplicados y no se reimplementan. Se conserva la base al cerrar, el rechazo de JSON corrupto interior, las ventanas independientes y la escritura atomica; no se copian borrado de base ni descarte indiscriminado de errores del codigo de referencia. Implementacion propia a partir del aporte, sin importar su codigo. El recorrido informa entrada procesada acumulada desde cada referencia sin sumar acumulados, sin duplicar puntos iguales ni convertir cuota compartida en gasto de tarea; una disminucion del acumulado no produce delta ficticio. Tres regresiones nuevas y tres existentes pasan: cuatro de MargenPreventivo y dos de AvisoConsumo, 1,0 s. Primera ejecucion bloqueada por acceso a temporales; misma seleccion pasa con permiso tecnico. Ruff sin hallazgos; comprobador sin analisis: 0 problemas en 136 documentos. Seleccion parcial sin marca global; no cambian PowerShell ni skills y no se repiten sus suites ni reinstalacion. Revision editorial IA de parrafos afectados; candidatos automaticos mayormente preexistentes/HTML, sin ampliar la correccion editorial. Falta lector externo y observacion del gancho en cliente; activacion personal, comparacion causal y publicacion siguen separadas. No se ejecuta Actions ni se modifican proyectos usuarios. PARCHE acumulado, sin publicar ni etiquetar.
+
 ## MK-311 — Aplica tanda 4 de bandejas y base aprobada por proyecto · 2026-11-28
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

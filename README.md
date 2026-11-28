@@ -91,6 +91,8 @@ Los comandos son la forma práctica de seguir ese ciclo sin tener que recordar c
 
 La [guía de los comandos](04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/README.md) explica qué hace cada uno, y el [manual](MANUAL_USUARIO.md#el-ciclo-de-un-proyecto) cuenta cada momento del ciclo y cómo pedirlo con tus palabras. Claude Code tiene además un [adaptador](04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md) que bloquea la escritura en los proyectos pausados, crea accesos directos y calcula las horas y los tokens que consume cada proyecto. ChatGPT Codex tiene el suyo, con un [gancho opcional](04_Recursos_Reutilizables/Adaptadores/Codex/README.md) que le dice a la IA qué modelo está en uso.
 
+Cuando la sesión está identificada, las [herramientas de sesión](04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/README.md#consumo-preventivo-al-abrir-y-cerrar) avisan de carga alta al retomar y comprueban el margen antes del cierre. También muestran el recorrido desde la apertura y el último retomar. La cuota corresponde a la cuenta compartida y no mide el gasto de una tarea.
+
 ## Cómo se opera
 
 El diagrama de [Cómo funciona](#cómo-funciona) muestra el recorrido completo. Estos dos muestran lo que pasa dentro de él: qué ocurre en una sesión y en qué estados puede estar un proyecto.

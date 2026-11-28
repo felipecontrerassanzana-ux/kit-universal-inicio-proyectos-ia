@@ -19,6 +19,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Corregido
 
+- Completa el recorrido de consumo desde las referencias guardadas y evita que una fecha fuera de rango aborte el gancho opcional ([MK-312](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Completa la tanda 2 de identidad, consumo preventivo y herramientas locales ([MK-308](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Perfiles de comandos por aplicación, selección de bitácoras vigentes y diagnóstico de actualización sin acceso remoto ([MK-307](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
