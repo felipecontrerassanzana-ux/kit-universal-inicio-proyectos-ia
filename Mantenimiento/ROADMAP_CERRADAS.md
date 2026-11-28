@@ -4,6 +4,7 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-64 | Aplicada el 2026-11-28 en MK-315 / DK-091: 78 casos en siete tramos, Resumen y Aprendizajes íntegros, C-72 entero y C-38 reparado con nota. Comparación independiente de prosa, códigos y destinos; comprobador documental sin problemas. |
 | RK-60 | Aplicada en MK-311: plantilla breve distingue software y documental; generador selecciona encabezado o ningún CHANGELOG sin inventar entregas. |
 | RK-77 | Aplicada en MK-311: base desde plan aprobado con simulación, creación exclusiva y selección explícita de ausentes al adoptar. Archivos existentes requieren conciliación humana; sin fusión automática. Observación real en RK-191. |
 | RK-182 | Aplicada en MK-311/DK-087: modalidades acordadas por proyecto, integridad y preservación, agregado por rutas revisadas y guarda de carpeta. No modifica Babu ni su historial. Observación real conservada en RK-191. |

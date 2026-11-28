@@ -2,6 +2,16 @@
 
 Tramo activo del [registro](../REGISTRO_MEJORAS_KIT.md). Entradas recientes primero; los tramos anteriores conservan sus bytes.
 
+## MK-315 — Completa el bloque 2 con división íntegra de casos · 2026-11-28 · RK-64
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| El registro de casos superaba el umbral de división y el bloque 2 seguía pendiente | Regla 8 de ahorro de contexto, DK-090 y autorización específica DK-091 | 78 casos en un documento de unos 249 KB, con encabezado perdido C-38 y orden mixto | Índice con Resumen y Aprendizajes completos, siete tramos recientes primero, C-72 entero y encabezado C-38 reparado con nota fechada | Mantenimiento/CASOS_DE_TRASPASO.md, Casos_de_traspaso y registros responsables |
+
+Felipe autoriza «haz la 2», sobre el alcance concreto presentado, y pide continuar. Aplicadas las funciones partir/agrupar/construir/verificar_lectura y enlaces_entrantes de dividir_registro.py mediante un adaptador temporal para conservar Resumen y Aprendizajes en raíz y separar C-38. Simulación previa: siete tramos, 76 bloques y 78 códigos; C-13 a C-15 permanecen agrupados. C-72 ocupa 48.275 bytes y se conserva entero. Comparación independiente por bloques y códigos, distinta de la verificación del divisor, ejecutada antes y después de escribir: toda la prosa se conserva; se añade únicamente el encabezado perdido de C-38 y su nota de organización. Resumen y Aprendizajes completos. Nueve destinos comparados contra su ubicación original; cero enlaces entrantes con ancla que requirieran ajuste. Comprobador documental: 0 problemas en 138 documentos antes del registro. No cambia código distribuido, configuración ni skills; no se repiten suites ni reinstalaciones. La división por sí sola no cambia versión y queda en Sin publicar junto al PARCHE MK-314. El bloque 2 queda completo; el bloque 3 sigue pendiente, sin nueva aceptación ni publicación. Revisión editorial limitada al índice y continuidad, sin lector externo.
+
+Actualización de evidencia de consumo, 2026-11-28: Felipe confirma que ve los avisos, porcentajes y tiempo restante de cinco horas y semanal. Acredita observación humana del gancho en su cliente; no identifica por sí sola el cliente ni acredita comparación causal de modelos. Se conserva el relato histórico de C-77 y se añade su actualización.
+
 ## MK-314 — Recupera la secuencia de aportes y repara los prerrequisitos de registros · 2026-11-28 · RK-191
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
