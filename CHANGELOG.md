@@ -8,6 +8,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+### Corregido
+
+- Prerrequisitos de registros y recuperación de la secuencia pendiente de aportes ([MK-314](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ## [3.27.0] - 2026-11-28
 
 Por qué MENOR: La politica de bandejas por proyecto cambia una obligacion del nucleo; se publican juntas las mejoras acumuladas MK-307 a MK-312.

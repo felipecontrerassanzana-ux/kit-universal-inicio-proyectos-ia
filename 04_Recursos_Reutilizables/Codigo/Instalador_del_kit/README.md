@@ -1,6 +1,6 @@
 # Instalador del kit para Windows — detalle técnico
 
-Para usarlo, la [guía del instalador](<Guía del instalador.md>). Este documento es para quien lo mantiene. Se construyó por etapas según el [diseño](../../../Mantenimiento/Borradores/BORRADOR_INSTALADOR_KIT.md) y falta la prueba real en un equipo, la etapa 6. Tiene la ventana y los pasos, que el motor del [núcleo recuperable](../Nucleo_Recuperable_Windows/README.md) ejecuta en un proceso aparte. Se abre con doble clic en `Instalador del kit.cmd`, en la raíz del kit. Cada paso se puede correr solo desde Windows PowerShell 5.1 o PowerShell 7. Lo abre la persona: el instalador está hecho para que una sesión de IA no lo ejecute, porque nada se instala sin la casilla de aceptación de la ventana.
+Para usarlo, la [guía del instalador](<Guía del instalador.md>). Este documento es para quien lo mantiene. Se construyó por etapas según el [diseño](../../../Mantenimiento/Borradores/BORRADOR_INSTALADOR_KIT.md) y se observó su uso en dos equipos; la revisión final de la etapa 6 conserva comprobaciones pendientes. Tiene la ventana y los pasos, que el motor del [núcleo recuperable](../Nucleo_Recuperable_Windows/README.md) ejecuta en un proceso aparte. Se abre con doble clic en `Instalador del kit.cmd`, en la raíz del kit. Cada paso se puede correr solo desde Windows PowerShell 5.1 o PowerShell 7. Lo abre la persona: el instalador está hecho para que una sesión de IA no lo ejecute, porque nada se instala sin la casilla de aceptación de la ventana.
 
 La pestaña Guías reúne el manual, qué es el kit, los comandos, los niveles de modelo, la guía de Claude Code, los perfiles de aplicación, los cambios del kit y este README. Los muestra con formato, busca en todos a la vez (sin importar las tildes), sigue los enlaces entre ellos y abre el documento en VS Code.
 
@@ -72,7 +72,7 @@ Cada ejecución crea una carpeta en `%LOCALAPPDATA%\KitUniversal\ejecuciones\<fe
 | `15-mover-carpeta` | La mudanza de una carpeta que agrupa proyectos (también revisa y repara las rutas de una mudanza ya hecha, con `-RevisarRegistro`): copia, verifica archivo por archivo (SHA-256), reescribe las rutas solo en la copia y deja el original intacto, llamando a `mover_carpeta.py` desde una copia en la carpeta temporal. Con `-Solo A|B` lleva solo esos elementos del primer nivel. Sin `-Aplicar` solo comprueba (qué está en uso, que es un aviso al copiar, y si hay espacio) y termina con `LISTO_PARA_MOVER: SI` o `NO` para la ventana; con `-Aplicar` copia y termina con `REGISTRO: <carpeta>`. Con `-BorrarOriginal <registro>` comprueba que el original no cambió desde la copia (`BORRADO_VERIFICADO: SI` o `NO`) y, con `-Aplicar`, lo borra |
 | `14-exportar-diagnostico` | Reúne el estado del equipo y del kit en un archivo de texto, con los secretos ocultos y sin nombre ni correo |
 
-Falta la revisión final con la prueba real (etapa 6). No se instalan desde aquí OpenCode ni PSScriptAnalyzer.
+Falta completar la revisión final (etapa 6), incluido observar el visor en la ventana; los usos reales anteriores no acreditan cada control pendiente. No se instalan desde aquí OpenCode ni PSScriptAnalyzer.
 
 ## Verificar
 
@@ -87,7 +87,7 @@ pwsh -NoProfile -File probar-ventana.ps1
 
 Las suites de mantenimiento, de la mudanza de carpetas, de aplicaciones, de guías y de la lógica de Inicio se corren igual, con `probar-mantenimiento.ps1`, `probar-mover.ps1`, `probar-aplicaciones.ps1`, `probar-guias.ps1` y `probar-seleccion.ps1`. Para un equipo realmente limpio, la guía explica cómo usar Windows Sandbox.
 
-El flujo de GitHub del mantenimiento del kit corre estas suites en los dos intérpretes cuando cambia el código del instalador o algo que el instalador usa (el núcleo recuperable, `instalar.py`, el adaptador de Claude Code y la mudanza), y `probar-guias.ps1` cuando cambia cualquier `.md`, porque convierte todos los documentos del kit. En una corrida de 2026-11-07, en un equipo de escritorio, tardaron, en total, unos 200 s en PowerShell 7 y unos 170 s en Windows PowerShell 5.1; `probar-mantenimiento.ps1` y `probar-mover.ps1` son las más largas.
+Las pruebas se seleccionan y ejecutan localmente con `Mantenimiento/Herramientas/alcance_del_flujo.py`, según el riesgo del cambio. Los cambios de comportamiento de PowerShell se comprueban en Windows PowerShell 5.1 y PowerShell 7. Un cambio de texto no obliga a convertir todas las guías: se prueba el visor cuando el formato o su comportamiento lo requieran. GitHub Actions permanece desactivado; subir e integrar archivos no ejecuta pruebas remotas.
 
 El analizador estático, con la configuración de esta carpeta:
 

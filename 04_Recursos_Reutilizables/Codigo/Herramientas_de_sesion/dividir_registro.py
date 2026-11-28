@@ -42,7 +42,7 @@ EXCLUIDAS = {".git", "node_modules", ".venv", "venv", "__pycache__"}
 MINIMO_KB = 200  # DK-041: por debajo, dividir no ahorra contexto y arriesga perderlo
 ENCABEZADO = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 IDENTIFICADOR = re.compile(r"\b(?:[A-Z]{1,4}-\d{1,4}|\d{4}-\d{2}-\d{2})\b")
-ENLACE = re.compile(r"(?<!\!)(\[[^\]]*\]\()([^)\s]+)((?:\s+\"[^\"]*\")?\))")
+ENLACE = re.compile(r"(?<!\!)(\[[^\]]*\]\()(<[^>\n]+>|[^)\s]+)((?:\s+\"[^\"]*\")?\))")
 
 
 class ErrorDeUso(Exception):
@@ -161,15 +161,21 @@ def ajustar_enlaces_del_texto(texto: str, prefijo: str, anclas: dict[str, tuple[
     """
     def cambiar(m: re.Match[str]) -> str:
         objetivo = m.group(2)
-        if re.match(r"^[a-z][a-z0-9+.-]*:", objetivo, re.IGNORECASE) or objetivo.startswith(("/", "<")):
+        envuelto = objetivo.startswith("<") and objetivo.endswith(">")
+        objetivo = objetivo[1:-1] if envuelto else objetivo
+
+        def enlace(nuevo: str) -> str:
+            return m.group(1) + (f"<{nuevo}>" if envuelto else nuevo) + m.group(3)
+
+        if re.match(r"^[a-z][a-z0-9+.-]*:", objetivo, re.IGNORECASE) or objetivo.startswith("/"):
             return m.group(0)
         if objetivo.startswith("#"):
             destino = anclas.get(unquote(objetivo[1:]).lower())
             if destino is None:
                 return m.group(0)
             tramo, ancla_nueva = destino
-            return m.group(1) + (f"#{ancla_nueva}" if tramo == este_tramo else f"{tramo}#{ancla_nueva}") + m.group(3)
-        return m.group(1) + prefijo + objetivo + m.group(3)
+            return enlace(f"#{ancla_nueva}" if tramo == este_tramo else f"{tramo}#{ancla_nueva}")
+        return enlace(prefijo + objetivo)
 
     en_bloque = False
     salida = []
@@ -255,7 +261,9 @@ def enlaces_entrantes(raiz: Path, original: Path, excluir: set[Path], anclas: di
         for linea in archivo.read_text(encoding="utf-8", errors="replace").split("\n"):
             for m in ENLACE.finditer(linea):
                 objetivo = m.group(2)
-                ruta, _, ancla = objetivo.partition("#")
+                envuelto = objetivo.startswith("<") and objetivo.endswith(">")
+                crudo = objetivo[1:-1] if envuelto else objetivo
+                ruta, _, ancla = crudo.partition("#")
                 if not ancla or re.match(r"^[a-z][a-z0-9+.-]*:", ruta, re.IGNORECASE) or not ruta:
                     continue
                 if (archivo.parent / unquote(ruta)).resolve() != original.resolve():
@@ -264,7 +272,8 @@ def enlaces_entrantes(raiz: Path, original: Path, excluir: set[Path], anclas: di
                 if destino is None:
                     continue
                 nuevo = os.path.relpath(original.parent / carpeta / destino[0], archivo.parent).replace(os.sep, "/")
-                encontrados.append((archivo, objetivo, f"{quote(nuevo)}#{destino[1]}"))
+                nuevo = f"{nuevo}#{destino[1]}" if envuelto else f"{quote(nuevo)}#{destino[1]}"
+                encontrados.append((archivo, objetivo, f"<{nuevo}>" if envuelto else nuevo))
     return encontrados
 
 

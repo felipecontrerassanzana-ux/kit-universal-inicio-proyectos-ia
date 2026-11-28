@@ -289,7 +289,7 @@ function Obtener-Pendientes {
     if ($Seleccion.instalarPython -and -not $Equipo.python) {
         if ($Equipo.pymanager) { $pendientes += "Python, con el gestor oficial ya instalado: pymanager install default." }
         else { $pendientes += "Python Install Manager, con winget (paquete Python.PythonInstallManager), y Python con él." }
-        $pendientes += "Los módulos de Python que el kit necesita (lista en Codigo/modulos_python.json: PyMuPDF para los informes en PDF y Pillow para el logo), con pip en ese Python."
+        $pendientes += "Los módulos de Python que el kit necesita (lista en Codigo/modulos_python.json: PyMuPDF para los informes en PDF y Pillow para las capturas de los informes), con pip en ese Python."
     } elseif ($Seleccion.instalarPython -and @(Obtener-ModulosFaltantes $Equipo).Count -gt 0) {
         $pendientes += "Los módulos de Python que el kit necesita y este Python no tiene ($((@(Obtener-ModulosFaltantes $Equipo)) -join ', ')), con pip: python -m pip install $((@(Obtener-ModulosFaltantes $Equipo)) -join ' ')."
     }

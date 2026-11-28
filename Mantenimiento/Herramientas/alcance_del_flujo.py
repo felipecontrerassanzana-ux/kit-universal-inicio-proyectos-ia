@@ -62,6 +62,7 @@ BANCO = "Mantenimiento/Banco_de_pruebas"
 # código (no sus documentos ni sus pruebas) y se propaga: si cambia algo de lo que ella depende, también corre quien
 # depende de ella. Un prefijo que es un archivo cuenta solo ese archivo.
 DEPENDENCIAS: dict[str, dict[str, str]] = {
+    "Mantenimiento/Herramientas": {SESION + "/tramos_registro.py": "unidad.py y comprobar_kit.py comparten el selector tramos_registro.py"},
     SESION: {
         MUDANZA: "estado_proyecto.py importa restos_de_ruta.py y llama a mover_proyecto.py (auditoría `restos:` de la retoma)",
         "04_Recursos_Reutilizables/Adaptadores/Codex": "sesion.py ejecuta el lector de consumo Codex",

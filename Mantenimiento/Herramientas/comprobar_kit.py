@@ -47,12 +47,15 @@ import unicodedata
 from pathlib import Path
 from urllib.parse import unquote
 
-ENLACE = re.compile(r"(?<!\!)\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion"))
+from tramos_registro import tramo_activo  # noqa: E402
+
+ENLACE = re.compile(r"(?<!\!)\[[^\]]*\]\((<[^>\n]+>|[^)\s]+)(?:\s+\"[^\"]*\")?\)")
 ENCABEZADO = re.compile(r"^#{1,6}\s+(.*?)\s*#*\s*$")
 VERSION_README = re.compile(r"Versión metodológica: (\d+\.\d+\.\d+)")
 VERSION_CHANGELOG = re.compile(r"^## \[(\d+\.\d+\.\d+)\]", re.MULTILINE)
 VERSION_README_PIE = re.compile(r"\*\*Versión (\d+\.\d+\.\d+), del")
-# Cabecera que `unidad.py publicar` actualiza en el manual. «referencia kit X» no se comprueba: un anexo puede declarar a propósito la versión contra la que se revisó
+# Cabecera del manual; las referencias «kit X» de las primeras diez líneas se comprueban aparte.
 VERSION_EN_CABECERAS = re.compile(r"Versión del kit (\d+\.\d+\.\d+)")
 
 COMANDO = re.compile(r"(?<![\w/])[/@](kit-[a-z]+)\b")
@@ -163,6 +166,26 @@ def comprobar_enlaces(raiz: Path) -> list[str]:
                 elif ancla and destino.suffix == ".md":
                     if unquote(ancla).lower() not in anclas_de(destino, cache):
                         problemas.append(f"enlaces: {rel}:{n} apunta a «{objetivo}», sin ese encabezado")
+    return problemas + comprobar_imagenes_html(raiz)
+
+
+def comprobar_imagenes_html(raiz: Path) -> list[str]:
+    """Rutas locales src/srcset de picture, excluyendo ejemplos de código."""
+    problemas = []
+    for archivo in archivos_md(raiz):
+        texto = "\n".join(re.sub(r"`[^`]*`", "", l) for _, l in sin_bloques(archivo.read_text(encoding="utf-8")))
+        for etiqueta in re.finditer(r"<(?:source|img)\b[^>]*>", texto, re.I):
+            for atributo, _, valor in re.findall(r"\b(srcset|src)\s*=\s*([\"'])(.*?)\2", etiqueta.group(), re.I | re.S):
+                if valor.lstrip().lower().startswith("data:"):
+                    continue
+                rutas = [c.strip().split()[0] for c in valor.split(",") if c.strip()] if atributo.lower() == "srcset" else [valor]
+                for ruta in rutas:
+                    if re.match(r"^[a-z][a-z0-9+.-]*:|^//|^#", ruta, re.I):
+                        continue
+                    ruta = unquote(ruta.split("#", 1)[0].split("?", 1)[0])
+                    destino = raiz / ruta.lstrip("/") if ruta.startswith("/") else archivo.parent / ruta
+                    if not destino.is_file():
+                        problemas.append(f"enlaces: {archivo.relative_to(raiz).as_posix()} {atributo} apunta a «{ruta}», que no existe")
     return problemas
 
 
@@ -185,7 +208,10 @@ def comprobar_version(raiz: Path) -> list[str]:
         partes = archivo.relative_to(raiz).parts
         if "Mantenimiento" in partes or archivo.name.startswith("CHANGELOG") or ".git" in partes:
             continue
-        for v in VERSION_EN_CABECERAS.findall(archivo.read_text(encoding="utf-8", errors="ignore")):
+        contenido = archivo.read_text(encoding="utf-8", errors="ignore")
+        cabecera = "\n".join(l for n, l in sin_bloques(contenido) if n <= 10)
+        versiones = set(VERSION_EN_CABECERAS.findall(contenido)) | set(re.findall(r"\bkit\s+(\d+\.\d+\.\d+)\b", cabecera, re.I))
+        for v in sorted(versiones):
             if v != esperada:
                 problemas.append(f"version: {archivo.relative_to(raiz).as_posix()} dice kit {v} y el CHANGELOG {esperada}")
     return problemas
@@ -228,13 +254,18 @@ def comprobar_indices(raiz: Path) -> list[str]:
         if not archivo_indice.exists():
             continue  # el kit puede no tener aún ese registro dividido
         texto = archivo_indice.read_text(encoding="utf-8")
-        enlazados = set(re.findall(r"\]\(([^)#]+\.md)(?:#[^)]*)?\)", texto))
+        enlazados = {e.strip("<>").split("#", 1)[0] for e in ENLACE.findall(texto)}
         enlazados = {Path(e).name for e in enlazados if Path(e).parent.name == Path(carpeta).name}
         for tramo in sorted((raiz / carpeta).glob("*.md")):
             if tramo.name not in enlazados:
                 problemas.append(f"indices: {tramo.name} no está enlazado desde {indice}")
-        # el tramo más reciente recibe entradas nuevas: cada una debe tener su línea en el índice
-        for tramo in sorted((raiz / carpeta).glob("*_y_siguientes.md")):
+        # Solo el tramo activo recibe entradas; los antiguos conservan su formato.
+        try:
+            activo = tramo_activo(archivo_indice, texto)
+        except ValueError as error:
+            problemas.append(f"indices: {error}")
+            continue
+        for tramo in ([activo[0]] if activo else []):
             lineas_del_indice = {l.strip() for l in texto.split("\n")}
             for titulo in re.findall(r"(?m)^## (.+)$", tramo.read_text(encoding="utf-8")):
                 if f"- {titulo.strip()}" not in lineas_del_indice:

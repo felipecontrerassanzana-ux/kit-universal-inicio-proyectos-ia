@@ -43,6 +43,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import comprobar_kit  # noqa: E402
+from tramos_registro import tramo_activo  # noqa: E402
 
 TIPOS = ("Agregado", "Cambiado", "Obsoleto", "Eliminado", "Corregido", "Seguridad")
 CELDAS = ("problema", "regla", "brecha", "cambio", "archivos")
@@ -128,12 +129,14 @@ def archivos_de(raiz: Path) -> dict[str, Path]:
 
 
 def tramo_reciente(indice: Texto, base: Path) -> tuple[Path, str]:
-    """El tramo más reciente de un índice: el que se llama `..._y_siguientes.md`, y el encabezado de su sección."""
-    candidatos = re.findall(r"(?m)^(## \[[^\]]*\]\(([^)]+_y_siguientes\.md)\))$", indice.s)
-    if not candidatos:
-        raise ErrorDeUso(f"{indice.ruta.name} no enlaza un tramo `_y_siguientes`")
-    encabezado, ruta = max(candidatos, key=lambda t: Path(t[1]).name)
-    return base / ruta, encabezado
+    """Usa el mismo selector que la escritura de estado y el comprobador."""
+    try:
+        elegido = tramo_activo(indice.ruta, indice.s)
+    except ValueError as error:
+        raise ErrorDeUso(str(error)) from error
+    if not elegido:
+        raise ErrorDeUso(f"{indice.ruta.name} no declara secciones de tramos")
+    return elegido
 
 
 def insertar_tras_encabezado(texto: str, encabezado: str, linea: str) -> str:
@@ -220,9 +223,10 @@ def plan_registrar(raiz: Path, d: dict) -> list[Texto]:
     entrada = (f"## {titulo_de_registro(d, fecha)}\n\n| Problema | Regla existente | Brecha | Cambio | Archivos |\n|---|---|---|---|---|\n"
                f"| {' | '.join(celda(d[c]) for c in CELDAS)} |\n\n{str(d['nota']).strip()}\n\n")
     primera = re.search(r"(?m)^## MK-", registro.s)
-    if not primera:
+    if not primera and re.search(r"(?m)^## ", registro.s):
         raise ErrorDeUso(f"{tramo.name} no tiene ninguna entrada MK- donde insertar")
-    registro.s = registro.s[:primera.start()] + entrada + registro.s[primera.start():]
+    posicion = primera.start() if primera else len(registro.s.rstrip())
+    registro.s = registro.s[:posicion].rstrip() + "\n\n" + entrada + registro.s[posicion:]
     cambios += [indice, registro]
 
     if d.get("changelog"):
@@ -255,10 +259,9 @@ def plan_registrar(raiz: Path, d: dict) -> list[Texto]:
         hi.s = insertar_tras_encabezado(hi.s, enc_h, f"- {encabezado_h}")
         th = texto(tramo_h)
         primera = re.search(r"(?m)^## ", th.s)
-        if not primera:
-            raise ErrorDeUso(f"{tramo_h.name} no tiene ninguna entrada donde insertar")
-        th.s = (th.s[:primera.start()] + f"## {encabezado_h}\n\n{str(h['texto']).strip()}\n\n"
-                f"Estado que dejó de ser vigente: {str(h['vigente']).strip()}\n\n" + th.s[primera.start():])
+        posicion = primera.start() if primera else len(th.s.rstrip())
+        th.s = (th.s[:posicion].rstrip() + f"\n\n## {encabezado_h}\n\n{str(h['texto']).strip()}\n\n"
+                f"Estado que dejó de ser vigente: {str(h['vigente']).strip()}\n\n" + th.s[posicion:])
         cambios += [hi, th]
 
     rm = d.get("roadmap") or {}
@@ -333,6 +336,10 @@ def plan_publicar(raiz: Path, nueva: str, porque: str, comprobacion: str, adopci
         for patron, reemplazo in PATRONES_DE_VERSION:
             t.s, n = re.subn(patron.format(v=re.escape(anterior)), reemplazo.format(n=nueva, hoy=hoy), t.s)
             total += n
+        lineas = t.s.splitlines(keepends=True)
+        cabecera, n = re.subn(rf"\bkit {re.escape(anterior)}\b", f"kit {nueva}", "".join(lineas[:10]))
+        t.s = cabecera + "".join(lineas[10:])
+        total += n
         if total:
             cambios.append(t)
         else:

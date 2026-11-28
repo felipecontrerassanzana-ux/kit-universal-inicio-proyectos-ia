@@ -8,6 +8,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 
 | Caso | Fecha | Proyecto | Comando | Resultado |
 |---|---|---|---|---|
+| C-78 | 2026-11-28 | Kit Universal, mantenimiento Codex | kit-retomar y recuperación del orden de aportes | Retoma leyó los registros pero presentó bloques 2/3 como por elegir sin conciliar el plan original. Felipe detectó el fallo. DK-090 autoriza corregir seguimiento y prerrequisitos; MK-314. Tanda completa, división de casos y bloque editorial todavía pendientes. |
 | C-77 | 2026-11-28 | Kit Universal, mantenimiento Codex | Configuración personal y ejecución directa de aviso_consumo.py | DK-089: UserPromptSubmit añadido conservando SessionStart, respaldo local de bytes. Ejecución directa del comando con el registro identificado: código 0, aviso de 228971 tokens y cuota de cuenta primary 85 %, reinicio 12:30 local. No acredita disparo del cliente; aprobación y observación interactiva pendientes. |
 | C-76 | 2026-11-27 | Kit Universal, herramienta opcional | transcribir.py, tanda 3 | Opus real autorizado fuera del repositorio: 76,08 s; small CPU, 9 segmentos, 0 de baja confianza; 127,75 s iniciales y 30,27 s sin red. Original intacto. Fidelidad pendiente de revisión humana; MK-309. |
 | C-75 | 2026-11-24 | Web Tecno, Codex en VS Code | kit-adoptar 3.19.0 a 3.26.0 y consulta posterior | Adopción aplicada; contraste incompleto: conservó bajo 4 KiB sin exponer el máximo orientativo vigente de 10 KB ni distinguir el recorte puntual. Reconocido en el chat; DK-079 autoriza corregir el comando, MK-305. Corrección del proyecto y conducta futura pendientes de confirmar. |
@@ -87,6 +88,12 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-10 | 2026-10-14 | MultiAI-Work-Methodology | `/kit-recibir`, prueba con el modelo intermedio | Procedimiento correcto; una contradicción falsa y cobertura menor. La recepción queda en el nivel más capaz |
 
 Proyectos recibidos hasta ahora: tres de trece. Todos los casos ocurrieron en sesiones nuevas de Claude Code abiertas sobre la carpeta del proyecto, con el responsable humano escribiendo el comando.
+
+## C-78 · Retoma sin conciliar el orden del plan de aportes
+
+2026-11-28. En kit-retomar, Codex leyó AGENTS, memoria y roadmap completos y el Resumen de casos; cobertura SIN_REGISTRO, declarada manual. Recuperó «bloques 2/3 por elegir» de la memoria sin contrastarlo con la secuencia del paquete. Al preguntar Felipe por la siguiente tanda, se abrió el índice maestro y se constató que aquellos bloques formaban la tanda inicial. La respuesta atribuyó de forma demasiado amplia un cambio unilateral de orden: DK-081/082/084/087/088 sí contienen órdenes expresas de las tandas posteriores. El fallo comprobado es no conciliar ese avance con la tanda postergada ni conservar un próximo paso fiel; no se revocan esas decisiones.
+
+Felipe pidió un plan para corregir el seguimiento y reducir lecturas repetidas y después ordenó ejecutarlo (DK-090). MK-314 corrige los prerrequisitos del bloque 2 y los registros vigentes. Tanda completa y aceptación editorial no acreditadas; la división histórica conserva su aprobación específica. No se crean reglas nuevas por este caso: se aplican las obligaciones existentes de retoma y continuidad. Sin registro identificado, no se atribuyen tokens ni gasto a esta tarea.
 
 ## C-77 · Gancho personal de consumo: configuración y ejecución directa
 
