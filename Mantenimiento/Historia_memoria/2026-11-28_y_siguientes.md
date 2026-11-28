@@ -109,13 +109,13 @@ Antecedentes del roadmap retirados de la entrada operativa, conservados completo
 >
 > Orden de ejecución: aprobar las elecciones concretas de política y avisos; revisar el formato real de datos; implementar medidor y sus pruebas; revisar la tanda de atribución existente; adaptar generación de skills; ejecutar comprobador y flujo por alcance; observar los seis escenarios en conversaciones nuevas; revisar integración según cuota; instalar y repetir con skills instalados. La instalación y la publicación no acreditan por sí mismas equivalencia conductual.
 >
-> 
+>
 > Actualización de esta tanda: Felipe aprobó expresamente la política y umbrales propuestos. Primer lector experimental implementado en el adaptador Codex: identidad y proyecto explícitos, acumulado del hilo sin sumas repetidas, cuota con fecha y avisos 80/90 %. Dieciocho pruebas del adaptador pasan, incluidas ocho nuevas del lector; ruff sin problemas. Pendientes: integración con sesion.py, persistencia de avisos por ventana, observación dentro del turno, comparación de modelos y ejecución de la adaptación RK-186. No se declaran completados RK-187 ni RK-186. El registro local inspeccionado distingue el hilo VS Code de un guardian; ambos contienen token_count y cuotas. Solo se inspeccionaron metadatos y contadores, sin copiar conversaciones.
 >
-> 
+>
 > Avance MK-278: implementada la consulta del medidor desde sesion.py consumo y cierre, con hilo del entorno y reservas atómicas de avisos por hilo/límite/ventana/umbral. Reutilizadas por archivo las correcciones de RK-184/185 (autoría Codex, MK-268): cobertura explícita, entorno sin falsas ausencias, consumo Claude identificado y conversación nueva según cliente. Generación Codex incorpora control de intención, conciliación integral y consulta de consumo. Instalación de los once comandos comprobada en destino temporal. Observado en esta sesión: cobertura Codex SIN_REGISTRO y consumo del hilo correcto; cuota actualizada 37 %/52 % tras reinicio. Pendientes de aceptación: seis conversaciones nuevas del diseño, comparación controlada de modelos e instalación personal tras integración. No hay aviso automático durante una solicitud del modelo. Las pruebas de herramientas no acreditan esos pendientes.
 >
-> 
+>
 > ## Estado vigente de continuidad y publicación · 2026-11-14 · MK-296
 >
 > Reparaciones técnicas aplicadas y comprobadas; caso 01 cumplido y cierre adicional correcto. La revisión del resto aislado encontró nueve documentos aún sin recuperar: núcleo, plantilla breve, perfiles, manual y presentación se concilian en esta unidad, sin traer código antiguo ni transcripción. El detalle por los 36 archivos está en el [plan existente](../Borradores/PLAN_CONTINUIDAD_ENTRE_APLICACIONES.md#revisión-del-trabajo-aislado--2026-11-14--mk-296). El resto aislado ya no es una integración genérica pendiente.
