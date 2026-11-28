@@ -55,6 +55,7 @@ MUDANZA = "04_Recursos_Reutilizables/Codigo/Mover_proyecto"
 NUCLEO = "04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows"
 VERIFICADOR = "04_Recursos_Reutilizables/Codigo/Verificador_de_proyecto"
 INDICES = "04_Recursos_Reutilizables/Codigo/Indices_de_carpeta"
+TRANSCRIPCION = "04_Recursos_Reutilizables/Codigo/Transcripcion"
 BANCO = "Mantenimiento/Banco_de_pruebas"
 
 # Herramienta que depende -> {prefijo de lo que usa: por qué}. Un prefijo que es una herramienta entera cuenta solo su
@@ -66,15 +67,18 @@ DEPENDENCIAS: dict[str, dict[str, str]] = {
         "04_Recursos_Reutilizables/Adaptadores/Codex": "sesion.py ejecuta el lector de consumo Codex",
         CLAUDE_CODE: "sesion.py ejecuta consumo_por_proyecto.py en el cierre y escribir_estado.py lee pausa.settings.json",
         INDICES: "sesion.py importa indices.py para el bloque de la retoma y el aviso del cierre (RK-170)",
+        TRANSCRIPCION: "entorno.py repite la regla de la carpeta del entorno de transcribir.py y test_entorno.py las contrasta (RK-183)",
     },
     BANCO: {
         VERIFICADOR: "copiar_proyecto.py importa verificar_proyecto",
         SESION: "lanzar_prueba.py ejecuta `sesion.py cobertura`",
     },
     MUDANZA: {
+        "04_Recursos_Reutilizables/Adaptadores/Codex": "mover_carpeta.py conserva y repara rutas de hooks.json del adaptador",
         COMANDOS + "/instalar.py": "mover_carpeta.py ejecuta instalar.py para reinstalar los comandos tras la mudanza",
     },
     INSTALADOR: {
+        "04_Recursos_Reutilizables/Adaptadores/Codex": "documentos.ps1 muestra las guías y los modelos del adaptador Codex",
         NUCLEO: "el instalador corre sobre el motor y los módulos del núcleo recuperable",
         COMANDOS + "/instalar.py": "los pasos y el mantenimiento ejecutan instalar.py",
         CLAUDE_CODE: "el paso de accesos usa accesos_directos.ps1 y tiempo_por_proyecto.py",
