@@ -10,6 +10,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Cambiado
 
+- Prioriza la cobertura automatica de lecturas en Codex despues de las tandas actuales ([MK-316](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Divide el registro de casos sin resumir sus entradas y completa el bloque 2 ([MK-315](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ### Corregido

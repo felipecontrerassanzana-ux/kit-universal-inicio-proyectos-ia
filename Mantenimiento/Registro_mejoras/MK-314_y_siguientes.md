@@ -2,6 +2,14 @@
 
 Tramo activo del [registro](../REGISTRO_MEJORAS_KIT.md). Entradas recientes primero; los tramos anteriores conservan sus bytes.
 
+## MK-316 — Prioridad de cobertura automatica de lecturas en Codex tras las tandas actuales · 2026-11-28 · RK-88
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La retoma en Codex devuelve SIN_REGISTRO y exige declarar lecturas a mano; Felipe solicita implementar la comprobacion automatica como en Claude despues de terminar las tandas actuales. | DK-039 aprobo la lectura comprobada con prioridad inicial en Claude Code; DK-092 fija ahora la prioridad y el orden para Codex. | registro_actual solo admite claude-code. Hay identidad del hilo Codex en esta sesion, pero no un lector de cobertura implementado; la identidad por si sola no acredita lecturas. | Registra la decision y eleva RK-88 a prioridad alta para implementar cobertura Codex despues de las tandas actuales, sin desplazar el bloque 3 ni dar por implementada o aceptada la capacidad. | Mantenimiento/DECISIONES_KIT.md; Mantenimiento/ROADMAP_KIT.md; Mantenimiento/MEMORIA_PERSISTENTE_KIT.md; registros e indices de mantenimiento; CHANGELOG.md |
+
+Decision DK-092 de Felipe, 2026-11-28: primero terminar las tandas actuales y despues implementar en Codex la comprobacion automatica de lecturas al igual que en Claude. La inspeccion de sesion.py (registro_actual y rama cobertura), cobertura.py (evaluar) y test_continuidad.py confirma una limitacion prevista, no una lectura fallida de Markdown. Criterios de la futura implementacion: registro de la sesion Codex actual, deteccion de lecturas completas y omitidas, rechazo de registros ajenos y evidencia real de la comprobacion. Esta unidad solo cambia registros: revision documental y comprobador sin analisis, sin suites de codigo, cambio de version ni publicacion.
+
 ## MK-315 — Completa el bloque 2 con división íntegra de casos · 2026-11-28 · RK-64
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
