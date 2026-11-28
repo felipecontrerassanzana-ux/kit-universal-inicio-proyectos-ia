@@ -15,6 +15,7 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
+- 2026-11-28 · MK-312: bloque 5 completado sobre consumo preventivo existente
 - 2026-11-28 · Tanda 4 aplicada con politica nuclear y base aprobada
 - 2026-11-28 · Aceptacion de transcripcion y apertura de tanda 4
 - 2026-11-27 · Tanda 3 de transcripcion preparada, aceptacion pendiente

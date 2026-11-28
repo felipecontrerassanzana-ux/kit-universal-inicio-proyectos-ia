@@ -44,7 +44,7 @@ def main():
         texto = evaluar_entrada(json.loads(sys.stdin.buffer.read().decode("utf-8-sig")))
         if texto:
             sys.stdout.buffer.write((texto + "\n").encode("utf-8"))
-    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, OverflowError):
         pass
     return 0
 

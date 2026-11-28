@@ -350,7 +350,25 @@ def diagnosticar_margen_cierre(raiz, aplicacion, registro=None):
         base = json.loads(ruta_base(raiz, foto).read_text(encoding="utf-8"))
         referencia = base["ultimo_retomar"]["ventanas"]
     except (OSError, ValueError, KeyError, TypeError):
+        base = {}
         referencia = {}
+    for clave, etiqueta in (("apertura_hilo", "recorrido_hilo"), ("ultimo_retomar", "recorrido_ultimo_tramo")):
+        anterior = base.get(clave) if isinstance(base, dict) else None
+        if not isinstance(anterior, dict):
+            continue
+        if clave == "ultimo_retomar" and anterior == base.get("apertura_hilo"):
+            continue
+        contexto_inicial = anterior.get("ultimo_contexto_observado")
+        entrada_inicial, entrada_actual = anterior.get("entrada_acumulada"), foto.get("entrada_acumulada")
+        if type(contexto_inicial) is not int or contexto_inicial < 0:
+            continue
+        recorrido = f"{etiqueta}: contexto observado {contexto_inicial} -> {ctx} tokens (orientativo)"
+        if all(type(n) is int and n >= 0 for n in (entrada_inicial, entrada_actual)):
+            if entrada_actual >= entrada_inicial:
+                recorrido += f"; entrada acumulada desde referencia +{entrada_actual - entrada_inicial} tokens"
+            else:
+                recorrido += "; acumulado menor que la referencia: diferencia no comparable"
+        lineas.append(recorrido)
     for nombre, v in foto["ventanas"].items():
         anterior = referencia.get(nombre) if isinstance(referencia, dict) else None
         nota = ""

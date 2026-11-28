@@ -105,6 +105,42 @@ if __name__ == "__main__":
 
 
 class MargenPreventivo(unittest.TestCase):
+    def test_recorrido_desde_apertura_y_ultimo_retomar_con_compactacion(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = Path(tmp)
+            foto = {"sesion": "hilo", "aplicacion": "codex", "fecha": "primera", "ventanas": {},
+                    "entrada_acumulada": 100000, "ultimo_contexto_observado": 90000}
+            with patch.object(sesion, "BASE_SESIONES", raiz / "bases"), patch.object(sesion, "instantanea_consumo", return_value=foto):
+                sesion.registrar_base_en_retomar(raiz, "codex")
+                inicial = sesion.diagnosticar_margen_cierre(raiz, "codex")
+                self.assertFalse(any(l.startswith("recorrido_ultimo_tramo:") for l in inicial))
+                foto.update(fecha="segunda", entrada_acumulada=300000, ultimo_contexto_observado=120000)
+                sesion.registrar_base_en_retomar(raiz, "codex")
+                foto.update(entrada_acumulada=350000, ultimo_contexto_observado=40000)
+                lineas = sesion.diagnosticar_margen_cierre(raiz, "codex")
+                hilo = next(l for l in lineas if l.startswith("recorrido_hilo:"))
+                tramo = next(l for l in lineas if l.startswith("recorrido_ultimo_tramo:"))
+                self.assertIn("90000 -> 40000", hilo)
+                self.assertIn("+250000 tokens", hilo)
+                self.assertIn("120000 -> 40000", tramo)
+                self.assertIn("+50000 tokens", tramo)
+                foto["entrada_acumulada"] = 1
+                lineas = sesion.diagnosticar_margen_cierre(raiz, "codex")
+                self.assertEqual(sum("diferencia no comparable" in l for l in lineas), 2)
+
+    def test_base_ilegible_no_impide_el_diagnostico(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = Path(tmp)
+            foto = {"sesion": "hilo", "aplicacion": "codex", "ventanas": {},
+                    "entrada_acumulada": 100, "ultimo_contexto_observado": 150000}
+            with patch.object(sesion, "BASE_SESIONES", raiz), patch.object(sesion, "instantanea_consumo", return_value=foto):
+                for contenido in ("{roto}", "null", "[]", '{"ultimo_retomar": null}'):
+                    with self.subTest(contenido=contenido):
+                        sesion.ruta_base(raiz, foto).write_text(contenido, encoding="utf-8")
+                        lineas = sesion.diagnosticar_margen_cierre(raiz, "codex")
+                        self.assertEqual(lineas[0], "MARGEN_CIERRE: ATENCION")
+                        self.assertFalse(any(l.startswith("recorrido_") for l in lineas))
+
     def test_base_inmutable_y_danada_no_se_pisa(self):
         with tempfile.TemporaryDirectory() as tmp:
             raiz = Path(tmp)
