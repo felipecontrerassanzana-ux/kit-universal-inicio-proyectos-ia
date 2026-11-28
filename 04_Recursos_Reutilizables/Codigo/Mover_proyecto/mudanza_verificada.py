@@ -275,11 +275,11 @@ def _copiar_y_verificar(b: Bitacora, carpeta: Path, antes: str, despues: str, pl
     avisos = copiar_historial_de_claude(home, antes, despues, resultado, carpeta, b, plan.pares)
     equipo = carpeta / "equipo"
     equipo.mkdir(exist_ok=True)
-    for nombre in ("ruta.txt", "proyectos.json"):
+    for nombre in ("ruta.txt", "proyectos.json", "carpeta_proyectos.txt"):
         origen = home / ".kit-universal" / nombre
         if origen.is_file():
             shutil.copy2(origen, equipo / f"{nombre}.antes")
-    kit_informe, kit_nuevo = mc.actualizar_kit_universal(home, antes, despues, True, plan.pares)
+    kit_informe, kit_nuevo = mc.actualizar_kit_universal(home, antes, despues, True, plan.pares, plan.parcial)
     for linea in kit_informe:
         b(f"  {linea}")
     if kit_nuevo and reinstalar:

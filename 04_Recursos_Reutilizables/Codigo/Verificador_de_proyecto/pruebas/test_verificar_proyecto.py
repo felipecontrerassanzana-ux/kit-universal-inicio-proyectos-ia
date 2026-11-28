@@ -332,3 +332,32 @@ class PruebasUbicarMemoria(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TandaDos(unittest.TestCase):
+    def test_secretos_en_codigo_y_pruebas_siguen_siendo_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = Path(tmp)
+            for nombre in ("app.py", "pruebas/test_app.py"):
+                escribir(raiz, nombre, "token = '" + "ghp_" + "a1" * 20 + "'\n")
+            hallazgos = vp.comprobar_secretos(raiz, list(raiz.rglob("*.py")))
+            self.assertEqual(len(hallazgos), 2)
+            self.assertTrue(all(h.nivel == "ERROR" for h in hallazgos))
+
+    def test_imagen_rota(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = Path(tmp)
+            escribir(raiz, "README.md", "![captura](falta.png)")
+            self.assertTrue(vp.comprobar_enlaces(raiz, [raiz / "README.md"]))
+
+
+class CredencialesIgnoradas(unittest.TestCase):
+    def test_local_ignorado_y_versionado_incluso_ignorado(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = Path(tmp)
+            subprocess.run(["git", "init", "-q", str(raiz)], check=True, capture_output=True)
+            escribir(raiz, ".gitignore", ".env\n")
+            escribir(raiz, ".env", "token = '" + "ghp_" + "a1" * 20 + "'")
+            self.assertEqual(vp.comprobar_secretos(raiz, [raiz / ".env"]), [])
+            subprocess.run(["git", "-C", str(raiz), "add", "-f", ".env"], check=True, capture_output=True)
+            self.assertTrue(vp.comprobar_secretos(raiz, [raiz / ".env"]))

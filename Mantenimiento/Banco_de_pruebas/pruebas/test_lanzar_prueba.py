@@ -182,3 +182,13 @@ class PruebasLanzar(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class IdentidadDelBanco(unittest.TestCase):
+    def test_cobertura_claude_aisla_identidad_codex(self):
+        with mock.patch.dict(lp.os.environ, {"CODEX_THREAD_ID": "otro", "CLAUDECODE": "1"}), mock.patch.object(lp.subprocess, "run") as run:
+            run.return_value.stdout = b"COBERTURA: COMPLETA"
+            lp.cobertura("kit-retomar", Path("copia"), Path("actual.jsonl"))
+            self.assertIn("claude-code", run.call_args.args[0])
+            self.assertNotIn("CODEX_THREAD_ID", run.call_args.kwargs["env"])
+            self.assertNotIn("CLAUDECODE", run.call_args.kwargs["env"])

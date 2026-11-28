@@ -19,6 +19,10 @@ Para instalarlos, en Windows: `Instalador del kit.cmd`, en la carpeta del kit. E
 - Cubre las herramientas de edición de Claude Code y las redirecciones de comandos que reconoce. No impide que un script escriba por su cuenta ni afecta a otras aplicaciones.
 - Para una revisión excepcional autorizada durante la pausa, el responsable retira la regla, se hace el ajuste y se vuelve a colocar.
 
+## Identidad explícita de la sesión
+
+[aviso_sesion.py](aviso_sesion.py) recibe `transcript_path` del gancho `SessionStart` y lo entrega como contexto para pasar la ruta exacta a las herramientas del kit. El bloque de [aviso.settings.json](aviso.settings.json) se suma, con consentimiento, a los ganchos existentes de `~/.claude/settings.json`; instalar comandos no lo activa. Sin ruta válida termina en silencio y la cobertura se declara manualmente. No busca registros por fecha. Contrato de entrada y salida contrastado con la [documentación oficial](https://code.claude.com/docs/en/hooks) el 2026-11-27; pendiente observación en una sesión nueva de Claude.
+
 ## Aviso de conversación larga
 
 [aviso_conversacion.py](aviso_conversacion.py) es un gancho `UserPromptSubmit`: Claude Code lo ejecuta cada vez que envías un mensaje. Mide el contexto de la última respuesta en el registro de la sesión y, desde 150k tokens, agrega una línea que dice que conviene `/kit-cierre` y después `/clear`. Bajo el umbral no escribe nada, así que no suma ni un token. Solo avisa: cerrar y limpiar lo haces tú. Una conversación larga gasta el límite de uso porque cada mensaje vuelve a leer todo lo anterior ([AHORRO_DE_CONTEXTO.md](../AHORRO_DE_CONTEXTO.md)).

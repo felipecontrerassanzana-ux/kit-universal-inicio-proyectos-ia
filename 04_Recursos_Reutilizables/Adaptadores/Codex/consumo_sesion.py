@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 import json
 import hashlib
 import os
+import re
 from pathlib import Path
 
 
@@ -13,15 +14,25 @@ def leer(registro: Path, sesion: str, proyecto: Path, ahora=None) -> dict:
     ahora = ahora or datetime.now(timezone.utc)
     identificado = False
     ultimo = None
-    for linea in registro.read_text(encoding="utf-8").splitlines():
-        evento = json.loads(linea)
+    crudo = registro.read_text(encoding="utf-8-sig")
+    lineas = crudo.splitlines()
+    for numero, linea in enumerate(lineas):
+        if not linea.strip():
+            continue
+        try:
+            evento = json.loads(linea)
+        except ValueError:
+            if numero == len(lineas) - 1 and not crudo.endswith("\n"):
+                break
+            raise ValueError("JSON dañado dentro del registro") from None
         if not isinstance(evento, dict):
             raise ValueError("Evento incompatible")
         payload = evento.get("payload", {})
         if not isinstance(payload, dict):
             raise ValueError("Contenido de evento incompatible")
         if evento.get("type") == "session_meta":
-            if payload.get("id") != sesion or Path(payload.get("cwd", "")).resolve() != proyecto.resolve():
+            cwd = payload.get("cwd")
+            if payload.get("id") != sesion or not isinstance(cwd, str) or not cwd.strip() or Path(cwd).resolve() != proyecto.resolve():
                 raise ValueError("Identidad o proyecto no coincide")
             if payload.get("forked_from_id") or isinstance(payload.get("source"), dict):
                 raise ValueError("Fork o subagente: atribución independiente pendiente")
@@ -85,7 +96,7 @@ def avisos_nuevos(datos: dict, carpeta: Path) -> list[dict]:
 
 
 def localizar(sesion: str, registros: Path) -> Path:
-    if not sesion or any(c not in "0123456789abcdef-" for c in sesion.lower()):
+    if not isinstance(sesion, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,127}", sesion):
         raise ValueError("Identificador de sesión ausente o inválido")
     candidatos = list(registros.rglob("*" + sesion + ".jsonl"))
     if len(candidatos) != 1:

@@ -229,7 +229,9 @@ def normal(ruta: Path | str) -> str:
 
 
 def ubicar_registro(raiz: Path, registros: Path = REGISTROS, sesion_id: str | None = None) -> Path | None:
-    """Registro de una sesión identificada; una carpeta y su fecha no identifican la sesión actual."""
+    """Utilitario de búsqueda exacta por identificador, sin llamadores productivos.
+
+    No descubre la sesión actual: una carpeta y su fecha no la identifican."""
     if not sesion_id or Path(sesion_id).name != sesion_id or sesion_id in (".", ".."):
         return None
     clave = re.sub(r"[^A-Za-z0-9]", "-", str(raiz)).lower()

@@ -101,3 +101,24 @@ class Consumo(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TandaDos(unittest.TestCase):
+    setUp = Consumo.setUp
+    ejecutar = Consumo.ejecutar
+    def test_linea_final_incompleta_y_corrupcion_interior(self):
+        self.ejecutar()
+        with self.registro.open("a", encoding="utf-8") as f:
+            f.write('\n\n{"payload":')
+        self.assertEqual(cs.leer(self.registro, "actual", self.raiz, self.ahora)["total_hilo"]["input_tokens"], 100)
+        self.registro.write_text('{roto}\n' + json.dumps(self.meta), encoding="utf-8")
+        with self.assertRaises(ValueError):
+            cs.leer(self.registro, "actual", self.raiz, self.ahora)
+
+    def test_prefijos_sin_rutas(self):
+        p = self.raiz / "rollout-thr_abc.jsonl"
+        p.touch()
+        self.assertEqual(cs.localizar("thr_abc", self.raiz), p)
+        for valor in ("../abc", "a/b", "a\\b", "..", ""):
+            with self.assertRaises(ValueError):
+                cs.localizar(valor, self.raiz)

@@ -144,10 +144,10 @@ def contenido_para(carpeta: Path, aplicacion: str, ruta_kit: str, version: str) 
     perfil = (
         "Contexto de ejecución: identifica aplicación y cliente actuales por evidencia de esta sesión, sin deducirlos "
         "del modelo ni de la conducción histórica. Cambiar de aplicación sobre la misma carpeta conserva memoria, "
-        "decisiones, alcance y pausa; no exige recepción por rutina. Para `sesion.py cobertura` y `sesion.py cierre`, "
+        "decisiones, alcance y pausa; no exige recepción por rutina. Para `sesion.py retomar`, `sesion.py cobertura`, `sesion.py preparar-cierre` y `sesion.py cierre`, "
         f"pasa `--aplicacion {aplicacion}`. Solo con Claude Code y un registro identificado de esta sesión pasa "
         "`--sesion RUTA`; nunca elijas el JSONL más reciente por carpeta. Si falta ese registro, declara la lectura "
-        "a mano y omite consumo y horas; no uses registros de otra sesión. Antes de recomendar conversación nueva "
+        "a mano y omite las horas; el consumo requiere un registro identificado; no uses registros de otra sesión. Antes de recomendar conversación nueva "
         "o compactación, identifica el cliente y consulta NIVELES_DE_MODELO.md; cerrar el kit no ejecuta esa acción."
     )
     if aplicacion != "claude-code":
@@ -155,7 +155,7 @@ def contenido_para(carpeta: Path, aplicacion: str, ruta_kit: str, version: str) 
                                 "Esta aplicación aún no tiene lector compatible: no pases ")
     if aplicacion == "codex":
         perfil = perfil.replace("Esta aplicación aún no tiene lector compatible", "Esta aplicación aún no tiene lector de cobertura compatible")
-        perfil = perfil.replace("declara la lectura a mano y omite consumo y horas", "declara la lectura a mano; las horas no se calculan y el consumo tiene su lector propio")
+        perfil = perfil.replace("declara la lectura a mano y omite las horas; el consumo requiere un registro identificado", "declara la lectura a mano; las horas no se calculan y el consumo tiene su lector propio")
         perfil += (
             " Antes de actuar, distingue consulta, propuesta y orden explícita: preguntar si se puede cerrar no "
             "autoriza ejecutar cierre. En retoma contrasta todos los pendientes de memoria y prioridad alta con "

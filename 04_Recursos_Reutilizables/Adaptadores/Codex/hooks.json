@@ -11,6 +11,17 @@
           }
         ]
       }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"RUTA_DEL_KIT/04_Recursos_Reutilizables/Adaptadores/Codex/aviso_consumo.py\"",
+            "timeout": 10
+          }
+        ]
+      }
     ]
   }
 }

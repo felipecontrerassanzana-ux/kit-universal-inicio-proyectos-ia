@@ -10,6 +10,17 @@
           }
         ]
       }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"RUTA_DEL_KIT/04_Recursos_Reutilizables/Adaptadores/Claude_Code/aviso_sesion.py\"",
+            "timeout": 10
+          }
+        ]
+      }
     ]
   }
 }

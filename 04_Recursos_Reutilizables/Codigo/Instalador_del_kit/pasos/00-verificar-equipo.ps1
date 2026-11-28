@@ -89,7 +89,7 @@ if ($python) {
 $archivoCarpeta = Join-Path $env:USERPROFILE ".kit-universal\carpeta_proyectos.txt"
 $carpetaGuardada = ""
 if (Test-Path -LiteralPath $archivoCarpeta -PathType Leaf) {
-    try { $carpetaGuardada = ([IO.File]::ReadAllText($archivoCarpeta, (New-Object System.Text.UTF8Encoding($false))).Trim()).TrimEnd('') } catch { $carpetaGuardada = "" }
+    try { $carpetaGuardada = ([IO.File]::ReadAllText($archivoCarpeta, (New-Object System.Text.UTF8Encoding($false))).Trim()).TrimEnd('\', '/') ; if ($carpetaGuardada -match '^[A-Za-z]:$') { $carpetaGuardada += "\" } } catch { $carpetaGuardada = "" }
 }
 $carpetaExiste = $false
 if ($carpetaGuardada) { try { $carpetaExiste = [bool](Test-Path -LiteralPath $carpetaGuardada -PathType Container -ErrorAction Stop) } catch { $carpetaExiste = $false } }

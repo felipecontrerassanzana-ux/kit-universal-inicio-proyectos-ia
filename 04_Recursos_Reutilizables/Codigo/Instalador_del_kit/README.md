@@ -14,6 +14,8 @@ El lanzador acepta `/verificar`: comprueba que todo está en su lugar y que la v
 
 Al abrir revisa el equipo y detecta las aplicaciones; muestra qué se instalaría y no instala nada sin la casilla de aceptación. Planes, eventos, registros y resúmenes quedan en `%LOCALAPPDATA%\KitUniversal\`, fuera del kit.
 
+La pestaña Guías ofrece niveles comunes, ahorro de contexto y documentación y modelos de Claude Code y Codex, además de las guías generales del kit.
+
 ## Contenido
 
 | Carpeta | Qué tiene |

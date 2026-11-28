@@ -281,7 +281,7 @@ def mover(plan: Plan, antes: Path, despues: Path) -> list[str]:
     return informe
 
 
-def actualizar_kit_universal(home: Path, antes: str, despues: str, aplicar: bool, pares: list[tuple[str, str]] | None = None) -> tuple[list[str], str | None]:
+def actualizar_kit_universal(home: Path, antes: str, despues: str, aplicar: bool, pares: list[tuple[str, str]] | None = None, parcial: bool = False) -> tuple[list[str], str | None]:
     """Reescribe `ruta.txt` y el registro de ubicaciones. Devuelve el informe y la nueva ruta del kit, si se movió."""
     informe, nueva_ruta_del_kit = [], None
     pares = pares or [(antes, despues)]
@@ -298,6 +298,14 @@ def actualizar_kit_universal(home: Path, antes: str, despues: str, aplicar: bool
                 ruta_txt.write_text(nueva + "\n", encoding="utf-8", newline="\n")
         else:
             informe.append("~/.kit-universal/ruta.txt: la ruta del kit no estaba bajo la carpeta movida; no cambia.")
+    carpeta = base / "carpeta_proyectos.txt"
+    if carpeta.is_file():
+        actual = carpeta.read_text(encoding="utf-8-sig").strip()
+        nueva = despues if not parcial and clave(actual) == clave(antes) else reubicar_pares(actual, pares)
+        if nueva:
+            informe.append("~/.kit-universal/carpeta_proyectos.txt: ruta actualizada")
+            if aplicar:
+                escribir_atomico(carpeta, (con_el_estilo_de(actual, nueva) + "\n").encode("utf-8"))
     registro = base / "proyectos.json"
     if registro.is_file():
         try:
@@ -355,17 +363,23 @@ def mover_historial_de_claude(home: Path, antes: str, despues: str, aplicar: boo
     return informe
 
 
-def reinstalar_comandos(kit: str) -> list[str]:
+def reinstalar_comandos(kit: str, home: Path | None = None) -> list[str]:
     """Vuelve a instalar los comandos del kit desde su nueva ubicación."""
     instalador = Path(kit) / "04_Recursos_Reutilizables" / "Adaptadores" / "Comandos_del_kit" / "instalar.py"
     if not instalador.is_file():
         return [f"No se reinstalaron los comandos: no existe {instalador}."]
     informe = []
-    for aplicacion in ("claude-code", "codex"):
+    home = home or Path.home()
+    destinos = {"claude-code": home / ".claude/skills", "codex": home / ".agents/skills",
+                "opencode": home / ".config/opencode/skills"}
+    for aplicacion, destino in destinos.items():
+        if not any("<!-- kit-universal:adaptador-claude-code -->" in p.read_text(encoding="utf-8", errors="replace")
+                   for p in destino.glob("kit-*/SKILL.md")):
+            continue
         r = subprocess.run([sys.executable, "-I", str(instalador), "--aplicacion", aplicacion, "--kit", kit], capture_output=True)
         informe.append(f"Comandos de {aplicacion}: " + ("reinstalados." if r.returncode == 0 else
                        f"falló la reinstalación (código {r.returncode}): {r.stderr.decode('utf-8', 'replace').strip()[:200]}"))
-    return informe
+    return informe or ["Comandos: ninguna aplicación tenía comandos del kit; no se crearon carpetas."]
 
 
 AYUDAS_DEL_ESCRITORIO = ("Actualizar accesos.cmd", "Horas por proyecto.cmd")
@@ -461,6 +475,31 @@ def reescribir_equipo_de_claude(home: Path, antes: str, despues: str, aplicar: b
                 respaldo.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(claude_md, respaldo / "CLAUDE.md")
                 escribir_atomico(claude_md, nuevo.encode("utf-8"))
+    for relativa in (".claude/settings.json", ".codex/hooks.json"):
+        ruta = home / relativa
+        if not ruta.is_file():
+            continue
+        bruto = ruta.read_bytes()
+        try:
+            texto = bruto.decode("utf-8-sig")
+            json.loads(texto)
+            nuevo = texto
+            for patron, reemplazo, _ in mp.reglas_de(antes, despues, pares):
+                nuevo = patron.sub(lambda _m, r=reemplazo: r, nuevo)
+            json.loads(nuevo)
+        except (ValueError, UnicodeError):
+            informe.append(f"- {relativa}: JSON ilegible; no se modificó.")
+            continue
+        if nuevo != texto:
+            informe.append(f"- {relativa}: rutas de ganchos actualizadas; revisar su aprobación en el cliente.")
+            if aplicar:
+                if ruta.read_bytes() != bruto:
+                    informe.append(f"- {relativa}: cambió durante la lectura; no se escribió.")
+                    continue
+                copia = respaldo.parent / relativa.lstrip(".")
+                copia.parent.mkdir(parents=True, exist_ok=True)
+                copia.write_bytes(bruto)
+                escribir_atomico(ruta, (b"\xef\xbb\xbf" if bruto.startswith(b"\xef\xbb\xbf") else b"") + nuevo.encode("utf-8"))
     claude_json = home / ".claude.json"
     if claude_json.is_file():
         informe += _reescribir_claude_json(claude_json, antes, despues, aplicar, respaldo, pares)
@@ -601,7 +640,7 @@ def ejecutar(antes: str, despues: str, aplicar: bool, forzar: bool, vecinos: boo
     informe.append("Rutas absolutas escritas en los archivos de los proyectos:")
     texto, fallos = reescribir(carpetas_a_reescribir(plan, Path(antes), Path(despues), aplicar), antes, despues, aplicar, historicas, plan.pares)
     informe += texto[:LIMITE_LINEAS] + ([f"  (+{len(texto) - LIMITE_LINEAS} líneas más)"] if len(texto) > LIMITE_LINEAS else [])
-    kit_informe, kit_nuevo = actualizar_kit_universal(home, antes, despues, aplicar, plan.pares)
+    kit_informe, kit_nuevo = actualizar_kit_universal(home, antes, despues, aplicar, plan.pares, plan.parcial)
     informe += kit_informe
     respaldo_escritorio = home / ".kit-universal" / "respaldos" / datetime.now().strftime("%Y%m%d-%H%M%S") / "escritorio"
     informe += reescribir_accesos(home, antes, despues, aplicar, plan.modo, respaldo_escritorio, plan.pares, plan.parcial)

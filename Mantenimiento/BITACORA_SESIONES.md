@@ -142,3 +142,4 @@ Una línea por sesión de trabajo: fecha, hora de cierre y qué se hizo. La dura
 | 2026-11-24 | 20:27 | MK-306 / DK-080: publicación del PARCHE 3.26.1 con MK-300 a MK-305, referencias conciliadas y evidencia local reutilizada; reinstalación y etiqueta de distribución; límites de observación conservados |
 | 2026-11-25 | 08:29 | Cierre continuado tras bloqueo por cuota: MK-305/306 conciliados; 3.26.1 publicada y etiqueta remota comprobada, comandos reinstalados; RK-190 conserva observación y ajuste de Web Tecno; próxima RK-183, sin iniciar transcripción |
 | 2026-11-27 | 14:52 | MK-307 / DK-081: separa perfiles Codex/OpenCode, protege bitácoras vigentes y corrige actualización sin acceso remoto; validación local proporcional y PARCHE sin publicar. |
+| 2026-11-27 | 21:17 | MK-308 / DK-082: tanda 2 aplicada con validación local proporcional; ganchos preparados sin activar, comandos reinstalados y PARCHE sin publicar. |
