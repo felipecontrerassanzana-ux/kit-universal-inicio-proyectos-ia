@@ -356,5 +356,6 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-314](Registro_mejoras/MK-314_y_siguientes.md)
 
+- MK-316 — Prioridad de cobertura automatica de lecturas en Codex tras las tandas actuales · 2026-11-28 · RK-88
 - MK-315 — Completa el bloque 2 con división íntegra de casos · 2026-11-28 · RK-64
 - MK-314 — Recupera la secuencia de aportes y repara los prerrequisitos de registros · 2026-11-28 · RK-191

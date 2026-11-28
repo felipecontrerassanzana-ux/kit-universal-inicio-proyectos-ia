@@ -2,6 +2,12 @@
 
 Tramo activo de la [historia](../MEMORIA_HISTORIA_KIT.md). Entradas recientes primero; los tramos anteriores conservan sus bytes.
 
+## 2026-11-28 · MK-316 / DK-092: cobertura Codex prioritaria despues de las tandas
+
+Felipe ordena que despues de terminar las tandas actuales se implemente prioritariamente en Codex la comprobacion automatica de lecturas como en Claude. La capacidad de leer Markdown existe; falta el lector de cobertura del registro Codex. RK-88 pasa de investigacion posterior a implementacion prioritaria en ese orden. Bloque 3 conserva su lugar; publicacion y etiqueta conservan sus condiciones.
+
+Estado que dejó de ser vigente: RK-88 figuraba como investigacion posterior de prioridad media. El bloque 3 seguia pendiente de indicacion de Felipe; en esta sesion lo autorizo como tanda documental, pendiente de resolver la eleccion de modelo para la revision integral. No habia implementacion de cobertura para Codex.
+
 ## 2026-11-28 · Bloque 2 completado y observación humana del gancho · MK-315
 
 DK-091: Felipe autoriza «haz la 2», tras presentar la división concreta, y pide continuar. Casos divididos con el procedimiento y las comprobaciones de MK-315. Corrección de seguimiento: el bloque 2 deja de estar pendiente; el bloque 3 no cambia. Felipe confirma avisos, porcentajes y tiempos de cinco horas y semanal en el cliente; se acredita esa observación humana y se conserva la comparación controlada pendiente. Al trasladar el corte anterior a esta subcarpeta se ajustan solo sus tres destinos relativos de enlaces con un ../.
