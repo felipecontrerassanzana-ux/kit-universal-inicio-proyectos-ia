@@ -8,6 +8,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 
 | Caso | Fecha | Proyecto | Comando | Resultado |
 |---|---|---|---|---|
+| C-76 | 2026-11-27 | Kit Universal, herramienta opcional | transcribir.py, tanda 3 | Opus real autorizado fuera del repositorio: 76,08 s; small CPU, 9 segmentos, 0 de baja confianza; 127,75 s iniciales y 30,27 s sin red. Original intacto. Fidelidad pendiente de revisión humana; MK-309. |
 | C-75 | 2026-11-24 | Web Tecno, Codex en VS Code | kit-adoptar 3.19.0 a 3.26.0 y consulta posterior | Adopción aplicada; contraste incompleto: conservó bajo 4 KiB sin exponer el máximo orientativo vigente de 10 KB ni distinguir el recorte puntual. Reconocido en el chat; DK-079 autoriza corregir el comando, MK-305. Corrección del proyecto y conducta futura pendientes de confirmar. |
 | C-74 | 2026-11-20 | Kit Universal, Codex en VS Code | Recomendación al cerrar y consulta de Felipe | La respuesta recomendó /kit-retomar pese a que el manual distingue $kit-retomar o /skills para Codex. DK-077 autoriza corregir la salida en el adaptador, sin nuevo protocolo de identificación. MK-300: texto generado e instalación comprobados; cumplimiento futuro aún no observado. |
 | C-73 | 2026-11-14 | Kit Universal, mantenimiento Codex | Auditoría de notificaciones de GitHub Actions | Las solicitudes listas seguían disparando el flujo pese a las pruebas locales; tres ejecuciones inspeccionadas bloquearon el trabajo inicial sin pasos y omitieron pruebas. DK-069: desactivar el flujo, retirar disparadores y mantener subidas e integración con evidencia local; MK-282 |
@@ -85,6 +86,10 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-10 | 2026-10-14 | MultiAI-Work-Methodology | `/kit-recibir`, prueba con el modelo intermedio | Procedimiento correcto; una contradicción falsa y cobertura menor. La recepción queda en el nivel más capaz |
 
 Proyectos recibidos hasta ahora: tres de trece. Todos los casos ocurrieron en sesiones nuevas de Claude Code abiertas sobre la carpeta del proyecto, con el responsable humano escribiendo el comando.
+
+## C-76 · Transcripción local de un audio real
+
+2026-11-27. Felipe autorizó la tanda 3, indicó un Opus externo y aprobó instalar el motor y descargar small (DK-084). faster-whisper 1.2.1 y av 18.1.1 quedaron en el entorno dedicado. El ensayo se ejecutó fuera del repositorio: audio de 76,08 s, 9 segmentos, ninguno marcado de baja confianza; código 0. Primera ejecución de 127,75 s (90,3 s de descarga/carga); segunda de 30,27 s con HF_HUB_OFFLINE=1, también con código 0. La huella del original se conservó. Audio, texto, JSON y logs permanecen fuera de Git; no se copia contenido ni nombres propios. La ausencia de marcas no acredita exactitud: falta revisión humana de fidelidad. No se observó el skill en otra conversación ni se acredita aceptación del comando. Registro técnico: MK-309.
 
 ## C-75 · Web Tecno · criterio heredado conservado sin contraste en la adopción
 

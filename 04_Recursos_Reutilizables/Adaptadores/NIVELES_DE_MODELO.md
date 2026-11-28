@@ -12,6 +12,8 @@ Qué nivel conviene a cada tarea está en el [componente 05](../../01_Inicio_Uni
 | Intermedio | Seguir un procedimiento escrito paso a paso, llamar a herramientas sin errores, redactar con un alcance claro | Medio: unas decenas de miles de tokens libres tras cargar las reglas y el comando |
 | Rápido | Responder una consulta puntual leyendo pocos archivos | Corto |
 
+`kit-transcribir` usa el nivel intermedio para seguir el procedimiento de la herramienta local.
+
 Un modelo local o de ventana chica queda en el nivel rápido aunque sea bueno en conversación: lo que decide el nivel es si sostiene llamadas a herramientas confiables y si el comando cabe en su contexto. Las pruebas con modelos locales de 32K ya lo mostraron (DK-027).
 
 ## Cómo cambiar de modelo en cada aplicación

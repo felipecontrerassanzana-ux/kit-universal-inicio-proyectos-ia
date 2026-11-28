@@ -7,7 +7,8 @@ Uso:
 Lo usa `sesion.py retomar` en su bloque «Entorno disponible» (RK-159). Detecta por código, en solo lectura y con
 un tope de pocos segundos por consulta: el sistema operativo; WSL con sus distribuciones y su estado (sin arrancarlas
 y sin contar las de Docker Desktop); Python, sus otras versiones instaladas y si tiene pip; Git; `gh` y si tiene
-sesión; PowerShell 7 y Windows PowerShell 5.1 con PSScriptAnalyzer; ruff, como módulo de Python y en el PATH; y los módulos de Python que el kit necesita (`Codigo/modulos_python.json`: PyMuPDF y Pillow, para los informes).
+sesión; PowerShell 7 y Windows PowerShell 5.1 con PSScriptAnalyzer; ruff, como módulo de Python y en el PATH; y los módulos de Python que el kit necesita (`Codigo/modulos_python.json`: PyMuPDF y Pillow, para los informes); y la transcripción de audio, que es opcional y vive en un entorno propio
+(`Codigo/Transcripcion/transcribir.py`, RK-183).
 
 Existe porque una retoma propuso «ver qué hay en este equipo para probarlo (WSL o Docker)» cuando `wsl -l -v` lo
 respondía al instante, y nada lo recordaba tras un `/clear`. Se detecta y no se escribe en la memoria, porque un
@@ -186,6 +187,37 @@ def pymupdf(correr: Ejecutor) -> list[str]:
     return modulo_python(correr, "pymupdf", "pymupdf")
 
 
+def carpeta_de_transcripcion() -> Path:
+    """La carpeta del entorno propio de la transcripción: la misma regla que `Transcripcion/transcribir.py`."""
+    base = os.environ.get("KIT_TRANSCRIPCION_DIR")
+    return Path(base) if base else Path.home() / ".kit-universal" / "transcripcion"
+
+
+def transcripcion(correr: Ejecutor, es_windows: bool, carpeta: Path | None = None) -> list[str]:
+    """El motor de transcripción (RK-183). Es opcional y no está en el Python de esta herramienta sino en un entorno
+    propio: se le pregunta a ese Python. La línea sale siempre, para que una sesión sepa que la herramienta existe
+    antes de armar un entorno por su cuenta."""
+    carpeta = carpeta or carpeta_de_transcripcion()
+    python_propio = carpeta / "venv" / ("Scripts/python.exe" if es_windows else "bin/python")
+    r = correr([str(python_propio), "-c", "import importlib.metadata as m; print(m.version('faster-whisper'))"], SEGUNDOS)
+    version = version_en(decodificar(r[1])) if r and r[0] == 0 else ""
+    if version:
+        return [f"TRANSCRIPCION: faster-whisper {version} (entorno propio en {carpeta}; se usa con `Codigo/Transcripcion/transcribir.py`)"]
+    if r and r[0] == 126:
+        return ["TRANSCRIPCION: SIN_COMPROBAR (acceso denegado al entorno propio)"]
+    if r is None or (r[0] != 0 and b"PackageNotFoundError" not in r[1]):
+        try:
+            python_propio.stat()
+        except FileNotFoundError:
+            pass
+        except OSError:
+            return ["TRANSCRIPCION: SIN_COMPROBAR (sin acceso al entorno propio)"]
+        else:
+            return ["TRANSCRIPCION: SIN_COMPROBAR (la consulta falló; no acredita ausencia)"]
+    return ["TRANSCRIPCION: FALTA (opcional, para pasar audio y video a texto; se instala con "
+            "`Codigo/Transcripcion/transcribir.py instalar`, con autorización de la persona)"]
+
+
 def informe(correr: Ejecutor = ejecutar, hallar: Callable[[str], str | None] = shutil.which,
             es_windows: bool | None = None) -> list[str]:
     """Las líneas del bloque «Entorno disponible». No escribe nada; las consultas van en paralelo."""
@@ -194,6 +226,7 @@ def informe(correr: Ejecutor = ejecutar, hallar: Callable[[str], str | None] = s
               lambda: git(correr, hallar), lambda: gh(correr, hallar), lambda: powershell(correr, hallar, windows),
               lambda: ruff(correr, hallar)]
     tareas += [(lambda m=m: modulo_python(correr, m["modulo"], m["paquete"])) for m in modulos_requeridos()]
+    tareas.append(lambda: transcripcion(correr, windows))
     with ThreadPoolExecutor(max_workers=len(tareas)) as grupo:
         partes = list(grupo.map(lambda t: t(), tareas))
     lineas = [l for parte in partes for l in parte]
@@ -242,6 +275,8 @@ def _cumple(requisito: str, lineas: list[str]) -> bool | None:
         return hay("PSSCRIPTANALYZER", "falta en")
     if requisito == "ruff":
         return hay("RUFF", "FALTA")
+    if requisito == "transcripcion":
+        return hay("TRANSCRIPCION", "FALTA")
     for modulo in modulos_requeridos():
         if requisito == modulo["paquete"]:
             return hay(modulo["paquete"].upper(), "FALTA")
@@ -272,7 +307,8 @@ def cruzar_requisitos(declarados: list[str], lineas: list[str]) -> list[str]:
 
 _CLAVES = {"wsl": "WSL", "python": "PYTHON", "git": "GIT", "gh": "GH", "gh-sesion": "GH", "powershell-7": "POWERSHELL_7",
            "pwsh": "POWERSHELL_7", "powershell-5.1": "POWERSHELL_5", "powershell-5": "POWERSHELL_5",
-           "psscriptanalyzer": "PSSCRIPTANALYZER", "ruff": "RUFF", "pymupdf": "PYMUPDF", "pillow": "PILLOW"}
+           "psscriptanalyzer": "PSSCRIPTANALYZER", "ruff": "RUFF", "pymupdf": "PYMUPDF", "pillow": "PILLOW",
+           "transcripcion": "TRANSCRIPCION"}
 
 
 def main() -> int:

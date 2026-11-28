@@ -8,6 +8,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+### Agregado
+
+- Transcripción local opcional preparada y validada técnicamente; aceptación e integración pendientes ([MK-309](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ### Corregido
 
 - Completa la tanda 2 de identidad, consumo preventivo y herramientas locales ([MK-308](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).

@@ -202,7 +202,7 @@ try {
         $destino = Join-Path $temporal "comandos-estados"
         Instalar-ComandosDePrueba $destino
         $todos = @(Obtener-ComandosInstalados -Raiz $kit -Aplicacion "claude-code" -Destino $destino)
-        Exigir ($todos.Count -eq 11 -and @($todos | Where-Object { $_.estado -ne "al día" }).Count -eq 0) "Recién instalados, los once debían estar al día: $(($todos | ForEach-Object { $_.nombre + '=' + $_.estado }) -join ' ')"
+        Exigir ($todos.Count -eq 12 -and @($todos | Where-Object { $_.estado -ne "al día" }).Count -eq 0) "Recién instalados, los doce debían estar al día: $(($todos | ForEach-Object { $_.nombre + '=' + $_.estado }) -join ' ')"
         Exigir ((Normalizar-RutaKit $todos[0].raiz) -eq (Normalizar-RutaKit $kit)) "La raíz leída del comando no es la de este kit: $($todos[0].raiz)"
 
         $retomar = Join-Path $destino "kit-retomar\SKILL.md"
@@ -249,7 +249,7 @@ try {
         $lista = @(Leer-RegistroInstalacion $datos)
         Exigir ($lista.Count -eq 1 -and $lista[0].que -match "claude-code" -and $lista[0].detalle -match [regex]::Escape((Obtener-VersionKit -Raiz $kit))) "No registró los comandos con su versión: $($lista | ConvertTo-Json -Compress)"
         Exigir ($real.texto -match "Aplicación: claude-code" -and $real.texto -notmatch "├|Ã") "Las tildes de la salida de instalar.py se leyeron mal: $($real.texto)"
-        Exigir ($real.texto -match "Python: " -and $real.texto -match "antes: 0" -and $real.texto -match "después: 11") "El log debía decir el Python usado y cuántos comandos había antes y después: $($real.texto)"
+        Exigir ($real.texto -match "Python: " -and $real.texto -match "antes: 0" -and $real.texto -match "después: 12") "El log debía decir el Python usado y cuántos comandos había antes y después: $($real.texto)"
     }
 
     Probar-Caso "Paso 04: avisa si se fuerza un destino común de pruebas" {
@@ -262,7 +262,7 @@ try {
         $destino = Join-Path $temporal "comandos-versiones"
         Instalar-ComandosDePrueba $destino
         $ok = Ejecutar-Paso "10-versiones.ps1" @("-Aplicaciones", "claude-code", "-Destino", $destino, "-CarpetaDatos", $datosPrueba)
-        Exigir ($ok.codigo -eq 0 -and $ok.texto -match "kit-retomar" -and $ok.texto -match "al d") "Debía informar los once al día: $($ok.texto)"
+        Exigir ($ok.codigo -eq 0 -and $ok.texto -match "kit-retomar" -and $ok.texto -match "al d") "Debía informar los doce al día: $($ok.texto)"
         $archivo = Join-Path $destino "kit-informe\SKILL.md"
         Escribir-Archivo $archivo ((Get-Content -LiteralPath $archivo -Raw -Encoding UTF8) -replace "kit-universal:version [^ >]+ -->", "kit-universal:version 0.0.1 -->")
         $viejo = Ejecutar-Paso "10-versiones.ps1" @("-Aplicaciones", "claude-code", "-Destino", $destino, "-CarpetaDatos", $datosPrueba)
