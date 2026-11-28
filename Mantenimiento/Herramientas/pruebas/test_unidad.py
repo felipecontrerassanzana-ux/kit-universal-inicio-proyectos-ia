@@ -68,6 +68,47 @@ class Base(unittest.TestCase):
 
 
 class PruebasRegistrar(Base):
+    def test_tramo_111_prevalece_sobre_099_sin_orden_lexicografico(self) -> None:
+        indice = self.raiz / 'Mantenimiento/REGISTRO_MEJORAS_KIT.md'
+        for numero in ('099', '111'):
+            (indice.parent / f'Registro_mejoras/MK-{numero}_y_siguientes.md').write_text('# Tramo\n', encoding='utf-8')
+        indice.write_text('## [Nuevo](Registro_mejoras/MK-111_y_siguientes.md)\n\n'
+                          '## [Viejo](Registro_mejoras/MK-099_y_siguientes.md)\n', encoding='utf-8')
+        self.assertEqual(un.tramo_reciente(un.Texto(indice), indice.parent)[0].name, 'MK-111_y_siguientes.md')
+
+    def test_rotacion_abre_tramos_vacios_sin_tocar_los_anteriores(self) -> None:
+        anteriores = {p: p.read_bytes() for p in (self.raiz / 'Mantenimiento').rglob('*_y_siguientes.md')}
+        for indice, carpeta, nombre in [('REGISTRO_MEJORAS_KIT.md', 'Registro_mejoras', 'MK-004_y_siguientes.md'),
+                                         ('MEMORIA_HISTORIA_KIT.md', 'Historia_memoria', '2026-02-03_y_siguientes.md')]:
+            p = self.raiz / 'Mantenimiento' / indice
+            with p.open('a', encoding='utf-8') as f:
+                f.write(f'\n## [Nuevo]({carpeta}/{nombre})\n\n')
+            (p.parent / carpeta / nombre).write_text('# Tramo\n\nIntro.\n', encoding='utf-8')
+        self.registrar(historia={'titulo': 'Rotación', 'texto': 'Cambio', 'vigente': 'Corte anterior'})
+        for p, contenido in anteriores.items():
+            self.assertEqual(p.read_bytes(), contenido)
+        self.assertIn('## MK-004', self.leer('Mantenimiento/Registro_mejoras/MK-004_y_siguientes.md'))
+        self.assertEqual(ck.comprobar(self.raiz), [])
+
+    def test_tres_consumidores_eligen_tramo_activo_con_preambulo_y_orden(self) -> None:
+        import escribir_estado as ee
+
+        indice = self.raiz / 'Mantenimiento/MEMORIA_HISTORIA_KIT.md'
+        base = indice.parent
+        viejo = base / 'Historia_memoria/2026-01-02_y_siguientes.md'
+        nuevo = base / 'Historia_memoria/2026-11-28_y_siguientes.md'
+        nuevo.write_text('# Tramo\n\n## 2026-11-28 · Actual\n', encoding='utf-8')
+        anterior = f'## [Viejo](Historia_memoria/{viejo.name})\n\n- 2026-01-02 · Primera\n'
+        actual = f'## [Actual](<Historia_memoria/{nuevo.name}>)\n\n- 2026-11-28 · Actual\n'
+        for secciones in (actual + anterior, anterior + actual):
+            indice.write_text(f'# Historia\n\n[ejemplo](Historia_memoria/{viejo.name})\n\n' + secciones, encoding='utf-8')
+            self.assertEqual(un.tramo_reciente(un.Texto(indice), base)[0], nuevo.resolve())
+            self.assertEqual(ee.tramo_mas_reciente(indice, indice.read_text(encoding='utf-8')), nuevo.resolve())
+            self.assertEqual(ck.comprobar_indices(self.raiz), [])
+        nuevo.unlink()
+        with self.assertRaises(un.ErrorDeUso):
+            un.tramo_reciente(un.Texto(indice), base)
+
     def test_el_kit_sintetico_empieza_coherente(self) -> None:
         self.assertEqual(ck.comprobar(self.raiz), [])
 
@@ -175,6 +216,16 @@ class PruebasConCRLF(Base):
 
 
 class PruebasPublicar(Base):
+    def test_publicar_concilia_kit_en_cabecera_sin_reescribir_cuerpo_historico(self) -> None:
+        self.registrar(changelog=[{'tipo': 'Corregido', 'linea': 'Cabeceras'}])
+        p = self.raiz / '03_Modulos_Especializados/Iniciador.md'
+        p.parent.mkdir(parents=True)
+        p.write_text('# Iniciador\n\nAlineado con kit 1.0.0.\n' + '\n' * 10 + 'Antecedente: kit 1.0.0.\n', encoding='utf-8')
+        self.publicar()
+        texto = p.read_text(encoding='utf-8')
+        self.assertIn('Alineado con kit 1.0.1.', texto)
+        self.assertIn('Antecedente: kit 1.0.0.', texto)
+
     def publicar(self, version: str = "1.0.1", simular: bool = False) -> tuple[list[str], list[str]]:
         cambios, avisos = un.plan_publicar(self.raiz, version, "se corrige algo", "Todo comprobado.", un.ADOPCION_POR_DEFECTO, "2026-02-03")
         return un.aplicar(self.raiz, cambios, simular), avisos
@@ -210,7 +261,7 @@ class PruebasPublicar(Base):
 
     def test_avisa_de_un_documento_que_cita_la_version_y_no_se_pudo_cambiar(self) -> None:
         self.registrar(changelog=[{"tipo": "Agregado", "linea": "Algo"}])
-        (self.raiz / "OTRO.md").write_text("Este documento dice kit 1.0.0 de otra forma.\n", encoding="utf-8")
+        (self.raiz / "OTRO.md").write_text("\n" * 10 + "Este documento dice kit 1.0.0 de otra forma.\n", encoding="utf-8")
         _, avisos = self.publicar()
         self.assertTrue(any("OTRO.md" in a for a in avisos))
 

@@ -132,7 +132,7 @@ Para probar los comandos sin tocar un proyecto real, el banco clona un proyecto 
 
 ### 5.7. Redacción para personas
 
-Muchos proyectos terminan en documentos que lee una gerencia o un cliente. El kit separa el estilo denso que lee la IA de la prosa que lee una persona: un método de narrativa con criterios editoriales, un revisor automático (`revision_redaccion.py`) que marca repeticiones y oraciones sobrecargadas, una plantilla de informe ejecutivo con variantes (cierre, avance, decisión) y un generador de PDF sin dependencias.
+Muchos proyectos terminan en documentos que lee una gerencia o un cliente. El kit separa el estilo denso que lee la IA de la prosa que lee una persona: un método de narrativa con criterios editoriales, un revisor automático (`revision_redaccion.py`) que marca repeticiones y oraciones sobrecargadas, una plantilla de informe ejecutivo con variantes (cierre, avance, decisión) y un generador de HTML y PDF con un navegador local. La revisión del PDF usa PyMuPDF y la preparación de capturas, Pillow.
 
 ### 5.8. Pruebas ligadas al código
 

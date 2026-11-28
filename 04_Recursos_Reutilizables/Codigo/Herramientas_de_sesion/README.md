@@ -17,7 +17,7 @@ python sesion.py bitacora "Lo que se hizo en la sesión, en una frase." [--proye
 - La línea queda como `| 2026-11-03 | 18:07 | frase |`. El texto se reduce a una sola línea y las barras verticales se escapan para no romper la tabla.
 - Conserva los saltos de línea del archivo (LF o CRLF) y no cambia nada más que esa línea nueva al final.
 - `--simular` muestra la línea sin escribirla.
-- Si el archivo existe y no termina en una tabla, no lo toca y sale con código 2. También sale con 2 si el texto está vacío o la carpeta no existe.
+- Si el archivo existe, conserva su formato de tabla o lista (`- AAAA-MM-DD HH:MM — texto`). Si no reconoce ninguno, no lo toca y sale con código 2. También sale con 2 si el texto está vacío o la carpeta no existe.
 
 Un proyecto que registra sus sesiones en otro documento, con otra forma, sigue usándolo: esta orden solo escribe `BITACORA_SESIONES.md`.
 
@@ -113,7 +113,7 @@ python sesion.py bloqueo [--colocar] [--proyecto RUTA] [--simular]
 
 - pone ese texto en lugar del apartado «Estado vigente» de la memoria, sin tocar el resto;
 - pasa el anterior, sin cambiar su texto, a la historia de la memoria como una entrada `## fecha · título`, con la fecha de hoy y el título de `--titulo` (por defecto, «Estado vigente anterior» con su fecha). La historia es el archivo que la memoria enlaza, uno `*HISTORIA*.md` junto a ella, el de `--historia` o la sección «Historia» de la misma memoria; si no hay ninguna, crea `MEMORIA_HISTORIA.md` junto a ella y avisa que el estado debería enlazarla;
-- respeta el orden del archivo (la más reciente primero o al final, según sus fechas). Si la historia está dividida según la regla 8, escribe al principio del tramo `…_y_siguientes.md` y su línea al principio de la lista de ese tramo en el índice;
+- respeta el orden del archivo (la más reciente primero o al final, según sus fechas). Si la historia está dividida, elige el tramo activo entre los encabezados enlazados del índice, según sus fechas o números; ignora enlaces de ejemplo en el preámbulo y se niega a escribir si falta un tramo declarado. El mantenimiento usa el mismo selector para registrar y comprobar entradas;
 - rehace los enlaces relativos del texto movido si la historia está en otra carpeta, y conserva los saltos de línea (LF o CRLF) de cada archivo.
 
 Se niega, sin tocar nada, si el estado nuevo no empieza con su encabezado, si pasa de unos 10 KB (`--forzar` lo acepta, solo si el responsable lo decide), si la memoria no tiene el apartado o si un archivo tiene BOM. Después de escribir vuelve a leer: si el estado nuevo no está en la memoria o el anterior no quedó en la historia, deja los archivos como estaban. `--simular` muestra la entrada sin escribir. La IA no necesita leer la historia para esto, que es lo que más crece de una sesión a otra.
@@ -144,7 +144,7 @@ python dividir_registro.py ARCHIVO.md --orden reciente-primero [--carpeta NOMBRE
 
 - `--orden` es obligatorio (`reciente-primero` o `antiguo-primero`): dice qué entrada va primero en el archivo y, con eso, cuál es el tramo más reciente, que se nombra por su primera entrada y `_y_siguientes`. Los demás se nombran por su primera y su última entrada.
 - Cada encabezado de nivel 2 (`## `, cambiable con `--nivel`) abre una entrada. El texto anterior a la primera queda en el índice, que suma un apartado «Cómo se usa» y una lista de títulos por tramo con su enlace. Quien lo use puede editar ese apartado después.
-- Las entradas quedan separadas por una línea en blanco. Los enlaces relativos que llevan suman un `../` por cada nivel de la carpeta, y los enlaces con ancla a otra entrada pasan a su tramo. Es lo único que cambia, y lo que se hace se dice.
+- Las entradas quedan separadas por una línea en blanco. Los enlaces relativos que llevan suman un `../` por cada nivel de la carpeta, también los destinos con espacios entre ángulos (`<...>`); los enlaces con ancla a otra entrada pasan a su tramo. Es lo único que cambia, y lo que se hace se dice.
 - **Antes de reemplazar el original, vuelve a leer del disco cada tramo** y comprueba que cada entrada está, una sola vez y completa, con el texto esperado. Si algo no coincide, borra lo que creó y deja el original intacto.
 - Se niega a dividir un archivo de menos de 200 KB, uno con cambios sin guardar en Git, uno con BOM, una carpeta de destino con contenido o entradas con identificadores repetidos que darían el mismo nombre de tramo; `--forzar` salta los dos primeros.
 - Informa los enlaces con ancla de otros documentos que apuntaban a una entrada. Con `--ajustar-enlaces` los reescribe; `--excluir DOCUMENTO` deja uno fuera, por ejemplo un corte congelado con su manifiesto de huellas, que no se toca. Sin la opción, solo informa.

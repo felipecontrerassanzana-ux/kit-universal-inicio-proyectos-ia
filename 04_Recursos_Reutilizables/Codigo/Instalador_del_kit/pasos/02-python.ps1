@@ -39,7 +39,7 @@ function Instalar-Modulos {
     $faltan = @($requeridos | Where-Object { -not (Probar-ModuloPython -Ruta $Python.Ruta -Modulo $_.modulo) })
     if ($faltan.Count -eq 0) { Write-Host "OMITIDO: $((@($requeridos | ForEach-Object { $_.paquete })) -join ', ') ya se importan con el Python $($Python.Version)."; return 0 }
     $paquetes = @($faltan | ForEach-Object { $_.paquete })
-    Write-Host "El Python $($Python.Version) no importa $($paquetes -join ', '), módulos que el kit necesita (PyMuPDF para los informes en PDF, Pillow para el logo)."
+    Write-Host "El Python $($Python.Version) no importa $($paquetes -join ', '), módulos que el kit necesita (PyMuPDF para los informes en PDF, Pillow para las capturas de los informes)."
     if ($Simular) { Write-Host "SIMULADO: instalaría $($paquetes -join ', ') con: $($Python.Ruta) -m pip install $($paquetes -join ' ')"; return 0 }
     if (-not $Confirmado) { Write-Host "FALTA CONFIRMACIÓN: $($paquetes -join ', ') no se instalan sin que la persona lo acepte."; return 1 }
     Write-Host "Instalando $($paquetes -join ', ') con pip. Puede tardar un minuto."

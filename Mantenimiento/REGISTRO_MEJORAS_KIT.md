@@ -6,7 +6,7 @@
 
 - Para encontrar una entrada, buscar su identificador en este índice y abrir su tramo, buscando en él el encabezado `## MK-NNN`. Los tramos no se leen enteros.
 - Una entrada nueva se escribe al principio del tramo más reciente, debajo de su párrafo inicial, con el formato de las últimas entradas: encabezado `## MK-NNN — título · fecha`, una tabla de problema, regla existente, brecha, cambio y archivos, y lo que se comprobó y lo que no. En la misma pasada se añade su línea al principio de la sección de ese tramo en este índice.
-- Cuando el tramo más reciente pase de unos 40 KB, la entrada siguiente abre un tramo nuevo, `MK-NNN_y_siguientes.md` con su primer identificador, y su sección al final de este índice. Un tramo no se renombra, para no romper los enlaces. Así se abrió `MK-111_y_siguientes.md`, porque el de MK-090 a MK-110 ya pasaba de 40 KB.
+- Cuando el tramo más reciente pase de unos 40 KB, la entrada siguiente abre un tramo nuevo, `MK-NNN_y_siguientes.md` con su primer identificador, y su sección en el orden cronológico de este índice. Un tramo no se renombra, para no romper los enlaces. Así se abrió `MK-111_y_siguientes.md`, porque el de MK-090 a MK-110 ya pasaba de 40 KB.
 - Lo escrito no se reescribe; una corrección se añade al final de su entrada, con su fecha.
 
 Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el texto de ninguna sección. Los tramos hasta MK-071 están en orden cronológico; desde MK-072, el más reciente va primero. MK-065 quedó al final de su tramo porque así estaba en el archivo único.
@@ -353,3 +353,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 - MK-113 — versión 3.7.0: registros que crecen en índice y tramos, y CHANGELOG según Keep a Changelog · 2026-11-02
 - MK-112 — versión 3.6.1: iniciador al día y lectura según el tamaño en el núcleo · 2026-11-02
 - MK-111 — registro de mejoras en índice y tramos, y roadmap solo con lo vigente · 2026-11-02
+
+## [Desde MK-314](Registro_mejoras/MK-314_y_siguientes.md)
+
+- MK-314 — Recupera la secuencia de aportes y repara los prerrequisitos de registros · 2026-11-28 · RK-191

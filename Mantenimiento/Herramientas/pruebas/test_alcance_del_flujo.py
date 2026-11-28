@@ -37,6 +37,10 @@ def grupo(nombre, cambiados, todo=False) -> list[str]:
 
 
 class PruebasLoQueCorreSegunLoQueCambio(unittest.TestCase):
+    def test_selector_de_tramos_arrastra_mantenimiento_sin_ampliar_otros_cambios(self) -> None:
+        self.assertEqual(todas([af.SESION + '/tramos_registro.py']), [SES, BAN, MAN])
+        self.assertEqual(todas([af.SESION + '/escribir_estado.py']), [SES, BAN])
+
     def test_documentos_sin_cambio_del_visor_no_disparan_conversion_global(self) -> None:
         cambiados = ["README.md", "Mantenimiento/ROADMAP_KIT.md", "CHANGELOG.md", "01_Inicio_Universal/05_AGENTS_PLANTILLA.md"]
         self.assertEqual(todas(cambiados), [])

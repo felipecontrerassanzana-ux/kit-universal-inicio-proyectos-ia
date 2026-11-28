@@ -58,8 +58,8 @@ El instalador solo reemplaza o retira comandos que llevan la marca de este adapt
 
 ## Comprobado y no comprobado
 
-El instalador tiene veintisiete pruebas automáticas en `pruebas/`, incluida la comprobación de que todas las rutas escritas en los comandos existen, la de que cada comando instalado lleva la versión del kit y la del retiro de obsoletos.
+El instalador tiene pruebas automáticas en `pruebas/`, incluida la comprobación de que todas las rutas escritas en los comandos existen, la de que cada comando instalado lleva la versión del kit y la del retiro de obsoletos.
 
 Con Claude Code, once de los doce comandos se observaron al menos una vez; `/kit-transcribir`, no. `/kit-recibir`, `/kit-adoptar`, `/kit-retomar`, `/kit-revisar`, `/kit-cierre`, `/kit-redactar`, `/kit-informe`, `/kit-reorganizar` e `/kit-iniciar` se vieron sobre proyectos reales; `/kit-cierre` cierra cada sesión del mantenimiento del kit antes de retomar la siguiente. `/kit-pausar` y `/kit-reactivar` se vieron solo sobre copias, y falta un uso real de los dos.
 
-En ChatGPT Codex se observaron el instalador, los comandos de entrada y de cierre en un proyecto nuevo, `/kit-iniciar`; `/kit-adoptar` se cargó en un chat reabierto, pero faltan una recepción y una adopción completas con un modelo de Codex, y el resto de los comandos no se observó. En OpenCode 2.1.3 se observó `@kit-adoptar` en dos proyectos, con los fallos que recogen los casos C-17 y C-18 del mantenimiento; el resto de los comandos no se observó.
+En ChatGPT Codex se observaron el instalador, los comandos de entrada y de cierre en un proyecto nuevo, `/kit-iniciar`; se observó una adopción real en VS Code con contraste incompleto de un criterio heredado. El comando se reforzó después; falta observar ese contraste corregido y una recepción completa. Los ensayos de continuidad en terminal no acreditan por sí solos otros clientes. En OpenCode 2.1.3 se observó `@kit-adoptar` en dos proyectos, con los fallos que recogen los casos C-17 y C-18 del mantenimiento; el resto de los comandos no se observó.

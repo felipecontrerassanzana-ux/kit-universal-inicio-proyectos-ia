@@ -48,6 +48,17 @@ class Base(unittest.TestCase):
 
 
 class PruebasDivision(Base):
+    def test_enlaces_con_angulos_espacios_y_ancla_se_conservan_al_dividir(self) -> None:
+        self.escribir(registro(extra={2: '[plan](<02 Diseño/Plan.md#sec>)\n'}))
+        origen = self.raiz / 'Ver registro.md'
+        origen.write_text('[caso](<REG.md#mk-002--título-número-2>)', encoding='utf-8')
+        self.dividir(ajustar=True)
+        textos = '\n'.join(self.tramos().values())
+        self.assertIn('[plan](<../02 Diseño/Plan.md#sec>)', textos)
+        entrante = origen.read_text(encoding='utf-8')
+        self.assertIn('(<REG_tramos/', entrante)
+        self.assertIn('#mk-002--título-número-2>)', entrante)
+
     def test_cada_entrada_queda_una_sola_vez_con_el_mismo_texto(self) -> None:
         original = registro()
         self.escribir(original)

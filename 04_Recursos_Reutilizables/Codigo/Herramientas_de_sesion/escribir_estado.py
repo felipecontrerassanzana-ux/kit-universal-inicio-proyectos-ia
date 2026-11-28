@@ -19,6 +19,7 @@ from datetime import date
 from pathlib import Path
 
 import estado_proyecto as ep
+from tramos_registro import tramo_activo
 
 ENTRADA_DE_HISTORIA = re.compile(r"^## ")
 FECHA = re.compile(r"\d{4}-\d{2}-\d{2}")
@@ -134,13 +135,12 @@ def ubicar_historia(memoria: Path, texto_memoria: str, indicada: Path | None) ->
 
 
 def tramo_mas_reciente(indice: Path, texto: str) -> Path | None:
-    """Si la historia es un índice de tramos (regla 8), el tramo `…_y_siguientes.md` que enlaza."""
-    for m in ENLACE_MD.finditer(texto):
-        if m.group(1).strip().endswith("_y_siguientes.md"):
-            candidato = (indice.parent / m.group(1).strip()).resolve()
-            if candidato.is_file():
-                return candidato
-    return None
+    """Tramo activo identificado por las secciones del índice."""
+    try:
+        elegido = tramo_activo(indice, texto)
+    except ValueError as error:
+        raise ErrorDeEscritura(str(error)) from error
+    return elegido[0] if elegido else None
 
 
 def reciente_primero(lineas: list[str]) -> bool:
@@ -335,7 +335,7 @@ def reemplazar_estado(raiz: Path, nuevo: Path, titulo: str | None, hoy: date, hi
         escrita, _ = leer_con_saltos(memoria)
         if nuevo_texto not in escrita or (anterior in escrita and anterior != nuevo_texto):
             raise ErrorDeEscritura("la memoria escrita no quedó como se esperaba")
-        historia_escrita = "".join(leer_con_saltos(r)[0] for r, _, _ in cambios)
+        historia_escrita = "".join(leer_con_saltos(r)[0] for r, _, _ in (cambios[1:] if len(cambios) > 1 else cambios))
         if historia_escrita.count(cuerpo_movido) < 1:
             raise ErrorDeEscritura("el estado anterior no quedó en la historia")
     except Exception:

@@ -27,6 +27,16 @@ def kit_minimo(raiz: Path) -> None:
 
 
 class PruebasEnlaces(unittest.TestCase):
+    def test_picture_local_multilinea_y_ejemplos_excluidos(self) -> None:
+        with tempfile.TemporaryDirectory() as carpeta:
+            raiz = Path(carpeta)
+            escribir(raiz, 'ok.svg', '<svg/>')
+            escribir(raiz, 'a.md', '<picture>\n<source\n srcset="ok.svg 1x, falta.svg 2x">\n<img src="ok.svg">\n</picture>\n'
+                     '```html\n<img src="ejemplo.svg">\n```\n`<img src="otro.svg">`\n<img src="data:image/png;base64,AA">\n')
+            problemas = ck.comprobar_enlaces(raiz)
+            self.assertEqual(len(problemas), 1)
+            self.assertIn('falta.svg', problemas[0])
+
     def setUp(self) -> None:
         self._tmp = tempfile.TemporaryDirectory()
         self.raiz = Path(self._tmp.name)
@@ -92,8 +102,8 @@ class PruebasVersionMarcadoresIndices(unittest.TestCase):
         escribir(self.raiz, "03_Modulos_Especializados/M/README.md", "Módulo · referencia kit 1.2.0; no se comprueba.\n")
         escribir(self.raiz, "Mantenimiento/NOTA.md", "referencia kit 0.0.1\n")
         problemas = ck.comprobar_version(self.raiz)
-        self.assertEqual(len(problemas), 1)
-        self.assertIn("MANUAL_USUARIO.md dice kit 1.2.0", problemas[0])
+        self.assertEqual(len(problemas), 2)
+        self.assertTrue(any("MANUAL_USUARIO.md dice kit 1.2.0" in p for p in problemas))
 
     def test_marcador_de_ruta_en_plantilla(self) -> None:
         escribir(self.raiz, "04_Recursos_Reutilizables/Plantillas/11_X.md", "uno\nDetalle: [RUTA_DEL_KIT]/x.md\n")
@@ -111,7 +121,7 @@ class PruebasVersionMarcadoresIndices(unittest.TestCase):
 
     def test_entrada_del_tramo_reciente_sin_linea_en_el_indice(self) -> None:
         escribir(self.raiz, "Mantenimiento/MEMORIA_HISTORIA_KIT.md",
-                 "[t](Historia_memoria/t_y_siguientes.md)\n\n- 2026-01-01 · Primera\n")
+                 "## [t](Historia_memoria/t_y_siguientes.md)\n\n- 2026-01-01 · Primera\n")
         escribir(self.raiz, "Mantenimiento/Historia_memoria/t_y_siguientes.md",
                  "# Tramo\n\n## 2026-01-02 · Nueva\n\n## 2026-01-01 · Primera\n")
         problemas = ck.comprobar_indices(self.raiz)

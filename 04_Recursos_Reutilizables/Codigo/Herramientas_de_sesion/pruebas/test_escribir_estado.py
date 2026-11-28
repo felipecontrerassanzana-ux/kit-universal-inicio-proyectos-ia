@@ -103,6 +103,23 @@ class Estado(Base):
         indice = self.leer("Documentos/MEMORIA_HISTORIA.md")
         self.assertLess(indice.index("- 2026-11-04 · C"), indice.index("- 2026-11-02 · B"))
 
+    def test_no_certifica_historia_ausente_por_texto_repetido_en_estado_nuevo(self) -> None:
+        self.memoria()
+        historia = self.escribir('Documentos/MEMORIA_HISTORIA.md', '# Historia\n')
+        memoria = self.raiz / 'Documentos/MEMORIA_PERSISTENTE.md'
+        original = memoria.read_bytes()
+        self.nuevo.write_text(NUEVO + '\nLo de ayer. Ver [decisiones](DECISIONES.md).\n', encoding='utf-8')
+        escribir = ee.escribir_con_saltos
+
+        def omitir_historia(ruta, texto, salto):
+            if ruta != historia:
+                escribir(ruta, texto, salto)
+
+        with mock.patch.object(ee, 'escribir_con_saltos', side_effect=omitir_historia):
+            with self.assertRaisesRegex(ee.ErrorDeEscritura, 'no quedó en la historia'):
+                ee.reemplazar_estado(self.raiz, self.nuevo, 'C', HOY)
+        self.assertEqual(memoria.read_bytes(), original)
+
     def test_indice_numerado_con_tramos_de_nivel_3_y_titulo_antes_de_la_fecha(self) -> None:
         self.memoria()
         self.escribir("Documentos/MEMORIA_HISTORIA.md",
