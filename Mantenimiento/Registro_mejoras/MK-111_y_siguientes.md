@@ -2,6 +2,14 @@
 
 Tramo del [registro de mejoras](../REGISTRO_MEJORAS_KIT.md). La entrada más reciente va primero.
 
+## MK-313 — Publicacion MENOR 3.27.0 y configuracion personal del gancho · 2026-11-28 · RK-187
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Mejoras acumuladas sin distribucion por etiqueta y gancho de consumo preparado sin configurar | DK-089, DK-015/058, DK-067/069/070 y cadencia DK-051/071 | Publicacion, configuracion y observacion del cliente son efectos distintos | Formaliza 3.27.0, concilia referencias y arquitectura afectada; configura UserPromptSubmit con respaldo y conserva SessionStart; reinstala doce comandos por aplicacion | README, manual, arquitectura, referencias del modulo y perfiles, CHANGELOG, decisiones, memoria, casos y registros; configuracion personal fuera de Git |
+
+Felipe confirma las tres acciones enumeradas: activar gancho personal, comprobarlo en este cliente y publicar/etiquetar la MENOR acumulada (DK-089). Se publica MK-307 a MK-312; MENOR por politica nuclear de bandejas MK-311. Evidencia tecnica previa conservada por unidad, sin repetir suites validas. C-77: comando configurado ejecutado directamente con registro identificado, codigo 0 y stderr vacio; 228971 tokens observados, cuenta primary 85 %, reinicio 12:30 local. Configuracion respaldada fuera de Git, SessionStart intacto; no se altera confianza de ganchos. Aprobacion efectiva y disparo por el cliente pendientes de observar; se pide a Felipe el paso manual. No acredita aviso dentro de una llamada ni comparacion de modelos. Doce comandos personales de Codex y doce de Claude reinstalados en 3.27.0; OpenCode personal no se instala por esta unidad. Se concilian cabecera antigua del iniciador de traspaso, enlaces srcset locales y descripcion de cuota/pruebas en arquitectura al revisar la publicacion nuclear; no ejecuta los bloques 2/3 restantes. Fuente oficial de ganchos consultada el 2026-11-28: https://learn.chatgpt.com/docs/hooks; el cliente exige revisar y confiar el gancho antes de ejecutarlo. Verificacion proporcional de esta unidad: metadatos de version, enlaces y formato, diferencias Git y copias instaladas; sin cambio de codigo ni riesgo ejecutable nuevo, sin suites ni Actions. Revision editorial IA del contenido afectado; falta lectura externa. Distribucion y etiqueta se comprueban en Git tras integrar; no se modifican proyectos usuarios.
+
 ## MK-312 — Completa el bloque 5 de consumo y cuota sobre MK-308 · 2026-11-28 · RK-187
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

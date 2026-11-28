@@ -8,6 +8,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 
 | Caso | Fecha | Proyecto | Comando | Resultado |
 |---|---|---|---|---|
+| C-77 | 2026-11-28 | Kit Universal, mantenimiento Codex | Configuración personal y ejecución directa de aviso_consumo.py | DK-089: UserPromptSubmit añadido conservando SessionStart, respaldo local de bytes. Ejecución directa del comando con el registro identificado: código 0, aviso de 228971 tokens y cuota de cuenta primary 85 %, reinicio 12:30 local. No acredita disparo del cliente; aprobación y observación interactiva pendientes. |
 | C-76 | 2026-11-27 | Kit Universal, herramienta opcional | transcribir.py, tanda 3 | Opus real autorizado fuera del repositorio: 76,08 s; small CPU, 9 segmentos, 0 de baja confianza; 127,75 s iniciales y 30,27 s sin red. Original intacto. Fidelidad pendiente de revisión humana; MK-309. |
 | C-75 | 2026-11-24 | Web Tecno, Codex en VS Code | kit-adoptar 3.19.0 a 3.26.0 y consulta posterior | Adopción aplicada; contraste incompleto: conservó bajo 4 KiB sin exponer el máximo orientativo vigente de 10 KB ni distinguir el recorte puntual. Reconocido en el chat; DK-079 autoriza corregir el comando, MK-305. Corrección del proyecto y conducta futura pendientes de confirmar. |
 | C-74 | 2026-11-20 | Kit Universal, Codex en VS Code | Recomendación al cerrar y consulta de Felipe | La respuesta recomendó /kit-retomar pese a que el manual distingue $kit-retomar o /skills para Codex. DK-077 autoriza corregir la salida en el adaptador, sin nuevo protocolo de identificación. MK-300: texto generado e instalación comprobados; cumplimiento futuro aún no observado. |
@@ -86,6 +87,10 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 | C-10 | 2026-10-14 | MultiAI-Work-Methodology | `/kit-recibir`, prueba con el modelo intermedio | Procedimiento correcto; una contradicción falsa y cobertura menor. La recepción queda en el nivel más capaz |
 
 Proyectos recibidos hasta ahora: tres de trece. Todos los casos ocurrieron en sesiones nuevas de Claude Code abiertas sobre la carpeta del proyecto, con el responsable humano escribiendo el comando.
+
+## C-77 · Gancho personal de consumo: configuración y ejecución directa
+
+2026-11-28. DK-089 autoriza configurar el gancho personal, comprobarlo en el cliente y publicar la MENOR acumulada. Se añadió UserPromptSubmit en la configuración personal de Codex conservando SessionStart y con respaldo local del archivo original; no se modificó la confianza del gancho. El comando configurado se ejecutó con los campos de identidad, carpeta y registro de esta sesión: código 0, stderr vacío, aviso de 228971 tokens observados y cuota de cuenta compartida primary de 85 %, con reinicio a las 12:30 de America/Santiago. No se copió contenido del chat al repositorio. Esta ejecución directa comprueba el comando con datos reales; no es un evento observado del cliente. Se solicitó a Felipe aprobar aviso_consumo.py en la interfaz y enviar un mensaje para observar su disparo. Hasta recibir evidencia propia, aprobación efectiva y observación interactiva siguen pendientes en RK-187. La publicación autorizada es independiente de esa observación.
 
 ## C-76 · Transcripción local de un audio real
 

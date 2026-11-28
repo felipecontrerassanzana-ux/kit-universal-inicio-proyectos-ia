@@ -1,6 +1,6 @@
 # Arquitectura del Kit Universal de Inicio de Proyectos con IA
 
-Versión del kit 3.26.1 · 2026-11-24. Este documento explica cómo está construido el kit y por qué. Es para quien quiera entender qué implica adoptarlo: una persona de ingeniería que evalúa si confiar en él, quien lo mantiene, o quien lo quiere extender. No enseña a usarlo: para eso están el [README](../README.md) y el [manual de usuario](../MANUAL_USUARIO.md). Tampoco repite el inventario de archivos ni las cifras de cada versión, porque cambian con cada cambio; esas viven en el README y en el [CHANGELOG](../CHANGELOG.md).
+Versión del kit 3.27.0 · 2026-11-28. Este documento explica cómo está construido el kit y por qué. Es para quien quiera entender qué implica adoptarlo: una persona de ingeniería que evalúa si confiar en él, quien lo mantiene, o quien lo quiere extender. No enseña a usarlo: para eso están el [README](../README.md) y el [manual de usuario](../MANUAL_USUARIO.md). Tampoco repite el inventario de archivos ni las cifras de cada versión, porque cambian con cada cambio; esas viven en el README y en el [CHANGELOG](../CHANGELOG.md).
 
 Autoría: Felipe Contreras, con Claude.
 
@@ -40,7 +40,7 @@ El código es determinista, no consume contexto y no alucina. La IA aporta juici
 </p>
 
 - **Núcleo, métodos y módulos.** Texto que la IA lee. El núcleo es lo que usa todo proyecto: iniciar, recibir, retomar, pausar, el control de colaboración y decisiones. Los métodos son transversales (investigar, analizar fuentes, comparar alternativas, trazabilidad). Los módulos se eligen según el tipo de trabajo: documental, evaluación de productos, sitios web, procesos, instalación y mantenimiento recuperable, migración entre proveedores de IA.
-- **Comandos.** Diez procedimientos con el estándar de skills, que se instalan y se adaptan a tres aplicaciones: Claude Code, ChatGPT Codex y OpenCode. Una persona los invoca; la IA no los dispara sola.
+- **Comandos.** Procedimientos con el estándar de skills, que se instalan y se adaptan a tres aplicaciones: Claude Code, ChatGPT Codex y OpenCode. Una persona los invoca; la IA no los dispara sola.
 - **Herramientas.** Cumplen lo que el texto solo pide. Se describen en la sección 5.
 - **Instalador.** Una ventana de Windows que prepara el equipo (Git, Python, VS Code), detecta las aplicaciones, instala los comandos, crea los accesos, mantiene el kit y mueve carpetas de proyectos. Pide como requisitos el acceso al repositorio del kit en GitHub y una carpeta de proyectos; el kit se actualiza hasta su última versión publicada (la etiqueta `vX.Y.Z`, no la punta de `main`) y los comandos se reinstalan en el mismo paso.
 
@@ -64,14 +64,16 @@ Tres propiedades sostienen el modelo:
 - **La historia no se comprime.** Un resumen automático deforma las decisiones pasadas. Cuando un registro pasa de unos 200 KB, `dividir_registro.py` lo parte en un índice de una línea por entrada y tramos de unos 40 KB, sin cambiar una palabra, y comprueba en disco que todas las entradas estén antes de sustituir el archivo original.
 - **Git es requisito**, no una opción: da la historia exacta de cada cambio, permite revertir y es lo que hace desechable a la conversación.
 
+La bandeja de aportes distingue originales y registros de revisión. Cada proyecto acuerda si versiona los originales revisados o mantiene un índice en Git con respaldo externo declarado. El registro conserva fecha, ruta, tamaño y SHA-256; declarar un respaldo no acredita su integridad. La [herramienta de base](../04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/BASE_PROYECTO.md) crea solo archivos ausentes desde un plan aprobado y permite contrastar copias locales; no reemplaza esa decisión ni modifica archivos existentes.
+
 ## 5. Los subsistemas
 
 ### 5.1. Ciclo de una sesión
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="04_Recursos_Reutilizables/Imagenes/sesion_codigo_e_ia_oscuro.svg">
-  <source media="(prefers-color-scheme: light)" srcset="04_Recursos_Reutilizables/Imagenes/sesion_codigo_e_ia_claro.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="../04_Recursos_Reutilizables/Imagenes/sesion_codigo_e_ia_oscuro.svg">
+  <source media="(prefers-color-scheme: light)" srcset="../04_Recursos_Reutilizables/Imagenes/sesion_codigo_e_ia_claro.svg">
   <img alt="El código reúne estado, Git y lectura obligatoria. La cobertura automática exige lector compatible e identidad de sesión; sin ellos, la IA declara la lectura manual. Las mediciones dependen del adaptador, de la identidad y del acceso; no hay aviso automático universal de longitud. La IA lee, contrasta y ejecuta dentro del permiso vigente; propone lo que requiera decisión. Al cerrar, el código cruza pendientes, archiva el estado y verifica el cierre; la IA registra resultados y pendientes y guarda con el permiso vigente. Tras un cierre completo, la persona abre otra conversación según su cliente y retoma desde los archivos. Los comandos se muestran sin prefijo." src="../04_Recursos_Reutilizables/Imagenes/sesion_codigo_e_ia_claro.svg">
 </picture>
 </p>
@@ -108,8 +110,8 @@ Mover un proyecto, o una carpeta con muchos, cambia rutas absolutas y enlaces re
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="04_Recursos_Reutilizables/Imagenes/mudanza_verificada_oscuro.svg">
-  <source media="(prefers-color-scheme: light)" srcset="04_Recursos_Reutilizables/Imagenes/mudanza_verificada_claro.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="../04_Recursos_Reutilizables/Imagenes/mudanza_verificada_oscuro.svg">
+  <source media="(prefers-color-scheme: light)" srcset="../04_Recursos_Reutilizables/Imagenes/mudanza_verificada_claro.svg">
   <img alt="Mudanza verificada en cinco pasos: comprobar (manifiesto del origen y previsión de restos), copiar sin seguir enlaces simbólicos, verificar byte por byte con código independiente, reescribir rutas absolutas y enlaces relativos con respaldo, y barrer los restos de la ruta antigua. Si no queda ninguno, la mudanza queda completa y se puede borrar el original; si queda alguno, queda incompleta y se bloquea el borrado" src="../04_Recursos_Reutilizables/Imagenes/mudanza_verificada_claro.svg">
 </picture>
 </p>
@@ -173,12 +175,12 @@ Una segunda IA que audite el repositorio no se acepta a ciegas: cada hallazgo se
 
 **Límites actuales.** El [README](../README.md) lleva la lista vigente de lo probado y lo no probado; aquí quedan los que son de diseño:
 
-- **Asimetría entre aplicaciones.** Los doce comandos se instalan en las tres aplicaciones, pero la medición de horas y tokens, el aviso por gancho y la cobertura comprobada por código leen hoy los registros de Claude Code. En OpenCode y en ChatGPT Codex la lectura se declara a mano. Está en investigación qué registro guarda cada una. Para Codex hay un gancho opcional que le dice a la IA qué modelo está en uso, con la traducción de niveles a sus modelos todavía provisional.
+- **Asimetría entre aplicaciones.** Los comandos se instalan en las tres aplicaciones. La medición de horas y la cobertura comprobada por código leen registros de Claude Code; en Codex y OpenCode la cobertura se declara a mano. Codex tiene lector de consumo por hilo identificado, avisos de cuota compartida y ganchos opcionales de modelo y contexto entre mensajes. Configurarlos y ejecutarlos directamente no acredita que un cliente los dispare; requieren aprobación y observación en ese cliente. La traducción de modelos de Codex sigue siendo provisional.
 - **Uso real frente a pruebas.** Recibir, adoptar, revisar, retomar, redactar y cerrar tienen rodaje real, casi todo en Claude Code. Otros flujos se validaron en sesiones autónomas sobre copias y esperan su primer recorrido en un encargo real.
 - **Adopción gradual.** Una versión nueva del kit nunca se impone a un proyecto en marcha: la adopta la persona cuando decide, con `/kit-adoptar`. Los proyectos pueden seguir en versiones anteriores.
 - **Plataforma.** El instalador y el núcleo recuperable son de Windows. Las herramientas en Python no dependen del sistema.
 
-**Respaldo de pruebas.** Más de quinientas pruebas de Python y doce suites de PowerShell, estas validadas en Windows PowerShell 5.1 y en PowerShell 7. El comprobador de coherencia corre siempre, y las pruebas de Python y de PowerShell corren en Windows y solo las que corresponden a lo que cambió la solicitud, con GitHub Actions, en cada solicitud de revisión; no se integra con el flujo en rojo.
+**Respaldo de pruebas.** Las pruebas se ejecutan localmente según el riesgo del cambio y la evidencia válida de las tandas anteriores; las que afectan comportamiento de PowerShell se comprueban en Windows PowerShell 5.1 y PowerShell 7. El flujo remoto de GitHub Actions permanece desactivado. Publicar o etiquetar no exige repetir pruebas ya válidas ni activa comprobaciones remotas.
 
 ## 9. Por qué este diseño y no otro
 

@@ -8,6 +8,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+## [3.27.0] - 2026-11-28
+
+Por qué MENOR: La politica de bandejas por proyecto cambia una obligacion del nucleo; se publican juntas las mejoras acumuladas MK-307 a MK-312.
+
 ### Agregado
 
 - Política de bandejas por proyecto y generación de base desde un plan aprobado ([MK-311](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
@@ -15,6 +19,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Cambiado
 
+- Publicacion de 3.27.0 y configuracion personal del gancho, con observacion del cliente separada ([MK-313](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Aceptación del ensayo real de transcripción registrada y pendiente de RK-183 cerrado ([MK-310](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ### Corregido
@@ -22,6 +27,14 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 - Completa el recorrido de consumo desde las referencias guardadas y evita que una fecha fuera de rango aborte el gancho opcional ([MK-312](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Completa la tanda 2 de identidad, consumo preventivo y herramientas locales ([MK-308](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Perfiles de comandos por aplicación, selección de bitácoras vigentes y diagnóstico de actualización sin acceso remoto ([MK-307](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Para adoptarla
+
+Los proyectos adoptan la nueva politica de bandeja al abrirse en su propia sesion con kit-adoptar; no se modifican desde el mantenimiento. Actualizar el kit recibe esta version y reinstala los comandos. El gancho personal requiere configuracion y aprobacion separadas en el cliente.
+
+### Comprobación
+
+Evidencia local de MK-307 a MK-312 conservada: pruebas Python seleccionadas, scripts pertinentes del instalador en PowerShell 5.1 y 7, ensayo de audio aceptado y base/inventario comprobados. Al publicar se revisan referencias, enlaces, comandos reinstalados y distribucion por etiqueta; sin repetir suites validas ni ejecutar GitHub Actions. Observacion interactiva del gancho y del flujo de bandejas, otros clientes y revision externa conservan sus limites.
 
 ## [3.26.1] - 2026-11-24
 
