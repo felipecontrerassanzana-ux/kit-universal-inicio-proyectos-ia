@@ -11,7 +11,7 @@
     {
       "ruta": "exportar-diagnostico.ps1",
       "sha256Origen": "AAD322554495F660EE63EDDBB9A96FA317B09FCE0B2FF5E90A07541B8030EDA6",
-      "adaptacion": "Sin cambios funcionales; BOM y finales de linea normalizados"
+      "adaptacion": "Sin cambios funcionales; BOM y finales de linea normalizados. 2026-10-27 (MK-095): tipo del informe neutralizado a diagnostico-instalacion; cambia esa etiqueta de salida, no el esquema ni el conteo. 2026-11-28: procedencia contrastada con Git y huella renovada tras validacion local en PowerShell 5.1 y 7; hashes de origen conservados"
     },
     {
       "ruta": "modulos/estado-instalacion.ps1",
@@ -46,22 +46,22 @@
     {
       "ruta": "pruebas/probar-migracion-estado.ps1",
       "sha256Origen": "E8B284BD092E9612B220602A183E32644311E4E52A95B24BE9CC7D1825515B21",
-      "adaptacion": "Logs dentro del nucleo"
+      "adaptacion": "Logs dentro del nucleo. 2026-10-27 (MK-095): nombres de carpetas y archivos temporales neutralizados, incluidos sus controles de limpieza. 2026-11-28: procedencia contrastada con Git y huella renovada tras validacion local en PowerShell 5.1 y 7; hashes de origen conservados"
     },
     {
       "ruta": "pruebas/probar-proteccion-secretos.ps1",
       "sha256Origen": "3D4ADE7EF01E29C1254F4B229A350A9BB7A64E4C0C6415ABA93FC34DDFBC4074",
-      "adaptacion": "Logs dentro del nucleo"
+      "adaptacion": "Logs dentro del nucleo. 2026-10-27 (MK-095): nombres de carpetas y archivos temporales neutralizados, incluidos sus controles de limpieza. 2026-11-28: procedencia contrastada con Git y huella renovada tras validacion local en PowerShell 5.1 y 7; hashes de origen conservados"
     },
     {
       "ruta": "pruebas/probar-recuperacion-interfaz.ps1",
       "sha256Origen": "70B739B8F78078796610FA15720B99C91E9C58C7EE6C4F2DC63D8A5C6C1865EF",
-      "adaptacion": "Logs dentro del nucleo"
+      "adaptacion": "Logs dentro del nucleo. 2026-10-27 (MK-095): nombres de carpetas y archivos temporales neutralizados, incluidos sus controles de limpieza. 2026-11-28: procedencia contrastada con Git y huella renovada tras validacion local en PowerShell 5.1 y 7; hashes de origen conservados"
     },
     {
       "ruta": "pruebas/probar-flujo-integral-simulado.ps1",
       "sha256Origen": "5FA2EBD0E6735DE716E03C6AA38956AC560B82138FB848D6BD98AFEB23702CD3",
-      "adaptacion": "Logs dentro del nucleo. 2026-10-25 (MK-085): los planes simulados apuntan a un script que existe y una prueba nueva comprueba que la simulacion rechaza uno inexistente"
+      "adaptacion": "Logs dentro del nucleo. 2026-10-25 (MK-085): los planes simulados apuntan a un script que existe y una prueba nueva comprueba que la simulacion rechaza uno inexistente. 2026-10-27 (MK-095): nombres de carpetas y archivos temporales neutralizados, incluidos sus controles de limpieza. 2026-11-05 (MK-190): salida del exportador descartada con $null en lugar de una variable sin uso. 2026-11-28: procedencia contrastada con Git y huella renovada tras validacion local en PowerShell 5.1 y 7; hashes de origen conservados"
     },
     {
       "ruta": "pruebas/ejecutar-regresion-nucleo.ps1",

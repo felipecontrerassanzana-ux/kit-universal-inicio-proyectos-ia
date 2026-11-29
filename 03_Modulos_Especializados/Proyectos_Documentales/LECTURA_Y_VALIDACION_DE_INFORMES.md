@@ -8,7 +8,7 @@ Aplicar [narrativa y continuidad de lectura](../../02_Metodos_Transversales/NARR
 
 ## Hilo conductor
 
-Antes de redactar, formular qué necesita entender el lector, en qué orden y para qué. Para una evaluación, puede servir: propósito y recomendación inicial → requisitos → alternativas → operación y límites → costos → implementación y pruebas → decisión propuesta → fuentes. Ajustar el orden al objetivo; no convertirlo en índice obligatorio para cualquier informe.
+Antes de redactar, formular qué necesita entender el lector, en qué orden y para qué. Una propuesta comercial puede recorrer necesidad, oferta, condiciones y decisión; un diagnóstico de gestión o una auditoría operativa, situación, evidencia, efectos y medidas propuestas. Una política interna puede explicar propósito, alcance, responsabilidades y excepciones. Para una evaluación, puede servir: propósito y recomendación inicial → requisitos → alternativas → operación y límites → costos → implementación y pruebas → decisión propuesta → fuentes. Ajustar el orden al objetivo; no convertirlo en índice obligatorio para cualquier informe.
 
 Dentro de cada apartado, organizar **funcionamiento → consecuencias y límites → propuesta** cuando corresponda. Conectar párrafos mediante la relación que explican, evitando frases de transición vacías. Introducir una herramienta junto a su función y plataforma. Describir la solución vigente, no la secuencia de correcciones realizadas durante el proyecto.
 
@@ -30,8 +30,8 @@ La regla transversal cubre cualquier creación documental, no solo informes fina
 Leer desde la portada hasta el cierre en el orden del destinatario, incluyendo notas, tablas, gráficos y referencias. Comprobar:
 
 1. Propósito, audiencia y decisión comprensibles desde el comienzo.
-2. Coherencia entre requisitos, configuración, operación, límites, recomendación y presupuesto.
-3. Distinción consistente entre acceso, servicio, automatización, respaldo o recuperación, cuando corresponda.
+2. Coherencia entre propósito, evidencia, alcance, recomendaciones y decisión propuesta. En una propuesta comercial, contrastar oferta y condiciones; en un diagnóstico de gestión, auditoría operativa o política interna, hallazgos, responsabilidades y medidas pertinentes.
+3. Cuando el informe trate soluciones técnicas o servicios, contrastar configuración, operación, límites y presupuesto que formen parte del encargo; distinguir acceso, servicio, automatización, respaldo y recuperación si corresponden.
 4. Opcionales identificados como tales en texto, gráficos y cálculos.
 5. Supuestos, estimaciones, verificación documental y resultados de pruebas claramente diferenciados.
 6. Transiciones suficientes, ausencia de repeticiones innecesarias y eliminación de instrucciones o historia de borrador sin utilidad para el destinatario.

@@ -2,14 +2,17 @@
 
 La referencia vigente de versiones está en la tabla de módulos del [README principal](../README.md). Cada módulo conserva su declaración propia cuando exista; este índice no asigna versiones ni duplica ese registro.
 
+Los cinco módulos siguientes atienden el tema del proyecto, desde un informe o una evaluación de proveedores hasta un proceso comercial o una intervención técnica:
+
 | Necesidad | Módulo | No implica |
 |---|---|---|
 | Informe, expediente o documentación | [Documental](Proyectos_Documentales/README.md) | Crear un sitio |
-| Evaluación de productos, configuraciones y costos | [Productos y soluciones](Evaluacion_de_Productos_y_Soluciones/README.md) | Comprar, contratar o configurar |
+| Evaluación de productos físicos, equipamiento, servicios, proveedores o soluciones tecnológicas | [Productos y soluciones](Evaluacion_de_Productos_y_Soluciones/README.md) | Comprar, contratar o configurar |
 | Estructura y navegación web | [Web](Sitios_y_Portales_Web/README.md) | Publicar o elegir plataforma |
 | Actividades, responsables y excepciones | [Procesos](Procesos_y_Flujos/README.md) | Automatizar |
 | Montar, configurar, actualizar o retirar componentes con recuperación | [Instalación y mantenimiento recuperable](Instalacion_y_Mantenimiento_Recuperable/README.md) | Ejecutar instalaciones, reparar o intervenir producción |
-| Cambio de proveedor/aplicación de IA y recepción de contexto | [Migración y continuidad entre proveedores de IA](Migracion_y_Continuidad_entre_Proveedores_IA/README.md) | Subir archivos, instalar herramientas o retomar proyectos pausados |
+
+El módulo de **[Migración y continuidad entre proveedores de IA](Migracion_y_Continuidad_entre_Proveedores_IA/README.md)** atiende una operación sobre el proyecto: recepción de contexto, copia o coordinación cuando correspondan. No autoriza subir archivos, instalar herramientas ni retomar proyectos pausados. Si cambias de aplicación sobre la misma carpeta de un proyecto que ya sigue el kit, basta con una retoma; no se activa una migración por rutina.
 
 El núcleo y métodos transversales pueden bastar sin seleccionar un módulo especializado. Consultar índices vigentes y justificar solo necesidades pertinentes; la selección no activa todos sus pasos.
 

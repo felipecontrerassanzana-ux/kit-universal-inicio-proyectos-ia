@@ -167,6 +167,33 @@ class PruebasVersionMarcadoresIndices(unittest.TestCase):
         self.assertEqual(len(problemas), 1)
         self.assertIn("MANUAL_USUARIO.md no menciona", problemas[0])
 
+    def test_comandos_neutrales_y_prefijos_de_las_tres_aplicaciones(self) -> None:
+        carpeta = "04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills"
+        escribir(self.raiz, f"{carpeta}/kit-uno/SKILL.md", "x\n")
+        for prefijo in ("", "/", "$", "@"):
+            with self.subTest(prefijo=prefijo):
+                for documento in ("README.md", "MANUAL_USUARIO.md"):
+                    escribir(self.raiz, documento, f"`{prefijo}kit-uno`\n")
+                self.assertEqual(ck.comprobar_comandos(self.raiz), [])
+
+    def test_comandos_inexistentes_neutrales_y_codex_no_se_omiten(self) -> None:
+        carpeta = "04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills"
+        escribir(self.raiz, f"{carpeta}/kit-uno/SKILL.md", "x\n")
+        escribir(self.raiz, "MANUAL_USUARIO.md", "`/kit-uno`\n")
+        for prefijo in ("", "$"):
+            with self.subTest(prefijo=prefijo):
+                escribir(self.raiz, "README.md", f"`/kit-uno` y `{prefijo}kit-fantasma`\n")
+                problemas = ck.comprobar_comandos(self.raiz)
+                self.assertEqual(len(problemas), 1)
+                self.assertIn("nombra «kit-fantasma», que no existe", problemas[0])
+
+    def test_una_ruta_o_un_nombre_parcial_no_acreditan_un_comando(self) -> None:
+        carpeta = "04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills"
+        escribir(self.raiz, f"{carpeta}/kit-uno/SKILL.md", "x\n")
+        escribir(self.raiz, "MANUAL_USUARIO.md", "`/kit-uno`\n")
+        escribir(self.raiz, "README.md", "`carpeta/kit-uno` y `otro-kit-uno`\n")
+        self.assertEqual(ck.comprobar_comandos(self.raiz), ["comandos: README.md no menciona «kit-uno»"])
+
     def _skill(self, carpeta: str, cabecera: str, cuerpo: str = "texto\n") -> None:
         base = "04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills"
         escribir(self.raiz, f"{base}/{carpeta}/SKILL.md", f"---\n{cabecera}\n---\n{cuerpo}")

@@ -167,7 +167,7 @@ La regla de evolución del repositorio es estricta: **no se agrega una regla sin
 
 Una segunda IA que audite el repositorio no se acepta a ciegas: cada hallazgo se contrasta con el código y con la documentación oficial vigente de la herramienta, se adoptan los defectos confirmados y se descarta con números lo demás.
 
-**Cómo se versiona.** La versión del kit cambia cuando cambia una regla del núcleo, no por cada herramienta o documento. Las reglas completas están en [CONTRIBUTING](../.github/CONTRIBUTING.md). Este documento describe el diseño, así que su contenido se edita cuando cambia el diseño, no con cada herramienta. Su cabecera lleva «Versión del kit X»: el comprobador de coherencia la cruza con el CHANGELOG y la herramienta que publica versiones la actualiza sola. Esa actualización es mecánica y no prueba que el contenido siga vigente: releerlo al publicar una versión que toca el núcleo es parte de cerrarla.
+**Cómo se versiona.** Cambiar una obligación del núcleo requiere una versión MENOR; cambiar instaladores, comandos o herramientas distribuidos requiere un PARCHE. Las correcciones editoriales y los registros no cambian por sí solos la versión. Los cambios se acumulan en «Sin publicar» hasta una publicación autorizada; las reglas completas están en [CONTRIBUTING](../.github/CONTRIBUTING.md). Este documento describe el diseño, así que su contenido se edita cuando cambia el diseño, no con cada herramienta. Su cabecera lleva «Versión del kit X»: el comprobador de coherencia la cruza con el CHANGELOG y la herramienta que publica versiones la actualiza sola. Esa actualización es mecánica y no prueba que el contenido siga vigente: releerlo al publicar una versión que toca el núcleo es parte de cerrarla.
 
 ## 8. Alcance y límites
 

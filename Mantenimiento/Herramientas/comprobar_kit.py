@@ -58,7 +58,7 @@ VERSION_README_PIE = re.compile(r"\*\*Versión (\d+\.\d+\.\d+), del")
 # Cabecera del manual; las referencias «kit X» de las primeras diez líneas se comprueban aparte.
 VERSION_EN_CABECERAS = re.compile(r"Versión del kit (\d+\.\d+\.\d+)")
 
-COMANDO = re.compile(r"(?<![\w/])[/@](kit-[a-z]+)\b")
+COMANDO = re.compile(r"(?<![\w/-])(?:[/@$])?(kit-[a-z]+)(?![\w-])")
 COMANDOS_CARPETA = "04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills"
 DOCUMENTOS_DE_COMANDOS = ("README.md", "MANUAL_USUARIO.md")
 NOMBRE_DE_SKILL = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")

@@ -1,6 +1,6 @@
 {
-  "fecha": "2026-10-05",
-  "versionKit": "2.4",
+  "fecha": "2026-11-28",
+  "versionKit": "3.27.0",
   "codigo": [
     {
       "ruta": "_verificar-sintaxis.ps1",
@@ -8,7 +8,7 @@
     },
     {
       "ruta": "exportar-diagnostico.ps1",
-      "sha256": "BFE011E91F67FC7B71081155E47D1FF22D5DEE56C35EAD491F816B73D4AA5601"
+      "sha256": "7D58A39813421011CA94BB7DD6E369CF8DA63396B051822C9CF6D3B17C6DB31D"
     },
     {
       "ruta": "motor-instalacion.ps1",
@@ -40,19 +40,19 @@
     },
     {
       "ruta": "pruebas/probar-flujo-integral-simulado.ps1",
-      "sha256": "687E8A29D1C05DC3D0B2DC5A947E9D4BA58CD632B9E3A4F27171C6D73F6A63EB"
+      "sha256": "453FFF066FFE97A9821F1153BBB8CB97338C314F8B95D5C4137AE5B49DB6C051"
     },
     {
       "ruta": "pruebas/probar-migracion-estado.ps1",
-      "sha256": "EFED46EF0D94F1C1EE25AE515FD89ECCE33A310F65A0E6C758BBBB68E42AC657"
+      "sha256": "A917CD1DD8FDE7E382466BB88FC520B032C994BA67A9A97ED7EB8C82C6C4F68A"
     },
     {
       "ruta": "pruebas/probar-proteccion-secretos.ps1",
-      "sha256": "53C4C286315045444F42485D3744486CBDDF8E804FDEF0726EB7D9B3DA8BB0B7"
+      "sha256": "7219CB3E621B13A64782AA7DC68A471F52A150C55DC327D4F2A81A08154CF386"
     },
     {
       "ruta": "pruebas/probar-recuperacion-interfaz.ps1",
-      "sha256": "6A96E1ABB127FFC022C402F3504B3C1DB0A7D8539CC3B109263EDDA7F850970F"
+      "sha256": "8014B3B40604D7D9104D57BD2CB074332FE516A3E690123A36E0662F40FF579F"
     },
     {
       "ruta": "verificadores/_comun.ps1",
