@@ -2,6 +2,18 @@
 
 Tramo activo del [registro](../REGISTRO_MEJORAS_KIT.md). Entradas recientes primero; los tramos anteriores conservan sus bytes.
 
+## MK-319 — Registra continuidad de dos etapas posteriores a 3.27.1 sin implementar · 2026-11-29 · RK-193
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Acuerdo de revisión solo en el chat, con riesgo de pérdida al abrir otra sesión | DK-096 y control de continuidad: registrar acuerdos y límites sin ampliar autorización | Faltaba destino persistente de fuentes, resguardos y prioridades del paquete | Plan de continuidad, decisión y seguimiento de higiene, cobertura y evaluación estructural; cierre documental | Memoria e historia; decisiones; roadmap; casos; registro de mejoras; CHANGELOG; bitácora; plan en Borradores |
+
+DK-096 registra el acuerdo humano tras la revisión estática de cinco aportes. El cierre autoriza persistir, no ejecutar las dos etapas. Plan completo: Mantenimiento/Borradores/PLAN_ETAPAS_POST_3_27_1.md, con fuentes, bytes y SHA-256, responsables, alcance y límites. Originales externos intactos, documento 01 sin cambios. C-80 registra retoma y aclaraciones de tandas.
+
+Etapa 1: próxima sesión con cuota disponible, inspección de eventos reales del hilo y propuesta de higiene RK-192 + cobertura RK-88/DK-092, incluido falso positivo de lecturas parciales. Etapa 2: evaluación posterior RK-193 con inventario Git, huellas entre simular/aplicar, recuperación probada, restos ignorados sin borrado indiscriminado, guardia AST y modulos_python.json; puente por archivos reales, directorio seguro y fallos parciales visibles; edición con límites de entrada y servicios externos precisos. Estructura corta y regla universal de nombres se deciden por separado. Dos commits favorecen renombrados, sin garantía absoluta del historial. 3.27.2/4.0.0 siguen tentativos: no implementar, migrar, publicar ni etiquetar en este cierre.
+
+Verificación: solo registros y plan, sin cambio ejecutable. Conciliar decisión/memoria/roadmap/plan, huellas de aportes, enlaces/índices y diff; selector como ayuda y comprobador sin análisis. Sin suites de código ni repetición de evidencia de 3.27.0/3.27.1. Corrección de la explicación inicial: tandas aplicadas/publicadas no equivalen a observaciones humanas completas. Se conserva lectura editorial externa y pendientes anteriores. Resultado de respaldo en Git, no en prosa vigente.
+
 ## MK-318 — Publicacion autorizada del PARCHE conjunto 3.27.1 · 2026-11-29
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

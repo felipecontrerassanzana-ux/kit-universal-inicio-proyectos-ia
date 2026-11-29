@@ -8,6 +8,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 
 | Caso | Fecha | Proyecto | Comando | Resultado |
 |---|---|---|---|---|
+| C-80 | 2026-11-29 | Kit Universal, Codex en VS Code | kit-retomar, revisión de aportes y kit-cierre | Lecturas manuales con SIN_REGISTRO; cinco aportes leídos y hallazgos centrales contrastados. DK-096 conserva dos etapas, sin implementación ni publicación nueva; cierre documenta secuencia y resguardos en MK-319 y RK-88/192/193. Aplicado no equivale a aceptación externa. |
 | C-79 | 2026-11-28 | Kit Universal, mantenimiento Codex | kit-retomar y explicación de cobertura | Retoma con lecturas manuales y SIN_REGISTRO. La explicación «lector compatible» se confundió con incapacidad para leer Markdown; inspección confirma que el control del registro solo admite Claude Code. Felipe prioriza implementarlo en Codex después de las tandas (DK-092, RK-88). MK-317 aclara esa diferencia en README y manual; no acredita cobertura automática Codex |
 | C-78 | 2026-11-28 | Kit Universal, mantenimiento Codex | kit-retomar y recuperación del orden de aportes | Retoma leyó los registros pero presentó bloques 2/3 como por elegir sin conciliar el plan original. Felipe detectó el fallo. DK-090 autoriza corregir seguimiento y prerrequisitos; MK-314. Tanda completa, división de casos y bloque editorial todavía pendientes. |
 | C-77 | 2026-11-28 | Kit Universal, mantenimiento Codex | Configuración personal y ejecución directa de aviso_consumo.py | DK-089: UserPromptSubmit añadido conservando SessionStart, respaldo local de bytes. Ejecución directa del comando con el registro identificado: código 0, aviso de 228971 tokens y cuota de cuenta primary 85 %, reinicio 12:30 local. No acredita disparo del cliente; aprobación y observación interactiva pendientes. |
@@ -101,6 +102,7 @@ Actualización 2026-11-28, MK-315: Felipe confirma que ve los avisos del gancho,
 
 ## [C-73 y siguientes](Casos_de_traspaso/C-73_y_siguientes.md)
 
+- C-80 · Retoma manual y continuidad del paquete posterior a 3.27.1
 - C-79 · Lectura de Markdown y comprobación automática del registro confundidas
 - C-78 · Retoma sin conciliar el orden del plan de aportes
 - C-77 · Gancho personal de consumo: configuración y ejecución directa

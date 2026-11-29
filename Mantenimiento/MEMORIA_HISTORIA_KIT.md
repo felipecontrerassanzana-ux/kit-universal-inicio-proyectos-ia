@@ -15,6 +15,7 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-11-28, segundo tramo en adelante](Historia_memoria/2026-11-28_2_y_siguientes.md)
 
+- 2026-11-29 · MK-319 / DK-096: cierre con continuidad de Etapa 1 y evaluación posterior de reestructura
 - 2026-11-29 · Cierre de sesion: 3.27.1 publicada; siguiente prioridad RK-88
 - 2026-11-29 · MK-318: publicacion autorizada de 3.27.1; siguiente prioridad cobertura Codex
 - 2026-11-29 · MK-317: entrega de la tanda documental; evidencia local del 2026-11-28 conservada
