@@ -152,3 +152,4 @@ Una línea por sesión de trabajo: fecha, hora de cierre y qué se hizo. La dura
 | 2026-11-28 | 20:30 | Cierre MK-315: bloque 2 integrado; 78 casos preservados en siete tramos; memoria vigente y gancho confirmado por Felipe; bloque 3 pendiente de su indicación |
 | 2026-11-29 | 11:47 | MK-316/317 y DK-092 a DK-094: prioridad de cobertura Codex registrada; bloque 3 documental elaborado y verificado; huellas Windows conciliadas con pruebas locales 5.1/7; publicacion y lectura externa pendientes |
 | 2026-11-29 | 11:51 | MK-318 / DK-095: publicacion y etiqueta 3.27.1 autorizadas, referencias conciliadas y evidencia local conservada; siguiente prioridad cobertura automatica Codex |
+| 2026-11-29 | 11:54 | Cierre de sesion MK-318: 3.27.1 publicada y etiqueta remota verificada; 24 comandos actualizados; bloque documental comprobado; proxima sesion RK-88, cobertura automatica Codex; lectura externa pendiente |
