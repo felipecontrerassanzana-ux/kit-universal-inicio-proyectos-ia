@@ -2,6 +2,16 @@
 
 Tramo activo del [registro](../REGISTRO_MEJORAS_KIT.md). Entradas recientes primero; los tramos anteriores conservan sus bytes.
 
+## MK-322 — Cierre de Etapa 1 y continuidad de cobertura Codex · 2026-11-29
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La implementación y su corrección quedaron terminadas; falta dejar el corte de cierre y siguiente observación sin convertir evidencia parcial en aceptación completa. | kit-cierre, DK-038/067/070 y DK-097: continuidad desde archivos y verificación proporcional, sin publicar ni etiquetar. | El próximo paso debía distinguir COMPLETA sintética, INCOMPLETA real acotada y clientes pendientes. | Estado vigente sustituido con historia íntegra, bitácora de cierre y conciliación de destinos; próxima conversación: retoma real completa en VS Code. | Memoria e historia; registro de mejoras e índice; CHANGELOG; bitácora. |
+
+Cierre documental de MK-320/321, sin nueva decisión, cambio de código, versión ni reinstalación. DK-097 conserva permiso de implementación e integración, no de publicación. RK-192 cerrado; RK-88 conserva retoma real entera, CLI/escritorio e investigación posterior de OpenCode. RK-193 se evalúa después, con diseño en nivel más capaz y alcance decidido por Felipe; sin migración, puente ni regla de nombres aprobados. RK-191 conserva lectura editorial humana y observaciones reales. Los demás pendientes y dueños permanecen en memoria y roadmap.
+
+Evidencia reutilizada: once selecciones pertinentes, guardia del mapa, regresiones adicionales y ejecución directa de tres clases; MK-321 añade proceso aislado del medidor y consulta real DATOS. Ruff sin hallazgos y comprobador 0 problemas en 148 documentos al terminar implementación. No se repiten pruebas de código por un cierre documental. Se comprobarán solo contenido, enlaces, índices, formato y conservación del corte. Sin Actions ni etiqueta nueva. Margen CRITICO por contexto al preparar; orden explícita de cerrar conserva autorización. No se copia conversación al repositorio; consumo final sale de sesion.py cierre --consumo.
+
 ## MK-321 — Restaurar el medidor Codex al ejecutarlo con Python aislado · 2026-11-29
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
