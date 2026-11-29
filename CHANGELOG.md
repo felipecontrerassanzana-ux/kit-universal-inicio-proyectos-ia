@@ -8,8 +8,13 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+## [3.27.1] - 2026-11-29
+
+Por qué PARCHE: Reúne las reparaciones de herramientas distribuidas de MK-314 y la conciliación documental y de registros de MK-315 a MK-317; no cambia obligaciones del núcleo
+
 ### Cambiado
 
+- Concilia la publicacion autorizada del PARCHE acumulado 3.27.1 ([MK-318](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Completa la revision documental del bloque 3 y concilia la validacion de huellas Windows ([MK-317](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Prioriza la cobertura automatica de lecturas en Codex despues de las tandas actuales ([MK-316](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Divide el registro de casos sin resumir sus entradas y completa el bloque 2 ([MK-315](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
@@ -17,6 +22,14 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 ### Corregido
 
 - Prerrequisitos de registros y recuperación de la secuencia pendiente de aportes ([MK-314](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Para adoptarla
+
+Actualizar el kit desde el instalador recibe esta versión y reinstala los comandos. No exige cambios en proyectos usuarios; su siguiente adopción conserva las decisiones propias. La comprobación automática de lecturas en Codex aún no está implementada
+
+### Comprobación
+
+Se conserva la evidencia local de MK-314 y MK-317: pruebas pertinentes, núcleo Windows y visor en PowerShell 5.1 y 7, regresiones acotadas del comprobador, análisis estático y revisión visual de diagramas. Para publicar se concilian versiones, cabeceras, contenido y enlaces; no se repiten suites válidas ni se ejecuta GitHub Actions. La lectura editorial externa y la cobertura automática de Codex siguen pendientes
 
 ## [3.27.0] - 2026-11-28
 

@@ -2,6 +2,22 @@
 
 Tramo activo del [registro](../REGISTRO_MEJORAS_KIT.md). Entradas recientes primero; los tramos anteriores conservan sus bytes.
 
+## MK-318 — Publicacion autorizada del PARCHE conjunto 3.27.1 · 2026-11-29
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| MK-314 a MK-317 estaban integradas sin version publicada; Felipe autoriza publicar y etiquetar el conjunto. | DK-095 autoriza ambas acciones; CONTRIBUTING y DK-051/071 separan preparacion, integracion, etiqueta y distribucion. DK-069 mantiene pruebas solo locales. | Faltaban la conciliacion mecanica de referencias, el registro de publicacion, la etiqueta de distribucion y los comandos personales con la version nueva. | Publica 3.27.1 desde Sin publicar con las reparaciones de herramientas de MK-314, division de casos MK-315, prioridad Codex MK-316 y bloque documental MK-317; concilia referencias, registra autorizacion y mantiene separados los pendientes de aceptacion e implementacion. | CHANGELOG.md; README.md; MANUAL_USUARIO.md; arquitectura; perfiles e iniciadores de migracion; decisiones, memoria, roadmap, bitacora, historia e indices del mantenimiento |
+
+Autorizacion DK-095: Felipe responde «autorizo» a publicar y etiquetar 3.27.1. Clasificacion PARCHE por las reparaciones distribuidas de MK-314; organizacion, registros y correcciones editoriales de MK-315/316/317 no agregan una obligacion nuclear. La unidad de publicacion no introduce nuevos comportamientos ejecutables.
+
+Alcance de verificacion: cambio mecanico de versiones/cabeceras y registro de entrega. Se reutiliza la evidencia local pertinente de MK-314 y MK-317, con sus limites; no se repiten suites por publicar. Comprobar referencias vigentes y enlaces con comprobar_kit.py --sin-analisis y revisar diff; memoria, roadmap y registros se concilian en esta misma pasada. HUELLAS.json conserva versionKit 3.27.0 y fecha 2026-11-28 como corte de los scripts realmente validados, no como referencia metodologica activa; las 14 huellas permanecen iguales. No cambia .gitattributes, Dependabot, confianza de ganchos ni configuracion de aplicaciones; sin GitHub Actions.
+
+Distribucion: la etiqueta se pone solo despues de integrar, desde main limpio y coincidente con origin/main, con unidad.py etiquetar --empujar; verificar despues el destino remoto. Reinstalar los doce comandos de Codex y de Claude Code con instalar.py y comprobar sus versiones; no se instala OpenCode si no estaba seleccionado. Esto actualiza copias personales, no proyectos usuarios, y no activa ganchos. La publicacion no acredita aceptacion editorial por otra persona, comparacion controlada de consumo ni cobertura automatica de lecturas Codex.
+
+Pendientes conservados: lectura externa de README/manual y condiciones de RK-191, observaciones en otros clientes/proyectos, y los restantes del roadmap. Siguiente prioridad tecnica RK-88 / DK-092: implementar la comprobacion de lecturas en Codex identificando la sesion actual y rechazando registros ajenos. No se da por implementada ni se mezcla su codigo en esta publicacion. El resultado de integracion y distribucion se consulta en Git, no en estados de rama escritos en documentos.
+
+Comprobación de publicación, 2026-11-29: referencias activas en 3.27.1; la única mención restante a 3.27.0 fuera de históricos y mantenimiento es el corte validado de HUELLAS.json. Reinstalados doce comandos de Codex y doce de Claude Code; ambas consultas de versiones confirman 3.27.1. Comprobador documental: 0 problemas en 146 documentos; diff sin errores. No se ejecutaron pruebas remotas ni se repitieron suites.
+
 ## MK-317 — Bloque 3: conciliacion documental, modulos transversales y huellas Windows verificadas · 2026-11-28 · RK-191
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
