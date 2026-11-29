@@ -189,6 +189,16 @@ class Requisitos(Base):
 
 
 class Evaluacion(Base):
+    def test_powershell_parcial_y_lectura_pendiente_no_acreditan_entero(self):
+        self.usuario("/kit-retomar")
+        for ruta in ("AGENTS.md", "docs/MEMORIA_PERSISTENTE.md", "docs/CASOS.md"):
+            self.leer(ruta)
+        self.herramienta("PowerShell", {"command": f'Get-Content "{self.raiz / "docs/ROADMAP.md"}" | Select-Object -First 5'})
+        self.assertEqual(self.evaluar()[1], 1)
+        self.leer("docs/ROADMAP.md")
+        self.eventos.pop()  # llamada sin resultado
+        self.assertEqual(self.evaluar()[1], 1)
+
     def test_lectura_completa(self) -> None:
         self.usuario("<command-name>/kit-retomar</command-name>")
         self.leer("AGENTS.md")

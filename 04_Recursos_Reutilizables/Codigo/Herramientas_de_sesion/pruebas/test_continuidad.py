@@ -100,8 +100,7 @@ class Continuidad(unittest.TestCase):
         self.assertFalse(any(l.startswith("falta:") for l in informe))
 
 
-if __name__ == "__main__":
-    unittest.main()
+
 
 
 class MargenPreventivo(unittest.TestCase):
@@ -165,3 +164,7 @@ class MargenPreventivo(unittest.TestCase):
             lineas = sesion.diagnosticar_margen_cierre(Path(tmp), "codex")
             self.assertEqual(lineas[0], "MARGEN_CIERRE: CRITICO")
             self.assertIn("secondary 94%", " ".join(lineas))
+
+
+if __name__ == "__main__":
+    unittest.main()

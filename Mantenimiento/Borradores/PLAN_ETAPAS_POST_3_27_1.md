@@ -1,6 +1,8 @@
 # Continuidad del paquete posterior a 3.27.1
 
-Estado: abierto; acuerdo de secuencia y resguardos registrado, sin implementación. Origen: RK-88, RK-192 y RK-193; registro MK-319 y decisión DK-096, 2026-11-29. Lo confirmado pasa a DECISIONES_KIT.md y al roadmap; cada implementación futura se registra en su propia unidad. Este documento conserva el diagnóstico y los criterios pendientes; no aprueba por sí solo código ni una versión MAYOR.
+Estado: Etapa 1 aplicada en MK-320; observaciones por cliente y Etapa 2 abiertas. Origen: RK-88, RK-192 y RK-193; registro MK-319 y decisión DK-096, 2026-11-29. Lo confirmado pasa a DECISIONES_KIT.md y al roadmap; cada implementación futura se registra en su propia unidad. Este documento conserva el diagnóstico y los criterios pendientes; no aprueba por sí solo código ni una versión MAYOR.
+
+Actualización 2026-11-29, DK-097 / MK-320: Etapa 1 implementada, con evidencia sintética de cobertura completa y rechazo de casos inseguros; observación real acotada en VS Code. Se verifican lecturas explícitas con resultados completos y se rechazan los envoltorios ambiguos o recortados. Cuatro puntos de higiene y los puntos de entrada de otras dos pruebas corregidos. Comandos Codex reinstalados. Terminal y escritorio conservan validación real pendiente; OpenCode manual. Cambio PARCHE en Sin publicar; sin puente, Etapa 2, publicación ni etiqueta. La descripción anterior del mandato conserva el alcance del cierre MK-319; DK-097 autoriza esta implementación posterior.
 
 ## Mandato y límites
 

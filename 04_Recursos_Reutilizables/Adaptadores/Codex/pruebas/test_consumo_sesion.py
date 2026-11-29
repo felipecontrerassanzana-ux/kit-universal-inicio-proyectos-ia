@@ -99,8 +99,7 @@ class Consumo(unittest.TestCase):
             self.ejecutar([self.uso])
 
 
-if __name__ == "__main__":
-    unittest.main()
+
 
 
 class TandaDos(unittest.TestCase):
@@ -122,3 +121,7 @@ class TandaDos(unittest.TestCase):
         for valor in ("../abc", "a/b", "a\\b", "..", ""):
             with self.assertRaises(ValueError):
                 cs.localizar(valor, self.raiz)
+
+
+if __name__ == "__main__":
+    unittest.main()

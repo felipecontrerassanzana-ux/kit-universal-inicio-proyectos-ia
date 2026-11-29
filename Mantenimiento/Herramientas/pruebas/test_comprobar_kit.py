@@ -135,6 +135,19 @@ class PruebasVersionMarcadoresIndices(unittest.TestCase):
         escribir(self.raiz, "Mantenimiento/Historia_memoria/t2.md", "## b\n")
         self.assertEqual(ck.comprobar_indices(self.raiz), [])
 
+    def test_casos_divididos_controlan_indice_y_no_repeticiones(self) -> None:
+        frase = "Esta frase suficientemente larga se repite en casos históricos por diseño y debe quedar excluida del detector."
+        escribir(self.raiz, "Mantenimiento/CASOS_DE_TRASPASO.md",
+                 "## [Casos](Casos_de_traspaso/C-73_y_siguientes.md)\n\n- C-80 · Nuevo\n")
+        escribir(self.raiz, "Mantenimiento/Casos_de_traspaso/C-73_y_siguientes.md", "## C-80 · Nuevo\n\n" + frase)
+        escribir(self.raiz, "Otro.md", frase)
+        self.assertEqual(ck.comprobar_indices(self.raiz), [])
+        self.assertEqual(ck.avisar_repeticiones(self.raiz), [])
+        escribir(self.raiz, "Mantenimiento/Casos_de_traspaso/C-73_y_siguientes.md", "## C-81 · Falta\n")
+        self.assertTrue(any("C-81" in p for p in ck.comprobar_indices(self.raiz)))
+        escribir(self.raiz, "Mantenimiento/Casos_de_traspaso/C-82.md", "## Otro\n")
+        self.assertTrue(any("C-82.md" in p for p in ck.comprobar_indices(self.raiz)))
+
     def test_raiz_sin_lista_en_agents_no_comprueba_nada(self) -> None:
         escribir(self.raiz, "SUELTO.md", "x\n")
         self.assertEqual(ck.comprobar_raiz(self.raiz), [])

@@ -124,6 +124,17 @@ class PruebasInstalador(unittest.TestCase):
 
 
 class PruebasOtrasAplicaciones(unittest.TestCase):
+    def test_perfil_cobertura_codex_no_promete_opencode(self):
+        carpeta = next(iter(instalar.skills_del_kit()))
+        codex = instalar.contenido_para(carpeta, "codex", "KIT", "3.27.1")
+        opencode = instalar.contenido_para(carpeta, "opencode", "KIT", "3.27.1")
+        claude = instalar.contenido_para(carpeta, "claude-code", "KIT", "3.27.1")
+        self.assertIn("valida el proyecto", codex)
+        self.assertIn("resultado completo", codex)
+        self.assertNotIn("aún no tiene lector", codex)
+        self.assertIn("aún no tiene lector compatible", opencode)
+        self.assertIn("Solo con Claude Code y un registro identificado", claude)
+
     """Versión para ChatGPT Codex y OpenCode: sin lo propio de Claude Code."""
 
     def setUp(self) -> None:

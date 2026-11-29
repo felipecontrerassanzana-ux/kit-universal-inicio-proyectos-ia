@@ -65,7 +65,7 @@ DEPENDENCIAS: dict[str, dict[str, str]] = {
     "Mantenimiento/Herramientas": {SESION + "/tramos_registro.py": "unidad.py y comprobar_kit.py comparten el selector tramos_registro.py"},
     SESION: {
         MUDANZA: "estado_proyecto.py importa restos_de_ruta.py y llama a mover_proyecto.py (auditoría `restos:` de la retoma)",
-        "04_Recursos_Reutilizables/Adaptadores/Codex": "sesion.py ejecuta el lector de consumo Codex",
+        "04_Recursos_Reutilizables/Adaptadores/Codex": "sesion.py y cobertura.py usan identidad, consumo y eventos Codex",
         CLAUDE_CODE: "sesion.py ejecuta consumo_por_proyecto.py en el cierre y escribir_estado.py lee pausa.settings.json",
         INDICES: "sesion.py importa indices.py para el bloque de la retoma y el aviso del cierre (RK-170)",
         TRANSCRIPCION: "entorno.py repite la regla de la carpeta del entorno de transcribir.py y test_entorno.py las contrasta (RK-183)",

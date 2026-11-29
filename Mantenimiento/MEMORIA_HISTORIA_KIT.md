@@ -13,6 +13,10 @@ Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio 
 
 Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto de ninguna entrada; solo se ajustaron las rutas relativas de sus enlaces, que ganaron un `../`.
 
+## [2026-11-29 en adelante](Historia_memoria/2026-11-29_y_siguientes.md)
+
+- 2026-11-29 · MK-320 / DK-097: Etapa 1 implementada con cobertura Codex conservadora
+- 2026-11-29 · MK-320: Etapa 1 aplicada; conservar pendientes y límites
 ## [2026-11-28, segundo tramo en adelante](Historia_memoria/2026-11-28_2_y_siguientes.md)
 
 - 2026-11-29 · MK-319 / DK-096: cierre con continuidad de Etapa 1 y evaluación posterior de reestructura
@@ -20,11 +24,13 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 - 2026-11-29 · MK-318: publicacion autorizada de 3.27.1; siguiente prioridad cobertura Codex
 - 2026-11-29 · MK-317: entrega de la tanda documental; evidencia local del 2026-11-28 conservada
 - 2026-11-28 · MK-317: bloque 3 elaborado y verificado; cobertura Codex siguiente prioridad
+
 ## [2026-11-28 en adelante](Historia_memoria/2026-11-28_y_siguientes.md)
 
 - 2026-11-28 · MK-316 / DK-092: cobertura Codex prioritaria despues de las tandas
 - 2026-11-28 · Bloque 2 completado y observación humana del gancho · MK-315
 - 2026-11-28 · Recuperación del orden de aportes y antecedentes del roadmap · MK-314
+
 ## [2026-10-17 en adelante](Historia_memoria/2026-10-17_y_siguientes.md)
 
 - 2026-11-28 · MK-313: publicacion 3.27.0 autorizada y gancho configurado, observacion separada

@@ -86,7 +86,7 @@ Dice si la sesión leyó lo que el comando exige leer. **El código reúne y ver
   - De la memoria se exige su estado vigente.
   - Un registro histórico de más de unos 60 KB no se exige entero: basta buscar en él.
   - Lo obligatorio se lee entero, sin importar su tamaño.
-- **Qué se leyó** sale del registro que Claude Code guarda de cada sesión, desde la última invocación del comando.
+- **Qué se leyó en Claude Code** sale del registro de la sesión, desde la última invocación del comando.
   - Las lecturas con Read son exactas: archivo, desde qué línea y cuántas.
   - `cat`, `sed -n 'a,bp'`, `head` y `leer_seccion.py` por Bash cuentan como pista.
   - Una búsqueda (`grep`, Grep) no cuenta, y una lectura que terminó en error tampoco.
@@ -96,9 +96,10 @@ Dice si la sesión leyó lo que el comando exige leer. **El código reúne y ver
 
 Límites:
 
-- Solo ve el registro de Claude Code, cuyo formato es interno y puede cambiar entre versiones. Si cambia, lo dirá como faltas, no como lecturas inventadas.
-- En otras aplicaciones responde `SIN_REGISTRO` y la cobertura se declara a mano. Si puede servir para ellas está por investigar (RK-88).
-- Las lecturas por Bash se reconocen por el texto de la orden.
+- Los formatos de registros son internos y pueden cambiar. Una identidad o formato incompatible devuelve SIN_REGISTRO; una lectura que no se puede comprobar no se inventa.
+- **Codex, cambios sin publicar:** `--aplicacion codex` identifica el hilo por el entorno, sin exigir eventos de tokens. Su adaptador se observó en VS Code; terminal y escritorio conservan validación real pendiente. Contrasta resultados completos, exitosos y sin recortes con los archivos vigentes; une rangos realmente entregados. Las importaciones de CLAUDE.md y la salida de `retomar` no acreditan lecturas en Codex. Las formas admitidas están en la [guía del adaptador](../../Adaptadores/Codex/README.md#cobertura-de-lecturas).
+- OpenCode devuelve SIN_REGISTRO y conserva declaración manual.
+- Las lecturas de Claude por Bash conservan su reconocimiento por orden. Las tuberías y opciones parciales de Get-Content se interpretan como rangos; una variante desconocida no acredita entero. Una llamada sin resultado no cuenta.
 
 ## `estado` y `bloqueo`
 
@@ -193,7 +194,7 @@ El 2026-11-03 se ejecutó, sobre una copia temporal de un proyecto real con Git,
 
 ### Consumo e identidad por aplicación
 
-`sesion.py consumo --aplicacion codex` consulta el registro del hilo identificado por el entorno, sin ejecutar cierre. Conserva avisos por ventana en el equipo. La cobertura de Codex devuelve SIN_REGISTRO mientras no haya lector compatible: se declara manualmente. Claude requiere un registro explícito de esta sesión mediante `--sesion`; no se elige el último por fecha. Consultas denegadas de GitHub o WSL se informan sin atribuir ausencia.
+`sesion.py consumo --aplicacion codex` consulta el registro del hilo identificado por el entorno, sin ejecutar cierre. Conserva avisos por ventana en el equipo. La cobertura Codex de los cambios sin publicar identifica el mismo hilo sin exigir tokens y verifica sus lecturas; si devuelve SIN_REGISTRO, se declara manualmente. Claude requiere un registro explícito de esta sesión mediante `--sesion`; no se elige el último por fecha. Consultas denegadas de GitHub o WSL se informan sin atribuir ausencia.
 
 ### Retoma con red prohibida
 

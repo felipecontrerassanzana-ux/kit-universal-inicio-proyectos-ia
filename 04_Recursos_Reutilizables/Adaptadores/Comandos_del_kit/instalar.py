@@ -154,9 +154,15 @@ def contenido_para(carpeta: Path, aplicacion: str, ruta_kit: str, version: str) 
         perfil = perfil.replace("Solo con Claude Code y un registro identificado de esta sesión pasa ",
                                 "Esta aplicación aún no tiene lector compatible: no pases ")
     if aplicacion == "codex":
-        perfil = perfil.replace("Esta aplicación aún no tiene lector compatible", "Esta aplicación aún no tiene lector de cobertura compatible")
-        perfil = perfil.replace("declara la lectura a mano y omite las horas; el consumo requiere un registro identificado", "declara la lectura a mano; las horas no se calculan y el consumo tiene su lector propio")
+        perfil = perfil.replace("Esta aplicación aún no tiene lector compatible: no pases ",
+                                "La cobertura identifica el hilo por CODEX_THREAD_ID o CODEX_SESSION_ID y valida el proyecto; no pases ")
+        perfil = perfil.replace("Si falta ese registro, declara la lectura a mano y omite las horas; el consumo requiere un registro identificado",
+                                "Si devuelve SIN_REGISTRO, declara la lectura a mano; las horas no se calculan y el consumo tiene su lector propio")
         perfil += (
+            " Para lecturas acreditables en functions.exec usa una llamada por ejecución: "
+            "`text(await tools.exec_command(OBJETO_JSON));`, con objeto JSON literal estricto y resultado completo; "
+            "no proyectes solo .output. Usa un archivo o rango literal por comando, sin variables ni secuencias. "
+            "Las lecturas recortadas, fallidas o sin resultado terminado no cuentan; completa los rangos que indique cobertura. "
             " Antes de actuar, distingue consulta, propuesta y orden explícita: preguntar si se puede cerrar no "
             "autoriza ejecutar cierre. En retoma contrasta todos los pendientes de memoria y prioridad alta con "
             "la respuesta; en cierre concilia propuestas y decisiones con sus destinos y relee el estado final. "
