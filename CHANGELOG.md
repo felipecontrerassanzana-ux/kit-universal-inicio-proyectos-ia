@@ -10,6 +10,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Cambiado
 
+- Completa la revision documental del bloque 3 y concilia la validacion de huellas Windows ([MK-317](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Prioriza la cobertura automatica de lecturas en Codex despues de las tandas actuales ([MK-316](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Divide el registro de casos sin resumir sus entradas y completa el bloque 2 ([MK-315](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
@@ -202,6 +203,8 @@ Por qué MENOR: La regla de estructura del bloque 05 y de la plantilla 11 nombra
 ### Para adoptarla
 
 C:/Program Files/Git/kit-adoptar actualiza la regla de estructura del bloque de reglas y de la plantilla breve del proyecto (una frase). Para recibir /kit-reorganizar, reinstala los comandos con el instalador del kit o instalar.py.
+
+Nota 2026-11-28: la ruta `C:/Program Files/Git/kit-adoptar` de la línea anterior es una errata de conversión de ruta al registrar esta versión; léase el comando `kit-adoptar`, con el prefijo de la aplicación. Se conserva la línea original como registro histórico.
 
 ### Comprobación
 

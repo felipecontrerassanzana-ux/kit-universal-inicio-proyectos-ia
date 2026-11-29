@@ -264,7 +264,7 @@ $marcadores
     <!-- Herramientas -->
     <rect x="0" y="192" width="560" height="72" rx="12" fill="$caja" stroke="$borde_paso" stroke-width="1.4"/>
     <text x="280" y="218" font-size="15" font-weight="600" fill="$texto" text-anchor="middle">Herramientas locales</text>
-    <text x="280" y="237" font-size="12" fill="$texto_suave" text-anchor="middle">Python y PowerShell; motores opcionales:</text>
+    <text x="280" y="237" font-size="12" fill="$texto_suave" text-anchor="middle">Python y PowerShell; PDF con PyMuPDF y Pillow</text>
     <text x="280" y="253" font-size="12" fill="$texto_suave" text-anchor="middle">lo mecánico se resuelve aquí, no en el modelo</text>
     <line x1="280" y1="264" x2="280" y2="282" stroke="$acento" stroke-width="1.8" marker-end="url(#acento)"/>
     <text x="292" y="277" font-size="11" fill="$acento_texto">leen y escriben</text>
@@ -337,7 +337,7 @@ $marcadores
     <rect x="323" y="204" width="234" height="80" rx="10" fill="$fondo" stroke="$borde_caja" stroke-width="1.2"/>
     <text x="337" y="222" font-size="11" font-weight="700" fill="$rotulo" letter-spacing="0.8">LA IA Y TÚ</text>
     <g font-size="12" fill="$texto">
-      <text x="337" y="242">• la IA ejecuta lo autorizado</text>
+      <text x="337" y="242">• tú pides y revisas el resultado</text>
       <text x="337" y="260">• propone lo que falta decidir</text>
       <text x="337" y="278">• la IA ejecuta y comprueba</text>
     </g>

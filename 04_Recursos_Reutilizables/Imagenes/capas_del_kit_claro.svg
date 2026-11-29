@@ -32,7 +32,7 @@
     <!-- Herramientas -->
     <rect x="0" y="192" width="560" height="72" rx="12" fill="#ffffff" stroke="#8c959f" stroke-width="1.4"/>
     <text x="280" y="218" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">Herramientas locales</text>
-    <text x="280" y="237" font-size="12" fill="#59636e" text-anchor="middle">Python y PowerShell; motores opcionales:</text>
+    <text x="280" y="237" font-size="12" fill="#59636e" text-anchor="middle">Python y PowerShell; PDF con PyMuPDF y Pillow</text>
     <text x="280" y="253" font-size="12" fill="#59636e" text-anchor="middle">lo mecánico se resuelve aquí, no en el modelo</text>
     <line x1="280" y1="264" x2="280" y2="282" stroke="#0969da" stroke-width="1.8" marker-end="url(#acento)"/>
     <text x="292" y="277" font-size="11" fill="#0969da">leen y escriben</text>

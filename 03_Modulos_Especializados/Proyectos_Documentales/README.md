@@ -2,7 +2,7 @@
 
 ## Activación
 
-Usar cuando el resultado principal sea un expediente, informe, procedimiento, investigación documentada o conjunto de contenidos. No presupone interfaz ni desarrollo web.
+Usar cuando el resultado principal sea un expediente, informe, procedimiento, investigación documentada o conjunto de contenidos. Puede ser una propuesta comercial, un diagnóstico de gestión, una auditoría operativa o una política interna. No presupone interfaz ni desarrollo web.
 
 ## Secuencia específica
 

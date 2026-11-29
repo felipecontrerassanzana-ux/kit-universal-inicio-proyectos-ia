@@ -2,7 +2,7 @@
 
 ## Activación
 
-Usar cuando se necesite comprender o formular tareas, responsables, decisiones, entradas, salidas y excepciones. Puede complementar proyectos documentales, sistemas o servicios.
+Usar cuando se necesite comprender o formular tareas, responsables, decisiones, entradas, salidas y excepciones. Por ejemplo, un proceso comercial de cotización y venta, una aprobación interna o la recepción y entrega de un servicio. Puede complementar proyectos documentales, sistemas o servicios; describir un proceso no exige automatizarlo.
 
 ## Secuencia específica
 

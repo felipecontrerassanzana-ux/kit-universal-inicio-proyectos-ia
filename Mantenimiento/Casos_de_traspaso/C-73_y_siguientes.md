@@ -2,6 +2,12 @@
 
 Tramo del registro [Casos reales de traspaso y uso de los comandos](../CASOS_DE_TRASPASO.md). La entrada más reciente va primero. El texto de las entradas está sin cambios.
 
+## C-79 · Lectura de Markdown y comprobación automática del registro confundidas
+
+2026-11-28. La retoma Codex ejecutó retomar y cobertura con aplicación explícita y declaró las lecturas manuales de los documentos obligatorios al obtener SIN_REGISTRO. Felipe preguntó por «lector compatible», por qué la obligación de leer Markdown parecía no poder cumplirse y si había un error de código. Las explicaciones iniciales no separaron con suficiente claridad la lectura de archivos del programa que interpreta el registro de la conversación.
+
+La inspección de sesion.py confirma que registro_actual solo admite Claude Code; cobertura devuelve SIN_REGISTRO deliberadamente para Codex. No hubo un fallo de acceso a Markdown ni una cobertura automática válida. Felipe ordenó priorizar su implementación después de las tandas actuales: DK-092, RK-88 y MK-316. MK-317 explica directamente ambas capacidades en README y manual. La claridad del texto se revisó editorialmente; no acredita comprensión con otra persona ni la implementación pendiente de cobertura Codex.
+
 ## C-78 · Retoma sin conciliar el orden del plan de aportes
 
 2026-11-28. En kit-retomar, Codex leyó AGENTS, memoria y roadmap completos y el Resumen de casos; cobertura SIN_REGISTRO, declarada manual. Recuperó «bloques 2/3 por elegir» de la memoria sin contrastarlo con la secuencia del paquete. Al preguntar Felipe por la siguiente tanda, se abrió el índice maestro y se constató que aquellos bloques formaban la tanda inicial. La respuesta atribuyó de forma demasiado amplia un cambio unilateral de orden: DK-081/082/084/087/088 sí contienen órdenes expresas de las tandas posteriores. El fallo comprobado es no conciliar ese avance con la tanda postergada ni conservar un próximo paso fiel; no se revocan esas decisiones.

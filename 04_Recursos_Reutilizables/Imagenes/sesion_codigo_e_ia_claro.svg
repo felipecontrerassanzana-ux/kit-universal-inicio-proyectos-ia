@@ -52,7 +52,7 @@
     <rect x="323" y="204" width="234" height="80" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.2"/>
     <text x="337" y="222" font-size="11" font-weight="700" fill="#59636e" letter-spacing="0.8">LA IA Y TÚ</text>
     <g font-size="12" fill="#1f2328">
-      <text x="337" y="242">• la IA ejecuta lo autorizado</text>
+      <text x="337" y="242">• tú pides y revisas el resultado</text>
       <text x="337" y="260">• propone lo que falta decidir</text>
       <text x="337" y="278">• la IA ejecuta y comprueba</text>
     </g>
