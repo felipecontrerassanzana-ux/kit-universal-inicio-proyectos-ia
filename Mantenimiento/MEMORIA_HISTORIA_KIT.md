@@ -15,6 +15,7 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-11-28, segundo tramo en adelante](Historia_memoria/2026-11-28_2_y_siguientes.md)
 
+- 2026-11-29 · MK-318: publicacion autorizada de 3.27.1; siguiente prioridad cobertura Codex
 - 2026-11-29 · MK-317: entrega de la tanda documental; evidencia local del 2026-11-28 conservada
 - 2026-11-28 · MK-317: bloque 3 elaborado y verificado; cobertura Codex siguiente prioridad
 ## [2026-11-28 en adelante](Historia_memoria/2026-11-28_y_siguientes.md)

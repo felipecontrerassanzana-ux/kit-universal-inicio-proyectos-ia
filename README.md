@@ -8,7 +8,7 @@ El kit propone una salida sencilla: que el proyecto viva en una carpeta de tu co
 
 Para que eso funcione, el kit reúne los métodos y las plantillas que indican qué escribir y cómo, unos comandos que guían a tu aplicación de IA paso a paso y, en Windows, un instalador que deja el equipo listo.
 
-**Versión metodológica: 3.27.0 · 2026-11-28 · Repositorio privado, de uso no comercial ([licencia](LICENSE)).**
+**Versión metodológica: 3.27.1 · 2026-11-29 · Repositorio privado, de uso no comercial ([licencia](LICENSE)).**
 
 [Cómo funciona](#cómo-funciona) · [Qué cambia](#qué-cambia-en-tu-forma-de-trabajar) · [Para quién es](#para-quién-es-y-qué-necesitas) · [Cómo empezar](#cómo-empezar) · [Los comandos](#los-comandos) · [Cómo se opera](#cómo-se-opera) · [Qué incluye](#qué-incluye) · [Estado y límites](#estado-y-límites) · [Manual de usuario](MANUAL_USUARIO.md) · [Arquitectura](Documentos/ARQUITECTURA_DEL_KIT.md)
 
@@ -223,7 +223,7 @@ Al iniciar o adoptar se acuerda por proyecto cómo respaldar la bandeja de aport
 
 ## Estado y límites
 
-- **Versión 3.27.0, del 2026-11-28.** El [CHANGELOG](CHANGELOG.md) cuenta qué cambió en cada versión.
+- **Versión 3.27.1, del 2026-11-29.** El [CHANGELOG](CHANGELOG.md) cuenta qué cambió en cada versión.
 - **Uso real.** Recibir, adoptar, revisar, retomar, redactar, informar, reorganizar, iniciar y cerrar se observaron en proyectos reales, principalmente con Claude Code. `kit-redactar` se usó en este README y en el manual; el instalador, en dos equipos. En OpenCode se observó la adopción. En Codex se realizó una prueba guiada de instalación, entrada y cierre, y una adopción real en VS Code: esta última dejó incompleto el contraste de un criterio heredado. El comando se reforzó después; falta observar ese contraste corregido y una recepción completa.
 - **Pruebas sobre copias.** En Claude Code se ensayaron retoma, cierre, adopción, inicio, pausa y reactivación sin intervención humana. Se comprobaron las lecturas por código y la comprensión mediante preguntas de control. En Codex en terminal se ensayaron permisos acotados, continuidad hasta guardar y cerrar el trabajo, respeto de la pausa y selección de pruebas sin repetirlas después de cambios de texto. Esos ensayos no acreditan el mismo comportamiento en VS Code, escritorio u otros modelos.
 - **Lectura obligatoria y su comprobación.** Todas las aplicaciones deben leer los documentos exigidos. El programa que contrasta esas lecturas con el registro de la conversación está implementado para Claude Code; en Codex y OpenCode la IA declara qué leyó y qué no. Leer Markdown y comprobar automáticamente el registro son capacidades distintas. La comprobación por código tampoco demuestra comprensión.
