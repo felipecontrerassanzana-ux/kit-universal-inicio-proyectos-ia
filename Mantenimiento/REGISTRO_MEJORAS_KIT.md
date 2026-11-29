@@ -356,6 +356,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-314](Registro_mejoras/MK-314_y_siguientes.md)
 
+- MK-322 — Cierre de Etapa 1 y continuidad de cobertura Codex · 2026-11-29
 - MK-321 — Restaurar el medidor Codex al ejecutarlo con Python aislado · 2026-11-29
 - MK-320 — Cobertura Codex por resultados atribuibles e higiene de Etapa 1 · 2026-11-29 · RK-88
 - MK-319 — Registra continuidad de dos etapas posteriores a 3.27.1 sin implementar · 2026-11-29 · RK-193
