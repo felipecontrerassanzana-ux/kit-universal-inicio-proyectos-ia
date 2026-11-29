@@ -14,6 +14,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Cambiado
 
+- Registra la retoma real completa en Codex VS Code y prepara la propuesta del PARCHE 3.27.2, sin publicarla ([MK-323](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Continuidad al cerrar Etapa 1, con observaciones reales de cobertura y publicación pendientes ([MK-322](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Registra el acuerdo de dos etapas, sus resguardos y la próxima inspección de cobertura Codex, sin implementar ni publicar ([MK-319](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 

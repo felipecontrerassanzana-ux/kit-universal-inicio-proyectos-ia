@@ -2,6 +2,18 @@
 
 Tramo activo del [registro](../REGISTRO_MEJORAS_KIT.md). Entradas recientes primero; los tramos anteriores conservan sus bytes.
 
+## MK-323 — Retoma real completa en Codex VS Code y propuesta del PARCHE 3.27.2 · 2026-11-29 · RK-88
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La cobertura completa solo tenía evidencia sintética; faltaba una retoma real entera en conversación nueva de VS Code y una propuesta concreta de entrega. | DK-097 y kit-retomar: identidad, resultados atribuibles y rangos completos; DK-067/070/071: evidencia proporcional y preparar no autoriza publicar ni etiquetar. | C-81 conservaba únicamente INCOMPLETA real acotada; memoria y roadmap debían reflejar la observación nueva sin cerrar otros clientes ni aceptación humana. | Amplía C-81 con COMPLETA real de seis lecturas, recortes rechazados y límites; actualiza continuidad y prepara alcance, adopción y acciones separadas de la propuesta 3.27.2. | Casos e índice; roadmap; plan posterior a 3.27.1; memoria e historia; registro de mejoras e índices; CHANGELOG y bitácora. |
+
+Felipe ordena «haz el 1» sobre registrar RK-88 y preparar 3.27.2. Observación: hilo 01a22935-89a5-7022-94cf-6d98f33b2928, cliente codex_vscode contrastado en session_meta y carpeta coincidente. Salida cd934e: COBERTURA COMPLETA real para AGENTS, estado vigente, roadmap entero por rangos, Resumen de casos y guías de comandos/ahorro. Dos resultados recortados no se acreditaron; sus rangos se leyeron después completos. La salida conserva advertencias sobre otras llamadas no verificables; no se silencian ni equivalen a falta de lectura válida. Medidor real DATOS; base de apertura y reserva de avisos sin guardar por permisos del entorno. No se copia conversación al repositorio.
+
+Unidad documental: conserva las pruebas locales y límites de MK-320/321, sin ejecutar suites de código ni Actions. Selector antes de editar sin código afectado; comprobar documentalmente enlaces, índices, formato, diff y conservación íntegra del corte anterior. README revisado, ya compatible con esta observación y sin cambio necesario. La propuesta PARCHE 3.27.2 reúne MK-319 a MK-323; permanece en Sin publicar, versión publicada 3.27.1. Publicación y etiqueta requieren decisiones separadas de Felipe. No se implementa puente mínimo porque no hay movimiento de rutas en este PARCHE; su evaluación queda en RK-193. CLI/escritorio, OpenCode, lectura editorial externa y observaciones restantes conservan dueños y condiciones. No acredita comprensión, cumplimiento integral ni aceptación humana. Al trasladar el corte previo a Historia_memoria se ajustan solo cuatro destinos relativos y el nivel de su encabezado, sin cambiar palabras; los registros anteriores conservan sus bytes.
+
+Comprobación de MK-323: unidad.py registrar completó el registro con 0 problemas; comprobador documental posterior, 0 problemas en 148 documentos. Selector posterior: 11 archivos documentales, ninguna prueba de código pertinente. git diff --check sin errores; corte previo archivado exactamente una vez, con los cuatro destinos y el nivel de encabezado ajustados; entradas anteriores de historia y registro intactas; memoria bajo 10 KiB y versión del README sin cambio. Revisión de correspondencia entre mandato, caso, memoria, roadmap y propuesta terminada. Sin suites repetidas, Actions, publicación ni etiqueta.
+
 ## MK-322 — Cierre de Etapa 1 y continuidad de cobertura Codex · 2026-11-29
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
