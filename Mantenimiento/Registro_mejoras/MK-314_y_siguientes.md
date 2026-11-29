@@ -2,6 +2,14 @@
 
 Tramo activo del [registro](../REGISTRO_MEJORAS_KIT.md). Entradas recientes primero; los tramos anteriores conservan sus bytes.
 
+## MK-321 — Restaurar el medidor Codex al ejecutarlo con Python aislado · 2026-11-29
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La comprobación final de MK-320 devolvió CONSUMO SIN_DATOS: python -I consumo_sesion.py no encontraba sesion_codex. | DK-038 y DK-067: verificar el proceso real y conservar evidencia válida; DK-097 mantiene implementación sin publicación. | Las pruebas importaban el medidor desde una ruta añadida por el propio test y no cubrían su entrada real con -I. | Añadir explícitamente la carpeta del adaptador antes de importar la validación compartida y probar un proceso aislado real con registro sintético. | Adaptadores/Codex/consumo_sesion.py y pruebas/test_consumo_sesion.py; registros de mantenimiento. |
+
+Corrección de la misma Etapa 1, sin ampliar alcance. La prueba TandaDos.test_cli_aislado_encuentra_validacion_compartida pasa en 0,3 s; ejecuta python -I y exige DATOS con identidad/proyecto sintéticos. Observación real posterior: sesion.py consumo --aplicacion codex devuelve DATOS con el hilo actual. El algoritmo del medidor no cambia, por lo que se conserva la evidencia de MK-320; no se repiten suites ni se reinstalan perfiles sin cambios. Sin publicación, etiqueta, cambios PowerShell ni Actions. C-81 se amplía con el fallo y su corrección, sin reescribir el resultado previo.
+
 ## MK-320 — Cobertura Codex por resultados atribuibles e higiene de Etapa 1 · 2026-11-29 · RK-88
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

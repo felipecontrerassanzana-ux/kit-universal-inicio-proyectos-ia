@@ -5,7 +5,7 @@
 Estado vigente de hasta 10 KB (DK-052); antecedentes en la [historia](MEMORIA_HISTORIA_KIT.md), sin reescribirlos.
 
 - **3.27.0 publicada, MK-307 a MK-313 / DK-081 a DK-089:** perfiles separados, continuidad técnica, transcripción aceptada, modalidades de bandeja/base aprobada y consumo preventivo aplicados. Doce comandos reinstalados; resultados y límites en sus registros. MK-314 no vuelve a ejecutar esas tandas ni las acepta en otros clientes.
-- Sin publicar: MK-320 / DK-097: Etapa 1 de cobertura Codex e higiene aplicada; C-81 observado en VS Code, CLI/escritorio pendientes; doce comandos reinstalados; sin publicación ni etiqueta.
+- Sin publicar: MK-320/321, Etapa 1 y entrada aislada del medidor corregidas; C-81 en VS Code, otros clientes pendientes; doce comandos reinstalados. Sin publicar ni etiquetar.
 - **3.27.1 publicada / MK-318 / DK-095:** PARCHE conjunto de MK-314 a MK-317 y su publicación. Referencias conciliadas; doce comandos de Codex y doce de Claude Code reinstalados y comprobados en 3.27.1. Publicación y etiqueta verificadas en Git; MK-319 conserva el cierre anterior. Comprobador documental: 0 problemas en 146 documentos; evidencia local de las tandas conservada, sin repetir suites ni ejecutar Actions. Lectura editorial externa pendiente.
 - **RK-191 / DK-090:** bloques 2/3 recuperados en su orden. MK-315 / DK-091 completa el bloque 2. MK-317 completa la conciliación y revisión editorial del bloque 3; lectura externa pendiente. Secuencia y observaciones reales restantes en el [roadmap](ROADMAP_KIT.md#secuencia-vigente-de-los-aportes). No repetir lo aplicado.
 

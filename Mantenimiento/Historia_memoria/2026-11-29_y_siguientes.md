@@ -2,6 +2,12 @@
 
 Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). Las entradas nuevas van primero; lo escrito se conserva.
 
+## 2026-11-29 · MK-321: corregida la entrada aislada del medidor tras verificación final
+
+La última consulta de consumo de MK-320 detectó ModuleNotFoundError con -I. Se corrige la ruta de importación y se añade una regresión que ejecuta el proceso completo. Consulta real posterior DATOS; sin publicar ni etiquetar.
+
+Estado que dejó de ser vigente: MK-320 tenía pruebas del medidor por importación y faltaba la comprobación de su entrada directa aislada.
+
 ## 2026-11-29 · MK-320 / DK-097: Etapa 1 implementada con cobertura Codex conservadora
 
 Propuesta aprobada e implementada: identidad sin tokens, eventos con resultado y rangos verificables; cuatro hallazgos y dos puntos de entrada adicionales corregidos. Evidencia y límites en MK-320 y C-81. Sin publicar, sin Etapa 2 ni migración.

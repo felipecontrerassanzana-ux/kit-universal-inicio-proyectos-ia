@@ -6,9 +6,11 @@ from datetime import datetime, timezone
 import json
 import hashlib
 import os
+import sys
 from pathlib import Path
 
-from sesion_codex import localizar, validar
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from sesion_codex import localizar, validar  # noqa: E402
 
 
 def leer(registro: Path, sesion: str, proyecto: Path, ahora=None) -> dict:
