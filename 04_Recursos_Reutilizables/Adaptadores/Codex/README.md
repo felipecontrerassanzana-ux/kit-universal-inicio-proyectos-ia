@@ -2,6 +2,24 @@
 
 Lo propio de Codex dentro del kit. Los comandos se instalan con `instalar.py --aplicacion codex` (o desde el instalador del kit) en `~/.agents/skills/`; la traducción de los niveles del kit a modelos de Codex está en [MODELOS.md](MODELOS.md).
 
+## Cobertura de lecturas
+
+Los cambios de «Sin publicar» incorporan `sesion.py cobertura retomar --aplicacion codex`. El lector identifica el hilo por CODEX_THREAD_ID o CODEX_SESSION_ID, valida su carpeta y rechaza registros ajenos, forks y subagentes. La identidad no necesita eventos de consumo. Si no puede establecerla, devuelve SIN_REGISTRO con motivo y la IA declara sus lecturas manualmente.
+
+Con registro válido, COMPLETA indica que se entregaron todos los rangos obligatorios; INCOMPLETA dice cuáles faltan. No demuestra comprensión. Se observó lectura acreditada y rechazo de llamadas no verificables en VS Code; terminal y escritorio necesitan observación propia. No se usan registros de otra sesión para suplirla.
+
+En `functions.exec`, la forma acreditable es una sola llamada con objeto JSON literal estricto y resultado completo:
+
+```javascript
+text(await tools.exec_command({"cmd":"Get-Content -LiteralPath \"AGENTS.md\" -Raw","max_output_tokens":5000}));
+```
+
+La herramienta debe terminar con código cero, sin recortes, y entregar el texto que corresponde al archivo vigente. Proyectar solo `.output` pierde el código de salida y no cuenta. Tampoco cuentan resultados pendientes, salidas agregadas truncadas, variables, bucles o envoltorios arbitrarios. El formato del registro es interno; una variante desconocida queda sin acreditar.
+
+Se admite un archivo literal por ejecución: Get-Content con Raw, TotalCount/First/Head/Tail, `Select-Object -Skip/-First`, `cat`, `type`, `head`, `tail`, `sed -n 'a,bp'` y `python -I` con la ruta real a `leer_seccion.py` del kit y una sección literal. Raw no se combina con filtros de líneas. No se expanden patrones ni variables y no se admiten secuencias de comandos; para completar un archivo grande, leer rangos separados hasta cubrirlo sin huecos. Búsquedas, listados e importaciones de CLAUDE.md no acreditan lectura. AGENTS se lee explícitamente.
+
+El detalle de los requisitos comunes está en [herramientas de sesión](../../Codigo/Herramientas_de_sesion/README.md#cobertura-lectura-comprobada). Los tipos de llamada y resultado se contrastaron con el [protocolo oficial](https://github.com/openai/codex/blob/main/codex-rs/protocol/src/models.rs) y tres registros identificados de VS Code; los eventos públicos de [codex exec](https://github.com/openai/codex/blob/main/codex-rs/exec/src/exec_events.rs) tienen otro esquema y no sustituyen el rollout de la sesión.
+
 ## Aviso del modelo en uso
 
 Codex no le dice a la IA qué modelo está usando, y los comandos del kit piden un nivel de modelo según la tarea. [aviso_modelo.py](aviso_modelo.py) es un gancho (hook) `SessionStart`: Codex lo ejecuta al empezar, reanudar o limpiar una sesión y le pasa por la entrada estándar un JSON con el campo `model`, el identificador del modelo activo. El script escribe una línea, que Codex agrega como contexto para la IA:

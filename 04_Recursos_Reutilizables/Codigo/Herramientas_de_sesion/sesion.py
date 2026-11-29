@@ -75,6 +75,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(1, str(Path(__file__).resolve().parents[1] / "Indices_de_carpeta"))
+sys.path.insert(2, str(Path(__file__).resolve().parents[2] / "Adaptadores/Codex"))
 
 import cobertura  # noqa: E402
 import indices  # noqa: E402
@@ -196,7 +197,12 @@ def aplicacion_actual(explicita: str | None = None) -> str:
 
 
 def registro_actual(raiz: Path, aplicacion: str, registro: Path | None) -> Path | None:
-    """Solo el registro declarado por la sesión Claude actual y perteneciente a esta carpeta."""
+    """Registro actual compatible; Codex además exige identidad en el entorno."""
+    if aplicacion == "codex":
+        try:
+            return registro_codex(raiz, registro)
+        except (OSError, ValueError):
+            return None
     if aplicacion != "claude-code" or registro is None or not registro.is_file():
         return None
     try:
@@ -205,6 +211,14 @@ def registro_actual(raiz: Path, aplicacion: str, registro: Path | None) -> Path 
         return None
     carpetas = {cobertura.normal(e["cwd"]) for e in eventos if isinstance(e.get("cwd"), str)}
     return registro.resolve() if carpetas == {cobertura.normal(raiz)} else None
+
+
+def registro_codex(raiz: Path, registro: Path | None) -> Path:
+    import sesion_codex
+    identidad = os.environ.get("CODEX_THREAD_ID") or os.environ.get("CODEX_SESSION_ID")
+    destino = registro or sesion_codex.localizar(identidad, Path.home() / ".codex/sessions")
+    sesion_codex.validar(destino, identidad, raiz)
+    return destino.resolve()
 
 
 def consumo_de_la_sesion(raiz: Path, aplicacion: str = "desconocida", registro: Path | None = None) -> list[str]:
@@ -431,7 +445,7 @@ def main(argumentos: list[str] | None = None) -> int:
     c = sub.add_parser("cobertura", help="dice si la sesión leyó lo que el comando exige leer")
     c.add_argument("comando", choices=cobertura.COMANDOS, help="comando del kit cuya lectura se comprueba")
     c.add_argument("--proyecto", type=Path, default=Path.cwd(), help="carpeta del proyecto")
-    c.add_argument("--sesion", type=Path, help="registro de la sesión Claude actual, identificado por el adaptador; nunca se elige el más reciente")
+    c.add_argument("--sesion", type=Path, help="registro actual explícito; Codex valida también la identidad del entorno; nunca se elige el más reciente")
     c.add_argument("--kit", type=Path, default=cobertura.KIT, help="carpeta del kit")
     for parser in (c, sub.choices["cierre"], sub.choices["retomar"], sub.choices["preparar-cierre"]):
         parser.add_argument("--aplicacion", choices=("claude-code", "codex", "opencode", "desconocida"),
@@ -459,8 +473,16 @@ def main(argumentos: list[str] | None = None) -> int:
             if not raiz.is_dir():
                 raise ErrorDeUso(f"{raiz} no es una carpeta")
             raiz, _ = estado_proyecto.raiz_del_proyecto(raiz)
-            registro = registro_actual(raiz, aplicacion_actual(args.aplicacion), args.sesion)
-            lineas, codigo = cobertura.evaluar(raiz, args.comando, registro, args.kit.resolve())
+            aplicacion = aplicacion_actual(args.aplicacion)
+            motivo = None
+            if aplicacion == "codex":
+                try:
+                    registro = registro_codex(raiz, args.sesion)
+                except (OSError, ValueError) as error:
+                    registro, motivo = None, str(error)
+            else:
+                registro = registro_actual(raiz, aplicacion, args.sesion)
+            lineas, codigo = cobertura.evaluar(raiz, args.comando, registro, args.kit.resolve(), aplicacion, motivo)
         except (ErrorDeUso, cobertura.ErrorDeUso, OSError, ValueError) as error:
             print(f"Error: {error}", file=sys.stderr)
             return 2

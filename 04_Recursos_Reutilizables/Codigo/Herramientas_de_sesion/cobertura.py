@@ -1,4 +1,4 @@
-"""Comprueba, con el registro de la sesión de Claude Code, que se leyó lo que un comando del kit exige leer.
+"""Comprueba lecturas de una sesión identificada de Claude Code o Codex.
 
 Lo usa `sesion.py cobertura` (y `sesion.py retomar`, para mostrar la lista). La lista sale del manifiesto
 `lecturas.json`, junto a este archivo, y de la sección de inicio del `AGENTS.md` del proyecto. Lo leído sale del
@@ -6,8 +6,10 @@ registro que Claude Code guarda de cada sesión en `~/.claude/projects/<carpeta>
 herramienta Read (exactas: archivo, desde qué línea y cuántas) y, como pista, las órdenes de Bash que muestran un
 archivo (`cat`, `sed -n 'a,bp'`, `head`, `leer_seccion.py`). Una búsqueda (`grep`, Grep) no cuenta como lectura.
 
+Codex usa un adaptador de identidad y eventos, separado del consumo: solo resultados atribuibles,
+exitosos y sin recortes cuyo texto coincida con el archivo vigente. OpenCode conserva declaración manual.
 La herramienta no lee por la IA ni decide qué importa: dice qué falta para que la IA lo lea. Solo lee. Sin registro
-de Claude Code (otra aplicación, o el registro no está), responde SIN_REGISTRO y la cobertura se declara a mano.
+compatible, responde SIN_REGISTRO y la cobertura se declara a mano.
 El formato del registro es interno de Claude Code y puede cambiar entre versiones; si cambia, esto deja de ver
 lecturas y lo dirá como faltas, no como lecturas inventadas.
 """
@@ -18,11 +20,13 @@ import json
 import os
 import re
 import shlex
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
 import estado_proyecto as ep
 import leer_seccion as ls
+import lecturas_shell
 
 KIT = Path(__file__).resolve().parents[3]
 MANIFIESTO = Path(__file__).resolve().with_name("lecturas.json")
@@ -58,6 +62,7 @@ class Lecturas:
     busquedas: set[str] = field(default_factory=set)
     sin_rango: set[str] = field(default_factory=set)
     estado_por_retomar: bool = False
+    avisos: list[str] = field(default_factory=list)
 
 
 # ---------------------------------------------------------------- qué hay que leer
@@ -276,20 +281,22 @@ def desde_el_comando(eventos: list[dict], comando: str) -> list[dict]:
 
 def herramientas(eventos: list[dict]) -> list[tuple[str, dict]]:
     """(nombre, entrada) de cada llamada a una herramienta que no terminó en error."""
-    errores = set()
+    errores, terminadas = set(), set()
     for e in eventos:
         contenido = (e.get("message") or {}).get("content")
         if isinstance(contenido, list):
             for b in contenido:
-                if isinstance(b, dict) and b.get("type") == "tool_result" and b.get("is_error"):
-                    errores.add(b.get("tool_use_id"))
+                if isinstance(b, dict) and b.get("type") == "tool_result":
+                    terminadas.add(b.get("tool_use_id"))
+                    if b.get("is_error"):
+                        errores.add(b.get("tool_use_id"))
     salida = []
     for e in eventos:
         contenido = (e.get("message") or {}).get("content")
         if e.get("type") != "assistant" or not isinstance(contenido, list):
             continue
         for b in contenido:
-            if isinstance(b, dict) and b.get("type") == "tool_use" and b.get("id") not in errores:
+            if isinstance(b, dict) and b.get("type") == "tool_use" and b.get("id") in terminadas and b.get("id") not in errores:
                 salida.append((b.get("name", ""), b.get("input") or {}))
     return salida
 
@@ -364,7 +371,22 @@ def lecturas(eventos: list[dict], requeridos: list[Requisito]) -> Lecturas:
             if r:
                 resultado.busquedas.add(normal(r.archivo))
         elif nombre == "Bash" or nombre == "PowerShell":
-            for fichas in segmentos(str(entrada.get("command", ""))):
+            orden = str(entrada.get("command", ""))
+            # No partir una tubería y acreditar su primer comando como lectura entera.
+            # Las variantes no reconocidas quedan sin acreditar, con aviso explícito.
+            if "|" in orden or re.search(r"(?i)\bget-content\b", orden):
+                try:
+                    # Las pruebas Claude históricas usan rutas relativas al proyecto;
+                    # aquí se resuelve solo frente a cada requisito, sin ejecutar el shell.
+                    directorio = next((r.archivo.parent for r in requeridos if r.archivo.name.lower() == "agents.md"), Path.cwd())
+                    p = lecturas_shell.plan(orden, directorio)
+                    r = next((r for r in requeridos if normal(r.archivo.resolve()) == normal(p.archivo)), None)
+                    if r and p.hasta >= p.desde:
+                        anotar(r, p.desde, p.hasta)
+                except (OSError, ValueError, ls.ErrorDeUso) as error:
+                    resultado.avisos.append(f"lectura shell no acreditada: {error}")
+                continue
+            for fichas in segmentos(orden):
                 programa = Path(fichas[0]).name.lower()
                 argumentos = [f for f in fichas[1:] if not f.startswith("-")]
                 if programa in ("cat", "type", "get-content"):
@@ -410,6 +432,33 @@ def lecturas(eventos: list[dict], requeridos: list[Requisito]) -> Lecturas:
                                 anotar(r, lista[k][0] + 1, ls.fin_de(lineas, lista, k))
                     elif guion.endswith("sesion.py") and resto[:1] == ["retomar"]:
                         resultado.estado_por_retomar = True
+    return resultado
+
+
+def lecturas_codex(raiz: Path, comando: str, registro: Path, requeridos: list[Requisito]) -> Lecturas:
+    sys.path.insert(0, str(KIT / "04_Recursos_Reutilizables/Adaptadores/Codex"))
+    import sesion_codex
+    import cobertura_codex
+    identidad = os.environ.get("CODEX_THREAD_ID") or os.environ.get("CODEX_SESSION_ID")
+    eventos = sesion_codex.validar(registro, identidad, raiz)
+    ejecuciones, avisos = cobertura_codex.ejecuciones(eventos, comando)
+    resultado = Lecturas(avisos=avisos)
+    for ejecucion in ejecuciones:
+        try:
+            workdir = ejecucion.get("workdir", str(raiz))
+            if not isinstance(workdir, str):
+                raise ValueError("directorio de ejecución incompatible")
+            directorio = Path(workdir)
+            if not directorio.is_absolute():
+                directorio = raiz / directorio
+            p = lecturas_shell.plan(ejecucion["cmd"], directorio)
+            r = next((r for r in requeridos if sesion_codex.normal(r.archivo.resolve()) == sesion_codex.normal(p.archivo)), None)
+            if r and not lecturas_shell.contenido_entregado(p, ejecucion["output"]):
+                raise ValueError("el texto entregado no coincide con el rango vigente; posible recorte o cambio posterior")
+            if r and p.hasta >= p.desde:
+                resultado.rangos.setdefault(normal(r.archivo), []).append((p.desde, p.hasta))
+        except (OSError, ValueError, ls.ErrorDeUso) as error:
+            resultado.avisos.append(f"lectura shell no acreditada: {error}")
     return resultado
 
 
@@ -475,16 +524,26 @@ def faltantes(necesario: tuple[int, int], leidos: list[tuple[int, int]]) -> list
     return huecos
 
 
-def evaluar(raiz: Path, comando: str, registro: Path | None, kit: Path = KIT) -> tuple[list[str], int]:
+def evaluar(raiz: Path, comando: str, registro: Path | None, kit: Path = KIT,
+            aplicacion: str = "claude-code", motivo: str | None = None) -> tuple[list[str], int]:
     """(líneas del informe, código): 0 completa, 1 incompleta, 3 sin registro."""
     if comando == "iniciar" and (raiz / "00_INICIADOR_PARA_ORQUESTADOR.md").is_file():
         return [f"proyecto_evaluado: {raiz.resolve()}", "Error: iniciar se evalúa desde el proyecto, nunca desde el kit"], 2
     lista = requisitos(raiz, comando, kit)
+    if aplicacion not in ("claude-code", "codex"):
+        registro, motivo = None, "Aplicación sin lector compatible; declara lectura manual"
     if registro is None or not registro.is_file():
         return (["COBERTURA: SIN_REGISTRO", f"proyecto_evaluado: {raiz.resolve()}",
+                 *([f"motivo: {motivo}"] if motivo else []),
                  "nota: no hay registro identificado de esta sesión compatible con la comprobación; declara a mano qué leíste entero, qué en parte y qué no. No se seleccionan registros antiguos por carpeta o fecha.",
                  "Lo que hay que leer:"] + [f"- {describir(r)}" for r in lista]), 3
-    leido = lecturas(desde_el_comando(eventos_de(registro), comando), lista)
+    if aplicacion == "codex":
+        try:
+            leido = lecturas_codex(raiz, comando, registro, lista)
+        except (OSError, ValueError) as error:
+            return evaluar(raiz, comando, None, kit, aplicacion, str(error))
+    else:
+        leido = lecturas(desde_el_comando(eventos_de(registro), comando), lista)
     hechos, faltas, consultas, avisos = [], [], [], []
     for r in lista:
         etiqueta = describir(r)
@@ -496,7 +555,7 @@ def evaluar(raiz: Path, comando: str, registro: Path | None, kit: Path = KIT) ->
             (faltas if r.obligatorio else consultas).append(f"{etiqueta}: el archivo no existe")
             continue
         clave = normal(r.archivo)
-        if r.modo == "entero" and cargado_por_la_aplicacion(raiz, r.archivo):
+        if aplicacion == "claude-code" and r.modo == "entero" and cargado_por_la_aplicacion(raiz, r.archivo):
             hechos.append(etiqueta + ": lo carga Claude Code al abrir la sesión (`CLAUDE.md` lo importa)")
             continue
         if r.modo == "busqueda":
@@ -526,7 +585,7 @@ def evaluar(raiz: Path, comando: str, registro: Path | None, kit: Path = KIT) ->
     completa = not faltas
     salida = [f"COBERTURA: {'COMPLETA' if completa else 'INCOMPLETA'} ({comando})", f"proyecto_evaluado: {raiz.resolve()}", f"registro: {registro}"]
     salida += ([f"ok: {h}" for h in hechos] + [f"falta: {f}" for f in faltas] + [f"consulta sin leer: {c}" for c in consultas]
-               + [f"aviso: {a}" for a in avisos])
+               + [f"aviso: {a}" for a in avisos + leido.avisos])
     if not completa:
-        salida.append("Lee lo que falta (con Read, entero o desde la línea que indica) y vuelve a ejecutar esta orden antes de informar.")
+        salida.append("Lee lo que falta, entero o desde la línea que indica con una lectura verificable, y vuelve a ejecutar esta orden antes de informar.")
     return salida, 0 if completa else 1

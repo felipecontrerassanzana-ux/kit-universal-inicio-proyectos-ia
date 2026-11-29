@@ -8,9 +8,17 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+### Agregado
+
+- Cobertura Codex por identidad y resultados verificables, con rangos y límites explícitos por cliente ([MK-320](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ### Cambiado
 
 - Registra el acuerdo de dos etapas, sus resguardos y la próxima inspección de cobertura Codex, sin implementar ni publicar ([MK-319](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Corregido
+
+- Lecturas parciales de PowerShell, control de casos divididos y puntos de entrada de tres pruebas ([MK-320](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ## [3.27.1] - 2026-11-29
 

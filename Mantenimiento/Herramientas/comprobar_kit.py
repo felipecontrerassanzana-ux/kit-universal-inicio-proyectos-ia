@@ -65,12 +65,14 @@ NOMBRE_DE_SKILL = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
 # Índices de registros divididos: archivo índice y carpeta de sus tramos.
 INDICES = (
+    ("Mantenimiento/CASOS_DE_TRASPASO.md", "Mantenimiento/Casos_de_traspaso"),
     ("Mantenimiento/REGISTRO_MEJORAS_KIT.md", "Mantenimiento/Registro_mejoras"),
     ("Mantenimiento/MEMORIA_HISTORIA_KIT.md", "Mantenimiento/Historia_memoria"),
 )
 
 # Documentos que repiten por diseño: registros fechados y changelogs.
 SIN_REPETICIONES = (
+    "Mantenimiento/Casos_de_traspaso/",
     "Mantenimiento/Registro_mejoras/", "Mantenimiento/Historia_memoria/",
     "Mantenimiento/CASOS_DE_TRASPASO.md", "Mantenimiento/BITACORA_SESIONES.md",
     "CHANGELOG.md", "Documentos/CHANGELOG_ANTERIOR.md",

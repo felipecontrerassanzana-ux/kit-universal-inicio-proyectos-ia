@@ -180,8 +180,7 @@ class PruebasLanzar(Base):
             self.assertEqual(lp.main([str(self.copia), "--comando", "kit-retomar"]), 2)
 
 
-if __name__ == "__main__":
-    unittest.main()
+
 
 
 class IdentidadDelBanco(unittest.TestCase):
@@ -192,3 +191,7 @@ class IdentidadDelBanco(unittest.TestCase):
             self.assertIn("claude-code", run.call_args.args[0])
             self.assertNotIn("CODEX_THREAD_ID", run.call_args.kwargs["env"])
             self.assertNotIn("CLAUDECODE", run.call_args.kwargs["env"])
+
+
+if __name__ == "__main__":
+    unittest.main()

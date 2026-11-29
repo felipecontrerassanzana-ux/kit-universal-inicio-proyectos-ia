@@ -6,43 +6,20 @@ from datetime import datetime, timezone
 import json
 import hashlib
 import os
-import re
 from pathlib import Path
+
+from sesion_codex import localizar, validar
 
 
 def leer(registro: Path, sesion: str, proyecto: Path, ahora=None) -> dict:
     ahora = ahora or datetime.now(timezone.utc)
-    identificado = False
     ultimo = None
-    crudo = registro.read_text(encoding="utf-8-sig")
-    lineas = crudo.splitlines()
-    for numero, linea in enumerate(lineas):
-        if not linea.strip():
-            continue
-        try:
-            evento = json.loads(linea)
-        except ValueError:
-            if numero == len(lineas) - 1 and not crudo.endswith("\n"):
-                break
-            raise ValueError("JSON dañado dentro del registro") from None
-        if not isinstance(evento, dict):
-            raise ValueError("Evento incompatible")
-        payload = evento.get("payload", {})
-        if not isinstance(payload, dict):
-            raise ValueError("Contenido de evento incompatible")
-        if evento.get("type") == "session_meta":
-            cwd = payload.get("cwd")
-            if payload.get("id") != sesion or not isinstance(cwd, str) or not cwd.strip() or Path(cwd).resolve() != proyecto.resolve():
-                raise ValueError("Identidad o proyecto no coincide")
-            if payload.get("forked_from_id") or isinstance(payload.get("source"), dict):
-                raise ValueError("Fork o subagente: atribución independiente pendiente")
-            identificado = True
+    for evento in validar(registro, sesion, proyecto):
+        payload = evento["payload"]
         if evento.get("type") == "event_msg" and payload.get("type") == "token_count":
-            if not identificado:
-                raise ValueError("Uso anterior a la identidad del registro")
             if payload.get("info"):
                 ultimo = evento
-    if not identificado or ultimo is None:
+    if ultimo is None:
         raise ValueError("Sin identidad o uso compatible")
     info = ultimo["payload"]["info"]
     totales = info["total_token_usage"]
@@ -93,15 +70,6 @@ def avisos_nuevos(datos: dict, carpeta: Path) -> list[dict]:
             continue
         nuevos.append(aviso)
     return nuevos
-
-
-def localizar(sesion: str, registros: Path) -> Path:
-    if not isinstance(sesion, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,127}", sesion):
-        raise ValueError("Identificador de sesión ausente o inválido")
-    candidatos = list(registros.rglob("*" + sesion + ".jsonl"))
-    if len(candidatos) != 1:
-        raise ValueError("No hay un único registro para la sesión identificada")
-    return candidatos[0]
 
 
 def main():
