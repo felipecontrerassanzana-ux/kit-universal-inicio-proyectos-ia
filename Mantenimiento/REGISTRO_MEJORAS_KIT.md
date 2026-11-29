@@ -356,6 +356,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-314](Registro_mejoras/MK-314_y_siguientes.md)
 
+- MK-319 — Registra continuidad de dos etapas posteriores a 3.27.1 sin implementar · 2026-11-29 · RK-193
 - MK-318 — Publicacion autorizada del PARCHE conjunto 3.27.1 · 2026-11-29
 - MK-317 — Bloque 3: conciliacion documental, modulos transversales y huellas Windows verificadas · 2026-11-28 · RK-191
 - MK-316 — Prioridad de cobertura automatica de lecturas en Codex tras las tandas actuales · 2026-11-28 · RK-88

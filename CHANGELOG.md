@@ -8,6 +8,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+### Cambiado
+
+- Registra el acuerdo de dos etapas, sus resguardos y la próxima inspección de cobertura Codex, sin implementar ni publicar ([MK-319](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ## [3.27.1] - 2026-11-29
 
 Por qué PARCHE: Reúne las reparaciones de herramientas distribuidas de MK-314 y la conciliación documental y de registros de MK-315 a MK-317; no cambia obligaciones del núcleo

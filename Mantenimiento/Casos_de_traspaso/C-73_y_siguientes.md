@@ -2,6 +2,12 @@
 
 Tramo del registro [Casos reales de traspaso y uso de los comandos](../CASOS_DE_TRASPASO.md). La entrada más reciente va primero. El texto de las entradas está sin cambios.
 
+## C-80 · Retoma manual y continuidad del paquete posterior a 3.27.1
+
+2026-11-29. Codex en VS Code, identificado por originator/source del registro actual. kit-retomar leyó los documentos obligatorios y declaró lectura manual al obtener SIN_REGISTRO; no se acreditó cobertura automática. La consulta remota confirmó la referencia de main tras fallar fetch en aislamiento; no hubo pruebas del proyecto durante la retoma. Se aclaró que bloques 2/3 están aplicados en MK-315/317 y publicados en 3.27.1, con lectura editorial externa aún pendiente; el bloque 6 estaba incluido en MK-308 (tanda 2C del plan original). La frase inicial de que todas las tandas estaban terminadas era demasiado amplia: implementación y publicación no equivalen a aceptación externa.
+
+Después se leyeron completos cinco aportes del paquete posterior a 3.27.1 y se contrastaron hallazgos centrales con el código. Revisión estática, sin ejecutar su código. El responsable aceptó dos etapas y resguardos, pospuso cambios y ordenó el cierre con registro íntegro: DK-096, MK-319, RK-88/192/193 y plan enlazado en el roadmap. El siguiente encargo es inspección real de eventos y propuesta de Etapa 1, no una migración aprobada. El cierre registra acuerdos; no edita originales de Aportes Kit ni acredita implementación, pruebas del motor o publicación nueva. Resultado final de cierre y respaldo se consulta en la evidencia del comando y Git.
+
 ## C-79 · Lectura de Markdown y comprobación automática del registro confundidas
 
 2026-11-28. La retoma Codex ejecutó retomar y cobertura con aplicación explícita y declaró las lecturas manuales de los documentos obligatorios al obtener SIN_REGISTRO. Felipe preguntó por «lector compatible», por qué la obligación de leer Markdown parecía no poder cumplirse y si había un error de código. Las explicaciones iniciales no separaron con suficiente claridad la lectura de archivos del programa que interpreta el registro de la conversación.
