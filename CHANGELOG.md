@@ -18,6 +18,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Corregido
 
+- Entrada aislada del medidor Codex con su validación compartida ([MK-321](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Lecturas parciales de PowerShell, control de casos divididos y puntos de entrada de tres pruebas ([MK-320](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ## [3.27.1] - 2026-11-29

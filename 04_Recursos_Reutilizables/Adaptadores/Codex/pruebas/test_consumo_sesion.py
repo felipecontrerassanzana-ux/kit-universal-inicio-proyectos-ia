@@ -6,6 +6,7 @@ from unittest.mock import patch
 from pathlib import Path
 import sys
 import tempfile
+import subprocess
 import unittest
 from datetime import datetime, timezone
 
@@ -105,6 +106,14 @@ class Consumo(unittest.TestCase):
 class TandaDos(unittest.TestCase):
     setUp = Consumo.setUp
     ejecutar = Consumo.ejecutar
+
+    def test_cli_aislado_encuentra_validacion_compartida(self):
+        self.ejecutar()
+        resultado = subprocess.run([sys.executable, "-I", str(Path(cs.__file__)), str(self.registro),
+                                   "--sesion", "actual", "--proyecto", str(self.raiz)],
+                                  capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(resultado.returncode, 0, resultado.stderr)
+        self.assertEqual(json.loads(resultado.stdout)["estado"], "DATOS")
     def test_linea_final_incompleta_y_corrupcion_interior(self):
         self.ejecutar()
         with self.registro.open("a", encoding="utf-8") as f:
