@@ -92,6 +92,28 @@ Un proyecto pasa por estos momentos. En cada uno puedes usar el comando de tu ap
 
 En este manual se muestran los nombres sin prefijo. Para escribirlos, añade `/` en Claude Code (`/kit-retomar`), `$` en Codex en terminal o VS Code (`$kit-retomar`), o `@` en OpenCode (`@kit-retomar`). En Codex también puedes elegirlos con `/skills`.
 
+### Sesiones y estados
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Recursos/Imagenes/sesion_por_dentro_oscuro.svg">
+  <source media="(prefers-color-scheme: light)" srcset="Recursos/Imagenes/sesion_por_dentro_claro.svg">
+  <img alt="Retomar lee las fuentes, contrasta Git e informa estado, permisos y pendientes. Trabajar ejecuta lo autorizado y propone lo que falta decidir. Cerrar actualiza memoria y registros, guarda con permiso vigente y verifica el resultado; informa lo pendiente. Tras un cierre completo, la persona abre otra conversación según su cliente y retoma desde los archivos. Los comandos se muestran sin prefijo." src="Recursos/Imagenes/sesion_por_dentro_claro.svg">
+</picture>
+</p>
+
+Cada sesión empieza leyendo y termina escribiendo. En medio, el trabajo avanza por partes: pides, la IA ejecuta lo autorizado y propone lo que falta decidir; cada parte terminada queda como una versión en Git antes de pasar a la siguiente. Si la parte es un documento que leerá una persona, se trabaja con `kit-redactar`, y si es un informe, con `kit-informe`. El cierre no da la sesión por terminada hasta comprobar que todo quedó escrito.
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Recursos/Imagenes/estados_del_proyecto_oscuro.svg">
+  <source media="(prefers-color-scheme: light)" srcset="Recursos/Imagenes/estados_del_proyecto_claro.svg">
+  <img alt="Vista de ejecución y pausa, no catálogo completo de estados. La entrada mediante kit-iniciar, kit-adoptar o kit-recibir depende del diagnóstico y conserva el estado y los permisos existentes. Cambiar de aplicación no levanta una pausa. En ejecución, cada sesión retoma, trabaja dentro del alcance autorizado y cierra. kit-pausar registra la pausa; solo se realizan excepciones expresamente autorizadas. kit-reactivar registra la decisión humana y su alcance. Una versión nueva se adopta por decisión de la persona, sin reorganizar el proyecto." src="Recursos/Imagenes/estados_del_proyecto_claro.svg">
+</picture>
+</p>
+
+El diagrama muestra las transiciones entre ejecución y pausa; no enumera todos los estados admitidos por el kit. Entrar al kit o cambiar de aplicación conserva el estado y el alcance que el proyecto ya tenga. Pausar es una decisión tuya, con su motivo escrito; mientras dura, la IA no hace trabajo nuevo salvo una revisión que autorices expresamente, y al retomar solo te recuerda la pausa. Reactivar también lo decides tú, con el alcance que quieras. Cuando sale una versión nueva del kit, el proyecto no cambia solo: la adopta con `kit-adoptar` cuando lo decides.
+
 ### Iniciar un proyecto nuevo
 
 Con la carpeta abierta en la aplicación, aunque esté vacía, pide el inicio. Si no explicas el propósito, la IA te pregunta brevemente qué quieres hacer, para quién y qué resultado buscas primero. Con eso lee el kit y te presenta un diagnóstico y una propuesta de organización. No escribe nada hasta que lo apruebes.
@@ -114,7 +136,7 @@ Si solo cambias de aplicación sobre la misma carpeta de un proyecto que ya sigu
 
 Primero está el kit mismo. Cuando sale una versión nueva, el instalador lo avisa al abrirse y `kit-retomar` también. En la pestaña Mantenimiento del instalador, «Actualizar el kit» trae la última versión publicada y reinstala los comandos; solo funciona si el kit se copió con Git y tu cuenta de GitHub tiene acceso a su repositorio.
 
-En los cambios todavía sin publicar, el actualizador puede continuar aunque una versión futura cambie las carpetas internas del kit. Si al terminar pide reabrir la ventana, ciérrala y vuelve a ejecutar `Instalador del kit.cmd`. Un aviso de reparación pendiente significa que debes revisar las referencias indicadas; no equivale a una actualización completa. Los ganchos existentes conservan su activación y sus permisos.
+Una actualización puede cambiar las carpetas internas del kit. Si el instalador pide reabrir la ventana, ciérrala y vuelve a ejecutar `Instalador del kit.cmd` desde la raíz del kit. Si tu copia anterior no tenía el puente de actualización y falla al continuar después de descargar los cambios, vuelve a abrir ese mismo archivo y revisa el resultado. Un aviso de reparación pendiente indica qué referencias necesitan atención; compruébalas antes de considerar la actualización completa. Los ganchos existentes conservan su activación y sus permisos.
 
 Actualizar el kit no cambia los proyectos ya iniciados: cada uno adopta la versión nueva cuando tú lo decides, con el mismo paso de adoptar. La IA lee qué cambió en el kit desde la versión que declara el proyecto y te propone solo lo necesario, sin renombrar ni reorganizar lo existente. Entre lo que revisa están la ruta del kit o un marcador sin resolver que haya quedado escrito en las reglas del proyecto, y los registros históricos que ya pasan de unos 200 KB.
 
@@ -124,7 +146,7 @@ También distingue las decisiones que siguen vigentes de los criterios heredados
 
 Al empezar cada sesión, la IA lee enteros, sin importar su tamaño, los documentos que deciden cómo seguir: el estado vigente, el plan y lo que el proyecto manda leer al inicio. Un programa del kit reúne antes los datos mecánicos, como si cambiaste la carpeta de lugar o qué quedó guardado en Git.
 
-Después de leer, la IA pide al programa que compruebe si abrió todos los archivos obligatorios. Para hacerlo, el programa examina el registro de esa conversación. La comprobación admite Claude Code y, en los cambios de «Sin publicar», Codex con el hilo identificado por la aplicación. En Codex se observó en VS Code: exige llamadas cuyo resultado permita comprobar qué texto se entregó y si el comando terminó bien. Si una lectura queda recortada o no puede atribuirse, pide completarla con una forma verificable. OpenCode y las sesiones sin registro compatible mantienen la declaración de lo leído completo, en parte y sin leer. El [adaptador de Codex](Recursos/Adaptadores/Codex/README.md#cobertura-de-lecturas) detalla los límites; los otros clientes aún necesitan observación propia. Comprobar que abrió los documentos tampoco demuestra que los entendió.
+Después de leer, la IA pide al programa que compruebe si abrió todos los archivos obligatorios. El programa examina el registro de la conversación: admite Claude Code y, desde la versión 3.27.2, Codex con la sesión identificada y resultados de lectura verificables. En Codex se observó en VS Code. Una lectura recortada o que no se pueda atribuir debe completarse; OpenCode y las sesiones sin registro compatible declaran qué leyeron entero, en parte o no pudieron leer. Los otros clientes de Codex conservan observación propia pendiente. Comprobar aperturas tampoco demuestra comprensión. El [adaptador de Codex](Recursos/Adaptadores/Codex/README.md#cobertura-de-lecturas) explica las formas admitidas.
 
 La IA contrasta lo leído con los archivos y con lo último guardado en Git. Informa las lecturas que no pudo completar y el efecto de cualquier comprobación pendiente; después presenta las diferencias, el trabajo habilitado y cómo seguir. Si el proyecto está pausado, no lo retoma por su cuenta.
 

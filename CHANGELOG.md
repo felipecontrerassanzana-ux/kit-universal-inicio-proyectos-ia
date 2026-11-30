@@ -15,6 +15,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Cambiado
 
+- Aplica la nueva estructura y edición 2D con respaldo verificado, reparación acotada y comandos reinstalados; cambio MAYOR sin publicar ([MK-330](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Evalúa las cuatro tandas de Etapa 2 y confirma en el historial local la causa de las pausas anteriores de OpenCode, sin implementar migración ([MK-326](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ### Corregido

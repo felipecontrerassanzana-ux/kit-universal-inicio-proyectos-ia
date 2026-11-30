@@ -20,7 +20,7 @@ Responsable humano: [RESPONSABLE HUMANO DEL PROYECTO].
 - Leer el corte vigente de la memoria persistente y compararlo con los archivos reales antes de escribir.
 - Leer la línea de estado de este archivo. Si el proyecto está PAUSADO, no retomar: hacer solo la revisión o el ajuste que el responsable autorice expresamente.
 - Contrastar el encargo de hoy con planes y selecciones anteriores antes de reutilizarlos.
-- Leer enteros, sin importar su tamaño, los documentos que cita este apartado y el estado vigente de la memoria: deciden cómo seguir. Una línea que empiece «Consulta, no en cada sesión:» lista los que solo se leen si el encargo lo pide. Una búsqueda no es lectura y la salida de una herramienta no la sustituye. Antes de informar, declarar qué se leyó entero, qué en parte y qué no; con Claude Code, comprobarlo con `sesion.py cobertura retomar` del kit.
+- Leer enteros, sin importar su tamaño, los documentos que cita este apartado y el estado vigente de la memoria: deciden cómo seguir. Una línea que empiece «Consulta, no en cada sesión:» lista los que solo se leen si el encargo lo pide. Una búsqueda no es lectura y la salida de una herramienta no la sustituye. Antes de informar, declarar qué se leyó entero, qué en parte y qué no; con un registro compatible de Claude Code o Codex y la sesión identificada, comprobarlo con `sesion.py cobertura retomar` del kit. Sin registro compatible, conservar la declaración manual.
 - Identificar primero si se pide conversar, revisar o trabajar. Si no se conoce el propósito del proyecto, preguntar qué es, para quién y qué se quiere lograr primero, sin proponer estructura; una recepción va en solo lectura hasta presentar el diagnóstico.
 
 ## Fuentes de verdad
@@ -92,7 +92,7 @@ Responsable humano: [RESPONSABLE HUMANO DEL PROYECTO].
 - Acordar modalidad de bandeja por proyecto: originales revisados en Git, o índice versionado con originales excluidos y respaldo externo declarado en su README. Versionar README y registro; anotar por archivo fecha, ruta, bytes, SHA-256, modalidad, respaldo y revisión, y verificar huellas del respaldo. Preservar bytes con `-text` en `.gitattributes`; con aportes sin clasificar, agregar por rutas revisadas, sin `git add -A` ni `git add .`. No excluir sin respaldo declarado ni sacar lo versionado o reescribir historial sin permiso específico.
 - No guardar contraseñas, tokens ni secretos en archivos ordinarios. No copiar datos personales o sensibles fuera del alcance autorizado.
 - Usar datos sintéticos en pruebas y demostraciones por defecto.
-- Mantener un único esquema de carpetas propio del proyecto y revisarlo cuando crezca; no crear un expediente por módulo. Para mover o reordenar archivos usar la tabla de movimientos y `mover_archivos.py` del kit (o `/kit-reorganizar`), aunque el responsable no los nombre.
+- Mantener un único esquema de carpetas propio del proyecto y revisarlo cuando crezca; no crear un expediente por módulo. Para mover o reordenar archivos usar la tabla de movimientos y `mover_archivos.py` del kit (o `kit-reorganizar`), aunque el responsable no los nombre.
 - Nombres nuevos naturales, con espacios, tildes y ñ; técnicos, sin espacios, tildes ni ñ, solo donde rompen algo: archivos que una aplicación busca por nombre, código, web o FTP y lo que un comando usa por ruta. Enlaces Markdown con espacios, entre ángulos. Sin renombrar lo existente salvo pedido del responsable.
 - Mantener separados código, configuración, datos, registros, temporales y respaldos.
 ```
