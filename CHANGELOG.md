@@ -19,7 +19,7 @@ Por qué MAYOR: reorganiza las rutas distribuibles del núcleo, métodos, módul
 
 ### Cambiado
 
-- Aplica la nueva estructura y edición 2D con respaldo verificado, reparación acotada y comandos reinstalados; cambio MAYOR sin publicar ([MK-330](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+- Aplica la nueva estructura y edición 2D con respaldo verificado, reparación acotada y comandos reinstalados; cambio MAYOR ([MK-330](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Evalúa las cuatro tandas de Etapa 2 y confirma en el historial local la causa de las pausas anteriores de OpenCode, sin implementar migración ([MK-326](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ### Corregido

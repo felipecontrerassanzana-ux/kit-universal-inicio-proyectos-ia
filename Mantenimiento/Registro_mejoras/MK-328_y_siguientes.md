@@ -18,6 +18,8 @@ Una orden posterior no se ejecutó por agotamiento del cupo del revisor automát
 
 Se abre segundo tramo de historia del 2026-11-30 porque el anterior supera unos 40 KB; los 40.618 bytes anteriores permanecen sin cambios. Siguiente: cierre cuando el responsable lo pida, conversación nueva y kit-retomar desde los archivos; revisar/aprobar UserPromptSubmit y observar su contexto en un mensaje real. No esperar a llenar el contexto. Etiqueta autorizada mediante unidad.py etiquetar --empujar después de integrar con main limpio y sincronizado; ante fallo se informa, sin afirmar distribución. La publicación registra esta unidad dentro de 4.0.0, sin crear un pendiente Sin publicar por la formalización.
 
+Revisión de entrega del 2026-11-30: al formalizar 4.0.0 se retira «sin publicar» de la línea de MK-330 en esta nueva versión del CHANGELOG; el registro de aquella preparación queda intacto. Comprobación documental final correcta.
+
 ## MK-330 — Aplica estructura del kit y edición 2D con integración MAYOR autorizada · 2026-11-30 · RK-193
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
