@@ -19,7 +19,7 @@ Comprobar enlaces relativos, bloques Markdown, separación de estados y ausencia
 
 Si cambia un comando en `Recursos/Adaptadores/Comandos/skills/`, ejecutar `instalar.py` para actualizar la copia instalada, y sus pruebas. Si cambia el código Windows, actualizar huellas tras probar la versión nueva; no modificar hashes solo para ocultar discrepancias. Las reglas de bytes/BOM deben conservarse. No subir logs, temporales ni secretos.
 
-La captura de la pestaña Inicio del instalador está en el README (`Recursos/Imagenes/instalador_inicio.png`). Si cambia esa pantalla, rehacerla en la misma pasada, sin nombre de usuario, rutas personales ni proyectos reales a la vista, recortada a la ventana y a unos 1200 px de ancho.
+La imagen `Recursos/Imagenes/instalador_inicio.png` se conserva como captura anterior; la portada no la muestra. Si se incorpora una captura al README o a la guía, obtenerla de la interfaz vigente, sin nombre de usuario, rutas personales ni proyectos reales a la vista, recortada a la ventana y a unos 1200 px de ancho. Al cambiar una pantalla, actualizar sus capturas publicadas o sustituirlas por una explicación textual vigente.
 
 Antes de cerrar una modificación, aplicar el control nuclear 04: contrastar requisitos afectados con artefactos finales y evidencia localizada en el registro existente. Incluir documentos no editados que reproduzcan datos cambiados, organización declarada frente a real y bloques entregables frente a controles reservados. No declarar coherencia global a partir de enlaces, huellas o revisión de una parte; corregir y revalidar o delimitar pendientes.
 

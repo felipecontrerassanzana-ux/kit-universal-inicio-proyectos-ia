@@ -22,6 +22,8 @@ Alcance de comprobación comunicado antes: comparar código/configuración con e
 
 Límites: no observación humana de actualización en vivo desde una versión distribuida, no adopción de proyectos usuarios ni aceptación editorial externa; respaldos retenidos. La última entrega 3.27.2 no llevaba puente: la publicación futura debe explicar la contingencia de reapertura también para ella. Siguiente decisión: publicación de MAYOR propuesta 4.0.0 y etiqueta de distribución por separado; entonces conciliar cabeceras y retirar la nota Sin publicar, sin volver a pedir permisos para lo ya autorizado. Esta unidad completa la aplicación e integración; no inicia cierre de sesión.
 
+Revisión final del 2026-11-30: se corrige en CONTRIBUTING la frase que todavía situaba la captura antigua en el README. Se identifica como antecedente conservado y se explican las condiciones para incorporar una captura vigente o usar texto. Comprobación documental afectada sin repetir suites de código.
+
 ## MK-329 — Prepara propuesta editorial 2D y precisa los ignorados de la migración · 2026-11-30 · RK-193
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
