@@ -2,6 +2,18 @@
 
 Tramo del registro [Casos reales de traspaso y uso de los comandos](../CASOS_DE_TRASPASO.md). La entrada más reciente va primero. El texto de las entradas está sin cambios.
 
+## C-85 · Gancho de consumo configurado sin aprobación persistida del evento
+
+2026-11-30. El responsable autoriza publicar/etiquetar 4.0.0 y pregunta si seguir o abrir otra conversación y qué ocurre con el gancho. Identidad del hilo por CODEX_THREAD_ID/CODEX_SESSION_ID, proyecto coincidente y metadatos: codex_vscode, source vscode, cliente 0.171.0-alpha.13.2. Se consulta el hilo identificado, sin elegir el archivo más reciente ni atribuirle la otra coincidencia de búsqueda.
+
+Primer corte: DATOS, último pedido observado 251.476 tokens y cuota de cinco horas 84 %. La consulta bajo sandbox conserva contadores pero informa SIN_RESERVA por denegación al archivo de avisos. Ejecución directa posterior con JSON de identidad/ruta/cwd de esta sesión y permisos normales: código 0, 0,12 s, aviso de contexto 265.322 tokens y cuota compartida 87 %, reinicio 20:10 local. Son cortes sucesivos, no una suma ni un porcentaje de contexto; la cuota es de la cuenta. No se cambia el umbral para provocar el aviso. Estos valores corresponden al diagnóstico previo a la pausa por cuota, no a la reanudación posterior.
+
+Configuración: ambos comandos apuntan a rutas nuevas; hooks.json contiene SessionStart y UserPromptSubmit. config.toml conserva únicamente una entrada con trusted_hash para SessionStart, ninguna para UserPromptSubmit. El registro contiene dos contextos de aviso de modelo y ninguno de consumo; no tiene eventos de gancho que permitan atribuir una ejecución fallida. La falta de aprobación de consumo es la causa probable de su ausencia, no una falla demostrada del script. Un cambio de ruta también exige revisar la definición exacta. No se modificó confianza por archivo ni se eludió el control.
+
+Documentación oficial consultada el 2026-11-30: los ganchos no gestionados requieren confianza en el hash de su definición; los cambiados sin aprobar se omiten. UserPromptSubmit agrega texto normal como contexto de la IA, sin prometer una ventana para la persona. Se revisa con /hooks en Codex terminal; no se inventa el control de esta versión de VS Code. El adaptador aclara el diagnóstico y la recepción de SessionStart observada en VS Code. Siguiente: el responsable revisa/aprueba el gancho de consumo en el cliente y se observa su entrega real. Sigue la comparación controlada de RK-187.
+
+Una orden posterior de publicación/registro/reinstalación fue rechazada antes de ejecutarse porque la revisión automática agotó su cupo. No fue una determinación de inseguridad; no se cambió de vía para eludirla. Felipe pidió continuar tras el reinicio de la ventana; se comprobó el estado parcial antes de reintentar.
+
 ## C-84 · Migración activa de la estructura y edición 2D autorizadas
 
 2026-11-30. DK-102 / MK-330. Felipe autoriza aplicar estructura ensayada/textos e integrar el cambio MAYOR, separando publicación/etiqueta. Sobre el kit real: 336 archivos Git, 271 entradas de plan, 250 renombres sin inserciones/borrados de contenido en el primer commit; conciliación guardada aparte. El plan rechaza restos/avisos y esta aplicación tuvo cero. No se usó reset ni se reescribió historial.

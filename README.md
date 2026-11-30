@@ -2,9 +2,7 @@
 
 **Una forma de trabajar con asistentes de IA en proyectos cuyo estado, decisiones y pendientes deben sobrevivir entre conversaciones.**
 
-**Versión metodológica: 3.27.2 · 2026-11-30 · Repositorio privado, de uso no comercial.**
-
-**Cambios sin publicar:** esta carpeta incluye la nueva estructura del kit. La última versión distribuida sigue siendo 3.27.2.
+**Versión metodológica: 4.0.0 · 2026-11-30 · Repositorio privado, de uso no comercial.**
 
 [Manual de usuario](MANUAL_USUARIO.md) · [Arquitectura](Documentos/ARQUITECTURA_DEL_KIT.md) · [Cambios](CHANGELOG.md)
 
@@ -91,4 +89,4 @@ Actualizar el kit y adoptar una versión en un proyecto son pasos distintos. La 
 
 Puedes usar, copiar, adaptar y compartir el kit con atribución para fines no comerciales, según [LICENSE](LICENSE) y sus [textos](Licencias/). Para mantenerlo o tratar información sensible, consulta [CONTRIBUTING](.github/CONTRIBUTING.md) y [SECURITY](.github/SECURITY.md).
 
-**Versión 3.27.2, del 2026-11-30.**
+**Versión 4.0.0, del 2026-11-30.**

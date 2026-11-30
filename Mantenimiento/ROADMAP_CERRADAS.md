@@ -4,6 +4,7 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-193 | Aplicada y entregada Etapa 2 en MK-330/331, MAYOR 4.0.0 autorizada por DK-102/103. Publicación y etiqueta verificables en Git; lectura externa y actualización en vivo conservan sus pendientes responsables. Sin Actions ni regla universal de nombres. |
 | RK-192 | Aplicada en MK-320 / DK-097: control de casos/índices, repeticiones, tres puntos de entrada y dos detalles documentales; evidencia local pertinente, sin publicación. |
 | RK-64 | Aplicada el 2026-11-28 en MK-315 / DK-091: 78 casos en siete tramos, Resumen y Aprendizajes íntegros, C-72 entero y C-38 reparado con nota. Comparación independiente de prosa, códigos y destinos; comprobador documental sin problemas. |
 | RK-60 | Aplicada en MK-311: plantilla breve distingue software y documental; generador selecciona encabezado o ningún CHANGELOG sin inventar entregas. |
