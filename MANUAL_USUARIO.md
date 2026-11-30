@@ -1,6 +1,6 @@
 # Manual de usuario del Kit Universal de Inicio de Proyectos con IA
 
-Versión del kit 3.27.1 · 2026-11-29. Este manual explica cómo conducir un proyecto con una IA usando el kit, sea cual sea la aplicación que uses. No hace falta programar.
+Versión del kit 3.27.2 · 2026-11-30. Este manual explica cómo conducir un proyecto con una IA usando el kit, sea cual sea la aplicación que uses. No hace falta programar.
 
 Por dónde empezar, según lo que necesites:
 
@@ -285,6 +285,8 @@ Muchas aplicaciones dejan elegir entre modelos de distinta capacidad. El más ca
 | Consultar el estado o hacer una pregunta puntual | Rápido |
 
 Recibir un proyecto va en el nivel más capaz por una prueba real. Con el intermedio, una recepción siguió el procedimiento, pero dejó archivos sin leer y afirmó una contradicción que no existía. La IA te avisa al empezar si la tarea pide otro nivel, y seguir con el que tienes es una decisión válida. Qué modelo corresponde a cada nivel depende de la aplicación: para Claude Code está en [MODELOS.md](04_Recursos_Reutilizables/Adaptadores/Claude_Code/MODELOS.md); para las demás aplicaciones, los niveles por capacidad, cómo cambiar de modelo y el modo reducido para modelos o contextos chicos están en [NIVELES_DE_MODELO.md](04_Recursos_Reutilizables/Adaptadores/NIVELES_DE_MODELO.md).
+
+El modo reducido acota las lecturas y operaciones, pero continúa los pasos que ya autorizaste. La IA se detiene cuando necesita una decisión, un permiso o información imprescindible, o si tú has pedido confirmar cada paso. Esto no modifica los permisos que pide la aplicación.
 
 Tres hábitos ahorran más que elegir bien el modelo (las reglas completas, con lo observado y lo que no se adopta, están en [AHORRO_DE_CONTEXTO.md](04_Recursos_Reutilizables/Adaptadores/AHORRO_DE_CONTEXTO.md)):
 

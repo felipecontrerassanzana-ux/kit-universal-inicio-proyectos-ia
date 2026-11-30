@@ -158,3 +158,4 @@ Una línea por sesión de trabajo: fecha, hora de cierre y qué se hizo. La dura
 | 2026-11-29 | 18:19 | MK-321: corregida importación del medidor Codex con -I; regresión del proceso aislado pasa y consulta real DATOS; evidencia anterior conservada; sin publicar ni etiquetar |
 | 2026-11-29 | 18:26 | Cierre MK-322: Etapa 1 y corrección del medidor terminadas; evidencia local conservada, doce comandos instalados; próxima sesión retoma real completa en VS Code, otros clientes y publicación pendientes; sin publicar ni etiquetar |
 | 2026-11-29 | 18:34 | Retoma en conversación nueva de Codex VS Code; MK-323: retoma real COMPLETA en conversación nueva de VS Code, seis lecturas y recortes rechazados; propuesta PARCHE 3.27.2 preparada, publicación y etiqueta por decidir; sin código ni suites nuevas |
+| 2026-11-30 | 00:44 | MK-324/325: C-82 de OpenCode, modo reducido continuo y entrega 3.27.2; conserva Etapa 2 y observaciones por cliente |

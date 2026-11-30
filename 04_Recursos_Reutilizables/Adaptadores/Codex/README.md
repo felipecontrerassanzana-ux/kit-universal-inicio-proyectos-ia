@@ -4,7 +4,7 @@ Lo propio de Codex dentro del kit. Los comandos se instalan con `instalar.py --a
 
 ## Cobertura de lecturas
 
-Los cambios de «Sin publicar» incorporan `sesion.py cobertura retomar --aplicacion codex`. El lector identifica el hilo por CODEX_THREAD_ID o CODEX_SESSION_ID, valida su carpeta y rechaza registros ajenos, forks y subagentes. La identidad no necesita eventos de consumo. Si no puede establecerla, devuelve SIN_REGISTRO con motivo y la IA declara sus lecturas manualmente.
+La versión 3.27.2 incorpora `sesion.py cobertura retomar --aplicacion codex`. El lector identifica el hilo por CODEX_THREAD_ID o CODEX_SESSION_ID, valida su carpeta y rechaza registros ajenos, forks y subagentes. La identidad no necesita eventos de consumo. Si no puede establecerla, devuelve SIN_REGISTRO con motivo y la IA declara sus lecturas manualmente.
 
 Con registro válido, COMPLETA indica que se entregaron todos los rangos obligatorios; INCOMPLETA dice cuáles faltan. No demuestra comprensión. Se observó lectura acreditada y rechazo de llamadas no verificables en VS Code; terminal y escritorio necesitan observación propia. No se usan registros de otra sesión para suplirla.
 
