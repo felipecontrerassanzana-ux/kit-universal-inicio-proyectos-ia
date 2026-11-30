@@ -6,7 +6,7 @@ Lo que solo vale para Claude Code, como el bloqueo de escritura para proyectos p
 
 ## Comandos
 
-Los skills declaran el contexto de ejecución y remiten a la acción de conversación nueva del cliente actual. Sus recomendaciones usan la sintaxis del agente que ejecuta: `/kit-retomar` en Claude Code, `$kit-retomar` o `/skills` en Codex CLI/VS Code y `@kit-retomar` en OpenCode. La lectura y el consumo solo se acreditan con un registro identificado de la sesión y compatible con su aplicación. La cobertura Codex de los cambios sin publicar admite las [lecturas verificables](../Codex/README.md#cobertura-de-lecturas); SIN_REGISTRO exige declaración manual y una lectura parcial exige completar los rangos. Las capacidades y límites están en los [perfiles](../PERFILES_DE_APLICACION.md#contexto-efectivo-de-ejecución).
+Los skills declaran el contexto de ejecución y remiten a la acción de conversación nueva del cliente actual. Sus recomendaciones usan la sintaxis del agente que ejecuta: `/kit-retomar` en Claude Code, `$kit-retomar` o `/skills` en Codex CLI/VS Code y `@kit-retomar` en OpenCode. La lectura y el consumo solo se acreditan con un registro identificado de la sesión y compatible con su aplicación. La cobertura Codex incorporada en 3.27.2 admite las [lecturas verificables](../Codex/README.md#cobertura-de-lecturas); SIN_REGISTRO exige declaración manual y una lectura parcial exige completar los rangos. Las capacidades y límites están en los [perfiles](../PERFILES_DE_APLICACION.md#contexto-efectivo-de-ejecución).
 
 | Comando | Cuándo usarlo | Qué hace |
 |---|---|---|

@@ -47,9 +47,9 @@ Contexto. OpenCode compacta la sesión solo cuando se llena (clave `compaction.a
 Se aplica cuando el modelo de la sesión es del nivel rápido o tiene un contexto chico, y la persona decide seguir con el comando en vez de cambiar de modelo. Si no se sabe cuánto contexto tiene, se pregunta; no se supone.
 
 - Leer los archivos de a uno y por secciones, anotando en el chat lo que se lleva leído, sin cargar el proyecto entero.
-- Hacer un solo paso del comando por turno y esperar la confirmación antes de seguir.
+- Ejecutar los pasos ya autorizados de forma continua, con lecturas y operaciones acotadas y avances breves. No pedir «continuar o cancelar» después de cada paso. Detenerse ante una decisión o un permiso pendiente, falta de información imprescindible o un bloqueo real. Si la persona pide confirmar cada paso, respetar ese ritmo.
 - No escribir en el proyecto hasta haber leído lo necesario para esa escritura. Si la sesión se acorta o se compacta, releer antes de escribir.
 - No afirmar contradicciones ni estados sin citar el archivo y la línea. Lo que no se pudo leer se dice como «no leído».
 - Si el comando exige el nivel más capaz (`kit-recibir`, `kit-adoptar`, `kit-revisar`, `kit-iniciar`, y `kit-redactar` y `kit-informe` en el esquema, el primer borrador y la revisión final), dar el resultado como parcial y recomendar repetirlo con un modelo de ese nivel.
 
-El modo reducido no cambia lo que el comando debe producir; baja el ritmo y el alcance de cada turno para que un modelo chico no pierda ni invente.
+El modo reducido no cambia lo que el comando debe producir ni los permisos de la aplicación; acota cada lectura y operación para que un modelo chico no pierda ni invente. El peso del modelo o que sea gratuito no bastan para asignarle un nivel: se evalúan las capacidades de la tabla y la evidencia de uso.

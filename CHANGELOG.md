@@ -8,20 +8,34 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+## [3.27.2] - 2026-11-30
+
+Por qué PARCHE: Cobertura Codex, medidor, higiene y continuidad de los comandos; corrige el modo reducido sin agregar obligaciones al núcleo.
+
 ### Agregado
 
 - Cobertura Codex por identidad y resultados verificables, con rangos y límites explícitos por cliente ([MK-320](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ### Cambiado
 
+- Formaliza 3.27.2 y concilia sus referencias y perfiles instalados ([MK-325](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Registra la retoma real completa en Codex VS Code y prepara la propuesta del PARCHE 3.27.2, sin publicarla ([MK-323](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Continuidad al cerrar Etapa 1, con observaciones reales de cobertura y publicación pendientes ([MK-322](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Registra el acuerdo de dos etapas, sus resguardos y la próxima inspección de cobertura Codex, sin implementar ni publicar ([MK-319](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ### Corregido
 
+- Modo reducido continuo entre pasos autorizados, con decisiones y permisos conservados; observación declarada de OpenCode registrada ([MK-324](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Entrada aislada del medidor Codex con su validación compartida ([MK-321](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Lecturas parciales de PowerShell, control de casos divididos y puntos de entrada de tres pruebas ([MK-320](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Para adoptarla
+
+Los proyectos existentes no necesitan reorganizarse ni adoptar una obligación nueva. Actualizar el kit recibe la etiqueta publicada y reinstala los comandos seleccionados. En OpenCode, abrir una conversación nueva para cargar las instrucciones vigentes; se conservan sus permisos y las decisiones pendientes.
+
+### Comprobación
+
+Evidencia local de MK-320/321 conservada; C-81 aporta retoma real completa en VS Code. MK-324: selector sin pruebas ejecutables pertinentes, comprobador documental sin problemas y diff revisado; observación corregida en OpenCode pendiente. Sin GitHub Actions.
 
 ## [3.27.1] - 2026-11-29
 

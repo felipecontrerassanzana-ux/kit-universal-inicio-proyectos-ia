@@ -2,6 +2,22 @@
 
 Tramo activo del [registro](../REGISTRO_MEJORAS_KIT.md). Entradas recientes primero; los tramos anteriores conservan sus bytes.
 
+## MK-325 — Entrega del PARCHE 3.27.2 y continuidad de Etapa 2 · 2026-11-30
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Etapa 1 y su corrección del medidor estaban en Sin publicar; la distribución por etiqueta no las ofrecía a otros equipos. | DK-098 autoriza completar la entrega; publicación y etiqueta se verifican por separado tras la integración. DK-069 conserva pruebas solo locales. | La propuesta MK-323 estaba preparada, con observaciones por cliente y aceptación externa pendientes que no deben darse por resueltas al publicar. | unidad.py publicar concilia 3.27.2 y cabeceras; se actualizan referencias activas de cobertura, README/manual/arquitectura y guías. Reúne MK-319 a MK-324, incluida continuidad de OpenCode; reinstalación de los tres perfiles personales, revisión e integración antes de etiquetar. | CHANGELOG.md, README.md, manual, arquitectura, cabeceras de módulos, perfiles y guías, plan posterior a 3.27.1 y registros de mantenimiento. |
+
+PARCHE de herramientas y comandos distribuidos, sin obligación nueva del núcleo ni migración. Pruebas ejecutables MK-320/321 conservadas; C-81 acredita cobertura real VS Code. MK-324: selector sin pruebas de código pertinentes y comprobador documental 0 problemas. La referencia 3.27.1 que conserva test_instalar.py es un dato literal de fixture, no una cabecera vigente. Se revisan diff, referencias activas, índices y enlaces antes de integrar; sin Actions. No acredita conducta corregida de OpenCode (RK-194), CLI/escritorio de cobertura, lectura editorial externa ni comparación/longitud. Resultado remoto, destino de etiqueta y rama se consultan en Git.
+
+## MK-324 — Flujo continuo del modo reducido y observación de OpenCode · 2026-11-30 · RK-194
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Felipe informa preguntas de continuar o cancelar después de cada paso de apertura y cierre en OpenCode, pese a que los comandos con @ cumplen lo necesario en su uso. | El modo reducido acota lecturas y operaciones; las decisiones humanas y los permisos de la aplicación se conservan. | La guía exigía confirmar cada paso por turno, una causa compatible con la interrupción informada. No se inspeccionó una transcripción de OpenCode. | Se elimina la confirmación rutinaria entre pasos autorizados, conservando decisiones, permisos, información imprescindible, bloqueos y ritmo por pasos solicitado. Manual conciliado; C-82 conserva experiencia e identidad del modelo sin normalizar. | NIVELES_DE_MODELO.md, MANUAL_USUARIO.md, casos C-82, roadmap y registros de mantenimiento. |
+
+Fuente: declaración de Felipe del 2026-11-30 y respuesta expresa de que pregunta la IA. Revisión textual del modo reducido y documentación oficial de OpenCode sobre permisos/question. Cambio PARCHE de recurso de comandos, sin obligación nueva del núcleo. No se modifica configuración personal. Pendiente observación real del comportamiento corregido en apertura/cierre, RK-194; no acredita todos los comandos ni clasifica por peso o precio el modelo «Hy4 flash free». Validación documental local y diff antes de integrar; sin suites ejecutables por no haber cambio de código.
+
 ## MK-323 — Retoma real completa en Codex VS Code y propuesta del PARCHE 3.27.2 · 2026-11-29 · RK-88
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
