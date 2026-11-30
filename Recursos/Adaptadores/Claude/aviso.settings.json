@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"RUTA_DEL_KIT/Recursos/Adaptadores/Claude/aviso_conversacion.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"RUTA_DEL_KIT/Recursos/Adaptadores/Claude/aviso_sesion.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

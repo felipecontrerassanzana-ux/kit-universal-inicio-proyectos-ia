@@ -8,6 +8,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 
 | Caso | Fecha | Proyecto | Comando | Resultado |
 |---|---|---|---|---|
+| C-84 | 2026-11-30 | Kit Universal, migración activa autorizada | Motor de estructura, instalación y edición 2D | 250 renombres, respaldo verificado de 723 ignorados y 612 logs restaurados; 36 comandos y reparación acotada correctos. Análisis global y selección 5/5; sin publicación/etiqueta. MK-330. |
 | C-83 | 2026-11-30 | Dos copias completas temporales del kit | Motor de migración, validación e instalación aislada | 250 renombres y 271 entradas; mapa definitivo sin avisos/restos. 39/41 grupos iniciales y complementos de los fallidos aprobados; 36 skills en destinos temporales. Kit activo intacto; MK-328. |
 | C-82 | 2026-11-30 | OpenCode, usos declarados por Felipe | Comandos con @, apertura y cierre | Felipe informa buen funcionamiento con «Hy4 flash free» y preguntas de la IA entre pasos. Modo reducido contenía esa pausa; MK-324 corrige la instrucción. MK-326 confirma en la base local versión 2.4.3, modelo opencode/hy4-flash-free high y causa en conversaciones anteriores; conducta corregida pendiente, RK-194. |
 | C-81 | 2026-11-29 | Kit Universal, Codex VS Code | kit-retomar y cobertura | DK-097 / MK-320: lector identifica hilo actual y acredita lecturas con resultados completos; rechaza envoltorios ambiguos y recortes. INCOMPLETA real con faltantes correctos; COMPLETA sintética. MK-323 añade retoma real entera con COMPLETA en conversación nueva de VS Code, seis lecturas obligatorias y recortes rechazados. CLI/escritorio pendientes; sin publicación ni etiqueta. |
@@ -105,6 +106,7 @@ Actualización 2026-11-28, MK-315: Felipe confirma que ve los avisos del gancho,
 
 ## [C-73 y siguientes](Casos_de_traspaso/C-73_y_siguientes.md)
 
+- C-84 · Migración activa de la estructura y edición 2D autorizadas
 - C-83 · Ensayo 2C de estructura en dos copias completas del kit
 - C-82 · OpenCode con menciones y confirmaciones entre pasos
 - C-81 · Cobertura Codex con identidad y resultados verificables

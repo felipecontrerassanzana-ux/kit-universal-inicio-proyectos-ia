@@ -373,5 +373,6 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-328](Registro_mejoras/MK-328_y_siguientes.md)
 
+- MK-330 — Aplica estructura del kit y edición 2D con integración MAYOR autorizada · 2026-11-30 · RK-193
 - MK-329 — Prepara propuesta editorial 2D y precisa los ignorados de la migración · 2026-11-30 · RK-193
 - MK-328 — Ensaya estructura 2C en copias completas y corrige rutas y guardias · 2026-11-30 · RK-193

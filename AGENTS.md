@@ -1,6 +1,6 @@
 # Reglas para mantener este kit
 
-Estas reglas son del mantenimiento de este repositorio. No son la plantilla de reglas para proyectos, que está en `01_Inicio_Universal/05_AGENTS_PLANTILLA.md`. Aquí se mantiene el kit; ningún proyecto usuario se trabaja desde esta carpeta.
+Estas reglas son del mantenimiento de este repositorio. No son la plantilla de reglas para proyectos, que está en `Inicio/05_AGENTS_PLANTILLA.md`. Aquí se mantiene el kit; ningún proyecto usuario se trabaja desde esta carpeta.
 
 Estado: EN_EJECUCION desde 2026-10-12 · decisión: DK-015, delegación del mantenimiento. La versión del kit está en `README.md`. Detalle en `Mantenimiento/MEMORIA_PERSISTENTE_KIT.md`.
 
@@ -12,7 +12,7 @@ Estado: EN_EJECUCION desde 2026-10-12 · decisión: DK-015, delegación del mant
 - Comprobar Git antes de creer cualquier estado escrito: `git fetch`, `git status` y que la rama principal esté al día con el remoto.
 - Lo que el equipo tiene para probar (WSL y sus distribuciones, Python, `gh`, PowerShell 7 y 5.1, ruff, PSScriptAnalyzer) lo dice el bloque «Entorno disponible» de `sesion.py retomar`, detectado por código al abrir. Se mira ahí antes de proponer «ver qué hay» o de dudar si hay una herramienta; no se escribe en la memoria, que se queda vieja (RK-159).
 - El chat no es la fuente de contexto. Tras una compresión o una sesión nueva, releer estos archivos.
-- Al terminar una tarea, cerrar con `kit-cierre` y abrir una conversación nueva según el cliente; empezar con `kit-retomar`. La sintaxis de cada aplicación está en `04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/README.md`. La continuidad sale de los archivos, no de reabrir el chat anterior; ver `04_Recursos_Reutilizables/Adaptadores/AHORRO_DE_CONTEXTO.md`.
+- Al terminar una tarea, cerrar con `kit-cierre` y abrir una conversación nueva según el cliente; empezar con `kit-retomar`. La sintaxis de cada aplicación está en `Recursos/Adaptadores/Comandos/README.md`. La continuidad sale de los archivos, no de reabrir el chat anterior; ver `Recursos/Adaptadores/AHORRO_DE_CONTEXTO.md`.
 
 ## Fuentes de verdad
 
@@ -46,11 +46,11 @@ Estado: EN_EJECUCION desde 2026-10-12 · decisión: DK-015, delegación del mant
 - No agregar una regla sin un fallo observado que la justifique. El núcleo y los recursos se mantienen neutrales: sin nombres ni datos de proyectos; lo particular va en `Mantenimiento/`.
 - Lo que se extrae de otro proyecto para robustecer el kit no se fusiona tal cual: entra adaptado, neutral y con su procedencia registrada (qué se tomó, de dónde y quién es su autor). Una idea de otro proyecto se reimplementa en el kit; el código se trae solo si su autoría está verificada. Los casos de aprendizaje mejoran el kit y no se exponen en lo que se comparte (DK-030).
 - El README es la presentación del kit en GitHub y debe leerse bien por sí solo: qué es, para quién es, cómo se empieza, qué incluye y qué falta probar. Al cerrar una unidad que cambie algo que ve una persona (versión, comandos, instalador, requisitos o módulos), revisar el README y ajustarlo en esa misma pasada.
-- Raíz del kit, lo que una persona o una aplicación busca ahí: `README.md`, `MANUAL_USUARIO.md`, `Instalador del kit.cmd`, `LICENSE`, `CHANGELOG.md`, `AGENTS.md`, `CLAUDE.md`, `00_INICIADOR_PARA_ORQUESTADOR.md` (lo nombran `/kit-iniciar` e `instalar.py`), `ruff.toml`, `.gitattributes` y `.gitignore`. Un archivo nuevo en la raíz va en una carpeta, salvo que cumpla ese criterio; entonces se agrega a esta lista. `comprobar_kit.py` da como problema un archivo de la raíz que no esté aquí (RK-151).
+- Raíz del kit, lo que una persona o una aplicación busca ahí: `README.md`, `MANUAL_USUARIO.md`, `Instalador del kit.cmd`, `LICENSE`, `CHANGELOG.md`, `AGENTS.md`, `CLAUDE.md`, `ruff.toml`, `.gitattributes` y `.gitignore`. Un archivo nuevo en la raíz va en una carpeta, salvo que cumpla ese criterio; entonces se agrega a esta lista. `comprobar_kit.py` da como problema un archivo de la raíz que no esté aquí (RK-151).
 - Antes de escribir algo que dependa del comportamiento de una aplicación, consultar su documentación oficial vigente y, si se puede, observarlo en una prueba.
 - Toda revisión o verificación que se pueda hacer se hace antes de informar; solo queda pendiente con una justificación válida, que se dice con su efecto (DK-038). Un «no verifiqué» sin razón es un fallo.
 - Antes de verificar, razonar qué cambió, qué fallo podría causar, qué comprobación lo detecta y qué evidencia previa sigue válida (DK-067/070). Comunicar ese alcance antes de ejecutar. Si no hay riesgo ejecutable, no correr suites de código; comprobar solo contenido, enlaces o formato afectados. Revisar primero `python -I Mantenimiento/Herramientas/alcance_del_flujo.py todos --local --explicar`: su selección es conservadora, no una orden. Precisar Python con `--prueba ruta/test_archivo.py::Clase.metodo` (repetible) y ejecutar con `--correr --motivo "riesgo y cobertura"`; también se puede elegir archivo o clase. No repetir pruebas ya válidas dentro de una suite mayor. Una selección parcial no deja marca verde global. Antes de integrar, comprobar el contenido afectado con `comprobar_kit.py`; su análisis global se justifica por riesgo de código/configuración, y `--sin-analisis` basta para registros sin ese efecto. Código Python: pruebas que cubran el comportamiento cambiado; PowerShell: análisis y ejecución pertinentes en 5.1 y 7 si cambia su comportamiento. Una suite completa solo se corre si dependencias transversales, incertidumbre o criterios de aceptación concretos la requieren, con motivo previo; publicar, entregar o modificar la configuración de pruebas no basta por sí solo. Si la base o el mapa amplían el alcance, revisar antes de ejecutar. `.gitattributes` requiere copia nueva local; el flujo remoto permanece desactivado. Decir qué se observó y qué no.
-- Después de cambiar un comando en `04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills/`, ejecutar `instalar.py` para actualizar la copia instalada.
+- Después de cambiar un comando en `Recursos/Adaptadores/Comandos/skills/`, ejecutar `instalar.py` para actualizar la copia instalada.
 
 ## Cuándo se sube a GitHub
 

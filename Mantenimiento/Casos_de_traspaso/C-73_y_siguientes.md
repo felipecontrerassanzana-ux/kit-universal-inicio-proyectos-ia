@@ -2,6 +2,18 @@
 
 Tramo del registro [Casos reales de traspaso y uso de los comandos](../CASOS_DE_TRASPASO.md). La entrada más reciente va primero. El texto de las entradas está sin cambios.
 
+## C-84 · Migración activa de la estructura y edición 2D autorizadas
+
+2026-11-30. DK-102 / MK-330. Felipe autoriza aplicar estructura ensayada/textos e integrar el cambio MAYOR, separando publicación/etiqueta. Sobre el kit real: 336 archivos Git, 271 entradas de plan, 250 renombres sin inserciones/borrados de contenido en el primer commit; conciliación guardada aparte. El plan rechaza restos/avisos y esta aplicación tuvo cero. No se usó reset ni se reescribió historial.
+
+Los 723 ignorados afectados (3.525.883 bytes) se copiaron a respaldo persistente externo con manifiesto y SHA-256, verificados con PowerShell independientemente y contrastados de nuevo antes de retirar cada original. Se restauraron 612 logs en las nuevas rutas, con huellas y exclusión de Git comprobadas; 111 cachés quedaron preservadas en respaldo para regenerarse. Solo se quitaron carpetas antiguas vacías. Plan, transacción, manifiesto, contenido previo y evidencia permanecen en el respaldo de estructura del equipo, identificado en el corte MK-330 del plan. No se autoriza eliminarlo por terminar la tarea.
+
+Se reinstalaron doce comandos por cada perfil de Claude Code, Codex y OpenCode, 36 total, y se contrastaron versiones. La reparación acotada actualizó settings.json, hooks.json y dos lanzadores existentes con respaldo, destinos reales y preservación de activación/permisos; dos pasadas siguientes sin cambios. No se escribió en proyectos usuarios ni se atribuye ejecución automática del cliente a la instalación de los ganchos.
+
+Se aplicaron portada/manual/arquitectura/plantilla breve y destinos editoriales de CONTRIBUTING, manteniendo los doce comandos, seis pares SVG, licencia y DK-021. Nota visible de cambios Sin publicar; cabeceras conservan última entrega 3.27.2. Se omite la captura 3.6.0 de portada; guía actual textual sin esa imagen. Publicación MAYOR propuesta 4.0.0 y etiqueta quedan pendientes.
+
+Verificación: 157 archivos de código/configuración coinciden con el plan ensayado y 14 scripts del núcleo conservan bytes; cinco históricos solo cambian destinos, comprobados con normalización independiente y comparación de código en línea. Análisis global del árbol real sin problemas. Complemento de guardia de dependencias, dos casos de raíz y Guías en ambos PowerShell: 5/5 grupos, 23,9 s; Guías 9/9 por intérprete. Se reutiliza evidencia transversal MK-328 y revisión editorial MK-329, sin repetir suites válidas. Límites: no actualización interactiva desde una entrega distribuida, no lectura humana externa y no prueba de todos los clientes. Rama y estado de integración se consultan en Git; no publicación ni etiqueta ni Actions.
+
 ## C-83 · Ensayo 2C de estructura en dos copias completas del kit
 
 2026-11-30. DK-101 / MK-328. Se clonaron los 334 archivos versionados en temporales de la sesión, sin remoto; el árbol real no se reorganizó. Candidato: 30 reglas, 250 renombres y 271 entradas de plan. Primer plan bloqueado por 29 avisos de rutas partidas; prueba con un pyc copiado bloqueó aplicación sin alterarlo. Solo ese residuo de ensayo se retiró. Árbol activo: 849 rutas ignoradas, 129 pyc, sin borrar originales; repetir inventario antes de decidir migración activa.

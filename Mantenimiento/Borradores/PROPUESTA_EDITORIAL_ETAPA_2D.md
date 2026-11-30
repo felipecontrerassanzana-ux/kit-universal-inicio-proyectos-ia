@@ -1,6 +1,8 @@
 # Propuesta editorial para la siguiente estructura del kit
 
-Estado: abierto, preparado para revisión; no aplicado a los documentos distribuidos. Origen: RK-193, MK-329 y aporte 04 identificado en el [plan](PLAN_ETAPAS_POST_3_27_1.md). Lo confirmado pasa al README, al manual, a arquitectura y a la plantilla breve cuando se apruebe su aplicación; las aprobaciones se registran en DECISIONES_KIT.md. Preparar este borrador no publica una versión ni aprueba la migración activa.
+Estado: aplicado el 2026-11-30 en MK-330 / DK-102. Los bloques inferiores conservan la propuesta y su ensayo anterior; no gobiernan el estado vigente. Origen: RK-193, MK-329 y aporte 04 identificado en el [plan](PLAN_ETAPAS_POST_3_27_1.md). Lo confirmado pasa al README, al manual, a arquitectura y a la plantilla breve cuando se apruebe su aplicación; las aprobaciones se registran en DECISIONES_KIT.md. Preparar este borrador no publica una versión ni aprueba la migración activa.
+
+Aplicación confirmada: README, manual, arquitectura y plantilla breve conciliados; CONTRIBUTING ajusta sus destinos editoriales. La captura antigua sale de portada; la guía ya ofrece texto de la interfaz vigente sin usar esa imagen. Se conserva la nota de cambios Sin publicar y 3.27.2 como última entrega. Publicación y etiqueta requieren su decisión propia.
 
 ## Destinatarios y alcance
 

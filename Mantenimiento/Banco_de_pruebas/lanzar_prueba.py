@@ -40,7 +40,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import copiar_proyecto  # noqa: E402
 
 RAIZ_DEL_KIT = Path(__file__).resolve().parents[2]
-SESION_PY = RAIZ_DEL_KIT / "04_Recursos_Reutilizables" / "Codigo" / "Herramientas_de_sesion" / "sesion.py"
+SESION_PY = RAIZ_DEL_KIT / "Recursos" / "Herramientas" / "Sesion" / "sesion.py"
 REGISTROS_DE_CLAUDE = copiar_proyecto.REGISTROS_DE_CLAUDE
 CON_LECTURA_COMPROBADA = ("retomar", "adoptar", "iniciar", "recibir", "revisar")
 PERMITIDAS = "Read,Grep,Glob,Bash,PowerShell"

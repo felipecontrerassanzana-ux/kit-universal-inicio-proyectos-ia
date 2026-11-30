@@ -15,6 +15,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Cambiado
 
+- Aplica la nueva estructura y edición 2D con respaldo verificado, reparación acotada y comandos reinstalados; cambio MAYOR sin publicar ([MK-330](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Evalúa las cuatro tandas de Etapa 2 y confirma en el historial local la causa de las pausas anteriores de OpenCode, sin implementar migración ([MK-326](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ### Corregido
@@ -812,7 +813,7 @@ Por qué MENOR: se agrega una regla al núcleo y una variante a una plantilla.
 
 ### Agregado
 
-- Variante documental del CHANGELOG de un proyecto: es el registro de cambios del proyecto, con la estructura de Keep a Changelog, tipos adaptados (Agregado, Cambiado, Corregido, Retirado) y cada línea nombrando el documento o tema que cambió. Está en la plantilla [13_CHANGELOG.md](04_Recursos_Reutilizables/Plantillas/13_CHANGELOG.md), que trae además cómo volver atrás con Git.
+- Variante documental del CHANGELOG de un proyecto: es el registro de cambios del proyecto, con la estructura de Keep a Changelog, tipos adaptados (Agregado, Cambiado, Corregido, Retirado) y cada línea nombrando el documento o tema que cambió. Está en la plantilla [13_CHANGELOG.md](Recursos/Plantillas/13_CHANGELOG.md), que trae además cómo volver atrás con Git.
 - Etiqueta de Git por entrega en los proyectos con CHANGELOG: la IA la propone al cerrar una entrega y no la crea ni la sube sin autorización. La cita la entrada y permite recuperar un documento tal como estaba. Está en el bloque de reglas, la plantilla breve 11, `/kit-cierre`, `/kit-adoptar`, `/kit-iniciar` y el manual.
 
 ### Para adoptarla
@@ -829,7 +830,7 @@ Por qué MENOR: se agrega una regla al núcleo y una plantilla.
 
 ### Agregado
 
-- Formato del CHANGELOG de un proyecto: Keep a Changelog 1.1.0, con una entrada por versión o entrega, la más reciente primero, con fecha, agrupada por tipo y sin volcados de commits. Está en el bloque de reglas del componente 05, en la plantilla breve 11, en el árbol del componente 03 y en la plantilla nueva [13_CHANGELOG.md](04_Recursos_Reutilizables/Plantillas/13_CHANGELOG.md), con las reglas para escribirlo. `/kit-iniciar` y el iniciador la usan en un proyecto con versiones o entregas.
+- Formato del CHANGELOG de un proyecto: Keep a Changelog 1.1.0, con una entrada por versión o entrega, la más reciente primero, con fecha, agrupada por tipo y sin volcados de commits. Está en el bloque de reglas del componente 05, en la plantilla breve 11, en el árbol del componente 03 y en la plantilla nueva [13_CHANGELOG.md](Recursos/Plantillas/13_CHANGELOG.md), con las reglas para escribirlo. `/kit-iniciar` y el iniciador la usan en un proyecto con versiones o entregas.
 - `/kit-adoptar` propone ese formato para las entradas nuevas de un proyecto que tiene otro, o que no tiene CHANGELOG y lo necesita.
 
 ### Para adoptarla
@@ -1014,7 +1015,7 @@ Cómo se comprobó y límites. Documentación oficial de Claude Code consultada 
 
 ## 2026-10-13 — v2.6.0 — un solo bloque de reglas, línea de estado y traspasos fuera del núcleo
 
-Qué cambia. Las reglas de trabajo, que estaban copiadas en el iniciador 00, dos veces en el componente 01, en el 05, en el 06 y en parte en un método, quedan en un único [bloque de reglas](01_Inicio_Universal/05_AGENTS_PLANTILLA.md); los iniciadores y prompts lo nombran y piden pegarlo cuando la IA no puede leer archivos. El archivo de reglas de cada proyecto lleva una línea de estado con el estado, la decisión que lo sustenta y la versión del kit: ese dato se escribe ahí y en la memoria, y los demás documentos enlazan. Adoptar una versión actualiza el bloque de reglas del proyecto y esa línea, sin añadir una sección por adopción. El contenido de traspasos sale del prompt de reanudación, del checklist 07, del método común y del manual, y pasa al módulo de migración 1.3.0, cuyo README queda como ruta corta, con un [anexo](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/ANEXO_COPIA_Y_COORDINACION.md), un checklist, una guía de usuario y el protocolo MIG-T en archivos propios. Los perfiles de aplicación pasan a `04_Recursos_Reutilizables/Adaptadores/`, versión 0.6. El árbol de referencia del componente 03 suma `docs/07-evidencias/` y `prototypes/`. Los comandos del adaptador siguen estas reglas.
+Qué cambia. Las reglas de trabajo, que estaban copiadas en el iniciador 00, dos veces en el componente 01, en el 05, en el 06 y en parte en un método, quedan en un único [bloque de reglas](Inicio/05_AGENTS_PLANTILLA.md); los iniciadores y prompts lo nombran y piden pegarlo cuando la IA no puede leer archivos. El archivo de reglas de cada proyecto lleva una línea de estado con el estado, la decisión que lo sustenta y la versión del kit: ese dato se escribe ahí y en la memoria, y los demás documentos enlazan. Adoptar una versión actualiza el bloque de reglas del proyecto y esa línea, sin añadir una sección por adopción. El contenido de traspasos sale del prompt de reanudación, del checklist 07, del método común y del manual, y pasa al módulo de migración 1.3.0, cuyo README queda como ruta corta, con un [anexo](Modulos/Migracion/ANEXO_COPIA_Y_COORDINACION.md), un checklist, una guía de usuario y el protocolo MIG-T en archivos propios. Los perfiles de aplicación pasan a `04_Recursos_Reutilizables/Adaptadores/`, versión 0.6. El árbol de referencia del componente 03 suma `docs/07-evidencias/` y `prototypes/`. Los comandos del adaptador siguen estas reglas.
 
 Qué se conserva. Ninguna regla de permisos, autoridad, pausa, memoria, cobertura o aceptación cambia de sentido: cambia dónde está escrita y cuántas veces. El texto movido al módulo de migración se trasladó completo, sin recortes. Los métodos y módulos de dominio y las fichas 01 a 10 no cambian.
 

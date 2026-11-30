@@ -20,11 +20,11 @@ Para usarlo necesitas una IA que trabaje sobre tu equipo: que abra la carpeta de
 
 | Aplicación | Guía |
 |---|---|
-| Claude Code, de Anthropic | [Comandos del kit](04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/README.md) y [adaptador para Claude Code](04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md) |
-| ChatGPT Codex, de OpenAI | Guía en preparación; ver el [adaptador para Codex](04_Recursos_Reutilizables/Adaptadores/Codex/README.md). En terminal y VS Code, los comandos se escriben con `$` (`$kit-retomar`) o se eligen con `/skills` |
+| Claude Code, de Anthropic | [Comandos del kit](Recursos/Adaptadores/Comandos/README.md) y [adaptador para Claude Code](Recursos/Adaptadores/Claude/README.md) |
+| ChatGPT Codex, de OpenAI | Guía en preparación; ver el [adaptador para Codex](Recursos/Adaptadores/Codex/README.md). En terminal y VS Code, los comandos se escriben con `$` (`$kit-retomar`) o se eligen con `/skills` |
 | OpenCode | En preparación. Los comandos del kit ya se instalan en ella y se escriben con `@` en lugar de `/` |
 
-Otras aplicaciones con acceso a archivos pueden funcionar, pero no tienen guía todavía. Sus capacidades están en los [perfiles de aplicación](04_Recursos_Reutilizables/Adaptadores/PERFILES_DE_APLICACION.md); lo observado y lo pendiente de probar, en [Estado y límites del README](README.md#estado-y-límites).
+Otras aplicaciones con acceso a archivos pueden funcionar, pero no tienen guía todavía. Sus capacidades están en los [perfiles de aplicación](Recursos/Adaptadores/PERFILES_DE_APLICACION.md); lo observado y lo pendiente de probar, en [Estado y límites del README](README.md#estado-y-límites).
 
 ## Antes de empezar
 
@@ -51,7 +51,7 @@ Sin Python, el método funciona igual con pedidos en tus palabras, pero pierdes 
    - después te sirve para mantener el kit: «Actualizar el kit», «Mover carpeta» y reparar rutas;
    - si quieres, crea en el escritorio un acceso por proyecto que lo abre en VS Code, el editor, y lo instala si falta.
 
-   Cómo se usa está en la [guía del instalador](<04_Recursos_Reutilizables/Codigo/Instalador_del_kit/Guía del instalador.md>). Si prefieres hacerlo a mano, o no usas Windows, abre la aplicación de IA en cualquier carpeta y pídele que lo verifique:
+   Cómo se usa está en la [guía del instalador](<Recursos/Herramientas/Instalador/Guía del instalador.md>). Si prefieres hacerlo a mano, o no usas Windows, abre la aplicación de IA en cualquier carpeta y pídele que lo verifique:
 
    > Antes de empezar, verifica los requisitos del kit. Comprueba que puedes escribir en esta carpeta y leer el kit en [ruta del kit], y qué versiones de Git y Python hay instaladas. Si falta algo, dime qué es y cómo instalarlo, sin instalar nada todavía.
 
@@ -92,6 +92,28 @@ Un proyecto pasa por estos momentos. En cada uno puedes usar el comando de tu ap
 
 En este manual se muestran los nombres sin prefijo. Para escribirlos, añade `/` en Claude Code (`/kit-retomar`), `$` en Codex en terminal o VS Code (`$kit-retomar`), o `@` en OpenCode (`@kit-retomar`). En Codex también puedes elegirlos con `/skills`.
 
+### Sesiones y estados
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Recursos/Imagenes/sesion_por_dentro_oscuro.svg">
+  <source media="(prefers-color-scheme: light)" srcset="Recursos/Imagenes/sesion_por_dentro_claro.svg">
+  <img alt="Retomar lee las fuentes, contrasta Git e informa estado, permisos y pendientes. Trabajar ejecuta lo autorizado y propone lo que falta decidir. Cerrar actualiza memoria y registros, guarda con permiso vigente y verifica el resultado; informa lo pendiente. Tras un cierre completo, la persona abre otra conversación según su cliente y retoma desde los archivos. Los comandos se muestran sin prefijo." src="Recursos/Imagenes/sesion_por_dentro_claro.svg">
+</picture>
+</p>
+
+Cada sesión empieza leyendo y termina escribiendo. En medio, el trabajo avanza por partes: pides, la IA ejecuta lo autorizado y propone lo que falta decidir; cada parte terminada queda como una versión en Git antes de pasar a la siguiente. Si la parte es un documento que leerá una persona, se trabaja con `kit-redactar`, y si es un informe, con `kit-informe`. El cierre no da la sesión por terminada hasta comprobar que todo quedó escrito.
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Recursos/Imagenes/estados_del_proyecto_oscuro.svg">
+  <source media="(prefers-color-scheme: light)" srcset="Recursos/Imagenes/estados_del_proyecto_claro.svg">
+  <img alt="Vista de ejecución y pausa, no catálogo completo de estados. La entrada mediante kit-iniciar, kit-adoptar o kit-recibir depende del diagnóstico y conserva el estado y los permisos existentes. Cambiar de aplicación no levanta una pausa. En ejecución, cada sesión retoma, trabaja dentro del alcance autorizado y cierra. kit-pausar registra la pausa; solo se realizan excepciones expresamente autorizadas. kit-reactivar registra la decisión humana y su alcance. Una versión nueva se adopta por decisión de la persona, sin reorganizar el proyecto." src="Recursos/Imagenes/estados_del_proyecto_claro.svg">
+</picture>
+</p>
+
+El diagrama muestra las transiciones entre ejecución y pausa; no enumera todos los estados admitidos por el kit. Entrar al kit o cambiar de aplicación conserva el estado y el alcance que el proyecto ya tenga. Pausar es una decisión tuya, con su motivo escrito; mientras dura, la IA no hace trabajo nuevo salvo una revisión que autorices expresamente, y al retomar solo te recuerda la pausa. Reactivar también lo decides tú, con el alcance que quieras. Cuando sale una versión nueva del kit, el proyecto no cambia solo: la adopta con `kit-adoptar` cuando lo decides.
+
 ### Iniciar un proyecto nuevo
 
 Con la carpeta abierta en la aplicación, aunque esté vacía, pide el inicio. Si no explicas el propósito, la IA te pregunta brevemente qué quieres hacer, para quién y qué resultado buscas primero. Con eso lee el kit y te presenta un diagnóstico y una propuesta de organización. No escribe nada hasta que lo apruebes.
@@ -114,7 +136,7 @@ Si solo cambias de aplicación sobre la misma carpeta de un proyecto que ya sigu
 
 Primero está el kit mismo. Cuando sale una versión nueva, el instalador lo avisa al abrirse y `kit-retomar` también. En la pestaña Mantenimiento del instalador, «Actualizar el kit» trae la última versión publicada y reinstala los comandos; solo funciona si el kit se copió con Git y tu cuenta de GitHub tiene acceso a su repositorio.
 
-En los cambios todavía sin publicar, el actualizador puede continuar aunque una versión futura cambie las carpetas internas del kit. Si al terminar pide reabrir la ventana, ciérrala y vuelve a ejecutar `Instalador del kit.cmd`. Un aviso de reparación pendiente significa que debes revisar las referencias indicadas; no equivale a una actualización completa. Los ganchos existentes conservan su activación y sus permisos.
+Una actualización puede cambiar las carpetas internas del kit. Si el instalador pide reabrir la ventana, ciérrala y vuelve a ejecutar `Instalador del kit.cmd` desde la raíz del kit. Si tu copia anterior no tenía el puente de actualización y falla al continuar después de descargar los cambios, vuelve a abrir ese mismo archivo y revisa el resultado. Un aviso de reparación pendiente indica qué referencias necesitan atención; compruébalas antes de considerar la actualización completa. Los ganchos existentes conservan su activación y sus permisos.
 
 Actualizar el kit no cambia los proyectos ya iniciados: cada uno adopta la versión nueva cuando tú lo decides, con el mismo paso de adoptar. La IA lee qué cambió en el kit desde la versión que declara el proyecto y te propone solo lo necesario, sin renombrar ni reorganizar lo existente. Entre lo que revisa están la ruta del kit o un marcador sin resolver que haya quedado escrito en las reglas del proyecto, y los registros históricos que ya pasan de unos 200 KB.
 
@@ -124,7 +146,7 @@ También distingue las decisiones que siguen vigentes de los criterios heredados
 
 Al empezar cada sesión, la IA lee enteros, sin importar su tamaño, los documentos que deciden cómo seguir: el estado vigente, el plan y lo que el proyecto manda leer al inicio. Un programa del kit reúne antes los datos mecánicos, como si cambiaste la carpeta de lugar o qué quedó guardado en Git.
 
-Después de leer, la IA pide al programa que compruebe si abrió todos los archivos obligatorios. Para hacerlo, el programa examina el registro de esa conversación. La comprobación admite Claude Code y, en los cambios de «Sin publicar», Codex con el hilo identificado por la aplicación. En Codex se observó en VS Code: exige llamadas cuyo resultado permita comprobar qué texto se entregó y si el comando terminó bien. Si una lectura queda recortada o no puede atribuirse, pide completarla con una forma verificable. OpenCode y las sesiones sin registro compatible mantienen la declaración de lo leído completo, en parte y sin leer. El [adaptador de Codex](04_Recursos_Reutilizables/Adaptadores/Codex/README.md#cobertura-de-lecturas) detalla los límites; los otros clientes aún necesitan observación propia. Comprobar que abrió los documentos tampoco demuestra que los entendió.
+Después de leer, la IA pide al programa que compruebe si abrió todos los archivos obligatorios. El programa examina el registro de la conversación: admite Claude Code y, desde la versión 3.27.2, Codex con la sesión identificada y resultados de lectura verificables. En Codex se observó en VS Code. Una lectura recortada o que no se pueda atribuir debe completarse; OpenCode y las sesiones sin registro compatible declaran qué leyeron entero, en parte o no pudieron leer. Los otros clientes de Codex conservan observación propia pendiente. Comprobar aperturas tampoco demuestra comprensión. El [adaptador de Codex](Recursos/Adaptadores/Codex/README.md#cobertura-de-lecturas) explica las formas admitidas.
 
 La IA contrasta lo leído con los archivos y con lo último guardado en Git. Informa las lecturas que no pudo completar y el efecto de cualquier comprobación pendiente; después presenta las diferencias, el trabajo habilitado y cómo seguir. Si el proyecto está pausado, no lo retoma por su cuenta.
 
@@ -134,7 +156,7 @@ Durante la sesión pides, apruebas y revisas. Las secciones «Cómo pedir las co
 
 Puedes pedir una parte concreta, revisar su propuesta y aprobar los cambios correspondientes. Si entregas antecedentes, indica qué son y qué autoridad tienen; la sección [Aportar documentos](#aportar-documentos) explica cómo guardarlos. La IA conserva las decisiones y te informa qué resultado obtuvo, cómo lo comprobó y qué sigue pendiente.
 
-**Si tu proyecto incluye programación y pruebas automáticas**, la IA declara en un archivo `pruebas.json` qué pruebas protegen qué código y corre solo las que corresponden a lo que cambió. Antes explica qué podría fallar y qué pruebas lo detectarían; aprovecha los resultados anteriores que sigan siendo válidos. Publicar o entregar no obliga por sí solo a repetir todas: una revisión completa necesita un motivo concreto. Se apoya en la herramienta opcional de [pruebas por alcance](04_Recursos_Reutilizables/Codigo/Pruebas_por_alcance/README.md); un proyecto que ya sigue el kit adopta esta regla con `kit-adoptar`.
+**Si tu proyecto incluye programación y pruebas automáticas**, la IA declara en un archivo `pruebas.json` qué pruebas protegen qué código y corre solo las que corresponden a lo que cambió. Antes explica qué podría fallar y qué pruebas lo detectarían; aprovecha los resultados anteriores que sigan siendo válidos. Publicar o entregar no obliga por sí solo a repetir todas: una revisión completa necesita un motivo concreto. Se apoya en la herramienta opcional de [pruebas por alcance](Recursos/Herramientas/Pruebas/README.md); un proyecto que ya sigue el kit adopta esta regla con `kit-adoptar`.
 
 ### Cerrar la sesión
 
@@ -150,11 +172,11 @@ Para reactivarlo, indica con qué alcance: todo el proyecto o solo una parte. La
 
 ### Escribir un documento para personas
 
-Un README, un manual, una guía o una propuesta los lee alguien que no estuvo en el trabajo. Antes de redactar, la IA acuerda contigo quién lo lee y qué necesita entender o decidir. Si el documento es nuevo, te muestra primero el esquema. Después comprueba cada afirmación en su fuente, lo relee entero y te muestra cada versión antes de darla por integrada. Al final falta tu parte: que lo lea de corrido alguien ajeno al trabajo. Los criterios están en el [método de narrativa](02_Metodos_Transversales/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md#revisión-editorial).
+Un README, un manual, una guía o una propuesta los lee alguien que no estuvo en el trabajo. Antes de redactar, la IA acuerda contigo quién lo lee y qué necesita entender o decidir. Si el documento es nuevo, te muestra primero el esquema. Después comprueba cada afirmación en su fuente, lo relee entero y te muestra cada versión antes de darla por integrada. Al final falta tu parte: que lo lea de corrido alguien ajeno al trabajo. Los criterios están en el [método de narrativa](Metodos/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md#revisión-editorial).
 
 ### Preparar un informe
 
-Cuando hay que informar a alguien de fuera del trabajo, como una gerencia, un dueño o un cliente, se sigue el mismo proceso. Además, la IA acuerda contigo quién firma, quién lee y qué decisión se busca, y el tipo de informe: de cierre, de avance o una propuesta para decidir. Revisa la redacción en cada versión y genera el PDF con la identidad que aporte el proyecto. La estructura está en la [plantilla de informe ejecutivo](04_Recursos_Reutilizables/Plantillas/12_INFORME_EJECUTIVO.md).
+Cuando hay que informar a alguien de fuera del trabajo, como una gerencia, un dueño o un cliente, se sigue el mismo proceso. Además, la IA acuerda contigo quién firma, quién lee y qué decisión se busca, y el tipo de informe: de cierre, de avance o una propuesta para decidir. Revisa la redacción en cada versión y genera el PDF con la identidad que aporte el proyecto. La estructura está en la [plantilla de informe ejecutivo](Recursos/Plantillas/12_INFORME_EJECUTIVO.md).
 
 ### Cómo se hace en cada aplicación
 
@@ -162,7 +184,7 @@ Los nombres de la tabla llevan el prefijo de tu aplicación, indicado al comienz
 
 | Momento | Comando del kit | Pedido con tus palabras, en cualquier aplicación |
 |---|---|---|
-| Iniciar | `kit-iniciar` | «Lee íntegramente [ruta del kit]/00_INICIADOR_PARA_ORQUESTADOR.md y aplícalo para iniciar un proyecto en esta carpeta» |
+| Iniciar | `kit-iniciar` | «Lee íntegramente [ruta del kit]/Inicio/INICIADOR.md y aplícalo para iniciar un proyecto en esta carpeta» |
 | Recibir | `kit-recibir` | «Recibe este proyecto según el kit: inventaría, lee sus reglas y su memoria, e infórmame su estado sin cambiar nada» |
 | Adoptar o actualizar | `kit-adoptar` | «Propón cómo adoptar la versión vigente del kit en este proyecto, sin escribir hasta que lo apruebe» |
 | Revisar entero | `kit-revisar` | «Haz una revisión integral de este proyecto y propón dónde escribirla» |
@@ -175,7 +197,7 @@ Los nombres de la tabla llevan el prefijo de tu aplicación, indicado al comienz
 | Reordenar archivos | `kit-reorganizar` | «Reordena [carpeta] por tema sin romper enlaces» |
 | Pasar audios a texto | `kit-transcribir` | «Transcribe los audios de [carpeta] con la herramienta de transcripción del kit, sin tocar los originales» |
 
-Los comandos siguen cada paso sin que tengas que recordarlo. Los pedidos con tus palabras funcionan porque las reglas del proyecto están en `AGENTS.md`, pero dependen más de cómo los pidas. El instalador deja los comandos en las aplicaciones que elijas; la [guía de comandos](04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/README.md) explica su instalación.
+Los comandos siguen cada paso sin que tengas que recordarlo. Los pedidos con tus palabras funcionan porque las reglas del proyecto están en `AGENTS.md`, pero dependen más de cómo los pidas. El instalador deja los comandos en las aplicaciones que elijas; la [guía de comandos](Recursos/Adaptadores/Comandos/README.md) explica su instalación.
 
 ## Cómo pedir las cosas
 
@@ -259,17 +281,17 @@ Si una parte es obligatoria, dilo con precisión: «La sección 3 de este docume
 
 ### Bandeja de aportes al iniciar o adoptar
 
-Antes de agregar originales a Git, elige cómo respaldarlos: en Git después de revisarlos, o fuera de Git con un respaldo declarado y comprobado. El índice de recepción permanece versionado en ambos casos. La IA conserva los originales y registra su huella SHA-256 para comprobar integridad. La [guía de base y aportes](04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/BASE_PROYECTO.md) explica la simulación y la creación de archivos ausentes; tus archivos existentes requieren una propuesta de conciliación.
+Antes de agregar originales a Git, elige cómo respaldarlos: en Git después de revisarlos, o fuera de Git con un respaldo declarado y comprobado. El índice de recepción permanece versionado en ambos casos. La IA conserva los originales y registra su huella SHA-256 para comprobar integridad. La [guía de base y aportes](Recursos/Herramientas/Sesion/BASE_PROYECTO.md) explica la simulación y la creación de archivos ausentes; tus archivos existentes requieren una propuesta de conciliación.
 
 No dejes contraseñas ni claves en la bandeja ni en ningún archivo del proyecto.
 
 ## Organización y nombres
 
-La estructura de carpetas es del proyecto, no se copia entera del kit. Pide a la IA un árbol propio que distinga lo que ya existe, lo que se necesita ahora y lo que se prevé. Cuando el contenido crezca, pídele revisar si sigue siendo fácil encontrar las cosas; la respuesta puede ser dejarlo como está. Si se reordena, la IA anota cada movimiento en una tabla del proyecto y lo aplica con una [herramienta](04_Recursos_Reutilizables/Codigo/Mover_proyecto/README.md) que corrige los enlaces, también los de los registros históricos sin cambiarles una palabra, y que no deja ninguno roto.
+La estructura de carpetas es del proyecto, no se copia entera del kit. Pide a la IA un árbol propio que distinga lo que ya existe, lo que se necesita ahora y lo que se prevé. Cuando el contenido crezca, pídele revisar si sigue siendo fácil encontrar las cosas; la respuesta puede ser dejarlo como está. Si se reordena, la IA anota cada movimiento en una tabla del proyecto y lo aplica con una [herramienta](Recursos/Herramientas/Mudanza/README.md) que corrige los enlaces, también los de los registros históricos sin cambiarles una palabra, y que no deja ninguno roto.
 
-Los nombres nuevos son naturales, con espacios, tildes y ñ, como `02 Diseño/` o «Informe de avance 2026-10-20.pdf». Van sin espacios, tildes ni ñ solo donde eso rompería algo. Son los archivos que una aplicación busca con un nombre fijo, como `AGENTS.md`; el código y los scripts; lo que se publica en la web o se sube por FTP, y lo que un comando usa por ruta. Lo existente no se renombra salvo que lo pidas. El detalle está en el [componente 03](01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md).
+Los nombres nuevos son naturales, con espacios, tildes y ñ, como `02 Diseño/` o «Informe de avance 2026-10-20.pdf». Van sin espacios, tildes ni ñ solo donde eso rompería algo. Son los archivos que una aplicación busca con un nombre fijo, como `AGENTS.md`; el código y los scripts; lo que se publica en la web o se sube por FTP, y lo que un comando usa por ruta. Lo existente no se renombra salvo que lo pidas. El detalle está en el [componente 03](Inicio/03_ESTRUCTURA_BASE_CARPETAS.md).
 
-Si mueves una carpeta completa, sus enlaces internos conservan la relación entre archivos. Las rutas absolutas que apuntaban al lugar anterior necesitan corrección; también los enlaces relativos que cruzan el límite de lo movido, por ejemplo hacia otro proyecto. La ruta al kit debe seguir apuntando a su ubicación vigente. Pide a la IA que use la [herramienta para mover proyectos](04_Recursos_Reutilizables/Codigo/Mover_proyecto/README.md): primero muestra qué cambiaría, y recién cuando lo apruebas lo reescribe. Después hay que regenerar los accesos directos y abrir de nuevo la carpeta en tu aplicación.
+Si mueves una carpeta completa, sus enlaces internos conservan la relación entre archivos. Las rutas absolutas que apuntaban al lugar anterior necesitan corrección; también los enlaces relativos que cruzan el límite de lo movido, por ejemplo hacia otro proyecto. La ruta al kit debe seguir apuntando a su ubicación vigente. Pide a la IA que use la [herramienta para mover proyectos](Recursos/Herramientas/Mudanza/README.md): primero muestra qué cambiaría, y recién cuando lo apruebas lo reescribe. Después hay que regenerar los accesos directos y abrir de nuevo la carpeta en tu aplicación.
 
 En Windows también puedes mover una carpeta entera con sus proyectos desde la pestaña «Mover carpeta» del instalador. Copia, comprueba que la copia es idéntica y corrige las rutas, y solo te deja borrar el original si no quedó ninguna referencia a la ruta antigua. Si algo quedó mal después, la pestaña tiene una opción para revisar y reparar las rutas.
 
@@ -286,17 +308,17 @@ Muchas aplicaciones dejan elegir entre modelos de distinta capacidad. El más ca
 | Retomar, cerrar la sesión, pausar, aplicar cambios ya decididos, corregir un documento entre versiones | Intermedio |
 | Consultar el estado o hacer una pregunta puntual | Rápido |
 
-Recibir un proyecto va en el nivel más capaz por una prueba real. Con el intermedio, una recepción siguió el procedimiento, pero dejó archivos sin leer y afirmó una contradicción que no existía. La IA te avisa al empezar si la tarea pide otro nivel, y seguir con el que tienes es una decisión válida. Qué modelo corresponde a cada nivel depende de la aplicación: para Claude Code está en [MODELOS.md](04_Recursos_Reutilizables/Adaptadores/Claude_Code/MODELOS.md); para las demás aplicaciones, los niveles por capacidad, cómo cambiar de modelo y el modo reducido para modelos o contextos chicos están en [NIVELES_DE_MODELO.md](04_Recursos_Reutilizables/Adaptadores/NIVELES_DE_MODELO.md).
+Recibir un proyecto va en el nivel más capaz por una prueba real. Con el intermedio, una recepción siguió el procedimiento, pero dejó archivos sin leer y afirmó una contradicción que no existía. La IA te avisa al empezar si la tarea pide otro nivel, y seguir con el que tienes es una decisión válida. Qué modelo corresponde a cada nivel depende de la aplicación: para Claude Code está en [MODELOS.md](Recursos/Adaptadores/Claude/MODELOS.md); para las demás aplicaciones, los niveles por capacidad, cómo cambiar de modelo y el modo reducido para modelos o contextos chicos están en [NIVELES_DE_MODELO.md](Recursos/Adaptadores/NIVELES_DE_MODELO.md).
 
 El modo reducido acota las lecturas y operaciones, pero continúa los pasos que ya autorizaste. La IA se detiene cuando necesita una decisión, un permiso o información imprescindible, o si tú has pedido confirmar cada paso. Esto no modifica los permisos que pide la aplicación.
 
-Tres hábitos ahorran más que elegir bien el modelo (las reglas completas, con lo observado y lo que no se adopta, están en [AHORRO_DE_CONTEXTO.md](04_Recursos_Reutilizables/Adaptadores/AHORRO_DE_CONTEXTO.md)):
+Tres hábitos ahorran más que elegir bien el modelo (las reglas completas, con lo observado y lo que no se adopta, están en [AHORRO_DE_CONTEXTO.md](Recursos/Adaptadores/AHORRO_DE_CONTEXTO.md)):
 
 - **Cierra y abre sesiones en vez de alargarlas.** Cada mensaje de una conversación larga vuelve a cargar todo lo anterior. Al terminar una tarea, cierra la sesión y empieza la siguiente en una nueva: el proyecto se retoma desde sus archivos.
 - **Revisa un proyecto entero solo cuando vas a trabajarlo.** Es de lo más caro que hace el kit.
 - **Escribe tú las decisiones en vez de pegarlas,** para evitar la confirmación.
 
-En Claude Code puedes activar además un [aviso opcional](04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md#aviso-de-conversación-larga) que te dice cuándo la conversación ya pasó de 150.000 tokens de contexto y conviene cerrar y empezar otra.
+En Claude Code puedes activar además un [aviso opcional](Recursos/Adaptadores/Claude/README.md#aviso-de-conversación-larga) que te dice cuándo la conversación ya pasó de 150.000 tokens de contexto y conviene cerrar y empezar otra.
 
 ### Cómo se encadenan las sesiones
 
@@ -305,7 +327,7 @@ Una conversación nueva recupera lo que quedó guardado en los archivos del proy
 1. **Retomar:** `kit-retomar` lee las fuentes obligatorias, contrasta el estado y propone qué sigue, conservando permisos y pausas.
 2. **Trabajar** una tarea dentro del alcance autorizado. La IA propone lo que requiera una decisión nueva.
 3. **Pedir el cierre:** `kit-cierre` actualiza memoria y registros, guarda con los permisos vigentes y comprueba el resultado. Si queda algo incompleto, lo informa para resolverlo antes de continuar.
-4. **Abrir una conversación nueva**, con la acción de tu aplicación y cliente, y volver a `kit-retomar`. Cerrar con el kit no abre el chat por ti. La [lista por cliente](04_Recursos_Reutilizables/Adaptadores/NIVELES_DE_MODELO.md#cómo-abrir-una-conversación-nueva-en-cada-aplicación) indica la acción correspondiente.
+4. **Abrir una conversación nueva**, con la acción de tu aplicación y cliente, y volver a `kit-retomar`. Cerrar con el kit no abre el chat por ti. La [lista por cliente](Recursos/Adaptadores/NIVELES_DE_MODELO.md#cómo-abrir-una-conversación-nueva-en-cada-aplicación) indica la acción correspondiente.
 
 ```text
 Retomar desde archivos → trabajar una tarea → pedir cierre
@@ -328,7 +350,7 @@ Qué vive dónde, y qué pasa con ello al empezar una conversación nueva:
 | Cambios del proyecto | Archivos y versiones en Git, requisito del kit | Siguen ahí |
 | Una idea conversada o una decisión sin registrar | Solo la conversación | No pasa automáticamente a los archivos; pide registrarla cuando corresponda, distinguiendo propuesta y decisión |
 
-El modelo se elige en la aplicación; los documentos del proyecto no lo cambian. En Claude Code se usa `/model` (ver [MODELOS.md](04_Recursos_Reutilizables/Adaptadores/Claude_Code/MODELOS.md)). En ChatGPT Codex se elige con el control bajo el cuadro de texto o con `/model` en terminal (ver los [modelos de Codex](04_Recursos_Reutilizables/Adaptadores/Codex/MODELOS.md)). Los comandos del kit recomiendan un nivel; tú decides si cambias o sigues con el actual.
+El modelo se elige en la aplicación; los documentos del proyecto no lo cambian. En Claude Code se usa `/model` (ver [MODELOS.md](Recursos/Adaptadores/Claude/MODELOS.md)). En ChatGPT Codex se elige con el control bajo el cuadro de texto o con `/model` en terminal (ver los [modelos de Codex](Recursos/Adaptadores/Codex/MODELOS.md)). Los comandos del kit recomiendan un nivel; tú decides si cambias o sigues con el actual.
 
 Para otra tarea, abre una conversación nueva y retoma desde los archivos, con la acción de tu cliente indicada en el paso 4. Reabrir el chat anterior trae su contexto; compactarlo resume y continúa en él; borrar el historial es otra acción. Cerrar con el kit guarda la continuidad, pero no realiza ninguna de esas acciones por ti.
 
@@ -336,10 +358,10 @@ Para otra tarea, abre una conversación nueva y retoma desde los archivos, con l
 
 | Término | Qué significa |
 |---|---|
-| Núcleo | Los componentes de [01_Inicio_Universal](01_Inicio_Universal/), que valen para todo proyecto |
-| Bloque de reglas | Las reglas de trabajo de la IA, en el [componente 05](01_Inicio_Universal/05_AGENTS_PLANTILLA.md). El `AGENTS.md` de cada proyecto las lleva |
+| Núcleo | Los componentes de [Inicio](Inicio), que valen para todo proyecto |
+| Bloque de reglas | Las reglas de trabajo de la IA, en el [componente 05](Inicio/05_AGENTS_PLANTILLA.md). El `AGENTS.md` de cada proyecto las lleva |
 | Comando | Una instrucción del kit que se escribe en el chat: `/kit-retomar` en Claude Code, `$kit-retomar` en Codex en terminal o VS Code, `@kit-retomar` en OpenCode. Guía a la IA paso a paso con las reglas del kit |
-| Iniciador | El texto con que se arranca un proyecto nuevo cuando la aplicación no tiene comandos: [00_INICIADOR_PARA_ORQUESTADOR.md](00_INICIADOR_PARA_ORQUESTADOR.md) |
+| Iniciador | El texto con que se arranca un proyecto nuevo cuando la aplicación no tiene comandos: [Inicio/INICIADOR.md](Inicio/INICIADOR.md) |
 | Orquestador | La IA que conduce el proyecto |
 | Memoria persistente | El archivo con el estado vigente del proyecto. Lo antiguo pasa a su historia |
 | Corte | El estado del proyecto en un momento dado, tal como queda escrito en la memoria |
@@ -350,13 +372,13 @@ Para otra tarea, abre una conversación nueva y retoma desde los archivos, con l
 
 ## Alcance de este manual
 
-Este manual explica cómo usar el kit. Lo que la IA debe seguir está en el bloque de reglas del [componente 05](01_Inicio_Universal/05_AGENTS_PLANTILLA.md) y en el `AGENTS.md` de cada proyecto. Seguir estas prácticas no garantiza que toda IA obedezca siempre, y no reemplaza revisar lo que entrega. Cada aplicación puede imponer sus propios permisos.
+Este manual explica cómo usar el kit. Lo que la IA debe seguir está en el bloque de reglas del [componente 05](Inicio/05_AGENTS_PLANTILLA.md) y en el `AGENTS.md` de cada proyecto. Seguir estas prácticas no garantiza que toda IA obedezca siempre, y no reemplaza revisar lo que entrega. Cada aplicación puede imponer sus propios permisos.
 
 Para profundizar:
 
 - el [README del kit](README.md);
-- el [control de colaboración](02_Metodos_Transversales/CONTROL_COLABORACION_Y_DECISIONES.md);
-- la [narrativa y continuidad de lectura](02_Metodos_Transversales/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md);
-- la [pausa](01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md);
+- el [control de colaboración](Metodos/CONTROL_COLABORACION_Y_DECISIONES.md);
+- la [narrativa y continuidad de lectura](Metodos/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md);
+- la [pausa](Inicio/08_PAUSA_Y_REVISION_CONTINUIDAD.md);
 - la [seguridad](.github/SECURITY.md);
-- para copiar un proyecto a otra carpeta, la [guía de traspasos](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/GUIA_USUARIO_TRASPASOS.md).
+- para copiar un proyecto a otra carpeta, la [guía de traspasos](Modulos/Migracion/GUIA_USUARIO_TRASPASOS.md).

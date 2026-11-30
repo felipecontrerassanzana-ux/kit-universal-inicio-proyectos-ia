@@ -105,7 +105,7 @@ jobs:
         shell: pwsh
         run: |
           if ('${{ steps.cache.outputs.cache-hit }}' -ne 'true') { Install-Module PSScriptAnalyzer -RequiredVersion 1.25.0 -Scope CurrentUser -Force -SkipPublisherCheck }
-          $config = (Resolve-Path '04_Recursos_Reutilizables/Codigo/Instalador_del_kit/PSScriptAnalyzerSettings.psd1').Path
+          $config = (Resolve-Path 'Recursos/Herramientas/Instalador/PSScriptAnalyzerSettings.psd1').Path
           $archivos = git ls-files '*.ps1' '*.psm1'
           $hallazgos = foreach ($archivo in $archivos) { Invoke-ScriptAnalyzer -Path $archivo -Settings $config }
           foreach ($h in $hallazgos) { Write-Host "::error file=$($h.ScriptPath),line=$($h.Line)::$($h.RuleName): $($h.Message)" }

@@ -47,7 +47,7 @@ import unicodedata
 from pathlib import Path
 from urllib.parse import unquote
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "Recursos/Herramientas/Sesion"))
 from tramos_registro import tramo_activo  # noqa: E402
 
 ENLACE = re.compile(r"(?<!\!)\[[^\]]*\]\((<[^>\n]+>|[^)\s]+)(?:\s+\"[^\"]*\")?\)")
@@ -59,7 +59,7 @@ VERSION_README_PIE = re.compile(r"\*\*Versión (\d+\.\d+\.\d+), del")
 VERSION_EN_CABECERAS = re.compile(r"Versión del kit (\d+\.\d+\.\d+)")
 
 COMANDO = re.compile(r"(?<![\w/-])(?:[/@$])?(kit-[a-z]+)(?![\w-])")
-COMANDOS_CARPETA = "04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills"
+COMANDOS_CARPETA = "Recursos/Adaptadores/Comandos/skills"
 DOCUMENTOS_DE_COMANDOS = ("README.md", "MANUAL_USUARIO.md")
 NOMBRE_DE_SKILL = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
@@ -80,7 +80,7 @@ SIN_REPETICIONES = (
 LARGO_MINIMO_FRASE = 80
 
 FLUJO = ".github/workflows/comprobar.yml"
-CONFIG_POWERSHELL = "04_Recursos_Reutilizables/Codigo/Instalador_del_kit/PSScriptAnalyzerSettings.psd1"
+CONFIG_POWERSHELL = "Recursos/Herramientas/Instalador/PSScriptAnalyzerSettings.psd1"
 RUFF_FIJADO = re.compile(r"ruff==(\d+\.\d+\.\d+)")
 PSA_FIJADO = re.compile(r"PSScriptAnalyzer -RequiredVersion (\d+\.\d+\.\d+)")
 # Salida de PSScriptAnalyzer: archivo|línea|regla|mensaje. Corre en pwsh (7) o, si no hay, en powershell.exe (5.1)
@@ -221,7 +221,7 @@ def comprobar_version(raiz: Path) -> list[str]:
 
 def comprobar_marcadores(raiz: Path) -> list[str]:
     problemas = []
-    for archivo in sorted((raiz / "04_Recursos_Reutilizables/Plantillas").glob("*.md")):
+    for archivo in sorted((raiz / "Recursos/Plantillas").glob("*.md")):
         for n, linea in enumerate(archivo.read_text(encoding="utf-8").split("\n"), 1):
             if "[RUTA_DEL_KIT]" in linea:
                 problemas.append(f"marcadores: {archivo.name}:{n} escribe la ruta del kit")

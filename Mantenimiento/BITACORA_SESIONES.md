@@ -1,6 +1,6 @@
 # Bitácora de sesiones del mantenimiento del kit
 
-Una línea por sesión de trabajo: fecha, hora de cierre y qué se hizo. La duración no se anota; se calcula aparte con `tiempo_por_proyecto.py`, en el [adaptador de Claude Code](../04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md).
+Una línea por sesión de trabajo: fecha, hora de cierre y qué se hizo. La duración no se anota; se calcula aparte con `tiempo_por_proyecto.py`, en el [adaptador de Claude Code](../Recursos/Adaptadores/Claude/README.md).
 
 | Fecha | Cierre | Qué se hizo |
 |---|---|---|
@@ -160,4 +160,4 @@ Una línea por sesión de trabajo: fecha, hora de cierre y qué se hizo. La dura
 | 2026-11-29 | 18:34 | Retoma en conversación nueva de Codex VS Code; MK-323: retoma real COMPLETA en conversación nueva de VS Code, seis lecturas y recortes rechazados; propuesta PARCHE 3.27.2 preparada, publicación y etiqueta por decidir; sin código ni suites nuevas |
 | 2026-11-30 | 00:44 | MK-324/325: C-82 de OpenCode, modo reducido continuo y entrega 3.27.2; conserva Etapa 2 y observaciones por cliente |
 | 2026-11-30 | 01:16 | MK-326: evalúa Etapa 2 en cuatro tandas; confirma identidad y causa de pausas en OpenCode; preparación 2A/2B pendiente de decisión, sin migrar |
-| 2026-11-30 | 09:55 | MK-327: 2A/2B implementadas y verificadas localmente; motor, puente y reparación aislados; 2C y publicación pendientes; MK-328 / C-83: ensayo 2C en dos copias completas, correcciones y evidencia local; sin migrar el kit activo ni publicar; MK-329: propuesta 2D con comprobación documental y Guías 9/9 en PS 5.1/7; ignorados clasificados, sin edición de documentos distribuidos |
+| 2026-11-30 | 09:55 | MK-327: 2A/2B implementadas y verificadas localmente; motor, puente y reparación aislados; 2C y publicación pendientes; MK-328 / C-83: ensayo 2C en dos copias completas, correcciones y evidencia local; sin migrar el kit activo ni publicar; MK-329: propuesta 2D con comprobación documental y Guías 9/9 en PS 5.1/7; ignorados clasificados, sin edición de documentos distribuidos; MK-330 / DK-102 / C-84: estructura y textos 2D aplicados con respaldo verificado y 36 comandos reinstalados; análisis global y selección 5/5 correctos; integración MAYOR autorizada, sin publicar/etiquetar |

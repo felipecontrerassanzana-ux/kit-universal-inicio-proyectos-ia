@@ -47,15 +47,15 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
 
-CLAUDE_CODE = "04_Recursos_Reutilizables/Adaptadores/Claude_Code"
-COMANDOS = "04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit"
-SESION = "04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion"
-INSTALADOR = "04_Recursos_Reutilizables/Codigo/Instalador_del_kit"
-MUDANZA = "04_Recursos_Reutilizables/Codigo/Mover_proyecto"
-NUCLEO = "04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows"
-VERIFICADOR = "04_Recursos_Reutilizables/Codigo/Verificador_de_proyecto"
-INDICES = "04_Recursos_Reutilizables/Codigo/Indices_de_carpeta"
-TRANSCRIPCION = "04_Recursos_Reutilizables/Codigo/Transcripcion"
+CLAUDE_CODE = "Recursos/Adaptadores/Claude"
+COMANDOS = "Recursos/Adaptadores/Comandos"
+SESION = "Recursos/Herramientas/Sesion"
+INSTALADOR = "Recursos/Herramientas/Instalador"
+MUDANZA = "Recursos/Herramientas/Mudanza"
+NUCLEO = "Recursos/Herramientas/Windows"
+VERIFICADOR = "Recursos/Herramientas/Verificador"
+INDICES = "Recursos/Herramientas/Indices"
+TRANSCRIPCION = "Recursos/Herramientas/Transcripcion"
 BANCO = "Mantenimiento/Banco_de_pruebas"
 
 # Herramienta que depende -> {prefijo de lo que usa: por qué}. Un prefijo que es una herramienta entera cuenta solo su
@@ -63,12 +63,12 @@ BANCO = "Mantenimiento/Banco_de_pruebas"
 # depende de ella. Un prefijo que es un archivo cuenta solo ese archivo.
 DEPENDENCIAS: dict[str, dict[str, str]] = {
     COMANDOS: {
-        "04_Recursos_Reutilizables/Adaptadores/Codex": "entorno_compat.py repara referencias de hooks.json existentes y exige sus destinos en esta copia",
+        "Recursos/Adaptadores/Codex": "entorno_compat.py repara referencias de hooks.json existentes y exige sus destinos en esta copia",
     },
     "Mantenimiento/Herramientas": {SESION + "/tramos_registro.py": "unidad.py y comprobar_kit.py comparten el selector tramos_registro.py"},
     SESION: {
         MUDANZA: "estado_proyecto.py importa restos_de_ruta.py y llama a mover_proyecto.py (auditoría `restos:` de la retoma)",
-        "04_Recursos_Reutilizables/Adaptadores/Codex": "sesion.py y cobertura.py usan identidad, consumo y eventos Codex",
+        "Recursos/Adaptadores/Codex": "sesion.py y cobertura.py usan identidad, consumo y eventos Codex",
         CLAUDE_CODE: "sesion.py ejecuta consumo_por_proyecto.py en el cierre y escribir_estado.py lee pausa.settings.json",
         INDICES: "sesion.py importa indices.py para el bloque de la retoma y el aviso del cierre (RK-170)",
         TRANSCRIPCION: "entorno.py repite la regla de la carpeta del entorno de transcribir.py y test_entorno.py las contrasta (RK-183)",
@@ -78,11 +78,11 @@ DEPENDENCIAS: dict[str, dict[str, str]] = {
         SESION: "lanzar_prueba.py ejecuta `sesion.py cobertura`",
     },
     MUDANZA: {
-        "04_Recursos_Reutilizables/Adaptadores/Codex": "mover_carpeta.py conserva y repara rutas de hooks.json del adaptador",
+        "Recursos/Adaptadores/Codex": "mover_carpeta.py conserva y repara rutas de hooks.json del adaptador",
         COMANDOS + "/instalar.py": "mover_carpeta.py ejecuta instalar.py para reinstalar los comandos tras la mudanza",
     },
     INSTALADOR: {
-        "04_Recursos_Reutilizables/Adaptadores/Codex": "documentos.ps1 muestra las guías y los modelos del adaptador Codex",
+        "Recursos/Adaptadores/Codex": "documentos.ps1 muestra las guías y los modelos del adaptador Codex",
         NUCLEO: "el instalador corre sobre el motor y los módulos del núcleo recuperable",
         COMANDOS + "/instalar.py": "los pasos y el mantenimiento ejecutan instalar.py",
         CLAUDE_CODE: "el paso de accesos usa accesos_directos.ps1 y tiempo_por_proyecto.py",
@@ -114,7 +114,7 @@ DE_UNA_HERRAMIENTA: dict[str, str] = {"Instalador del kit.cmd": INSTALADOR}
 # Archivos sin pruebas propias: no corren pruebas (el análisis estático sí, si son código). `.gitignore` no cambia los
 # archivos que se descargan ni lo lee ninguna prueba (las que usan `--exclude-standard` arman su propio `.gitignore`); si
 # deja ver o esconde un archivo, ese archivo aparece en la diferencia y se elige por sí mismo.
-SIN_PRUEBAS = ("LICENSE", "ruff.toml", ".gitignore", "04_Recursos_Reutilizables/Imagenes/generar_diagramas.py")
+SIN_PRUEBAS = ("LICENSE", "ruff.toml", ".gitignore", "Recursos/Imagenes/generar_diagramas.py")
 
 # Referencias de una herramienta a otra que no son una dependencia en ejecución: archivo -> por qué.
 REFERENCIAS_SIN_DEPENDENCIA: dict[str, str] = {

@@ -1,6 +1,6 @@
 # Arquitectura del Kit Universal de Inicio de Proyectos con IA
 
-Versión del kit 3.27.2 · 2026-11-30. Este documento explica cómo está construido el kit y por qué. Es para quien quiera entender qué implica adoptarlo: una persona de ingeniería que evalúa si confiar en él, quien lo mantiene, o quien lo quiere extender. No enseña a usarlo: para eso están el [README](../README.md) y el [manual de usuario](../MANUAL_USUARIO.md). Tampoco repite el inventario de archivos ni las cifras de cada versión, porque cambian con cada cambio; esas viven en el README y en el [CHANGELOG](../CHANGELOG.md).
+Versión del kit 3.27.2 · 2026-11-30. Este documento explica cómo está construido el kit y por qué. Es para quien quiera entender qué implica adoptarlo: una persona de ingeniería que evalúa si confiar en él, quien lo mantiene, o quien lo quiere extender. No enseña a usarlo: para eso están el [README](../README.md) y el [manual de usuario](../MANUAL_USUARIO.md). El inventario de capas y componentes está en la sección 3; los cambios de cada entrega, en el [CHANGELOG](../CHANGELOG.md).
 
 Autoría: Felipe Contreras, con Claude.
 
@@ -33,9 +33,9 @@ El código es determinista, no consume contexto y no alucina. La IA aporta juici
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../04_Recursos_Reutilizables/Imagenes/capas_del_kit_oscuro.svg">
-  <source media="(prefers-color-scheme: light)" srcset="../04_Recursos_Reutilizables/Imagenes/capas_del_kit_claro.svg">
-  <img alt="Capas del kit, de arriba abajo: la persona escribe un comando y decide; los comandos del kit, procedimientos instalados para Claude Code, ChatGPT Codex y OpenCode, llaman a las herramientas locales, en Python y PowerShell; algunas usan motores opcionales; las herramientas leen y escriben los archivos del proyecto bajo Git, la única fuente de verdad (reglas, memoria, decisiones, registros y entregables). A un lado, las reglas y el método, texto que lee la IA: el núcleo común, los métodos transversales y los módulos por tipo de trabajo" src="../04_Recursos_Reutilizables/Imagenes/capas_del_kit_claro.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="../Recursos/Imagenes/capas_del_kit_oscuro.svg">
+  <source media="(prefers-color-scheme: light)" srcset="../Recursos/Imagenes/capas_del_kit_claro.svg">
+  <img alt="Capas del kit, de arriba abajo: la persona escribe un comando y decide; los comandos del kit, procedimientos instalados para Claude Code, ChatGPT Codex y OpenCode, llaman a las herramientas locales, en Python y PowerShell; algunas usan motores opcionales; las herramientas leen y escriben los archivos del proyecto bajo Git, la única fuente de verdad (reglas, memoria, decisiones, registros y entregables). A un lado, las reglas y el método, texto que lee la IA: el núcleo común, los métodos transversales y los módulos por tipo de trabajo" src="../Recursos/Imagenes/capas_del_kit_claro.svg">
 </picture>
 </p>
 
@@ -45,6 +45,70 @@ El código es determinista, no consume contexto y no alucina. La IA aporta juici
 - **Instalador.** Una ventana de Windows que prepara el equipo (Git, Python, VS Code), detecta las aplicaciones, instala los comandos, crea los accesos, mantiene el kit y mueve carpetas de proyectos. Pide como requisitos el acceso al repositorio del kit en GitHub y una carpeta de proyectos; el kit se actualiza hasta su última versión publicada (la etiqueta `vX.Y.Z`, no la punta de `main`) y los comandos se reinstalan en el mismo paso.
 
 La metodología no depende de Windows ni de una aplicación. El instalador y el núcleo recuperable sí son de Windows. Algunas herramientas de medición leen hoy los registros que guarda Claude Code (sección 8).
+
+### Núcleo universal
+
+Los ocho componentes de [Inicio Universal](../Inicio/README.md) establecen el arranque y la continuidad:
+
+| Componente | Función |
+|---|---|
+| [01 · Prompt de inicio](../Inicio/01_PROMPT_INICIO_UNIVERSAL.md) | Remite al [iniciador](../Inicio/INICIADOR.md), que es el arranque único desde la 3.11.0 |
+| [02 · Matriz inicial](../Inicio/02_MATRIZ_INICIAL_PROYECTO.md) | Definir el proyecto y reconocer pendientes |
+| [03 · Estructura de carpetas](../Inicio/03_ESTRUCTURA_BASE_CARPETAS.md) | Formular y revisar el esquema propio del proyecto |
+| [04 · Memoria persistente](../Inicio/04_MEMORIA_PERSISTENTE_PLANTILLA.md) | Estado vigente breve, historia aparte y qué se registra según el tipo de cambio |
+| [05 · Reglas para agentes](../Inicio/05_AGENTS_PLANTILLA.md) | Instrucciones persistentes del proyecto, línea de estado, nivel de modelo y bloque único de reglas |
+| [06 · Reanudación y traspaso](../Inicio/06_PROMPT_REANUDACION_Y_TRASPASO.md) | Continuar desde archivos y evidencia |
+| [07 · Checklist de recepción](../Inicio/07_CHECKLIST_ARRANQUE_Y_RECEPCION.md) | Comprobar definición, estructura y coherencia |
+| [08 · Pausa y continuidad](../Inicio/08_PAUSA_Y_REVISION_CONTINUIDAD.md) | Registrar el corte y las condiciones de retoma |
+
+Muchas veces el núcleo y los métodos transversales bastan, sin ningún módulo especializado.
+
+### Métodos transversales
+
+Los [métodos transversales](../Metodos/README.md) se eligen según la pregunta que se necesita resolver. Cubren investigación, análisis documental, comparación de alternativas, diagramas y modelos, organización y trazabilidad, narrativa y continuidad, y capacidades y autoridad. Sirven a cualquier tipo de proyecto sin imponer una solución.
+
+### Módulos especializados
+
+Los módulos se suman solo cuando el trabajo lo pide, y elegir uno no obliga a seguir todos sus pasos. Varios pueden convivir en el mismo proyecto, que mantiene una sola memoria y un solo registro de decisiones. Todos siguen la versión del kit, salvo el de migración, que tiene la suya.
+
+Los siguientes módulos atienden el tema del proyecto:
+
+| Necesidad | Módulo | Versión | Resultados que ayuda a formular |
+|---|---|---|---|
+| Preparar documentación para una decisión | [Proyectos documentales](../Modulos/Documentales/README.md) | Del kit | Índice argumental, borradores, evidencias y revisión editorial y visual |
+| Evaluar equipamiento, servicios, proveedores o soluciones completas | [Productos y soluciones](../Modulos/Productos/README.md) | Del kit | Requisitos, alternativas equivalentes, operación, costos y aceptación |
+| Estructurar un sitio o portal | [Sitios y portales web](../Modulos/Web/README.md) | Del kit | Levantamiento público, arquitectura, contenidos y prototipo autorizado |
+| Comprender o formular un proceso | [Procesos y flujos](../Modulos/Procesos/README.md) | Del kit | Actores, tareas, decisiones, excepciones y validación |
+| Montar o mantener sistemas con recuperación | [Instalación y mantenimiento recuperable](../Modulos/Recuperable/README.md) | Del kit | Diagnóstico, dependencias, puntos de control, reanudación, reversión, secuencias seguras y respuesta a incidentes |
+
+Para una operación sobre el propio proyecto, el módulo de **[Migración y continuidad](../Modulos/Migracion/README.md)** (versión 1.3.0) guía la recepción por otra aplicación, la copia cuando corresponda, la coordinación y las pruebas de recepción. Cambiar de aplicación sobre la misma carpeta no exige activarlo por rutina.
+
+Ejemplos de selección:
+
+- **Informe gerencial para una decisión:** núcleo, investigación y análisis de fuentes cuando hagan falta, y módulo documental.
+- **Evaluación de proveedores o compra de equipamiento:** núcleo, módulo de productos y comparación. La evaluación no autoriza comprar ni contratar.
+- **Documentación de un proceso comercial u operativo:** núcleo y módulo de procesos; el documental se suma si hace falta preparar una entrega.
+- **Propuesta de portal:** núcleo, investigación y módulo web. No publica el sitio.
+- **Intervención técnica autorizada:** núcleo, módulo recuperable y fichas de configuración y aceptación.
+
+### Recursos reutilizables
+
+- **[Trece plantillas](../Recursos/Plantillas/README.md):** diez fichas vacías, una versión breve de las reglas del proyecto, un informe ejecutivo y un CHANGELOG. Se copian al proyecto solo las necesarias.
+- **[Comandos del kit](../Recursos/Adaptadores/Comandos/README.md) e [instalador para Windows](../Recursos/Herramientas/Instalador/README.md):** con instalación y operación descritas en sus guías. Son el camino recomendado, no el único: sin ellos, el [iniciador](../Inicio/INICIADOR.md) y los pedidos con tus palabras que muestra el [manual](../MANUAL_USUARIO.md#cómo-se-hace-en-cada-aplicación) siguen el mismo método, porque ningún comando tiene reglas propias.
+- **Herramientas opcionales en Python:**
+  - [Inventario y verificación](../Recursos/Herramientas/Inventario/README.md): comparar archivos y comprobar copias.
+  - [Verificador y reconocimiento de proyecto](../Recursos/Herramientas/Verificador/README.md): revisar datos mecánicos, resumir la carpeta antes de leerla y comparar reglas al adoptar.
+  - [Herramientas de sesión](../Recursos/Herramientas/Sesion/README.md): reunir el estado, comprobar lecturas según la aplicación, registrar sesiones y memoria, verificar cierres y dividir registros sin resumirlos.
+  - [Mudanza y reorden](../Recursos/Herramientas/Mudanza/README.md): mover carpetas y archivos con respaldo y corrección de rutas y enlaces.
+  - [Índices de carpeta](../Recursos/Herramientas/Indices/README.md): contrastar el índice con sus archivos y generar un mapa documental.
+  - [Verificación de citas](../Recursos/Herramientas/Citas/README.md): comprobar que una fuente descargada contiene la cita indicada.
+  - [Pruebas por alcance](../Recursos/Herramientas/Pruebas/README.md): seleccionar comprobaciones según el cambio; la IA contrasta la selección con el riesgo y la evidencia válida.
+  - [Revisión de redacción](../Recursos/Herramientas/Redaccion/README.md): señalar posibles repeticiones y oraciones sobrecargadas antes de entregar un documento.
+  - [Generador de informes en PDF](../Recursos/Herramientas/Informes/README.md): generar HTML y PDF con Chrome o Edge; PyMuPDF permite comprobar el PDF y renderizar páginas, y Pillow prepara las capturas.
+- **[Transcripción local de audio y video](../Recursos/Herramientas/Transcripcion/README.md):** herramienta opcional con un motor en su propio entorno; conserva los originales y marca los tramos dudosos. Requiere autorización para instalar y descargar modelos. Se ensayó con una grabación real en español, cuya transcripción aceptó la persona; el alcance y las métricas están en la guía.
+- **[Referencia técnica para Windows](../Recursos/Herramientas/Windows/README.md):** scripts PowerShell y suites de prueba. La metodología universal no depende de Windows. Sus [pruebas](../Recursos/Herramientas/Windows/VALIDACION.md) cubren esos scripts por separado; no acreditan una instalación completa ni su funcionamiento en un proyecto nuevo.
+
+Al iniciar o adoptar se acuerda por proyecto cómo respaldar la bandeja de aportes. La [herramienta de base](../Recursos/Herramientas/Sesion/BASE_PROYECTO.md) crea solo archivos ausentes tras aprobar el plan y ayuda a comprobar la integridad de los originales. El flujo aún necesita observación en una recepción real.
 
 ## 4. El estado de un proyecto: modelo de datos
 
@@ -64,7 +128,7 @@ Tres propiedades sostienen el modelo:
 - **La historia no se comprime.** Un resumen automático deforma las decisiones pasadas. Cuando un registro pasa de unos 200 KB, `dividir_registro.py` lo parte en un índice de una línea por entrada y tramos de unos 40 KB, sin cambiar una palabra, y comprueba en disco que todas las entradas estén antes de sustituir el archivo original.
 - **Git es requisito**, no una opción: da la historia exacta de cada cambio, permite revertir y es lo que hace desechable a la conversación.
 
-La bandeja de aportes distingue originales y registros de revisión. Cada proyecto acuerda si versiona los originales revisados o mantiene un índice en Git con respaldo externo declarado. El registro conserva fecha, ruta, tamaño y SHA-256; declarar un respaldo no acredita su integridad. La [herramienta de base](../04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/BASE_PROYECTO.md) crea solo archivos ausentes desde un plan aprobado y permite contrastar copias locales; no reemplaza esa decisión ni modifica archivos existentes.
+La bandeja de aportes distingue originales y registros de revisión. Cada proyecto acuerda si versiona los originales revisados o mantiene un índice en Git con respaldo externo declarado. El registro conserva fecha, ruta, tamaño y SHA-256; declarar un respaldo no acredita su integridad. La [herramienta de base](../Recursos/Herramientas/Sesion/BASE_PROYECTO.md) crea solo archivos ausentes desde un plan aprobado y permite contrastar copias locales; no reemplaza esa decisión ni modifica archivos existentes.
 
 ## 5. Los subsistemas
 
@@ -72,9 +136,9 @@ La bandeja de aportes distingue originales y registros de revisión. Cada proyec
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../04_Recursos_Reutilizables/Imagenes/sesion_codigo_e_ia_oscuro.svg">
-  <source media="(prefers-color-scheme: light)" srcset="../04_Recursos_Reutilizables/Imagenes/sesion_codigo_e_ia_claro.svg">
-  <img alt="El código reúne estado, Git y lectura obligatoria. La cobertura automática exige lector compatible e identidad de sesión; sin ellos, la IA declara la lectura manual. Las mediciones dependen del adaptador, de la identidad y del acceso; no hay aviso automático universal de longitud. La IA lee, contrasta y ejecuta dentro del permiso vigente; propone lo que requiera decisión. Al cerrar, el código cruza pendientes, archiva el estado y verifica el cierre; la IA registra resultados y pendientes y guarda con el permiso vigente. Tras un cierre completo, la persona abre otra conversación según su cliente y retoma desde los archivos. Los comandos se muestran sin prefijo." src="../04_Recursos_Reutilizables/Imagenes/sesion_codigo_e_ia_claro.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="../Recursos/Imagenes/sesion_codigo_e_ia_oscuro.svg">
+  <source media="(prefers-color-scheme: light)" srcset="../Recursos/Imagenes/sesion_codigo_e_ia_claro.svg">
+  <img alt="El código reúne estado, Git y lectura obligatoria. La cobertura automática exige lector compatible e identidad de sesión; sin ellos, la IA declara la lectura manual. Las mediciones dependen del adaptador, de la identidad y del acceso; no hay aviso automático universal de longitud. La IA lee, contrasta y ejecuta dentro del permiso vigente; propone lo que requiera decisión. Al cerrar, el código cruza pendientes, archiva el estado y verifica el cierre; la IA registra resultados y pendientes y guarda con el permiso vigente. Tras un cierre completo, la persona abre otra conversación según su cliente y retoma desde los archivos. Los comandos se muestran sin prefijo." src="../Recursos/Imagenes/sesion_codigo_e_ia_claro.svg">
 </picture>
 </p>
 
@@ -92,7 +156,8 @@ Dos propiedades de seguridad del cierre:
 
 ### 5.3. Economía de contexto y medición
 
-- **Aviso de longitud en Claude Code.** Un gancho opcional en cada mensaje mide cuántos tokens de contexto leyó la última respuesta. El diseño es que, por debajo de 150.000 tokens (configurable), no añada nada al chat; al cruzarlo, avisa que conviene cerrar con `/kit-cierre` y limpiar con `/clear`. Que por debajo del umbral no inyecte nada en uso real se dedujo del registro y de las pruebas; no se distinguió de que el gancho no corriera. No es un aviso universal: en Codex la conducción de longitud sigue siendo manual.
+- **Aviso de longitud en Claude Code.** Un gancho opcional en cada mensaje mide cuántos tokens de contexto leyó la última respuesta. El diseño es que, por debajo de 150.000 tokens (configurable), no añada nada al chat; al cruzarlo, avisa que conviene cerrar con `/kit-cierre` y limpiar con `/clear`. Que por debajo del umbral no inyecte nada en uso real se dedujo del registro y de las pruebas; no se distinguió de que el gancho no corriera. El aviso no es universal; cada cliente conserva su alcance y condiciones.
+- **Avisos en Codex.** Los ganchos opcionales `aviso_modelo.py` y `aviso_consumo.py` aportan información del modelo y del consumo entre mensajes, cuando el cliente los admite y su configuración está aprobada. La consulta de consumo usa la conversación identificada y distingue sus contadores de la cuota compartida de la cuenta. Configurar un gancho o ejecutarlo directamente no prueba que el cliente lo dispare. Los avisos no interrumpen una llamada del modelo en curso; el margen para cerrar debe revisarse antes de iniciarla.
 - **Medición por proyecto.** `tiempo_por_proyecto.py` calcula las horas de trabajo activo (una pausa mayor de 15 minutos no cuenta) y `consumo_por_proyecto.py` los tokens por proyecto, sesión y comando. Ambos leen los registros de Claude Code, reconocen los registros de mudanza para no contar dos veces una conversación copiada y unen bajo la ubicación actual la historia de un proyecto que cambió de carpeta.
 - **Delegar en agentes no abarata por sí solo.** En una medición (una sola, con documentos distintos), repartir la lectura de tres documentos en tres agentes en paralelo costó 3,2 veces más entrada que leerlos en línea, porque cada agente arranca con su propio contexto y cada informe que vuelve hace releer la conversación principal. El kit no usa agentes para lecturas paralelizables; el adaptador de Claude Code resume qué hereda y cuánto cuesta cada mecanismo de delegación (`MODELOS.md`).
 - **No se recorta la lectura inicial.** Se probó y recortarla perdía contexto con un ahorro marginal. Lo que el kit ataca es el alargamiento de las sesiones.
@@ -110,9 +175,9 @@ Mover un proyecto, o una carpeta con muchos, cambia rutas absolutas y enlaces re
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../04_Recursos_Reutilizables/Imagenes/mudanza_verificada_oscuro.svg">
-  <source media="(prefers-color-scheme: light)" srcset="../04_Recursos_Reutilizables/Imagenes/mudanza_verificada_claro.svg">
-  <img alt="Mudanza verificada en cinco pasos: comprobar (manifiesto del origen y previsión de restos), copiar sin seguir enlaces simbólicos, verificar byte por byte con código independiente, reescribir rutas absolutas y enlaces relativos con respaldo, y barrer los restos de la ruta antigua. Si no queda ninguno, la mudanza queda completa y se puede borrar el original; si queda alguno, queda incompleta y se bloquea el borrado" src="../04_Recursos_Reutilizables/Imagenes/mudanza_verificada_claro.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="../Recursos/Imagenes/mudanza_verificada_oscuro.svg">
+  <source media="(prefers-color-scheme: light)" srcset="../Recursos/Imagenes/mudanza_verificada_claro.svg">
+  <img alt="Mudanza verificada en cinco pasos: comprobar (manifiesto del origen y previsión de restos), copiar sin seguir enlaces simbólicos, verificar byte por byte con código independiente, reescribir rutas absolutas y enlaces relativos con respaldo, y barrer los restos de la ruta antigua. Si no queda ninguno, la mudanza queda completa y se puede borrar el original; si queda alguno, queda incompleta y se bloquea el borrado" src="../Recursos/Imagenes/mudanza_verificada_claro.svg">
 </picture>
 </p>
 
@@ -140,13 +205,21 @@ Desde la 3.21.0 el núcleo trae una regla para los proyectos con código: declar
 
 El mantenimiento del propio kit usa un mapa aparte (`alcance_del_flujo.py`) para seleccionar verificaciones locales según los cambios y el riesgo. Las pruebas remotas de GitHub están desactivadas; subir e integrar archivos no requiere ejecutarlas. La herramienta común ya se observó en un proyecto real con código, pero pasar a ella desde el mapa propio sigue pendiente de completar su validación.
 
+### 5.9. Actualización de la estructura del kit
+
+El actualizador prepara un puente fuera de las carpetas que una actualización puede reemplazar. Ese puente conserva el motor, sus auxiliares y los parámetros, y resuelve los pasos de actualización y reinstalación en la estructura que encuentre. La ventana anterior puede requerir reapertura; la presencia de un directorio antiguo vacío no demuestra que sus scripts sigan disponibles.
+
+Al reinstalar, la reparación explícita revisa referencias existentes de esta copia en ganchos y lanzadores. Exige destinos reales, respalda antes de escribir y comunica los conflictos; no activa ganchos ni amplía permisos. Las instalaciones con destino de prueba omiten por completo el entorno personal.
+
+El motor interno de migración pertenece al mantenimiento del kit: parte del inventario Git, persiste el plan y las huellas y usa una transacción externa para recuperar archivos e índice ante un fallo. Sus ensayos no autorizan mover un proyecto usuario. Preparación, migración del kit activo, integración de una versión MAYOR y publicación tienen decisiones separadas; la evidencia sobre copias no certifica una actualización en vivo.
+
 ## 6. Qué garantiza y qué no
 
 Este es el contrato real del kit. Conviene leerlo antes de depender de él.
 
 | Garantiza | No garantiza |
 |---|---|
-| Que lo exigido para retomar se abrió de verdad (en Claude Code), o que se informa lo que faltó | Que la IA **entienda** bien lo que leyó: eso se comprueba con preguntas de control, no con el código |
+| Que las lecturas exigidas se contrastan con un registro compatible de Claude Code o Codex y la sesión identificada; sin él, se declaran manualmente según 5.2 | Que la IA **entienda** bien lo que leyó: eso se comprueba con preguntas de control, no con el código |
 | Que cerrar no pierde un pendiente anotado ni duplica registros | Que el contenido del nuevo estado vigente sea acertado: lo redacta la IA y lo revisa la persona |
 | Que una mudanza no borra el original si queda una referencia a la ruta antigua | Que no queden referencias en binarios o en formatos que el barrido no lee; esas se avisan y se corrigen a mano |
 | Que un proyecto pausado no se edita en Claude Code mientras esté el candado | Lo mismo en otras aplicaciones, que no tienen ese mecanismo |
@@ -173,12 +246,29 @@ Una segunda IA que audite el repositorio no se acepta a ciegas: cada hallazgo se
 
 **Dominio.** El kit no es un marco solo para programadores. Gobierna de la misma manera todo proyecto cuya información deba sobrevivir y crecer con rigor: investigación y documentación con separación entre hecho verificado, declaración del responsable e inferencia; evaluación de productos y compras con alternativas comparadas sobre una base equivalente; sitios y procesos; instalación, mantenimiento y respuesta a incidentes, con diagnóstico previo, puntos recuperables y credenciales fuera del repositorio y del chat.
 
-**Límites actuales.** El [README](../README.md) lleva la lista vigente de lo probado y lo no probado; aquí quedan los que son de diseño:
+**Límites actuales.** Esta sección reúne el alcance observado y los límites; la portada enlaza aquí:
 
 - **Asimetría entre aplicaciones.** Los comandos se instalan en las tres aplicaciones. La medición de horas lee registros de Claude Code. La cobertura admite Claude Code y el adaptador Codex incorporado en 3.27.2, observado en VS Code; OpenCode conserva declaración manual. Codex tiene lector de consumo por hilo identificado, avisos de cuota compartida y ganchos opcionales de modelo y contexto entre mensajes. Configurarlos y ejecutarlos directamente no acredita que un cliente los dispare; requieren aprobación y observación en ese cliente. La traducción de modelos de Codex sigue siendo provisional.
 - **Uso real frente a pruebas.** Recibir, adoptar, revisar, retomar, redactar y cerrar tienen rodaje real, casi todo en Claude Code. Otros flujos se validaron en sesiones autónomas sobre copias y esperan su primer recorrido en un encargo real.
-- **Adopción gradual.** Una versión nueva del kit nunca se impone a un proyecto en marcha: la adopta la persona cuando decide, con `/kit-adoptar`. Los proyectos pueden seguir en versiones anteriores.
-- **Plataforma.** El instalador y el núcleo recuperable son de Windows. Las herramientas en Python no dependen del sistema.
+- **Adopción gradual.** Una versión nueva del kit nunca se impone a un proyecto en marcha: la adopta la persona cuando decide, con `kit-adoptar`. Los proyectos pueden seguir en versiones anteriores.
+- **Plataforma.** El instalador y el núcleo recuperable son de Windows. Las herramientas Python declaran sus dependencias y límites en la guía de cada recurso.
+
+| Capacidad | Claude Code | Codex | OpenCode |
+|---|---|---|---|
+| Comandos del kit | Perfil instalado y usos reales | Perfil propio; usos y ensayos acotados por cliente | Perfil propio y usos informados con @ |
+| Lectura obligatoria | Siempre exigida | Siempre exigida | Siempre exigida |
+| Contraste automático del registro de lecturas | Lector compatible con identidad y cobertura | Adaptador desde 3.27.2; observado en VS Code, terminal/escritorio pendientes | Declaración manual |
+| Consumo y longitud | Lectores y aviso opcional descritos en su adaptador | Consumo por hilo identificado y cuota compartida; ganchos entre mensajes, observación específica del umbral pendiente | Sin medición acreditada por el kit |
+| Pausa | Acta y candado de escritura opcional | Acta y alcance documental | Acta y alcance documental |
+
+La matriz describe capacidades y evidencia acotadas. La instalación de un perfil no certifica la conducta de todos sus comandos; una prueba sobre copia tampoco sustituye el uso real ni la aceptación de otra persona.
+
+- **Uso real.** Recibir, adoptar, revisar, retomar, redactar, informar, reorganizar, iniciar y cerrar se observaron en proyectos reales, principalmente con Claude Code. `kit-redactar` se usó en este README y en el manual; el instalador, en dos equipos. En OpenCode se observó la adopción y se informó uso satisfactorio de comandos con `@`; queda por observar el flujo continuo corregido de apertura y cierre. En Codex se realizó una prueba guiada de instalación, entrada y cierre, y una adopción real en VS Code: esta última dejó incompleto el contraste de un criterio heredado. El comando se reforzó después; falta observar ese contraste corregido y una recepción completa.
+- **Pruebas sobre copias.** En Claude Code se ensayaron retoma, cierre, adopción, inicio, pausa y reactivación sin intervención humana. Se comprobaron las lecturas por código y la comprensión mediante preguntas de control. En Codex en terminal se ensayaron permisos acotados, continuidad hasta guardar y cerrar el trabajo, respeto de la pausa y selección de pruebas sin repetirlas después de cambios de texto. Esos ensayos no acreditan el mismo comportamiento en VS Code, escritorio u otros modelos.
+- **Lectura obligatoria y su comprobación.** Todas las aplicaciones deben leer los documentos exigidos. El programa que contrasta esas lecturas con el registro de la conversación admite Claude Code y, desde 3.27.2, Codex con identidad y lecturas verificables. En Codex se observó en VS Code; la validación real de terminal y escritorio sigue pendiente. OpenCode conserva la declaración manual, al igual que una sesión sin registro compatible. El [adaptador de Codex](../Recursos/Adaptadores/Codex/README.md#cobertura-de-lecturas) explica las formas admitidas y sus límites. Leer Markdown y comprobar automáticamente el registro son capacidades distintas. La comprobación por código tampoco demuestra comprensión.
+- **Consumo y avisos.** Codex consulta los contadores de la conversación identificada y la cuota compartida de la cuenta; esta cuota no mide el gasto de una tarea. Admite retoma sin consultar actualizaciones cuando se prohíbe la red y conserva contadores válidos si falla el guardado de avisos. Su gancho de consumo se observó en un cliente, sin identificarlo; faltan la comparación controlada y la observación específica del umbral de longitud. La traducción de niveles a modelos sigue siendo provisional.
+- **En preparación, sin publicar.** El actualizador tiene un puente para futuros cambios de estructura y reparación de referencias con respaldo. El cambio de estructura también se ensayó en copias temporales completas, con pruebas locales de Python y PowerShell 5.1/7. La estructura se aplicó con autorización, conserva sus respaldos y sigue sin publicar; la última versión distribuida es 3.27.2.
+- **Qué falta observar.** Pausa y reactivación en proyectos reales, traspaso mediante copia entre carpetas o hacia otra aplicación y los recorridos de otros clientes aún no comprobados. La herramienta de pruebas por alcance se usó en un proyecto real con código; falta completar allí su validación. El flujo de base y bandeja necesita observación al iniciar o adoptar un proyecto real. Revisar documentos, enlaces o sintaxis no sustituye esas pruebas ni una lectura de corrido por otra persona.
 
 **Respaldo de pruebas.** Las pruebas se ejecutan localmente según el riesgo del cambio y la evidencia válida de las tandas anteriores; las que afectan comportamiento de PowerShell se comprueban en Windows PowerShell 5.1 y PowerShell 7. El flujo remoto de GitHub Actions permanece desactivado. Publicar o etiquetar no exige repetir pruebas ya válidas ni activa comprobaciones remotas.
 

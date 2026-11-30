@@ -15,6 +15,7 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-11-30 en adelante](Historia_memoria/2026-11-30_y_siguientes.md)
 
+- 2026-11-30 · Estructura y edición 2D aplicadas, publicación MAYOR pendiente
 - 2026-11-30 · Propuesta 2D preparada y respaldo de ignorados por decidir
 - 2026-11-30 · Ensayo 2C completado, decisión de migración activa pendiente
 - 2026-11-30 · MK-327: prepara motor y puente, sin migrar el kit activo
