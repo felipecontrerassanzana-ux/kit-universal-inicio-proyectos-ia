@@ -61,7 +61,7 @@ Con `--aplicar`, en este orden; si una fase falla, lo que ya estaba queda como e
 
 **Lo que no se copia ni se compara:** los permisos de acceso (ACL), los flujos de datos alternativos, la fecha de creación y los propietarios. **Lo que reescribe en el equipo, con respaldo en `equipo/claude/` del registro:** la ruta del kit de `~/.claude/CLAUDE.md` y las claves de proyecto de `~/.claude.json` (los permisos y la confianza por carpeta siguen a la carpeta movida). Claude Code reescribe `.claude.json` mientras corre, así que solo cambia esas claves, de forma atómica, no pisa una clave de destino que ya exista y, si el archivo cambió mientras tanto, no lo escribe y avisa (conviene repetir con Claude Code cerrado). **Lo que solo se informa, sin tocarlo:** lo que de esos dos archivos quedara sin reescribir, los accesos directos del escritorio y las ventanas recientes de VS Code. Los archivos sueltos de la carpeta contenedora se copian y verifican, pero no se les reescriben rutas.
 
-Desde el instalador del kit esto mismo se hace sin línea de comandos, en la pestaña «Mover carpeta» (ver su [guía](../Instalador_del_kit/Guía%20del%20instalador.md)).
+Desde el instalador del kit esto mismo se hace sin línea de comandos, en la pestaña «Mover carpeta» (ver su [guía](../Instalador/Gu%C3%ADa%20del%20instalador.md)).
 
 ## Restos de la ruta antigua (`restos_de_ruta.py`)
 
@@ -115,11 +115,11 @@ python mover_archivos.py comprobar RAIZ [--estricto] [--sueltas]      # enlaces 
 
 Conserva la codificación UTF-8, el BOM y los saltos de línea de cada archivo; no lee los binarios, los que no son UTF-8 ni los de más de 5 MB, y dice cuántos dejó fuera. No reconoce los enlaces de referencia de Markdown (`[id]: ruta`), ni corrige citas a una carpeta por su nombre suelto.
 
-**Cerrar un reorden.** Después de `aplicar` y de los commits, se ponen al día los `INDICE.md` de las carpetas tocadas y se sellan con [`indices.py`](../Indices_de_carpeta/README.md); `comprobar` da el total de enlaces rotos del proyecto, que debe ser el mismo de antes o menor.
+**Cerrar un reorden.** Después de `aplicar` y de los commits, se ponen al día los `INDICE.md` de las carpetas tocadas y se sellan con [`indices.py`](../Indices/README.md); `comprobar` da el total de enlaces rotos del proyecto, que debe ser el mismo de antes o menor.
 
 ## Cómo se sabe que un proyecto se movió
 
-Sin que nadie lo diga: `/kit-retomar` ejecuta `sesion.py ubicacion` (ver [herramientas de sesión](../Herramientas_de_sesion/README.md)), que compara la carpeta actual con la que este equipo tenía registrada para ese proyecto, identificado por la huella de su primer commit de Git. Si la registrada ya no existe, el proyecto se movió: la IA lo dice con la carpeta anterior y la actual, simula esta herramienta y, con la autorización del usuario, la aplica. Si el usuario avisa («la cambié y está aquí») o el equipo no tenía registro, basta pasar las dos rutas a mano. Si el proyecto no tiene Git, no hay identidad y hay que decir la ruta anterior.
+Sin que nadie lo diga: `/kit-retomar` ejecuta `sesion.py ubicacion` (ver [herramientas de sesión](../Sesion/README.md)), que compara la carpeta actual con la que este equipo tenía registrada para ese proyecto, identificado por la huella de su primer commit de Git. Si la registrada ya no existe, el proyecto se movió: la IA lo dice con la carpeta anterior y la actual, simula esta herramienta y, con la autorización del usuario, la aplica. Si el usuario avisa («la cambié y está aquí») o el equipo no tenía registro, basta pasar las dos rutas a mano. Si el proyecto no tiene Git, no hay identidad y hay que decir la ruta anterior.
 
 ## Qué reescribe y qué no
 

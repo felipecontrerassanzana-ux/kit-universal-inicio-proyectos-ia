@@ -1,6 +1,6 @@
 # Niveles de modelo en Claude Code
 
-Este archivo traduce los tres niveles de modelo del kit a los modelos de Claude Code y explica cómo cambiar de uno a otro. Es el único lugar del kit con nombres de modelos: cuando cambien, se actualiza solo esta página. Qué nivel conviene a cada tarea, y por qué, está en el [componente 05](../../../01_Inicio_Universal/05_AGENTS_PLANTILLA.md), sección «Nivel de modelo según la tarea».
+Este archivo traduce los tres niveles de modelo del kit a los modelos de Claude Code y explica cómo cambiar de uno a otro. Es el único lugar del kit con nombres de modelos: cuando cambien, se actualiza solo esta página. Qué nivel conviene a cada tarea, y por qué, está en el [componente 05](../../../Inicio/05_AGENTS_PLANTILLA.md), sección «Nivel de modelo según la tarea».
 
 Consulta de la documentación oficial (tabla y cambio de modelo): [configuración de modelos](https://code.claude.com/docs/en/model-config) y [skills](https://code.claude.com/docs/en/skills), 2026-10-14. Los nombres corresponden a una cuenta de Anthropic; con otro proveedor los alias pueden apuntar a otros modelos.
 

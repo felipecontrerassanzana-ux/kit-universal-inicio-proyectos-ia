@@ -1,6 +1,6 @@
 # Modelos de ChatGPT Codex y los niveles del kit
 
-Traduce los tres niveles del kit ([NIVELES_DE_MODELO.md](../NIVELES_DE_MODELO.md)) a los modelos que ofrece Codex. Es provisional: sale de la documentación oficial y de un solo uso real (C-46), y los modelos cambian con frecuencia. Para Claude Code, la traducción está en [MODELOS.md](../Claude_Code/MODELOS.md).
+Traduce los tres niveles del kit ([NIVELES_DE_MODELO.md](../NIVELES_DE_MODELO.md)) a los modelos que ofrece Codex. Es provisional: sale de la documentación oficial y de un solo uso real (C-46), y los modelos cambian con frecuencia. Para Claude Code, la traducción está en [MODELOS.md](../Claude/MODELOS.md).
 
 Documentación consultada el 2026-11-06: [modelos de Codex](https://learn.chatgpt.com/docs/models). La página no trae fecha de publicación y avisa que lo que se ve en el selector varía según el plan, el cliente y el despliegue.
 

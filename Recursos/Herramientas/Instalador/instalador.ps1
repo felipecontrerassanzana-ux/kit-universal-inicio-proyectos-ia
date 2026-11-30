@@ -29,7 +29,7 @@ $kit = Obtener-RaizKit
 # La ventana tampoco debe mantener como directorio actual una carpeta que se moverá.
 Set-Location -LiteralPath $kit
 [Environment]::CurrentDirectory = $kit
-$nucleo = Join-Path $kit "04_Recursos_Reutilizables\Codigo\Nucleo_Recuperable_Windows"
+$nucleo = Join-Path $kit "Recursos\Herramientas\Windows"
 . (Join-Path $nucleo "modulos\recuperacion-interfaz.ps1")
 # El módulo del núcleo activa el modo estricto al cargarse; esta ventana no está escrita para él.
 Set-StrictMode -Off

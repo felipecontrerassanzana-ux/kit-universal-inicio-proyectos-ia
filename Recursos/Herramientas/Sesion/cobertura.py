@@ -436,7 +436,7 @@ def lecturas(eventos: list[dict], requeridos: list[Requisito]) -> Lecturas:
 
 
 def lecturas_codex(raiz: Path, comando: str, registro: Path, requeridos: list[Requisito]) -> Lecturas:
-    sys.path.insert(0, str(KIT / "04_Recursos_Reutilizables/Adaptadores/Codex"))
+    sys.path.insert(0, str(KIT / "Recursos/Adaptadores/Codex"))
     import sesion_codex
     import cobertura_codex
     identidad = os.environ.get("CODEX_THREAD_ID") or os.environ.get("CODEX_SESSION_ID")

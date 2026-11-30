@@ -4,7 +4,7 @@ Anexo del [módulo de migración](README.md) · v1.3.0 · referencia kit 3.27.2.
 
 ## Memoria del encargo y puntos de continuidad
 
-Identificar MP desde el diagnóstico. Coordinador nuevo incluye memoria propia en primera propuesta de escritura: archivo o sección explícita en plan/índice, enlazada desde entrada, con universo/selección, cobertura, autoridad, resultados, pendientes y próxima acción. Crear/completar en primera unidad autorizada; permiso limitado no habilita otro archivo. Proyecto existente reutiliza MP sin coordinador por defecto. Aplicar [núcleo 04](../../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md), sin fusionar memorias originales.
+Identificar MP desde el diagnóstico. Coordinador nuevo incluye memoria propia en primera propuesta de escritura: archivo o sección explícita en plan/índice, enlazada desde entrada, con universo/selección, cobertura, autoridad, resultados, pendientes y próxima acción. Crear/completar en primera unidad autorizada; permiso limitado no habilita otro archivo. Proyecto existente reutiliza MP sin coordinador por defecto. Aplicar [núcleo 04](../../Inicio/04_MEMORIA_PERSISTENTE_PLANTILLA.md), sin fusionar memorias originales.
 
 Puntos pertinentes: selección/diagnóstico, preparación, adaptación, recepción y cierre según alcance. Ante cambio material conciliar corte y referencias antes de transitar. Destino/modalidad confirmados requieren revisar también diagnósticos/planes que los mantienen pendientes: actualizar lo autorizado o identificar corte histórico y enlazar el actual. Separar adaptación documental preparada, acceso efectivo, recepción observada y aceptación humana.
 
@@ -264,7 +264,7 @@ No mezclar resultado histórico con vigencia: una recepción aceptada sigue sien
 
 En migración sucesiva, enlazar evento anterior y sucesor y actualizar la entrada vigente sin sobrescribir la evidencia previa. Un traspaso completo/parcial no obliga a desactivar al origen. Varios destinos pueden coexistir; identificar paquete/corte y alcance por receptor, sin imponer una única herramienta vigente para todo el proyecto. La fuente responsable por materia permanece única.
 
-El historial registra contexto recibido, no coordina escrituras concurrentes. Para colaboración multi-IA, acordar responsables, reservas/propiedad de trabajo cuando corresponda, cambios, integración y resolución de conflictos mediante el método de coordinación aplicable y el [control de decisiones](../../02_Metodos_Transversales/CONTROL_COLABORACION_Y_DECISIONES.md). No activar multiagentes ni trasladar identidad/tickets/permisos de una instancia a otra por registrar recepción.
+El historial registra contexto recibido, no coordina escrituras concurrentes. Para colaboración multi-IA, acordar responsables, reservas/propiedad de trabajo cuando corresponda, cambios, integración y resolución de conflictos mediante el método de coordinación aplicable y el [control de decisiones](../../Metodos/CONTROL_COLABORACION_Y_DECISIONES.md). No activar multiagentes ni trasladar identidad/tickets/permisos de una instancia a otra por registrar recepción.
 
 ### Reutilizar paquetes anteriores
 
@@ -280,7 +280,7 @@ Cierre del evento: objeto/criterios acordados, corte recuperable, evidencia/auto
 
 ## Base de conocimiento por aplicación
 
-Consultar [perfiles y fuentes oficiales](../../04_Recursos_Reutilizables/Adaptadores/PERFILES_DE_APLICACION.md), con consulta del 2026-10-08 y el perfil de Claude Code revalidado el 2026-10-12. «Trabajo con archivos y comandos» describe la capacidad buscada, no el producto Cowork. Núcleo neutral; perfiles por aplicación/modalidad/versión/entorno, independientes del proveedor/modelo. Claude Cowork, Claude Code, Codex, Copilot VS Code, Cursor y OpenCode tienen análisis documental individual; Microsoft Copilot queda condicionado a identificación de producto/capacidades. No se afirma equivalencia instalada.
+Consultar [perfiles y fuentes oficiales](../../Recursos/Adaptadores/PERFILES_DE_APLICACION.md), con consulta del 2026-10-08 y el perfil de Claude Code revalidado el 2026-10-12. «Trabajo con archivos y comandos» describe la capacidad buscada, no el producto Cowork. Núcleo neutral; perfiles por aplicación/modalidad/versión/entorno, independientes del proveedor/modelo. Claude Cowork, Claude Code, Codex, Copilot VS Code, Cursor y OpenCode tienen análisis documental individual; Microsoft Copilot queda condicionado a identificación de producto/capacidades. No se afirma equivalencia instalada.
 
 Aplicar protocolo MIG-T01…12 únicamente con criterios y permisos acordados. Instrucciones cargadas, controles técnicos, operación local/remota, persistencia y comprensión requieren evidencia separada. Perfil documentado no es adaptador probado; la incorporación al kit no migra proyectos ni activa conectores/tareas recurrentes.
 

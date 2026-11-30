@@ -1,7 +1,7 @@
 ﻿<#
 .SINOPSIS
   Paso 06. Recrea la carpeta de accesos de los proyectos en el escritorio: un acceso de VS Code por proyecto,
-  con Adaptadores/Claude_Code/accesos_directos.ps1, y los dos archivos de ayuda, «Actualizar accesos.cmd» y
+  con Adaptadores/Claude/accesos_directos.ps1, y los dos archivos de ayuda, «Actualizar accesos.cmd» y
   «Horas por proyecto.cmd», si todavía no están. Escribe en el escritorio: no lo hace sin -Confirmado ni -Simular.
 
 .NOTAS
@@ -38,7 +38,7 @@ if (-not $editor) {
 }
 if (-not $Confirmado -and -not $Simular) { Write-Host "FALTA CONFIRMACIÓN: los accesos se escriben en el escritorio y no se crean sin que la persona lo acepte."; exit 1 }
 
-$script = Join-Path $KitRaiz "04_Recursos_Reutilizables\Adaptadores\Claude_Code\accesos_directos.ps1"
+$script = Join-Path $KitRaiz "Recursos\Adaptadores\Claude\accesos_directos.ps1"
 if (-not (Test-Path -LiteralPath $script -PathType Leaf)) { Write-Host "ERROR: falta $script."; exit 1 }
 $parametros = @{ Raices = $listaRaices; Destino = $Destino; Editor = $editor }
 if ($listaExcluir.Count -gt 0) { $parametros.Excluir = $listaExcluir }
@@ -63,7 +63,7 @@ $ayudas = [ordered]@{
         "chcp 65001 >nul",
         "rem Horas de trabajo con Claude Code por proyecto, ultimos 30 dias. Otras opciones: --dias, --desde, --hasta, --por semana.",
         "rem Creado por el instalador del kit.",
-        "python `"$(Join-Path $KitRaiz '04_Recursos_Reutilizables\Adaptadores\Claude_Code\tiempo_por_proyecto.py')`" --excluir scratchpad --dias 30 %*",
+        "python `"$(Join-Path $KitRaiz 'Recursos\Adaptadores\Claude\tiempo_por_proyecto.py')`" --excluir scratchpad --dias 30 %*",
         "pause")
 }
 foreach ($nombre in $ayudas.Keys) {

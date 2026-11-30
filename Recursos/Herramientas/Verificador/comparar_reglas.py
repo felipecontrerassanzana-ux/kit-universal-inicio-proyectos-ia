@@ -1,7 +1,7 @@
 """Lo mecánico de una adopción: qué reglas del proyecto ya están al día con el kit y qué cambió en el kit desde la versión que declara.
 
 Compara, línea por línea y por parecido de palabras, el `AGENTS.md` del proyecto con el bloque de la plantilla breve
-vigente del kit (`04_Recursos_Reutilizables/Plantillas/11_AGENTS_BREVE.md`), y extrae del CHANGELOG del kit solo
+vigente del kit (`Recursos/Plantillas/11_AGENTS_BREVE.md`), y extrae del CHANGELOG del kit solo
 las entradas entre la versión que declara la memoria del proyecto y la vigente. Así `/kit-adoptar` lee lo que
 cambió, y no los componentes 04 y 05 ni el CHANGELOG enteros.
 
@@ -26,7 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import reconocer_proyecto as rp  # noqa: E402
 
-PLANTILLA = Path("04_Recursos_Reutilizables") / "Plantillas" / "11_AGENTS_BREVE.md"
+PLANTILLA = Path("Recursos") / "Plantillas" / "11_AGENTS_BREVE.md"
 VERSION_EN_ENCABEZADO = re.compile(r"^## .*?(?:\[|\bv)(\d+\.\d+\.\d+)\b")
 IGUAL, PARECIDA = 0.8, 0.45
 MINIMO_PALABRAS = 6

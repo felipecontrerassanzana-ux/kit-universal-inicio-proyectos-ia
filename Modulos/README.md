@@ -6,17 +6,17 @@ Los cinco módulos siguientes atienden el tema del proyecto, desde un informe o 
 
 | Necesidad | Módulo | No implica |
 |---|---|---|
-| Informe, expediente o documentación | [Documental](Proyectos_Documentales/README.md) | Crear un sitio |
-| Evaluación de productos físicos, equipamiento, servicios, proveedores o soluciones tecnológicas | [Productos y soluciones](Evaluacion_de_Productos_y_Soluciones/README.md) | Comprar, contratar o configurar |
-| Estructura y navegación web | [Web](Sitios_y_Portales_Web/README.md) | Publicar o elegir plataforma |
-| Actividades, responsables y excepciones | [Procesos](Procesos_y_Flujos/README.md) | Automatizar |
-| Montar, configurar, actualizar o retirar componentes con recuperación | [Instalación y mantenimiento recuperable](Instalacion_y_Mantenimiento_Recuperable/README.md) | Ejecutar instalaciones, reparar o intervenir producción |
+| Informe, expediente o documentación | [Documental](Documentales/README.md) | Crear un sitio |
+| Evaluación de productos físicos, equipamiento, servicios, proveedores o soluciones tecnológicas | [Productos y soluciones](Productos/README.md) | Comprar, contratar o configurar |
+| Estructura y navegación web | [Web](Web/README.md) | Publicar o elegir plataforma |
+| Actividades, responsables y excepciones | [Procesos](Procesos/README.md) | Automatizar |
+| Montar, configurar, actualizar o retirar componentes con recuperación | [Instalación y mantenimiento recuperable](Recuperable/README.md) | Ejecutar instalaciones, reparar o intervenir producción |
 
-El módulo de **[Migración y continuidad entre proveedores de IA](Migracion_y_Continuidad_entre_Proveedores_IA/README.md)** atiende una operación sobre el proyecto: recepción de contexto, copia o coordinación cuando correspondan. No autoriza subir archivos, instalar herramientas ni retomar proyectos pausados. Si cambias de aplicación sobre la misma carpeta de un proyecto que ya sigue el kit, basta con una retoma; no se activa una migración por rutina.
+El módulo de **[Migración y continuidad entre proveedores de IA](Migracion/README.md)** atiende una operación sobre el proyecto: recepción de contexto, copia o coordinación cuando correspondan. No autoriza subir archivos, instalar herramientas ni retomar proyectos pausados. Si cambias de aplicación sobre la misma carpeta de un proyecto que ya sigue el kit, basta con una retoma; no se activa una migración por rutina.
 
 El núcleo y métodos transversales pueden bastar sin seleccionar un módulo especializado. Consultar índices vigentes y justificar solo necesidades pertinentes; la selección no activa todos sus pasos.
 
-Comunicar la selección por nombre, versión propia declarada y finalidad, junto al nombre/versión comprobada del kit. Diferenciar consultado, seleccionado y aplicado según el [método común](../02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md); no inventar numeración ni repetir lista completa por respuesta.
+Comunicar la selección por nombre, versión propia declarada y finalidad, junto al nombre/versión comprobada del kit. Diferenciar consultado, seleccionado y aplicado según el [método común](../Metodos/CAPACIDADES_Y_METODO_GENERAL.md); no inventar numeración ni repetir lista completa por respuesta.
 
 Los módulos pueden combinarse. Registrar en la matriz del proyecto cuáles se eligieron, por qué, resultado esperado y autorización. No crear categorías vacías para disciplinas futuras.
 
@@ -24,11 +24,11 @@ Los módulos pueden combinarse. Registrar en la matriz del proyecto cuáles se e
 
 Formular funciones, nombres, estados, dinámica de trabajo y contenido local/publicable según el componente 03; usar ejemplos del método común de organización, sin adoptar un árbol por tipo de proyecto de forma automática.
 
-Cada README de módulo incluye «Organización documental del módulo»: resultados, árbol orientativo, condiciones de creación y registros compartidos. Integrar sus propuestas mediante el [mapa único de ubicación](../01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md), adaptándolo a las carpetas reales del proyecto. No ejecutar los árboles como instrucciones de creación automática ni multiplicar memorias, decisiones, fuentes o presupuestos por módulo: fuentes, memoria, decisiones, preguntas, roadmap y evidencias tienen una ubicación vigente por materia. Un trabajo pequeño puede usar secciones en archivos existentes, conservando la separación de estados y la trazabilidad. Esta regla vale para todos los módulos: la sección «Organización documental del módulo» de cada uno no la repite.
+Cada README de módulo incluye «Organización documental del módulo»: resultados, árbol orientativo, condiciones de creación y registros compartidos. Integrar sus propuestas mediante el [mapa único de ubicación](../Inicio/03_ESTRUCTURA_BASE_CARPETAS.md), adaptándolo a las carpetas reales del proyecto. No ejecutar los árboles como instrucciones de creación automática ni multiplicar memorias, decisiones, fuentes o presupuestos por módulo: fuentes, memoria, decisiones, preguntas, roadmap y evidencias tienen una ubicación vigente por materia. Un trabajo pequeño puede usar secciones en archivos existentes, conservando la separación de estados y la trazabilidad. Esta regla vale para todos los módulos: la sección «Organización documental del módulo» de cada uno no la repite.
 
 ## Acuerdo de trabajo por módulo
 
-Todos los módulos aplican [continuidad de lectura](../02_Metodos_Transversales/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md) al producir documentos y al integrar cambios en el esquema propio. Es una regla transversal, no un entregable nuevo, una exigencia de publicar en un repositorio remoto ni una activación automática del módulo documental.
+Todos los módulos aplican [continuidad de lectura](../Metodos/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md) al producir documentos y al integrar cambios en el esquema propio. Es una regla transversal, no un entregable nuevo, una exigencia de publicar en un repositorio remoto ni una activación automática del módulo documental.
 
 Seleccionar un módulo orienta el método; no activa todos sus pasos, fichas, carpetas, entregables o pruebas. Aplicar solo lo pertinente a la pregunta y al alcance autorizado. Distinguir recomendación metodológica, resultado acordado y criterio obligatorio de aceptación. Una exclusión pertinente se explica brevemente; no exigir rellenar campos ajenos al objeto.
 
@@ -38,7 +38,7 @@ Los resultados sugeridos en cada módulo son candidatos hasta que se acuerdan. P
 
 ## Memoria compartida y continuidad comprobable
 
-Todos los módulos heredan el [protocolo obligatorio del núcleo 04](../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md), y ninguno lo repite. Primera propuesta de escritura identifica la memoria persistente (MP) existente o incluye archivo/sección responsable y enlace de entrada; con permiso comprobar mínimo y guardado. Entregables del módulo no sustituyen la memoria del proyecto. No crear otra por módulo, fase o proveedor.
+Todos los módulos heredan el [protocolo obligatorio del núcleo 04](../Inicio/04_MEMORIA_PERSISTENTE_PLANTILLA.md), y ninguno lo repite. Primera propuesta de escritura identifica la memoria persistente (MP) existente o incluye archivo/sección responsable y enlace de entrada; con permiso comprobar mínimo y guardado. Entregables del módulo no sustituyen la memoria del proyecto. No crear otra por módulo, fase o proveedor.
 
 Antes de transitar/cerrar una unidad material, conciliar corte y recorrido afectado, incluidos documentos no editados que repitan estados/pendientes. Sin permiso para corrección necesaria, declararla y delimitar resultado; ausencia de persistencia no se oculta con enlaces correctos ni impide trabajo independiente autorizado.
 
@@ -61,7 +61,7 @@ Ejemplos sintéticos: un informe revisado textualmente puede cerrar un encargo t
 
 ## Continuidad entre unidades y fases
 
-Todos los módulos aplican la [conducción común](../02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md) durante definición, diagnóstico, propuesta, preparación/ejecución autorizada, comprobación, entrega, pausa, cierre y retoma según lo pertinente. No son fases obligatorias de todos los proyectos ni autorizaciones implícitas.
+Todos los módulos aplican la [conducción común](../Metodos/CAPACIDADES_Y_METODO_GENERAL.md) durante definición, diagnóstico, propuesta, preparación/ejecución autorizada, comprobación, entrega, pausa, cierre y retoma según lo pertinente. No son fases obligatorias de todos los proyectos ni autorizaciones implícitas.
 
 Al entregar cada unidad, comunicar resultado/límites y recomendar siguiente acción con propósito, alcance y criterio. Cada módulo dice solo lo propio de sus transiciones. Continuar si ya está autorizada; si falta una decisión o dato necesario, plantearlo en esa misma entrega y esperar solo para lo dependiente. Persistir próximo paso no sustituye conducirlo en conversación. No dejar al usuario descubrir qué pregunta hacer para avanzar ni pedir permiso de nuevo por rutina. Esta regla no activa implementación, compras, transferencia o publicación por terminar documentación.
 
@@ -75,6 +75,6 @@ El cierre se evalúa por entregable y fase acordados, no por completar toda la b
 
 ## Selección desde el propósito
 
-Cómo se eligen métodos y módulos desde el propósito, los destinatarios y el primer resultado está en el paso 6 del [iniciador](../00_INICIADOR_PARA_ORQUESTADOR.md).
+Cómo se eligen métodos y módulos desde el propósito, los destinatarios y el primer resultado está en el paso 6 del [iniciador](../Inicio/INICIADOR.md).
 
 Distinguir proyecto nuevo, proyecto existente y coordinación de varios proyectos. Seleccionar un módulo no reinicia recepción ni cambia fuentes responsables. Iniciadores específicos son accesos opcionales al núcleo, no metodologías independientes ni requisito por cada módulo.

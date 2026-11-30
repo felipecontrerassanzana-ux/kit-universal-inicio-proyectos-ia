@@ -318,7 +318,7 @@ class Evaluacion(Base):
 
     def test_adoptar_exige_el_bloque_de_reglas_del_kit(self) -> None:
         nombres = [r.nombre for r in cb.requisitos(self.raiz, "adoptar")]
-        self.assertIn("kit: 01_Inicio_Universal/05_AGENTS_PLANTILLA.md", nombres)
+        self.assertIn("kit: Inicio/05_AGENTS_PLANTILLA.md", nombres)
         for r in cb.requisitos(self.raiz, "adoptar") + cb.requisitos(self.raiz, "iniciar"):
             if r.nombre.startswith("kit: "):
                 self.assertTrue(r.archivo.is_file(), r.nombre)

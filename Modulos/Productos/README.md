@@ -2,7 +2,7 @@
 
 ## Cuándo utilizarlo
 
-Seleccionar este módulo cuando el proyecto necesite evaluar productos físicos, equipamiento, servicios, proveedores o soluciones tecnológicas, comprobar su encaje y comparar alternativas completas para una decisión. Puede combinarse con el [módulo documental](../Proyectos_Documentales/README.md) para preparar un informe y con [procesos](../Procesos_y_Flujos/README.md) para modelar la operación.
+Seleccionar este módulo cuando el proyecto necesite evaluar productos físicos, equipamiento, servicios, proveedores o soluciones tecnológicas, comprobar su encaje y comparar alternativas completas para una decisión. Puede combinarse con el [módulo documental](../Documentales/README.md) para preparar un informe y con [procesos](../Procesos/README.md) para modelar la operación.
 
 No exige presupuestar ni comprar. No se activa por mencionar un producto de forma incidental. Elegir únicamente las fichas necesarias y reutilizar registros ya existentes.
 
@@ -13,13 +13,13 @@ Una evaluación trazable que permita distinguir qué resuelve cada alternativa, 
 ## Secuencia de trabajo
 
 1. **Definir necesidad y destinatario.** Registrar usos, contexto, capacidad útil, restricciones, presupuesto si existe, país de compra, mantenimiento, contingencias y decisión que debe habilitar la evaluación. Distinguir requisitos aprobados de preferencias y supuestos. Registrar quién usará la solución y quién decidirá; pueden necesitar explicaciones diferentes.
-2. **Investigar con propósito.** Aplicar [investigación](../../02_Metodos_Transversales/Investigacion/INVESTIGACION_CON_PROPOSITO.md) y [contraste de fuentes](../../02_Metodos_Transversales/Analisis_de_Fuentes/ANALISIS_DOCUMENTAL_Y_CONTRASTE.md). Priorizar fuentes primarias para funciones, compatibilidad y requisitos. Para precios, registrar vendedor, enlace, fecha, moneda, impuestos informados, medio de pago, origen, disponibilidad declarada y entrega. Una página indexada o una oferta internacional no equivale a stock local confirmado.
+2. **Investigar con propósito.** Aplicar [investigación](../../Metodos/Investigacion/INVESTIGACION_CON_PROPOSITO.md) y [contraste de fuentes](../../Metodos/Fuentes/ANALISIS_DOCUMENTAL_Y_CONTRASTE.md). Priorizar fuentes primarias para funciones, compatibilidad y requisitos. Para precios, registrar vendedor, enlace, fecha, moneda, impuestos informados, medio de pago, origen, disponibilidad declarada y entrega. Una página indexada o una oferta internacional no equivale a stock local confirmado.
 3. **Construir alternativas equivalentes.** Para productos físicos, equipamiento, servicios, proveedores o soluciones tecnológicas, separar la oferta base de los componentes y prestaciones adicionales necesarios. Comparar capacidad útil, alcance, entrega y mantenimiento equivalentes; explicar diferencias que no puedan igualarse. En soluciones técnicas, documentar versiones, revisiones o modelos compatibles. No atribuir prestaciones de un complemento a la oferta base ni trasladar la compatibilidad de una pieza al conjunto completo.
-4. **Explicar operación y contingencias.** Mostrar cómo se usará el producto o equipamiento, se prestará el servicio o trabajará el proveedor, según el objeto evaluado. Identificar responsables, entregas, dependencias y respuesta ante fallos. Aplicar [diagramas y modelos](../../02_Metodos_Transversales/DIAGRAMAS_Y_MODELOS.md) cuando ayuden; en soluciones tecnológicas, distinguir componentes, automatismos, destinos y recuperación pertinentes. Varias tareas pueden partir del mismo origen sin formar una cadena. Los gráficos ilustran la propuesta; no acreditan su puesta en marcha.
+4. **Explicar operación y contingencias.** Mostrar cómo se usará el producto o equipamiento, se prestará el servicio o trabajará el proveedor, según el objeto evaluado. Identificar responsables, entregas, dependencias y respuesta ante fallos. Aplicar [diagramas y modelos](../../Metodos/DIAGRAMAS_Y_MODELOS.md) cuando ayuden; en soluciones tecnológicas, distinguir componentes, automatismos, destinos y recuperación pertinentes. Varias tareas pueden partir del mismo origen sin formar una cadena. Los gráficos ilustran la propuesta; no acreditan su puesta en marcha.
 5. **Comparar costos cuando forme parte del encargo.** Presentar primero soluciones completas, después cantidades y desgloses y, finalmente, catálogo unitario con fuentes. Distinguir precio del producto base y total de la solución. Separar costos iniciales y recurrentes; identificar explícitamente qué está incluido, excluido o sin precio. Un dato faltante no vale cero. No sumar alternativas excluyentes ni multiplicar accesorios por el número de usuarios sin necesidad definida.
-6. **Recomendar con fundamento.** Aplicar [comparación de alternativas](../../02_Metodos_Transversales/Comparacion_de_Alternativas/COMPARACION_DE_ALTERNATIVAS.md). Explicar encaje, límites, incertidumbre y condiciones de la recomendación. Mayor potencia o más complementos no demuestran mejor solución. Evitar rankings universales sin evidencia comparativa suficiente. Las dudas técnicas internas no se convierten automáticamente en opciones para el destinatario.
+6. **Recomendar con fundamento.** Aplicar [comparación de alternativas](../../Metodos/Comparacion/COMPARACION_DE_ALTERNATIVAS.md). Explicar encaje, límites, incertidumbre y condiciones de la recomendación. Mayor potencia o más complementos no demuestran mejor solución. Evitar rankings universales sin evidencia comparativa suficiente. Las dudas técnicas internas no se convierten automáticamente en opciones para el destinatario.
 7. **Proponer implementación si está incluida y definir aceptación de la evaluación.** Separar tareas, horas efectivas estimadas, esperas, transferencias o procesos automáticos y plazo calendario. No presentar estimaciones como resultados medidos. Cuando se incluya planificación operativa, definir pruebas de uso, carga, fallos y recuperación pertinentes; proponerlas no autoriza ejecutarlas. Definir evidencia y criterios del entregable realmente acordado antes de utilizar información real. Costear implementación solo si forma parte del alcance autorizado.
-8. **Preparar la entrega.** Aplicar la [guía editorial y visual](../Proyectos_Documentales/LECTURA_Y_VALIDACION_DE_INFORMES.md). Conciliar configuraciones, diagramas, cifras y conclusiones con sus registros vigentes. Registrar entregables, versiones, fecha de investigación y límites pendientes, sin confundir cierre documental con autorización de compra o puesta en marcha.
+8. **Preparar la entrega.** Aplicar la [guía editorial y visual](../Documentales/LECTURA_Y_VALIDACION_DE_INFORMES.md). Conciliar configuraciones, diagramas, cifras y conclusiones con sus registros vigentes. Registrar entregables, versiones, fecha de investigación y límites pendientes, sin confundir cierre documental con autorización de compra o puesta en marcha.
 
 ## Salvaguardas de interpretación
 
@@ -47,11 +47,11 @@ Clasificar cada alternativa respecto de la base acordada, con fundamento:
 | Mayor capacidad u opcionales que no se necesitan | Separar ventaja candidata y costo/dependencia adicional | No considerarlos beneficio obligatorio ni multiplicarlos sin necesidad |
 | Alcance o condiciones comerciales diferentes | Normalizar si puede hacerse con datos legítimos; si no, declarar diferencia | Evitar conclusión directa de mejor precio o desempeño |
 
-Una corrección de configuración modifica comparación, presupuesto, operación y recomendación solo donde corresponda. Aplicar [impacto de cambios](../../02_Metodos_Transversales/Organizacion_y_Trazabilidad/ORGANIZACION_CONTENIDOS_Y_CONTINUIDAD.md); no adoptar el complemento ni contratarlo por incluirlo en el análisis.
+Una corrección de configuración modifica comparación, presupuesto, operación y recomendación solo donde corresponda. Aplicar [impacto de cambios](../../Metodos/Organizacion/ORGANIZACION_CONTENIDOS_Y_CONTINUIDAD.md); no adoptar el complemento ni contratarlo por incluirlo en el análisis.
 
 ## Incertidumbre que puede modificar la recomendación
 
-Reutilizar la [comparación de alternativas](../../02_Metodos_Transversales/Comparacion_de_Alternativas/COMPARACION_DE_ALTERNATIVAS.md). Identificar los pocos factores materiales que pueden cambiar elección o viabilidad: requisito de uso no confirmado, compatibilidad, dependencia de servicio, precio/costo parcial o condición de mantenimiento, según el encargo. Para cada uno registrar evidencia, efecto, comprobación útil, responsable y condición de decisión. No abrir investigaciones sobre todos los factores posibles.
+Reutilizar la [comparación de alternativas](../../Metodos/Comparacion/COMPARACION_DE_ALTERNATIVAS.md). Identificar los pocos factores materiales que pueden cambiar elección o viabilidad: requisito de uso no confirmado, compatibilidad, dependencia de servicio, precio/costo parcial o condición de mantenimiento, según el encargo. Para cada uno registrar evidencia, efecto, comprobación útil, responsable y condición de decisión. No abrir investigaciones sobre todos los factores posibles.
 
 Distinguir recomendación condicionada de decisión aprobada. Una declaración de compatibilidad con una pieza no acredita todo el conjunto. Si una condición esencial permanece desconocida, explicar qué puede recomendarse documentalmente y qué elección no puede cerrarse. No asignar una confianza porcentual sin método y datos; no resolver la incertidumbre omitiéndola del resumen.
 
@@ -59,16 +59,16 @@ Ejemplo sintético: A muestra un subtotal menor, pero no incluye un componente o
 
 ## Recursos seleccionables
 
-- [Ficha de producto y evidencia](../../04_Recursos_Reutilizables/Plantillas/07_FICHA_PRODUCTO_Y_EVIDENCIA.md).
-- [Configuración y operación](../../04_Recursos_Reutilizables/Plantillas/08_CONFIGURACION_Y_OPERACION.md).
-- [Presupuesto por solución](../../04_Recursos_Reutilizables/Plantillas/09_PRESUPUESTO_POR_SOLUCION.md).
-- [Implementación y aceptación](../../04_Recursos_Reutilizables/Plantillas/10_IMPLEMENTACION_Y_ACEPTACION.md).
+- [Ficha de producto y evidencia](../../Recursos/Plantillas/07_FICHA_PRODUCTO_Y_EVIDENCIA.md).
+- [Configuración y operación](../../Recursos/Plantillas/08_CONFIGURACION_Y_OPERACION.md).
+- [Presupuesto por solución](../../Recursos/Plantillas/09_PRESUPUESTO_POR_SOLUCION.md).
+- [Implementación y aceptación](../../Recursos/Plantillas/10_IMPLEMENTACION_Y_ACEPTACION.md).
 
 Estas fichas se completan en el proyecto autorizado, no en el kit. No incorporan marcas, precios ni decisiones de casos anteriores. Las fuentes y las configuraciones deben investigarse nuevamente según vigencia y contexto.
 
 ## Controles de coherencia durante la evaluación
 
-Aplicar el [control de cambios y continuidad](../../02_Metodos_Transversales/Organizacion_y_Trazabilidad/ORGANIZACION_CONTENIDOS_Y_CONTINUIDAD.md) al modificar requisitos o alternativas. Registrar qué decisión sustituye a cuál y revisar sus efectos antes de publicar una nueva entrega documental.
+Aplicar el [control de cambios y continuidad](../../Metodos/Organizacion/ORGANIZACION_CONTENIDOS_Y_CONTINUIDAD.md) al modificar requisitos o alternativas. Registrar qué decisión sustituye a cuál y revisar sus efectos antes de publicar una nueva entrega documental.
 
 Relacionar cada requisito relevante con evidencia, configuración que lo satisface, partida de presupuesto cuando corresponde y criterio de aceptación. Utilizar la sección de trazabilidad de la ficha de configuración o el registro existente; no crear un expediente paralelo. Cuando el alcance exige precio o prueba para verificar un requisito, su ausencia impide considerarlo resuelto; no imponer esos controles a requisitos que solo necesitan contraste documental. Marcar «no aplica» con fundamento cuando la relación no corresponda.
 
@@ -109,7 +109,7 @@ La planilla fuente y una exportación final tienen funciones distintas. No mante
 
 ## Representaciones para comprender alternativas
 
-El orquestador evalúa si componentes, conexiones, operación o recuperación necesitan diagramas y propone su propósito y factibilidad según [diagramas y modelos](../../02_Metodos_Transversales/DIAGRAMAS_Y_MODELOS.md). Una comparación simple puede resolverse mediante tabla. Si se acuerdan diagramas, cubrir las diferencias relevantes entre alternativas y comprobar correspondencia con configuración, operación y cantidades presupuestadas. No exigirlos a toda evaluación ni ampliar el alcance automáticamente.
+El orquestador evalúa si componentes, conexiones, operación o recuperación necesitan diagramas y propone su propósito y factibilidad según [diagramas y modelos](../../Metodos/DIAGRAMAS_Y_MODELOS.md). Una comparación simple puede resolverse mediante tabla. Si se acuerdan diagramas, cubrir las diferencias relevantes entre alternativas y comprobar correspondencia con configuración, operación y cantidades presupuestadas. No exigirlos a toda evaluación ni ampliar el alcance automáticamente.
 
 ## Alcance y aceptación adaptados
 

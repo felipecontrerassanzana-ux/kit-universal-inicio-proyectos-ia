@@ -62,7 +62,7 @@ La matriz provisional se presenta en pantalla durante la recepción. Su persiste
 | Protocolo de pausa y retoma | [ ] | [ ] |
 | Pendientes transferibles al cerrar fase | [ ] | [ ] |
 
-Comunicar el siguiente paso al entregar cada unidad según el [recorrido común](../02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md), no solo registrarlo aquí. Continuar dentro del permiso vigente o plantear la decisión mínima antes de trabajo dependiente; no convertir la matriz en formulario obligatorio ni exigir aceptación universal.
+Comunicar el siguiente paso al entregar cada unidad según el [recorrido común](../Metodos/CAPACIDADES_Y_METODO_GENERAL.md), no solo registrarlo aquí. Continuar dentro del permiso vigente o plantear la decisión mínima antes de trabajo dependiente; no convertir la matriz en formulario obligatorio ni exigir aceptación universal.
 
 ## Registro de fuentes y candidatos
 
@@ -98,16 +98,16 @@ Modalidad actual (conversación / investigación de solo lectura / documentació
 
 No activar escritura por una solicitud de opinión. No inferir aprobación por silencio ni por coincidencia entre IAs. Reutilizar el registro de autorizaciones existente.
 
-Al incorporar o cambiar módulos, aplicar el [acuerdo común](../03_Modulos_Especializados/README.md) y actualizar este registro o su equivalente vigente. No completar pasos ajenos al encargo ni duplicar criterios ya registrados; enlazarlos.
+Al incorporar o cambiar módulos, aplicar el [acuerdo común](../Modulos/README.md) y actualizar este registro o su equivalente vigente. No completar pasos ajenos al encargo ni duplicar criterios ya registrados; enlazarlos.
 
 ## Recepción de aportes
 
 Bandeja prevista / existente y ruta comunicada al usuario: [ ]. Creación autorizada / pendiente: [ ]. README y registro de recepción vigente: [ ]. Intención y autoridad declaradas de los aportes: [ ]. Cobertura de revisión y pendientes: [ ]. Reutilizar el inventario existente; aplicar la regla del componente 03.
 
-Para capacidades, enlazar o adaptar el [método común](../02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md). Mantener permiso humano separado; no duplicar la tabla si ya hay registro vigente. Declaración inicial proporcional y actualización por necesidades/cambios, sin pruebas ajenas al encargo.
+Para capacidades, enlazar o adaptar el [método común](../Metodos/CAPACIDADES_Y_METODO_GENERAL.md). Mantener permiso humano separado; no duplicar la tabla si ya hay registro vigente. Declaración inicial proporcional y actualización por necesidades/cambios, sin pruebas ajenas al encargo.
 
 ## Corte del resultado y condición de cierre
 
 Objeto/versión y resultado acordados: [ ]. Elaboración real: [ ]. Comprobaciones y evidencia/localizador: [ ]. Aceptación y autoridad humana, si existe: [ ]. Entrega y destinatario/ubicación, si ocurrió: [ ]. Criterios satisfechos/pendientes y efecto: [ ]. Pendientes transferidos con responsable/destino/condición: [ ]. No duplicar si ya lo conserva el registro de aceptación.
 
-Aplicar [cierre por resultado](../03_Modulos_Especializados/README.md): dimensiones independientes, sin atribuir aceptación a elaboración ni pruebas a aprobación. El criterio propuesto no es obligatorio hasta acordarlo; cambiar criterios materiales exige fundamento y decisión humana, sin ocultar fallos. Preparación de migración y recepción real se cierran por separado.
+Aplicar [cierre por resultado](../Modulos/README.md): dimensiones independientes, sin atribuir aceptación a elaboración ni pruebas a aprobación. El criterio propuesto no es obligatorio hasta acordarlo; cambiar criterios materiales exige fundamento y decisión humana, sin ocultar fallos. Preparación de migración y recepción real se cierran por separado.

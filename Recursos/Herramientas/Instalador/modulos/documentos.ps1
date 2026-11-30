@@ -6,17 +6,17 @@
 
 function Obtener-ListaGuias {
     param([Parameter(Mandatory = $true)][string]$KitRaiz, [Parameter(Mandatory = $true)][string]$CarpetaInstalador)
-    $adaptadores = Join-Path $KitRaiz "04_Recursos_Reutilizables\Adaptadores"
+    $adaptadores = Join-Path $KitRaiz "Recursos\Adaptadores"
     $candidatas = @(
         @{ titulo = "Guía del instalador"; ruta = (Join-Path $CarpetaInstalador "Guía del instalador.md") },
         @{ titulo = "Manual de uso"; ruta = (Join-Path $KitRaiz "MANUAL_USUARIO.md") },
         @{ titulo = "Qué es el kit"; ruta = (Join-Path $KitRaiz "README.md") },
         @{ titulo = "Arquitectura del kit"; ruta = (Join-Path $KitRaiz "Documentos\ARQUITECTURA_DEL_KIT.md") },
-        @{ titulo = "Comandos del kit"; ruta = (Join-Path $adaptadores "Comandos_del_kit\README.md") },
+        @{ titulo = "Comandos del kit"; ruta = (Join-Path $adaptadores "Comandos\README.md") },
         @{ titulo = "Niveles de modelo"; ruta = (Join-Path $adaptadores "NIVELES_DE_MODELO.md") },
-        @{ titulo = "Claude Code"; ruta = (Join-Path $adaptadores "Claude_Code\README.md") },
+        @{ titulo = "Claude Code"; ruta = (Join-Path $adaptadores "Claude\README.md") },
         @{ titulo = "Ahorro de contexto"; ruta = (Join-Path $adaptadores "AHORRO_DE_CONTEXTO.md") },
-        @{ titulo = "Modelos de Claude Code"; ruta = (Join-Path $adaptadores "Claude_Code\MODELOS.md") },
+        @{ titulo = "Modelos de Claude Code"; ruta = (Join-Path $adaptadores "Claude\MODELOS.md") },
         @{ titulo = "ChatGPT Codex"; ruta = (Join-Path $adaptadores "Codex\README.md") },
         @{ titulo = "Modelos de Codex"; ruta = (Join-Path $adaptadores "Codex\MODELOS.md") },
         @{ titulo = "Perfiles de aplicación"; ruta = (Join-Path $adaptadores "PERFILES_DE_APLICACION.md") },

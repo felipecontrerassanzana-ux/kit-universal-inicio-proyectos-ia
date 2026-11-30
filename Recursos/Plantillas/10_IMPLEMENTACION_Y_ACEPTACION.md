@@ -24,7 +24,7 @@ Referencia prevista / observada y fecha: [ ]. Versiones, intérprete/modalidad, 
 
 Ensayo acordado de recuperación/reversión: [ ]. Fallo/cambio y recursos delimitados: [ ]. Estado anterior y protección recuperable: [ ]. Criterio observable / detención segura: [ ]. Estado previo → fallo observado → diagnóstico → acción → verificación posterior y evidencia: [ ]. Resultado real/limitaciones/pendiente y responsable: [ ].
 
-Nivel demostrado: [preparado / simulado / recuperación comprobada en alcance / reversión comprobada en alcance]. Integridad de una copia no acredita restauración. Enlazar [mantenimiento recuperable](../../03_Modulos_Especializados/Instalacion_y_Mantenimiento_Recuperable/README.md); no completar por obligación ni ejecutar pruebas por seleccionar la ficha.
+Nivel demostrado: [preparado / simulado / recuperación comprobada en alcance / reversión comprobada en alcance]. Integridad de una copia no acredita restauración. Enlazar [mantenimiento recuperable](../../Modulos/Recuperable/README.md); no completar por obligación ni ejecutar pruebas por seleccionar la ficha.
 
 ## Entrega
 

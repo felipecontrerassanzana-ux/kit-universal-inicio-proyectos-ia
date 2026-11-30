@@ -4,7 +4,7 @@ Aplicar después de la etapa 0 de definición suficiente. Si solo se conoce una 
 
 ## Formular la organización según el proyecto
 
-Este es el recorrido común; el [método de organización](../02_Metodos_Transversales/Organizacion_y_Trazabilidad/ORGANIZACION_CONTENIDOS_Y_CONTINUIDAD.md) aporta ejemplos por naturaleza. Formularlo después de comprender propósito, destinatarios y primer resultado; no deducirlos de la carpeta. En proyectos existentes seguir su orden propio, preservar ubicaciones y revisar solo impactos pertinentes.
+Este es el recorrido común; el [método de organización](../Metodos/Organizacion/ORGANIZACION_CONTENIDOS_Y_CONTINUIDAD.md) aporta ejemplos por naturaleza. Formularlo después de comprender propósito, destinatarios y primer resultado; no deducirlos de la carpeta. En proyectos existentes seguir su orden propio, preservar ubicaciones y revisar solo impactos pertinentes.
 
 1. **Identificar resultados y material real.** Inventariar archivos, formatos, reglas, fuentes responsables y restricciones. Distinguir lo existente, necesario ahora y previsto; seleccionar métodos/módulos por necesidad, no por crear carpetas.
 2. **Asignar funciones y ubicaciones.** Entrada, continuidad, fuentes/aportes, desarrollo del resultado, comprobación, entrega e historia. Reutilizar archivo/sección para funciones pequeñas; separar cuando volumen, formatos, accesos o responsables lo justifiquen. MP, decisiones y fuentes mantienen responsables únicos.
@@ -109,7 +109,7 @@ proyecto/
 
 ## Crecimiento y continuidad
 
-El crecimiento se evalúa también por el recorrido de lectura: entradas, índices, función de cada documento y enlaces deben permitir entender el conjunto. Aplicar [continuidad de lectura](../02_Metodos_Transversales/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md) al integrar contenido; revisar no obliga a mover archivos ni crear carpetas.
+El crecimiento se evalúa también por el recorrido de lectura: entradas, índices, función de cada documento y enlaces deben permitir entender el conjunto. Aplicar [continuidad de lectura](../Metodos/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md) al integrar contenido; revisar no obliga a mover archivos ni crear carpetas.
 
 Proponer la estructura después de inventariar; crearla después de la recepción y dentro del alcance autorizado. No crear todas las carpetas del ejemplo por defecto.
 
@@ -175,7 +175,7 @@ Mantener el esquema vigente en una ubicación única acordada: README o plan org
 |---|---|---|---|---|---|---|
 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 
-Al concluir la revisión, comunicar mantener o ajustar con fundamento y la siguiente acción concreta. Si los ajustes están autorizados, ejecutarlos; si amplían alcance, presentar ubicaciones/efectos y pedir esa decisión. No detener el encargo por registrar únicamente un próximo paso en la tabla. Aplicar el [recorrido común](../02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md), conservando pausa/cierre.
+Al concluir la revisión, comunicar mantener o ajustar con fundamento y la siguiente acción concreta. Si los ajustes están autorizados, ejecutarlos; si amplían alcance, presentar ubicaciones/efectos y pedir esa decisión. No detener el encargo por registrar únicamente un próximo paso en la tabla. Aplicar el [recorrido común](../Metodos/CAPACIDADES_Y_METODO_GENERAL.md), conservando pausa/cierre.
 
 Si se mantiene la estructura, registrar por qué sigue siendo adecuada. Si cambia, conservar correspondencia de rutas anteriores y vigentes cuando ayude a recuperar referencias. No ocultar pendientes de organización ni mover archivos solo para variar el árbol.
 
@@ -183,7 +183,7 @@ Cuando la persona no tiene claro qué estructura quiere, el trabajo no se detien
 
 ## Representación de la organización propia
 
-Presentar el árbol adaptado al proyecto y explicar funciones y creación progresiva según el diagnóstico completo autorizado. Un árbol textual legible puede expresar la jerarquía; no hace falta generar otra imagen. El árbol genérico de esta guía no sustituye la propuesta particular. Si también se necesita explicar arquitectura u operación, el orquestador evalúa y propone representaciones específicas según [diagramas y modelos](../02_Metodos_Transversales/DIAGRAMAS_Y_MODELOS.md). No activar estructuras detalladas antes de contar con definición suficiente.
+Presentar el árbol adaptado al proyecto y explicar funciones y creación progresiva según el diagnóstico completo autorizado. Un árbol textual legible puede expresar la jerarquía; no hace falta generar otra imagen. El árbol genérico de esta guía no sustituye la propuesta particular. Si también se necesita explicar arquitectura u operación, el orquestador evalúa y propone representaciones específicas según [diagramas y modelos](../Metodos/DIAGRAMAS_Y_MODELOS.md). No activar estructuras detalladas antes de contar con definición suficiente.
 
 ## Bandeja inicial de aportes del usuario
 

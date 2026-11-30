@@ -39,7 +39,7 @@ from datetime import datetime
 from pathlib import Path
 
 RAIZ_DEL_KIT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(RAIZ_DEL_KIT / "04_Recursos_Reutilizables" / "Codigo" / "Verificador_de_proyecto"))
+sys.path.insert(0, str(RAIZ_DEL_KIT / "Recursos" / "Herramientas" / "Verificador"))
 
 import verificar_proyecto  # noqa: E402  (la misma definición de «nombre de credenciales» que usa el verificador)
 

@@ -27,5 +27,5 @@ Viene de un solo caso real: la limpieza de un sitio WordPress comprometido, en u
 
 ## Cerrar
 
-10. **Comunicar al responsable o a la gerencia.** Qué pasó, qué se hizo, qué queda pendiente y qué riesgo persiste, en lenguaje claro. Qué se comunica, a quién y cuándo lo decide el responsable humano; comunicar a terceros está reservado. Para redactarlo, el método de narrativa, «Informes según quién firma y quién lee», y la [plantilla de informe ejecutivo](../../04_Recursos_Reutilizables/Plantillas/12_INFORME_EJECUTIVO.md).
+10. **Comunicar al responsable o a la gerencia.** Qué pasó, qué se hizo, qué queda pendiente y qué riesgo persiste, en lenguaje claro. Qué se comunica, a quién y cuándo lo decide el responsable humano; comunicar a terceros está reservado. Para redactarlo, el método de narrativa, «Informes según quién firma y quién lee», y la [plantilla de informe ejecutivo](../../Recursos/Plantillas/12_INFORME_EJECUTIVO.md).
 11. **Verificar y registrar.** Comprobar desde afuera que el sitio quedó limpio y funcionando, registrar en la memoria y en decisiones lo hecho, y anotar qué endurecimiento queda como pendiente.

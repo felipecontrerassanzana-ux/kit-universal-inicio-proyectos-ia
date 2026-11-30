@@ -24,7 +24,7 @@ from tramos_registro import tramo_activo
 ENTRADA_DE_HISTORIA = re.compile(r"^## ")
 FECHA = re.compile(r"\d{4}-\d{2}-\d{2}")
 ENLACE_MD = re.compile(r"\]\(<?([^()<>]+?\.md)>?(?:#[^)]*)?\)")
-REGLA_DE_PAUSA = Path(__file__).resolve().parents[2] / "Adaptadores" / "Claude_Code" / "pausa.settings.json"
+REGLA_DE_PAUSA = Path(__file__).resolve().parents[2] / "Adaptadores" / "Claude" / "pausa.settings.json"
 
 
 IDENTIFICADOR = re.compile(r"\b[A-Z]{1,6}-\d{1,4}\b")

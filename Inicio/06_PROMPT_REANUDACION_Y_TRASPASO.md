@@ -1,6 +1,6 @@
 # Reanudación y traspaso entre IAs
 
-Cambiar de aplicación sobre la misma carpeta usa esta retoma y las fuentes comunes; no exige una recepción o copia por rutina. Se conservan permisos y pausa; el cambio no amplía delegaciones personales. El [bloque de reglas](05_AGENTS_PLANTILLA.md#bloque-de-reglas) y los [perfiles](../04_Recursos_Reutilizables/Adaptadores/PERFILES_DE_APLICACION.md#contexto-efectivo-de-ejecución) precisan la identificación de sesión y los límites de la cobertura.
+Cambiar de aplicación sobre la misma carpeta usa esta retoma y las fuentes comunes; no exige una recepción o copia por rutina. Se conservan permisos y pausa; el cambio no amplía delegaciones personales. El [bloque de reglas](05_AGENTS_PLANTILLA.md#bloque-de-reglas) y los [perfiles](../Recursos/Adaptadores/PERFILES_DE_APLICACION.md#contexto-efectivo-de-ejecución) precisan la identificación de sesión y los límites de la cobertura.
 
 ## Prompt de reanudación
 
@@ -66,8 +66,8 @@ El paquete por capas debe conducir desde el corte vigente al historial íntegro 
 
 ## Cambio de proveedor o aplicación
 
-Para compatibilidad, adaptación y recepción verificable, seleccionar cuando corresponda el [módulo de migración y continuidad entre proveedores](../03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md). Este componente sigue como entrada universal de retoma. El módulo no activa cargas a terceros, adaptadores o pruebas por defecto ni levanta pausas.
+Para compatibilidad, adaptación y recepción verificable, seleccionar cuando corresponda el [módulo de migración y continuidad entre proveedores](../Modulos/Migracion/README.md). Este componente sigue como entrada universal de retoma. El módulo no activa cargas a terceros, adaptadores o pruebas por defecto ni levanta pausas.
 
-Las reglas para preparar, recibir y transferir un traspaso están en ese módulo, no en este prompt. Para un traspaso ya definido puede usarse el [iniciador específico opcional](../03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/INICIADOR_TRASPASO.md). Distingue proyecto existente de coordinación de varios; remite al núcleo y no reinicia recepción ni autoriza cambios por seleccionar módulo.
+Las reglas para preparar, recibir y transferir un traspaso están en ese módulo, no en este prompt. Para un traspaso ya definido puede usarse el [iniciador específico opcional](../Modulos/Migracion/INICIADOR_TRASPASO.md). Distingue proyecto existente de coordinación de varios; remite al núcleo y no reinicia recepción ni autoriza cambios por seleccionar módulo.
 
 Criterios comunes de estado: [componente 04](04_MEMORIA_PERSISTENTE_PLANTILLA.md). Revisión y retoma tienen objetos distintos; no usar el verbo retomar para activar trabajo cuando solo se pidió revisión.

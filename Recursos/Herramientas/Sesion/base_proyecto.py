@@ -42,7 +42,7 @@ def construir(plan: dict, raiz: Path) -> tuple[dict[Path, str], list[Path]]:
     if not isinstance(plan, dict):
         raise ValueError("el plan debe ser un objeto JSON")
     raiz = raiz.absolute()
-    if (raiz / "00_INICIADOR_PARA_ORQUESTADOR.md").exists() or raiz.resolve() == KIT:
+    if (raiz / "Inicio/INICIADOR.md").exists() or raiz.resolve() == KIT:
         raise ValueError("la base se crea en un proyecto, nunca en el kit")
     fecha = date.fromisoformat(dato(plan, "fecha")).isoformat()
     nombre, responsable = dato(plan, "nombre"), dato(plan, "responsable")
@@ -61,7 +61,7 @@ def construir(plan: dict, raiz: Path) -> tuple[dict[Path, str], list[Path]]:
     if interna(raiz, memoria) in [interna(raiz, n) for n in reservados]:
         raise ValueError("la memoria coincide con otro destino de la base")
     fuentes = plan.get("fuentes", {})
-    reglas = (KIT / "04_Recursos_Reutilizables/Plantillas/11_AGENTS_BREVE.md").read_text(encoding="utf-8").split("```text\n", 1)[1].split("```", 1)[0]
+    reglas = (KIT / "Recursos/Plantillas/11_AGENTS_BREVE.md").read_text(encoding="utf-8").split("```text\n", 1)[1].split("```", 1)[0]
     cambios = {"[EN_EJECUCION / PAUSADO / TERMINADO / POR_CONFIRMAR]": estado,
                "[FECHA]": fecha, "[REFERENCIA]": dato(plan, "decision"),
                "[MEMORIA PERSISTENTE]": memoria, "[RESPONSABLE HUMANO DEL PROYECTO]": responsable,

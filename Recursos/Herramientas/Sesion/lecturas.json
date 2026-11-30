@@ -31,26 +31,26 @@
       {"memoria": true, "modo": "estado_vigente"}
     ],
     "kit": [
-      {"ruta": "01_Inicio_Universal/05_AGENTS_PLANTILLA.md", "modo": "seccion", "seccion": "Bloque de reglas"},
-      {"ruta": "01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md", "modo": "seccion", "seccion": "Estado vigente e historia"},
-      {"ruta": "01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md", "modo": "seccion", "seccion": "Mantener y comprobar antes de transitar"},
-      {"ruta": "01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md", "modo": "seccion", "seccion": "Control de aplicación y cierre con evidencia"},
-      {"ruta": "04_Recursos_Reutilizables/Plantillas/11_AGENTS_BREVE.md", "modo": "entero"}
+      {"ruta": "Inicio/05_AGENTS_PLANTILLA.md", "modo": "seccion", "seccion": "Bloque de reglas"},
+      {"ruta": "Inicio/04_MEMORIA_PERSISTENTE_PLANTILLA.md", "modo": "seccion", "seccion": "Estado vigente e historia"},
+      {"ruta": "Inicio/04_MEMORIA_PERSISTENTE_PLANTILLA.md", "modo": "seccion", "seccion": "Mantener y comprobar antes de transitar"},
+      {"ruta": "Inicio/04_MEMORIA_PERSISTENTE_PLANTILLA.md", "modo": "seccion", "seccion": "Control de aplicación y cierre con evidencia"},
+      {"ruta": "Recursos/Plantillas/11_AGENTS_BREVE.md", "modo": "entero"}
     ],
     "seccion_de_inicio": true
   },
   "iniciar": {
     "kit": [
-      {"ruta": "00_INICIADOR_PARA_ORQUESTADOR.md", "modo": "entero"},
-      {"ruta": "01_Inicio_Universal/02_MATRIZ_INICIAL_PROYECTO.md", "modo": "entero"},
-      {"ruta": "01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md", "modo": "entero"},
-      {"ruta": "01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md", "modo": "entero"},
-      {"ruta": "01_Inicio_Universal/05_AGENTS_PLANTILLA.md", "modo": "entero"},
-      {"ruta": "01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md", "modo": "entero"},
-      {"ruta": "01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md", "modo": "entero"},
-      {"ruta": "01_Inicio_Universal/07_CHECKLIST_ARRANQUE_Y_RECEPCION.md", "modo": "seccion", "seccion": "Etapa 0 — antes del diagnóstico completo"},
-      {"ruta": "01_Inicio_Universal/07_CHECKLIST_ARRANQUE_Y_RECEPCION.md", "modo": "seccion", "seccion": "Estructura"},
-      {"ruta": "01_Inicio_Universal/07_CHECKLIST_ARRANQUE_Y_RECEPCION.md", "modo": "seccion", "seccion": "Acuse del diagnóstico completo"}
+      {"ruta": "Inicio/INICIADOR.md", "modo": "entero"},
+      {"ruta": "Inicio/02_MATRIZ_INICIAL_PROYECTO.md", "modo": "entero"},
+      {"ruta": "Inicio/03_ESTRUCTURA_BASE_CARPETAS.md", "modo": "entero"},
+      {"ruta": "Inicio/04_MEMORIA_PERSISTENTE_PLANTILLA.md", "modo": "entero"},
+      {"ruta": "Inicio/05_AGENTS_PLANTILLA.md", "modo": "entero"},
+      {"ruta": "Inicio/06_PROMPT_REANUDACION_Y_TRASPASO.md", "modo": "entero"},
+      {"ruta": "Inicio/08_PAUSA_Y_REVISION_CONTINUIDAD.md", "modo": "entero"},
+      {"ruta": "Inicio/07_CHECKLIST_ARRANQUE_Y_RECEPCION.md", "modo": "seccion", "seccion": "Etapa 0 — antes del diagnóstico completo"},
+      {"ruta": "Inicio/07_CHECKLIST_ARRANQUE_Y_RECEPCION.md", "modo": "seccion", "seccion": "Estructura"},
+      {"ruta": "Inicio/07_CHECKLIST_ARRANQUE_Y_RECEPCION.md", "modo": "seccion", "seccion": "Acuse del diagnóstico completo"}
     ]
   }
 }

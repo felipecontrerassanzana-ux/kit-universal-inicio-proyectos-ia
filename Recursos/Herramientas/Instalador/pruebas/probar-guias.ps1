@@ -60,7 +60,7 @@ segunda línea
 | Columna | Otra |
 |---|---|
 | Con `a\|b` escapado | [Enlace](<ruta con espacios/README.md>) |
-| Comandos_del_kit | celda |
+| carpeta_de_prueba | celda |
 
 ---
 
@@ -107,7 +107,7 @@ try {
         Exigir (@($s | Where-Object { $_.cursiva -and $_.texto -eq "cursiva" }).Count -eq 1) "Falta la cursiva"
         $enlace = @(Dividir-EnLinea '[Enlace](<ruta con espacios/README.md>)')
         Exigir ($enlace.Count -eq 1 -and $enlace[0].enlace -eq "ruta con espacios/README.md" -and $enlace[0].texto -eq "Enlace") "El enlace con ángulos no se leyó bien"
-        Exigir ((Quitar-MarcasEnLinea "Comandos_del_kit y snake_case_x") -eq "Comandos_del_kit y snake_case_x") "Los guiones bajos de los nombres no deben tocarse"
+        Exigir ((Quitar-MarcasEnLinea "carpeta_de_prueba y snake_case_x") -eq "carpeta_de_prueba y snake_case_x") "Los guiones bajos de los nombres no deben tocarse"
         Exigir ((Quitar-MarcasEnLinea "Un [enlace web](https://example.com) y una ![imagen](x.png).") -eq "Un enlace web y una [imagen: imagen].") "Quitar marcas no dio el texto esperado"
         Exigir ((Quitar-MarcasEnLinea "2 * 3 * 4") -eq "2 * 3 * 4") "Los asteriscos sueltos no son cursiva"
     }
@@ -173,7 +173,7 @@ try {
     Probar-Caso "Enlaces: web, otro documento con espacios, sección del mismo documento y destino inexistente" {
         $manual = Join-Path $kit "MANUAL_USUARIO.md"
         Exigir ((Resolver-EnlaceGuia -Destino "https://example.com/x" -DocumentoActual $manual).tipo -eq "web") "Un enlace http es web"
-        $readme = Resolver-EnlaceGuia -Destino "04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/README.md#instalación" -DocumentoActual $manual
+        $readme = Resolver-EnlaceGuia -Destino "Recursos/Adaptadores/Comandos/README.md#instalación" -DocumentoActual $manual
         Exigir ($readme.tipo -eq "documento" -and $readme.ancla -eq "instalación" -and (Test-Path -LiteralPath $readme.ruta)) "Un enlace relativo a otro .md debe resolverse: $($readme.ruta)"
         $espacios = Join-Path $temporal "carpeta con espacios"
         New-Item -ItemType Directory -Path $espacios -Force | Out-Null

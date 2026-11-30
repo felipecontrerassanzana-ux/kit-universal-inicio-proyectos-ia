@@ -13,13 +13,13 @@ Este archivo es la ruta corta: lo que sirve a cualquier recepción de un proyect
 | Controles por marcar | [Checklist de traspaso](CHECKLIST_TRASPASO.md) |
 | Cómo pedirlo y qué comprobar, para el responsable humano | [Guía de usuario](GUIA_USUARIO_TRASPASOS.md) |
 | Bloque para iniciar un traspaso | [Iniciador de traspaso](INICIADOR_TRASPASO.md) |
-| Qué archivo carga cada aplicación | [Perfiles de aplicación](../../04_Recursos_Reutilizables/Adaptadores/PERFILES_DE_APLICACION.md) |
+| Qué archivo carga cada aplicación | [Perfiles de aplicación](../../Recursos/Adaptadores/PERFILES_DE_APLICACION.md) |
 
 Cuando esta ruta nombra una sección que no está aquí, como «De la recepción al trabajo en destino» o el contrato de la entrada, está en el anexo. La parte del anexo no se ha ejecutado nunca en un caso real; la ruta corta es la que aplican las recepciones observadas.
 
 ## Activación y relación con el núcleo
 
-Aplicar cuando cambien proveedor, aplicación, equipo o mecanismos de contexto y sea necesario conservar continuidad verificable. Una retoma ordinaria utiliza el [componente 06](../../01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md); este módulo añade diagnóstico de compatibilidad, adaptación y aceptación de recepción. Elegir solo resultados necesarios según el [acuerdo común](../README.md). Cambiar el modelo dentro de la misma aplicación no exige por sí solo una migración completa.
+Aplicar cuando cambien proveedor, aplicación, equipo o mecanismos de contexto y sea necesario conservar continuidad verificable. Una retoma ordinaria utiliza el [componente 06](../../Inicio/06_PROMPT_REANUDACION_Y_TRASPASO.md); este módulo añade diagnóstico de compatibilidad, adaptación y aceptación de recepción. Elegir solo resultados necesarios según el [acuerdo común](../README.md). Cambiar el modelo dentro de la misma aplicación no exige por sí solo una migración completa.
 
 Definir proyectos incluidos, origen/destino, responsable, propósito, primer resultado, permisos de lectura/escritura/transferencia y criterio de cierre. No deducir permisos de paquetes antiguos. Preparación local, carga a otro servicio, instalación, credenciales, configuración, publicación y retoma son acciones distintas. Los proyectos pausados permanecen pausados; verificar su acta y autorización humana de retoma.
 
@@ -47,7 +47,7 @@ Inventariar todo el proyecto original dentro de las rutas de lectura autorizadas
 
 Cada archivo inventariado debe tener tratamiento explícito: incluido, conservado como historia, excluido o pendiente. Puede agruparse material homogéneo si se enumeran sus miembros y se justifica la función común. Para cada exclusión, conservar motivo, efecto y decisión aplicable; no omitir operación, roadmap, evidencias o historia solo porque no están en el piloto anterior. Duplicados históricos pueden conservarse como antecedentes sin activar sus instrucciones o scripts. Secretos, derechos y dependencias requieren tratamiento autorizado propio, no copia indiscriminada.
 
-Contrastar total inventariado, clasificación, lectura y conjunto entregado como medidas distintas. Ningún archivo queda sin tratamiento. Un subconjunto puede ser válido para un encargo parcial; no acredita traslado íntegro. Si el objetivo es íntegro y la propuesta lo reduce, presentar esa discrepancia y resolverla antes de recomendar el inicio del flujo completo. La falta de acceso limita la cobertura comprobada, no permite afirmar que el resto no existe. La [herramienta opcional de inventario y verificación](../../04_Recursos_Reutilizables/Codigo/Inventario_y_Verificacion/README.md) produce el listado por archivo, comprueba que ninguno quede sin tratamiento y contrasta origen y destino; no sustituye la lectura ni la decisión sobre cada exclusión.
+Contrastar total inventariado, clasificación, lectura y conjunto entregado como medidas distintas. Ningún archivo queda sin tratamiento. Un subconjunto puede ser válido para un encargo parcial; no acredita traslado íntegro. Si el objetivo es íntegro y la propuesta lo reduce, presentar esa discrepancia y resolverla antes de recomendar el inicio del flujo completo. La falta de acceso limita la cobertura comprobada, no permite afirmar que el resto no existe. La [herramienta opcional de inventario y verificación](../../Recursos/Herramientas/Inventario/README.md) produce el listado por archivo, comprueba que ninguno quede sin tratamiento y contrasta origen y destino; no sustituye la lectura ni la decisión sobre cada exclusión.
 
 El criterio de continuidad se define sobre el proyecto y su próximo trabajo permitido, no solamente sobre la MP del ensayo. Custodia o recepción documental no sustituyen un encargo de continuidad operativa. Preservar pausa, decisiones y pendientes; si no hay trabajo de negocio habilitado, identificar esa condición sin inventar retoma. En otra sesión, la entrada y MP propias deben permitir recuperar fundamentos, trabajo parcial y siguiente unidad sin el chat anterior.
 
@@ -59,7 +59,7 @@ Adoptar una versión del kit, comprobar el estado, preparar un traspaso, pausarl
 
 | Dimensión | Estados y fundamento |
 |---|---|
-| Proyecto | En ejecución, pausado, terminado o por confirmar según criterios comunes del [componente 04](../../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md). No requieren seleccionar migración. |
+| Proyecto | En ejecución, pausado, terminado o por confirmar según criterios comunes del [componente 04](../../Inicio/04_MEMORIA_PERSISTENTE_PLANTILLA.md). No requieren seleccionar migración. |
 | Traspaso | Preparación; listo para recepción conforme a criterios de preparación acordados; recepción en revisión; validado para objeto y criterios concretos; cerrado con pendientes explícitos. Registrar cancelación si ocurre y conservar su fundamento. Preparación no acredita recepción. |
 | Paquete | Vigente para alcance/destino declarado; pendiente de actualización; sustituido; histórico. Registrar corte, fundamento y fecha de revisión. Una recepción histórica validada no hace vigente su paquete indefinidamente. |
 
@@ -84,7 +84,7 @@ Antes de transferir trabajo activo puede proponerse pausa para evitar conflictos
 - Pendientes indican responsable asignado o por confirmar, destino y efecto sobre continuidad.
 - Entrada e inventario remiten al corte vigente y conservan historial, sin duplicar fuentes.
 
-Comprobación documental no demuestra recepción real, aceptación humana ni operación de otra aplicación. Véanse [reanudación](../../01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md) y [pausa](../../01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md).
+Comprobación documental no demuestra recepción real, aceptación humana ni operación de otra aplicación. Véanse [reanudación](../../Inicio/06_PROMPT_REANUDACION_Y_TRASPASO.md) y [pausa](../../Inicio/08_PAUSA_Y_REVISION_CONTINUIDAD.md).
 
 ## Cobertura real de lectura y recepción parcial
 
@@ -123,7 +123,7 @@ Además de la [conducción común](../README.md#continuidad-entre-unidades-y-fas
 
 Rutas candidatas, que se integran en el esquema único del proyecto según «[Organización al combinar módulos](../README.md#organización-al-combinar-módulos)»; no son una instrucción de creación.
 
-Aplicar [esquema único](../../01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md) y [continuidad](../../02_Metodos_Transversales/Organizacion_y_Trazabilidad/ORGANIZACION_CONTENIDOS_Y_CONTINUIDAD.md). Reutilizar paquetes de traspaso y gobierno existentes; no reemplazar estructura del proyecto.
+Aplicar [esquema único](../../Inicio/03_ESTRUCTURA_BASE_CARPETAS.md) y [continuidad](../../Metodos/Organizacion/ORGANIZACION_CONTENIDOS_Y_CONTINUIDAD.md). Reutilizar paquetes de traspaso y gobierno existentes; no reemplazar estructura del proyecto.
 
 | Resultado | Ubicación candidata | Condición |
 |---|---|---|

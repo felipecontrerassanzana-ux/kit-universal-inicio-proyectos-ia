@@ -143,7 +143,7 @@ def registrar_ubicacion(archivo: Path, registro: dict, raiz: Path, hoy: date) ->
 
 
 def comando_mover(antes: str, ahora: str) -> str | None:
-    herramienta = Path(__file__).resolve().parent.parent / "Mover_proyecto" / "mover_proyecto.py"
+    herramienta = Path(__file__).resolve().parent.parent / "Mudanza" / "mover_proyecto.py"
     if not herramienta.is_file():
         return None
     return f'python "{herramienta.as_posix()}" "{antes}" "{ahora}"'
@@ -152,14 +152,14 @@ def comando_mover(antes: str, ahora: str) -> str | None:
 def restos_de_la_ruta_anterior(raiz: Path, antes: str) -> list[str]:
     """Auditoría de solo lectura de un proyecto movido: qué archivos suyos siguen apuntando a la carpeta anterior (RK-110).
 
-    Usa el barrido de la mudanza (`Mover_proyecto/restos_de_ruta.py`) con el par carpeta anterior -> carpeta actual de este proyecto.
+    Usa el barrido de la mudanza (`Mudanza/restos_de_ruta.py`) con el par carpeta anterior -> carpeta actual de este proyecto.
     Solo ve lo que apunta a su propia carpeta anterior; no sabe de otras carpetas que se hayan movido con él. Nunca escribe y nunca
     detiene la retoma: si no puede auditar, lo dice."""
     if not antes:
         return ["restos: no se pudo auditar (no se sabe la carpeta anterior)"]
-    carpeta_herramienta = Path(__file__).resolve().parent.parent / "Mover_proyecto"
+    carpeta_herramienta = Path(__file__).resolve().parent.parent / "Mudanza"
     if not (carpeta_herramienta / "restos_de_ruta.py").is_file():
-        return ["restos: no se pudo auditar (falta Mover_proyecto/restos_de_ruta.py en este kit)"]
+        return ["restos: no se pudo auditar (falta Mudanza/restos_de_ruta.py en este kit)"]
     import importlib
     import sys
     sys.path.insert(0, str(carpeta_herramienta))

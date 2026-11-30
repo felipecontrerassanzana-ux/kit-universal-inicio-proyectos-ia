@@ -112,9 +112,9 @@ function Probar-ModuloPython {
 }
 
 function Obtener-ModulosPython {
-    # La lista única de módulos de Python que el kit necesita (Codigo/modulos_python.json). Sin el archivo, lista vacía.
+    # La lista única de módulos de Python que el kit necesita (Recursos/Herramientas/modulos_python.json). Sin el archivo, lista vacía.
     param([Parameter(Mandatory = $true)][string]$KitRaiz)
-    $ruta = Join-Path $KitRaiz "04_Recursos_Reutilizables\Codigo\modulos_python.json"
+    $ruta = Join-Path $KitRaiz "Recursos\Herramientas\modulos_python.json"
     if (-not (Test-Path -LiteralPath $ruta -PathType Leaf)) { return @() }
     return @((Get-Content -LiteralPath $ruta -Raw -Encoding UTF8 | ConvertFrom-Json).modulos)
 }

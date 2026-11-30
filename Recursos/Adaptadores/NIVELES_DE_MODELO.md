@@ -1,8 +1,8 @@
 # Niveles de modelo por capacidad y modo reducido
 
-Este archivo define los tres niveles de modelo del kit por lo que el modelo debe ser capaz de hacer, no por su nombre, y dice cómo cambiar de modelo en cada aplicación. Lo leen los comandos del kit instalados en aplicaciones que no son Claude Code. La traducción a modelos concretos está en [MODELOS.md de Claude Code](Claude_Code/MODELOS.md) y en [MODELOS.md de Codex](Codex/MODELOS.md); son los únicos lugares del kit con nombres de modelos. Para OpenCode no hay traducción: depende del proveedor que la persona conecte.
+Este archivo define los tres niveles de modelo del kit por lo que el modelo debe ser capaz de hacer, no por su nombre, y dice cómo cambiar de modelo en cada aplicación. Lo leen los comandos del kit instalados en aplicaciones que no son Claude Code. La traducción a modelos concretos está en [MODELOS.md de Claude Code](Claude/MODELOS.md) y en [MODELOS.md de Codex](Codex/MODELOS.md); son los únicos lugares del kit con nombres de modelos. Para OpenCode no hay traducción: depende del proveedor que la persona conecte.
 
-Qué nivel conviene a cada tarea está en el [componente 05](../../01_Inicio_Universal/05_AGENTS_PLANTILLA.md), sección «Nivel de modelo según la tarea».
+Qué nivel conviene a cada tarea está en el [componente 05](../../Inicio/05_AGENTS_PLANTILLA.md), sección «Nivel de modelo según la tarea».
 
 ## Niveles por capacidad
 
@@ -20,7 +20,7 @@ Un modelo local o de ventana chica queda en el nivel rápido aunque sea bueno en
 
 | Aplicación | Solo esta sesión | Por defecto |
 |---|---|---|
-| Claude Code | `/model` y, en el selector, la tecla `s` | `/model` con el nombre; ver [MODELOS.md](Claude_Code/MODELOS.md) |
+| Claude Code | `/model` y, en el selector, la tecla `s` | `/model` con el nombre; ver [MODELOS.md](Claude/MODELOS.md) |
 | OpenCode | `/models` elige el modelo; al abrir, `--model` o `-m` con la forma `proveedor/modelo` | Clave `model` de `opencode.json`, con la misma forma. Orden al arrancar: la opción `--model`, la clave `model`, el último modelo usado, el primero por prioridad interna |
 | ChatGPT Codex | `/model` en la terminal, que también ajusta el esfuerzo de razonamiento; `codex --model nombre` al abrir; en la aplicación de escritorio, la extensión y la web, el control bajo el cuadro de texto (en la aplicación, «Advanced» deja elegir modelo, esfuerzo o velocidad). Qué modelo corresponde a cada nivel: [MODELOS.md de Codex](Codex/MODELOS.md) | Clave `model` en `config.toml` |
 

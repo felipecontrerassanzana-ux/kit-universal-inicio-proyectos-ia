@@ -28,7 +28,7 @@ Estados de tarea pertinentes: [entrada directa / destino no disponible / vacío 
 
 Unidad del proceso / versión y referencia vigente: [ ]. Caso pertinente y condición inicial: [ ]. Actor que entrega y actor que recibe: [ ]. Entrada mínima, condición de aceptación y salida observable: [ ]. Rechazo/espera/reintento y responsable de resolución: [ ]. Puntos pendientes y efecto: [ ].
 
-Recorrido sobre modelo, declaración o uso observado y evidencia/localizador: [ ]. Resultado esperado frente al observado: [ ]. Hallazgo, cambio propuesto y revalidación necesaria: [ ]. Aprobación humana: [objeto/version/fecha/condiciones o pendiente]. No inferir uso desde aprobación ni aprobación desde práctica. Enlazar [procesos y flujos](../../03_Modulos_Especializados/Procesos_y_Flujos/README.md) y registros existentes; esta sección no impone entrevistas, ejecución ni una segunda ficha para el mismo modelo.
+Recorrido sobre modelo, declaración o uso observado y evidencia/localizador: [ ]. Resultado esperado frente al observado: [ ]. Hallazgo, cambio propuesto y revalidación necesaria: [ ]. Aprobación humana: [objeto/version/fecha/condiciones o pendiente]. No inferir uso desde aprobación ni aprobación desde práctica. Enlazar [procesos y flujos](../../Modulos/Procesos/README.md) y registros existentes; esta sección no impone entrevistas, ejecución ni una segunda ficha para el mismo modelo.
 
 ## Modelo conceptual
 

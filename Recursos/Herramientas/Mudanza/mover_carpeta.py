@@ -365,7 +365,7 @@ def mover_historial_de_claude(home: Path, antes: str, despues: str, aplicar: boo
 
 def reinstalar_comandos(kit: str, home: Path | None = None) -> list[str]:
     """Vuelve a instalar los comandos del kit desde su nueva ubicación."""
-    instalador = Path(kit) / "04_Recursos_Reutilizables" / "Adaptadores" / "Comandos_del_kit" / "instalar.py"
+    instalador = Path(kit) / "Recursos" / "Adaptadores" / "Comandos" / "instalar.py"
     if not instalador.is_file():
         return [f"No se reinstalaron los comandos: no existe {instalador}."]
     informe = []

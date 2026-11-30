@@ -18,7 +18,7 @@ La herramienta debe terminar con código cero, sin recortes, y entregar el texto
 
 Se admite un archivo literal por ejecución: Get-Content con Raw, TotalCount/First/Head/Tail, `Select-Object -Skip/-First`, `cat`, `type`, `head`, `tail`, `sed -n 'a,bp'` y `python -I` con la ruta real a `leer_seccion.py` del kit y una sección literal. Raw no se combina con filtros de líneas. No se expanden patrones ni variables y no se admiten secuencias de comandos; para completar un archivo grande, leer rangos separados hasta cubrirlo sin huecos. Búsquedas, listados e importaciones de CLAUDE.md no acreditan lectura. AGENTS se lee explícitamente.
 
-El detalle de los requisitos comunes está en [herramientas de sesión](../../Codigo/Herramientas_de_sesion/README.md#cobertura-lectura-comprobada). Los tipos de llamada y resultado se contrastaron con el [protocolo oficial](https://github.com/openai/codex/blob/main/codex-rs/protocol/src/models.rs) y tres registros identificados de VS Code; los eventos públicos de [codex exec](https://github.com/openai/codex/blob/main/codex-rs/exec/src/exec_events.rs) tienen otro esquema y no sustituyen el rollout de la sesión.
+El detalle de los requisitos comunes está en [herramientas de sesión](../../Herramientas/Sesion/README.md#cobertura-lectura-comprobada). Los tipos de llamada y resultado se contrastaron con el [protocolo oficial](https://github.com/openai/codex/blob/main/codex-rs/protocol/src/models.rs) y tres registros identificados de VS Code; los eventos públicos de [codex exec](https://github.com/openai/codex/blob/main/codex-rs/exec/src/exec_events.rs) tienen otro esquema y no sustituyen el rollout de la sesión.
 
 ## Aviso del modelo en uso
 

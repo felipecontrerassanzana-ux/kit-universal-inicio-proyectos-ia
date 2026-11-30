@@ -244,7 +244,7 @@ try {
     }
 
     Probar-Caso "Los pasos corren dentro del motor del núcleo, con su contrato de eventos" {
-        $nucleo = Join-Path $kit "04_Recursos_Reutilizables\Codigo\Nucleo_Recuperable_Windows"
+        $nucleo = Join-Path $kit "Recursos\Herramientas\Windows"
         $plan = Join-Path $temporal "plan.json"
         $eventos = Join-Path $temporal "eventos.jsonl"
         # El motor llama a powershell.exe por nombre: se asegura que su carpeta esté en el PATH de la prueba.
@@ -275,7 +275,7 @@ try {
     }
 
     Probar-Caso "El log del paso 04, leído por el motor, conserva las tildes de instalar.py" {
-        $nucleo = Join-Path $kit "04_Recursos_Reutilizables\Codigo\Nucleo_Recuperable_Windows"
+        $nucleo = Join-Path $kit "Recursos\Herramientas\Windows"
         $plan = Join-Path $temporal "plan-tildes.json"
         $eventos = Join-Path $temporal "eventos-tildes.jsonl"
         $env:Path = (Join-Path $env:SystemRoot "System32\WindowsPowerShell\v1.0") + ";" + $env:Path
@@ -293,7 +293,7 @@ try {
     }
 
     Probar-Caso "El motor no pasa parámetros con valor vacío y lo deja en el log" {
-        $nucleo = Join-Path $kit "04_Recursos_Reutilizables\Codigo\Nucleo_Recuperable_Windows"
+        $nucleo = Join-Path $kit "Recursos\Herramientas\Windows"
         $pasoVacios = Join-Path $temporal "paso-vacios.ps1"
         'param([string]$A = "", [string]$B = "")' + "`r`n" + 'Write-Host "A=[$A] B=[$B]"' | Set-Content -LiteralPath $pasoVacios -Encoding UTF8
         $plan = Join-Path $temporal "plan-vacios.json"
@@ -310,7 +310,7 @@ try {
     }
 
     Probar-Caso "El motor no pierde la salida de un paso que escribe por stderr y termina bien" {
-        $nucleo = Join-Path $kit "04_Recursos_Reutilizables\Codigo\Nucleo_Recuperable_Windows"
+        $nucleo = Join-Path $kit "Recursos\Herramientas\Windows"
         $pasoErr = Join-Path $temporal "paso-stderr.ps1"
         @('Write-Host "antes del aviso"', 'Write-Error "aviso por stderr"', 'cmd /c "echo linea nativa por stderr 1>&2"', 'Write-Host "despues del aviso"', 'exit 0') | Set-Content -LiteralPath $pasoErr -Encoding UTF8
         $plan = Join-Path $temporal "plan-stderr.json"

@@ -25,7 +25,7 @@ Un área puede tener navegación local extensa dentro de un único sitio; no imp
 
 ## Representaciones para validar la arquitectura
 
-Al formular el entregable, el orquestador propone mapa del sitio para jerarquías y recorridos por tareas para accesos, destinos y retornos, según las necesidades y el alcance acordado. Un inventario pequeño puede bastar durante el levantamiento; no producir mapas por una consulta de opinión. Para validar distribución de bloques e interacción, proponer una maqueta o prototipo auxiliar si aporta valor y está autorizado; esto no habilita diseño final, programación productiva ni publicación. Aplicar [diagramas y modelos](../../02_Metodos_Transversales/DIAGRAMAS_Y_MODELOS.md), declarar factibilidad y verificar únicamente las representaciones acordadas.
+Al formular el entregable, el orquestador propone mapa del sitio para jerarquías y recorridos por tareas para accesos, destinos y retornos, según las necesidades y el alcance acordado. Un inventario pequeño puede bastar durante el levantamiento; no producir mapas por una consulta de opinión. Para validar distribución de bloques e interacción, proponer una maqueta o prototipo auxiliar si aporta valor y está autorizado; esto no habilita diseño final, programación productiva ni publicación. Aplicar [diagramas y modelos](../../Metodos/DIAGRAMAS_Y_MODELOS.md), declarar factibilidad y verificar únicamente las representaciones acordadas.
 
 
 ## Modelo funcional de la plataforma elegida

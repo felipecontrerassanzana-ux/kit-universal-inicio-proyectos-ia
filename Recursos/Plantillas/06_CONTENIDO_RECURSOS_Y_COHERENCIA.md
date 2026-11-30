@@ -29,7 +29,7 @@ Historial y fundamentos preservados: [ ]. Corte vigente: [ ]. Próximo paso auto
 
 ## Revisión narrativa del contenido acordado
 
-Lector, propósito y mensaje principal: [ ]. Hilo conductor y función de secciones: [ ]. Contexto y términos necesarios: [ ]. Relación evidencia → interpretación → implicación: [ ]. Saltos, repeticiones o contradicciones encontrados: [ ]. Corrección, versión y cobertura revisada: [ ]. Límites / validación con destinatarios acordada o pendiente: [ ]. Aplicar el [método narrativo](../../02_Metodos_Transversales/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md) proporcionalmente; no generar esta ficha para cada respuesta ni confundir revisión editorial con comprensión probada.
+Lector, propósito y mensaje principal: [ ]. Hilo conductor y función de secciones: [ ]. Contexto y términos necesarios: [ ]. Relación evidencia → interpretación → implicación: [ ]. Saltos, repeticiones o contradicciones encontrados: [ ]. Corrección, versión y cobertura revisada: [ ]. Límites / validación con destinatarios acordada o pendiente: [ ]. Aplicar el [método narrativo](../../Metodos/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md) proporcionalmente; no generar esta ficha para cada respuesta ni confundir revisión editorial con comprensión probada.
 
 ## Impacto del cambio y derivados
 

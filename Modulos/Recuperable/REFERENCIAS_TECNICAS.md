@@ -6,7 +6,7 @@ El README explica el método; esta guía permite bajar a contratos, funciones y 
 
 ## Biblioteca interna seleccionable
 
-Incluidos dentro del kit: [núcleo recuperable](../../04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/README.md) y [matriz de transferencia](../../04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/PROCEDENCIA.json).
+Incluidos dentro del kit: [núcleo recuperable](../../Recursos/Herramientas/Windows/README.md) y [matriz de transferencia](../../Recursos/Herramientas/Windows/PROCEDENCIA.json).
 
 Los enlaces son internos y se conservan al mover o compartir la carpeta completa del kit. El núcleo es opcional según el proyecto, pero está incluido: no hay que recuperar otro repositorio.
 
@@ -14,11 +14,11 @@ Los enlaces son internos y se conservan al mover o compartir la carpeta completa
 
 | Concepto | Implementación incluida | Prueba asociada | Límite |
 |---|---|---|---|
-| Diagnóstico | [Contrato](../../04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/verificadores/_comun.ps1) y [clasificación](../../04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/modulos/clasificacion-diagnostico.ps1) | [Clasificación](../../04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/pruebas/probar-clasificacion-diagnostico.ps1) | Requiere verificadores de componentes propios |
-| Estado | [Persistencia](../../04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/modulos/estado-instalacion.ps1) | [Migración](../../04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/pruebas/probar-migracion-estado.ps1) | Archivos ficticios no prueban todos los fallos de disco |
-| Reanudación | [Motor](../../04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/motor-instalacion.ps1) | [Flujo simulado](../../04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/pruebas/probar-flujo-integral-simulado.ps1) | No acredita instaladores ni servicios reales |
-| Evidencia segura | [Saneamiento](../../04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/modulos/proteccion-secretos.ps1) y [exportador](../../04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/exportar-diagnostico.ps1) | [Canarios ficticios](../../04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/pruebas/probar-proteccion-secretos.ps1) | No protege todos los canales externos |
-| Interfaz | [Recuperación WPF](../../04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/modulos/recuperacion-interfaz.ps1) | [Política](../../04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/pruebas/probar-recuperacion-interfaz.ps1) | Requiere integración y revisión visual |
+| Diagnóstico | [Contrato](../../Recursos/Herramientas/Windows/verificadores/_comun.ps1) y [clasificación](../../Recursos/Herramientas/Windows/modulos/clasificacion-diagnostico.ps1) | [Clasificación](../../Recursos/Herramientas/Windows/pruebas/probar-clasificacion-diagnostico.ps1) | Requiere verificadores de componentes propios |
+| Estado | [Persistencia](../../Recursos/Herramientas/Windows/modulos/estado-instalacion.ps1) | [Migración](../../Recursos/Herramientas/Windows/pruebas/probar-migracion-estado.ps1) | Archivos ficticios no prueban todos los fallos de disco |
+| Reanudación | [Motor](../../Recursos/Herramientas/Windows/motor-instalacion.ps1) | [Flujo simulado](../../Recursos/Herramientas/Windows/pruebas/probar-flujo-integral-simulado.ps1) | No acredita instaladores ni servicios reales |
+| Evidencia segura | [Saneamiento](../../Recursos/Herramientas/Windows/modulos/proteccion-secretos.ps1) y [exportador](../../Recursos/Herramientas/Windows/exportar-diagnostico.ps1) | [Canarios ficticios](../../Recursos/Herramientas/Windows/pruebas/probar-proteccion-secretos.ps1) | No protege todos los canales externos |
+| Interfaz | [Recuperación WPF](../../Recursos/Herramientas/Windows/modulos/recuperacion-interfaz.ps1) | [Política](../../Recursos/Herramientas/Windows/pruebas/probar-recuperacion-interfaz.ps1) | Requiere integración y revisión visual |
 
 ## Ejemplos comentados en su fuente original
 
@@ -52,13 +52,13 @@ El núcleo no incluye inventario de recursos, reparaciones especializadas, prote
 6. Integrar y probar fallos, reapertura y recuperación en el entorno objetivo.
 7. Registrar evidencia, limitaciones y pendientes en las fichas existentes.
 
-El [agregador](../../04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/pruebas/ejecutar-regresion-nucleo.ps1) contiene cinco suites: clasificación, migración, secretos, recuperación de interfaz y flujo simulado. No cubre todo el módulo. El resultado de la comprobación aislada se registra en el changelog y en la procedencia interna. Algunas pruebas conservan parámetros/nombres heredados como fixtures; revisarlos antes de adoptar.
+El [agregador](../../Recursos/Herramientas/Windows/pruebas/ejecutar-regresion-nucleo.ps1) contiene cinco suites: clasificación, migración, secretos, recuperación de interfaz y flujo simulado. No cubre todo el módulo. El resultado de la comprobación aislada se registra en el changelog y en la procedencia interna. Algunas pruebas conservan parámetros/nombres heredados como fixtures; revisarlos antes de adoptar.
 
 ## Correspondencia entre adaptación y evidencia
 
 Para cada pieza seleccionada, enlazar contrato/versión de referencia → adaptación propia → entorno objetivo → comprobación previa y prueba necesaria. La matriz existente de código/pruebas identifica puntos para estudiar, no resultados del proyecto que la reutiliza. Revalidar efectos de cambios según [compatibilidad y recuperación](README.md); no exigir otra copia editable de los registros.
 
-Antes de afirmar una capacidad, contrastar qué cubre realmente su prueba: análisis estático, fixture, flujo simulado o recursos del entorno objetivo. Por ejemplo, un ensayo ficticio de estado puede apoyar persistencia en sus condiciones, sin demostrar recuperación de un servicio externo. Los límites de [la biblioteca interna](../../04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/README.md) se conservan al adaptar: inventario de propiedad, reparadores concretos y operación inversa requieren definición e implementación propias cuando se autoricen.
+Antes de afirmar una capacidad, contrastar qué cubre realmente su prueba: análisis estático, fixture, flujo simulado o recursos del entorno objetivo. Por ejemplo, un ensayo ficticio de estado puede apoyar persistencia en sus condiciones, sin demostrar recuperación de un servicio externo. Los límites de [la biblioteca interna](../../Recursos/Herramientas/Windows/README.md) se conservan al adaptar: inventario de propiedad, reparadores concretos y operación inversa requieren definición e implementación propias cuando se autoricen.
 
 Si cambia código, revisar y ejecutar pruebas proporcionales en entorno permitido antes de actualizar evidencia/huellas. Si solo cambia esta guía, no declarar nueva validación del código ni repetir scripts por rutina. Mantener el resultado heredado con fecha/corte y la prueba nueva pendiente donde corresponda.
 

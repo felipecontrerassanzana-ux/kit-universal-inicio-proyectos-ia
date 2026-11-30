@@ -12,7 +12,7 @@ Solo Windows. En otro sistema sigue sirviendo `python instalar.py`.
 
 ## 2. Qué se reutiliza
 
-- **Del kit:** el [núcleo recuperable de Windows](../../04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/README.md). El motor de instalación ejecuta un plan de pasos fuera de la ventana, publica eventos y permite detenerse después del paso en curso. Los módulos llevan el estado, clasifican el diagnóstico, protegen los secretos y recuperan la interfaz. Se usan desde su carpeta, sin copiarlos, para no tocar sus huellas registradas.
+- **Del kit:** el [núcleo recuperable de Windows](../../Recursos/Herramientas/Windows/README.md). El motor de instalación ejecuta un plan de pasos fuera de la ventana, publica eventos y permite detenerse después del paso en curso. Los módulos llevan el estado, clasifican el diagnóstico, protegen los secretos y recuperan la interfaz. Se usan desde su carpeta, sin copiarlos, para no tocar sus huellas registradas.
 - **Del proyecto ia-local-piloto del responsable,** solo como patrón, leído en solo lectura el 2026-10-20:
   - el lanzador `.bat` que comprueba requisitos antes de pedir permisos;
   - la ventana WPF con pestañas y tema oscuro;

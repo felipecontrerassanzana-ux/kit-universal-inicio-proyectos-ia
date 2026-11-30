@@ -8,7 +8,7 @@ Dentro del permiso, revisar lo afectado por crecimiento, nuevas relaciones, camb
 
 ## Dos estructuras diferentes
 
-La biblioteca metodológica y el expediente de un proyecto tienen funciones diferentes. El [componente 03](../../01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md) es el recorrido común para formular funciones, ubicaciones, nombres, transiciones y publicación; esta guía desarrolla su uso. No crear un segundo árbol por aplicar este método.
+La biblioteca metodológica y el expediente de un proyecto tienen funciones diferentes. El [componente 03](../../Inicio/03_ESTRUCTURA_BASE_CARPETAS.md) es el recorrido común para formular funciones, ubicaciones, nombres, transiciones y publicación; esta guía desarrolla su uso. No crear un segundo árbol por aplicar este método.
 
 ### Ejemplos adaptables por naturaleza y alcance
 
@@ -45,11 +45,11 @@ Recursos: registrar archivo original, uso previsto, titular/autorización, créd
 
 Definir proceso editorial antes de funciones avanzadas: quién entrega, redacta, valida, publica, actualiza y retira. La publicación o conexión a redes sociales requiere alcance propio; una propuesta de feed no lo implementa.
 
-Aplicar el [protocolo obligatorio del núcleo 04](../../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md) desde primera persistencia autorizada y antes de transiciones materiales. Su obligación no depende de seleccionar este método; las reglas siguientes desarrollan organización sin sustituir MP por resultados dispersos.
+Aplicar el [protocolo obligatorio del núcleo 04](../../Inicio/04_MEMORIA_PERSISTENTE_PLANTILLA.md) desde primera persistencia autorizada y antes de transiciones materiales. Su obligación no depende de seleccionar este método; las reglas siguientes desarrollan organización sin sustituir MP por resultados dispersos.
 
 ## Memoria contundente y manejable
 
-La forma de la memoria, un estado vigente breve y una historia aparte, es la del [núcleo 04](../../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md). Lo propio de la organización: no reemplazar todo por un resumen ni acumular aclaraciones sin actualizar prioridades.
+La forma de la memoria, un estado vigente breve y una historia aparte, es la del [núcleo 04](../../Inicio/04_MEMORIA_PERSISTENTE_PLANTILLA.md). Lo propio de la organización: no reemplazar todo por un resumen ni acumular aclaraciones sin actualizar prioridades.
 
 Registrar decisiones sin reescribir el pasado: una decisión nueva sustituye o delimita otra con referencia. Preguntas, candidatos y temas emergentes tienen funciones distintas; pueden compartir archivo si se distinguen sus estados.
 
@@ -84,7 +84,7 @@ Para un cambio material, partir del requisito, dato, decisión o fuente que camb
 | Exportación o entrega | ¿Deriva del corte corregido? | Regenerar solo si autorizado y comprobar formato; identificar lo todavía no actualizado |
 | Entradas y gobierno | ¿Permiten encontrar el corte y próximo paso correctos? | Conciliar versiones, referencias, autoridad y pendientes |
 
-Distinguir evidencia inválida para la conclusión actual de evidencia histórica auténtica. Un cambio editorial que no altera criterio ni artefacto puede conservar una prueba operativa previa; un cambio de configuración puede exigir repetirla. Explicar la relación en lugar de decidir por antigüedad solamente. Completar estas preguntas en la fila de cambio existente o [ficha de continuidad](../../04_Recursos_Reutilizables/Plantillas/06_CONTENIDO_RECURSOS_Y_COHERENCIA.md), sin activar otra tabla por rutina.
+Distinguir evidencia inválida para la conclusión actual de evidencia histórica auténtica. Un cambio editorial que no altera criterio ni artefacto puede conservar una prueba operativa previa; un cambio de configuración puede exigir repetirla. Explicar la relación en lugar de decidir por antigüedad solamente. Completar estas preguntas en la fila de cambio existente o [ficha de continuidad](../../Recursos/Plantillas/06_CONTENIDO_RECURSOS_Y_COHERENCIA.md), sin activar otra tabla por rutina.
 
 Ejemplo sintético: corregir una etiqueta en un mapa no acredita actualizar el HTML que la reproduce. Si el encargo solo permite documentación, dejar la representación desfasada y su efecto visible; no implementarla para completar el registro.
 
@@ -106,7 +106,7 @@ Registrar ubicación, estado, fechas de datos y de revisión, verificaciones rea
 
 ## Cambio de método o módulo
 
-Aplicar el [acuerdo de trabajo por módulo](../../03_Modulos_Especializados/README.md). Registrar motivo, alcance conservado y afectado, resultados reutilizables, evidencia vigente o invalidada y siguiente paso. Actualizar únicamente referencias y artefactos afectados; no reiniciar el expediente ni sustituir decisiones por la nueva preferencia metodológica. En conversación o solo lectura, presentar hallazgos en pantalla y no persistirlos autónomamente.
+Aplicar el [acuerdo de trabajo por módulo](../../Modulos/README.md). Registrar motivo, alcance conservado y afectado, resultados reutilizables, evidencia vigente o invalidada y siguiente paso. Actualizar únicamente referencias y artefactos afectados; no reiniciar el expediente ni sustituir decisiones por la nueva preferencia metodológica. En conversación o solo lectura, presentar hallazgos en pantalla y no persistirlos autónomamente.
 
 
 ## Comprobación práctica del corte vigente

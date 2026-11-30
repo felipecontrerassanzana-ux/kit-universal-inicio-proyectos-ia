@@ -1,6 +1,6 @@
 # Inventario y verificación para traspasos
 
-Recurso opcional. Automatiza tres controles que el [módulo de migración](../../../03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md) pide hacer antes y después de una copia: inventariar todo el proyecto original, comprobar que cada archivo tenga tratamiento explícito y contrastar origen y destino por contenido. Los comandos `/kit-recibir` y `/kit-revisar` del adaptador de Claude Code usan además su inventario como primer paso, sin pasar por ese módulo. La metodología no depende de este script; los mismos controles pueden hacerse a mano.
+Recurso opcional. Automatiza tres controles que el [módulo de migración](../../../Modulos/Migracion/README.md) pide hacer antes y después de una copia: inventariar todo el proyecto original, comprobar que cada archivo tenga tratamiento explícito y contrastar origen y destino por contenido. Los comandos `/kit-recibir` y `/kit-revisar` del adaptador de Claude Code usan además su inventario como primer paso, sin pasar por ese módulo. La metodología no depende de este script; los mismos controles pueden hacerse a mano.
 
 Requiere Python 3.9 o posterior, sin dependencias externas. Funciona en Windows, macOS y Linux.
 

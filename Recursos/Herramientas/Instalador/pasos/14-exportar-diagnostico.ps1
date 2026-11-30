@@ -73,7 +73,7 @@ foreach ($carpeta in $recientes) {
 }
 
 # La protección del núcleo activa el modo estricto al cargarse: se usa en un ámbito aparte.
-$modulo = Join-Path $KitRaiz "04_Recursos_Reutilizables\Codigo\Nucleo_Recuperable_Windows\modulos\proteccion-secretos.ps1"
+$modulo = Join-Path $KitRaiz "Recursos\Herramientas\Windows\modulos\proteccion-secretos.ps1"
 $texto = $lineas -join "`r`n"
 if (Test-Path -LiteralPath $modulo -PathType Leaf) { $texto = & { . $modulo; Proteger-TextoSensible $texto } }
 else { Write-Host "AVISO: no se encontró la protección de secretos del núcleo; se revisa el diagnóstico antes de compartirlo." }

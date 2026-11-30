@@ -1,6 +1,6 @@
 # Verificación de citas
 
-Recurso opcional con una herramienta, `verificar_citas.py`. Es la «verificación por código» del método de [investigación con muchas fuentes](../../../02_Metodos_Transversales/Investigacion/INVESTIGACION_CON_MUCHAS_FUENTES.md): comprueba, sobre fuentes que ya se descargaron a archivos, que cada cita de una investigación aparece en su fuente. Lo hace un programa y no la IA que escribió la cita.
+Recurso opcional con una herramienta, `verificar_citas.py`. Es la «verificación por código» del método de [investigación con muchas fuentes](../../../Metodos/Investigacion/INVESTIGACION_CON_MUCHAS_FUENTES.md): comprueba, sobre fuentes que ya se descargaron a archivos, que cada cita de una investigación aparece en su fuente. Lo hace un programa y no la IA que escribió la cita.
 
 Requiere Python 3.9 o posterior, sin dependencias externas. Funciona en Windows, macOS y Linux. No usa la red, a propósito: las páginas se descargan aparte, con las reglas de consultas públicas del método, y esta herramienta solo lee archivos. No modifica nada.
 

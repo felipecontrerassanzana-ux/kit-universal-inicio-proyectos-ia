@@ -39,7 +39,7 @@ Comprobar elementos sin relación, etiquetas coherentes y entidades compartidas.
 
 ## Representaciones según necesidad y alcance
 
-La regla es la de representaciones del [bloque de reglas](../01_Inicio_Universal/05_AGENTS_PLANTILLA.md#bloque-de-reglas): evaluar si una representación ayuda, proponerla y no exigirla por defecto. Aquí, cómo aplicarla.
+La regla es la de representaciones del [bloque de reglas](../Inicio/05_AGENTS_PLANTILLA.md#bloque-de-reglas): evaluar si una representación ayuda, proponerla y no exigirla por defecto. Aquí, cómo aplicarla.
 
 No activar esta evaluación como requisito de la etapa 0 ni producir gráficos ante una mera solicitud de opinión. Los módulos ofrecen criterios; el orquestador recomienda y el usuario valida ampliaciones. Una tabla puede bastar para una comparación simple; un árbol expresa jerarquía, sin sustituir recorridos operativos cuando estos sean el objeto acordado.
 

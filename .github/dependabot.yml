@@ -1,6 +1,6 @@
 # Propone actualizaciones de las acciones declaradas; no ejecuta pruebas.
 # GitHub Actions permanece desactivado (DK-069). Las pruebas son locales.
-# Los módulos Python se declaran en Codigo/modulos_python.json, fuera de este ecosistema.
+# Los módulos Python se declaran en Recursos/Herramientas/modulos_python.json, fuera de este ecosistema.
 version: 2
 updates:
   - package-ecosystem: "github-actions"

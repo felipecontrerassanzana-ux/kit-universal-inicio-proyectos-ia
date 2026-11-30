@@ -4,7 +4,7 @@
 
 Utilizar con el [módulo documental](README.md) cuando exista una entrega que deba comprenderse y utilizarse fuera del chat. Adaptar el nivel a lo que sabe el destinatario y a la decisión que tomará. Un lector familiarizado con el tema necesita contexto y precisión, sin explicaciones elementales innecesarias. Claridad no significa reducir el contenido a un resumen.
 
-Aplicar [narrativa y continuidad de lectura](../../02_Metodos_Transversales/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md) para argumentación y orden de lectura. Esta guía concentra la entrega documental y su revisión editorial/visual; no exige que una respuesta breve reproduzca un informe.
+Aplicar [narrativa y continuidad de lectura](../../Metodos/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md) para argumentación y orden de lectura. Esta guía concentra la entrega documental y su revisión editorial/visual; no exige que una respuesta breve reproduzca un informe.
 
 ## Hilo conductor
 

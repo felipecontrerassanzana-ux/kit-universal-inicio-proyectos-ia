@@ -22,6 +22,6 @@ Las fichas 7–10 apoyan el módulo de evaluación de productos y soluciones; no
 
 Las fichas 01/02/06 permiten registrar interpretación/discrepancias, suficiencia de investigación e impacto de cambios/derivados. Son campos seleccionables según pregunta y riesgo, no nuevos expedientes. Si el registro vigente ya cubre el dato, enlazarlo. Los campos no sustituyen la lectura del método pertinente ni autorizan búsquedas, generación, exportación o pruebas.
 
-Comprobar [cierre por resultado](../../03_Modulos_Especializados/README.md) sobre lo acordado: completar una ficha no acredita comprobación, aceptación ni entrega. Las fichas 03–05 y 07–10 conservan sus controles específicos; no repetir en ellas todas las reglas transversales.
+Comprobar [cierre por resultado](../../Modulos/README.md) sobre lo acordado: completar una ficha no acredita comprobación, aceptación ni entrega. Las fichas 03–05 y 07–10 conservan sus controles específicos; no repetir en ellas todas las reglas transversales.
 
-Una ficha es resultado especializado, no otra MP. Enlazar su producción al corte único del [núcleo 04](../../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md) dentro del permiso. El protocolo no obliga a copiar todas las fichas ni crear carpetas.
+Una ficha es resultado especializado, no otra MP. Enlazar su producción al corte único del [núcleo 04](../../Inicio/04_MEMORIA_PERSISTENTE_PLANTILLA.md) dentro del permiso. El protocolo no obliga a copiar todas las fichas ni crear carpetas.

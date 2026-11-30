@@ -10,7 +10,7 @@ Este recorrido articula el núcleo y los métodos; no obliga a crear un proyecto
 |---|---|
 | Identificar el encargo | Distinguir conversación, revisión/investigación, documentación o ejecución; y proyecto nuevo, existente o coordinación. Identificar resultado, límites y permisos humanos aplicables; declarar capacidades relevantes y accesos aún no comprobados antes de trabajo dependiente. |
 | Comprender la definición | Objeto/problema, destinatarios y primer resultado. Si faltan en una recepción nueva, revisar brevemente la carpeta y sus instrucciones aplicables y preguntar; no hacer diagnóstico extenso ni seleccionar módulos. En trabajo existente, reutilizar definición vigente y consultar solo cambios que afecten al paso. |
-| Revisar fuentes y estado | Con definición suficiente, recepción nueva: las fuentes del proyecto y la lectura del kit que fija el paso 5 del [iniciador](../00_INICIADOR_PARA_ORQUESTADOR.md). Proyecto existente: seguir su iniciador y reglas; componente 06 y el componente 08 si corresponde, más cambios pertinentes del kit. Conversación/revisión acotada: leer solo lo necesario respetando instrucciones aplicables. |
+| Revisar fuentes y estado | Con definición suficiente, recepción nueva: las fuentes del proyecto y la lectura del kit que fija el paso 5 del [iniciador](../Inicio/INICIADOR.md). Proyecto existente: seguir su iniciador y reglas; componente 06 y el componente 08 si corresponde, más cambios pertinentes del kit. Conversación/revisión acotada: leer solo lo necesario respetando instrucciones aplicables. |
 | Seleccionar método | Consultar índices vigentes y justificar métodos/módulos por pregunta y resultado; el núcleo y métodos transversales pueden bastar sin módulo especializado. No seleccionar por nombre de carpeta, proveedor o formato de aporte. |
 | Delimitar trabajo | Proponer resultado, alcance, ubicación, criterios, responsables y pendientes. En recepción nueva, presentar diagnóstico y esquema propio antes de escribir; en trabajo existente, revisar solo impactos necesarios, sin reiniciar recepción. |
 | Actuar dentro del permiso | Materializar el objeto autorizado. Completar pasos rutinarios sin reiterar permisos; consultar ampliaciones materiales o decisiones reservadas. Selección metodológica no autoriza acciones. |
@@ -19,7 +19,7 @@ Este recorrido articula el núcleo y los métodos; no obliga a crear un proyecto
 
 La modalidad puede cambiar durante la conversación mediante un encargo claro. Una pregunta lateral no cancela trabajo autorizado ni autoriza otra rama. Si la fuente disponible ya resuelve una pregunta, no repetirla por rutina. Coordinación de varios proyectos no extiende permisos a todas sus carpetas; definir universo, selección y rutas de lectura/escritura. Migración es una opción especializada entre otras, no el fin del kit.
 
-Durante pausa puede haber una revisión o ajuste documental excepcional expresamente autorizado: ejecutar solo ese objeto, mantener el resto suspendido y no declararlo retoma. Mantener separados estado del proyecto y bloqueos concretos según el [componente 04](../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md); aplicar [06](../01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md) y [08](../01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md) para continuidad.
+Durante pausa puede haber una revisión o ajuste documental excepcional expresamente autorizado: ejecutar solo ese objeto, mantener el resto suspendido y no declararlo retoma. Mantener separados estado del proyecto y bloqueos concretos según el [componente 04](../Inicio/04_MEMORIA_PERSISTENTE_PLANTILLA.md); aplicar [06](../Inicio/06_PROMPT_REANUDACION_Y_TRASPASO.md) y [08](../Inicio/08_PAUSA_Y_REVISION_CONTINUIDAD.md) para continuidad.
 
 ## Identificación de la selección metodológica
 
@@ -29,7 +29,7 @@ Distinguir consultado (leído para evaluar), seleccionado (elegido para una nece
 
 ## Adopción en un proyecto existente
 
-Adoptar no es reiniciar ni cambiar solo una cabecera, y tampoco añade una sección por adopción al archivo de reglas del proyecto: sus reglas vigentes forman un solo bloque que se actualiza, y la versión adoptada se registra en la memoria. Con alcance humano suficiente, contrastar cambios pertinentes del kit con reglas, documentos y resultados existentes; identificar impactos, conciliar lo autorizado y verificar su aplicación según el [control del componente 04](../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md). Registrar referencia adoptada, requisitos aplicables, evidencia y pendientes en gobierno existente; no sustituir decisiones aprobadas ni levantar pausas. Si se autoriza solo revisión, entregar propuesta sin escritura. Cumplimiento parcial se declara por objeto y requisito, no como alineación general.
+Adoptar no es reiniciar ni cambiar solo una cabecera, y tampoco añade una sección por adopción al archivo de reglas del proyecto: sus reglas vigentes forman un solo bloque que se actualiza, y la versión adoptada se registra en la memoria. Con alcance humano suficiente, contrastar cambios pertinentes del kit con reglas, documentos y resultados existentes; identificar impactos, conciliar lo autorizado y verificar su aplicación según el [control del componente 04](../Inicio/04_MEMORIA_PERSISTENTE_PLANTILLA.md). Registrar referencia adoptada, requisitos aplicables, evidencia y pendientes en gobierno existente; no sustituir decisiones aprobadas ni levantar pausas. Si se autoriza solo revisión, entregar propuesta sin escritura. Cumplimiento parcial se declara por objeto y requisito, no como alineación general.
 
 ## Conducción de principio a fin
 
@@ -58,7 +58,7 @@ Dentro del permiso de escritura, alinear el corte en la memoria responsable y en
 
 ## Continuidad persistente en el recorrido común
 
-Aplicar el [protocolo obligatorio del núcleo 04](../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md) a todo proyecto continuado, incluso sin seleccionar organización documental ni módulo. Identificar MP existente o incluir archivo/sección responsable en la primera propuesta de escritura; crear/completar dentro del permiso y comprobar mínimo/guardado. Próximos pasos dispersos no la sustituyen. Conversación/solo lectura no activan escritura; informar persistencia pendiente solo si falta un registro necesario o una actualización material.
+Aplicar el [protocolo obligatorio del núcleo 04](../Inicio/04_MEMORIA_PERSISTENTE_PLANTILLA.md) a todo proyecto continuado, incluso sin seleccionar organización documental ni módulo. Identificar MP existente o incluir archivo/sección responsable en la primera propuesta de escritura; crear/completar dentro del permiso y comprobar mínimo/guardado. Próximos pasos dispersos no la sustituyen. Conversación/solo lectura no activan escritura; informar persistencia pendiente solo si falta un registro necesario o una actualización material.
 
 Antes de transición material contrastar corte, fuentes, permisos, resultados y siguiente acción, y registrar el cambio solo donde corresponde a su tipo según el componente 04. Enlaces correctos no demuestran coherencia. Una respuesta a una pregunta necesaria se incorpora al corte autorizado y se continúa lo habilitado; una aclaración lateral no exige otra confirmación. Tras compresión/retoma, recuperar desde fuentes responsables y limitar solo decisiones dependientes. Coordinación conserva estado propio y enlaza MP originales.
 
@@ -76,7 +76,7 @@ Resolver truncamientos dividiendo lecturas y recuperando el contenido requerido.
 
 Declarar inicialmente solo capacidades relevantes al encargo: lectura de archivos, consulta pública, interpretación visual, extracción de documentos, generación/visualización de artefactos, escritura, comandos o persistencia cuando correspondan. Una capacidad del modelo no asegura que la aplicación la exponga. No hacer inventario completo ni pruebas ajenas al objeto.
 
-La regla breve es la primera del [bloque de reglas](../01_Inicio_Universal/05_AGENTS_PLANTILLA.md); esta sección la desarrolla: herramienta disponible, acceso efectivo comprobado y autorización humana son tres cosas distintas.
+La regla breve es la primera del [bloque de reglas](../Inicio/05_AGENTS_PLANTILLA.md); esta sección la desarrolla: herramienta disponible, acceso efectivo comprobado y autorización humana son tres cosas distintas.
 
 ### Tres aspectos y su evidencia
 
@@ -163,4 +163,4 @@ Errores que hacen pasar por comprobado algo que no lo está. Vienen de un caso r
 
 - **Saltos de línea en Windows.** Reescribir un archivo de texto con una herramienta que convierte los finales de línea puede duplicarlos: aparecen líneas en blanco nuevas o un carácter de retorno de más, y los conteos y comparaciones dejan de coincidir. Después de reescribir un archivo, comprobar sus saltos de línea o compararlo con su versión anterior antes de darlo por bueno.
 - **Resúmenes hechos por otro modelo**, en [investigación](Investigacion/INVESTIGACION_CON_PROPOSITO.md).
-- **Navegador y maquetas**, en [prototipos y validación](../03_Modulos_Especializados/Sitios_y_Portales_Web/PROTOTIPOS_HTML_Y_VALIDACION.md).
+- **Navegador y maquetas**, en [prototipos y validación](../Modulos/Web/PROTOTIPOS_HTML_Y_VALIDACION.md).

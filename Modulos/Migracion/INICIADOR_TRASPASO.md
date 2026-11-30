@@ -1,6 +1,6 @@
 # Iniciador opcional de traspaso entre aplicaciones de IA
 
-Usar cuando el propósito ya sea un traspaso. Este archivo es una entrada operativa del kit, no un paquete de un proyecto ni una autorización de transferencia. Procedimiento alineado con módulo v1.3.0 / kit 3.27.2; comprobar siempre la versión disponible. Referencias: [componente 06](../../01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md) y [módulo](README.md).
+Usar cuando el propósito ya sea un traspaso. Este archivo es una entrada operativa del kit, no un paquete de un proyecto ni una autorización de transferencia. Procedimiento alineado con módulo v1.3.0 / kit 3.27.2; comprobar siempre la versión disponible. Referencias: [componente 06](../../Inicio/06_PROMPT_REANUDACION_Y_TRASPASO.md) y [módulo](README.md).
 
 ## Cómo activar este iniciador
 
@@ -21,15 +21,15 @@ El procedimiento es uno solo: los pasos 1–8 del bloque listo para copiar, al f
 Documentos que esos pasos nombran, para localizarlos desde aquí:
 
 - [README del kit](../../README.md) y [CHANGELOG](../../CHANGELOG.md): versión disponible y cambios de esa versión.
-- [Núcleo](../../01_Inicio_Universal/README.md), índices de [métodos](../../02_Metodos_Transversales/README.md) y [módulos](../README.md).
-- [Módulo de migración](README.md), su [anexo](ANEXO_COPIA_Y_COORDINACION.md), el [checklist de traspaso](CHECKLIST_TRASPASO.md) y los [perfiles de aplicación](../../04_Recursos_Reutilizables/Adaptadores/PERFILES_DE_APLICACION.md).
-- [Herramienta opcional de inventario y verificación](../../04_Recursos_Reutilizables/Codigo/Inventario_y_Verificacion/README.md).
+- [Núcleo](../../Inicio/README.md), índices de [métodos](../../Metodos/README.md) y [módulos](../README.md).
+- [Módulo de migración](README.md), su [anexo](ANEXO_COPIA_Y_COORDINACION.md), el [checklist de traspaso](CHECKLIST_TRASPASO.md) y los [perfiles de aplicación](../../Recursos/Adaptadores/PERFILES_DE_APLICACION.md).
+- [Herramienta opcional de inventario y verificación](../../Recursos/Herramientas/Inventario/README.md).
 
 El criterio de esta recepción es haber cumplido las lecturas necesarias y producido el resultado permitido por los datos y acceso reales. Un acuse de lectura no acredita diagnóstico, y la preparación del procedimiento no acredita que otra IA lo haya seguido.
 
 ## Primera persistencia y memoria responsable
 
-Al proponer guardar diagnóstico/plan o preparar entradas, incluir MP del encargo en esa unidad: archivo o sección equivalente, mínimo y enlace de lectura según el [protocolo 04](../../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md). Solo lectura conserva propuesta; permiso limitado a dos documentos no autoriza tercero. Comprobar guardado, enlace y contenido mínimo con la primera unidad autorizada, sin llamar recepción persistida a resultados dispersos.
+Al proponer guardar diagnóstico/plan o preparar entradas, incluir MP del encargo en esa unidad: archivo o sección equivalente, mínimo y enlace de lectura según el [protocolo 04](../../Inicio/04_MEMORIA_PERSISTENTE_PLANTILLA.md). Solo lectura conserva propuesta; permiso limitado a dos documentos no autoriza tercero. Comprobar guardado, enlace y contenido mínimo con la primera unidad autorizada, sin llamar recepción persistida a resultados dispersos.
 
 Guardar diagnóstico y MP del coordinador no completa la preparación de los proyectos. Antes de adaptar, recibir o cerrar, contrastar corte con entradas, diagnóstico y plan, no solo archivos editados. Destino conocido sustituye pendiente operativo; preservar diagnóstico anterior como histórico localizado o actualizar lo autorizado. MP del coordinador no sustituye ni modifica MP originales.
 
@@ -37,7 +37,7 @@ Antes de declarar preparada una prueba, aplicar la separación de materiales del
 
 ## Continuidad después de cada resultado
 
-Aplicar la conducción del [método común](../../02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md) y del módulo. La entrega de inventario, diagnóstico, preparación, adaptación o recepción incluye resultado/límites, siguiente paso recomendado y la pregunta mínima si falta un dato o decisión para ese paso. No dejar esa continuidad únicamente en los archivos ni esperar «con qué seguimos». Si ya hay permiso y dependencias satisfechas, continuar la unidad acordada; si falta permiso, proponer acción/rutas/resultado antes de pedirlo. Pausa/cierre conservan sus condiciones y destino pendiente bloquea adaptación, no inventario neutral.
+Aplicar la conducción del [método común](../../Metodos/CAPACIDADES_Y_METODO_GENERAL.md) y del módulo. La entrega de inventario, diagnóstico, preparación, adaptación o recepción incluye resultado/límites, siguiente paso recomendado y la pregunta mínima si falta un dato o decisión para ese paso. No dejar esa continuidad únicamente en los archivos ni esperar «con qué seguimos». Si ya hay permiso y dependencias satisfechas, continuar la unidad acordada; si falta permiso, proponer acción/rutas/resultado antes de pedirlo. Pausa/cierre conservan sus condiciones y destino pendiente bloquea adaptación, no inventario neutral.
 
 ## Del diagnóstico a la preparación por proyecto
 
@@ -49,7 +49,7 @@ Antes de regenerar un paquete, aplicar el contrato de entrada autónoma, corresp
 
 ## Contraste de alcance antes de reutilizar
 
-La regla completa está en el bloque, en el párrafo que comienza «Contrasta el encargo humano vigente», y se desarrolla en «Alcance vigente e inventario antes de seleccionar» del [módulo](README.md). Para el inventario por archivo, el tratamiento explícito de cada uno y el contraste entre origen y destino puede usarse la [herramienta opcional](../../04_Recursos_Reutilizables/Codigo/Inventario_y_Verificacion/README.md). Ejecutarla requiere el mismo permiso de lectura que la revisión manual; su resultado comprueba presencia y bytes, no lectura ni adecuación.
+La regla completa está en el bloque, en el párrafo que comienza «Contrasta el encargo humano vigente», y se desarrolla en «Alcance vigente e inventario antes de seleccionar» del [módulo](README.md). Para el inventario por archivo, el tratamiento explícito de cada uno y el contraste entre origen y destino puede usarse la [herramienta opcional](../../Recursos/Herramientas/Inventario/README.md). Ejecutarla requiere el mismo permiso de lectura que la revisión manual; su resultado comprueba presencia y bytes, no lectura ni adecuación.
 
 ## Alcance posterior al diagnóstico
 
@@ -89,7 +89,7 @@ Cumple la recepción sin que el usuario tenga que recordarte las referencias:
 1. Identifica encargo, datos conocidos, capacidades pertinentes y rutas autorizadas. Si se pidió aplicar el iniciador, comienza el primer paso permitido; no cierres con un mero acuse.
 2. Comprueba brevemente la carpeta responsable y sigue su iniciador, reglas y documentos vigentes: INICIO_PROYECTO.md y AGENTS.md si existen. Una carpeta coordinadora vacía acredita ausencia de documentación local, no de un propósito ya declarado. Si falta propósito suficiente, aplica etapa 0 antes de revisión extensa o estructura; pregunta y espera definición. Si solo falta la ruta del universo, pregunta ese dato y continúa lecturas metodológicas independientes dentro del acceso autorizado, sin inventariar fuera del alcance.
 3. Con definición suficiente, lee el README del kit y comprueba la versión realmente disponible; del CHANGELOG lee solo la entrada de esa versión y las que afecten al encargo. Resuelve la raíz del kit desde la ubicación de este iniciador si es comprobable, sin pedir al usuario que reescriba la ruta. Si las referencias no son accesibles, declara limitación y alternativa.
-4. Carpeta responsable nueva, incluida coordinación: lee el núcleo como fija el paso 5 del iniciador del kit, `00_INICIADOR_PARA_ORQUESTADOR.md`. Proyecto existente: orden propio, componente 06 y además 08 si hay pausa. Los proyectos inventariados conservan sus órdenes y estados; no reiniciar cada uno por crear un coordinador.
+4. Carpeta responsable nueva, incluida coordinación: lee el núcleo como fija el paso 5 del iniciador del kit, `Inicio/INICIADOR.md`. Proyecto existente: orden propio, componente 06 y además 08 si hay pausa. Los proyectos inventariados conservan sus órdenes y estados; no reiniciar cada uno por crear un coordinador.
 5. Consulta índices de métodos/módulos; lee íntegramente la ruta corta del módulo de migración, que es su README, y del anexo solo las secciones que el encargo necesite: copia, coordinación de varios proyectos o prueba de recepción. Lee solo los métodos y perfiles pertinentes al origen/destino conocidos o a la adaptación. No recorrer toda la biblioteca, registros de mantenimiento del kit ni perfiles por rutina.
 6. Recupera salidas truncadas por tramos hasta completar el contenido requerido: íntegro cuando se exige, entradas pertinentes completas cuando la consulta es selectiva. Si sigue inaccesible, declara cobertura y limita solo conclusiones dependientes; no confundir resumen o inventario con lectura. No ejecutar scripts de paquetes para resolver una lectura.
 7. Con universo autorizado, inventaría y diagnostica según el módulo. Distingue carpeta responsable, universo observado y proyectos seleccionados; excluye al coordinador de candidatos y distingue proyectos de kits/recursos. No asumas selección total, no levantes pausas ni pidas destino como requisito del inventario neutral.
@@ -98,7 +98,7 @@ Cumple la recepción sin que el usuario tenga que recordarte las referencias:
 Declara capacidades, acceso efectivo y fuentes que no puedas leer. No sustituir el orden propio por recepción nueva ni seleccionar perfiles desconocidos por suposición. Presenta diagnóstico/propuesta antes de escritura no autorizada; respeta etapa 0 cuando falte definición suficiente.
 
 Reglas de trabajo:
-Aplica el bloque de reglas del kit: [RUTA_DEL_KIT]/01_Inicio_Universal/05_AGENTS_PLANTILLA.md, sección «Bloque de reglas». Si no puedes leer ese archivo, dilo y pide que te lo peguen antes de continuar; no trabajes sin esas reglas.
+Aplica el bloque de reglas del kit: [RUTA_DEL_KIT]/Inicio/05_AGENTS_PLANTILLA.md, sección «Bloque de reglas». Si no puedes leer ese archivo, dilo y pide que te lo peguen antes de continuar; no trabajes sin esas reglas.
 
 Antes de preparar recepción, comprueba desde la vista entregable una entrada única, metadatos necesarios, estados/fechas separados, correspondencia de instrucciones heredadas y exclusiones; distingue preparación, acceso real, comprensión y aceptación según módulo. No uses respuestas del evaluador ni el chat para suplir el recorrido.
 

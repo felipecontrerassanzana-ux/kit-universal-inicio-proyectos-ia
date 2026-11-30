@@ -6,7 +6,7 @@ Ayudar a que una persona comprenda una respuesta o documento sin reconstruir el 
 
 ## Regla transversal de generación y mantenimiento documental
 
-La regla es la de continuidad de lectura del [bloque de reglas](../01_Inicio_Universal/05_AGENTS_PLANTILLA.md#bloque-de-reglas), la que empieza «Responder primero al encargo»; esta sección explica cómo aplicarla.
+La regla es la de continuidad de lectura del [bloque de reglas](../Inicio/05_AGENTS_PLANTILLA.md#bloque-de-reglas), la que empieza «Responder primero al encargo»; esta sección explica cómo aplicarla.
 
 La regla se aplica a informes, guías, planes, memorias, fichas, tablas, planillas, presentaciones, maquetas y conjuntos documentales según su forma. No depende de repositorio, publicación, módulo o proveedor. En una planilla, continuidad incluye nombres de hojas, instrucciones, unidades y relaciones; en una presentación, secuencia y transiciones; en una guía, requisitos, pasos y resultado esperado. No exigir convertirlos en informes ni revisar formatos que no están en el alcance.
 
@@ -90,7 +90,7 @@ Un informe para alguien que no es técnico, como una gerencia o un cliente, se e
 - **Hilo.** Contexto, qué pasó, qué se hizo, estado, costo, riesgos, lo que viene y recomendación. Cada sección prepara la siguiente.
 - **Para pedir una decisión,** mostrar avance concreto, no intenciones.
 
-La [plantilla de informe ejecutivo](../04_Recursos_Reutilizables/Plantillas/12_INFORME_EJECUTIVO.md) trae esta estructura.
+La [plantilla de informe ejecutivo](../Recursos/Plantillas/12_INFORME_EJECUTIVO.md) trae esta estructura.
 
 ## Orden de lectura entre archivos
 
@@ -130,8 +130,8 @@ Antes de la forma, la pertinencia: ¿cada sección le sirve a este lector para e
 
 Si el documento se entrega en PDF, se revisa también el archivo generado, página por página: títulos sueltos al pie, páginas casi vacías y espacio suficiente para la firma.
 
-La [revisión automática de redacción](../04_Recursos_Reutilizables/Codigo/Revision_de_Redaccion/README.md) señala las cuatro primeras cosas como candidatas; no decide ni reemplaza la lectura completa. Viene de un solo caso real, el mismo de la versión 3.1.0; el mantenimiento del kit no lo reprodujo.
+La [revisión automática de redacción](../Recursos/Herramientas/Redaccion/README.md) señala las cuatro primeras cosas como candidatas; no decide ni reemplaza la lectura completa. Viene de un solo caso real, el mismo de la versión 3.1.0; el mantenimiento del kit no lo reprodujo.
 
-Aplicar con [control de colaboración](CONTROL_COLABORACION_Y_DECISIONES.md) y la [guía de informes](../03_Modulos_Especializados/Proyectos_Documentales/LECTURA_Y_VALIDACION_DE_INFORMES.md).
+Aplicar con [control de colaboración](CONTROL_COLABORACION_Y_DECISIONES.md) y la [guía de informes](../Modulos/Documentales/LECTURA_Y_VALIDACION_DE_INFORMES.md).
 
-Ante un dato material cambiado, registrarlo donde corresponde a su tipo según el [núcleo 04](../01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md), dentro del permiso y con historia explícita. Las etiquetas de clasificación de afirmaciones no van en documentos para personas: ahí se escribe en lenguaje claro y los límites se declaran con palabras.
+Ante un dato material cambiado, registrarlo donde corresponde a su tipo según el [núcleo 04](../Inicio/04_MEMORIA_PERSISTENTE_PLANTILLA.md), dentro del permiso y con historia explícita. Las etiquetas de clasificación de afirmaciones no van en documentos para personas: ahí se escribe en lenguaje claro y los límites se declaran con palabras.

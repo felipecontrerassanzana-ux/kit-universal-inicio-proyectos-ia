@@ -19,7 +19,7 @@ retomar    lectura mecánica para abrir una sesión, en solo lectura: ubicación
            estado, estado vigente, Git, tamaños de los documentos, versión del kit y el
            entorno del equipo (WSL, Python, Git, gh, PowerShell, ruff). Ver entorno.py. Si el
            proyecto tiene INDICE.md y alguno no coincide con su carpeta, lo dice en unas líneas
-           (`Indices_de_carpeta/indices.py`); si no tiene o están en orden, calla.
+           (`Indices/indices.py`); si no tiene o están en orden, calla.
 carpeta   dice dónde está la carpeta de proyectos del equipo, que el instalador guarda en
            ~/.kit-universal/carpeta_proyectos.txt (SIN_CONFIGURAR, INEXISTENTE, GUARDADA) y,
            si el proyecto existe, si está dentro (DENTRO o FUERA). `retomar` trae lo mismo.
@@ -74,7 +74,7 @@ from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-sys.path.insert(1, str(Path(__file__).resolve().parents[1] / "Indices_de_carpeta"))
+sys.path.insert(1, str(Path(__file__).resolve().parents[1] / "Indices"))
 sys.path.insert(2, str(Path(__file__).resolve().parents[2] / "Adaptadores/Codex"))
 
 import cobertura  # noqa: E402
@@ -85,7 +85,7 @@ import estado_kit  # noqa: E402
 import estado_proyecto  # noqa: E402
 
 NOMBRE = "BITACORA_SESIONES.md"
-CONSUMO = Path(__file__).resolve().parents[2] / "Adaptadores" / "Claude_Code" / "consumo_por_proyecto.py"
+CONSUMO = Path(__file__).resolve().parents[2] / "Adaptadores" / "Claude" / "consumo_por_proyecto.py"
 EXCLUIDAS = {".git", "node_modules", ".venv", "venv", "__pycache__"}
 ENCABEZADO = (
     "# Bitácora de sesiones\n"

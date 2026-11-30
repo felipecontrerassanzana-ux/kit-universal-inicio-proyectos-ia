@@ -1,6 +1,6 @@
 # Guía del instalador
 
-Para quien abre el instalador por primera vez, o vuelve a él después. Funciona en Windows 10 y 11. En otro sistema, se instalan con `python instalar.py`, como explica la [guía de los comandos](<../../Adaptadores/Comandos_del_kit/README.md>).
+Para quien abre el instalador por primera vez, o vuelve a él después. Funciona en Windows 10 y 11. En otro sistema, se instalan con `python instalar.py`, como explica la [guía de los comandos](<../../Adaptadores/Comandos/README.md>).
 
 ## Para qué sirve
 

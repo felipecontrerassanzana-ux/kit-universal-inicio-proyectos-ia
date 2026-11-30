@@ -24,4 +24,4 @@ Pregunta/decisión y criterio acordado: [ ]. Evidencia necesaria cubierta y loca
 
 Salida fundada: [cerrar / ampliar acotadamente / transferir pendiente no bloqueante / mantener decisión pendiente]. Si se amplía: vacío y consulta útil [ ], resultado buscado y criterio de detención [ ]. Si se transfiere: efecto [ ], destinatario/responsable [ ], condición de resolución [ ]. Próximo paso propuesto o autorizado y fundamento: [ ].
 
-Reutilizar plan/registro existente; no fijar número universal de fuentes ni convertir la salida en permiso de otra fase. Véase [decisión de suficiencia](../../02_Metodos_Transversales/Investigacion/INVESTIGACION_CON_PROPOSITO.md).
+Reutilizar plan/registro existente; no fijar número universal de fuentes ni convertir la salida en permiso de otra fase. Véase [decisión de suficiencia](../../Metodos/Investigacion/INVESTIGACION_CON_PROPOSITO.md).

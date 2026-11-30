@@ -7,8 +7,8 @@ Uso:
 Lo usa `sesion.py retomar` en su bloque «Entorno disponible» (RK-159). Detecta por código, en solo lectura y con
 un tope de pocos segundos por consulta: el sistema operativo; WSL con sus distribuciones y su estado (sin arrancarlas
 y sin contar las de Docker Desktop); Python, sus otras versiones instaladas y si tiene pip; Git; `gh` y si tiene
-sesión; PowerShell 7 y Windows PowerShell 5.1 con PSScriptAnalyzer; ruff, como módulo de Python y en el PATH; y los módulos de Python que el kit necesita (`Codigo/modulos_python.json`: PyMuPDF y Pillow, para los informes); y la transcripción de audio, que es opcional y vive en un entorno propio
-(`Codigo/Transcripcion/transcribir.py`, RK-183).
+sesión; PowerShell 7 y Windows PowerShell 5.1 con PSScriptAnalyzer; ruff, como módulo de Python y en el PATH; y los módulos de Python que el kit necesita (`Recursos/Herramientas/modulos_python.json`: PyMuPDF y Pillow, para los informes); y la transcripción de audio, que es opcional y vive en un entorno propio
+(`Recursos/Herramientas/Transcripcion/transcribir.py`, RK-183).
 
 Existe porque una retoma propuso «ver qué hay en este equipo para probarlo (WSL o Docker)» cuando `wsl -l -v` lo
 respondía al instante, y nada lo recordaba tras un `/clear`. Se detecta y no se escribe en la memoria, porque un
@@ -166,7 +166,7 @@ def ruff(correr: Ejecutor, hallar: Callable[[str], str | None]) -> list[str]:
 
 
 def modulos_requeridos() -> list[dict[str, str]]:
-    """La lista única de módulos de Python que el kit necesita (`Codigo/modulos_python.json`); vacía si no se puede leer."""
+    """La lista única de módulos de Python que el kit necesita (`Recursos/Herramientas/modulos_python.json`); vacía si no se puede leer."""
     ruta = Path(__file__).resolve().parents[1] / "modulos_python.json"
     try:
         return list(json.loads(ruta.read_text(encoding="utf-8"))["modulos"])
@@ -202,7 +202,7 @@ def transcripcion(correr: Ejecutor, es_windows: bool, carpeta: Path | None = Non
     r = correr([str(python_propio), "-c", "import importlib.metadata as m; print(m.version('faster-whisper'))"], SEGUNDOS)
     version = version_en(decodificar(r[1])) if r and r[0] == 0 else ""
     if version:
-        return [f"TRANSCRIPCION: faster-whisper {version} (entorno propio en {carpeta}; se usa con `Codigo/Transcripcion/transcribir.py`)"]
+        return [f"TRANSCRIPCION: faster-whisper {version} (entorno propio en {carpeta}; se usa con `Recursos/Herramientas/Transcripcion/transcribir.py`)"]
     if r and r[0] == 126:
         return ["TRANSCRIPCION: SIN_COMPROBAR (acceso denegado al entorno propio)"]
     if r is None or (r[0] != 0 and b"PackageNotFoundError" not in r[1]):
@@ -215,7 +215,7 @@ def transcripcion(correr: Ejecutor, es_windows: bool, carpeta: Path | None = Non
         else:
             return ["TRANSCRIPCION: SIN_COMPROBAR (la consulta falló; no acredita ausencia)"]
     return ["TRANSCRIPCION: FALTA (opcional, para pasar audio y video a texto; se instala con "
-            "`Codigo/Transcripcion/transcribir.py instalar`, con autorización de la persona)"]
+            "`Recursos/Herramientas/Transcripcion/transcribir.py instalar`, con autorización de la persona)"]
 
 
 def informe(correr: Ejecutor = ejecutar, hallar: Callable[[str], str | None] = shutil.which,

@@ -277,7 +277,7 @@ MARCAS_DE_PROYECTO = ("AGENTS.md", "CLAUDE.md", "INICIO_PROYECTO.md", ".git")
 
 
 def es_el_kit(carpeta: Path) -> bool:
-    return (carpeta / "01_Inicio_Universal").is_dir() and (carpeta / "04_Recursos_Reutilizables").is_dir()
+    return (carpeta / "Inicio").is_dir() and (carpeta / "Recursos").is_dir()
 
 
 def linea_de_carpeta(raiz: Path) -> str:

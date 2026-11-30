@@ -8,7 +8,7 @@ Dice, en pocas líneas: la versión del kit local, la última publicada en GitHu
 de la rama principal; sin etiquetas, la punta de la rama), si hay acceso al repositorio y si los comandos
 instalados están al día. Solo consulta: `git fetch` actualiza las referencias del repositorio,
 no los archivos del kit, y nunca pide credenciales (sin acceso, lo dice y sigue). Una consulta lenta se
-corta a los pocos segundos. Ver también `Instalador_del_kit/pasos/13-actualizar-kit.ps1`, que actualiza.
+corta a los pocos segundos. Ver también `Recursos/Herramientas/Instalador/pasos/13-actualizar-kit.ps1`, que actualiza.
 """
 
 from __future__ import annotations
@@ -126,7 +126,7 @@ def informe(kit: Path = KIT, segundos: int = SEGUNDOS, inicio: Path | None = Non
                     atrasado = True
                     publicada = f"la última versión publicada es la {remota or 'desconocida'} ({etiqueta})" if etiqueta else f"GitHub tiene la versión {remota or 'desconocida'}"
                     lineas += [f"KIT_GITHUB: ATRASADO ({atras} commits; {publicada}, esta copia la {local})",
-                               "nota: actualizar con el instalador del kit (Mantenimiento, «Actualizar el kit», que también reinstala los comandos) o, con permiso de la persona, con la herramienta del kit `Instalador_del_kit/pasos/13-actualizar-kit.ps1 -Confirmado`; no editar el kit a mano"]
+                               "nota: actualizar con el instalador del kit (Mantenimiento, «Actualizar el kit», que también reinstala los comandos) o, con permiso de la persona, con la herramienta del kit `Recursos/Herramientas/Instalador/pasos/13-actualizar-kit.ps1 -Confirmado`; no editar el kit a mano"]
                 else:
                     lineas.append(f"KIT_GITHUB: AL_DIA (versión {remota or local})" + (f"; la copia tiene {adelante} commits que GitHub no tiene" if adelante else ""))
     instalados = comandos_instalados(inicio)

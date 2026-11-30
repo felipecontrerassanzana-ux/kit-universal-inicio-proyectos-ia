@@ -1,10 +1,10 @@
 # Checklist de traspaso
 
-Controles para preparar, recibir y transferir un proyecto entre aplicaciones o carpetas. Venían en el checklist 07 del núcleo; se aplican solo cuando el traspaso es el encargo. El [checklist 07](../../01_Inicio_Universal/07_CHECKLIST_ARRANQUE_Y_RECEPCION.md) sigue cubriendo el arranque y la continuidad de cualquier proyecto.
+Controles para preparar, recibir y transferir un proyecto entre aplicaciones o carpetas. Venían en el checklist 07 del núcleo; se aplican solo cuando el traspaso es el encargo. El [checklist 07](../../Inicio/07_CHECKLIST_ARRANQUE_Y_RECEPCION.md) sigue cubriendo el arranque y la continuidad de cualquier proyecto.
 
 ## Preparación y recepción
 
-Estos controles no activan migración en otros proyectos ni exigen crear un paquete nuevo. Usar el [componente 06](../../01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md) y el contrato del [módulo pertinente](README.md).
+Estos controles no activan migración en otros proyectos ni exigen crear un paquete nuevo. Usar el [componente 06](../../Inicio/06_PROMPT_REANUDACION_Y_TRASPASO.md) y el contrato del [módulo pertinente](README.md).
 
 - [ ] Cada proyecto/objeto tiene revisión suficiente: instrucciones y corte vigente completos; decisiones/fundamentos, trabajo parcial y evidencia necesarios localizados; cobertura y exclusiones con efecto.
 - [ ] Entrada existente o preparada conecta contexto necesario y razones con fuentes/cortes/localizadores; resumen e índice no sustituyen originales ni acreditan lectura.

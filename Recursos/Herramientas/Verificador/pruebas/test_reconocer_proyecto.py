@@ -191,7 +191,7 @@ class PruebasCarpeta(Base):
         self.assertIn("\nCARPETA: UN_PROYECTO\n", rp.informe(self.raiz, None))
 
     def test_carpeta_que_contiene_el_kit_no_se_reconoce(self) -> None:
-        for ruta in ("Kit/01_Inicio_Universal/a.md", "Kit/04_Recursos_Reutilizables/b.md"):
+        for ruta in ("Kit/Inicio/a.md", "Kit/Recursos/b.md"):
             escribir(self.raiz, ruta, "x\n")
         texto = rp.informe(self.raiz, None)
         self.assertIn("CARPETA: CONTIENE_EL_KIT", texto)
@@ -216,8 +216,8 @@ class PruebasCarpeta(Base):
         escribir(self.raiz, "Dos/CLAUDE.md", "@AGENTS.md\n")
         escribir(self.raiz, "Dos/Documentos/MEMORIA_PERSISTENTE.md", memoria("3.0.0"))
         escribir(self.raiz, "Notas/a.md", "x\n")
-        escribir(self.raiz, "Kit/01_Inicio_Universal/a.md", "x\n")
-        escribir(self.raiz, "Kit/04_Recursos_Reutilizables/b.md", "x\n")
+        escribir(self.raiz, "Kit/Inicio/a.md", "x\n")
+        escribir(self.raiz, "Kit/Recursos/b.md", "x\n")
         texto = rp.tablero(self.raiz, "3.19.0") or ""
         self.assertIn("| Uno | EN_EJECUCION | 3.19.0 |", texto)
         self.assertIn("| Dos | sin línea de estado | 3.0.0 (atrasada) |", texto)

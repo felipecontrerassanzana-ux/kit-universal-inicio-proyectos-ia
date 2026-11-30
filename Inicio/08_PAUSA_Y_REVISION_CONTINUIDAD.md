@@ -8,7 +8,7 @@ Pausar solo por indicación humana explícita. Preservar decisiones y antecedent
 
 La pausa de un proyecto no autoriza escribir en otro. La revisión de continuidad solicitada durante una pausa se limita a ese objeto; no es una retoma de desarrollo.
 
-Si la aplicación en uso permite denegar técnicamente la escritura en la carpeta, puede proponerse como refuerzo de la pausa. No sustituye el acta ni la indicación humana; declarar qué cubre y qué no, y registrar que su retiro forma parte de la retoma. Los [perfiles por aplicación](../04_Recursos_Reutilizables/Adaptadores/PERFILES_DE_APLICACION.md) indican el mecanismo cuando está definido.
+Si la aplicación en uso permite denegar técnicamente la escritura en la carpeta, puede proponerse como refuerzo de la pausa. No sustituye el acta ni la indicación humana; declarar qué cubre y qué no, y registrar que su retiro forma parte de la retoma. Los [perfiles por aplicación](../Recursos/Adaptadores/PERFILES_DE_APLICACION.md) indican el mecanismo cuando está definido.
 
 ## Revisión previa
 
@@ -44,7 +44,7 @@ Si la aplicación en uso permite denegar técnicamente la escritura en la carpet
 2. Verificar cambios desde el corte y explicar discrepancias. Repetir controles por cambios, vigencia o riesgo; no por rutina.
 3. Comprobar la indicación de retoma y el alcance de la tarea. Una autorización de documentación no habilita publicación o producción.
 4. Registrar la retoma como decisión, con su alcance, y EN_EJECUCION (o ACTIVO con correspondencia) en la memoria y en la línea de estado del archivo de reglas, conservando el acta de pausa.
-5. Continuar la acción autorizada y actualizar la continuidad después del cambio material. Al concluir la unidad, comunicar resultado, límites y siguiente paso compatible; proceder si está habilitado o pedir la decisión mínima si falta, según el [recorrido común](../02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md).
+5. Continuar la acción autorizada y actualizar la continuidad después del cambio material. Al concluir la unidad, comunicar resultado, límites y siguiente paso compatible; proceder si está habilitado o pedir la decisión mínima si falta, según el [recorrido común](../Metodos/CAPACIDADES_Y_METODO_GENERAL.md).
 
 ## Checklist de salida
 
@@ -65,6 +65,6 @@ Antes de pausar, comprobar estado, alcance y fundamento desde instrucciones, mem
 
 Adopción del kit, revisión de continuidad, recepción de traspaso y cambio de estado son acciones independientes. Una pausa o retoma exige indicación humana explícita; adopción o recepción no la sustituyen. Revisión o ajuste documental excepcional durante pausa se limita al objeto autorizado. No pausar todas las carpetas ni retomar proyectos por inventario o actualización metodológica.
 
-Registrar estado, alcance/fase, fecha, indicación humana y fundamento localizado en documentos responsables existentes. Con permiso, registrar el cambio donde corresponde a su tipo según el componente 04; conservar historial y corte recuperable. Índices transversales remiten a esta evidencia sin duplicarla. Separar estado del proyecto, avance del traspaso y vigencia del paquete según el [módulo opcional](../03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md).
+Registrar estado, alcance/fase, fecha, indicación humana y fundamento localizado en documentos responsables existentes. Con permiso, registrar el cambio donde corresponde a su tipo según el componente 04; conservar historial y corte recuperable. Índices transversales remiten a esta evidencia sin duplicarla. Separar estado del proyecto, avance del traspaso y vigencia del paquete según el [módulo opcional](../Modulos/Migracion/README.md).
 
 Aplicar los [criterios comunes de estado](04_MEMORIA_PERSISTENTE_PLANTILLA.md) sin exigir módulo de migración. Su selección solo añade avance del traspaso y vigencia del paquete cuando ese sea el objeto.

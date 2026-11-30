@@ -18,7 +18,7 @@ El motor con planes reales sí puede ejecutar scripts: no ejecutarlo sin revisar
 
 ## Procedencia
 
-[Inventario técnico de procedencia](PROCEDENCIA.json) conserva archivos y adaptaciones. Las [atribuciones históricas](Metadatos_Procedencia/ATRIBUCIONES.md) están separadas de las instrucciones generales y no pertenecen al recorrido de inicio. Conservar los metadatos necesarios al redistribuir el recurso; no trasladarlos como contenido del proyecto nuevo. La copia interna no exige acceso al origen ni se sincroniza automáticamente. La procedencia no concede una licencia nueva; comprobar licencias antes de redistribuir fuera del alcance autorizado.
+[Inventario técnico de procedencia](PROCEDENCIA.json) conserva archivos y adaptaciones. Las [atribuciones históricas](Procedencia/ATRIBUCIONES.md) están separadas de las instrucciones generales y no pertenecen al recorrido de inicio. Conservar los metadatos necesarios al redistribuir el recurso; no trasladarlos como contenido del proyecto nuevo. La copia interna no exige acceso al origen ni se sincroniza automáticamente. La procedencia no concede una licencia nueva; comprobar licencias antes de redistribuir fuera del alcance autorizado.
 
 ## Omisiones y límites
 

@@ -15,14 +15,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import alcance_del_flujo as af  # noqa: E402
 
-CC = "04_Recursos_Reutilizables/Adaptadores/Claude_Code/pruebas"
-CMD = "04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/pruebas"
-SES = "04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/pruebas"
-INS = "04_Recursos_Reutilizables/Codigo/Instalador_del_kit/pruebas"
-MUD = "04_Recursos_Reutilizables/Codigo/Mover_proyecto/pruebas"
-NUC = "04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/pruebas"
-VER = "04_Recursos_Reutilizables/Codigo/Verificador_de_proyecto/pruebas"
-PDF = "04_Recursos_Reutilizables/Codigo/Generador_PDF/pruebas"
+CC = "Recursos/Adaptadores/Claude/pruebas"
+CMD = "Recursos/Adaptadores/Comandos/pruebas"
+SES = "Recursos/Herramientas/Sesion/pruebas"
+INS = "Recursos/Herramientas/Instalador/pruebas"
+MUD = "Recursos/Herramientas/Mudanza/pruebas"
+NUC = "Recursos/Herramientas/Windows/pruebas"
+VER = "Recursos/Herramientas/Verificador/pruebas"
+PDF = "Recursos/Herramientas/Informes/pruebas"
 BAN = "Mantenimiento/Banco_de_pruebas/pruebas"
 MAN = "Mantenimiento/Herramientas/pruebas"
 CARPETAS = {c: "python" for c in (CC, CMD, SES, MUD, VER, PDF, BAN, MAN)} | {INS: "powershell", NUC: "powershell"}
@@ -42,42 +42,42 @@ class PruebasLoQueCorreSegunLoQueCambio(unittest.TestCase):
         self.assertEqual(todas([af.SESION + '/escribir_estado.py']), sorted([SES, BAN]))
 
     def test_documentos_sin_cambio_del_visor_no_disparan_conversion_global(self) -> None:
-        cambiados = ["README.md", "Mantenimiento/ROADMAP_KIT.md", "CHANGELOG.md", "01_Inicio_Universal/05_AGENTS_PLANTILLA.md"]
+        cambiados = ["README.md", "Mantenimiento/ROADMAP_KIT.md", "CHANGELOG.md", "Inicio/05_AGENTS_PLANTILLA.md"]
         self.assertEqual(todas(cambiados), [])
         self.assertEqual(grupo("analisis", cambiados), ["no"])
 
     def test_una_imagen_o_un_texto_no_corren_nada(self) -> None:
-        self.assertEqual(todas(["04_Recursos_Reutilizables/Imagenes/ciclo.svg", "notas.txt"]), [])
+        self.assertEqual(todas(["Recursos/Imagenes/ciclo.svg", "notas.txt"]), [])
 
     def test_el_documento_de_una_herramienta_no_corre_sus_pruebas(self) -> None:
-        self.assertEqual(todas(["04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/README.md"]), [])
-        self.assertEqual(todas(["04_Recursos_Reutilizables/Codigo/Mover_proyecto/README.md"]), [])
+        self.assertEqual(todas(["Recursos/Herramientas/Sesion/README.md"]), [])
+        self.assertEqual(todas(["Recursos/Herramientas/Mudanza/README.md"]), [])
 
     def test_un_comando_corre_las_pruebas_de_los_comandos_y_la_de_las_guias(self) -> None:
-        cambiados = ["04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills/kit-retomar/SKILL.md"]
+        cambiados = ["Recursos/Adaptadores/Comandos/skills/kit-retomar/SKILL.md"]
         self.assertEqual(grupo("documentos", cambiados), [CMD])
         self.assertEqual(grupo("demas", cambiados), [])
         self.assertEqual(grupo("analisis", cambiados), ["no"])
 
     def test_codigo_y_documentos_juntos_corren_en_el_grupo_del_codigo_y_enteras(self) -> None:
-        cambiados = ["README.md", "04_Recursos_Reutilizables/Codigo/Instalador_del_kit/mantenimiento.ps1"]
+        cambiados = ["README.md", "Recursos/Herramientas/Instalador/mantenimiento.ps1"]
         self.assertEqual(grupo("powershell", cambiados), [INS])
         self.assertEqual(grupo("documentos", cambiados), [])
         elegidas, _ = af.seleccionar(cambiados, "", CARPETAS)
         self.assertTrue(elegidas[INS].entera)
 
     def test_cambiar_un_script_de_prueba_corre_solo_ese_script(self) -> None:
-        cambiados = ["04_Recursos_Reutilizables/Codigo/Instalador_del_kit/pruebas/probar-pasos.ps1"]
+        cambiados = ["Recursos/Herramientas/Instalador/pruebas/probar-pasos.ps1"]
         self.assertEqual(grupo("powershell", cambiados), [INS])
         elegidas, _ = af.seleccionar(cambiados, "", CARPETAS)
         self.assertEqual((elegidas[INS].scripts, elegidas[INS].entera), ({"probar-pasos.ps1"}, False))
 
     def test_el_codigo_de_una_herramienta_sin_dependientes_corre_solo_las_suyas(self) -> None:
-        self.assertEqual(todas(["04_Recursos_Reutilizables/Codigo/Generador_PDF/generar_pdf.py"]), [PDF])
-        self.assertEqual(todas(["04_Recursos_Reutilizables/Codigo/Verificador_de_proyecto/verificar_proyecto.py"]), sorted([VER, BAN]))
+        self.assertEqual(todas(["Recursos/Herramientas/Informes/generar_pdf.py"]), [PDF])
+        self.assertEqual(todas(["Recursos/Herramientas/Verificador/verificar_proyecto.py"]), sorted([VER, BAN]))
 
     def test_sesion_corre_la_suya_y_la_del_banco_que_la_ejecuta(self) -> None:
-        cambiados = ["04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/sesion.py"]
+        cambiados = ["Recursos/Herramientas/Sesion/sesion.py"]
         self.assertEqual(todas(cambiados), sorted([SES, BAN]))
         self.assertEqual(grupo("mudanza", cambiados), [])
         self.assertEqual(grupo("sesion", cambiados), [SES])
@@ -85,27 +85,27 @@ class PruebasLoQueCorreSegunLoQueCambio(unittest.TestCase):
         self.assertEqual(grupo("analisis", cambiados), ["no"])  # el de PowerShell; ruff corre siempre, en Linux
 
     def test_la_mudanza_arrastra_a_quien_la_usa_de_forma_transitiva(self) -> None:
-        cambiados = ["04_Recursos_Reutilizables/Codigo/Mover_proyecto/restos_de_ruta.py"]
+        cambiados = ["Recursos/Herramientas/Mudanza/restos_de_ruta.py"]
         # sesión importa restos_de_ruta; el banco ejecuta sesión; el instalador ejecuta mover_carpeta.
         self.assertEqual(todas(cambiados), sorted([SES, INS, MUD, BAN]))
 
     def test_cambiar_solo_las_pruebas_no_arrastra_a_los_dependientes(self) -> None:
-        self.assertEqual(todas(["04_Recursos_Reutilizables/Codigo/Mover_proyecto/pruebas/test_copia_verificada.py"]), [MUD])
-        self.assertEqual(todas(["04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/pruebas/test_sesion.py"]), [SES])
+        self.assertEqual(todas(["Recursos/Herramientas/Mudanza/pruebas/test_copia_verificada.py"]), [MUD])
+        self.assertEqual(todas(["Recursos/Herramientas/Sesion/pruebas/test_sesion.py"]), [SES])
 
     def test_una_dependencia_de_un_archivo_cuenta_solo_ese_archivo(self) -> None:
         # La mudanza usa instalar.py, no los SKILL.md ni el resto de los comandos.
-        instalar = ["04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/instalar.py"]
+        instalar = ["Recursos/Adaptadores/Comandos/instalar.py"]
         self.assertEqual(todas(instalar), sorted([CMD, SES, INS, MUD, BAN]))
-        otro = ["04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/otro.py"]
+        otro = ["Recursos/Adaptadores/Comandos/otro.py"]
         self.assertEqual(todas(otro), [CMD])
 
     def test_el_adaptador_de_claude_code_arrastra_a_sesion_y_al_instalador(self) -> None:
-        cambiados = ["04_Recursos_Reutilizables/Adaptadores/Claude_Code/pausa.settings.json"]
+        cambiados = ["Recursos/Adaptadores/Claude/pausa.settings.json"]
         self.assertEqual(todas(cambiados), sorted([CC, SES, INS, BAN]))
 
     def test_el_nucleo_recuperable_corre_el_suyo_y_el_del_instalador(self) -> None:
-        cambiados = ["04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/motor-instalacion.ps1"]
+        cambiados = ["Recursos/Herramientas/Windows/motor-instalacion.ps1"]
         self.assertEqual(todas(cambiados), [INS, NUC])
         self.assertEqual(grupo("powershell", cambiados), [INS, NUC])
         self.assertEqual(grupo("demas", cambiados), [])
@@ -114,14 +114,14 @@ class PruebasLoQueCorreSegunLoQueCambio(unittest.TestCase):
         self.assertEqual(todas(["Instalador del kit.cmd"]), [INS])
 
     def test_los_archivos_sin_pruebas_solo_corren_el_analisis(self) -> None:
-        for archivo in ("ruff.toml", "04_Recursos_Reutilizables/Imagenes/generar_diagramas.py"):
+        for archivo in ("ruff.toml", "Recursos/Imagenes/generar_diagramas.py"):
             self.assertEqual(todas([archivo]), [], archivo)
             self.assertEqual(grupo("analisis", [archivo]), ["no"], archivo)  # solo ruff, en Linux, los mira
         self.assertEqual(todas(["LICENSE"]), [])
         self.assertEqual(grupo("documentos", None), [])  # corriendo todo, nada queda en el grupo de documentos
 
     def test_un_archivo_de_ninguna_herramienta_corre_todo(self) -> None:
-        self.assertEqual(todas(["03_Modulos_Especializados/datos.json"]), sorted(CARPETAS))
+        self.assertEqual(todas(["Modulos/datos.json"]), sorted(CARPETAS))
 
     def test_en_github_el_flujo_y_el_fin_de_linea_corren_todo(self) -> None:
         for archivo in (".github/workflows/comprobar.yml", ".gitattributes"):
@@ -144,7 +144,7 @@ class PruebasLoQueCorreSegunLoQueCambio(unittest.TestCase):
         self.assertNotIn("Requiere copia nueva local", af.resumen("todos", [".gitattributes"], False, CARPETAS))  # allí corre todo
 
     def test_en_el_equipo_un_archivo_desconocido_sigue_corriendo_todo(self) -> None:
-        cambiados = [".github/workflows/comprobar.yml", "03_Modulos_Especializados/datos.json"]
+        cambiados = [".github/workflows/comprobar.yml", "Modulos/datos.json"]
         self.assertEqual(af.decidir("todos", cambiados, False, CARPETAS, local=True), sorted(CARPETAS))
 
     def test_gitignore_no_corre_pruebas_en_ningun_lado(self) -> None:
@@ -184,10 +184,10 @@ class PruebasLoQueCorreSegunLoQueCambio(unittest.TestCase):
 
 class PruebasElResumen(unittest.TestCase):
     def test_dice_por_que_corre_cada_carpeta(self) -> None:
-        texto = af.resumen("todos", ["04_Recursos_Reutilizables/Codigo/Mover_proyecto/restos_de_ruta.py"], False, CARPETAS)
-        self.assertIn(f"- `{MUD}`: cambió `04_Recursos_Reutilizables/Codigo/Mover_proyecto/restos_de_ruta.py`", texto)
-        self.assertIn(f"- `{SES}`: depende de `04_Recursos_Reutilizables/Codigo/Mover_proyecto`", texto)
-        self.assertIn(f"- `{BAN}`: depende de `04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion`", texto)
+        texto = af.resumen("todos", ["Recursos/Herramientas/Mudanza/restos_de_ruta.py"], False, CARPETAS)
+        self.assertIn(f"- `{MUD}`: cambió `Recursos/Herramientas/Mudanza/restos_de_ruta.py`", texto)
+        self.assertIn(f"- `{SES}`: depende de `Recursos/Herramientas/Mudanza`", texto)
+        self.assertIn(f"- `{BAN}`: depende de `Recursos/Herramientas/Sesion`", texto)
 
     def test_dice_que_parte_corre(self) -> None:
         texto = af.resumen("documentos", [".github/workflows/comprobar.yml"], False, CARPETAS, local=True)
@@ -592,12 +592,12 @@ class PruebasElPlanDelFlujo(unittest.TestCase):
         self.assertEqual(json.loads(plan["matriz"]), {"include": []})
 
     def test_un_cambio_de_una_herramienta_arranca_solo_el_trabajo_de_su_grupo(self) -> None:
-        plan = self.plan(["04_Recursos_Reutilizables/Codigo/Generador_PDF/generar.py"])
+        plan = self.plan(["Recursos/Herramientas/Informes/generar.py"])
         self.assertEqual((plan["hay_pruebas"], plan["analisis"]), ("si", "no"))
         self.assertEqual(self.nombres(plan), ["demas"])
 
     def test_el_powershell_arranca_los_dos_interpretes(self) -> None:
-        plan = self.plan(["04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/motor.ps1"])
+        plan = self.plan(["Recursos/Herramientas/Windows/motor.ps1"])
         self.assertEqual([n for n in self.nombres(plan) if "PowerShell" in n], ["PowerShell 7", "Windows PowerShell 5.1"])
 
     def test_con_todo_o_sin_saber_que_cambio_arranca_todo(self) -> None:

@@ -116,7 +116,7 @@ La prueba en nueva sesión debe recuperar desde archivos alcance, decisiones/per
 
 ## Traspasos, cuando sean el encargo
 
-Los controles de preparación, recepción y transferencia de un traspaso están en el [checklist de traspaso](../03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/CHECKLIST_TRASPASO.md) del módulo de migración. No se aplican a un proyecto que no migra.
+Los controles de preparación, recepción y transferencia de un traspaso están en el [checklist de traspaso](../Modulos/Migracion/CHECKLIST_TRASPASO.md) del módulo de migración. No se aplican a un proyecto que no migra.
 
 ## Continuidad, fuentes y cierre
 
@@ -139,7 +139,7 @@ El estado BLOQUEADO del acuse requiere causa concreta y alcance afectado. Un dat
 - [ ] Aceptación exigida sigue criterios acordados: no se inventa una puerta de aprobación en cada paso ni se ejecuta una nueva fase por proponerla.
 - [ ] Continuidad en chat y registros responsables compatible cuando hay escritura; conversación acotada, pausa y cierre no activan nuevas fases ni seguimiento automático.
 
-Aplicar el [recorrido común](../02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md) a cada transición pertinente, sin checklist por cada mensaje.
+Aplicar el [recorrido común](../Metodos/CAPACIDADES_Y_METODO_GENERAL.md) a cada transición pertinente, sin checklist por cada mensaje.
 
 ## Comprobación de instrucciones y recursos reutilizables
 
@@ -249,4 +249,4 @@ Casos de contraste editorial: árbol viejo con enlaces válidos permanece INCUMP
 - [ ] Elaboración, comprobación, aceptación y entrega se distinguen por objeto/versión y evidencia, sin transición automática.
 - [ ] Criterios incumplidos permanecen visibles; pendientes transferidos tienen responsable/destino y condición; cambios materiales de criterio conservan acuerdo y fundamento.
 
-Aplicar según [cierre por resultado](../03_Modulos_Especializados/README.md); no crea pruebas ni expedientes obligatorios.
+Aplicar según [cierre por resultado](../Modulos/README.md); no crea pruebas ni expedientes obligatorios.

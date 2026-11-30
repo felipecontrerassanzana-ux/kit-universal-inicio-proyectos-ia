@@ -23,7 +23,7 @@ def escribir(raiz: Path, ruta: str, texto: str) -> None:
 def kit_minimo(raiz: Path) -> None:
     escribir(raiz, "README.md", "**Versión metodológica: 1.2.3 · fecha**\n\n- **Versión 1.2.3, del 2026-01-01.**\n")
     escribir(raiz, "CHANGELOG.md", "# Cambios\n\n## [Sin publicar]\n\n## [1.2.3] - 2026-01-01\n")
-    escribir(raiz, "04_Recursos_Reutilizables/Plantillas/11_X.md", "Metodología sin ruta.\n")
+    escribir(raiz, "Recursos/Plantillas/11_X.md", "Metodología sin ruta.\n")
 
 
 class PruebasEnlaces(unittest.TestCase):
@@ -99,14 +99,14 @@ class PruebasVersionMarcadoresIndices(unittest.TestCase):
     def test_cabecera_de_version_desfasada_fuera_del_readme(self) -> None:
         escribir(self.raiz, "README.md", "**Versión metodológica: 1.2.3 · f**\n\n- **Versión 1.2.3, del 2026-01-01.**\n")
         escribir(self.raiz, "MANUAL_USUARIO.md", "Versión del kit 1.2.0 · 2026-01-01. Texto.\n")
-        escribir(self.raiz, "03_Modulos_Especializados/M/README.md", "Módulo · referencia kit 1.2.0; no se comprueba.\n")
+        escribir(self.raiz, "Modulos/M/README.md", "Módulo · referencia kit 1.2.0; no se comprueba.\n")
         escribir(self.raiz, "Mantenimiento/NOTA.md", "referencia kit 0.0.1\n")
         problemas = ck.comprobar_version(self.raiz)
         self.assertEqual(len(problemas), 2)
         self.assertTrue(any("MANUAL_USUARIO.md dice kit 1.2.0" in p for p in problemas))
 
     def test_marcador_de_ruta_en_plantilla(self) -> None:
-        escribir(self.raiz, "04_Recursos_Reutilizables/Plantillas/11_X.md", "uno\nDetalle: [RUTA_DEL_KIT]/x.md\n")
+        escribir(self.raiz, "Recursos/Plantillas/11_X.md", "uno\nDetalle: [RUTA_DEL_KIT]/x.md\n")
         problemas = ck.comprobar_marcadores(self.raiz)
         self.assertEqual(len(problemas), 1)
         self.assertIn("11_X.md:2", problemas[0])
@@ -161,7 +161,7 @@ class PruebasVersionMarcadoresIndices(unittest.TestCase):
         self.assertEqual(ck.comprobar_raiz(self.raiz), [])
 
     def test_comando_inexistente_y_comando_sin_mencionar(self) -> None:
-        carpeta = "04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills"
+        carpeta = "Recursos/Adaptadores/Comandos/skills"
         escribir(self.raiz, f"{carpeta}/kit-uno/SKILL.md", "x\n")
         escribir(self.raiz, f"{carpeta}/kit-dos/SKILL.md", "x\n")
         escribir(self.raiz, "README.md", "linea uno\n\n`/kit-uno` y `/kit-fantasma`; en OpenCode, `@kit-dos`.\n")
@@ -172,7 +172,7 @@ class PruebasVersionMarcadoresIndices(unittest.TestCase):
         self.assertIn("kit-fantasma", problemas[0])
 
     def test_comando_ausente_de_un_documento(self) -> None:
-        carpeta = "04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills"
+        carpeta = "Recursos/Adaptadores/Comandos/skills"
         escribir(self.raiz, f"{carpeta}/kit-uno/SKILL.md", "x\n")
         escribir(self.raiz, "README.md", "`/kit-uno`\n")
         escribir(self.raiz, "MANUAL_USUARIO.md", "sin comandos\n")
@@ -181,7 +181,7 @@ class PruebasVersionMarcadoresIndices(unittest.TestCase):
         self.assertIn("MANUAL_USUARIO.md no menciona", problemas[0])
 
     def test_comandos_neutrales_y_prefijos_de_las_tres_aplicaciones(self) -> None:
-        carpeta = "04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills"
+        carpeta = "Recursos/Adaptadores/Comandos/skills"
         escribir(self.raiz, f"{carpeta}/kit-uno/SKILL.md", "x\n")
         for prefijo in ("", "/", "$", "@"):
             with self.subTest(prefijo=prefijo):
@@ -190,7 +190,7 @@ class PruebasVersionMarcadoresIndices(unittest.TestCase):
                 self.assertEqual(ck.comprobar_comandos(self.raiz), [])
 
     def test_comandos_inexistentes_neutrales_y_codex_no_se_omiten(self) -> None:
-        carpeta = "04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills"
+        carpeta = "Recursos/Adaptadores/Comandos/skills"
         escribir(self.raiz, f"{carpeta}/kit-uno/SKILL.md", "x\n")
         escribir(self.raiz, "MANUAL_USUARIO.md", "`/kit-uno`\n")
         for prefijo in ("", "$"):
@@ -201,14 +201,14 @@ class PruebasVersionMarcadoresIndices(unittest.TestCase):
                 self.assertIn("nombra «kit-fantasma», que no existe", problemas[0])
 
     def test_una_ruta_o_un_nombre_parcial_no_acreditan_un_comando(self) -> None:
-        carpeta = "04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills"
+        carpeta = "Recursos/Adaptadores/Comandos/skills"
         escribir(self.raiz, f"{carpeta}/kit-uno/SKILL.md", "x\n")
         escribir(self.raiz, "MANUAL_USUARIO.md", "`/kit-uno`\n")
         escribir(self.raiz, "README.md", "`carpeta/kit-uno` y `otro-kit-uno`\n")
         self.assertEqual(ck.comprobar_comandos(self.raiz), ["comandos: README.md no menciona «kit-uno»"])
 
     def _skill(self, carpeta: str, cabecera: str, cuerpo: str = "texto\n") -> None:
-        base = "04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills"
+        base = "Recursos/Adaptadores/Comandos/skills"
         escribir(self.raiz, f"{base}/{carpeta}/SKILL.md", f"---\n{cabecera}\n---\n{cuerpo}")
 
     def test_skill_valida(self) -> None:
@@ -232,7 +232,7 @@ class PruebasVersionMarcadoresIndices(unittest.TestCase):
     def test_skill_demasiado_larga_o_sin_encabezado(self) -> None:
         self._skill("kit-uno", "name: kit-uno\ndescription: Algo.", "línea\n" * 500)
         self.assertEqual(len(ck.comprobar_skills(self.raiz)), 1)
-        base = "04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills"
+        base = "Recursos/Adaptadores/Comandos/skills"
         escribir(self.raiz, f"{base}/kit-uno/SKILL.md", "sin encabezado\n")
         problemas = ck.comprobar_skills(self.raiz)
         self.assertEqual(len(problemas), 4)  # sin encabezado, name vacío distinto de la carpeta, name mal formado y sin descripción

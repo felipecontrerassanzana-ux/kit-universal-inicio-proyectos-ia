@@ -218,7 +218,7 @@ class PruebasConCRLF(Base):
 class PruebasPublicar(Base):
     def test_publicar_concilia_kit_en_cabecera_sin_reescribir_cuerpo_historico(self) -> None:
         self.registrar(changelog=[{'tipo': 'Corregido', 'linea': 'Cabeceras'}])
-        p = self.raiz / '03_Modulos_Especializados/Iniciador.md'
+        p = self.raiz / 'Modulos/Iniciador.md'
         p.parent.mkdir(parents=True)
         p.write_text('# Iniciador\n\nAlineado con kit 1.0.0.\n' + '\n' * 10 + 'Antecedente: kit 1.0.0.\n', encoding='utf-8')
         self.publicar()

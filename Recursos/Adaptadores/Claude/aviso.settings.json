@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python -I \"RUTA_DEL_KIT/04_Recursos_Reutilizables/Adaptadores/Claude_Code/aviso_conversacion.py\"",
+            "command": "python -I \"RUTA_DEL_KIT/Recursos/Adaptadores/Claude/aviso_conversacion.py\"",
             "timeout": 10
           }
         ]
@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python -I \"RUTA_DEL_KIT/04_Recursos_Reutilizables/Adaptadores/Claude_Code/aviso_sesion.py\"",
+            "command": "python -I \"RUTA_DEL_KIT/Recursos/Adaptadores/Claude/aviso_sesion.py\"",
             "timeout": 10
           }
         ]

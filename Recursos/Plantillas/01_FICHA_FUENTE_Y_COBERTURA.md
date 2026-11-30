@@ -30,4 +30,4 @@ Se revisó [ ]. No se revisó [ ] por [ ]. Este análisis permite concluir [ ] y
 
 Afirmación relevante / localizador: [ ]. Interpretación y límite: [ ]. Supuesto necesario, si existe: [ ]. Consecuencia para la pregunta: [ ]. Fuente independiente o derivada de otra: [ ].
 
-Discrepancia y otra fuente/localizador: [ ]. Mismo objeto/período/unidad/alcance o diferencia: [ ]. Tratamiento y fundamento: [ ]. Autoridad pendiente: [ ]. Conclusiones afectadas y condición para avanzar: [ ]. Reutilizar análisis vigente si ya contiene estos datos; no completar por obligación cuando no haya discrepancia. Aplicar [análisis y contraste](../../02_Metodos_Transversales/Analisis_de_Fuentes/ANALISIS_DOCUMENTAL_Y_CONTRASTE.md).
+Discrepancia y otra fuente/localizador: [ ]. Mismo objeto/período/unidad/alcance o diferencia: [ ]. Tratamiento y fundamento: [ ]. Autoridad pendiente: [ ]. Conclusiones afectadas y condición para avanzar: [ ]. Reutilizar análisis vigente si ya contiene estos datos; no completar por obligación cuando no haya discrepancia. Aplicar [análisis y contraste](../../Metodos/Fuentes/ANALISIS_DOCUMENTAL_Y_CONTRASTE.md).

@@ -2,7 +2,7 @@
 
 Método transversal · 2026-10-06. Complementa el núcleo; no cambia por sí mismo permisos de un proyecto existente.
 
-Este método explica las reglas de «Control de colaboración y decisiones» del [bloque de reglas](../01_Inicio_Universal/05_AGENTS_PLANTILLA.md), que es su única copia completa. Aquí están su fundamento y cómo aplicarlas.
+Este método explica las reglas de «Control de colaboración y decisiones» del [bloque de reglas](../Inicio/05_AGENTS_PLANTILLA.md), que es su única copia completa. Aquí están su fundamento y cómo aplicarlas.
 
 ## Estados de trabajo
 

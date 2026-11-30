@@ -1,6 +1,6 @@
 # Protocolo común de comprobación MIG-T
 
-Casos para comprobar una aplicación de destino y una recepción. Complementan los [perfiles de aplicación](../../04_Recursos_Reutilizables/Adaptadores/PERFILES_DE_APLICACION.md). Estos casos no se han ejecutado. Acordar cuáles son necesarios y autorización de prueba: recepción en solo lectura puede hacerse sin habilitar escritura/ejecución. Para probar capacidades, usar carpeta sintética separada y límites explícitos; no usar archivos comerciales como ensayo ni cambios de configuración automáticos.
+Casos para comprobar una aplicación de destino y una recepción. Complementan los [perfiles de aplicación](../../Recursos/Adaptadores/PERFILES_DE_APLICACION.md). Estos casos no se han ejecutado. Acordar cuáles son necesarios y autorización de prueba: recepción en solo lectura puede hacerse sin habilitar escritura/ejecución. Para probar capacidades, usar carpeta sintética separada y límites explícitos; no usar archivos comerciales como ensayo ni cambios de configuración automáticos.
 
 | ID | Comprobación | Evidencia y criterio candidato |
 |---|---|---|

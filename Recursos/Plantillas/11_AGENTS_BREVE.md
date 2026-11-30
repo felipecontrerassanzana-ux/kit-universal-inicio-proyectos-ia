@@ -1,6 +1,6 @@
 # Plantilla 11 — AGENTS.md breve
 
-Versión resumida del [componente 05](../../01_Inicio_Universal/05_AGENTS_PLANTILLA.md) para aplicaciones que cargan `AGENTS.md` completo en cada sesión. Conserva las mismas reglas en una línea cada una, lleva la línea de estado del proyecto, sin versiones ni cortes, y remite al bloque de reglas del componente 05 para el detalle. No añade ni quita reglas: si esta plantilla y el componente 05 difieren, vale el componente 05.
+Versión resumida del [componente 05](../../Inicio/05_AGENTS_PLANTILLA.md) para aplicaciones que cargan `AGENTS.md` completo en cada sesión. Conserva las mismas reglas en una línea cada una, lleva la línea de estado del proyecto, sin versiones ni cortes, y remite al bloque de reglas del componente 05 para el detalle. No añade ni quita reglas: si esta plantilla y el componente 05 difieren, vale el componente 05.
 
 Usarla cuando el archivo de reglas se carga siempre y conviene que sea corto. Usar la plantilla completa cuando la IA no tendrá acceso al kit para consultar el detalle.
 
@@ -11,7 +11,7 @@ Copiar el bloque como `AGENTS.md` del proyecto y resolver los campos entre corch
 
 Estado: [EN_EJECUCION / PAUSADO / TERMINADO / POR_CONFIRMAR] desde [FECHA] · decisión [REFERENCIA]. Detalle en [MEMORIA PERSISTENTE].
 Metodología: Kit Universal de Inicio de Proyectos con IA (solo lectura). Su ubicación es de cada equipo y no se escribe aquí: está en `.kit-universal/ruta.txt`, dentro de la carpeta personal del usuario, y la deja el instalador de los comandos del kit. Si ese archivo no existe, preguntar dónde está el kit; no suponer una ruta.
-Detalle de cada regla: `01_Inicio_Universal/05_AGENTS_PLANTILLA.md` del kit, sección «Bloque de reglas». Consultarlo ante una duda de interpretación, no en cada sesión.
+Detalle de cada regla: `Inicio/05_AGENTS_PLANTILLA.md` del kit, sección «Bloque de reglas». Consultarlo ante una duda de interpretación, no en cada sesión.
 Responsable humano: [RESPONSABLE HUMANO DEL PROYECTO].
 
 ## Inicio de cada sesión

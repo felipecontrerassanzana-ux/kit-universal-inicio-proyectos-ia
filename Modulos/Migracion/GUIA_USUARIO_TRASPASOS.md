@@ -4,7 +4,7 @@ Cómo pedir y comprobar un traspaso entre aplicaciones de IA o entre carpetas. E
 
 ## Estado del proyecto, del traspaso y del paquete
 
-El estado del proyecto, avance del traspaso y vigencia del paquete se registran por separado: un proyecto puede seguir pausado aunque la recepción esté validada. Adoptar el kit no obliga a pausar ni a retomar. Un inventario coordinador enlaza estado, fecha, fundamento, versión adoptada y situación del traspaso; no sustituye la memoria de cada proyecto. Consulta el [control del módulo](README.md) y los componentes [06](../../01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md) y [08](../../01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md).
+El estado del proyecto, avance del traspaso y vigencia del paquete se registran por separado: un proyecto puede seguir pausado aunque la recepción esté validada. Adoptar el kit no obliga a pausar ni a retomar. Un inventario coordinador enlaza estado, fecha, fundamento, versión adoptada y situación del traspaso; no sustituye la memoria de cada proyecto. Consulta el [control del módulo](README.md) y los componentes [06](../../Inicio/06_PROMPT_REANUDACION_Y_TRASPASO.md) y [08](../../Inicio/08_PAUSA_Y_REVISION_CONTINUIDAD.md).
 
 ## Elegir método y preparar un traspaso
 

@@ -5,7 +5,7 @@
   instalados. Sin -Aplicar solo comprueba y no copia nada. Con -BorrarOriginal borra el original de una mudanza ya completa.
 
 .DESCRIPCION
-  Llama a mover_carpeta.py (Mover_proyecto) desde una copia en la carpeta temporal.
+  Llama a mover_carpeta.py (Mudanza) desde una copia en la carpeta temporal.
   Comprobar: simula, mira qué carpetas están en uso y si hay espacio; termina con LISTO_PARA_MOVER: SI o NO que lee la ventana.
   Aplicar: copia cada elemento, comprueba que la copia es idéntica archivo por archivo (SHA-256), reescribe las rutas solo en
   la copia y vuelve a verificar; el original no se toca. Todo queda en una carpeta de registro por mudanza (-Registro) y la

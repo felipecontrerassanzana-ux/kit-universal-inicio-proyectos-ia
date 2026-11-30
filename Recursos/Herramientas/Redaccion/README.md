@@ -1,6 +1,6 @@
 # Revisión automática de redacción
 
-Herramienta opcional para el «Control de redacción antes de entregar a terceros» del método de [narrativa y continuidad de lectura](../../../02_Metodos_Transversales/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md). Señala en un documento Markdown o de texto lo que una relectura suele dejar pasar después de varias versiones. No modifica nada.
+Herramienta opcional para el «Control de redacción antes de entregar a terceros» del método de [narrativa y continuidad de lectura](../../../Metodos/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md). Señala en un documento Markdown o de texto lo que una relectura suele dejar pasar después de varias versiones. No modifica nada.
 
 Requiere Python 3.9 o posterior, sin dependencias externas.
 

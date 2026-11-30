@@ -2,7 +2,7 @@
 
 ## Activación y límites
 
-Seleccionar cuando un proyecto deba montar, configurar, actualizar, reparar o retirar componentes, con scripts o procedimientos manuales. Puede combinarse con [procesos](../Procesos_y_Flujos/README.md) y [evaluación de soluciones](../Evaluacion_de_Productos_y_Soluciones/README.md).
+Seleccionar cuando un proyecto deba montar, configurar, actualizar, reparar o retirar componentes, con scripts o procedimientos manuales. Puede combinarse con [procesos](../Procesos/README.md) y [evaluación de soluciones](../Productos/README.md).
 
 Es una metodología seleccionable, no un instalador, una autorización operativa ni un método completo de desarrollo de software. No exige sistema operativo, proveedor, modelo, interfaz o herramienta particular. Adaptar los controles al riesgo; un procedimiento pequeño puede usar secciones en documentos existentes.
 
@@ -16,7 +16,7 @@ Antes de intervenir, observar componentes, versiones, configuración, servicios,
 
 Separar requisitos para abrir una herramienta de los necesarios para instalar sus componentes. Identificar dependencias y operaciones manuales; el fallo de una dependencia produce un bloqueo explicado, no múltiples errores independientes. Continuar ramas independientes solo si es seguro.
 
-Usar la [ficha de configuración y operación](../../04_Recursos_Reutilizables/Plantillas/08_CONFIGURACION_Y_OPERACION.md). El inventario y el estado observado no autorizan cambios.
+Usar la [ficha de configuración y operación](../../Recursos/Plantillas/08_CONFIGURACION_Y_OPERACION.md). El inventario y el estado observado no autorizan cambios.
 
 ## Compatibilidad y cambios del entorno
 
@@ -103,7 +103,7 @@ Para un sistema comprometido, el recorrido completo está en el [anexo de respue
 
 ## 5. Pruebas, versiones y entrega
 
-Utilizar [implementación y aceptación](../../04_Recursos_Reutilizables/Plantillas/10_IMPLEMENTACION_Y_ACEPTACION.md) y [continuidad y trazabilidad](../../02_Metodos_Transversales/Organizacion_y_Trazabilidad/ORGANIZACION_CONTENIDOS_Y_CONTINUIDAD.md); no crear otro expediente.
+Utilizar [implementación y aceptación](../../Recursos/Plantillas/10_IMPLEMENTACION_Y_ACEPTACION.md) y [continuidad y trazabilidad](../../Metodos/Organizacion/ORGANIZACION_CONTENIDOS_Y_CONTINUIDAD.md); no crear otro expediente.
 
 Definir pruebas proporcionales: uso normal, configuración incorrecta, dependencia caída, interrupción, reapertura, estado corrupto, actualización y reversión cuando apliquen. Los ensayos de fallo usan datos y recursos controlados, sin intervenir producción por defecto. Verificar limpieza de recursos temporales.
 

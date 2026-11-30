@@ -337,7 +337,7 @@ function Ejecutar-InstaladorComandos {
     return $codigo
 }
 
-$script:CarpetaMoverKit = "04_Recursos_Reutilizables\Codigo\Mover_proyecto"
+$script:CarpetaMoverKit = "Recursos\Herramientas\Mudanza"
 
 function Obtener-ElementosDeMudanza {
     # Lo que hay en el primer nivel de la carpeta de origen, con su peso y su estado de Git, para elegir qué se lleva. Solo lee. Lo hace la

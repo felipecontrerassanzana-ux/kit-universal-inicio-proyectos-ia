@@ -4,7 +4,7 @@
 
 Antes de guardarla como AGENTS.md del proyecto, resolver todos los campos entre corchetes. Registrar la referencia del kit y componentes empleados con rutas accesibles o sus ubicaciones adaptadas en una copia seleccionada. No conservar referencias que dependan de la ubicación de esta plantilla.
 
-Si la aplicación carga `AGENTS.md` completo en cada sesión, conviene que sea corto: usar la [plantilla breve](../04_Recursos_Reutilizables/Plantillas/11_AGENTS_BREVE.md), que resume estas mismas reglas en una línea cada una y remite aquí para el detalle. Esta plantilla completa, con su bloque de reglas, sigue siendo la referencia y la opción adecuada cuando la IA no tendrá acceso al kit.
+Si la aplicación carga `AGENTS.md` completo en cada sesión, conviene que sea corto: usar la [plantilla breve](../Recursos/Plantillas/11_AGENTS_BREVE.md), que resume estas mismas reglas en una línea cada una y remite aquí para el detalle. Esta plantilla completa, con su bloque de reglas, sigue siendo la referencia y la opción adecuada cuando la IA no tendrá acceso al kit.
 
 - Referencia del kit: por su nombre, «Kit Universal de Inicio de Proyectos con IA», y sin ruta. La ubicación es de cada equipo y el proyecto puede viajar por GitHub u otro medio; en cada equipo la deja el instalador de los comandos en `.kit-universal/ruta.txt`, dentro de la carpeta personal del usuario, y la plantilla breve remite a ese archivo. Escribir una ruta solo en una copia que no saldrá de este equipo.
 - Versión utilizada: `[VERSION_DEL_KIT]`. Se registra en la memoria persistente, no en el archivo de reglas.
@@ -20,7 +20,7 @@ Si la aplicación carga `AGENTS.md` completo en cada sesión, conviene que sea c
 - Antes de crear un archivo de entrada en una carpeta que contiene varios proyectos, comprobar su efecto sobre los proyectos que están debajo: en algunas aplicaciones su presencia cambia qué se carga en todos ellos.
 - Registrar en `INICIO_PROYECTO.md` qué aplicaciones se usan y qué archivo de entrada tiene cada una.
 
-Los [perfiles por aplicación](../04_Recursos_Reutilizables/Adaptadores/PERFILES_DE_APLICACION.md) indican el mecanismo documentado de cada una y el adaptador correspondiente cuando está definido. Esta sección orienta a quien prepara el archivo; no se copia al `AGENTS.md` del proyecto.
+Los [perfiles por aplicación](../Recursos/Adaptadores/PERFILES_DE_APLICACION.md) indican el mecanismo documentado de cada una y el adaptador correspondiente cuando está definido. Esta sección orienta a quien prepara el archivo; no se copia al `AGENTS.md` del proyecto.
 
 ### Línea de estado
 
@@ -87,7 +87,7 @@ Es el único bloque completo de reglas del kit. Los iniciadores y prompts lo nom
 - copiado al `AGENTS.md` del proyecto, cuando la IA no tendrá acceso al kit;
 - como detalle de la plantilla breve, cuando sí lo tendrá.
 
-Los métodos [control de colaboración](../02_Metodos_Transversales/CONTROL_COLABORACION_Y_DECISIONES.md) y [capacidades y método general](../02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md) explican estas reglas; no las repiten. Una corrección de una regla se hace aquí y, si cambia su sentido, en la línea correspondiente de la plantilla breve.
+Los métodos [control de colaboración](../Metodos/CONTROL_COLABORACION_Y_DECISIONES.md) y [capacidades y método general](../Metodos/CAPACIDADES_Y_METODO_GENERAL.md) explican estas reglas; no las repiten. Una corrección de una regla se hace aquí y, si cambia su sentido, en la línea correspondiente de la plantilla breve.
 
 ```text
 Reglas de trabajo del Kit Universal de Inicio de Proyectos con IA

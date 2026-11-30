@@ -30,7 +30,7 @@ exit 0
         $parametros = if ($nombre.StartsWith("04")) { ',[string]$CarpetaDatos=""' } else { '' }
         Escribir (Join-Path $viejo "pasos\$nombre") ('param([string]$KitRaiz,[string]$Aplicaciones,[string]$Destino' + $parametros + ")`r`n" + '@{ apps=$Aplicaciones; destino=$Destino; cwd=(Get-Location).Path } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $KitRaiz "' + $nombre + '.json") -Encoding UTF8' + "`r`nexit 0")
     }
-    $nucleo = Join-Path (Obtener-RaizKit) "04_Recursos_Reutilizables\Codigo\Nucleo_Recuperable_Windows"
+    $nucleo = Join-Path (Obtener-RaizKit) "Recursos\Herramientas\Windows"
     $ejecucion = Join-Path $temporal "ejecucion"
     $estable = Preparar-EntornoActualizacion -Carpeta $ejecucion -KitRaiz $kit -Nucleo $nucleo -CarpetaInstalador $instalador
     Exigir (Test-Path -LiteralPath $estable.motor -PathType Leaf) "Falta motor externo"

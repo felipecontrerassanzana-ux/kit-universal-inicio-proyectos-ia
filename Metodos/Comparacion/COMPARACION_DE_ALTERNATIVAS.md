@@ -22,4 +22,4 @@ Puede bastar una condición cualitativa: «la alternativa A se propone si se com
 
 Ejemplo sintético: dos procedimientos cubren una tarea, pero uno depende de un acceso no comprobado. No recomendarlo como utilizable solo por tener menos pasos. Se puede proponer verificar ese acceso y conservar la otra alternativa con sus límites; esto no autoriza crear cuentas ni modificar permisos.
 
-La extracción y la matriz de contraste de fuentes están en [análisis documental](../Analisis_de_Fuentes/ANALISIS_DOCUMENTAL_Y_CONTRASTE.md). La ficha reutilizable está en [candidatos y contraste](../../04_Recursos_Reutilizables/Plantillas/03_TRAMOS_CANDIDATOS_Y_CONTRASTE.md). No duplicar un registro ya vigente.
+La extracción y la matriz de contraste de fuentes están en [análisis documental](../Fuentes/ANALISIS_DOCUMENTAL_Y_CONTRASTE.md). La ficha reutilizable está en [candidatos y contraste](../../Recursos/Plantillas/03_TRAMOS_CANDIDATOS_Y_CONTRASTE.md). No duplicar un registro ya vigente.

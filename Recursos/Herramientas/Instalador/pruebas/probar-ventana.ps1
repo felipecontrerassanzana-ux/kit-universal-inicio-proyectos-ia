@@ -20,7 +20,7 @@ $powershell51 = Join-Path $env:SystemRoot "System32\WindowsPowerShell\v1.0\power
 $env:Path = (Split-Path -Parent $powershell51) + ";" + $env:Path
 $kit = Obtener-RaizKit
 $pasos = Join-Path $instalador "pasos"
-$motor = Join-Path $kit "04_Recursos_Reutilizables\Codigo\Nucleo_Recuperable_Windows\motor-instalacion.ps1"
+$motor = Join-Path $kit "Recursos\Herramientas\Windows\motor-instalacion.ps1"
 $resultados = [System.Collections.Generic.List[object]]::new()
 # Con un espacio en el nombre, como la carpeta del kit: así se prueba que los argumentos llevan comillas.
 $temporal = Join-Path ([IO.Path]::GetTempPath()) ("KitVentanaPruebas " + [guid]::NewGuid().ToString("N"))

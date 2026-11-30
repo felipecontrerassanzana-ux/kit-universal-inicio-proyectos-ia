@@ -158,7 +158,7 @@ escritura: [ ].
 
 Registro responsable/enlace: [ ]. Aplicación/entorno y fecha: [ ]. Capacidades disponibles relevantes: [ ]. Recursos efectivamente accesibles y evidencia: [ ]. No comprobados/restricciones: [ ]. Permisos humanos: [enlace al registro de autorizaciones, sin duplicarlo]. Alternativa y efecto sobre siguiente paso: [ ]. Último cambio y motivo de revalidación: [ ].
 
-Conservar solo información pertinente; no crear otro inventario si matriz o registro existente es responsable. Aplicar el [método común](../02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md) con escritura autorizada. Una nueva aplicación no hereda acceso comprobado ni controles técnicos; autorizaciones humanas persisten solo dentro de su alcance aplicable.
+Conservar solo información pertinente; no crear otro inventario si matriz o registro existente es responsable. Aplicar el [método común](../Metodos/CAPACIDADES_Y_METODO_GENERAL.md) con escritura autorizada. Una nueva aplicación no hereda acceso comprobado ni controles técnicos; autorizaciones humanas persisten solo dentro de su alcance aplicable.
 
 ## Pruebas y última verificación
 
@@ -174,7 +174,7 @@ Comandos, entorno, fecha, resultados exactos y limitaciones: [ ].
 - Dato, aceptación exigida o autorización necesaria, responsable y condición de avance: [ ].
 - Continuidad comunicada al usuario y concordancia con roadmap/registro responsable: [sin duplicar el historial].
 
-La memoria conserva continuidad pero no sustituye conducirla en conversación: al entregar la unidad, informar el siguiente paso o condición y continuar si ya está autorizado. Durante pausa permanece suspendido; cierre no exige otra fase. Aplicar el [recorrido común](../02_Metodos_Transversales/CAPACIDADES_Y_METODO_GENERAL.md) proporcionalmente, no registrar cada mensaje.
+La memoria conserva continuidad pero no sustituye conducirla en conversación: al entregar la unidad, informar el siguiente paso o condición y continuar si ya está autorizado. Durante pausa permanece suspendido; cierre no exige otra fase. Aplicar el [recorrido común](../Metodos/CAPACIDADES_Y_METODO_GENERAL.md) proporcionalmente, no registrar cada mensaje.
 
 ## Cambios desde la fotografía anterior
 
@@ -255,7 +255,7 @@ Ruta única comunicada: [ ]. Registro vigente enlazado: [ ]. Última revisión y
 
 ## Mantenimiento del corte y pendientes
 
-Recorrido documental revisado: [entrada/versión, documentos afectados, fecha, cobertura, cambios y límites; reutilizar registro existente]. Al integrar ampliaciones, aplicar [continuidad de lectura](../02_Metodos_Transversales/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md) dentro de escritura autorizada. No registrar cada frase ni confundir revisión editorial con comprensión validada.
+Recorrido documental revisado: [entrada/versión, documentos afectados, fecha, cobertura, cambios y límites; reutilizar registro existente]. Al integrar ampliaciones, aplicar [continuidad de lectura](../Metodos/NARRATIVA_Y_CONTINUIDAD_DE_LECTURA.md) dentro de escritura autorizada. No registrar cada frase ni confundir revisión editorial con comprensión validada.
 
 Actualizar los campos vigentes, no acumular cortes activos. Contrastar cabecera y cuerpo: estado, versiones, tablas, instrucciones y próximo paso. Conservar fundamentos anteriores enlazados, fechados y fuera del recorrido operativo; las reglas persistentes aplicables siguen accesibles.
 

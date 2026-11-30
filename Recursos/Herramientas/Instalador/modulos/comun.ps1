@@ -2,7 +2,7 @@
 # Compatible con Windows PowerShell 5.1 y PowerShell 7.
 
 function Obtener-RaizKit {
-    # Este archivo vive en <kit>/04_Recursos_Reutilizables/Codigo/Instalador_del_kit/modulos/
+    # Este archivo vive en <kit>/Recursos/Herramientas/Instalador/modulos/
     $carpeta = $PSScriptRoot
     foreach ($nivel in 1..4) { $carpeta = Split-Path -Parent $carpeta }
     return $carpeta

@@ -37,7 +37,7 @@ MARCADOR_RUTA = "{{RUTA_DEL_KIT}}"
 ARCHIVO_RUTA = Path.home() / ".kit-universal" / "ruta.txt"
 AQUI = Path(__file__).resolve().parent
 ORIGEN = AQUI / "skills"
-# instalar.py vive en <kit>/04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/
+# instalar.py vive en <kit>/Recursos/Adaptadores/Comandos/
 RAIZ_KIT = AQUI.parents[2]
 
 APLICACIONES = {
@@ -66,9 +66,9 @@ LINEAS_NEUTRAS = {
 REEMPLAZOS_NEUTROS = [
     ("el modo Manual de Claude Code", "un modo de permisos que pida aprobación antes de cada acción"),
     (" La duración no se anota: se calcula aparte con "
-     "`{{RUTA_DEL_KIT}}/04_Recursos_Reutilizables/Adaptadores/Claude_Code/tiempo_por_proyecto.py`.",
+     "`{{RUTA_DEL_KIT}}/Recursos/Adaptadores/Claude/tiempo_por_proyecto.py`.",
      " La duración no se anota."),
-    (" Mide la conversación con `python \"{{RUTA_DEL_KIT}}/04_Recursos_Reutilizables/Adaptadores/Claude_Code/consumo_por_proyecto.py\" --actual`, "
+    (" Mide la conversación con `python \"{{RUTA_DEL_KIT}}/Recursos/Adaptadores/Claude/consumo_por_proyecto.py\" --actual`, "
      "que lee los registros de la aplicación, y di en una línea su contexto actual y la entrada procesada de la sesión y, en otra, "
      "el total del proyecto (la línea «proyecto entero»: sesiones, entrada procesada y salida, sin las horas); "
      "si no hay Python o dice `SIN_DATOS`, omítelo.", ""),
@@ -81,7 +81,7 @@ REEMPLAZOS_NEUTROS = [
 NIVEL = re.compile(r"^Nivel de modelo: ([^.]+)\..*$", re.MULTILINE)
 NIVEL_NEUTRO = (
     "Nivel de modelo: NIVEL. Los niveles, por capacidad, y el modo reducido están en "
-    "`" + MARCADOR_RUTA + "/04_Recursos_Reutilizables/Adaptadores/NIVELES_DE_MODELO.md`. Si el modelo de esta sesión no "
+    "`" + MARCADOR_RUTA + "/Recursos/Adaptadores/NIVELES_DE_MODELO.md`. Si el modelo de esta sesión no "
     "corresponde a ese nivel, dilo en una línea antes de empezar, pregunta si cambias de modelo o sigues, y espera la "
     "respuesta; si sigues con un modelo rápido o de contexto chico, aplica el modo reducido de ese archivo. Si en el "
     "contexto hay una línea «AVISO DEL KIT: el modelo en uso en esta sesión es …», ese es el modelo de la sesión; si no la "
@@ -303,7 +303,7 @@ def versiones(destino: Path, kit: Path, archivo_ruta: Path | None = None) -> int
 
 
 def modulos_requeridos(kit: Path) -> list[dict[str, str]]:
-    """La lista única de módulos de Python que el kit necesita (Codigo/modulos_python.json); vacía si no se puede leer."""
+    """La lista única de módulos de Python que el kit necesita (Recursos/Herramientas/modulos_python.json); vacía si no se puede leer."""
     try:
         vieja = "04_Recursos_Reutilizables/Codigo/modulos_python.json"
         reglas = json.loads((AQUI / "rutas_compatibles.json").read_text(encoding="utf-8"))["movimientos"]

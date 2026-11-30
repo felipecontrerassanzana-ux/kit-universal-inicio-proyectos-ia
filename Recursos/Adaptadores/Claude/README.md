@@ -1,14 +1,14 @@
 # Adaptador para Claude Code
 
-Recurso opcional. Reúne lo específico de Claude Code para trabajar con proyectos que siguen el kit: los niveles de modelo, un bloqueo técnico de escritura para proyectos pausados, accesos directos por proyecto y el cálculo de horas y de tokens consumidos. Los comandos y su instalador, comunes a las tres aplicaciones, están en [Comandos del kit](../Comandos_del_kit/README.md). Las reglas siguen estando en el núcleo; aquí no hay reglas nuevas.
+Recurso opcional. Reúne lo específico de Claude Code para trabajar con proyectos que siguen el kit: los niveles de modelo, un bloqueo técnico de escritura para proyectos pausados, accesos directos por proyecto y el cálculo de horas y de tokens consumidos. Los comandos y su instalador, comunes a las tres aplicaciones, están en [Comandos del kit](../Comandos/README.md). Las reglas siguen estando en el núcleo; aquí no hay reglas nuevas.
 
 Cada proyecto lleva, como respaldo, un `CLAUDE.md` de una línea que importa `AGENTS.md`; los comandos lo proponen. El mecanismo de carga de instrucciones y ese archivo están descritos en el [perfil P-02](../PERFILES_DE_APLICACION.md).
 
 ## Comandos
 
-Los comandos `/kit-…` y su instalador son comunes a las tres aplicaciones y viven en [Comandos del kit](../Comandos_del_kit/README.md): iniciar, adoptar, recibir, revisar, retomar, pausar, reactivar, redactar documentos para personas, preparar informes, reorganizar documentación, transcribir audio y cerrar sesión. Cada uno dice al empezar qué nivel de modelo le conviene, solo si el de la sesión es de otro nivel. Los niveles, los modelos que les corresponden y cómo cambiar de uno a otro están en [MODELOS.md](MODELOS.md), que con el [de Codex](../Codex/MODELOS.md) son los únicos archivos del kit con nombres de modelos.
+Los comandos `/kit-…` y su instalador son comunes a las tres aplicaciones y viven en [Comandos del kit](../Comandos/README.md): iniciar, adoptar, recibir, revisar, retomar, pausar, reactivar, redactar documentos para personas, preparar informes, reorganizar documentación, transcribir audio y cerrar sesión. Cada uno dice al empezar qué nivel de modelo le conviene, solo si el de la sesión es de otro nivel. Los niveles, los modelos que les corresponden y cómo cambiar de uno a otro están en [MODELOS.md](MODELOS.md), que con el [de Codex](../Codex/MODELOS.md) son los únicos archivos del kit con nombres de modelos.
 
-Para instalarlos, en Windows: `Instalador del kit.cmd`, en la carpeta del kit. En cualquier sistema: `python ../Comandos_del_kit/instalar.py`.
+Para instalarlos, en Windows: `Instalador del kit.cmd`, en la carpeta del kit. En cualquier sistema: `python ../Comandos/instalar.py`.
 
 ## Bloqueo de escritura durante una pausa
 
@@ -113,4 +113,4 @@ En un proyecto real abierto con la extensión de VS Code 2.1.296, las reglas de 
 
 `consumo_por_proyecto.py`: catorce pruebas automáticas (tres de ellas, de la mudanza de carpetas) con registros sintéticos (respuestas repetidas, comandos frente a salidas de herramientas, `/model` y `/clear`, primera respuesta, subagentes, líneas dañadas, filtros, informe, CSV, la sesión en curso y las sesiones copiadas por una mudanza) y una ejecución el 2026-11-03 sobre los 55 registros reales del equipo (Claude Code de la extensión de VS Code). Los campos de consumo se comprobaron en ese registro; no se comprobó si versiones anteriores de la aplicación los guardaban igual.
 
-Qué comandos se observaron y cuáles no, y las pruebas del instalador, están en [Comandos del kit](../Comandos_del_kit/README.md#comprobado-y-no-comprobado).
+Qué comandos se observaron y cuáles no, y las pruebas del instalador, están en [Comandos del kit](../Comandos/README.md#comprobado-y-no-comprobado).

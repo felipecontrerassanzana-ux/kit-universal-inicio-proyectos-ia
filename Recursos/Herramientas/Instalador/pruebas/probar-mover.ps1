@@ -21,7 +21,7 @@ $interprete = Join-Path $PSHOME $(if ($PSVersionTable.PSEdition -eq "Core") { "p
 $kit = Obtener-RaizKit
 $git = Buscar-Comando "git"
 $powershell51 = Join-Path $env:SystemRoot "System32\WindowsPowerShell\v1.0\powershell.exe"
-$motor = Join-Path $kit "04_Recursos_Reutilizables\Codigo\Nucleo_Recuperable_Windows\motor-instalacion.ps1"
+$motor = Join-Path $kit "Recursos\Herramientas\Windows\motor-instalacion.ps1"
 $resultados = [System.Collections.Generic.List[object]]::new()
 $temporal = Join-Path ([IO.Path]::GetTempPath()) ("KitMoverPruebas " + [guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $temporal -Force | Out-Null

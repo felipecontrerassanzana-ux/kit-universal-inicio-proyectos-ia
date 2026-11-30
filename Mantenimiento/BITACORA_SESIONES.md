@@ -1,6 +1,6 @@
 # Bitácora de sesiones del mantenimiento del kit
 
-Una línea por sesión de trabajo: fecha, hora de cierre y qué se hizo. La duración no se anota; se calcula aparte con `tiempo_por_proyecto.py`, en el [adaptador de Claude Code](../04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md).
+Una línea por sesión de trabajo: fecha, hora de cierre y qué se hizo. La duración no se anota; se calcula aparte con `tiempo_por_proyecto.py`, en el [adaptador de Claude Code](../Recursos/Adaptadores/Claude/README.md).
 
 | Fecha | Cierre | Qué se hizo |
 |---|---|---|

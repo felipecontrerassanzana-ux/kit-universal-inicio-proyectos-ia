@@ -9,11 +9,11 @@ Usar cuando se necesite comprender o formular tareas, responsables, decisiones, 
 1. Definir inicio, fin, unidad de trabajo y responsable del proceso.
 2. Separar proceso actual observado y proceso propuesto. Identificar declaraciones aún no contrastadas.
 3. Levantar actores, acciones, entradas, salidas, condiciones, dependencias y excepciones.
-4. Evaluar y proponer la representación pertinente; dentro del alcance acordado, representar por niveles usando [diagramas y modelos](../../02_Metodos_Transversales/DIAGRAMAS_Y_MODELOS.md). Rotular condiciones y diferenciar decisiones humanas de reglas del sistema.
+4. Evaluar y proponer la representación pertinente; dentro del alcance acordado, representar por niveles usando [diagramas y modelos](../../Metodos/DIAGRAMAS_Y_MODELOS.md). Rotular condiciones y diferenciar decisiones humanas de reglas del sistema.
 5. Recorrer casos normales, alternativos y de error con responsables. Buscar traspasos sin dueño, ciclos, decisiones ambiguas y salidas indefinidas.
 6. Validar cambios y capacidades operativas antes de automatizar; un diagrama no implementa el proceso.
 
-Usar la [ficha de mapas y flujos](../../04_Recursos_Reutilizables/Plantillas/04_MAPAS_FLUJOS_Y_MODELO.md). Mermaid es una opción, no una exigencia; una alternativa textual puede servir para revisión provisional. Si sustituye una entrega visual acordada, declarar el límite y acordar su aceptación. No adoptar una notación especializada sin cumplir sus convenciones.
+Usar la [ficha de mapas y flujos](../../Recursos/Plantillas/04_MAPAS_FLUJOS_Y_MODELO.md). Mermaid es una opción, no una exigencia; una alternativa textual puede servir para revisión provisional. Si sustituye una entrega visual acordada, declarar el límite y acordar su aceptación. No adoptar una notación especializada sin cumplir sus convenciones.
 
 ## Recorrer escenarios y traspasos de responsabilidad
 

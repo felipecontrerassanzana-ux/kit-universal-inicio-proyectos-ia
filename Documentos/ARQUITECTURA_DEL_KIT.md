@@ -33,9 +33,9 @@ El código es determinista, no consume contexto y no alucina. La IA aporta juici
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../04_Recursos_Reutilizables/Imagenes/capas_del_kit_oscuro.svg">
-  <source media="(prefers-color-scheme: light)" srcset="../04_Recursos_Reutilizables/Imagenes/capas_del_kit_claro.svg">
-  <img alt="Capas del kit, de arriba abajo: la persona escribe un comando y decide; los comandos del kit, procedimientos instalados para Claude Code, ChatGPT Codex y OpenCode, llaman a las herramientas locales, en Python y PowerShell; algunas usan motores opcionales; las herramientas leen y escriben los archivos del proyecto bajo Git, la única fuente de verdad (reglas, memoria, decisiones, registros y entregables). A un lado, las reglas y el método, texto que lee la IA: el núcleo común, los métodos transversales y los módulos por tipo de trabajo" src="../04_Recursos_Reutilizables/Imagenes/capas_del_kit_claro.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="../Recursos/Imagenes/capas_del_kit_oscuro.svg">
+  <source media="(prefers-color-scheme: light)" srcset="../Recursos/Imagenes/capas_del_kit_claro.svg">
+  <img alt="Capas del kit, de arriba abajo: la persona escribe un comando y decide; los comandos del kit, procedimientos instalados para Claude Code, ChatGPT Codex y OpenCode, llaman a las herramientas locales, en Python y PowerShell; algunas usan motores opcionales; las herramientas leen y escriben los archivos del proyecto bajo Git, la única fuente de verdad (reglas, memoria, decisiones, registros y entregables). A un lado, las reglas y el método, texto que lee la IA: el núcleo común, los métodos transversales y los módulos por tipo de trabajo" src="../Recursos/Imagenes/capas_del_kit_claro.svg">
 </picture>
 </p>
 
@@ -64,7 +64,7 @@ Tres propiedades sostienen el modelo:
 - **La historia no se comprime.** Un resumen automático deforma las decisiones pasadas. Cuando un registro pasa de unos 200 KB, `dividir_registro.py` lo parte en un índice de una línea por entrada y tramos de unos 40 KB, sin cambiar una palabra, y comprueba en disco que todas las entradas estén antes de sustituir el archivo original.
 - **Git es requisito**, no una opción: da la historia exacta de cada cambio, permite revertir y es lo que hace desechable a la conversación.
 
-La bandeja de aportes distingue originales y registros de revisión. Cada proyecto acuerda si versiona los originales revisados o mantiene un índice en Git con respaldo externo declarado. El registro conserva fecha, ruta, tamaño y SHA-256; declarar un respaldo no acredita su integridad. La [herramienta de base](../04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/BASE_PROYECTO.md) crea solo archivos ausentes desde un plan aprobado y permite contrastar copias locales; no reemplaza esa decisión ni modifica archivos existentes.
+La bandeja de aportes distingue originales y registros de revisión. Cada proyecto acuerda si versiona los originales revisados o mantiene un índice en Git con respaldo externo declarado. El registro conserva fecha, ruta, tamaño y SHA-256; declarar un respaldo no acredita su integridad. La [herramienta de base](../Recursos/Herramientas/Sesion/BASE_PROYECTO.md) crea solo archivos ausentes desde un plan aprobado y permite contrastar copias locales; no reemplaza esa decisión ni modifica archivos existentes.
 
 ## 5. Los subsistemas
 
@@ -72,9 +72,9 @@ La bandeja de aportes distingue originales y registros de revisión. Cada proyec
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../04_Recursos_Reutilizables/Imagenes/sesion_codigo_e_ia_oscuro.svg">
-  <source media="(prefers-color-scheme: light)" srcset="../04_Recursos_Reutilizables/Imagenes/sesion_codigo_e_ia_claro.svg">
-  <img alt="El código reúne estado, Git y lectura obligatoria. La cobertura automática exige lector compatible e identidad de sesión; sin ellos, la IA declara la lectura manual. Las mediciones dependen del adaptador, de la identidad y del acceso; no hay aviso automático universal de longitud. La IA lee, contrasta y ejecuta dentro del permiso vigente; propone lo que requiera decisión. Al cerrar, el código cruza pendientes, archiva el estado y verifica el cierre; la IA registra resultados y pendientes y guarda con el permiso vigente. Tras un cierre completo, la persona abre otra conversación según su cliente y retoma desde los archivos. Los comandos se muestran sin prefijo." src="../04_Recursos_Reutilizables/Imagenes/sesion_codigo_e_ia_claro.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="../Recursos/Imagenes/sesion_codigo_e_ia_oscuro.svg">
+  <source media="(prefers-color-scheme: light)" srcset="../Recursos/Imagenes/sesion_codigo_e_ia_claro.svg">
+  <img alt="El código reúne estado, Git y lectura obligatoria. La cobertura automática exige lector compatible e identidad de sesión; sin ellos, la IA declara la lectura manual. Las mediciones dependen del adaptador, de la identidad y del acceso; no hay aviso automático universal de longitud. La IA lee, contrasta y ejecuta dentro del permiso vigente; propone lo que requiera decisión. Al cerrar, el código cruza pendientes, archiva el estado y verifica el cierre; la IA registra resultados y pendientes y guarda con el permiso vigente. Tras un cierre completo, la persona abre otra conversación según su cliente y retoma desde los archivos. Los comandos se muestran sin prefijo." src="../Recursos/Imagenes/sesion_codigo_e_ia_claro.svg">
 </picture>
 </p>
 
@@ -110,9 +110,9 @@ Mover un proyecto, o una carpeta con muchos, cambia rutas absolutas y enlaces re
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../04_Recursos_Reutilizables/Imagenes/mudanza_verificada_oscuro.svg">
-  <source media="(prefers-color-scheme: light)" srcset="../04_Recursos_Reutilizables/Imagenes/mudanza_verificada_claro.svg">
-  <img alt="Mudanza verificada en cinco pasos: comprobar (manifiesto del origen y previsión de restos), copiar sin seguir enlaces simbólicos, verificar byte por byte con código independiente, reescribir rutas absolutas y enlaces relativos con respaldo, y barrer los restos de la ruta antigua. Si no queda ninguno, la mudanza queda completa y se puede borrar el original; si queda alguno, queda incompleta y se bloquea el borrado" src="../04_Recursos_Reutilizables/Imagenes/mudanza_verificada_claro.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="../Recursos/Imagenes/mudanza_verificada_oscuro.svg">
+  <source media="(prefers-color-scheme: light)" srcset="../Recursos/Imagenes/mudanza_verificada_claro.svg">
+  <img alt="Mudanza verificada en cinco pasos: comprobar (manifiesto del origen y previsión de restos), copiar sin seguir enlaces simbólicos, verificar byte por byte con código independiente, reescribir rutas absolutas y enlaces relativos con respaldo, y barrer los restos de la ruta antigua. Si no queda ninguno, la mudanza queda completa y se puede borrar el original; si queda alguno, queda incompleta y se bloquea el borrado" src="../Recursos/Imagenes/mudanza_verificada_claro.svg">
 </picture>
 </p>
 

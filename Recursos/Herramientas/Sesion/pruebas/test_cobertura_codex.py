@@ -124,7 +124,7 @@ class Codex(unittest.TestCase):
         with patch.object(sesion.Path, "home", return_value=self.raiz), patch.object(sesion, "registro_codex", return_value=self.registro), \
                 patch.object(cb, "requisitos", return_value=self.requeridos), redirect_stdout(io.StringIO()):
             self.assertEqual(sesion.main(["cobertura", "retomar", "--proyecto", str(self.raiz), "--aplicacion", "codex"]), 0)
-        marcador = self.raiz / "00_INICIADOR_PARA_ORQUESTADOR.md"
+        marcador = self.raiz / "Inicio/INICIADOR.md"
         marcador.parent.mkdir(parents=True, exist_ok=True)
         marcador.touch()
         self.assertEqual(cb.evaluar(self.raiz, "iniciar", self.registro, aplicacion="codex")[1], 2)

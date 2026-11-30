@@ -2,7 +2,7 @@
 .SINOPSIS
   Paso 02. Si no hay un Python 3.9 o posterior que responda, lo instala con el gestor oficial de
   Python (Python Install Manager), que recomienda python.org. Después, si ese Python no importa
-  alguno de los módulos que el kit necesita (PyMuPDF y Pillow, en Codigo/modulos_python.json), los
+  alguno de los módulos que el kit necesita (PyMuPDF y Pillow, en Recursos/Herramientas/modulos_python.json), los
   instala con pip. Nunca instala sin -Confirmado.
 
 .NOTAS
@@ -11,7 +11,7 @@
   no tienen consola donde responderse. Ninguno de los dos pide administrador.
   Los módulos se instalan con «python -m pip install paquete...» en el Python que el kit usa (el más
   reciente que cumple la versión mínima); tampoco piden administrador.
-  La lista de módulos es una sola para todo el kit: Codigo/modulos_python.json.
+  La lista de módulos es una sola para todo el kit: Recursos/Herramientas/modulos_python.json.
   -PythonMinimo y -Modulo existen para las pruebas: con una versión inalcanzable se recorre la rama de
   instalación de Python, y -Modulo reemplaza la lista por un solo módulo (uno que no existe recorre la
   rama de los módulos sin instalar nada).

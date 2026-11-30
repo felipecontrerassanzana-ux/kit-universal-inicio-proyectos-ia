@@ -16,13 +16,13 @@ Para que eso funcione, el kit reúne los métodos y las plantillas que indican q
 
 Todo gira en torno a esa carpeta. Un proyecto entra al kit una sola vez, por el camino que corresponde a su origen, y desde ese momento cada sesión de trabajo repite el mismo ciclo: retomar lo que dice la carpeta, trabajar y dejarla al día al cerrar.
 
-Los nombres de comandos se muestran sin prefijo: Claude Code usa `/` (`/kit-retomar`); Codex en terminal y VS Code usa `$` (`$kit-retomar`) o el selector `/skills`; OpenCode usa `@` (`@kit-retomar`). La [guía de comandos](04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/README.md) detalla su uso.
+Los nombres de comandos se muestran sin prefijo: Claude Code usa `/` (`/kit-retomar`); Codex en terminal y VS Code usa `$` (`$kit-retomar`) o el selector `/skills`; OpenCode usa `@` (`@kit-retomar`). La [guía de comandos](Recursos/Adaptadores/Comandos/README.md) detalla su uso.
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="04_Recursos_Reutilizables/Imagenes/ciclo_de_sesiones_oscuro.svg">
-  <source media="(prefers-color-scheme: light)" srcset="04_Recursos_Reutilizables/Imagenes/ciclo_de_sesiones_claro.svg">
-  <img alt="Un proyecto nuevo empieza con kit-iniciar y uno existente adopta el kit con kit-adoptar. Si necesita recepción, kit-recibir lo diagnostica; adoptar y revisar se acuerdan según su situación. Cambiar de aplicación sobre la misma carpeta de un proyecto que ya sigue el kit solo requiere kit-retomar, conservando alcance y pausa. Cada sesión lee los archivos, trabaja dentro de lo autorizado y pide el cierre. Tras comprobar el cierre, se abre una conversación nueva según el cliente y se retoma desde los archivos. Los nombres de comandos se muestran sin prefijo; la sintaxis depende de la aplicación." src="04_Recursos_Reutilizables/Imagenes/ciclo_de_sesiones_claro.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="Recursos/Imagenes/ciclo_de_sesiones_oscuro.svg">
+  <source media="(prefers-color-scheme: light)" srcset="Recursos/Imagenes/ciclo_de_sesiones_claro.svg">
+  <img alt="Un proyecto nuevo empieza con kit-iniciar y uno existente adopta el kit con kit-adoptar. Si necesita recepción, kit-recibir lo diagnostica; adoptar y revisar se acuerdan según su situación. Cambiar de aplicación sobre la misma carpeta de un proyecto que ya sigue el kit solo requiere kit-retomar, conservando alcance y pausa. Cada sesión lee los archivos, trabaja dentro de lo autorizado y pide el cierre. Tras comprobar el cierre, se abre una conversación nueva según el cliente y se retoma desde los archivos. Los nombres de comandos se muestran sin prefijo; la sintaxis depende de la aplicación." src="Recursos/Imagenes/ciclo_de_sesiones_claro.svg">
 </picture>
 </p>
 
@@ -32,7 +32,7 @@ Desde entonces, la carpeta es el puente entre una sesión y la siguiente. Al cer
 
 Si cambias de aplicación sobre la misma carpeta de un proyecto que ya sigue el kit, continúa con `kit-retomar`: conserva las fuentes, los permisos y la pausa. Leer los documentos sigue siendo obligatorio en cualquier aplicación. La comprobación automática de esas lecturas y la medición de consumo tienen distintos alcances, descritos en [Estado y límites](#estado-y-límites).
 
-Durante el trabajo, la IA ejecuta dentro de lo ya autorizado y te propone lo que requiere una decisión nueva. Si le preguntas qué opina de una idea, te responde sin crear archivos ni ponerse a construir. Si le entregas un documento, como la propuesta de un proveedor, lo analiza como material y no lo convierte en requisito mientras tú no lo indiques. Tampoco promete lo que no puede comprobar: antes de comprometerse, dice qué herramientas tiene y a qué puede acceder de verdad. Todo lo que la IA debe respetar está escrito una sola vez, en un [documento del kit](01_Inicio_Universal/05_AGENTS_PLANTILLA.md), y cada proyecto lleva un resumen en su archivo `AGENTS.md`, que la IA lee al empezar.
+Durante el trabajo, la IA ejecuta dentro de lo ya autorizado y te propone lo que requiere una decisión nueva. Si le preguntas qué opina de una idea, te responde sin crear archivos ni ponerse a construir. Si le entregas un documento, como la propuesta de un proveedor, lo analiza como material y no lo convierte en requisito mientras tú no lo indiques. Tampoco promete lo que no puede comprobar: antes de comprometerse, dice qué herramientas tiene y a qué puede acceder de verdad. Todo lo que la IA debe respetar está escrito una sola vez, en un [documento del kit](Inicio/05_AGENTS_PLANTILLA.md), y cada proyecto lleva un resumen en su archivo `AGENTS.md`, que la IA lee al empezar.
 
 ## Qué cambia en tu forma de trabajar
 
@@ -63,13 +63,13 @@ El kit ordena el trabajo, pero no garantiza resultados comerciales ni técnicos,
 En Windows son cuatro pasos:
 
 1. **Obtén el kit.** Descárgalo o recíbelo de quien te lo comparte, y déjalo en la carpeta que prefieras, separada de tus proyectos. Si después la mueves, el instalador lo resuelve: en su pestaña Mantenimiento, «Reinstalar los comandos».
-2. **Abre el instalador.** Haz doble clic en `Instalador del kit.cmd`, dentro de esa carpeta. Revisa tu equipo, instala lo que falte y deja los comandos listos en tu aplicación de IA, siempre preguntando antes. Después te sirve para mantener el kit: «Actualizar el kit» trae la última versión publicada y reinstala los comandos, y «Mover carpeta» cambia de lugar una carpeta de proyectos sin romper sus rutas. La [guía del instalador](04_Recursos_Reutilizables/Codigo/Instalador_del_kit/Guía%20del%20instalador.md) explica cada pantalla.
+2. **Abre el instalador.** Haz doble clic en `Instalador del kit.cmd`, dentro de esa carpeta. Revisa tu equipo, instala lo que falte y deja los comandos listos en tu aplicación de IA, siempre preguntando antes. Después te sirve para mantener el kit: «Actualizar el kit» trae la última versión publicada y reinstala los comandos, y «Mover carpeta» cambia de lugar una carpeta de proyectos sin romper sus rutas. La [guía del instalador](Recursos/Herramientas/Instalador/Gu%C3%ADa%20del%20instalador.md) explica cada pantalla.
 3. **Empieza un proyecto.** Cada proyecto tiene su propia carpeta. Ábrela en la aplicación de IA y usa `kit-iniciar`, o `kit-adoptar` si ya existe, con el prefijo correspondiente.
 4. **Trabaja por sesiones.** Empieza cada una con `kit-retomar` y termínala con `kit-cierre`, como muestra el diagrama de [Cómo funciona](#cómo-funciona).
 
 Así se ve la pantalla inicial del instalador. La captura es de un equipo que ya tiene todo, por eso no hay nada marcado ni el botón Instalar activo: en uno al que le falta algo, las filas lo indican y «Qué se hará» lista lo que se instalaría al aceptar.
 
-![Pestaña Inicio del instalador del kit en un equipo ya preparado: el equipo revisado, tres aplicaciones de IA con su casilla de comandos, Python, Git y VS Code instalados, y abajo el recuadro «Qué se hará» con «Nada marcado» y el botón Instalar apagado](04_Recursos_Reutilizables/Imagenes/instalador_inicio.png)
+![Pestaña Inicio del instalador del kit en un equipo ya preparado: el equipo revisado, tres aplicaciones de IA con su casilla de comandos, Python, Git y VS Code instalados, y abajo el recuadro «Qué se hará» con «Nada marcado» y el botón Instalar apagado](Recursos/Imagenes/instalador_inicio.png)
 
 El [manual](MANUAL_USUARIO.md#antes-de-empezar) explica cada paso con más detalle, también fuera de Windows, y su [glosario](MANUAL_USUARIO.md#glosario) aclara los términos del kit.
 
@@ -91,12 +91,12 @@ Los comandos son la forma práctica de seguir ese ciclo sin tener que recordar c
 | `kit-reorganizar` | Cuando la documentación de un proyecto creció y hay que reordenarla por tema sin romper enlaces |
 | `kit-transcribir` | Cuando hay audios o videos, como notas de voz, que pasar a texto sin que salgan de tu equipo |
 
-La [guía de los comandos](04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/README.md) explica qué hace cada uno, y el [manual](MANUAL_USUARIO.md#el-ciclo-de-un-proyecto) cuenta cada momento del ciclo y cómo pedirlo con tus palabras. Los adaptadores añaden funciones propias de cada aplicación:
+La [guía de los comandos](Recursos/Adaptadores/Comandos/README.md) explica qué hace cada uno, y el [manual](MANUAL_USUARIO.md#el-ciclo-de-un-proyecto) cuenta cada momento del ciclo y cómo pedirlo con tus palabras. Los adaptadores añaden funciones propias de cada aplicación:
 
-- **[Claude Code](04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md):** bloqueo de escritura en proyectos pausados, accesos directos, aviso opcional de conversación larga y cálculo de horas y tokens por proyecto.
-- **[ChatGPT Codex](04_Recursos_Reutilizables/Adaptadores/Codex/README.md):** consulta de consumo de la conversación identificada y avisos de cuota al 80 % y 90 %. Añade ganchos opcionales para informar el modelo en uso y aportar contexto entre mensajes. Se activan y aprueban por separado; no interrumpen una llamada del modelo.
+- **[Claude Code](Recursos/Adaptadores/Claude/README.md):** bloqueo de escritura en proyectos pausados, accesos directos, aviso opcional de conversación larga y cálculo de horas y tokens por proyecto.
+- **[ChatGPT Codex](Recursos/Adaptadores/Codex/README.md):** consulta de consumo de la conversación identificada y avisos de cuota al 80 % y 90 %. Añade ganchos opcionales para informar el modelo en uso y aportar contexto entre mensajes. Se activan y aprueban por separado; no interrumpen una llamada del modelo.
 
-Cuando la sesión está identificada, las [herramientas de sesión](04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/README.md#consumo-preventivo-al-abrir-y-cerrar) avisan de carga alta al retomar y comprueban el margen antes del cierre. También muestran el recorrido desde la apertura y el último retomar. La cuota corresponde a la cuenta compartida y no mide el gasto de una tarea.
+Cuando la sesión está identificada, las [herramientas de sesión](Recursos/Herramientas/Sesion/README.md#consumo-preventivo-al-abrir-y-cerrar) avisan de carga alta al retomar y comprueban el margen antes del cierre. También muestran el recorrido desde la apertura y el último retomar. La cuota corresponde a la cuenta compartida y no mide el gasto de una tarea.
 
 ## Cómo se opera
 
@@ -104,9 +104,9 @@ El diagrama de [Cómo funciona](#cómo-funciona) muestra el recorrido completo. 
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="04_Recursos_Reutilizables/Imagenes/sesion_por_dentro_oscuro.svg">
-  <source media="(prefers-color-scheme: light)" srcset="04_Recursos_Reutilizables/Imagenes/sesion_por_dentro_claro.svg">
-  <img alt="Retomar lee las fuentes, contrasta Git e informa estado, permisos y pendientes. Trabajar ejecuta lo autorizado y propone lo que falta decidir. Cerrar actualiza memoria y registros, guarda con permiso vigente y verifica el resultado; informa lo pendiente. Tras un cierre completo, la persona abre otra conversación según su cliente y retoma desde los archivos. Los comandos se muestran sin prefijo." src="04_Recursos_Reutilizables/Imagenes/sesion_por_dentro_claro.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="Recursos/Imagenes/sesion_por_dentro_oscuro.svg">
+  <source media="(prefers-color-scheme: light)" srcset="Recursos/Imagenes/sesion_por_dentro_claro.svg">
+  <img alt="Retomar lee las fuentes, contrasta Git e informa estado, permisos y pendientes. Trabajar ejecuta lo autorizado y propone lo que falta decidir. Cerrar actualiza memoria y registros, guarda con permiso vigente y verifica el resultado; informa lo pendiente. Tras un cierre completo, la persona abre otra conversación según su cliente y retoma desde los archivos. Los comandos se muestran sin prefijo." src="Recursos/Imagenes/sesion_por_dentro_claro.svg">
 </picture>
 </p>
 
@@ -114,9 +114,9 @@ Cada sesión empieza leyendo y termina escribiendo. En medio, el trabajo avanza 
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="04_Recursos_Reutilizables/Imagenes/estados_del_proyecto_oscuro.svg">
-  <source media="(prefers-color-scheme: light)" srcset="04_Recursos_Reutilizables/Imagenes/estados_del_proyecto_claro.svg">
-  <img alt="Vista de ejecución y pausa, no catálogo completo de estados. La entrada mediante kit-iniciar, kit-adoptar o kit-recibir depende del diagnóstico y conserva el estado y los permisos existentes. Cambiar de aplicación no levanta una pausa. En ejecución, cada sesión retoma, trabaja dentro del alcance autorizado y cierra. kit-pausar registra la pausa; solo se realizan excepciones expresamente autorizadas. kit-reactivar registra la decisión humana y su alcance. Una versión nueva se adopta por decisión de la persona, sin reorganizar el proyecto." src="04_Recursos_Reutilizables/Imagenes/estados_del_proyecto_claro.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="Recursos/Imagenes/estados_del_proyecto_oscuro.svg">
+  <source media="(prefers-color-scheme: light)" srcset="Recursos/Imagenes/estados_del_proyecto_claro.svg">
+  <img alt="Vista de ejecución y pausa, no catálogo completo de estados. La entrada mediante kit-iniciar, kit-adoptar o kit-recibir depende del diagnóstico y conserva el estado y los permisos existentes. Cambiar de aplicación no levanta una pausa. En ejecución, cada sesión retoma, trabaja dentro del alcance autorizado y cierra. kit-pausar registra la pausa; solo se realizan excepciones expresamente autorizadas. kit-reactivar registra la decisión humana y su alcance. Una versión nueva se adopta por decisión de la persona, sin reorganizar el proyecto." src="Recursos/Imagenes/estados_del_proyecto_claro.svg">
 </picture>
 </p>
 
@@ -131,11 +131,11 @@ KitUniversalInicioProyectosIA/
 ├── README.md                          esta presentación
 ├── MANUAL_USUARIO.md                  guía para quien usa el kit
 ├── Instalador del kit.cmd             instalador para Windows
-├── 00_INICIADOR_PARA_ORQUESTADOR.md   inicio de un proyecto; lo aplica kit-iniciar
-├── 01_Inicio_Universal/               núcleo común de recepción y continuidad
-├── 02_Metodos_Transversales/          investigación, análisis y organización
-├── 03_Modulos_Especializados/         métodos seleccionables por necesidad
-├── 04_Recursos_Reutilizables/         plantillas, adaptadores y código opcional
+├── Inicio/INICIADOR.md   inicio de un proyecto; lo aplica kit-iniciar
+├── Inicio/               núcleo común de recepción y continuidad
+├── Metodos/          investigación, análisis y organización
+├── Modulos/         métodos seleccionables por necesidad
+├── Recursos/         plantillas, adaptadores y código opcional
 ├── Mantenimiento/                     registros de quienes mantienen el kit; no hace falta para usarlo
 ├── LICENSE y Licencias/               licencia de uso no comercial y sus textos
 ├── Documentos/                        arquitectura del kit y versiones hasta la 2.5.27
@@ -151,32 +151,32 @@ No todo está escrito para el mismo lector. Para usar el kit te bastan el README
 |---|---|---|
 | `README.md`, `MANUAL_USUARIO.md` e `Instalador del kit.cmd` | Tú | Para entender el kit, instalarlo y usarlo |
 | `Documentos/ARQUITECTURA_DEL_KIT.md` | Quien evalúa, mantiene o extiende el kit | Para saber cómo está construido, qué garantiza y qué no, y por qué |
-| `00_INICIADOR_PARA_ORQUESTADOR.md` y las carpetas `01_` a `03_` | La IA, cuando un comando o un pedido se lo indica | Si quieres saber qué regla sigue o qué módulo conviene a tu proyecto; el `README.md` de cada carpeta te orienta |
-| `04_Recursos_Reutilizables/` | Ambos: las plantillas y los comandos los lee la IA; las guías de cada recurso, tú | Para instalar, usar una herramienta o revisar qué hace un comando |
+| `Inicio/INICIADOR.md` y las carpetas `01_` a `03_` | La IA, cuando un comando o un pedido se lo indica | Si quieres saber qué regla sigue o qué módulo conviene a tu proyecto; el `README.md` de cada carpeta te orienta |
+| `Recursos/` | Ambos: las plantillas y los comandos los lee la IA; las guías de cada recurso, tú | Para instalar, usar una herramienta o revisar qué hace un comando |
 | `CHANGELOG.md` | Tú | Antes de adoptar una versión nueva en un proyecto |
 | `.github/CONTRIBUTING.md`, `.github/SECURITY.md` y `LICENSE` | Tú | Para proponer un cambio, tratar información sensible o saber qué puedes hacer con el kit |
 | `Mantenimiento/` | Quienes mantienen el kit; no se comparte con él | Casi nunca: es el registro de por qué el kit es como es |
 
 ### Núcleo universal
 
-Los ocho componentes de [Inicio Universal](01_Inicio_Universal/README.md) establecen el arranque y la continuidad:
+Los ocho componentes de [Inicio Universal](Inicio/README.md) establecen el arranque y la continuidad:
 
 | Componente | Función |
 |---|---|
-| [01 · Prompt de inicio](01_Inicio_Universal/01_PROMPT_INICIO_UNIVERSAL.md) | Remite al [iniciador](00_INICIADOR_PARA_ORQUESTADOR.md), que es el arranque único desde la 3.11.0 |
-| [02 · Matriz inicial](01_Inicio_Universal/02_MATRIZ_INICIAL_PROYECTO.md) | Definir el proyecto y reconocer pendientes |
-| [03 · Estructura de carpetas](01_Inicio_Universal/03_ESTRUCTURA_BASE_CARPETAS.md) | Formular y revisar el esquema propio del proyecto |
-| [04 · Memoria persistente](01_Inicio_Universal/04_MEMORIA_PERSISTENTE_PLANTILLA.md) | Estado vigente breve, historia aparte y qué se registra según el tipo de cambio |
-| [05 · Reglas para agentes](01_Inicio_Universal/05_AGENTS_PLANTILLA.md) | Instrucciones persistentes del proyecto, línea de estado, nivel de modelo y bloque único de reglas |
-| [06 · Reanudación y traspaso](01_Inicio_Universal/06_PROMPT_REANUDACION_Y_TRASPASO.md) | Continuar desde archivos y evidencia |
-| [07 · Checklist de recepción](01_Inicio_Universal/07_CHECKLIST_ARRANQUE_Y_RECEPCION.md) | Comprobar definición, estructura y coherencia |
-| [08 · Pausa y continuidad](01_Inicio_Universal/08_PAUSA_Y_REVISION_CONTINUIDAD.md) | Registrar el corte y las condiciones de retoma |
+| [01 · Prompt de inicio](Inicio/01_PROMPT_INICIO_UNIVERSAL.md) | Remite al [iniciador](Inicio/INICIADOR.md), que es el arranque único desde la 3.11.0 |
+| [02 · Matriz inicial](Inicio/02_MATRIZ_INICIAL_PROYECTO.md) | Definir el proyecto y reconocer pendientes |
+| [03 · Estructura de carpetas](Inicio/03_ESTRUCTURA_BASE_CARPETAS.md) | Formular y revisar el esquema propio del proyecto |
+| [04 · Memoria persistente](Inicio/04_MEMORIA_PERSISTENTE_PLANTILLA.md) | Estado vigente breve, historia aparte y qué se registra según el tipo de cambio |
+| [05 · Reglas para agentes](Inicio/05_AGENTS_PLANTILLA.md) | Instrucciones persistentes del proyecto, línea de estado, nivel de modelo y bloque único de reglas |
+| [06 · Reanudación y traspaso](Inicio/06_PROMPT_REANUDACION_Y_TRASPASO.md) | Continuar desde archivos y evidencia |
+| [07 · Checklist de recepción](Inicio/07_CHECKLIST_ARRANQUE_Y_RECEPCION.md) | Comprobar definición, estructura y coherencia |
+| [08 · Pausa y continuidad](Inicio/08_PAUSA_Y_REVISION_CONTINUIDAD.md) | Registrar el corte y las condiciones de retoma |
 
 Muchas veces el núcleo y los métodos transversales bastan, sin ningún módulo especializado.
 
 ### Métodos transversales
 
-Los [métodos transversales](02_Metodos_Transversales/README.md) se eligen según la pregunta que se necesita resolver. Cubren investigación, análisis documental, comparación de alternativas, diagramas y modelos, organización y trazabilidad, narrativa y continuidad, y capacidades y autoridad. Sirven a cualquier tipo de proyecto sin imponer una solución.
+Los [métodos transversales](Metodos/README.md) se eligen según la pregunta que se necesita resolver. Cubren investigación, análisis documental, comparación de alternativas, diagramas y modelos, organización y trazabilidad, narrativa y continuidad, y capacidades y autoridad. Sirven a cualquier tipo de proyecto sin imponer una solución.
 
 ### Módulos especializados
 
@@ -186,13 +186,13 @@ Los siguientes módulos atienden el tema del proyecto:
 
 | Necesidad | Módulo | Versión | Resultados que ayuda a formular |
 |---|---|---|---|
-| Preparar documentación para una decisión | [Proyectos documentales](03_Modulos_Especializados/Proyectos_Documentales/README.md) | Del kit | Índice argumental, borradores, evidencias y revisión editorial y visual |
-| Evaluar equipamiento, servicios, proveedores o soluciones completas | [Productos y soluciones](03_Modulos_Especializados/Evaluacion_de_Productos_y_Soluciones/README.md) | Del kit | Requisitos, alternativas equivalentes, operación, costos y aceptación |
-| Estructurar un sitio o portal | [Sitios y portales web](03_Modulos_Especializados/Sitios_y_Portales_Web/README.md) | Del kit | Levantamiento público, arquitectura, contenidos y prototipo autorizado |
-| Comprender o formular un proceso | [Procesos y flujos](03_Modulos_Especializados/Procesos_y_Flujos/README.md) | Del kit | Actores, tareas, decisiones, excepciones y validación |
-| Montar o mantener sistemas con recuperación | [Instalación y mantenimiento recuperable](03_Modulos_Especializados/Instalacion_y_Mantenimiento_Recuperable/README.md) | Del kit | Diagnóstico, dependencias, puntos de control, reanudación, reversión, secuencias seguras y respuesta a incidentes |
+| Preparar documentación para una decisión | [Proyectos documentales](Modulos/Documentales/README.md) | Del kit | Índice argumental, borradores, evidencias y revisión editorial y visual |
+| Evaluar equipamiento, servicios, proveedores o soluciones completas | [Productos y soluciones](Modulos/Productos/README.md) | Del kit | Requisitos, alternativas equivalentes, operación, costos y aceptación |
+| Estructurar un sitio o portal | [Sitios y portales web](Modulos/Web/README.md) | Del kit | Levantamiento público, arquitectura, contenidos y prototipo autorizado |
+| Comprender o formular un proceso | [Procesos y flujos](Modulos/Procesos/README.md) | Del kit | Actores, tareas, decisiones, excepciones y validación |
+| Montar o mantener sistemas con recuperación | [Instalación y mantenimiento recuperable](Modulos/Recuperable/README.md) | Del kit | Diagnóstico, dependencias, puntos de control, reanudación, reversión, secuencias seguras y respuesta a incidentes |
 
-Para una operación sobre el propio proyecto, el módulo de **[Migración y continuidad](03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA/README.md)** (versión 1.3.0) guía la recepción por otra aplicación, la copia cuando corresponda, la coordinación y las pruebas de recepción. Cambiar de aplicación sobre la misma carpeta no exige activarlo por rutina.
+Para una operación sobre el propio proyecto, el módulo de **[Migración y continuidad](Modulos/Migracion/README.md)** (versión 1.3.0) guía la recepción por otra aplicación, la copia cuando corresponda, la coordinación y las pruebas de recepción. Cambiar de aplicación sobre la misma carpeta no exige activarlo por rutina.
 
 Ejemplos de selección:
 
@@ -204,29 +204,29 @@ Ejemplos de selección:
 
 ### Recursos reutilizables
 
-- **[Trece plantillas](04_Recursos_Reutilizables/Plantillas/README.md):** diez fichas vacías, una versión breve de las reglas del proyecto, un informe ejecutivo y un CHANGELOG. Se copian al proyecto solo las necesarias.
-- **[Comandos del kit](04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/README.md) e [instalador para Windows](04_Recursos_Reutilizables/Codigo/Instalador_del_kit/README.md):** ya descritos arriba. Son el camino recomendado, no el único: sin ellos, el [iniciador](00_INICIADOR_PARA_ORQUESTADOR.md) y los pedidos con tus palabras que muestra el [manual](MANUAL_USUARIO.md#cómo-se-hace-en-cada-aplicación) siguen el mismo método, porque ningún comando tiene reglas propias.
+- **[Trece plantillas](Recursos/Plantillas/README.md):** diez fichas vacías, una versión breve de las reglas del proyecto, un informe ejecutivo y un CHANGELOG. Se copian al proyecto solo las necesarias.
+- **[Comandos del kit](Recursos/Adaptadores/Comandos/README.md) e [instalador para Windows](Recursos/Herramientas/Instalador/README.md):** ya descritos arriba. Son el camino recomendado, no el único: sin ellos, el [iniciador](Inicio/INICIADOR.md) y los pedidos con tus palabras que muestra el [manual](MANUAL_USUARIO.md#cómo-se-hace-en-cada-aplicación) siguen el mismo método, porque ningún comando tiene reglas propias.
 - **Herramientas opcionales en Python:**
-  - [Inventario y verificación](04_Recursos_Reutilizables/Codigo/Inventario_y_Verificacion/README.md): comparar archivos y comprobar copias.
-  - [Verificador y reconocimiento de proyecto](04_Recursos_Reutilizables/Codigo/Verificador_de_proyecto/README.md): revisar datos mecánicos, resumir la carpeta antes de leerla y comparar reglas al adoptar.
-  - [Herramientas de sesión](04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/README.md): reunir el estado, comprobar lecturas según la aplicación, registrar sesiones y memoria, verificar cierres y dividir registros sin resumirlos.
-  - [Mudanza y reorden](04_Recursos_Reutilizables/Codigo/Mover_proyecto/README.md): mover carpetas y archivos con respaldo y corrección de rutas y enlaces.
-  - [Índices de carpeta](04_Recursos_Reutilizables/Codigo/Indices_de_carpeta/README.md): contrastar el índice con sus archivos y generar un mapa documental.
-  - [Verificación de citas](04_Recursos_Reutilizables/Codigo/Verificacion_de_citas/README.md): comprobar que una fuente descargada contiene la cita indicada.
-  - [Pruebas por alcance](04_Recursos_Reutilizables/Codigo/Pruebas_por_alcance/README.md): seleccionar comprobaciones según el cambio; la IA contrasta la selección con el riesgo y la evidencia válida.
-  - [Revisión de redacción](04_Recursos_Reutilizables/Codigo/Revision_de_Redaccion/README.md): señalar posibles repeticiones y oraciones sobrecargadas antes de entregar un documento.
-  - [Generador de informes en PDF](04_Recursos_Reutilizables/Codigo/Generador_PDF/README.md): generar HTML y PDF con Chrome o Edge; PyMuPDF permite comprobar el PDF y renderizar páginas, y Pillow prepara las capturas.
-- **[Transcripción local de audio y video](04_Recursos_Reutilizables/Codigo/Transcripcion/README.md):** herramienta opcional con un motor en su propio entorno; conserva los originales y marca los tramos dudosos. Requiere autorización para instalar y descargar modelos. Se ensayó con una grabación real en español, cuya transcripción aceptó la persona; el alcance y las métricas están en la guía.
-- **[Referencia técnica para Windows](04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/README.md):** scripts PowerShell y suites de prueba. La metodología universal no depende de Windows. Sus [pruebas](04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/VALIDACION.md) cubren esos scripts por separado; no acreditan una instalación completa ni su funcionamiento en un proyecto nuevo.
+  - [Inventario y verificación](Recursos/Herramientas/Inventario/README.md): comparar archivos y comprobar copias.
+  - [Verificador y reconocimiento de proyecto](Recursos/Herramientas/Verificador/README.md): revisar datos mecánicos, resumir la carpeta antes de leerla y comparar reglas al adoptar.
+  - [Herramientas de sesión](Recursos/Herramientas/Sesion/README.md): reunir el estado, comprobar lecturas según la aplicación, registrar sesiones y memoria, verificar cierres y dividir registros sin resumirlos.
+  - [Mudanza y reorden](Recursos/Herramientas/Mudanza/README.md): mover carpetas y archivos con respaldo y corrección de rutas y enlaces.
+  - [Índices de carpeta](Recursos/Herramientas/Indices/README.md): contrastar el índice con sus archivos y generar un mapa documental.
+  - [Verificación de citas](Recursos/Herramientas/Citas/README.md): comprobar que una fuente descargada contiene la cita indicada.
+  - [Pruebas por alcance](Recursos/Herramientas/Pruebas/README.md): seleccionar comprobaciones según el cambio; la IA contrasta la selección con el riesgo y la evidencia válida.
+  - [Revisión de redacción](Recursos/Herramientas/Redaccion/README.md): señalar posibles repeticiones y oraciones sobrecargadas antes de entregar un documento.
+  - [Generador de informes en PDF](Recursos/Herramientas/Informes/README.md): generar HTML y PDF con Chrome o Edge; PyMuPDF permite comprobar el PDF y renderizar páginas, y Pillow prepara las capturas.
+- **[Transcripción local de audio y video](Recursos/Herramientas/Transcripcion/README.md):** herramienta opcional con un motor en su propio entorno; conserva los originales y marca los tramos dudosos. Requiere autorización para instalar y descargar modelos. Se ensayó con una grabación real en español, cuya transcripción aceptó la persona; el alcance y las métricas están en la guía.
+- **[Referencia técnica para Windows](Recursos/Herramientas/Windows/README.md):** scripts PowerShell y suites de prueba. La metodología universal no depende de Windows. Sus [pruebas](Recursos/Herramientas/Windows/VALIDACION.md) cubren esos scripts por separado; no acreditan una instalación completa ni su funcionamiento en un proyecto nuevo.
 
-Al iniciar o adoptar se acuerda por proyecto cómo respaldar la bandeja de aportes. La [herramienta de base](04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/BASE_PROYECTO.md) crea solo archivos ausentes tras aprobar el plan y ayuda a comprobar la integridad de los originales. El flujo aún necesita observación en una recepción real.
+Al iniciar o adoptar se acuerda por proyecto cómo respaldar la bandeja de aportes. La [herramienta de base](Recursos/Herramientas/Sesion/BASE_PROYECTO.md) crea solo archivos ausentes tras aprobar el plan y ayuda a comprobar la integridad de los originales. El flujo aún necesita observación en una recepción real.
 
 ## Estado y límites
 
 - **Versión 3.27.2, del 2026-11-30.** El [CHANGELOG](CHANGELOG.md) cuenta qué cambió en cada versión.
 - **Uso real.** Recibir, adoptar, revisar, retomar, redactar, informar, reorganizar, iniciar y cerrar se observaron en proyectos reales, principalmente con Claude Code. `kit-redactar` se usó en este README y en el manual; el instalador, en dos equipos. En OpenCode se observó la adopción y se informó uso satisfactorio de comandos con `@`; queda por observar el flujo continuo corregido de apertura y cierre. En Codex se realizó una prueba guiada de instalación, entrada y cierre, y una adopción real en VS Code: esta última dejó incompleto el contraste de un criterio heredado. El comando se reforzó después; falta observar ese contraste corregido y una recepción completa.
 - **Pruebas sobre copias.** En Claude Code se ensayaron retoma, cierre, adopción, inicio, pausa y reactivación sin intervención humana. Se comprobaron las lecturas por código y la comprensión mediante preguntas de control. En Codex en terminal se ensayaron permisos acotados, continuidad hasta guardar y cerrar el trabajo, respeto de la pausa y selección de pruebas sin repetirlas después de cambios de texto. Esos ensayos no acreditan el mismo comportamiento en VS Code, escritorio u otros modelos.
-- **Lectura obligatoria y su comprobación.** Todas las aplicaciones deben leer los documentos exigidos. El programa que contrasta esas lecturas con el registro de la conversación admite Claude Code y, desde 3.27.2, Codex con identidad y lecturas verificables. En Codex se observó en VS Code; la validación real de terminal y escritorio sigue pendiente. OpenCode conserva la declaración manual, al igual que una sesión sin registro compatible. El [adaptador de Codex](04_Recursos_Reutilizables/Adaptadores/Codex/README.md#cobertura-de-lecturas) explica las formas admitidas y sus límites. Leer Markdown y comprobar automáticamente el registro son capacidades distintas. La comprobación por código tampoco demuestra comprensión.
+- **Lectura obligatoria y su comprobación.** Todas las aplicaciones deben leer los documentos exigidos. El programa que contrasta esas lecturas con el registro de la conversación admite Claude Code y, desde 3.27.2, Codex con identidad y lecturas verificables. En Codex se observó en VS Code; la validación real de terminal y escritorio sigue pendiente. OpenCode conserva la declaración manual, al igual que una sesión sin registro compatible. El [adaptador de Codex](Recursos/Adaptadores/Codex/README.md#cobertura-de-lecturas) explica las formas admitidas y sus límites. Leer Markdown y comprobar automáticamente el registro son capacidades distintas. La comprobación por código tampoco demuestra comprensión.
 - **Consumo y avisos.** Codex consulta los contadores de la conversación identificada y la cuota compartida de la cuenta; esta cuota no mide el gasto de una tarea. Admite retoma sin consultar actualizaciones cuando se prohíbe la red y conserva contadores válidos si falla el guardado de avisos. Su gancho de consumo se observó en un cliente, sin identificarlo; faltan la comparación controlada y la observación específica del umbral de longitud. La traducción de niveles a modelos sigue siendo provisional.
 - **En preparación, sin publicar.** El actualizador tiene un puente para futuros cambios de estructura y reparación de referencias con respaldo. El cambio de estructura también se ensayó en copias temporales completas, con pruebas locales de Python y PowerShell 5.1/7. Su aplicación al kit sigue pendiente; el kit mantiene sus carpetas actuales.
 - **Qué falta observar.** Pausa y reactivación en proyectos reales, traspaso mediante copia entre carpetas o hacia otra aplicación y los recorridos de otros clientes aún no comprobados. La herramienta de pruebas por alcance se usó en un proyecto real con código; falta completar allí su validación. El flujo de base y bandeja necesita observación al iniciar o adoptar un proyecto real. Revisar documentos, enlaces o sintaxis no sustituye esas pruebas ni una lectura de corrido por otra persona.
