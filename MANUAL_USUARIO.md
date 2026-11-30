@@ -114,6 +114,8 @@ Si solo cambias de aplicación sobre la misma carpeta de un proyecto que ya sigu
 
 Primero está el kit mismo. Cuando sale una versión nueva, el instalador lo avisa al abrirse y `kit-retomar` también. En la pestaña Mantenimiento del instalador, «Actualizar el kit» trae la última versión publicada y reinstala los comandos; solo funciona si el kit se copió con Git y tu cuenta de GitHub tiene acceso a su repositorio.
 
+En los cambios todavía sin publicar, el actualizador puede continuar aunque una versión futura cambie las carpetas internas del kit. Si al terminar pide reabrir la ventana, ciérrala y vuelve a ejecutar `Instalador del kit.cmd`. Un aviso de reparación pendiente significa que debes revisar las referencias indicadas; no equivale a una actualización completa. Los ganchos existentes conservan su activación y sus permisos.
+
 Actualizar el kit no cambia los proyectos ya iniciados: cada uno adopta la versión nueva cuando tú lo decides, con el mismo paso de adoptar. La IA lee qué cambió en el kit desde la versión que declara el proyecto y te propone solo lo necesario, sin renombrar ni reorganizar lo existente. Entre lo que revisa están la ruta del kit o un marcador sin resolver que haya quedado escrito en las reglas del proyecto, y los registros históricos que ya pasan de unos 200 KB.
 
 También distingue las decisiones que siguen vigentes de los criterios heredados de una versión anterior y de los pedidos para una entrega concreta. Si antes pediste recortar una memoria, ese pedido no se convierte por sí solo en un límite permanente: la adopción contrasta su alcance con el máximo orientativo vigente y te propone el criterio que conviene usar. La memoria puede crecer si necesita conservar contexto actual, sin alargarla para llenar ese máximo.

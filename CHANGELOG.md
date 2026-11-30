@@ -8,6 +8,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+### Agregado
+
+- Prepara motor de migración con plan verificable y recuperación, y puente externo de actualización con reparación acotada de referencias; sin cambiar la estructura activa ([MK-327](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ### Cambiado
 
 - Evalúa las cuatro tandas de Etapa 2 y confirma en el historial local la causa de las pausas anteriores de OpenCode, sin implementar migración ([MK-326](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).

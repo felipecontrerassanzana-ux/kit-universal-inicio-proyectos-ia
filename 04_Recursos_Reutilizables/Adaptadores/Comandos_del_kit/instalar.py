@@ -305,8 +305,14 @@ def versiones(destino: Path, kit: Path, archivo_ruta: Path | None = None) -> int
 def modulos_requeridos(kit: Path) -> list[dict[str, str]]:
     """La lista única de módulos de Python que el kit necesita (Codigo/modulos_python.json); vacía si no se puede leer."""
     try:
-        return list(json.loads((kit / "04_Recursos_Reutilizables" / "Codigo" / "modulos_python.json").read_text(encoding="utf-8"))["modulos"])
-    except (OSError, ValueError, KeyError):
+        vieja = "04_Recursos_Reutilizables/Codigo/modulos_python.json"
+        reglas = json.loads((AQUI / "rutas_compatibles.json").read_text(encoding="utf-8"))["movimientos"]
+        regla = next(r for r in sorted(reglas, key=lambda r: len(r["origen"]), reverse=True) if vieja.startswith(r["origen"] + "/"))
+        nueva = regla["destino"] + vieja[len(regla["origen"]):]
+        candidatos = (kit / nueva, kit / vieja)
+        ruta = next(p for p in candidatos if p.is_file())
+        return list(json.loads(ruta.read_text(encoding="utf-8"))["modulos"])
+    except (OSError, ValueError, KeyError, StopIteration):
         return []
 
 
@@ -354,6 +360,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--destino", default=None,
                         help="Carpeta de skills. Por defecto, la personal del usuario para la aplicación elegida.")
     parser.add_argument("--kit", default=str(RAIZ_KIT), help="Raíz del kit que los comandos deben referenciar.")
+    parser.add_argument("--migrar-entorno", action="store_true", help="Repara referencias anteriores de esta copia en ganchos y lanzadores, con respaldo; nunca con --destino.")
     parser.add_argument("--archivo-ruta", default=None,
                         help="Archivo donde se guarda la ubicación del kit para los proyectos. Por defecto, "
                              "~/.kit-universal/ruta.txt; con --destino no se escribe a menos que se indique.")
@@ -382,7 +389,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.retirar_obsoletos:
         return retirar_obsoletos(destino, args.simular)
     kit = Path(args.kit).expanduser().resolve()
-    if not (kit / "00_INICIADOR_PARA_ORQUESTADOR.md").is_file():
+    if not any(p.is_file() for p in (kit / "Inicio/INICIADOR.md", kit / "00_INICIADOR_PARA_ORQUESTADOR.md")):
         print(f"Error: {kit} no parece la raíz del kit.", file=sys.stderr)
         return 2
     if args.versiones:
@@ -390,6 +397,22 @@ def main(argv: list[str] | None = None) -> int:
     codigo = instalar(destino, kit, args.aplicacion, args.simular, archivo_ruta)
     if codigo == 0 and not args.simular:
         codigo = revisar_modulos(kit, args.instalar_modulos)
+    if codigo == 0 and args.migrar_entorno and not args.simular:
+        if args.destino:
+            print("OMITIDO: --destino aísla la instalación; no se inspecciona el entorno personal.")
+        else:
+            spec = importlib.util.spec_from_file_location("entorno_compat", AQUI / "entorno_compat.py")
+            modulo = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(modulo)
+            try:
+                escritorio = modulo.escritorio_windows() if sys.platform == "win32" else Path.home() / "Desktop"
+                resultado = modulo.reparar(kit, Path.home(), escritorio, aplicar=True)
+            except (ValueError, OSError) as error:
+                print(f"ENTORNO PENDIENTE: {error}"); return 1
+            print(json.dumps(resultado, ensure_ascii=False, indent=2))
+            if resultado["avisos"]:
+                print("ENTORNO PENDIENTE: comandos instalados, referencias sin resolver; revise los avisos.")
+                return 1
     return codigo
 
 

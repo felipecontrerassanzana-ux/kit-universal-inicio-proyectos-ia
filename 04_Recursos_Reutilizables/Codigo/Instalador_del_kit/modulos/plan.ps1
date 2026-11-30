@@ -126,6 +126,7 @@ function Nuevo-PlanMantenimiento {
         [string]$KitRaiz = "",
         [string]$Destino = "",
         [string]$CarpetaDatos = "",
+        [string]$ScriptPuente = "",
         [string]$MoverDesde = "",
         [string]$MoverHasta = "",
         [string]$MoverRegistro = "",
@@ -150,6 +151,13 @@ function Nuevo-PlanMantenimiento {
             if ($Confirmado) {
                 $pasos += Nuevo-PasoPlan -Id "04" -Nombre "Reinstalar los comandos" -Script (Join-Path $CarpetaPasos "04-instalar-comandos.ps1") -Parametros ($comunes + @{ CarpetaDatos = $CarpetaDatos }) -Dependencias @("13")
                 $pasos += Nuevo-PasoPlan -Id "05" -Nombre "Verificación final" -Script (Join-Path $CarpetaPasos "05-verificacion-final.ps1") -Parametros $comunes -Dependencias @("04")
+            }
+            if ($ScriptPuente) {
+                foreach ($paso in $pasos) {
+                    $nombre = Split-Path -Leaf $paso.script
+                    $paso.script = $ScriptPuente
+                    $paso.parametros | Add-Member -NotePropertyName NombrePaso -NotePropertyValue $nombre
+                }
             }
             return $pasos
         }

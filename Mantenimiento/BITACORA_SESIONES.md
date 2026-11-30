@@ -160,3 +160,4 @@ Una línea por sesión de trabajo: fecha, hora de cierre y qué se hizo. La dura
 | 2026-11-29 | 18:34 | Retoma en conversación nueva de Codex VS Code; MK-323: retoma real COMPLETA en conversación nueva de VS Code, seis lecturas y recortes rechazados; propuesta PARCHE 3.27.2 preparada, publicación y etiqueta por decidir; sin código ni suites nuevas |
 | 2026-11-30 | 00:44 | MK-324/325: C-82 de OpenCode, modo reducido continuo y entrega 3.27.2; conserva Etapa 2 y observaciones por cliente |
 | 2026-11-30 | 01:16 | MK-326: evalúa Etapa 2 en cuatro tandas; confirma identidad y causa de pausas en OpenCode; preparación 2A/2B pendiente de decisión, sin migrar |
+| 2026-11-30 | 09:55 | MK-327: 2A/2B implementadas y verificadas localmente; motor, puente y reparación aislados; 2C y publicación pendientes |

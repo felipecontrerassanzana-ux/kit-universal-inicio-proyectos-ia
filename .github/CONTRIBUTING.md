@@ -79,6 +79,22 @@ Cuando cambie un módulo, contrastar su versión declarada y su ruta con su fila
 
 `Documentos/ARQUITECTURA_DEL_KIT.md` describe el diseño del kit para quien lo evalúa o lo extiende. Su cabecera lleva «Versión del kit X», que el comprobador de coherencia cruza con el CHANGELOG y que `unidad.py publicar` actualiza sola; esa actualización es mecánica, así que al publicar una versión que cambia una regla del núcleo hay que releerlo y decidir si el diseño cambió. Solo se edita su contenido cuando cambia el diseño (una capa, una garantía, un límite); no lleva cifras ni inventario, que viven en el README y el CHANGELOG, ni casos con nombre de proyecto (DK-030).
 
+## Preparar una migración interna
+
+`Mantenimiento/Herramientas/migrar_estructura.py` es una herramienta del mantenimiento, sin dependencias externas. No se instala en proyectos usuarios. `mapa_v4.json` es candidato y no autoriza mover el kit activo. Antes de aplicar, clasificar históricos y cortes congelados, revisar el reporte completo y resolver restos ignorados o rutas dinámicas; el plan se niega a aplicarlos mientras queden pendientes. Los mapas de compatibilidad conservan las rutas antiguas como datos, sin reescribirlas durante la migración.
+
+Desde una copia autorizada, con rutas de salida fuera de esa copia:
+
+```text
+python -I Mantenimiento/Herramientas/migrar_estructura.py planificar Mantenimiento/Herramientas/mapa_v4.json --raiz RUTA_COPIA --salida RUTA_EXTERNA/plan.json
+python -I Mantenimiento/Herramientas/migrar_estructura.py aplicar RUTA_EXTERNA/plan.json --transaccion RUTA_EXTERNA/transaccion-nueva
+python -I Mantenimiento/Herramientas/migrar_estructura.py recuperar RUTA_EXTERNA/transaccion-nueva
+```
+
+Planificar lee el inventario Git y guarda contenido propuesto, huellas y avisos; no modifica la copia. Aplicar verifica que el inventario siga coincidiendo, consume ese plan y deja los renombres en el índice y el contenido actualizado sin agregar, para confirmarlos por separado. Guarda originales e índice en la transacción externa antes de cambiar nada. Ante una excepción intenta recuperarlos; tras una interrupción de proceso se usa `recuperar`. Un archivo cambiado por otro proceso o un HEAD distinto detienen la recuperación para no perder trabajo. Una transacción ya completa no revierte modificaciones posteriores por rutina. No usar `reset --hard` ni borrar restos para lograr que pase.
+
+La herramienta conserva bytes/BOM y saltos, verifica sintaxis Python y detecta segmentos de rutas pendientes. Estas comprobaciones no prueban el funcionamiento del kit migrado: requiere ensayo completo sobre copia y validación proporcional de importaciones, PowerShell, instalador, diagramas y adopción. La implementación de preparación no autoriza 2C, la integración MAYOR ni publicar o etiquetar.
+
 ## Datos que viven en Git, no en la prosa
 
 No escribir en la documentación vigente identificadores de commit, números de solicitud de revisión, fechas de integración ni afirmaciones sobre el estado de una rama. Esos datos cambian con cada integración, obligan a un commit adicional para conciliarlos y, cuando quedan atrasados, afirman algo falso; se consultan con Git. La documentación dice qué versión es y qué contiene. La memoria de mantenimiento dice qué se hizo, qué se comprobó y qué falta, y puede nombrar la rama en la que se trabaja mientras no esté integrada. Las entradas históricas del CHANGELOG, del registro y de la memoria conservan los identificadores que ya tienen.

@@ -6,6 +6,7 @@ setlocal
 set "KIT=%~dp0"
 set "PS=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe"
 set "INSTALADOR=%KIT%04_Recursos_Reutilizables\Codigo\Instalador_del_kit\instalador.ps1"
+if exist "%KIT%Recursos\Herramientas\Instalador\instalador.ps1" set "INSTALADOR=%KIT%Recursos\Herramientas\Instalador\instalador.ps1"
 set "VERIFICAR="
 if /i "%~1"=="/verificar" set "VERIFICAR=1"
 

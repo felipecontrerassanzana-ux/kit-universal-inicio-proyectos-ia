@@ -44,6 +44,6 @@ if (-not $Confirmado) { Write-Host "VISTA PREVIA: no se cambió nada. Pulse «Ac
 # Con etiqueta se fusiona hasta ella (el fetch ya trajo las referencias); sin etiquetas, como antes, se trae la rama.
 if ($estado.etiqueta) { Usar-StderrTolerante { & $git -C $KitRaiz merge --ff-only --quiet $estado.etiqueta 2>&1 | ForEach-Object { Write-Host ("{0}" -f $_) } } }
 else { Usar-StderrTolerante { & $git -C $KitRaiz pull --ff-only --quiet origin $estado.nombrePrincipal 2>&1 | ForEach-Object { Write-Host ("{0}" -f $_) } } }
-if ($LASTEXITCODE -ne 0) { Write-Host "ERROR: la actualización terminó con código $LASTEXITCODE. El kit no cambió."; exit 1 }
+if ($LASTEXITCODE -ne 0) { Write-Host "ERROR: la actualización terminó con código $LASTEXITCODE. Revise Git y el registro antes de reintentar."; exit 1 }
 Write-Host "Correcto: el kit está en la versión $(Obtener-VersionKit -Raiz $KitRaiz). Los comandos se reinstalan en el paso siguiente."
 exit 0

@@ -276,6 +276,17 @@ class PruebasLaGuardiaDelMapa(unittest.TestCase):
                 referencias = af.referencias_entre_herramientas(raiz, ["A", "B"])
         self.assertEqual({(a, v) for _, _, a, v in referencias}, {("A/a.py", "import b"), ("A/c.py", "x/B/b.py"), ("A/e.ps1", "B\\b.py")})
 
+    def test_carpeta_homonima_bajo_otro_padre_no_es_dependencia(self) -> None:
+        with tempfile.TemporaryDirectory() as t:
+            raiz = Path(t)
+            archivos = {"A/a.py": "otra = 'Otra/Herramientas/archivo.json'\nreal = 'Control/Herramientas/script.py'\n",
+                        "Control/Herramientas/script.py": ""}
+            for ruta, texto in archivos.items():
+                p = raiz / ruta; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(texto, encoding="utf-8")
+            with mock.patch.object(af, "_git", return_value=list(archivos)):
+                referencias = af.referencias_entre_herramientas(raiz, ["A", "Control/Herramientas"])
+            self.assertEqual({r[3] for r in referencias}, {"Control/Herramientas/script.py"})
+
 
 class PruebasCorrer(unittest.TestCase):
     def test_powershell_corre_cada_script_en_los_dos_interpretes_con_su_carpeta_de_registros(self) -> None:

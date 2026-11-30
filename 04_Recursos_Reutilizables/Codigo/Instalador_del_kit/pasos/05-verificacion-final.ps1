@@ -23,7 +23,7 @@ if (-not (Probar-KitValido -Raiz $KitRaiz)) { Write-Host "ERROR: el kit no está
 $marca = "<!-- kit-universal:adaptador-claude-code -->"
 $versionKit = Obtener-VersionKit -Raiz $KitRaiz
 $kitPosix = $KitRaiz.Replace("\", "/")
-$comandosKit = @(Get-ChildItem -LiteralPath (Join-Path $KitRaiz "04_Recursos_Reutilizables\Adaptadores\Comandos_del_kit\skills") -Directory | ForEach-Object { $_.Name })
+$comandosKit = @(Get-ChildItem -LiteralPath (Join-Path $KitRaiz "$(Obtener-CarpetaComandosDeKit -Raiz $KitRaiz)\skills") -Directory | ForEach-Object { $_.Name })
 $fallos = 0
 
 foreach ($aplicacion in $lista) {

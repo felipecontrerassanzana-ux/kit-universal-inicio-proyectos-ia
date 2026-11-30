@@ -19,12 +19,16 @@ $ErrorActionPreference = "Stop"
 $aqui = $PSScriptRoot
 . (Join-Path $aqui "modulos\comun.ps1")
 . (Join-Path $aqui "modulos\plan.ps1")
+. (Join-Path $aqui "modulos\actualizacion.ps1")
 . (Join-Path $aqui "modulos\eventos.ps1")
 . (Join-Path $aqui "modulos\deteccion.ps1")
 . (Join-Path $aqui "modulos\mantenimiento.ps1")
 . (Join-Path $aqui "modulos\aplicaciones.ps1")
 . (Join-Path $aqui "modulos\documentos.ps1")
 $kit = Obtener-RaizKit
+# La ventana tampoco debe mantener como directorio actual una carpeta que se moverá.
+Set-Location -LiteralPath $kit
+[Environment]::CurrentDirectory = $kit
 $nucleo = Join-Path $kit "04_Recursos_Reutilizables\Codigo\Nucleo_Recuperable_Windows"
 . (Join-Path $nucleo "modulos\recuperacion-interfaz.ps1")
 # El módulo del núcleo activa el modo estricto al cargarse; esta ventana no está escrita para él.
@@ -216,6 +220,12 @@ function Actualizar-Controles {
     $c.CmbServicio.IsEnabled = -not $enCurso
     $c.ChkAcepto.IsEnabled = -not $enCurso
     foreach ($control in @($c.ChkInstClaude, $c.ChkInstCodex, $c.ChkInstVscode, $c.ChkAccesos, $c.TxtRaices, $c.TxtExcluir, $c.ChkPython, $c.ChkGit, $c.ChkQuotepath, $c.TxtCarpetaProyectos, $c.BtnCarpetaProyectos)) { $control.IsEnabled = -not $enCurso }
+    if ($script:requiereReabrir) {
+        $c.Pestanas.IsEnabled = $false
+        foreach ($control in $c.Values) {
+            if ($control -is [System.Windows.Controls.Button]) { $control.IsEnabled = $false }
+        }
+    }
 }
 
 function Obtener-Servicio {
@@ -280,14 +290,15 @@ function Refrescar-Pasos {
 }
 
 function Iniciar-Motor {
-    param([string]$Tipo, [object[]]$Plan, [string]$Carpeta)
+    param([string]$Tipo, [object[]]$Plan, [string]$Carpeta, [string]$RutaMotor = "")
     New-Item -ItemType Directory -Path $Carpeta -Force | Out-Null
     $rutaPlan = Join-Path $Carpeta "plan.json"
     $rutaEventos = Join-Path $Carpeta "eventos.jsonl"
     $rutaDetencion = Join-Path $Carpeta "detener.solicitud"
     Guardar-Plan -Plan $Plan -Ruta $rutaPlan
-    $argumentos = Obtener-ArgumentosMotor -Motor (Join-Path $nucleo "motor-instalacion.ps1") -RutaPlan $rutaPlan -RutaEventos $rutaEventos -CarpetaLogs (Join-Path $Carpeta "logs") -RutaDetencion $rutaDetencion
-    $proceso = Start-Process -FilePath $powershell51 -ArgumentList $argumentos -WindowStyle Hidden -PassThru
+    if (-not $RutaMotor) { $RutaMotor = Join-Path $nucleo "motor-instalacion.ps1" }
+    $argumentos = Obtener-ArgumentosMotor -Motor $RutaMotor -RutaPlan $rutaPlan -RutaEventos $rutaEventos -CarpetaLogs (Join-Path $Carpeta "logs") -RutaDetencion $rutaDetencion
+    $proceso = Start-Process -FilePath $powershell51 -ArgumentList $argumentos -WindowStyle Hidden -WorkingDirectory $Carpeta -PassThru
     $script:ejecucion = @{
         Tipo = $Tipo; Proceso = $proceso; Carpeta = $Carpeta; RutaEventos = $rutaEventos; RutaDetencion = $rutaDetencion
         Posicion = 0L; Resumen = (Nuevo-Resumen -Plan $Plan); Terminada = $false; DetencionPedida = $false
@@ -446,6 +457,11 @@ function Terminar-Ejecucion {
         Mostrar-Registro
         Escribir-Estado "Instalación terminada: $($resumen.resultado). Pulse «Volver a revisar» en Inicio para ver cómo quedó."
     }
+    if ($script:ejecucion.ActualizandoKit -and (Probar-ReaperturaNecesaria -CarpetaInstalador $aqui)) {
+        $script:requiereReabrir = $true
+        $aviso = "La estructura del kit cambió. Cierre y vuelva a abrir Instalador del kit.cmd. Resultado del plan: $($resumen.resultado); revise los avisos pendientes."
+        Agregar-Consola $aviso; $c.TextoSalidaMant.AppendText($aviso + "`r`n"); Escribir-Estado $aviso
+    }
     Actualizar-Controles
 }
 
@@ -491,13 +507,20 @@ function Mostrar-Registro {
 function Iniciar-Mantenimiento {
     param([string]$Accion, [bool]$Confirmado = $false)
     $aplicaciones = @($script:appsMantenimiento)
-    $plan = Nuevo-PlanMantenimiento -Accion $Accion -CarpetaPasos (Join-Path $aqui "pasos") -Aplicaciones $aplicaciones -Confirmado $Confirmado -KitRaiz $kit -CarpetaDatos $CarpetaDatos
-    $carpeta = Join-Path $CarpetaDatos ("ejecuciones\{0}-{1}" -f (Get-Date -Format "yyyyMMdd-HHmmss"), $Accion)
+    if ($script:requiereReabrir) { Escribir-Estado "Cierre y vuelva a abrir Instalador del kit.cmd."; return }
+    $carpeta = Join-Path $CarpetaDatos ("ejecuciones\{0}-{1}-{2}" -f (Get-Date -Format "yyyyMMdd-HHmmss"), $Accion, [guid]::NewGuid().ToString("N"))
+    $puente = ""; $rutaMotor = ""
+    if ($Accion -eq "actualizar-kit" -and $Confirmado) {
+        $estable = Preparar-EntornoActualizacion -Carpeta $carpeta -KitRaiz $kit -Nucleo $nucleo -CarpetaInstalador $aqui
+        $puente = $estable.puente; $rutaMotor = $estable.motor
+    }
+    $plan = Nuevo-PlanMantenimiento -Accion $Accion -CarpetaPasos (Join-Path $aqui "pasos") -Aplicaciones $aplicaciones -Confirmado $Confirmado -KitRaiz $kit -CarpetaDatos $CarpetaDatos -ScriptPuente $puente
     $tipo = if ($Accion -in @("versiones", "ver-cambios", "conectar-github", "exportar-diagnostico")) { "mantenimiento-lectura" } else { "mantenimiento-escritura" }
     $c.TextoSalidaMant.Text = ""
     Agregar-Consola "=== Mantenimiento: $Accion ==="
     Escribir-Estado "Mantenimiento en curso: $Accion."
-    Iniciar-Motor -Tipo $tipo -Plan $plan -Carpeta $carpeta
+    Iniciar-Motor -Tipo $tipo -Plan $plan -Carpeta $carpeta -RutaMotor $rutaMotor
+    $script:ejecucion.ActualizandoKit = ($Accion -eq "actualizar-kit" -and $Confirmado)
 }
 
 function Terminar-Mudanza {
@@ -873,6 +896,10 @@ if ($SoloCargar) {
     $seleccionE = Obtener-SeleccionMover
     if (($seleccionA, $seleccionB, $seleccionC, $seleccionD, $seleccionE) -join "~" -eq "*~*~Kit|Proyecto B~~*" -and $firmaD.EndsWith("|")) { Write-Host "Selección de la mudanza: correcta." }
     else { Write-Host ("Selección de la mudanza: INCORRECTA ({0})." -f (($seleccionA, $seleccionB, $seleccionC, $seleccionD, $seleccionE) -join " ~ ")); exit 1 }
+    $script:requiereReabrir = $true
+    Actualizar-Controles
+    if ($c.Pestanas.IsEnabled -or $c.BtnActualizarKit.IsEnabled -or $c.BtnReinstalar.IsEnabled) { throw "La ventana anterior no bloqueó las acciones tras cambiar de estructura." }
+    Write-Host "Reapertura: acciones bloqueadas correctamente."
     exit 0
 }
 $null = $ventana.ShowDialog()

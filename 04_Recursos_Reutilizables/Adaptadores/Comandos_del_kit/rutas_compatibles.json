@@ -1,0 +1,124 @@
+{
+  "movimientos": [
+    {
+      "origen": "01_Inicio_Universal",
+      "destino": "Inicio"
+    },
+    {
+      "origen": "00_INICIADOR_PARA_ORQUESTADOR.md",
+      "destino": "Inicio/INICIADOR.md"
+    },
+    {
+      "origen": "02_Metodos_Transversales",
+      "destino": "Metodos"
+    },
+    {
+      "origen": "02_Metodos_Transversales/Analisis_de_Fuentes",
+      "destino": "Metodos/Fuentes"
+    },
+    {
+      "origen": "02_Metodos_Transversales/Comparacion_de_Alternativas",
+      "destino": "Metodos/Comparacion"
+    },
+    {
+      "origen": "02_Metodos_Transversales/Organizacion_y_Trazabilidad",
+      "destino": "Metodos/Organizacion"
+    },
+    {
+      "origen": "03_Modulos_Especializados",
+      "destino": "Modulos"
+    },
+    {
+      "origen": "03_Modulos_Especializados/Evaluacion_de_Productos_y_Soluciones",
+      "destino": "Modulos/Productos"
+    },
+    {
+      "origen": "03_Modulos_Especializados/Instalacion_y_Mantenimiento_Recuperable",
+      "destino": "Modulos/Recuperable"
+    },
+    {
+      "origen": "03_Modulos_Especializados/Migracion_y_Continuidad_entre_Proveedores_IA",
+      "destino": "Modulos/Migracion"
+    },
+    {
+      "origen": "03_Modulos_Especializados/Procesos_y_Flujos",
+      "destino": "Modulos/Procesos"
+    },
+    {
+      "origen": "03_Modulos_Especializados/Proyectos_Documentales",
+      "destino": "Modulos/Documentales"
+    },
+    {
+      "origen": "03_Modulos_Especializados/Sitios_y_Portales_Web",
+      "destino": "Modulos/Web"
+    },
+    {
+      "origen": "04_Recursos_Reutilizables",
+      "destino": "Recursos"
+    },
+    {
+      "origen": "04_Recursos_Reutilizables/Adaptadores/Claude_Code",
+      "destino": "Recursos/Adaptadores/Claude"
+    },
+    {
+      "origen": "04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit",
+      "destino": "Recursos/Adaptadores/Comandos"
+    },
+    {
+      "origen": "04_Recursos_Reutilizables/Codigo",
+      "destino": "Recursos/Herramientas"
+    },
+    {
+      "origen": "04_Recursos_Reutilizables/Codigo/Generador_PDF",
+      "destino": "Recursos/Herramientas/Informes"
+    },
+    {
+      "origen": "04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion",
+      "destino": "Recursos/Herramientas/Sesion"
+    },
+    {
+      "origen": "04_Recursos_Reutilizables/Codigo/Indices_de_carpeta",
+      "destino": "Recursos/Herramientas/Indices"
+    },
+    {
+      "origen": "04_Recursos_Reutilizables/Codigo/Instalador_del_kit",
+      "destino": "Recursos/Herramientas/Instalador"
+    },
+    {
+      "origen": "04_Recursos_Reutilizables/Codigo/Inventario_y_Verificacion",
+      "destino": "Recursos/Herramientas/Inventario"
+    },
+    {
+      "origen": "04_Recursos_Reutilizables/Codigo/Mover_proyecto",
+      "destino": "Recursos/Herramientas/Mudanza"
+    },
+    {
+      "origen": "04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows",
+      "destino": "Recursos/Herramientas/Windows"
+    },
+    {
+      "origen": "04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/Metadatos_Procedencia",
+      "destino": "Recursos/Herramientas/Windows/Procedencia"
+    },
+    {
+      "origen": "04_Recursos_Reutilizables/Codigo/Pruebas_por_alcance",
+      "destino": "Recursos/Herramientas/Pruebas"
+    },
+    {
+      "origen": "04_Recursos_Reutilizables/Codigo/Revision_de_Redaccion",
+      "destino": "Recursos/Herramientas/Redaccion"
+    },
+    {
+      "origen": "04_Recursos_Reutilizables/Codigo/Transcripcion",
+      "destino": "Recursos/Herramientas/Transcripcion"
+    },
+    {
+      "origen": "04_Recursos_Reutilizables/Codigo/Verificacion_de_citas",
+      "destino": "Recursos/Herramientas/Citas"
+    },
+    {
+      "origen": "04_Recursos_Reutilizables/Codigo/Verificador_de_proyecto",
+      "destino": "Recursos/Herramientas/Verificador"
+    }
+  ]
+}

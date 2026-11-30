@@ -4,6 +4,12 @@
 
 $script:MarcaKit = "<!-- kit-universal:adaptador-claude-code -->"
 $script:CarpetaComandosKit = "04_Recursos_Reutilizables\Adaptadores\Comandos_del_kit"
+function Obtener-CarpetaComandosDeKit {
+    param([string]$Raiz)
+    $nueva = "Recursos\Adaptadores\Comandos"
+    if (Test-Path -LiteralPath (Join-Path $Raiz "$nueva\instalar.py") -PathType Leaf) { return $nueva }
+    return $script:CarpetaComandosKit
+}
 
 function Obtener-CarpetaDatos {
     param([string]$CarpetaDatos = "")
@@ -194,7 +200,7 @@ function Leer-RaizDeComando {
     # La raíz del kit que quedó escrita en un comando instalado: aparece antes de MANUAL_USUARIO.md
     # o de MODELOS.md en la línea del nivel de modelo.
     param([string]$Texto)
-    $encontrada = [regex]::Match($Texto, '`([^`\r\n]+?)/(?:MANUAL_USUARIO\.md|04_Recursos_Reutilizables/Adaptadores/(?:Claude_Code/MODELOS|NIVELES_DE_MODELO)\.md)`')
+    $encontrada = [regex]::Match($Texto, '`([^`\r\n]+?)/(?:MANUAL_USUARIO\.md|(?:Recursos|04_Recursos_Reutilizables)/Adaptadores/(?:(?:Claude|Claude_Code)/MODELOS|NIVELES_DE_MODELO)\.md)`')
     if ($encontrada.Success) { return $encontrada.Groups[1].Value }
     return ""
 }
@@ -211,7 +217,7 @@ function Obtener-ComandosInstalados {
     )
     $carpeta = if ($Destino) { $Destino } else { Obtener-CarpetaComandos -Aplicacion $Aplicacion }
     $versionKit = Obtener-VersionKit -Raiz $Raiz
-    $propios = @(Get-ChildItem -LiteralPath (Join-Path $Raiz "$($script:CarpetaComandosKit)\skills") -Directory -ErrorAction SilentlyContinue | ForEach-Object { $_.Name })
+    $propios = @(Get-ChildItem -LiteralPath (Join-Path $Raiz "$(Obtener-CarpetaComandosDeKit -Raiz $Raiz)\skills") -Directory -ErrorAction SilentlyContinue | ForEach-Object { $_.Name })
     $lista = @()
     if (-not (Test-Path -LiteralPath $carpeta -PathType Container)) { return $lista }
     foreach ($directorio in Get-ChildItem -LiteralPath $carpeta -Directory) {
@@ -238,7 +244,7 @@ function Resumir-EstadoComandos {
       «incompletos», «atrasados» u «otra copia». Es lo que la ventana usa para proponer o no instalarlos.
     #>
     param([Parameter(Mandatory = $true)][string]$Raiz, [Parameter(Mandatory = $true)][string]$Aplicacion, [string]$Destino = "")
-    $esperados = @(Get-ChildItem -LiteralPath (Join-Path $Raiz "$($script:CarpetaComandosKit)\skills") -Directory -ErrorAction SilentlyContinue).Count
+    $esperados = @(Get-ChildItem -LiteralPath (Join-Path $Raiz "$(Obtener-CarpetaComandosDeKit -Raiz $Raiz)\skills") -Directory -ErrorAction SilentlyContinue).Count
     $comandos = @(Obtener-ComandosInstalados -Raiz $Raiz -Aplicacion $Aplicacion -Destino $Destino)
     $vigentes = @($comandos | Where-Object { $_.estado -ne "obsoleto" })
     $versionKit = Obtener-VersionKit -Raiz $Raiz
@@ -310,7 +316,7 @@ function Ejecutar-InstaladorComandos {
         [string[]]$Opciones = @(),
         [string]$Destino = ""
     )
-    $instalador = Join-Path $KitRaiz "$($script:CarpetaComandosKit)\instalar.py"
+    $instalador = Join-Path $KitRaiz "$(Obtener-CarpetaComandosDeKit -Raiz $KitRaiz)\instalar.py"
     $argumentos = @("-I", $instalador, "--aplicacion", $Aplicacion, "--kit", $KitRaiz) + @($Opciones)
     if ($Destino) { $argumentos += @("--destino", $Destino) }
     # instalar.py escribe en UTF-8; PowerShell 5.1 lee la salida con la página de códigos de la consola (850 en una consola nueva)

@@ -46,7 +46,7 @@ foreach ($aplicacion in $lista) {
         Write-Host "AVISO: $aplicacion comparte la carpeta con $($carpetasUsadas[$carpetaPrevista]). Se vuelve a escribir con los metadatos propios de $aplicacion; el resultado final es el de la última aplicación de la lista."
     }
     $carpetasUsadas[$carpetaPrevista] = $aplicacion
-    $opciones = if ($Simular) { @("--simular") } else { @() }
+    $opciones = if ($Simular) { @("--simular") } elseif (-not $Destino) { @("--migrar-entorno") } else { @() }
     $codigo = Ejecutar-InstaladorComandos -Python $Python -KitRaiz $KitRaiz -Aplicacion $aplicacion -Opciones $opciones -Destino $Destino
     if ($codigo -ne 0) { Write-Host "ERROR: instalar.py terminó con código $codigo para $aplicacion."; $fallos++; continue }
     if (-not $Simular) {

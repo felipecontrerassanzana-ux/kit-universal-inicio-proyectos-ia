@@ -62,6 +62,9 @@ BANCO = "Mantenimiento/Banco_de_pruebas"
 # código (no sus documentos ni sus pruebas) y se propaga: si cambia algo de lo que ella depende, también corre quien
 # depende de ella. Un prefijo que es un archivo cuenta solo ese archivo.
 DEPENDENCIAS: dict[str, dict[str, str]] = {
+    COMANDOS: {
+        "04_Recursos_Reutilizables/Adaptadores/Codex": "entorno_compat.py repara referencias de hooks.json existentes y exige sus destinos en esta copia",
+    },
     "Mantenimiento/Herramientas": {SESION + "/tramos_registro.py": "unidad.py y comprobar_kit.py comparten el selector tramos_registro.py"},
     SESION: {
         MUDANZA: "estado_proyecto.py importa restos_de_ruta.py y llama a mover_proyecto.py (auditoría `restos:` de la retoma)",
@@ -546,8 +549,16 @@ def referencias_entre_herramientas(raiz: Path, herramientas: list[str]) -> list[
         if not valor or any(c.isspace() for c in valor):
             return set()
         hallados = set()
-        for parte in re.split(r"[\\/]", valor):
+        partes = re.split(r"[\\/]", valor)
+        for indice, parte in enumerate(partes):
             otra = por_nombre_de_carpeta.get(parte)
+            # Un nombre igual bajo un padre literal distinto no identifica esa herramienta.
+            # Las referencias cortas o con padre dinámico siguen siendo conservadoras.
+            if otra and "/" in otra and indice > 0:
+                padre = partes[indice - 1]
+                esperado = otra.rsplit("/", 2)[-2]
+                if padre not in (".", "..", esperado) and not padre.startswith(("$", "{")):
+                    otra = None
             if otra and otra != propia and not propia.startswith(otra + "/"):
                 hallados.add(otra)
             hallados |= {h for h in archivos_de.get(parte, ()) if h != propia}

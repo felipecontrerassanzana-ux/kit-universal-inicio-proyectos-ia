@@ -13,6 +13,9 @@ Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio 
 
 Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto de ninguna entrada; solo se ajustaron las rutas relativas de sus enlaces, que ganaron un `../`.
 
+## [2026-11-30 en adelante](Historia_memoria/2026-11-30_y_siguientes.md)
+
+- 2026-11-30 · MK-327: prepara motor y puente, sin migrar el kit activo
 ## [2026-11-29 en adelante](Historia_memoria/2026-11-29_y_siguientes.md)
 
 - 2026-11-30 · MK-326: evaluación de Etapa 2 y evidencia local de OpenCode
