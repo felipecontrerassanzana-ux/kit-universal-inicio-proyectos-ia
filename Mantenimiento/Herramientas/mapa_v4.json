@@ -186,5 +186,292 @@
   "solo_lectura": [
     "Mantenimiento/Herramientas/mapa_v4.json",
     "04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/rutas_compatibles.json"
+  ],
+  "literales_compatibles": [
+    {
+      "ruta": "04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/instalar.py",
+      "literal": "\"04_Recursos_Reutilizables/Codigo/modulos_python.json\"",
+      "motivo": "Clave de búsqueda del mapa de compatibilidad anterior; no es el destino operativo nuevo."
+    },
+    {
+      "ruta": "04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/instalar.py",
+      "literal": "\"00_INICIADOR_PARA_ORQUESTADOR.md\"",
+      "motivo": "Marcador anterior conservado en detección dual de raíz."
+    },
+    {
+      "ruta": "04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/cobertura.py",
+      "literal": "\"00_INICIADOR_PARA_ORQUESTADOR.md\"",
+      "motivo": "Marcador anterior conservado en detección dual de raíz."
+    },
+    {
+      "ruta": "04_Recursos_Reutilizables/Codigo/Instalador_del_kit/modulos/comun.ps1",
+      "literal": "\"04_Recursos_Reutilizables\\Adaptadores\\Comandos_del_kit\\instalar.py\"",
+      "motivo": "Alternativa anterior de la detección dual, después de comprobar el archivo nuevo."
+    },
+    {
+      "ruta": "04_Recursos_Reutilizables/Codigo/Instalador_del_kit/modulos/mantenimiento.ps1",
+      "literal": "\"04_Recursos_Reutilizables\\Adaptadores\\Comandos_del_kit\"",
+      "motivo": "Carpeta anterior de reserva; el selector prueba el instalador nuevo por archivo."
+    },
+    {
+      "ruta": "04_Recursos_Reutilizables/Codigo/Instalador_del_kit/modulos/mantenimiento.ps1",
+      "literal": "'`([^`\\r\\n]+?)/(?:MANUAL_USUARIO\\.md|(?:Recursos|04_Recursos_Reutilizables)/Adaptadores/(?:(?:Claude|Claude_Code)/MODELOS|NIVELES_DE_MODELO)\\.md)`'",
+      "motivo": "Regex dual que debe seguir reconociendo skills instalados con rutas anteriores."
+    },
+    {
+      "ruta": "04_Recursos_Reutilizables/Codigo/Instalador_del_kit/puente-actualizacion.ps1",
+      "literal": "\"04_Recursos_Reutilizables\\Codigo\\Instalador_del_kit\\pasos\"",
+      "motivo": "Candidato anterior del puente, para la primera llamada antes de cambiar el árbol."
+    },
+    {
+      "ruta": "Instalador del kit.cmd",
+      "literal": "set \"INSTALADOR=%KIT%04_Recursos_Reutilizables\\Codigo\\Instalador_del_kit\\instalador.ps1\"",
+      "motivo": "Lanzador dual; la segunda línea elige el archivo nuevo cuando existe."
+    },
+    {
+      "ruta": "04_Recursos_Reutilizables/Codigo/Instalador_del_kit/pruebas/probar-puente.ps1",
+      "literal": "\"04_Recursos_Reutilizables\\Codigo\\Instalador_del_kit\"",
+      "motivo": "Ruta de la estructura anterior en el fixture de salto; la referencia al motor real sí debe migrar."
+    }
+  ],
+  "ajustes_por_archivo": [
+    {
+      "ruta": "00_INICIADOR_PARA_ORQUESTADOR.md",
+      "antes": "Codigo/Herramientas_de_sesion",
+      "despues": "Recursos/Herramientas/Sesion",
+      "veces": 2,
+      "motivo": "Referencia operativa partida/abreviada contrastada en ensayo 2C; en probar-guias, nombre de fixture sintético."
+    },
+    {
+      "ruta": "04_Recursos_Reutilizables/Adaptadores/AHORRO_DE_CONTEXTO.md",
+      "antes": "Codigo/Herramientas_de_sesion",
+      "despues": "Recursos/Herramientas/Sesion",
+      "veces": 1,
+      "motivo": "Referencia operativa partida/abreviada contrastada en ensayo 2C; en probar-guias, nombre de fixture sintético."
+    },
+    {
+      "ruta": "04_Recursos_Reutilizables/Adaptadores/Claude_Code/README.md",
+      "antes": "../Comandos_del_kit/",
+      "despues": "../Comandos/",
+      "veces": 1,
+      "motivo": "Referencia operativa partida/abreviada contrastada en ensayo 2C; en probar-guias, nombre de fixture sintético."
+    },
+    {
+      "ruta": "04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills/kit-adoptar/SKILL.md",
+      "antes": "Codigo/Indices_de_carpeta",
+      "despues": "Recursos/Herramientas/Indices",
+      "veces": 1,
+      "motivo": "Referencia operativa partida/abreviada contrastada en ensayo 2C; en probar-guias, nombre de fixture sintético."
+    },
+    {
+      "ruta": "04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills/kit-adoptar/SKILL.md",
+      "antes": "Codigo/Herramientas_de_sesion",
+      "despues": "Recursos/Herramientas/Sesion",
+      "veces": 2,
+      "motivo": "Referencia operativa partida/abreviada contrastada en ensayo 2C; en probar-guias, nombre de fixture sintético."
+    },
+    {
+      "ruta": "04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/skills/kit-iniciar/SKILL.md",
+      "antes": "Codigo/Herramientas_de_sesion",
+      "despues": "Recursos/Herramientas/Sesion",
+      "veces": 2,
+      "motivo": "Referencia operativa partida/abreviada contrastada en ensayo 2C; en probar-guias, nombre de fixture sintético."
+    },
+    {
+      "ruta": "04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/escribir_estado.py",
+      "antes": "\"Claude_Code\"",
+      "despues": "\"Claude\"",
+      "veces": 1,
+      "motivo": "Referencia operativa partida/abreviada contrastada en ensayo 2C; en probar-guias, nombre de fixture sintético."
+    },
+    {
+      "ruta": "04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/estado_kit.py",
+      "antes": "Instalador_del_kit/",
+      "despues": "Recursos/Herramientas/Instalador/",
+      "veces": 2,
+      "motivo": "Referencia operativa partida/abreviada contrastada en ensayo 2C; en probar-guias, nombre de fixture sintético."
+    },
+    {
+      "ruta": "04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/estado_proyecto.py",
+      "antes": "\"Mover_proyecto\"",
+      "despues": "\"Mudanza\"",
+      "veces": 2,
+      "motivo": "Referencia operativa partida/abreviada contrastada en ensayo 2C; en probar-guias, nombre de fixture sintético."
+    },
+    {
+      "ruta": "04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/estado_proyecto.py",
+      "antes": "Mover_proyecto/",
+      "despues": "Mudanza/",
+      "veces": 2,
+      "motivo": "Referencia operativa partida/abreviada contrastada en ensayo 2C; en probar-guias, nombre de fixture sintético."
+    },
+    {
+      "ruta": "04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/sesion.py",
+      "antes": "Indices_de_carpeta",
+      "despues": "Indices",
+      "veces": 2,
+      "motivo": "Referencia operativa partida/abreviada contrastada en ensayo 2C; en probar-guias, nombre de fixture sintético."
+    },
+    {
+      "ruta": "04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/sesion.py",
+      "antes": "\"Claude_Code\"",
+      "despues": "\"Claude\"",
+      "veces": 1,
+      "motivo": "Referencia operativa partida/abreviada contrastada en ensayo 2C; en probar-guias, nombre de fixture sintético."
+    },
+    {
+      "ruta": "04_Recursos_Reutilizables/Codigo/Instalador_del_kit/modulos/documentos.ps1",
+      "antes": "Comandos_del_kit\\",
+      "despues": "Comandos\\",
+      "veces": 1,
+      "motivo": "Referencia operativa partida/abreviada contrastada en ensayo 2C; en probar-guias, nombre de fixture sintético."
+    },
+    {
+      "ruta": "04_Recursos_Reutilizables/Codigo/Instalador_del_kit/modulos/documentos.ps1",
+      "antes": "Claude_Code\\",
+      "despues": "Claude\\",
+      "veces": 2,
+      "motivo": "Referencia operativa partida/abreviada contrastada en ensayo 2C; en probar-guias, nombre de fixture sintético."
+    },
+    {
+      "ruta": "04_Recursos_Reutilizables/Codigo/Instalador_del_kit/pasos/06-accesos-escritorio.ps1",
+      "antes": "Adaptadores/Claude_Code/",
+      "despues": "Adaptadores/Claude/",
+      "veces": 1,
+      "motivo": "Referencia operativa partida/abreviada contrastada en ensayo 2C; en probar-guias, nombre de fixture sintético."
+    },
+    {
+      "ruta": "04_Recursos_Reutilizables/Codigo/Instalador_del_kit/pasos/15-mover-carpeta.ps1",
+      "antes": "Mover_proyecto",
+      "despues": "Mudanza",
+      "veces": 1,
+      "motivo": "Referencia operativa partida/abreviada contrastada en ensayo 2C; en probar-guias, nombre de fixture sintético."
+    },
+    {
+      "ruta": "04_Recursos_Reutilizables/Codigo/Instalador_del_kit/pruebas/probar-guias.ps1",
+      "antes": "Comandos_del_kit",
+      "despues": "carpeta_de_prueba",
+      "veces": 3,
+      "motivo": "Referencia operativa partida/abreviada contrastada en ensayo 2C; en probar-guias, nombre de fixture sintético."
+    },
+    {
+      "ruta": "04_Recursos_Reutilizables/Codigo/Mover_proyecto/mover_carpeta.py",
+      "antes": "\"Comandos_del_kit\"",
+      "despues": "\"Comandos\"",
+      "veces": 1,
+      "motivo": "Referencia operativa partida/abreviada contrastada en ensayo 2C; en probar-guias, nombre de fixture sintético."
+    },
+    {
+      "ruta": "LICENSE",
+      "antes": "Metadatos_Procedencia/ATRIBUCIONES.md",
+      "despues": "Recursos/Herramientas/Windows/Procedencia/ATRIBUCIONES.md",
+      "veces": 1,
+      "motivo": "Referencia operativa partida/abreviada contrastada en ensayo 2C; en probar-guias, nombre de fixture sintético."
+    },
+    {
+      "ruta": "Mantenimiento/Banco_de_pruebas/copiar_proyecto.py",
+      "antes": "\"Codigo\"",
+      "despues": "\"Herramientas\"",
+      "veces": 1,
+      "motivo": "Referencia operativa partida/abreviada contrastada en ensayo 2C; en probar-guias, nombre de fixture sintético."
+    },
+    {
+      "ruta": "Mantenimiento/Banco_de_pruebas/copiar_proyecto.py",
+      "antes": "\"Verificador_de_proyecto\"",
+      "despues": "\"Verificador\"",
+      "veces": 1,
+      "motivo": "Referencia operativa partida/abreviada contrastada en ensayo 2C; en probar-guias, nombre de fixture sintético."
+    },
+    {
+      "ruta": "Mantenimiento/Banco_de_pruebas/lanzar_prueba.py",
+      "antes": "\"Codigo\"",
+      "despues": "\"Herramientas\"",
+      "veces": 1,
+      "motivo": "Referencia operativa partida/abreviada contrastada en ensayo 2C; en probar-guias, nombre de fixture sintético."
+    },
+    {
+      "ruta": "Mantenimiento/Banco_de_pruebas/lanzar_prueba.py",
+      "antes": "\"Herramientas_de_sesion\"",
+      "despues": "\"Sesion\"",
+      "veces": 1,
+      "motivo": "Referencia operativa partida/abreviada contrastada en ensayo 2C; en probar-guias, nombre de fixture sintético."
+    },
+    {
+      "ruta": "Mantenimiento/ROADMAP_KIT.md",
+      "antes": "Codigo/Indices_de_carpeta",
+      "despues": "Recursos/Herramientas/Indices",
+      "veces": 1,
+      "motivo": "Referencia operativa partida/abreviada contrastada en ensayo 2C; en probar-guias, nombre de fixture sintético."
+    },
+    {
+      "ruta": "Mantenimiento/ROADMAP_KIT.md",
+      "antes": "Una herramienta de solo lectura en `Codigo/`",
+      "despues": "Una herramienta de solo lectura en `Recursos/Herramientas/`",
+      "veces": 1,
+      "motivo": "Conciliar referencia operativa abreviada o lista de archivos realmente permitidos en la raíz."
+    },
+    {
+      "ruta": "AGENTS.md",
+      "antes": ", `Inicio/INICIADOR.md` (lo nombran `/kit-iniciar` e `instalar.py`)",
+      "despues": "",
+      "veces": 1,
+      "motivo": "Conciliar referencia operativa abreviada o lista de archivos realmente permitidos en la raíz."
+    },
+    {
+      "ruta": ".github/dependabot.yml",
+      "antes": "Codigo/",
+      "despues": "Recursos/Herramientas/",
+      "veces": 1,
+      "motivo": "Texto operativo o comentario que señala el catálogo de módulos/herramientas en la estructura vigente."
+    },
+    {
+      "ruta": "04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/README.md",
+      "antes": "Codigo/",
+      "despues": "Recursos/Herramientas/",
+      "veces": 1,
+      "motivo": "Texto operativo o comentario que señala el catálogo de módulos/herramientas en la estructura vigente."
+    },
+    {
+      "ruta": "04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/entorno.py",
+      "antes": "Codigo/",
+      "despues": "Recursos/Herramientas/",
+      "veces": 5,
+      "motivo": "Texto operativo o comentario que señala el catálogo de módulos/herramientas en la estructura vigente."
+    },
+    {
+      "ruta": "04_Recursos_Reutilizables/Codigo/Instalador_del_kit/README.md",
+      "antes": "Codigo/",
+      "despues": "Recursos/Herramientas/",
+      "veces": 1,
+      "motivo": "Texto operativo o comentario que señala el catálogo de módulos/herramientas en la estructura vigente."
+    },
+    {
+      "ruta": "04_Recursos_Reutilizables/Codigo/Instalador_del_kit/modulos/deteccion.ps1",
+      "antes": "Codigo/",
+      "despues": "Recursos/Herramientas/",
+      "veces": 1,
+      "motivo": "Texto operativo o comentario que señala el catálogo de módulos/herramientas en la estructura vigente."
+    },
+    {
+      "ruta": "04_Recursos_Reutilizables/Codigo/Instalador_del_kit/modulos/plan.ps1",
+      "antes": "Codigo/",
+      "despues": "Recursos/Herramientas/",
+      "veces": 2,
+      "motivo": "Texto operativo o comentario que señala el catálogo de módulos/herramientas en la estructura vigente."
+    },
+    {
+      "ruta": "04_Recursos_Reutilizables/Codigo/Instalador_del_kit/pasos/02-python.ps1",
+      "antes": "Codigo/",
+      "despues": "Recursos/Herramientas/",
+      "veces": 2,
+      "motivo": "Texto operativo o comentario que señala el catálogo de módulos/herramientas en la estructura vigente."
+    },
+    {
+      "ruta": "04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/instalar.py",
+      "antes": "(Codigo/",
+      "despues": "(Recursos/Herramientas/",
+      "veces": 1,
+      "motivo": "Comentario del catálogo; preservar por separado la clave legacy protegida."
+    }
   ]
 }

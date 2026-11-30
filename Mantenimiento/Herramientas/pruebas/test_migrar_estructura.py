@@ -111,11 +111,12 @@ class Migracion(unittest.TestCase):
         self.assertFalse(self.g("status", "--porcelain", "--untracked-files=no"))
 
     def test_segmentos_dinamicos_bloquean_hasta_corregir_mapa(self):
-        mapa = {**self.mapa, "segmentos_dinamicos_a_vigilar": ["fragmento"]}
-        p = self.raiz / "Antigua/segmentos.py"; p.write_text('ruta = "fragmento"\n', encoding="utf-8")
+        mapa = {**self.mapa, "segmentos_dinamicos_a_vigilar": ["fragmento"], "subcadenas_dinamicas_a_vigilar": ["fragmento/"]}
+        p = self.raiz / "Antigua/segmentos.py"; p.write_text('ruta = "fragmento/archivo"\n', encoding="utf-8")
         self.g("add", "."); self.g("commit", "-qm", "fragmento")
         plan = m.planificar(self.raiz, mapa)
         self.assertTrue(plan["avisos"])
+        self.assertTrue(any(a["segmento"] == "fragmento/" for a in plan["avisos"]))
         with self.assertRaises(ValueError): m.aplicar(plan, self.tx)
 
     def test_guardia_ast_rechaza_reescritura_python_invalida(self):
@@ -135,6 +136,28 @@ class Migracion(unittest.TestCase):
         m.recuperar(self.tx)
         self.assertFalse(list(self.raiz.rglob('*.nuevo')))
         self.assertFalse(self.g("status","--porcelain","--untracked-files=no"))
+
+    def test_literal_compatible_y_ajuste_partido_son_explicitos(self):
+        ruta = "Antigua/datos.ps1"
+        (self.raiz/ruta).write_text('$legacy = "Antigua/Parte"\n$actual = "Antigua/imagen.svg"\n$corta = "parte"\n',encoding="utf-8")
+        self.g("add", "."); self.g("commit", "-qm", "compatibilidad")
+        mapa = {**self.mapa, "segmentos_dinamicos_a_vigilar": ["Antigua"],
+                "literales_compatibles": [{"ruta":ruta,"literal":'"Antigua/Parte"',"motivo":"dato anterior"}],
+                "ajustes_por_archivo": [{"ruta":ruta,"antes":'"parte"',"despues":'"sub"',"veces":1,"motivo":"segmento operativo"}]}
+        p = m.planificar(self.raiz,mapa)
+        f = next(x for x in p["cambios"] if x["ruta"]==ruta)
+        s = base64.b64decode(f["datos"]).decode()
+        self.assertIn('$legacy = "Antigua/Parte"',s)
+        self.assertIn('$actual = "Nueva/imagen.svg"',s)
+        self.assertIn('$corta = "sub"',s)
+        self.assertFalse(any(a["ruta"]==f["destino"] for a in p["avisos"]))
+        mapa["ajustes_por_archivo"][0]["veces"]=2
+        with self.assertRaises(ValueError): m.planificar(self.raiz,mapa)
+
+    def test_archivo_suelto_a_subcarpeta_conserva_barras_posix(self):
+        datos = b'entrada = "Entrada.md"\n'
+        reglas = [{"origen":"Entrada.md","destino":"Nueva/Entrada.md"}]
+        self.assertEqual(m.contenido(datos,"codigo.py","codigo.py",reglas,{}),b'entrada = "Nueva/Entrada.md"\n')
 
 
 if __name__ == "__main__":
