@@ -15,6 +15,7 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-11-29 en adelante](Historia_memoria/2026-11-29_y_siguientes.md)
 
+- 2026-11-30 · MK-326: evaluación de Etapa 2 y evidencia local de OpenCode
 - 2026-11-30 · MK-324/325: OpenCode y entrega 3.27.2
 - 2026-11-29 · MK-323: observación real de cobertura y propuesta 3.27.2
 - 2026-11-29 · MK-322: cierre de Etapa 1; próxima retoma real completa
