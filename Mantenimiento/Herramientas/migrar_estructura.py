@@ -206,16 +206,34 @@ def contenido(datos: bytes, origen: str, destino: str, reglas: list[dict], mapa:
         return datos
     if prefijo(origen, mapa.get("solo_enlaces_historicos", [])):
         return enlaces_historicos(texto, origen, destino, reglas).encode("utf-8")
+    protegidos = {}
+    for item in mapa.get("literales_compatibles", []):
+        if item["ruta"] == origen:
+            literal = item["literal"]
+            if not item.get("motivo") or literal not in texto:
+                raise ValueError(f"Literal de compatibilidad sin motivo o ausente: {origen}")
+            token = "__MIGRACION_LITERAL_" + huella(literal.encode()) + "__"
+            if token in texto:
+                raise ValueError("Colisión con marcador de compatibilidad")
+            texto = texto.replace(literal, token)
+            protegidos[token] = literal
     # Sustitución única de literales; las rutas relativas documentales se recalculan primero.
     if origen.lower().endswith((".md", ".html", ".rst", ".txt")):
         texto = enlaces_historicos(texto, origen, destino, reglas)
     pares = {}
     for r in reglas + mapa.get("reemplazos_literales_extra", []):
         for separador in ("/", "\\", "\\\\"):
-            pares[r["origen"].replace("/", separador)] = r["destino"].replace("/", separador)
+            pares.setdefault(r["origen"].replace("/", separador), r["destino"].replace("/", separador))
     if pares:
         patron = "|".join(re.escape(x) for x in sorted(pares, key=len, reverse=True))
         texto = re.sub(patron, lambda m: pares[m[0]], texto)
+    for ajuste in mapa.get("ajustes_por_archivo", []):
+        if ajuste["ruta"] == origen:
+            if not ajuste.get("motivo") or texto.count(ajuste["antes"]) != ajuste["veces"]:
+                raise ValueError(f"Ajuste no coincide con el archivo esperado: {origen}: {ajuste['antes']}")
+            texto = texto.replace(ajuste["antes"], ajuste["despues"])
+    for token, literal in protegidos.items():
+        texto = texto.replace(token, literal)
     if origen.endswith(".py"):
         ast.parse(texto.lstrip("\ufeff"), filename=destino)
     return texto.encode("utf-8")
@@ -244,9 +262,16 @@ def planificar(raiz: Path, mapa: dict) -> dict:
         datos = dentro(raiz, f["ruta"]).read_bytes()
         nuevos = contenido(datos, f["ruta"], dest, reglas, mapa)
         if not prefijo(f["ruta"], mapa.get("solo_enlaces_historicos", []) + mapa.get("congelados", []) + mapa.get("solo_lectura", [])):
-            for numero, linea in enumerate(nuevos.decode("utf-8", errors="replace").splitlines(), 1):
-                for segmento in mapa.get("segmentos_dinamicos_a_vigilar", []):
-                    if re.search(r"(?<![\w.])" + re.escape(segmento) + r"(?!\w)", linea):
+            revisar = nuevos.decode("utf-8", errors="replace")
+            for item in mapa.get("literales_compatibles", []):
+                if item["ruta"] == f["ruta"]:
+                    revisar = revisar.replace(item["literal"], "_LITERAL_COMPATIBLE_")
+            segmentos = mapa.get("segmentos_dinamicos_a_vigilar", []) + mapa.get("subcadenas_dinamicas_a_vigilar", [])
+            for numero, linea in enumerate(revisar.splitlines(), 1):
+                for segmento in segmentos:
+                    izquierda = r"(?<![\w.])" if segmento[:1].isalnum() else ""
+                    derecha = r"(?!\w)" if segmento[-1:].isalnum() else ""
+                    if re.search(izquierda + re.escape(segmento) + derecha, linea):
                         avisos.append({"ruta": dest, "linea": numero, "segmento": segmento})
         if dest != f["ruta"] or nuevos != datos:
             cambios.append({**f, "destino": dest, "datos": base64.b64encode(nuevos).decode("ascii"), "nuevo_sha256": huella(nuevos)})

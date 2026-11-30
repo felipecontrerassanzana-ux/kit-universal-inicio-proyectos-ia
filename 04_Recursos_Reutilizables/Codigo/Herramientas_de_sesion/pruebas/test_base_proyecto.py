@@ -109,7 +109,9 @@ class Base(unittest.TestCase):
 
     def test_cobertura_identifica_proyecto_y_rechaza_iniciar_en_kit(self):
         self.raiz.mkdir()
-        (self.raiz / "00_INICIADOR_PARA_ORQUESTADOR.md").touch()
+        marcador = self.raiz / "00_INICIADOR_PARA_ORQUESTADOR.md"
+        marcador.parent.mkdir(parents=True, exist_ok=True)
+        marcador.touch()
         salida, codigo = cb.evaluar(self.raiz, "iniciar", None)
         self.assertEqual(codigo, 2)
         self.assertIn(str(self.raiz.resolve()), salida[0])

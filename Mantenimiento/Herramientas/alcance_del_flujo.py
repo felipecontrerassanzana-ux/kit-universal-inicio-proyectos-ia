@@ -552,6 +552,8 @@ def referencias_entre_herramientas(raiz: Path, herramientas: list[str]) -> list[
         partes = re.split(r"[\\/]", valor)
         for indice, parte in enumerate(partes):
             otra = por_nombre_de_carpeta.get(parte)
+            if otra and "/" in otra and len(partes) == 1:
+                otra = None  # Una palabra aislada no acredita una ruta compuesta.
             # Un nombre igual bajo un padre literal distinto no identifica esa herramienta.
             # Las referencias cortas o con padre dinámico siguen siendo conservadoras.
             if otra and "/" in otra and indice > 0:
@@ -571,8 +573,20 @@ def referencias_entre_herramientas(raiz: Path, herramientas: list[str]) -> list[
             continue
         texto = (raiz / a).read_text(encoding="utf-8-sig", errors="replace")
         if a.endswith(".py"):
-            for nodo in ast.walk(ast.parse(texto)):
-                if isinstance(nodo, ast.Constant) and isinstance(nodo.value, str):
+            arbol = ast.parse(texto)
+            padres = {hijo: padre for padre in ast.walk(arbol) for hijo in ast.iter_child_nodes(padre)}
+            def ruta_dividida(nodo):
+                if isinstance(nodo, ast.BinOp) and isinstance(nodo.op, ast.Div):
+                    return ruta_dividida(nodo.left) + "/" + ruta_dividida(nodo.right)
+                return nodo.value if isinstance(nodo, ast.Constant) and isinstance(nodo.value, str) else "{dinamico}"
+            for nodo in ast.walk(arbol):
+                padre = padres.get(nodo)
+                if isinstance(padre, ast.BinOp) and isinstance(padre.op, ast.Div):
+                    continue
+                if isinstance(nodo, ast.BinOp) and isinstance(nodo.op, ast.Div):
+                    valor = ruta_dividida(nodo)
+                    referencias |= {(h, o, a, valor) for o in objetivos(valor, h)}
+                elif isinstance(nodo, ast.Constant) and isinstance(nodo.value, str):
                     referencias |= {(h, o, a, nodo.value) for o in objetivos(nodo.value, h)}
                 elif isinstance(nodo, (ast.Import, ast.ImportFrom)):
                     nombres = [n.name for n in nodo.names] if isinstance(nodo, ast.Import) else [nodo.module or ""]
@@ -581,6 +595,7 @@ def referencias_entre_herramientas(raiz: Path, herramientas: list[str]) -> list[
                         if otra and otra != h:
                             referencias.add((h, otra, a, f"import {nombre}"))
         else:
+            texto = re.sub(r"<#.*?#>", "", texto, flags=re.S)
             for m in re.finditer(r"""(['"])([^'"\r\n]*)\1""", texto):
                 referencias |= {(h, o, a, m.group(2)) for o in objetivos(m.group(2), h)}
     return sorted(referencias)

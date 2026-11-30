@@ -38,8 +38,8 @@ def grupo(nombre, cambiados, todo=False) -> list[str]:
 
 class PruebasLoQueCorreSegunLoQueCambio(unittest.TestCase):
     def test_selector_de_tramos_arrastra_mantenimiento_sin_ampliar_otros_cambios(self) -> None:
-        self.assertEqual(todas([af.SESION + '/tramos_registro.py']), [SES, BAN, MAN])
-        self.assertEqual(todas([af.SESION + '/escribir_estado.py']), [SES, BAN])
+        self.assertEqual(todas([af.SESION + '/tramos_registro.py']), sorted([SES, BAN, MAN]))
+        self.assertEqual(todas([af.SESION + '/escribir_estado.py']), sorted([SES, BAN]))
 
     def test_documentos_sin_cambio_del_visor_no_disparan_conversion_global(self) -> None:
         cambiados = ["README.md", "Mantenimiento/ROADMAP_KIT.md", "CHANGELOG.md", "01_Inicio_Universal/05_AGENTS_PLANTILLA.md"]
@@ -74,11 +74,11 @@ class PruebasLoQueCorreSegunLoQueCambio(unittest.TestCase):
 
     def test_el_codigo_de_una_herramienta_sin_dependientes_corre_solo_las_suyas(self) -> None:
         self.assertEqual(todas(["04_Recursos_Reutilizables/Codigo/Generador_PDF/generar_pdf.py"]), [PDF])
-        self.assertEqual(todas(["04_Recursos_Reutilizables/Codigo/Verificador_de_proyecto/verificar_proyecto.py"]), [VER, BAN])
+        self.assertEqual(todas(["04_Recursos_Reutilizables/Codigo/Verificador_de_proyecto/verificar_proyecto.py"]), sorted([VER, BAN]))
 
     def test_sesion_corre_la_suya_y_la_del_banco_que_la_ejecuta(self) -> None:
         cambiados = ["04_Recursos_Reutilizables/Codigo/Herramientas_de_sesion/sesion.py"]
-        self.assertEqual(todas(cambiados), [SES, BAN])
+        self.assertEqual(todas(cambiados), sorted([SES, BAN]))
         self.assertEqual(grupo("mudanza", cambiados), [])
         self.assertEqual(grupo("sesion", cambiados), [SES])
         self.assertEqual(grupo("demas", cambiados), [BAN])
@@ -87,7 +87,7 @@ class PruebasLoQueCorreSegunLoQueCambio(unittest.TestCase):
     def test_la_mudanza_arrastra_a_quien_la_usa_de_forma_transitiva(self) -> None:
         cambiados = ["04_Recursos_Reutilizables/Codigo/Mover_proyecto/restos_de_ruta.py"]
         # sesión importa restos_de_ruta; el banco ejecuta sesión; el instalador ejecuta mover_carpeta.
-        self.assertEqual(todas(cambiados), [SES, INS, MUD, BAN])
+        self.assertEqual(todas(cambiados), sorted([SES, INS, MUD, BAN]))
 
     def test_cambiar_solo_las_pruebas_no_arrastra_a_los_dependientes(self) -> None:
         self.assertEqual(todas(["04_Recursos_Reutilizables/Codigo/Mover_proyecto/pruebas/test_copia_verificada.py"]), [MUD])
@@ -96,13 +96,13 @@ class PruebasLoQueCorreSegunLoQueCambio(unittest.TestCase):
     def test_una_dependencia_de_un_archivo_cuenta_solo_ese_archivo(self) -> None:
         # La mudanza usa instalar.py, no los SKILL.md ni el resto de los comandos.
         instalar = ["04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/instalar.py"]
-        self.assertEqual(todas(instalar), [CMD, SES, INS, MUD, BAN])
+        self.assertEqual(todas(instalar), sorted([CMD, SES, INS, MUD, BAN]))
         otro = ["04_Recursos_Reutilizables/Adaptadores/Comandos_del_kit/otro.py"]
         self.assertEqual(todas(otro), [CMD])
 
     def test_el_adaptador_de_claude_code_arrastra_a_sesion_y_al_instalador(self) -> None:
         cambiados = ["04_Recursos_Reutilizables/Adaptadores/Claude_Code/pausa.settings.json"]
-        self.assertEqual(todas(cambiados), [CC, SES, INS, BAN])
+        self.assertEqual(todas(cambiados), sorted([CC, SES, INS, BAN]))
 
     def test_el_nucleo_recuperable_corre_el_suyo_y_el_del_instalador(self) -> None:
         cambiados = ["04_Recursos_Reutilizables/Codigo/Nucleo_Recuperable_Windows/motor-instalacion.ps1"]
@@ -286,6 +286,20 @@ class PruebasLaGuardiaDelMapa(unittest.TestCase):
             with mock.patch.object(af, "_git", return_value=list(archivos)):
                 referencias = af.referencias_entre_herramientas(raiz, ["A", "Control/Herramientas"])
             self.assertEqual({r[3] for r in referencias}, {"Control/Herramientas/script.py"})
+
+
+    def test_ruta_partida_no_confunde_palabras_con_carpetas(self) -> None:
+        with tempfile.TemporaryDirectory() as t:
+            raiz = Path(t)
+            archivos = {"A/a.py": 'ruta = base / "Recursos" / "Herramientas" / "Sesion" / "sesion.py"\npalabra = "Claude"\n',
+                        "A/a.ps1": '<# ejemplo: "Pruebas" #>\n$r = "Recursos/Herramientas/Pruebas/script.ps1"\n',
+                        "Recursos/Herramientas/Sesion/sesion.py": ""}
+            for ruta, texto in archivos.items():
+                p = raiz / ruta; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(texto, encoding="utf-8")
+            with mock.patch.object(af, "_git", return_value=list(archivos)):
+                referencias = af.referencias_entre_herramientas(raiz, ["A", "Mantenimiento/Herramientas",
+                    "Recursos/Herramientas/Sesion", "Recursos/Herramientas/Pruebas", "Recursos/Adaptadores/Claude"])
+            self.assertEqual({r[1] for r in referencias}, {"Recursos/Herramientas/Sesion", "Recursos/Herramientas/Pruebas"})
 
 
 class PruebasCorrer(unittest.TestCase):
