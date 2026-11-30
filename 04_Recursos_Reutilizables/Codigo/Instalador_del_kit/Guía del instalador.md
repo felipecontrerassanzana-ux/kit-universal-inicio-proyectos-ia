@@ -75,6 +75,8 @@ Revisar el equipo, ver versiones, ver los cambios del kit, exportar el diagnóst
 - **Quieres quitar los comandos.** Mantenimiento, Desinstalar los comandos. Solo retira los que instaló este kit y deja intactos los de otras personas.
 - **Algo falló y quieres pedir ayuda.** Abre Consola para ver qué pasó y usa Exportar diagnóstico. El archivo queda en la carpeta de registros, con las claves ocultas y sin tu nombre ni tu correo. Léelo antes de compartirlo.
 
+Preparación sin publicar: si una actualización futura cambia las carpetas internas del kit, el instalador puede pedir que cierres la ventana y vuelvas a abrir `Instalador del kit.cmd`. No sigas usando la ventana anterior. Al reinstalar sobre esa estructura, se reparan solo referencias existentes de esta copia en ganchos y archivos de ayuda, con respaldo en `~/.kit-universal/respaldos-estructura/`. No activa ganchos ni modifica proyectos. Si hay un JSON dañado, un destino ausente o un cambio concurrente, conserva lo que no puede reparar y lo informa como pendiente. Las copias que salten desde una versión sin puente, incluida 3.27.2, pueden necesitar reabrir y volver a pulsar «Reinstalar los comandos»; antes hay que revisar el resultado de la actualización.
+
 En Mantenimiento, lo que toca comandos se aplica a las aplicaciones instaladas y a las que ya los tienen.
 
 ## Mover una carpeta con los proyectos

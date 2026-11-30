@@ -527,7 +527,7 @@ def faltantes(necesario: tuple[int, int], leidos: list[tuple[int, int]]) -> list
 def evaluar(raiz: Path, comando: str, registro: Path | None, kit: Path = KIT,
             aplicacion: str = "claude-code", motivo: str | None = None) -> tuple[list[str], int]:
     """(líneas del informe, código): 0 completa, 1 incompleta, 3 sin registro."""
-    if comando == "iniciar" and (raiz / "00_INICIADOR_PARA_ORQUESTADOR.md").is_file():
+    if comando == "iniciar" and any(p.is_file() for p in (raiz / "00_INICIADOR_PARA_ORQUESTADOR.md", raiz / "Inicio/INICIADOR.md")):
         return [f"proyecto_evaluado: {raiz.resolve()}", "Error: iniciar se evalúa desde el proyecto, nunca desde el kit"], 2
     lista = requisitos(raiz, comando, kit)
     if aplicacion not in ("claude-code", "codex"):

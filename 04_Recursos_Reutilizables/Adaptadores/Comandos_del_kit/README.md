@@ -54,6 +54,8 @@ Para mantenerlos:
 - `python instalar.py --versiones` lista la versión de cada comando instalado frente a la del kit, y avisa de los que quedaron atrás.
 - `python instalar.py --retirar-obsoletos` retira los comandos instalados con la marca del kit cuyo nombre ya no está en él. Con `--simular` solo los muestra.
 
+Preparación sin publicar: `--migrar-entorno` pide reparar referencias antiguas de esta copia en los ganchos y los dos archivos de ayuda del escritorio. Solo actúa cuando detecta el iniciador de la estructura nueva, comprueba cada archivo destino y respalda los originales antes de escribir. No activa ganchos; los conflictos quedan visibles y devuelven código 1 aunque los comandos se hayan instalado. Con `--destino` no consulta el entorno personal. El paso 04 del instalador usa esta opción al reinstalar en el equipo real; la estructura actual no requiere reparación.
+
 El instalador solo reemplaza o retira comandos que llevan la marca de este adaptador. Si ya existe una skill ajena con el mismo nombre, la deja intacta y lo informa. Si el kit se mueve a otra carpeta, hay que volver a ejecutarlo. Claude Code detecta los comandos nuevos sin reiniciar; si la carpeta de skills no existía al abrir la sesión, usar `/reload-skills`.
 
 ## Comprobado y no comprobado

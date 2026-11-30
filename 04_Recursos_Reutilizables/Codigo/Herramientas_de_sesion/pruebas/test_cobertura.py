@@ -381,5 +381,14 @@ class Ubicacion(unittest.TestCase):
             self.assertIsNone(cb.ubicar_registro(Path(tmp) / "Otro", registros))
 
 
+
+class RaizFutura(Base):
+    def test_iniciar_rechaza_raiz_del_kit_con_iniciador_nuevo(self):
+        marcador = self.raiz / "Inicio/INICIADOR.md"
+        marcador.parent.mkdir(); marcador.write_text("# iniciador", encoding="utf-8")
+        lineas, codigo = cb.evaluar(self.raiz, "iniciar", None)
+        self.assertNotEqual(codigo, 0)
+        self.assertTrue(any("kit" in linea.lower() for linea in lineas))
+
 if __name__ == "__main__":
     unittest.main()

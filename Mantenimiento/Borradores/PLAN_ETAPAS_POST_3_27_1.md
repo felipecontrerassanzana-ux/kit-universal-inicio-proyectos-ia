@@ -1,8 +1,16 @@
 # Continuidad del paquete posterior a 3.27.1
 
-Estado: abierto; Etapa 1 entregada en 3.27.2 (MK-325). Evaluación de Etapa 2 preparada en MK-326; implementación y MAYOR pendientes de decisión. Origen: RK-88, RK-192 y RK-193; registro MK-319 y decisión DK-096, 2026-11-29. Lo confirmado pasa a DECISIONES_KIT.md y al roadmap; cada implementación futura se registra en su propia unidad. Este documento conserva el diagnóstico y los criterios pendientes; no aprueba por sí solo código ni una versión MAYOR.
+Estado: abierto; Etapa 1 entregada en 3.27.2 (MK-325). Evaluación MK-326 y preparación 2A/2B implementada en MK-327; 2C/2D, MAYOR y publicación pendientes. Origen: RK-88, RK-192 y RK-193; registro MK-319 y decisión DK-096, 2026-11-29. Lo confirmado pasa a DECISIONES_KIT.md y al roadmap; cada implementación futura se registra en su propia unidad. Este documento conserva el diagnóstico y los criterios pendientes; no aprueba por sí solo código ni una versión MAYOR.
 
 Actualización 2026-11-29, DK-097 / MK-320: Etapa 1 implementada, con evidencia sintética de cobertura completa y rechazo de casos inseguros; observación real acotada en VS Code. Se verifican lecturas explícitas con resultados completos y se rechazan los envoltorios ambiguos o recortados. Cuatro puntos de higiene y los puntos de entrada de otras dos pruebas corregidos. Comandos Codex reinstalados. Terminal y escritorio conservan validación real pendiente; OpenCode manual. Cambio PARCHE en Sin publicar; sin puente, Etapa 2, publicación ni etiqueta. La descripción anterior del mandato conserva el alcance del cierre MK-319; DK-097 autoriza esta implementación posterior.
+
+## Corte vigente — 2026-11-30, MK-327
+
+DK-100 aprueba 2A y 2B; implementadas sin mover el kit activo y sin modificar configuraciones personales reales. Motor reimplementado con plan Git persistido, huellas, guardia AST, bloqueo de restos/segmentos pendientes y recuperación con transacción externa. Puente de actualización externo con copia del motor y auxiliares, parámetros de los pasos 13/04/05, directorio estable y bloqueo de la ventana anterior al requerir reapertura. Reparación explícita de referencias con respaldo, destino existente, aislamiento e idempotencia; se omite por completo sobre la estructura anterior.
+
+Pruebas locales: nueve casos del motor, incluida terminación abrupta y corte durante reemplazo atómico; instalación y reparación sintéticas; guardia de raíz futura y de dependencias; mantenimiento 20/20, pasos 24/24 y ventana 8/8 en PowerShell 7 y 5.1. Puente con motor real copiado y pasos sintéticos correcto en ambos; SoloCargar comprueba los controles bloqueados en ambos. Análisis estático y comprobación documental antes de integrar, con resultado final en MK-327. No se acredita ejecución sobre la copia completa del kit ni aceptación visual/humana de una actualización real.
+
+Siguiente: decidir ensayo 2C en copia completa con el mapa candidato, clasificación de cortes congelados e ignorados, reporte total de rutas partidas y validación transversal justificada. El plan actual puede bloquearse por esos restos o segmentos: eso es el resguardo esperado, no permiso para borrarlos o ignorarlos. La aplicación al kit activo, 2D, integración MAYOR y publicación/etiqueta conservan su decisión propia. El PARCHE acumulado queda Sin publicar; 3.27.3 sigue propuesta, sin etiqueta nueva. Las secciones inferiores conservan el corte anterior y la evaluación; no se repiten tandas ya hechas.
 
 ## Corte vigente — 2026-11-30, MK-326
 

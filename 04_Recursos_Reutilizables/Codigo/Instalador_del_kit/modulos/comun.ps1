@@ -11,7 +11,8 @@ function Obtener-RaizKit {
 function Probar-KitValido {
     param([Parameter(Mandatory = $true)][string]$Raiz)
     return (Test-Path -LiteralPath (Join-Path $Raiz "README.md") -PathType Leaf) -and
-        (Test-Path -LiteralPath (Join-Path $Raiz "04_Recursos_Reutilizables\Adaptadores\Comandos_del_kit\instalar.py") -PathType Leaf)
+        ((Test-Path -LiteralPath (Join-Path $Raiz "Recursos\Adaptadores\Comandos\instalar.py") -PathType Leaf) -or
+         (Test-Path -LiteralPath (Join-Path $Raiz "04_Recursos_Reutilizables\Adaptadores\Comandos_del_kit\instalar.py") -PathType Leaf))
 }
 
 function Obtener-VersionKit {
