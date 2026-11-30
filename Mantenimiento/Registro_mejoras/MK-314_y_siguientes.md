@@ -2,6 +2,14 @@
 
 Tramo activo del [registro](../REGISTRO_MEJORAS_KIT.md). Entradas recientes primero; los tramos anteriores conservan sus bytes.
 
+## MK-326 — Evalúa Etapa 2 y contrasta las pausas de OpenCode en su historial local · 2026-11-30 · RK-193
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Tras entregar 3.27.2 se necesita concretar la siguiente tanda sin repetir Etapa 1 ni asumir migración aprobada; C-82 conservaba identidad y causa sin comprobar. | DK-099 permite evaluación con el modelo actual; DK-096/015/058 separan diseño, implementación y MAYOR. Los chats ajenos se leen, no se modifican desde el kit. | Los aportes siguen intactos en su corte anterior; el puente no entró en 3.27.2 y su contingencia debe incluirla. Motor de referencia sin plan aplicable con huellas ni recuperación ensayada. | Plan existente actualizado con evaluación, cobertura y propuesta 2A motor, 2B puente, 2C migración, 2D edición; roadmap y memoria conciliados. C-82 ampliado con SQLite de solo lectura y fragmentos de cuatro sesiones que confirman identidad y pausas por modo reducido; RK-194 conserva observación posterior pendiente. | Plan posterior a 3.27.1, C-82/resumen, roadmap, decisión DK-099 y registros de mantenimiento. |
+
+Fuentes 00/04 enteras; 02/03 por secciones y código señalado, sin auditoría completa de sus bloques Python ni ejecución del adjunto. Huellas originales coinciden. JSON/Git contrastados con código independiente: 30 reglas, 324 archivos seguidos, 244 cambios virtuales de ruta, sin colisiones de destino. No es simulación funcional ni prueba de migración. Se detecta antecedente de .cmd UTF-8 que contradice recodificar a ASCII y necesidad de revisar procesos vivos/directorio estable. Solo documentación de mantenimiento; validar enlaces, índices, formato, diff y preservación de memoria; sin suites ejecutables por este cambio. Implementación 2A/2B, aplicación activa, MAYOR y publicación siguen sin aprobar. Sin cambios en configuraciones personales, proyectos usuarios, base de OpenCode ni originales de aportes.
+
 ## MK-325 — Entrega del PARCHE 3.27.2 y continuidad de Etapa 2 · 2026-11-30
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

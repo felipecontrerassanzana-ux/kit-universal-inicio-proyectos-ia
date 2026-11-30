@@ -356,6 +356,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-314](Registro_mejoras/MK-314_y_siguientes.md)
 
+- MK-326 — Evalúa Etapa 2 y contrasta las pausas de OpenCode en su historial local · 2026-11-30 · RK-193
 - MK-325 — Entrega del PARCHE 3.27.2 y continuidad de Etapa 2 · 2026-11-30
 - MK-324 — Flujo continuo del modo reducido y observación de OpenCode · 2026-11-30 · RK-194
 - MK-323 — Retoma real completa en Codex VS Code y propuesta del PARCHE 3.27.2 · 2026-11-29 · RK-88
