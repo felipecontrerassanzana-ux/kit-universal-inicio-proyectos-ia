@@ -284,3 +284,9 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 - Cierre del mantenimiento (2026-10-12)
 - Turno de Claude · MK-045 · herramienta, recorrido de lectura e iniciador (2026-10-12)
 - Turno de Claude · MK-046 · reglas breves y adaptador para Claude Code (2026-10-12)
+
+## [2026-11-30, segunda parte y siguientes](Historia_memoria/2026-11-30-2_y_siguientes.md)
+
+- 2026-11-30 · Entrega MAYOR 4.0.0 autorizada y diagnóstico del gancho
+
+- 2026-11-30 · Entrega MAYOR 4.0.0 autorizada y diagnóstico del gancho

@@ -8,6 +8,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+## [4.0.0] - 2026-11-30
+
+Por qué MAYOR: reorganiza las rutas distribuibles del núcleo, métodos, módulos y recursos, incluido el iniciador; requiere adaptar referencias y compatibilidad de actualización
+
 ### Agregado
 
 - Propuesta editorial 2D verificada en copia y clasificación de ignorados antes de decidir la migración activa ([MK-329](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
@@ -20,7 +24,16 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Corregido
 
+- Aclara la revisión del gancho Codex cuando no llega el aviso y distingue ejecución directa de recepción por el cliente ([MK-331](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Ensayo completo de migración y corrección de rutas partidas, literales de compatibilidad y guardias del mapa candidato ([MK-328](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
+### Para adoptarla
+
+Actualiza el kit y reinstala los comandos de tus aplicaciones. Las copias anteriores sin puente, incluida 3.27.2, pueden necesitar cerrar el instalador y volver a abrir Instalador del kit.cmd tras descargar los cambios para continuar la reinstalación. La reparación acotada conserva respaldos de ganchos y lanzadores existentes y comunica conflictos; no activa ganchos ni cambia sus permisos. Codex puede exigir revisar y aprobar de nuevo un gancho cuya ruta cambió. Comprueba las referencias indicadas antes de considerar completa la actualización. Cada proyecto adopta con kit-adoptar en su propia sesión; no renombres sus carpetas por rutina. La migración del kit conserva respaldos de ignorados y transacción de recuperación.
+
+### Comprobación
+
+Evidencia local MK-327 a MK-330: ensayo completo en copias con complementos aprobados; motor y recuperación, puente e instalación/reparación, PowerShell 5.1/7. En el árbol real: plan sin restos/avisos, respaldo independiente de 723 ignorados, 612 logs restaurados, 36 comandos reinstalados, código/configuración idéntico al plan ensayado, núcleo intacto e históricos preservados. Análisis global correcto; selección real 5/5 y Guías 9/9 en ambos PowerShell. Conciliación editorial y comprobación documental de la entrega; no se repiten suites válidas por publicar. Lectura humana externa y actualización interactiva desde una entrega distribuida pendientes. Sin GitHub Actions.
 
 ## [3.27.2] - 2026-11-30
 

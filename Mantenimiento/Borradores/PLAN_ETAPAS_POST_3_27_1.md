@@ -1,8 +1,16 @@
 # Continuidad del paquete posterior a 3.27.1
 
-Estado: abierto para entrega; Etapa 1 publicada en 3.27.2 (MK-325), preparación 2A/2B en MK-327, ensayo 2C en MK-328 y propuesta 2D en MK-329. MK-330 / DK-102 aplica estructura y textos al kit activo con integración MAYOR autorizada. Publicación y etiqueta pendientes. Origen: RK-88, RK-192 y RK-193; lo confirmado pasa a decisiones, registros y roadmap. Los cortes inferiores conservan su fecha y alcance.
+Estado: aplicado; entrega 4.0.0 autorizada en DK-103 / MK-331, tras preparación MK-327, ensayo MK-328, propuesta MK-329 y aplicación MK-330. Origen: RK-88, RK-192 y RK-193. La publicación y etiqueta se comprueban en Git; las observaciones humanas y por cliente conservan sus registros. Los cortes inferiores son antecedentes fechados.
 
 Actualización 2026-11-29, DK-097 / MK-320: Etapa 1 implementada, con evidencia sintética de cobertura completa y rechazo de casos inseguros; observación real acotada en VS Code. Se verifican lecturas explícitas con resultados completos y se rechazan los envoltorios ambiguos o recortados. Cuatro puntos de higiene y los puntos de entrada de otras dos pruebas corregidos. Comandos Codex reinstalados. Terminal y escritorio conservan validación real pendiente; OpenCode manual. Cambio PARCHE en Sin publicar; sin puente, Etapa 2, publicación ni etiqueta. La descripción anterior del mandato conserva el alcance del cierre MK-319; DK-097 autoriza esta implementación posterior.
+
+## Corte vigente — 2026-11-30, MK-331
+
+DK-103 autoriza publicación MAYOR 4.0.0 y su etiqueta. Cabeceras, adopción y límites conciliados con unidad.py; publicación/etiqueta se verifican por separado en Git. RK-193 se cierra por implementación y entrega; lectura externa y actualización interactiva conservan los pendientes ya registrados. No se repiten suites válidas por publicar.
+
+C-85 diagnostica el gancho: hilo real de VS Code, contexto observado >265k y ejecución directa correcta en 0,12 s. Rutas reparadas, pero solo consta trusted_hash de SessionStart, no de UserPromptSubmit. Falta de aprobación como causa probable; no se acredita ejecución automática de consumo. La revisión del cliente corresponde al responsable y no se escribe por archivo. La salida del evento entra como contexto para la IA, sin garantizar una ventana visible. Conviene terminar la entrega y continuar en conversación nueva tras el cierre solicitado.
+
+Conservar respaldos de MK-330; proyectos usuarios adoptan en su propia sesión, sin renombrar por rutina. Sigue RK-187: aprobación/observación del gancho y comparación controlada; RK-194, apertura/cierre corregidos en OpenCode; lectura humana externa y actualización en vivo. El agotamiento de la revisión automática interrumpió una orden antes de ejecutarse; la reanudación verifica el estado parcial y reintenta por la misma vía.
 
 ## Corte vigente — 2026-11-30, MK-330
 

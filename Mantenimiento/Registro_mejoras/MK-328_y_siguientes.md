@@ -2,6 +2,22 @@
 
 Continuación del registro; las entradas anteriores conservan sus tramos.
 
+## MK-331 — Publica MAYOR 4.0.0 autorizada y diagnostica el aviso de consumo · 2026-11-30 · RK-193
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| La estructura integrada seguía sin entrega etiquetada y el responsable no recibía el aviso de consumo | DK-103, RK-193 y separación entre publicación, etiqueta y confianza del gancho | Conciliación final de versión, distribución y causa probable del silencio pendientes | Formaliza 4.0.0 y adopción, reinstala perfiles y documenta aprobación pendiente de UserPromptSubmit | CHANGELOG, README/manual/arquitectura, guías/adaptadores y registros de mantenimiento |
+
+DK-103 autoriza publicar y etiquetar la MAYOR 4.0.0 después de la aplicación/integración DK-102. unidad.py publicar formaliza MK-326 a MK-330, actualiza ocho documentos con cabecera/pie y deja Sin publicar vacío. La adopción explica rutas nuevas, reinstalación y reparación con respaldo, revisión de ganchos y contingencia de reapertura para todas las copias sin puente, incluida 3.27.2. No renombrar proyectos usuarios por rutina. Se retira nota de cambios Sin publicar de portada y se concilian arquitectura y guía; las menciones desde/incorporada en 3.27.2 son historia de capacidades o contingencia y se conservan. Migración especializada mantiene su versión propia 1.3.0 y referencia kit 4.0.0. Tres perfiles personales reinstalados, 36 comandos, con metadatos 4.0.0. Publicación y etiqueta se verifican por separado en Git tras integrar, sin Actions.
+
+La publicación conserva evidencia MK-327/328/329/330: motor/recuperación/puente y reparación, corrida transversal en copia con complementos, PowerShell 5.1/7, análisis global y selección real 5/5, Guías 9/9 en ambos. El cambio de esta unidad es de versiones, contenido, enlaces y registros; selector local no elige código. Se comprueba contenido y conciliación completa, sin repetir suites ejecutables por publicar. No se presentan lectura humana externa, actualización interactiva desde versiones distribuidas ni otros clientes como observados. Respaldos MK-330 conservados. RK-193 se cierra por entrega; observaciones mantienen sus pendientes responsables.
+
+C-85 responde a la duda del gancho: hilo identificado de VS Code 0.171.0-alpha.13.2, rutas nuevas configuradas y script directo correcto en 0,12 s. Cortes del diagnóstico: último pedido 251.476 tokens/cuenta 84 %, luego contexto 265.322/cuenta 87 %, reinicio local 20:10. No son sumas ni cuota del proyecto. Bajo sandbox hubo SIN_RESERVA por permisos pero se conservaron contadores; la ejecución normal devolvió aviso. config.toml solo tiene entrada trusted_hash de SessionStart, ninguna de UserPromptSubmit. Dos avisos de modelo recibidos y ninguno de consumo en contexto: falta de aprobación como causa probable, sin demostrar fallo del código ni ejecución automática. No se escribe la confianza por archivo. Adaptador aclara revisión de definición exacta y que stdout del evento entra a la IA, sin prometer ventana visible; documentación oficial consultada. La revisión de aprobación corresponde al responsable en el cliente; RK-187 conserva observación y comparación controlada pendientes.
+
+Una orden posterior no se ejecutó por agotamiento del cupo del revisor automático; no fue rechazo de seguridad. Se informó y no se eludió la aprobación. Al continuar tras el reinicio de la ventana se comprobó el estado parcial y se reintentó por la misma vía. El registro distingue los valores del diagnóstico anterior de la reanudación. No cambios al script del gancho ni aprobación personal automatizada.
+
+Se abre segundo tramo de historia del 2026-11-30 porque el anterior supera unos 40 KB; los 40.618 bytes anteriores permanecen sin cambios. Siguiente: cierre cuando el responsable lo pida, conversación nueva y kit-retomar desde los archivos; revisar/aprobar UserPromptSubmit y observar su contexto en un mensaje real. No esperar a llenar el contexto. Etiqueta autorizada mediante unidad.py etiquetar --empujar después de integrar con main limpio y sincronizado; ante fallo se informa, sin afirmar distribución. La publicación registra esta unidad dentro de 4.0.0, sin crear un pendiente Sin publicar por la formalización.
+
 ## MK-330 — Aplica estructura del kit y edición 2D con integración MAYOR autorizada · 2026-11-30 · RK-193
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

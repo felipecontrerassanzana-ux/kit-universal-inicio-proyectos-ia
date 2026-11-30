@@ -47,7 +47,7 @@ Se desactiva quitando el bloque, o desde `/hooks`. Si cambia la definición del 
 
 - Visto el 2026-11-06 (caso C-47, relato de Felipe): el gancho corrió, Codex agregó la línea al contexto y la IA la usó («Estoy usando gpt-6-luna, que el kit clasifica provisionalmente como nivel rápido»). No se supo en cuál cliente ni si la conversación era nueva.
 - Que `/new` produzca un inicio de sesión que dispare el gancho: la documentación solo dice que `source` puede valer `startup`, `resume`, `clear`, `compact` o `fork`.
-- Que la extensión de VS Code de Codex cargue ganchos: la página de ganchos solo nombra la terminal y la aplicación de escritorio.
+- Actualización del 2026-11-30: un registro identificado de VS Code contiene dos contextos de aviso de modelo SessionStart. Eso acredita su recepción en esa sesión, sin probar todos los eventos ni clientes. UserPromptSubmit de consumo no aparece como aviso entregado; la configuración local solo conserva trusted_hash para SessionStart, no para ese evento.
 - Con qué shell ejecuta Codex el comando en Windows: la página no lo dice. El comando del ejemplo (`python -I "ruta"`) se probó a mano en `cmd.exe`, PowerShell 7 y Windows PowerShell 5.1, no dentro de Codex.
 - Que la persona vea la línea: la documentación habla de contexto para la IA («developer context») y no dice si la interfaz la muestra.
 
@@ -56,6 +56,12 @@ Se desactiva quitando el bloque, o desde `/hooks`. Si cambia la definición del 
 [aviso_consumo.py](aviso_consumo.py) consulta el hilo recibido en `UserPromptSubmit`: avisa desde 150k tokens del último pedido observado o ante nuevos umbrales de cuota. No suma caché a la entrada de Codex. La cuota pertenece a la cuenta compartida; el aviso incluye su reinicio. El bloque opcional está en [hooks.json](hooks.json): se activa sumando `UserPromptSubmit` a la configuración y aprobándolo en el cliente, conservando los ganchos existentes. Instalar comandos no activa este gancho. Ante datos incompatibles termina en silencio.
 
 El lector admite identificadores alfanuméricos con guion o guion bajo. Tolera una línea final incompleta por escritura concurrente; un JSON dañado en medio del registro invalida la medición. El formato interno puede cambiar. Contrato contrastado con la [documentación oficial](https://learn.chatgpt.com/docs/hooks) el 2026-11-27; pruebas locales no acreditan observación interactiva.
+
+### Si no llega el aviso
+
+Comprueba que UserPromptSubmit esté configurado y revisado en el cliente. Codex exige confiar en la definición exacta: un cambio de ruta puede volver a dejar el gancho pendiente, aunque el script funcione al ejecutarlo a mano. No se debe editar la aprobación por archivo para suplir esa revisión. En Codex de terminal se revisa con `/hooks`; la [documentación oficial](https://learn.chatgpt.com/docs/hooks#review-and-trust-hooks) explica el proceso y los controles de otros clientes.
+
+El texto normal de este evento entra como contexto para la IA; no garantiza una ventana visible para la persona. La IA comunica los avisos recibidos. Consultar manualmente el consumo antes y después de tandas largas sigue siendo necesario. Una prueba directa correcta no acredita que el cliente haya disparado el evento.
 
 ## Lectura explícita de consumo (experimental)
 
