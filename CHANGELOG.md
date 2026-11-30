@@ -10,6 +10,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Agregado
 
+- Propuesta editorial 2D verificada en copia y clasificación de ignorados antes de decidir la migración activa ([MK-329](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Prepara motor de migración con plan verificable y recuperación, y puente externo de actualización con reparación acotada de referencias; sin cambiar la estructura activa ([MK-327](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ### Cambiado
