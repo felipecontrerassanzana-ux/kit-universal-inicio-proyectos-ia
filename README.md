@@ -4,6 +4,8 @@
 
 **Versión metodológica: 4.0.0 · 2026-11-30 · Repositorio privado, de uso no comercial.**
 
+Esta copia incluye un cambio MENOR sin publicar: la regla común de pruebas exclusivamente locales para todos los proyectos. La última versión publicada sigue siendo 4.0.0.
+
 [Manual de usuario](MANUAL_USUARIO.md) · [Arquitectura](Documentos/ARQUITECTURA_DEL_KIT.md) · [Cambios](CHANGELOG.md)
 
 ## Qué resuelve
@@ -78,6 +80,7 @@ Muchas veces bastan el núcleo y algunos métodos. Los módulos se suman cuando 
 
 - **Experiencia de uso.** Hay usos reales y ensayos sobre copias; cada uno acredita su propio alcance. La [arquitectura](Documentos/ARQUITECTURA_DEL_KIT.md#8-alcance-y-límites) conserva el detalle por cliente y las observaciones pendientes.
 - **Lectura comprobada.** Claude Code y Codex con registro compatible pueden contrastar aperturas de archivos con la sesión identificada. En Codex se observó en VS Code; otros clientes conservan observación pendiente. OpenCode declara manualmente lo leído. Este control no demuestra comprensión.
+- **Pruebas locales.** Las pruebas y los análisis técnicos de todos los proyectos se ejecutan en el equipo. Antes de subir o integrar se comprueba que no se activen pruebas en GitHub; los flujos existentes se desactivan en la sesión de cada proyecto.
 - **Resultados y autoridad.** El kit ayuda a conservar decisiones y comprobar datos mecánicos; la persona decide el rumbo y revisa lo producido. Cada aplicación mantiene sus propios permisos.
 - **Plataformas.** El instalador y el núcleo recuperable son para Windows. Las herramientas Python tienen sus requisitos y límites en sus guías; una prueba de un cliente no acredita todos los demás.
 

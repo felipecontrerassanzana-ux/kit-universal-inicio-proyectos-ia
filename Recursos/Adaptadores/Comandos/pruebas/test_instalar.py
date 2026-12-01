@@ -124,6 +124,20 @@ class PruebasInstalador(unittest.TestCase):
 
 
 class PruebasOtrasAplicaciones(unittest.TestCase):
+    def test_todos_los_comandos_instalados_exigen_pruebas_locales_en_tres_perfiles(self):
+        for app in ("claude-code", "codex", "opencode"):
+            destino = self.destino / app
+            codigo, salida = ejecutar("--aplicacion", app, "--destino", str(destino))
+            self.assertEqual(codigo, 0, salida)
+            for carpeta in instalar.skills_del_kit():
+                with self.subTest(aplicacion=app, comando=carpeta.name):
+                    texto = (destino / carpeta.name / "SKILL.md").read_text(encoding="utf-8")
+                    self.assertEqual(texto.count("Pruebas solo locales en todos los proyectos"), 1)
+                    self.assertIn("No crear, activar, lanzar ni reintentar pruebas en GitHub Actions", texto)
+                    self.assertIn("disparadores automáticos", texto)
+                    self.assertIn("o detener la operación e informar", texto)
+                    self.assertIn("No exigir CI remoto", texto)
+
     def test_perfil_cobertura_codex_no_promete_opencode(self):
         carpeta = next(iter(instalar.skills_del_kit()))
         codex = instalar.contenido_para(carpeta, "codex", "KIT", "3.27.1")

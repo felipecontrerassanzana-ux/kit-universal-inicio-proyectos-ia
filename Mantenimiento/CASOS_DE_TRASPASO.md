@@ -8,6 +8,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 
 | Caso | Fecha | Proyecto | Comando | Resultado |
 |---|---|---|---|---|
+| C-87 | 2026-12-01 | Phoenix Subtitle, informado por Felipe; mantenimiento del kit | Pruebas en GitHub pese a la restricción humana | Felipe informa recurrencia y pide regla para todos los proyectos. El núcleo no contenía la prohibición del mantenimiento: DK-105 / MK-335 la extiende al núcleo, plantilla y 36 comandos, con control de disparadores. No se inspecciona ni modifica el proyecto usuario ni se acredita su desactivación remota. |
 | C-86 | 2026-12-01 | Kit Universal, hilo identificado de Codex | kit-retomar y verificación posterior a 4.0.0 | Cobertura real COMPLETA; comparación independiente de inventario, 168 archivos de código/configuración, 723 respaldos, 612 logs, 14 scripts y 36 comandos sin diferencias. Cuatro desfases documentales conciliados en MK-333; actualización interactiva y confianza de ganchos pendientes. |
 | C-85 | 2026-11-30 | Kit Universal, hilo identificado de Codex VS Code | Consumo y ejecución directa del gancho | MK-331: ejecución directa correcta. MK-332 confirma SessionStart modified por el cambio de ruta y consumo untrusted; rutas revisadas y 36 comandos correctos. Felipe revisa/aprueba ambos y falta observar su entrega real. |
 | C-84 | 2026-11-30 | Kit Universal, migración activa autorizada | Motor de estructura, instalación y edición 2D | 250 renombres, respaldo verificado de 723 ignorados y 612 logs restaurados; 36 comandos y reparación acotada correctos. Análisis global y selección 5/5; sin publicación/etiqueta. MK-330. |
@@ -110,6 +111,7 @@ Actualización 2026-12-01, DK-104 / MK-334: Felipe confirma que los contrastes a
 
 ## [C-73 y siguientes](Casos_de_traspaso/C-73_y_siguientes.md)
 
+- C-87 · Pruebas remotas informadas pese a una restricción humana
 - C-86 · Retoma y verificación independiente después de la migración 4.0.0
 - C-85 · Gancho de consumo configurado sin aprobación persistida del evento
 - C-84 · Migración activa de la estructura y edición 2D autorizadas
