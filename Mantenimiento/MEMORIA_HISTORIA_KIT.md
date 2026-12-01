@@ -287,6 +287,8 @@ Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto d
 
 ## [2026-11-30, segunda parte y siguientes](Historia_memoria/2026-11-30-2_y_siguientes.md)
 
+- 2026-12-01 · Reanudación del cierre tras agotarse la revisión automática
+- 2026-11-30 · Cierre del diagnóstico de confianza tras migrar a 4.0.0
 - 2026-11-30 · Diagnóstico de confianza de ganchos posterior a 4.0.0, MK-332
 - 2026-11-30 · Cierre de la entrega 4.0.0 y continuidad del aviso de consumo
 - 2026-11-30 · Entrega MAYOR 4.0.0 autorizada y diagnóstico del gancho
