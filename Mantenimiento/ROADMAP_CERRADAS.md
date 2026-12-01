@@ -4,6 +4,10 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-190 | Cerrada la observación el 2026-12-01, DK-104: Felipe confirma que los contrastes se hacen bien. MK-305 aplicado; C-75 conserva el fallo histórico. El ajuste particular de Web Tecno sale del seguimiento del kit, sin modificar el proyecto. |
+| RK-32 | Cerrado el seguimiento general el 2026-12-01 por aceptación de Felipe de las pruebas guiadas, DK-104. Se conservan límites por cliente; no se declaran completas guías aún en preparación ni una recepción no observada. |
+| RK-34 | Cerrado el seguimiento general el 2026-12-01 por aceptación de Felipe del instalador, DK-104. Se conservan evidencia local, instalación manual de PSScriptAnalyzer y límites de actualización interactiva; no acredita cada botón o plataforma. |
+| RK-179 | Cerrada por Felipe el 2026-12-01, DK-104: acepta el resultado visual y declara perfecto el logo. Sin cambios nuevos al generador ni prueba visual independiente; se conserva la evidencia C-63/C-66. |
 | RK-193 | Aplicada y entregada Etapa 2 en MK-330/331, MAYOR 4.0.0 autorizada por DK-102/103. Publicación y etiqueta verificables en Git; lectura externa y actualización en vivo conservan sus pendientes responsables. Sin Actions ni regla universal de nombres. |
 | RK-192 | Aplicada en MK-320 / DK-097: control de casos/índices, repeticiones, tres puntos de entrada y dos detalles documentales; evidencia local pertinente, sin publicación. |
 | RK-64 | Aplicada el 2026-11-28 en MK-315 / DK-091: 78 casos en siete tramos, Resumen y Aprendizajes íntegros, C-72 entero y C-38 reparado con nota. Comparación independiente de prosa, códigos y destinos; comprobador documental sin problemas. |

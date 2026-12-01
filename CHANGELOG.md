@@ -8,6 +8,10 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ## [Sin publicar]
 
+### Cambiado
+
+- Concilia cuatro seguimientos aceptados y separa los pendientes particulares de proyectos usuarios ([MK-334](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
+
 ### Corregido
 
 - Concilia cuatro desfases de las guías de comandos y ahorro de contexto tras verificar la migración 4.0.0 ([MK-333](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).

@@ -2,6 +2,16 @@
 
 Continuación del registro; las entradas anteriores conservan sus tramos.
 
+## MK-334 — Concilia aceptaciones y separa pendientes de proyectos usuarios · 2026-12-01
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Felipe señala pendientes ajenos al mantenimiento y resultados aceptados que seguían abiertos. | DK-104 y delegación DK-015/058; autoridad humana y preservación histórica. | La cola mezclaba seguimientos generales, observaciones y propuestas de herramientas sin implementar. | Cierra cuatro seguimientos aceptados; retira pendientes particulares y contrasta seis herramientas. | Decisiones, roadmap/cerradas, memoria/historia, casos, bitácora, registro y CHANGELOG. |
+
+DK-104 recoge el mensaje y la aclaración del grupo 6. RK-190 no era fallo nuevo: esperaba observación de la corrección MK-305; Felipe confirma contrastes correctos. RK-179 aceptada visualmente, logo perfecto según Felipe; RK-34/32 aceptados como seguimientos generales, sin certificar todos los clientes, botones ni guías. Web Tecno, Web Tu Punto de Inicio y Babu salen de la cola particular del kit, sin tocar esos proyectos. Grupo 6 contrastado: RK-174 no aplicada a enlaces_relativos.py, aunque el motor interno sí reconoce definiciones Markdown; RK-175 aún recorta por LIMITE sin listado completo; RK-167 no persiste el motivo tras un cierre completo; RK-103 no tiene órdenes públicas de deshacer/reanudar mudanzas; RK-126 sigue como propuesta condicionada. Reparar rutas tiene botón y conexión con confirmación/reparación; no consta aquí una pulsación observada. RK-194 tiene corrección MK-324 aplicada; se pide confirmar el uso continuo, sin deducirlo de «creo». Solo documentación: comprobar contenido, enlaces, índices, diff y preservación de pendientes; sin suites ni cambios ejecutables.
+
+Verificación final MK-334: memoria anterior archivada por `sesion.py estado`, sin pérdida de marcas pendientes; los dos identificadores retirados conservan destino. Guía de comandos y arquitectura conciliadas con la confirmación de RK-190; README revisado, sin cambio necesario. Comprobador documental: código 0, 0 problemas en 153 documentos. Diff sin problemas; Git normaliza los saltos de los Markdown según sus atributos. No pruebas ejecutables ni cambios de versión.
+
 ## MK-333 — Verificación posterior a la migración y cuatro conciliaciones documentales · 2026-12-01
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

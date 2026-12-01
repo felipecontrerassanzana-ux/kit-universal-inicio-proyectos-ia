@@ -102,6 +102,8 @@ La redacción anterior de kit-adoptar decía que las reglas del kit se suman y n
 
 Felipe llevará el ajuste de memoria a la sesión del proyecto y autoriza corregir aquí el comando (DK-079). MK-305 distingue origen, alcance y vigencia y exige exponer adecuaciones aun si el tamaño cumple ambos límites. Solo se leyeron los originales. Falta confirmar la corrección de Web Tecno en su sesión y observar una adopción con el comando corregido; seguimiento RK-190. No se acredita aceptación completa de Codex ni de otros clientes.
 
+Ampliación 2026-12-01, DK-104 / MK-334: Felipe confirma que los contrastes se están haciendo bien. Se cierra la observación RK-190; la corrección MK-305 ya estaba aplicada. El ajuste particular de Web Tecno deja de seguirse desde el kit, sin declarar modificado aquel proyecto ni alterar el fallo registrado.
+
 ## C-74 · Kit Universal · recomendación con sintaxis de otro agente
 
 2026-11-20. Al terminar la aceptación CLI, Codex recomendó `/kit-retomar`. Felipe preguntó por qué no se usaba la sintaxis de Codex y por la identificación del harness/interfaz. El manual ya distingue `$kit-retomar` o `/skills` para Codex CLI/VS Code y `@kit-retomar` para OpenCode. La sesión confirmó sus metadatos exactos `originator: codex_vscode`, `source: vscode`; Felipe confirmó VS Code. La respuesta confundió identificación técnica e interfaz y propuso después un procedimiento que Felipe consideró excesivo.
