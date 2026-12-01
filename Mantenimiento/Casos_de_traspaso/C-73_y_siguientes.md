@@ -2,6 +2,12 @@
 
 Tramo del registro [Casos reales de traspaso y uso de los comandos](../CASOS_DE_TRASPASO.md). La entrada más reciente va primero. El texto de las entradas está sin cambios.
 
+## C-86 · Retoma y verificación independiente después de la migración 4.0.0
+
+2026-12-01. Felipe invoca kit-retomar y autoriza continuar tras la pregunta por el modelo. Se verifica la carpeta y se leen completos los documentos obligatorios; la salida inicial recortada del roadmap se completa mediante rangos. Cobertura real COMPLETA sobre el hilo identificado, sin usar otro registro. Se informa el cierre anterior con pendientes documentales, la cuota compartida y el conjunto de pendientes agrupado. No se declara resuelta la aprobación de ganchos por esta retoma.
+
+Después Felipe pide verificar los cambios profundos para detectar errores e inconsistencias. Se revisan el alcance aplicado y la evidencia MK-327 a MK-332, y se contrasta el árbol actual con el plan y manifiesto persistentes. La comparación independiente confirma los 336 destinos, 168 archivos de código/configuración, 723 respaldos, 612 registros restaurados, 14 scripts del núcleo y 36 comandos completos sin diferencias. Comprobador con análisis estático: código 0, 0 problemas en 152 documentos antes de registrar. No se repiten suites válidas ni se ejecuta una migración o actualización sobre el kit activo. Se concilian cuatro desfases de las guías de comandos/ahorro de contexto, sin cambiar código, reglas ni versión. Alcance, método y límites en [la verificación](../VERIFICACION_POST_MIGRACION_2026-12-01.md) y MK-333. La actualización interactiva, aprobación/observación de ganchos y aceptación editorial externa conservan sus condiciones.
+
 ## C-85 · Gancho de consumo configurado sin aprobación persistida del evento
 
 2026-11-30. El responsable autoriza publicar/etiquetar 4.0.0 y pregunta si seguir o abrir otra conversación y qué ocurre con el gancho. Identidad del hilo por CODEX_THREAD_ID/CODEX_SESSION_ID, proyecto coincidente y metadatos: codex_vscode, source vscode, cliente 0.171.0-alpha.13.2. Se consulta el hilo identificado, sin elegir el archivo más reciente ni atribuirle la otra coincidencia de búsqueda.
