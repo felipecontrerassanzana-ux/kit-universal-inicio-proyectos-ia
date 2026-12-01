@@ -99,6 +99,8 @@ Proyectos recibidos hasta ahora: tres de trece. Todos los casos ocurrieron en se
 
 Actualización 2026-11-28, MK-315: Felipe confirma que ve los avisos del gancho, los porcentajes y lo que queda de las cinco horas y de la semana. Evidencia: declaración humana en esta sesión. Acredita observación interactiva en su cliente; no identifica por sí sola cuál cliente, el umbral de longitud concreto ni una comparación causal de consumo.
 
+Actualización 2026-12-01, DK-104 / MK-334: Felipe confirma que los contrastes al adoptar se están haciendo bien y acepta el resultado visual, con el logo perfecto; se cierran los seguimientos RK-190 y RK-179. C-75 y C-63/C-66 conservan sus fallos y límites históricos. También acepta el instalador y las pruebas guiadas (RK-34/32); no se atribuyen nuevas ejecuciones a esta conciliación.
+
 ## Cómo se usa
 
 - Este archivo es el índice: una línea por entrada, agrupadas por tramo. El texto de cada entrada está en el tramo que se enlaza; no se lee entero, se busca su título aquí y se abre su tramo.
