@@ -10,6 +10,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Corregido
 
+- Concilia cuatro desfases de las guías de comandos y ahorro de contexto tras verificar la migración 4.0.0 ([MK-333](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Precisado el diagnóstico de los ganchos tras la migración: confianza anterior del modelo invalidada por el cambio de ruta y consumo todavía sin aprobar ([MK-332](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ## [4.0.0] - 2026-11-30

@@ -2,6 +2,16 @@
 
 Continuación del registro; las entradas anteriores conservan sus tramos.
 
+## MK-333 — Verificación posterior a la migración y cuatro conciliaciones documentales · 2026-12-01
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Felipe pide una verificación de los cambios profundos del kit tras la entrega 4.0.0. | DK-015/058 y DK-067/070: mantenimiento delegado, comprobación por riesgo y conservación de evidencia válida; C-86. | Los controles mecánicos no detectaban cuatro desfases en las guías: medición/cliente Codex, reparación llamada sin publicar, resumen de retoma y observación OpenCode. | Contraste independiente del árbol y respaldos; conciliación editorial de dos guías, con alcance y límites explícitos. No cambia código ni obligaciones. | Recursos/Adaptadores/AHORRO_DE_CONTEXTO.md, Recursos/Adaptadores/Comandos/README.md, Mantenimiento/VERIFICACION_POST_MIGRACION_2026-12-01.md y registros responsables. |
+
+Encargo explícito de Felipe de verificar los cambios profundos; C-86. Informe: [Verificación posterior](../VERIFICACION_POST_MIGRACION_2026-12-01.md). Se leen registros MK-328 a MK-332 y el resumen persistente de validación activa; la comparación nueva del plan confirma 336 destinos presentes y 168 archivos de código/configuración idénticos. SHA-256 confirma 723 respaldos, 612 registros restaurados y 14 scripts del núcleo; texto generado completo y YAML correctos para 36 comandos. Comprobador con análisis estático: 0 problemas en 152 documentos antes de registrar. Se conserva la evidencia previa de motor/recuperación/puente, corrida transversal en copia y complementos, PowerShell 5.1/7 y Guías. El selector local sin cambios no acredita esa migración; la vigencia de sus pruebas se apoya en el contraste de huellas y alcance. Cuatro desfases editoriales corregidos sin cambiar skills ni reinstalar; no se alteran huellas, reglas, versión, confianza ni proyectos usuarios. README revisado y adecuado. Nueva consulta oficial de comandos CLI/extensión antes de conciliar Codex; no acredita ejecución en esos clientes. Memoria reemplazada y anterior archivada con sesion.py estado: cero identificadores perdidos, ninguna marca pendiente perdida; bitácora de hoy registrada. Verificación final documental y diff antes de guardar. Continúan actualización interactiva, aprobación/observación de ganchos, lectura externa y otros clientes; sin Actions, publicación ni cierre de sesión.
+
+Verificación final MK-333: informe nuevo incluido en el inventario Git; comprobador documental con código 0 y 0 problemas en 153 documentos, y diff preparado sin problemas de formato. Solo cambios documentales; se conserva el análisis estático correcto anterior y no se ejecutan suites repetidas.
+
 ## MK-332 — Confirma la confianza vencida del gancho de modelo tras mover su ruta · 2026-11-30 · RK-187
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
