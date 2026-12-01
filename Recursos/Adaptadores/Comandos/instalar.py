@@ -182,6 +182,14 @@ def contenido_para(carpeta: Path, aplicacion: str, ruta_kit: str, version: str) 
             "`$kit-retomar` o el selector `/skills`; en OpenCode `@kit-retomar`. Aplica lo mismo a los demás "
             "comandos. Solo precisa el cliente cuando la acción indicada cambie entre clientes."
         )
+    perfil += (
+        " Pruebas solo locales en todos los proyectos: aplica la regla del componente 05 del kit. "
+        "No crear, activar, lanzar ni reintentar pruebas en GitHub Actions u otro ejecutor remoto, "
+        "tampoco con gh, API o disparadores automáticos. Antes de subir o integrar, comprobar que no "
+        "se disparen pruebas; desactivar sus flujos dentro del permiso vigente y verificarlo, o detener "
+        "la operación e informar si falta acceso o permiso. No exigir CI remoto para integrar con "
+        "evidencia local. Solo una orden humana expresa posterior puede levantar esta restricción."
+    )
     texto = texto.replace(MARCA, MARCA + "\n\n" + perfil, 1)
     texto = texto.replace(MARCA, MARCA + "\n" + MARCA_VERSION + version + " -->", 1)
     return texto.replace(MARCADOR_RUTA, ruta_kit)

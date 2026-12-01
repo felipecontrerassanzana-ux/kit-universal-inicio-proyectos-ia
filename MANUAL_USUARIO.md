@@ -156,6 +156,8 @@ Durante la sesión pides, apruebas y revisas. Las secciones «Cómo pedir las co
 
 Puedes pedir una parte concreta, revisar su propuesta y aprobar los cambios correspondientes. Si entregas antecedentes, indica qué son y qué autoridad tienen; la sección [Aportar documentos](#aportar-documentos) explica cómo guardarlos. La IA conserva las decisiones y te informa qué resultado obtuvo, cómo lo comprobó y qué sigue pendiente.
 
+Las pruebas y los análisis técnicos se ejecutan solo en tu equipo, en todos los proyectos. La IA no debe activar ni reintentar pruebas en GitHub Actions. Antes de subir o integrar, comprueba también los automatismos: una subida puede disparar pruebas aunque no se lance una orden manual. Los flujos de pruebas deben quedar desactivados con los permisos correspondientes; el resultado local sirve como evidencia para revisar e integrar. Una copia antigua del proyecto incorpora esta regla al adoptar; cambiar el texto no desactiva por sí solo sus flujos existentes.
+
 **Si tu proyecto incluye programación y pruebas automáticas**, la IA declara en un archivo `pruebas.json` qué pruebas protegen qué código y corre solo las que corresponden a lo que cambió. Antes explica qué podría fallar y qué pruebas lo detectarían; aprovecha los resultados anteriores que sigan siendo válidos. Publicar o entregar no obliga por sí solo a repetir todas: una revisión completa necesita un motivo concreto. Se apoya en la herramienta opcional de [pruebas por alcance](Recursos/Herramientas/Pruebas/README.md); un proyecto que ya sigue el kit adopta esta regla con `kit-adoptar`.
 
 ### Cerrar la sesión

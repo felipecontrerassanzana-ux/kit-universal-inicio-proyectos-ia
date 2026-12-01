@@ -4,6 +4,8 @@ Recurso opcional con una herramienta, `pruebas_por_alcance.py`. Dice qué prueba
 
 Requiere Python 3.9 o posterior, sin dependencias externas. Funciona en Windows, macOS y Linux. Para saber qué cambió usa Git; sin Git corre todo.
 
+Las órdenes de `pruebas.json` deben ejecutar pruebas en el equipo. La regla común del componente 05 prohíbe usar GitHub Actions u otro ejecutor remoto para ellas; esta herramienta no constituye un bloqueo de red ni desactiva flujos remotos.
+
 ## Cómo se usa
 
 El proyecto declara en `pruebas.json`, en su raíz, qué código protege cada grupo de pruebas y cómo se corre:

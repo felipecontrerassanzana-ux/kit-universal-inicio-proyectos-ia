@@ -203,6 +203,8 @@ Muchos proyectos terminan en documentos que lee una gerencia o un cliente. El ki
 
 Desde la 3.21.0 el núcleo trae una regla para los proyectos con código: declaran en `pruebas.json` qué pruebas protegen qué código, y mientras trabajan corren solo las que corresponden a lo que cambió. `pruebas_por_alcance.py`, una herramienta opcional sin dependencias, lee esa declaración y el diff de Git, elige los grupos afectados y los que dependen de ellos, y corre todo cuando no puede saber qué cambió: ante la duda no omite nada. Una guardia compara lo declarado con las importaciones del código Python para que el mapa no envejezca.
 
+La regla común exige pruebas y análisis técnicos exclusivamente locales en todos los proyectos. La plantilla breve la conserva y los tres perfiles de comandos la recuerdan al invocarlos. Antes de una operación remota se revisan también los disparadores de pruebas; instrucciones instaladas y flujos efectivamente desactivados son controles distintos. Cada proyecto incorpora la regla y concilia su configuración en su propia sesión, sin exigir CI remoto para integrar evidencia local.
+
 El mantenimiento del propio kit usa un mapa aparte (`alcance_del_flujo.py`) para seleccionar verificaciones locales según los cambios y el riesgo. Las pruebas remotas de GitHub están desactivadas; subir e integrar archivos no requiere ejecutarlas. La herramienta común ya se observó en un proyecto real con código, pero pasar a ella desde el mapa propio sigue pendiente de completar su validación.
 
 ### 5.9. Actualización de la estructura del kit

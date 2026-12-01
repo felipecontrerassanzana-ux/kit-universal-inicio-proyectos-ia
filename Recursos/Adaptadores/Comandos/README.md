@@ -27,6 +27,8 @@ Cada comando dice al empezar qué nivel de modelo le conviene, solo si el de la 
 
 Ninguno se activa solo: se ejecutan únicamente cuando el usuario los escribe. Cada uno ocupa pocas líneas y lee del kit solo el documento que necesita, salvo `/kit-iniciar`, que aplica el iniciador 00 y con él la lectura del núcleo completo.
 
+Todos los comandos instalados incluyen el recordatorio de pruebas exclusivamente locales del componente 05, para las tres aplicaciones. Al adoptar se contrastan las instrucciones antiguas de CI y se propone desactivar los flujos de pruebas; escribir la regla o reinstalar comandos no desactiva por sí solo GitHub Actions. Cada proyecto concilia sus flujos en su propia sesión.
+
 ## Instalación
 
 En Windows, lo más corto es abrir `Instalador del kit.cmd`, en la carpeta del kit. Revisa el equipo, instala Git y Python si faltan y tú lo aceptas, detecta Claude Code, ChatGPT Codex y OpenCode, instala Claude Code o ChatGPT con Codex si faltan, y deja estos comandos en las que elijas. Su pestaña de Mantenimiento ve las versiones, reinstala, retira los obsoletos y desinstala. Lo abre la persona; una sesión de IA no debe ejecutarlo. Cómo se usa, en la [guía del instalador](<../../Herramientas/Instalador/Guía del instalador.md>).

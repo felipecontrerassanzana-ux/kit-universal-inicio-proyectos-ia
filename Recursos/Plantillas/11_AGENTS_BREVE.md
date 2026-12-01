@@ -49,6 +49,7 @@ Responsable humano: [RESPONSABLE HUMANO DEL PROYECTO].
 
 ## Trabajo y evidencia
 
+- Pruebas y análisis técnicos exclusivamente locales. No crear, activar, lanzar ni reintentar pruebas en GitHub Actions u otro ejecutor remoto, con `gh`, API o automatismos. Antes de subir, abrir/integrar solicitudes, publicar o etiquetar, comprobar que no se disparen: desactivar flujos/trabajos de pruebas dentro del permiso vigente y verificarlo; si falta acceso o permiso, informar y detener la operación que los dispara. `[skip ci]` no sustituye ese control. Usar evidencia local para integrar, sin exigir CI remoto ni reactivarlo por fallos, cuota o entrega. No sortear protecciones de rama; pedir decisión si requieren pruebas remotas. Solo una orden humana expresa posterior, registrada y de alcance concreto, puede levantar esta restricción.
 - Declarar al inicio las capacidades que el trabajo necesita, separando herramienta disponible, acceso comprobado y autorización. Comprobarlas una vez y reutilizar la comprobación; no ejecutar escrituras, comandos ni conexiones solo para probarlas.
 - Evaluar las fuentes por materia y vigencia: evidencia primaria, declaración humana, antecedente histórico, material exploratorio o registro de decisión.
 - Registrar las ideas rescatadas como CANDIDATO, con justificación y validación pendiente. Aceptar explorar no autoriza implementar.
