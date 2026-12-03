@@ -97,7 +97,7 @@ jobs:
           fetch-depth: 0
       - name: Guardar PSScriptAnalyzer en caché
         id: cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/Documents/PowerShell/Modules/PSScriptAnalyzer
           key: psscriptanalyzer-1.25.0-${{ runner.os }}
