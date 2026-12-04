@@ -85,7 +85,11 @@ NIVEL_NEUTRO = (
     "corresponde a ese nivel, dilo en una línea antes de empezar, pregunta si cambias de modelo o sigues, y espera la "
     "respuesta; si sigues con un modelo rápido o de contexto chico, aplica el modo reducido de ese archivo. Si en el "
     "contexto hay una línea «AVISO DEL KIT: el modelo en uso en esta sesión es …», ese es el modelo de la sesión; si no la "
-    "hay, pregunta a la persona cuál tiene elegido y no lo supongas. Si corresponde, no digas nada sobre el modelo.")
+    "hay y aún no está identificado por la persona en esta sesión, pregunta cuál tiene elegido y no lo supongas. "
+    "Conserva su decisión de seguir sin repetir la pregunta por cada comando. Identificar el modelo no determina "
+    "su nivel: no lo clasifiques por su nombre, precio, etiqueta free ni proveedor. Usa la guía por capacidad y "
+    "evidencia disponible; si el nivel no está comprobado, decláralo sin asignarle uno ni atribuirle los fallos. "
+    "Si corresponde, no digas nada sobre el modelo.")
 
 
 def skills_del_kit() -> list[Path]:

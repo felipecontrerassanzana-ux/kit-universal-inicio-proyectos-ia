@@ -4,7 +4,7 @@
 
 **Versión metodológica: 4.0.0 · 2026-11-30 · Repositorio privado, de uso no comercial.**
 
-Esta copia incluye un cambio MENOR sin publicar: la regla común de pruebas exclusivamente locales para todos los proyectos. La última versión publicada sigue siendo 4.0.0.
+Esta copia incluye cambios sin publicar: la regla común de pruebas exclusivamente locales para todos los proyectos (MENOR) y correcciones de reactivación, revisión y orientación de modelos en los comandos. La última versión publicada sigue siendo 4.0.0.
 
 [Manual de usuario](MANUAL_USUARIO.md) · [Arquitectura](Documentos/ARQUITECTURA_DEL_KIT.md) · [Cambios](CHANGELOG.md)
 
@@ -53,11 +53,11 @@ El [manual](MANUAL_USUARIO.md#antes-de-empezar) desarrolla el recorrido, el trab
 | `kit-iniciar` | Iniciar un proyecto nuevo |
 | `kit-adoptar` | Incorporar el kit o proponer la adopción de una versión nueva |
 | `kit-recibir` | Diagnosticar una recepción y evaluar su conducción |
-| `kit-revisar` | Revisar el proyecto entero cuando corresponde |
+| `kit-revisar` | Revisar lo vigente y proponer correcciones, distinguiendo la historia |
 | `kit-retomar` | Abrir la sesión desde los archivos vigentes |
 | `kit-cierre` | Dejar resultados y continuidad registrados |
 | `kit-pausar` | Registrar una pausa y sus condiciones |
-| `kit-reactivar` | Levantar una pausa con el alcance decidido |
+| `kit-reactivar` | Registrar la reactivación y conciliar el estado con el alcance decidido |
 | `kit-redactar` | Escribir o revisar un documento para personas |
 | `kit-informe` | Preparar un informe para un destinatario |
 | `kit-reorganizar` | Reordenar documentación con corrección de referencias |

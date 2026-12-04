@@ -2,6 +2,18 @@
 
 Continuación del registro; las entradas anteriores conservan sus tramos.
 
+## MK-336 — Casos reales de reactivación y revisión en OpenCode y correcciones de alcance · 2026-12-04 · RK-195
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| C-88/C-89: reactivación inicialmente incompleta, historia confundida con estado vigente, permisos ampliados y modelo clasificado por su nombre. | DK-015/058 y DK-106; 04/05/08: conciliar fuentes vigentes y permisos, conservar historia y comprobar según riesgo; niveles por capacidad. | Reactivar decía no recorrer otros documentos sin distinguir registros de transición; revisar no concretaba contraste temporal ni efecto sobre manifiestos; preámbulo confundía identidad y nivel. | Clarificar reactivar/08, revisar, preámbulo y guía de niveles; conciliar README, manual, arquitectura y guía de comandos; registrar dos casos reales y observaciones pendientes sin modificar Phoenix. | Inicio/08_PAUSA_Y_REVISION_CONTINUIDAD.md; Recursos/Adaptadores/Comandos/skills/{kit-reactivar,kit-revisar}/SKILL.md; instalar.py; NIVELES_DE_MODELO.md; README; manual; arquitectura; registros del mantenimiento. |
+
+PARCHE por aclarar instrucciones ambiguas sin agregar obligaciones del núcleo; la tanda acumulada conserva MENOR por MK-335. Fuente: lectura local de SQLite OpenCode en solo lectura y contraste de archivos autorizados; autor de la adaptación al kit: agente de mantenimiento Codex, sin traer código del proyecto. C-88 acredita una reactivación real con alcance explícito, no kit-pausar. C-89 recoge recepción/adopción/revisión y separa errores del agente, ambigüedad del comando y alcance del verificador. DK-106 limita el encargo a aprender para el kit.
+
+Comprobación: el selector conservador propuso dependencias transitivas de mudanza, sesión, banco e instalador Windows. Se acotó a seis pruebas existentes del generador por el cambio de texto común: rutas Claude/neutras, metadatos, neutralización, destinos separados y pruebas locales en los tres perfiles. Primer intento bloqueado por permisos de las carpetas temporales del aislamiento; la misma selección fuera del aislamiento pasó 6/6 en 4,4 s, sin marca global. No se cambiaron pruebas ni comportamiento PowerShell; no se ejecutan suites de esas capas ni del proyecto usuario. La base antigua que mostró el segundo selector no amplió la selección explícita. Evidencia anterior de motor/migración conservada.
+
+Ampliación 2026-12-04: comprobador documental sin problemas; Ruff del generador correcto; reinstalados 12 comandos por perfil (Claude Code, Codex y OpenCode) y contrastados los 36 con su generación, sin diferencias. Lectura del comando instalado de OpenCode confirma conciliación y límites preservados. Flujo remoto Comprobar el kit comprobado disabled_manually y archivo sin disparadores automáticos antes de subir; no se ejecutan pruebas remotas. No se modificaron ganchos ni permisos personales. Estas comprobaciones no acreditan conducta futura del agente. No se publica ni etiqueta. RK-195 conserva la observación real de instrucciones corregidas; RK-196 evalúa detector de versión y falsos positivos antes de cambiar código. RK-07 mantiene pausa real pendiente; RK-194 conserva apertura/cierre de OpenCode. No acreditar comprensión, aceptación humana ni conducta futura por generación o instalación correcta.
+
 ## MK-335 — Extiende las pruebas exclusivamente locales a todos los proyectos · 2026-12-01
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
