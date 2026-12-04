@@ -1,10 +1,11 @@
 # Memoria persistente del mantenimiento del kit
 
-## Estado vigente — 2026-12-01, 4.0.0; MK-335, MENOR sin publicar; siguiente: decidir su publicación; aprobación de ganchos pendiente
+## Estado vigente — 2026-12-04, cierre de MK-333 a MK-335; 4.0.0; MK-335, MENOR sin publicar; siguiente: decidir su publicación; aprobación de ganchos pendiente
 
 Estado vigente de hasta 10 KB (DK-052); antecedentes en la [historia](MEMORIA_HISTORIA_KIT.md), sin reescribirlos.
 
 - **OpenCode, C-82 / MK-324/326:** SQLite local en solo lectura confirma OpenCode 2.4.3 y opencode/hy4-flash-free high. Fragmentos de cuatro conversaciones, incluidas retoma y cierre con skill 3.27.1, atribuyen las confirmaciones rutinarias al modo reducido. MK-324 corrige esa instrucción en 3.27.2; RK-194 conserva observar resultado corregido al próximo uso de Felipe. No se leyeron chats enteros ni se clasifica el modelo por nombre.
+- **Cierre 2026-12-04:** verificación posterior a la migración, aceptaciones y regla de pruebas locales terminadas; evidencia en MK-333/334/335 y C-86/87. Sin publicación ni etiqueta nuevas. Se conservan pendientes y límites; no repetir pruebas válidas por cerrar.
 - Sin publicar: MK-332, diagnóstico de ganchos; MK-333, verificación y conciliaciones; MK-334, aceptaciones y pendientes; **MK-335 / DK-105, regla común de pruebas exclusivamente locales para todos los proyectos (MENOR)**. Número vigente 4.0.0; no publicación ni etiqueta nuevas.
 - **MK-335 / C-87:** prohibición nuclear de pruebas remotas y control de disparadores, plantilla/adopción conciliadas y 36 comandos reinstalados/verificados. Pruebas del instalador y Ruff correctos; flujo de pruebas del kit desactivado. Cada proyecto adopta y desactiva sus flujos en su propia sesión; no afirmar bloqueo técnico por cambiar instrucciones.
 - **4.0.0 / MK-331 / DK-103:** entrega MAYOR de MK-326 a MK-330, publicación y etiqueta remota comprobadas por separado en Git; comandos y documentación en 4.0.0. Entrega publicada sin unidades acumuladas; el diagnóstico posterior figura arriba. Cabeceras/adopción y 36 comandos conciliados. Evidencia local anterior conservada, sin repetir suites por publicar ni ejecutar Actions. Referencias históricas conservadas.
