@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import io
+import json
 import sys
 import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from datetime import datetime
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -16,6 +18,43 @@ import sesion  # noqa: E402
 
 AHORA = datetime(2026, 11, 3, 18, 7, 59)
 TABLA = "| Fecha | Cierre | Qué se hizo |\n|---|---|---|\n| 2026-11-02 | 10:00 | Antes. |\n"
+
+
+class PruebasModelo(unittest.TestCase):
+    def test_proyecto_inexistente_no_reutiliza_el_modelo_del_hilo(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            lineas = sesion.modelo_de_la_sesion(Path(tmp) / "eliminado", "codex")
+            self.assertEqual(lineas, ["MODELO: SIN_DATOS", "nota: la carpeta del proyecto no existe"])
+
+    def test_cli_lee_turno_actual_y_rechaza_hilo_ajeno(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = Path(tmp)
+            registro = raiz / "actual.jsonl"
+            eventos = [
+                {"type": "session_meta", "payload": {"id": "actual", "cwd": str(raiz), "source": "vscode"}},
+                {"type": "event_msg", "payload": {"type": "task_started", "turn_id": "turno"}},
+                {"type": "turn_context", "payload": {"turn_id": "turno", "cwd": str(raiz),
+                                                       "model": "gpt-6.1-sol", "effort": "medium"}},
+            ]
+            registro.write_text("\n".join(json.dumps(e) for e in eventos) + "\n", encoding="utf-8")
+            for identidad, esperado in (("actual", "MODELO: DATOS"), ("ajeno", "MODELO: SIN_DATOS")):
+                with self.subTest(identidad=identidad), mock.patch.dict(
+                        sesion.os.environ, {"CODEX_THREAD_ID": identidad, "CODEX_SESSION_ID": ""}):
+                    salida = io.StringIO()
+                    with redirect_stdout(salida):
+                        self.assertEqual(sesion.main(["modelo", "--aplicacion", "codex", "--proyecto", str(raiz),
+                                                      "--sesion", str(registro)]), 0)
+                    lineas = salida.getvalue().splitlines()
+                    self.assertEqual(lineas[0], esperado)
+                    if identidad == "actual":
+                        datos = json.loads(lineas[1])
+                        self.assertEqual((datos["modelo"], datos["esfuerzo"], datos["nivel"]),
+                                         ("gpt-6.1-sol", "medium", "intermedio"))
+
+    def test_sin_identidad_no_consulta_modelo_predeterminado(self):
+        with mock.patch.dict(sesion.os.environ, {"CODEX_THREAD_ID": "", "CODEX_SESSION_ID": ""}):
+            self.assertEqual(sesion.modelo_de_la_sesion(Path.cwd(), "codex")[0], "MODELO: SIN_DATOS")
+        self.assertEqual(sesion.modelo_de_la_sesion(Path.cwd(), "opencode")[0], "MODELO: SIN_DATOS")
 
 
 class PruebasBitacora(unittest.TestCase):

@@ -13,6 +13,9 @@ Separado de la memoria el 2026-10-17, al adoptar la versión 3.0.0 en el propio 
 
 Los tramos se separaron del archivo único el 2026-11-03, sin cambiar el texto de ninguna entrada; solo se ajustaron las rutas relativas de sus enlaces, que ganaron un `../`.
 
+## [2026-12-05 en adelante](Historia_memoria/2026-12-05_y_siguientes.md)
+
+- 2026-12-05 · Antes del respaldo automático del modelo de Codex
 ## [2026-11-30 en adelante](Historia_memoria/2026-11-30_y_siguientes.md)
 
 - 2026-11-30 · Estructura y edición 2D aplicadas, publicación MAYOR pendiente

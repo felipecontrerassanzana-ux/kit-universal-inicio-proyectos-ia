@@ -8,6 +8,7 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 
 | Caso | Fecha | Proyecto | Comando | Resultado |
 |---|---|---|---|---|
+| C-90 | 2026-12-05 | Kit Universal, Codex VS Code | kit-retomar e identificación del modelo | Gancho sigue modified tras la mudanza; la pregunta precedía a cualquier lectura automática. MK-338 lee el modelo del turno identificado antes de preguntar; prueba real DATOS, 17 casos correctos y confianza intacta. Retoma nueva pendiente de observación. |
 | C-89 | 2026-12-04 | Phoenix Document Manager, OpenCode 2.4.4 | kit-recibir, kit-adoptar y kit-revisar | Lectura retrospectiva de la conversación y auxiliares: clasificación de modelo sin evidencia, historia confundida con vigencia y ampliaciones de permiso; correcciones posteriores y límites conservados. MK-336 refuerza instrucciones; observación futura RK-195 y detector de versión RK-196. |
 | C-88 | 2026-12-04 | Phoenix Document Manager, OpenCode 2.4.4 | kit-reactivar | Reactivación humana explícita; conciliación inicial incompleta y validador leyendo estado antiguo. Reparado después en aquel uso. MK-336 aclara comando/08; no acredita kit-pausar ni conducta corregida futura. |
 | C-87 | 2026-12-01 | Phoenix Subtitle, informado por Felipe; mantenimiento del kit | Pruebas en GitHub pese a la restricción humana | Felipe informa recurrencia y pide regla para todos los proyectos. El núcleo no contenía la prohibición del mantenimiento: DK-105 / MK-335 la extiende al núcleo, plantilla y 36 comandos, con control de disparadores. No se inspecciona ni modifica el proyecto usuario ni se acredita su desactivación remota. |
@@ -113,6 +114,7 @@ Actualización 2026-12-01, DK-104 / MK-334: Felipe confirma que los contrastes a
 
 ## [C-73 y siguientes](Casos_de_traspaso/C-73_y_siguientes.md)
 
+- C-90 · Retoma de Codex bloqueada por la pregunta del modelo tras migrar rutas
 - C-89 · Recepción, adopción y revisión reales en OpenCode con límites confundidos
 - C-88 · Reactivación real en OpenCode y conciliación incompleta del estado
 - C-87 · Pruebas remotas informadas pese a una restricción humana

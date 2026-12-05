@@ -1,6 +1,6 @@
 # Herramientas de sesión
 
-Recurso opcional. Hace en código lo mecánico del cierre de una sesión y del mantenimiento de los registros, para que la IA no gaste tokens en ello y no se equivoque. Tiene `sesion.py` (con las órdenes `bitacora`, `ubicacion`, `retomar`, `preparar-cierre`, `cierre`, `estado`, `bloqueo` y `cobertura`), `entorno.py`, `leer_seccion.py`, `dividir_registro.py` y `ejecutar_resumido.py`; el [roadmap](../../../Mantenimiento/ROADMAP_KIT.md) (RK-68) anota las que siguen. El comando `/kit-cierre` la usa en su paso de bitácora.
+Recurso opcional. Hace en código lo mecánico del cierre de una sesión y del mantenimiento de los registros, para que la IA no gaste tokens en ello y no se equivoque. Tiene `sesion.py` (con las órdenes `bitacora`, `ubicacion`, `retomar`, `modelo`, `consumo`, `preparar-cierre`, `cierre`, `estado`, `bloqueo` y `cobertura`), `entorno.py`, `leer_seccion.py`, `dividir_registro.py` y `ejecutar_resumido.py`; el [roadmap](../../../Mantenimiento/ROADMAP_KIT.md) (RK-68) anota las que siguen. El comando `/kit-cierre` la usa en su paso de bitácora.
 
 Requiere Python 3.9 o posterior, sin dependencias externas. Funciona en Windows, macOS y Linux.
 
@@ -51,6 +51,12 @@ Un registro ilegible no se sobrescribe. Con `--registro ARCHIVO` se usa otro arc
 Ninguna de las tres comprende el contenido: la IA lee el resultado y decide.
 
 Las tres buscan la memoria persistente primero en la que nombra la línea de estado de `AGENTS.md` («Detalle en `ruta`»), después en `MEMORIA_PERSISTENTE.md` y, si no hay, en otro `MEMORIA_PERSISTENTE…md` que no sea una plantilla. Antes solo buscaban el nombre exacto, y en un proyecto con otro nombre decían que no había memoria.
+
+## Modelo del turno actual en Codex
+
+`python sesion.py modelo --aplicacion codex` solo lee el registro del hilo identificado por el entorno, validando su proyecto y el contexto de un turno abierto. Devuelve `MODELO: DATOS` con modelo, esfuerzo, turno, fuente y traducción provisional del nivel, o `MODELO: SIN_DATOS` con motivo. La retoma también lo incluye. Los comandos de Codex lo consultan antes de preguntar por el modelo cuando falta el aviso del gancho.
+
+No toma el modelo predeterminado de config.toml, otros hilos, registros elegidos por fecha ni turnos terminados. Rechaza identidad/proyecto incompatibles, forks/subagentes, contexto ausente y una línea final incompleta durante esta consulta; no confunde un turno anterior con el actual. La cobertura conserva su tolerancia previa a la última línea incompleta. Este formato es interno y puede cambiar: sin datos compatibles se conserva la alternativa humana. No escribe ni activa ganchos, cambia configuraciones o hace solicitudes al modelo. Detalle en el [adaptador Codex](../../Adaptadores/Codex/README.md#aviso-del-modelo-en-uso).
 
 ## Consumo preventivo al abrir y cerrar
 

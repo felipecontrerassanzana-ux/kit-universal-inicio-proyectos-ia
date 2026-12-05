@@ -129,7 +129,20 @@ def neutralizar(texto: str, aplicacion: str = "opencode") -> str:
                 linea = nueva
         lineas.append(linea)
     cuerpo = "\n".join(lineas)
-    cuerpo = NIVEL.sub(lambda m: NIVEL_NEUTRO.replace("NIVEL", m.group(1), 1), cuerpo)
+    nivel_neutro = NIVEL_NEUTRO
+    if aplicacion == "codex":
+        fin_identidad = nivel_neutro.index("Conserva su decisión de seguir")
+        nivel_neutro = ("Nivel de modelo: NIVEL. Antes de comparar niveles o preguntar, identifica el modelo de esta "
+                        + "ejecución. Si hay AVISO DEL KIT del modelo, úsalo. Si falta, ejecuta "
+                        + '`python "' + MARCADOR_RUTA + '/Recursos/Herramientas/Sesion/sesion.py" modelo --aplicacion codex`. '
+                        + "Con MODELO: DATOS usa el modelo, esfuerzo y nivel del turno identificado; no vuelvas a pedir "
+                        + "declararlos. No uses config.toml, otro hilo ni un turno terminado. Solo si devuelve SIN_DATOS "
+                        + "y la persona aún no identificó el modelo en esta sesión, pregunta cuál tiene elegido. "
+                        + "Los niveles por capacidad y el modo reducido están en `" + MARCADOR_RUTA
+                        + "/Recursos/Adaptadores/NIVELES_DE_MODELO.md`. Si el nivel comprobado difiere del requerido, "
+                        + "pregunta si cambia o sigue; espera su decisión y aplica modo reducido si corresponde. "
+                        + nivel_neutro[fin_identidad:])
+    cuerpo = NIVEL.sub(lambda m: nivel_neutro.replace("NIVEL", m.group(1), 1), cuerpo)
     for i, frase in enumerate(FRASES_CON_CLAUDE_CODE):
         cuerpo = cuerpo.replace(frase, f"\x00{i}\x00")
     for antes, despues in REEMPLAZOS_NEUTROS:

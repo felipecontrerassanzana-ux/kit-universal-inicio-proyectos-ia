@@ -25,7 +25,7 @@ def localizar(sesion: str, registros: Path) -> Path:
     return candidatos[0]
 
 
-def validar(registro: Path, sesion: str, proyecto: Path) -> list[dict]:
+def validar(registro: Path, sesion: str, proyecto: Path, exigir_final_completo: bool = False) -> list[dict]:
     if not isinstance(sesion, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,127}", sesion):
         raise ValueError("Identificador de sesión ausente o inválido")
     crudo = registro.read_text(encoding="utf-8-sig")
@@ -37,7 +37,7 @@ def validar(registro: Path, sesion: str, proyecto: Path) -> list[dict]:
         try:
             evento = json.loads(linea)
         except ValueError:
-            if numero == len(lineas) - 1 and not crudo.endswith("\n"):
+            if numero == len(lineas) - 1 and not crudo.endswith("\n") and not exigir_final_completo:
                 break
             raise ValueError("JSON dañado dentro del registro") from None
         if not isinstance(evento, dict) or not isinstance(evento.get("payload"), dict):
@@ -61,3 +61,33 @@ def validar(registro: Path, sesion: str, proyecto: Path) -> list[dict]:
     if not identificado:
         raise ValueError("Sin identidad compatible")
     return eventos
+
+
+def modelo_actual(registro: Path, sesion: str, proyecto: Path) -> dict:
+    """Modelo del turno abierto del hilo validado; nunca el de un turno ya terminado."""
+    activo, contexto = None, None
+    for evento in validar(registro, sesion, proyecto, exigir_final_completo=True):
+        payload = evento["payload"]
+        if evento.get("type") == "event_msg":
+            tipo = payload.get("type")
+            if tipo == "task_started":
+                activo, contexto = payload.get("turn_id"), None
+                if not isinstance(activo, str) or not activo.strip():
+                    raise ValueError("Turno activo sin identificador compatible")
+            elif tipo in ("task_complete", "task_aborted", "turn_aborted") and activo is not None:
+                if payload.get("turn_id") != activo:
+                    raise ValueError("Fin de turno sin identidad coincidente")
+                activo, contexto = None, None
+        elif evento.get("type") == "turn_context" and activo is not None:
+            cwd = payload.get("cwd")
+            if payload.get("turn_id") != activo or not isinstance(cwd, str) or not cwd.strip() or normal(cwd) != normal(proyecto):
+                raise ValueError("Contexto de turno o proyecto no coincide")
+            modelo, esfuerzo = payload.get("model"), payload.get("effort")
+            if not isinstance(modelo, str) or not re.fullmatch(r"[A-Za-z0-9._:/+-]{1,80}", modelo):
+                raise ValueError("Modelo del turno ausente o incompatible")
+            if esfuerzo is not None and (not isinstance(esfuerzo, str) or not re.fullmatch(r"[a-z_-]{1,30}", esfuerzo)):
+                raise ValueError("Esfuerzo del turno incompatible")
+            contexto = {"modelo": modelo, "esfuerzo": esfuerzo, "turno": activo}
+    if activo is None or contexto is None:
+        raise ValueError("No hay contexto compatible del turno abierto; no se reutiliza el anterior")
+    return contexto

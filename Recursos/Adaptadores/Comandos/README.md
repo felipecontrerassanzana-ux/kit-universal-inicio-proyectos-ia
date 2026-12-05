@@ -25,6 +25,8 @@ Los skills declaran el contexto de ejecución y remiten a la acción de conversa
 
 Cada comando dice al empezar qué nivel de modelo le conviene, solo si el de la sesión es de otro nivel, y pregunta si se cambia; al terminar sugiere el del paso siguiente. Los niveles, los modelos que les corresponden y cómo cambiar de uno a otro están en [MODELOS.md de Claude Code](../Claude/MODELOS.md) y en [MODELOS.md de Codex](../Codex/MODELOS.md), los únicos archivos del kit con nombres de modelos.
 
+En Codex, si falta el aviso del gancho, la identificación se intenta automáticamente con `sesion.py modelo --aplicacion codex`, desde el turno abierto del hilo y proyecto validados. Con datos compatibles no se pide declarar el modelo. Esto no cambia su selección ni aprueba el gancho; una incompatibilidad conserva la consulta humana como alternativa.
+
 Ninguno se activa solo: se ejecutan únicamente cuando el usuario los escribe. Cada uno ocupa pocas líneas y lee del kit solo el documento que necesita, salvo `/kit-iniciar`, que aplica el iniciador 00 y con él la lectura del núcleo completo.
 
 Todos los comandos instalados incluyen el recordatorio de pruebas exclusivamente locales del componente 05, para las tres aplicaciones. Al adoptar se contrastan las instrucciones antiguas de CI y se propone desactivar los flujos de pruebas; escribir la regla o reinstalar comandos no desactiva por sí solo GitHub Actions. Cada proyecto concilia sus flujos en su propia sesión.

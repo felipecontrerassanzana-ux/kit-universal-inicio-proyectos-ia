@@ -5,6 +5,7 @@ Uso:
     python sesion.py bitacora "Lo que se hizo en la sesión." [--proyecto RUTA] [--simular]
     python sesion.py ubicacion [--proyecto RUTA] [--registrar]
     python sesion.py retomar   [--proyecto RUTA]
+    python sesion.py modelo --aplicacion codex [--proyecto RUTA]
     python sesion.py carpeta   [--proyecto RUTA]
     python sesion.py preparar-cierre [--proyecto RUTA] [--sin-cambios]
     python sesion.py cierre    [--proyecto RUTA] [--iniciar] [--sin-cambios] [--consumo]
@@ -219,6 +220,25 @@ def registro_codex(raiz: Path, registro: Path | None) -> Path:
     destino = registro or sesion_codex.localizar(identidad, Path.home() / ".codex/sessions")
     sesion_codex.validar(destino, identidad, raiz)
     return destino.resolve()
+
+
+def modelo_de_la_sesion(raiz: Path, aplicacion: str, registro: Path | None = None) -> list[str]:
+    """Consulta local de identidad/modelo antes del aviso de nivel, sin activar ganchos."""
+    if aplicacion != "codex":
+        return ["MODELO: SIN_DATOS", "nota: esta lectura automática solo admite Codex"]
+    if not raiz.is_dir():
+        return ["MODELO: SIN_DATOS", "nota: la carpeta del proyecto no existe"]
+    import aviso_modelo
+    import sesion_codex
+    try:
+        identidad = os.environ.get("CODEX_THREAD_ID") or os.environ.get("CODEX_SESSION_ID")
+        ruta = registro or sesion_codex.localizar(identidad, Path.home() / ".codex/sessions")
+        datos = sesion_codex.modelo_actual(ruta, identidad, raiz)
+    except (OSError, ValueError) as error:
+        return ["MODELO: SIN_DATOS", f"nota: {error}; no se usa config.toml ni otro hilo"]
+    datos.update({"sesion": identidad, "fuente": str(ruta), "nivel": aviso_modelo.nivel_de(datos["modelo"]),
+                  "traduccion": "provisional, Adaptadores/Codex/MODELOS.md"})
+    return ["MODELO: DATOS", json.dumps(datos, ensure_ascii=False)]
 
 
 def consumo_de_la_sesion(raiz: Path, aplicacion: str = "desconocida", registro: Path | None = None) -> list[str]:
@@ -456,10 +476,17 @@ def main(argumentos: list[str] | None = None) -> int:
     medidor.add_argument("--proyecto", type=Path, default=Path.cwd())
     medidor.add_argument("--aplicacion", choices=("codex", "claude-code", "opencode", "desconocida"))
     medidor.add_argument("--sesion", type=Path)
+    modelo = sub.add_parser("modelo", help="lee el modelo del turno activo identificado, sin activar ganchos")
+    modelo.add_argument("--proyecto", type=Path, default=Path.cwd())
+    modelo.add_argument("--aplicacion", choices=("codex", "claude-code", "opencode", "desconocida"))
+    modelo.add_argument("--sesion", type=Path)
     sub.choices["retomar"].add_argument("--sin-red", action="store_true",
                                        help="omitir la consulta remota de actualizaciones del kit")
     args = analizador.parse_args(argumentos)
     raiz = args.proyecto.resolve()
+    if args.orden == "modelo":
+        print("\n".join(modelo_de_la_sesion(raiz, aplicacion_actual(args.aplicacion), args.sesion)))
+        return 0
     if args.orden == "consumo":
         print("\n".join(consumo_de_la_sesion(raiz, aplicacion_actual(args.aplicacion), args.sesion)))
         return 0
@@ -518,6 +545,8 @@ def main(argumentos: list[str] | None = None) -> int:
                 lineas = estado_proyecto.informe_ubicacion(raiz, args.registro, args.registrar, hoy)
             elif args.orden == "retomar":
                 lineas = estado_proyecto.informe_retomar(raiz, args.registro, hoy, args.marcas, args.carpeta_proyectos)
+                if aplicacion_actual(args.aplicacion) == "codex":
+                    lineas += ["", "## Modelo de esta ejecución", "", *modelo_de_la_sesion(raiz, "codex", args.sesion)]
                 lineas += ["", "## Versión del kit y sus actualizaciones", "", *estado_kit.informe(sin_red=args.sin_red)]
                 lineas_entorno = entorno.informe()
                 lineas += ["", "## Entorno disponible", "", *lineas_entorno]

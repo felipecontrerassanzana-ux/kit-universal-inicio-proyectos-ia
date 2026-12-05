@@ -4,7 +4,7 @@
 
 **Versión metodológica: 4.0.0 · 2026-11-30 · Repositorio privado, de uso no comercial.**
 
-Esta copia incluye cambios sin publicar: la regla común de pruebas exclusivamente locales para todos los proyectos (MENOR) y correcciones de reactivación, revisión y orientación de modelos en los comandos. La última versión publicada sigue siendo 4.0.0.
+Esta copia incluye cambios sin publicar: la regla común de pruebas exclusivamente locales para todos los proyectos (MENOR), correcciones de reactivación y revisión, e identificación automática del modelo en Codex cuando falta el aviso del gancho. La última versión publicada sigue siendo 4.0.0.
 
 [Manual de usuario](MANUAL_USUARIO.md) · [Arquitectura](Documentos/ARQUITECTURA_DEL_KIT.md) · [Cambios](CHANGELOG.md)
 
