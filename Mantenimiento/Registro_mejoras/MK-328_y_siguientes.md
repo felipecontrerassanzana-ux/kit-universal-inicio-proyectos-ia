@@ -2,6 +2,14 @@
 
 Continuación del registro; las entradas anteriores conservan sus tramos.
 
+## MK-340 — Propuesta RK-199: atribución de quién hizo cada cambio y de dónde viene cada aporte · 2026-12-05 · RK-199
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Felipe pregunta si, al cambiar de IA, queda registrado quién hizo los cambios, y plantea que un mes de trabajo con otra aplicación o un aporte externo evaluado (por ejemplo una auditoría de otra IA) deberían quedar declarados, con el aporte externo visible en el CHANGELOG. | AGENTS.md pide registrar la procedencia (qué se tomó, de dónde y quién es su autor) solo para lo que se extrae de otro proyecto (DK-030); no cubre un aporte de otra IA ni obliga a mostrarlo en el CHANGELOG. La línea de co-autor de los commits la agrega solo Claude Code. | En los últimos 300 commits el autor es siempre el usuario de Git; 125 llevan co-autor de Claude (112 Sonnet 5.5, 10 Opus 5.5, 3 Fable 5.2) y ninguno nombra a Codex ni a OpenCode. La bitácora, el registro de mejoras y el CHANGELOG no tienen un campo de quién ejecutó el cambio ni de su origen. | Solo anota la propuesta RK-199 en el roadmap, con su evidencia y el diseño conversado: origen visible en el CHANGELOG cuando el aporte es externo, campos fijos «Hecho por» y «Origen» en el registro de mejoras escritos por unidad.py, y línea de co-autor por cliente en los commits de las tres aplicaciones. No cambia reglas, herramientas ni comandos. | Mantenimiento/ROADMAP_KIT.md y los registros de la unidad. |
+
+Unidad solo documental, sin cambio de versión ni pruebas de código. El conteo de commits sale de `git log` sobre los últimos 300 al 2026-12-05. Aplicarla cambiaría una obligación del núcleo (MENOR) y toca AGENTS.md, unidad.py y los comandos de las tres aplicaciones. Queda por decidir con Felipe si nombrar herramientas de IA o sus empresas en el CHANGELOG público es aceptable; lo anterior a la regla se marcaría como sin atribución registrada y no se reconstruiría por inferencia.
+
 ## MK-339 — Casos C-91 y C-92 de OpenCode registrados: RK-194 y RK-07 cerrados, RK-198 propuesto · 2026-12-05 · RK-198
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
