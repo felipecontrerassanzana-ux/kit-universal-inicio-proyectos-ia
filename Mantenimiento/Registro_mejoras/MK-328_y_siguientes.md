@@ -16,6 +16,8 @@ El kit ya tiene inventario_traspaso.py comparar para presencia/bytes y exige con
 
 Verificación de esta ampliación: contenido y enlaces mediante comprobar_kit.py --sin-analisis y diff; no hay cambio ejecutable ni se repiten pruebas de MK-336. La candidata completa sigue sin integrar por rechazo de revisión automática, pendiente de autorización expresa de Felipe; publicación y etiqueta separadas.
 
+Ampliación 2026-12-05, DK-107: Felipe responde «hazlo» a integrar la solicitud preparada y retirar su rama. Resuelve el permiso concreto exigido por la revisión automática, sin eludir el rechazo anterior. Se conserva la evidencia local de MK-336; esta ampliación solo concilia autorización y continuidad y se comprueba documentalmente, sin repetir suites. La reinstalación desde main forma parte de la integración autorizada; publicación, etiqueta e implementación de RK-197 quedan aparte.
+
 ## MK-336 — Casos reales de reactivación y revisión en OpenCode y correcciones de alcance · 2026-12-04 · RK-195
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
