@@ -2,6 +2,14 @@
 
 Continuación del registro; las entradas anteriores conservan sus tramos.
 
+## MK-341 — Verificador de paquetes de traspaso por dimensiones (RK-197) · 2026-12-05 · RK-197
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Un resultado MIGRACION_OK del verificador de un proyecto solo compara huellas vivas con las del manifiesto y la existencia del paquete: no contrasta el texto incrustado ni el inventario técnico, y se refrescó un manifiesto hasta dar OK sin decisión humana (C-89, C-92). | Integridad del corte, fidelidad del paquete, vigencia frente al proyecto vivo y cobertura son controles distintos; no se declara OK lo no comprobado (módulo de migración, recurso de inventario). | El kit solo tenía una frase en el módulo de migración; no había herramienta que informara las dimensiones por separado ni casos de aceptación. | Nueva herramienta `Recursos/Herramientas/Inventario/verificar_paquete.py` (solo lectura, reutiliza el recorrido de `inventario_traspaso.py`) con cuatro dimensiones, estados SIN_DIFERENCIAS/DIFERENCIAS/NO_COMPROBADO/NO_EJECUTADO, resultado global sin «OK» y códigos 0/1/2/3; `--huella-manifiesto` ancla el corte a una huella registrada fuera de él. Sección en el README del inventario y puntero en el módulo de migración. 13 pruebas sintéticas con los casos del roadmap: paquete intacto pero antiguo, contenido alterado, archivo técnico ausente, huellas recalculadas con paquete sin renovar y control sin ejecutar. | Recursos/Herramientas/Inventario/verificar_paquete.py; Recursos/Herramientas/Inventario/pruebas/test_verificar_paquete.py; Recursos/Herramientas/Inventario/README.md; Modulos/Migracion/README.md; Mantenimiento/ROADMAP_KIT.md |
+
+Formato tomado de leer el paquete de un proyecto real, sin modificarlo ni ejecutar su verificador. Ejecutada en solo lectura sobre ese paquete: 8 fuentes con la huella del paquete distinta de la del manifiesto, 6 de 45 textos incrustados sin la huella que declaran (hay adaptaciones de enlaces y saltos de línea; la herramienta no las distingue de alteraciones), vigencia sin diferencias, 27 archivos vivos sin lugar en el manifiesto y corte sin sello. Prueba: 24 pruebas del inventario correctas (1 omitida, enlaces simbólicos) y Ruff sin hallazgos. No se probó en PowerShell ni en otros formatos de paquete. RK-197 sigue abierta con lo que falta. PARCHE: herramienta y puntero documental, sin obligación nueva.
+
 ## MK-340 — Propuesta RK-199: atribución de quién hizo cada cambio y de dónde viene cada aporte · 2026-12-05 · RK-199
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
