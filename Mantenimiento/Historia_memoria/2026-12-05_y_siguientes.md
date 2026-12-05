@@ -2,6 +2,12 @@
 
 Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). Se conserva el texto de los estados anteriores; los enlaces trasladados se ajustan a su ubicación.
 
+## 2026-12-05 · 2026-12-05 — MK-341: verificador de paquetes por dimensiones
+
+Se construyó `verificar_paquete.py` a partir del formato observado en un paquete real (manifiesto, tramos con fuentes incrustadas e inventario técnico), sin modificar el proyecto. Sobre ese paquete halló 8 huellas de paquete distintas de las del manifiesto y 6 textos incrustados con otra huella; RK-197 queda abierta con el sello del corte, la decisión del proyecto sobre su verificador y la regla de adaptaciones legítimas.
+
+Estado que dejó de ser vigente: MK-340 como último estado; RK-197 pasa de propuesta a en parte.
+
 ## 2026-12-05 · MK-338/339/340: Codex, casos de OpenCode y propuesta de atribución
 
 Estado vigente de hasta 10 KB (DK-052); antecedentes en la [historia](../MEMORIA_HISTORIA_KIT.md), sin reescribirlos.

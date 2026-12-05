@@ -10,6 +10,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Agregado
 
+- Verificador de paquetes de traspaso por dimensiones, `verificar_paquete.py`: corte, paquete, vigencia y cobertura por separado y sin «OK» global (MK-341, RK-197) ([MK-341](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Regla común de pruebas exclusivamente locales para todos los proyectos, con control de disparadores y recordatorio en los tres perfiles de comandos (cambio MENOR sin publicar) ([MK-335](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ### Cambiado

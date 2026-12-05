@@ -29,6 +29,26 @@ Opciones de `inventariar`: `--segun-git` limita el inventario, en una carpeta qu
 
 Los errores de uso terminan con código 2 y no escriben nada.
 
+## Verificar un paquete de traspaso por dimensiones
+
+`verificar_paquete.py` contrasta una carpeta de paquete (un manifiesto JSON con `package_files`, `sources` con ruta, bytes y SHA-256, `technical_inventory` y `excluded`; documentos de paquete y tramos con cada fuente incrustada bajo `## Fuente: `ruta``) en cuatro dimensiones que no se sustituyen entre sí. Existe porque un verificador que solo compara las huellas del manifiesto con los archivos vivos da «OK» aunque el paquete esté viejo, alterado o incompleto (C-89, C-92, RK-197).
+
+```text
+python -I verificar_paquete.py RUTA/MIGRACION_IA
+python -I verificar_paquete.py RUTA/MIGRACION_IA --raiz RUTA_DEL_PROYECTO --huella-manifiesto SHA256 --solo vigencia
+```
+
+| Dimensión | Qué comprueba | Qué no |
+|---|---|---|
+| CORTE | Manifiesto legible y completo, archivos de paquete presentes, entradas de fuente bien formadas. Con `--huella-manifiesto` (la huella registrada fuera del manifiesto), que el corte no se reescribió | Sin esa huella dice `NO_COMPROBADO` y da la huella actual: el manifiesto no trae sello propio |
+| PAQUETE | Cada fuente del manifiesto incrustada una vez, sin sobrantes; la huella y el tamaño escritos en el paquete coinciden con el manifiesto; el texto incrustado tiene la huella que declara | No distingue una adaptación legítima (enlaces, saltos de línea) de una alteración: informa cuántos textos difieren y cuáles |
+| VIGENCIA | Las fuentes vivas siguen teniendo la huella del corte | No dice si el cambio fue autorizado |
+| COBERTURA | Cada archivo del inventario técnico existe y ningún archivo vivo queda fuera de fuentes, inventario y exclusiones declaradas | El manifiesto solo guarda la ruta de los técnicos: comprueba existencia, no contenido |
+
+Cada dimensión sale `SIN_DIFERENCIAS`, `DIFERENCIAS`, `NO_COMPROBADO` o `NO_EJECUTADO` (con `--solo`). No hay un «OK» global: `RESULTADO` es `TODAS_LAS_DIMENSIONES_SIN_DIFERENCIAS` (código 0) solo si las cuatro se ejecutaron y no difieren; `CON_DIFERENCIAS` (código 1) si alguna difiere; `INCOMPLETO` (código 3) si no hay diferencias pero algo quedó sin comprobar. Los errores de uso dan código 2. Solo lee, no ejecuta nada del proyecto y no escribe. Un resultado sin diferencias no acredita lectura, comprensión, vigencia de autorizaciones ni aceptación. El formato es el del paquete observado en proyectos reales (MK-341); otro formato da `NO_COMPROBADO`, no un resultado inventado.
+
+Trece casos sobre un paquete sintético en carpeta temporal: paquete íntegro y vivo con corte sin sello, corte con huella registrada, corte reescrito, paquete intacto pero antiguo, contenido del paquete alterado, archivo técnico ausente, huellas del manifiesto recalculadas con paquete sin renovar, control sin ejecutar, formato desconocido, archivo vivo sin lugar, manifiesto ausente, errores de uso y que no modifica nada.
+
 ## Dónde guardar el inventario
 
 En la ubicación de control del traspaso que ya use el proyecto o su coordinación, no dentro del origen ni en este kit. El inventario contiene la ruta absoluta del origen y los nombres de sus archivos: es un dato del caso, no un recurso neutral.

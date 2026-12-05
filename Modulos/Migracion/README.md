@@ -113,7 +113,7 @@ Cobertura de archivos/enlaces/huellas, adaptación documental, recepción real y
 
 Antes de ejecutar un script recibido, leer entrada, instrucciones aplicables, riesgos y código; verificar qué lee/escribe, rutas, dependencias y acceso de red. La autorización de recepción documental no implica ejecutar scripts. Si falta acceso/capacidad o permiso, usar revisión estática o comprobación manual y declarar diferencia. No instalar dependencias por rutina ni afirmar que se ejecutó el verificador si se reprodujeron solo algunos controles.
 
-Los resultados deben decir qué se comprobó: por ejemplo, fuentes presentes y huellas coincidentes. «MIGRACION_OK» o equivalente no acredita comprensión, compatibilidad, vigencia de autorizaciones o aceptación. Mantener capas de validación separadas.
+Los resultados deben decir qué se comprobó: por ejemplo, fuentes presentes y huellas coincidentes. «MIGRACION_OK» o equivalente no acredita comprensión, compatibilidad, vigencia de autorizaciones o aceptación. Mantener capas de validación separadas. Para un paquete con manifiesto y fuentes incrustadas, [`verificar_paquete.py`](../../Recursos/Herramientas/Inventario/README.md#verificar-un-paquete-de-traspaso-por-dimensiones) informa por separado corte, paquete, vigencia y cobertura, y no emite un «OK» global.
 
 ## Conducción entre unidades
 
