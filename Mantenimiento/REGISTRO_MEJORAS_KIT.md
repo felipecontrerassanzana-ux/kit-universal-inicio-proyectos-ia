@@ -373,6 +373,8 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-328](Registro_mejoras/MK-328_y_siguientes.md)
 
+- MK-337 — Conciliar pendientes observados y delimitar verificación de paquetes · 2026-12-05 · RK-197
+- MK-336 — Casos reales de reactivación y revisión en OpenCode y correcciones de alcance · 2026-12-04 · RK-195
 - MK-335 — Extiende las pruebas exclusivamente locales a todos los proyectos · 2026-12-01
 - MK-334 — Concilia aceptaciones y separa pendientes de proyectos usuarios · 2026-12-01
 - MK-333 — Verificación posterior a la migración y cuatro conciliaciones documentales · 2026-12-01

@@ -114,6 +114,8 @@ Cada sesión empieza leyendo y termina escribiendo. En medio, el trabajo avanza 
 
 El diagrama muestra las transiciones entre ejecución y pausa; no enumera todos los estados admitidos por el kit. Entrar al kit o cambiar de aplicación conserva el estado y el alcance que el proyecto ya tenga. Pausar es una decisión tuya, con su motivo escrito; mientras dura, la IA no hace trabajo nuevo salvo una revisión que autorices expresamente, y al retomar solo te recuerda la pausa. Reactivar también lo decides tú, con el alcance que quieras. Cuando sale una versión nueva del kit, el proyecto no cambia solo: la adopta con `kit-adoptar` cuando lo decides.
 
+Al reactivar, la IA comprueba que la memoria y los registros operativos exigidos por el proyecto reflejen tu decisión. El acta de pausa se conserva como historia. Si pides una revisión, la IA contrasta las fuentes vigentes y propone correcciones: una pausa antigua no es por sí sola una contradicción, y revisar no autoriza cambiar código o manifiestos.
+
 ### Iniciar un proyecto nuevo
 
 Con la carpeta abierta en la aplicación, aunque esté vacía, pide el inicio. Si no explicas el propósito, la IA te pregunta brevemente qué quieres hacer, para quién y qué resultado buscas primero. Con eso lee el kit y te presenta un diagnóstico y una propuesta de organización. No escribe nada hasta que lo apruebes.

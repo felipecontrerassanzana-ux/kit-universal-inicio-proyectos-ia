@@ -8,6 +8,8 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 
 | Caso | Fecha | Proyecto | Comando | Resultado |
 |---|---|---|---|---|
+| C-89 | 2026-12-04 | Phoenix Document Manager, OpenCode 2.4.4 | kit-recibir, kit-adoptar y kit-revisar | Lectura retrospectiva de la conversación y auxiliares: clasificación de modelo sin evidencia, historia confundida con vigencia y ampliaciones de permiso; correcciones posteriores y límites conservados. MK-336 refuerza instrucciones; observación futura RK-195 y detector de versión RK-196. |
+| C-88 | 2026-12-04 | Phoenix Document Manager, OpenCode 2.4.4 | kit-reactivar | Reactivación humana explícita; conciliación inicial incompleta y validador leyendo estado antiguo. Reparado después en aquel uso. MK-336 aclara comando/08; no acredita kit-pausar ni conducta corregida futura. |
 | C-87 | 2026-12-01 | Phoenix Subtitle, informado por Felipe; mantenimiento del kit | Pruebas en GitHub pese a la restricción humana | Felipe informa recurrencia y pide regla para todos los proyectos. El núcleo no contenía la prohibición del mantenimiento: DK-105 / MK-335 la extiende al núcleo, plantilla y 36 comandos, con control de disparadores. No se inspecciona ni modifica el proyecto usuario ni se acredita su desactivación remota. |
 | C-86 | 2026-12-01 | Kit Universal, hilo identificado de Codex | kit-retomar y verificación posterior a 4.0.0 | Cobertura real COMPLETA; comparación independiente de inventario, 168 archivos de código/configuración, 723 respaldos, 612 logs, 14 scripts y 36 comandos sin diferencias. Cuatro desfases documentales conciliados en MK-333; actualización interactiva y confianza de ganchos pendientes. |
 | C-85 | 2026-11-30 | Kit Universal, hilo identificado de Codex VS Code | Consumo y ejecución directa del gancho | MK-331: ejecución directa correcta. MK-332 confirma SessionStart modified por el cambio de ruta y consumo untrusted; rutas revisadas y 36 comandos correctos. Felipe revisa/aprueba ambos y falta observar su entrega real. |
@@ -111,6 +113,8 @@ Actualización 2026-12-01, DK-104 / MK-334: Felipe confirma que los contrastes a
 
 ## [C-73 y siguientes](Casos_de_traspaso/C-73_y_siguientes.md)
 
+- C-89 · Recepción, adopción y revisión reales en OpenCode con límites confundidos
+- C-88 · Reactivación real en OpenCode y conciliación incompleta del estado
 - C-87 · Pruebas remotas informadas pese a una restricción humana
 - C-86 · Retoma y verificación independiente después de la migración 4.0.0
 - C-85 · Gancho de consumo configurado sin aprobación persistida del evento

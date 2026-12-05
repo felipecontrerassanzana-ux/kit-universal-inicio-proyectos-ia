@@ -16,6 +16,8 @@ Qué nivel conviene a cada tarea está en el [componente 05](../../Inicio/05_AGE
 
 Un modelo local o de ventana chica queda en el nivel rápido aunque sea bueno en conversación: lo que decide el nivel es si sostiene llamadas a herramientas confiables y si el comando cabe en su contexto. Las pruebas con modelos locales de 32K ya lo mostraron (DK-027).
 
+El identificador del modelo, su proveedor, precio o una etiqueta como «free» no acreditan su nivel. En una aplicación sin traducción comprobada, distinguir el modelo identificado del nivel aún no comprobado: no asignar «rápido» por el nombre ni atribuirle un error por esa clasificación. Conservar la elección de seguir ya dada por la persona; aplicar el modo reducido cuando haya evidencia de un nivel rápido o contexto chico, no por una marca comercial.
+
 ## Cómo cambiar de modelo en cada aplicación
 
 | Aplicación | Solo esta sesión | Por defecto |
