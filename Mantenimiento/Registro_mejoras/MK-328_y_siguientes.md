@@ -2,6 +2,30 @@
 
 Continuación del registro; las entradas anteriores conservan sus tramos.
 
+## MK-339 — Casos C-91 y C-92 de OpenCode registrados: RK-194 y RK-07 cerrados, RK-198 propuesto · 2026-12-05 · RK-198
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Dos cierres y una pausa reales de OpenCode 2.4.4 en un proyecto de Felipe quedaron leídos en los casos C-91 y C-92 sin registrar la unidad: el roadmap seguía con RK-194 y RK-07 pendientes y RK-198 se nombraba sin existir. | AGENTS.md, «Registro en la misma pasada»: cada resultado de un comando sobre un proyecto real se anota como caso, y cada mejora propuesta y no aplicada se anota en el roadmap con su evidencia. | Los casos se escribieron sin pasar por la unidad: faltaban el registro de mejoras, el CHANGELOG, la memoria, la bitácora, la historia y el roadmap. | Registra la unidad; cierra RK-194 (continuidad del modo reducido corregido, observada en dos cierres) y RK-07 (iniciar en C-67, reactivar en C-88 y pausar en C-92); agrega RK-198 y la recurrencia en RK-197. RK-98 y RK-195 conservan sus condiciones. | Mantenimiento/CASOS_DE_TRASPASO.md; Mantenimiento/Casos_de_traspaso/C-91_y_siguientes.md; roadmap, registros y memoria del mantenimiento. |
+
+Unidad solo documental: sin cambio de código, de comandos ni de versión; no se ejecutaron pruebas de código. La evidencia son los casos C-91 y C-92, leídos enteros en esta sesión; no se leyó ni se escribió en el proyecto de origen. No acepta toda la conducta de OpenCode ni declara preparado el proyecto: RK-195 conserva la observación de reactivar y revisar, y RK-98 no se cierra porque no se observó una retoma con CIERRE_PENDIENTE ni un cierre interrumpido.
+
+## MK-338 — Identificación automática del modelo de Codex antes de preguntar · 2026-12-05
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Felipe vuelve a informar que kit-retomar pide declarar el modelo antes de abrir la sesión desde la migración 4.0.0; C-90 confirma el mismo gancho modified de C-85 y el registro actual disponible. | RK-130/187 y DK-108: identificar el modelo real sin inferirlo de config.toml, del proveedor ni de otro hilo; respetar confianza personal de ganchos. | El preámbulo preguntaba antes de intentar el registro identificado, aunque la lectura de identidad de Codex ya existía. La reparación de rutas no restablecía la confianza del gancho. | Añadir sesion.py modelo y lectura del turno abierto sobre identidad/proyecto validados; usarla automáticamente en todos los comandos Codex sin aviso y en retomar. Rechazar datos ajenos, terminados, incompletos o incompatibles; conservar alternativa humana y confianza del gancho. | Recursos/Adaptadores/Codex/sesion_codex.py y pruebas; Recursos/Herramientas/Sesion/sesion.py y pruebas; Comandos/instalar.py; README, manual, adaptadores y registros. |
+
+PARCHE sin publicar; el acumulado conserva MENOR por MK-335. Procedencia y evidencia C-90. Cambio implementado en el kit, sin copiar código externo ni alterar configuración de confianza. La lectura devuelve fuente, turno, modelo y esfuerzo; traduce el nivel con la tabla provisional existente. La identificación no depende de eventos de tokens. El gancho SessionStart sigue modified y consumo untrusted; su revisión corresponde a Felipe, pero el respaldo ya no exige ese paso para identificar el modelo.
+
+Pruebas: archivo de identidad/modelo (10 casos), clase CLI de modelo (2) y cuatro casos existentes de generación/aislamiento de perfiles: selección explícita 6/6 grupos correcta en 2,5 s. Después se añadió el rechazo de carpeta inexistente y se ejecutó solo su caso: 1/1, 0,3 s. Total 17 casos, sin repetir los 16 anteriores. Ruff de los cinco Python afectados correcto; tras el guardado adicional, Ruff de los dos archivos cambiados de nuevo correcto. El selector propuso dependencias transversales del banco, mudanza e instalador Windows; se excluyen por no cambiar su comportamiento. Validar mantiene la tolerancia previa a la última línea incompleta para cobertura; la lectura del modelo usa modo estricto para no atribuir un turno anterior. No hay nueva prueba PowerShell ni suite global justificada.
+
+Prueba real de sesion.py modelo --aplicacion codex: MODELO DATOS con hilo/proyecto actuales, modelo gpt-6.1-sol, medium e intermedio provisional; sin llamada al modelo, activación de ganchos ni selección por fecha. hooks/list de Codex confirma hashes y confianza anteriores sin cambiarlos. Consulta oficial 2026-12-05: https://learn.chatgpt.com/docs/hooks#review-and-trust-hooks, los ganchos cambiados se omiten hasta revisar su definición. El formato del rollout es interno; incompatibilidades producen SIN_DATOS. No se afirma recepción del gancho ni retoma completa sin pregunta en una conversación nueva hasta observarla.
+
+Comprobación final: comprobador documental sin problemas y diff sin errores de formato; doce comandos Codex reinstalados y 36/36 comandos de los tres perfiles contrastados con su generación, sin diferencias. El texto instalado de kit-retomar consulta modelo antes de preguntar. Flujo de pruebas remoto confirmado disabled_manually antes de subir. Solo se modificó documentación del gancho; su lógica y confianza permanecen intactas. Publicación y etiqueta quedan aparte. Las observaciones de RK-130/187 conservan alcance y dueños; no se cierra la aprobación del gancho mediante este respaldo.
+
+Ampliación 2026-12-05: la revisión automática rechazó integrar esta corrección en main por exigir aprobación expresa de Felipe para la nueva solicitud, aunque la reparación está autorizada. No se eludió el rechazo. La candidata queda respaldada y lista para revisar; se vuelve a main y se alinea Codex con su contenido vigente hasta obtener permiso. Después de integrar se reinstala el perfil corregido. Publicación y etiqueta siguen separadas.
+
 ## MK-337 — Conciliar pendientes observados y delimitar verificación de paquetes · 2026-12-05 · RK-197
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |

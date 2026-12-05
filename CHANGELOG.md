@@ -14,11 +14,13 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Cambiado
 
+- Registra los casos C-91 y C-92 de OpenCode (dos cierres y una pausa reales), cierra RK-194 y RK-07 por observación y propone RK-198 para conciliar los registros del proyecto al pausar ([MK-339](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Concilia los pendientes cubiertos por los casos reales y registra la mejora de verificación de paquetes ([MK-337](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Concilia cuatro seguimientos aceptados y separa los pendientes particulares de proyectos usuarios ([MK-334](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ### Corregido
 
+- Identifica automáticamente el modelo del turno de Codex antes de preguntar cuando falta el aviso del gancho ([MK-338](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Aclara reactivación y revisión desde dos casos reales de OpenCode, con conciliación de estado, historia, permisos y niveles de modelo ([MK-336](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Concilia cuatro desfases de las guías de comandos y ahorro de contexto tras verificar la migración 4.0.0 ([MK-333](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Precisado el diagnóstico de los ganchos tras la migración: confianza anterior del modelo invalidada por el cambio de ruta y consumo todavía sin aprobar ([MK-332](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).

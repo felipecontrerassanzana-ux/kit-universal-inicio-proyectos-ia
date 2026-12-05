@@ -22,11 +22,15 @@ El detalle de los requisitos comunes está en [herramientas de sesión](../../He
 
 ## Aviso del modelo en uso
 
-Codex no le dice a la IA qué modelo está usando, y los comandos del kit piden un nivel de modelo según la tarea. [aviso_modelo.py](aviso_modelo.py) es un gancho (hook) `SessionStart`: Codex lo ejecuta al empezar, reanudar o limpiar una sesión y le pasa por la entrada estándar un JSON con el campo `model`, el identificador del modelo activo. El script escribe una línea, que Codex agrega como contexto para la IA:
+Los comandos del kit piden un nivel de modelo según la tarea. [aviso_modelo.py](aviso_modelo.py) es un gancho (hook) `SessionStart`: Codex lo ejecuta al empezar, reanudar o limpiar una sesión y le pasa por la entrada estándar un JSON con el campo `model`, el identificador del modelo activo. El script escribe una línea, que Codex agrega como contexto para la IA:
 
 > AVISO DEL KIT: el modelo en uso en esta sesión es `gpt-6.1-sol`, que el kit traduce al nivel intermedio (traducción provisional, Adaptadores/Codex/MODELOS.md). Úsalo para el aviso de nivel de modelo del comando.
 
-Con esa línea, un comando compara el nivel que pide con el del modelo y avisa solo si difieren. Sin ella, el comando pregunta a la persona qué modelo tiene elegido. Si el identificador no está en la traducción de MODELOS.md, la línea lo dice y no inventa un nivel.
+Con esa línea, un comando compara el nivel que pide con el del modelo y avisa solo si difieren. Si el identificador no está en la traducción de MODELOS.md, la línea lo dice y no inventa un nivel.
+
+Si falta el aviso, los comandos de Codex consultan automáticamente `python sesion.py modelo --aplicacion codex` de las herramientas de sesión antes de preguntar o detenerse. La retoma también incluye ese resultado. Se valida el hilo identificado por CODEX_THREAD_ID o CODEX_SESSION_ID y su proyecto, y se leen modelo y esfuerzo del contexto del turno abierto. Se rechazan otros hilos, forks, subagentes, turnos terminados, contexto ausente o incompatible y registros truncados durante esta lectura. No se toma el modelo predeterminado de config.toml ni el último registro por fecha. `MODELO: DATOS` permite continuar sin pedir que la persona declare de nuevo el modelo; `MODELO: SIN_DATOS` conserva el motivo y permite la consulta humana si aún hace falta. La traducción de nivel sigue siendo provisional.
+
+Este respaldo lee el registro local: no aprueba ni activa ganchos, no cambia el modelo y no ejecuta una solicitud al modelo. El formato interno puede cambiar; la ausencia de datos compatibles no acredita que el gancho funcione o esté aprobado. La migración de rutas puede exigir revisar de nuevo su confianza aunque este respaldo evite la pregunta de identificación.
 
 **Cómo se activa** (una vez por equipo):
 

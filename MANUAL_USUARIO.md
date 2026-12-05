@@ -316,6 +316,8 @@ Recibir un proyecto va en el nivel más capaz por una prueba real. Con el interm
 
 El modo reducido acota las lecturas y operaciones, pero continúa los pasos que ya autorizaste. La IA se detiene cuando necesita una decisión, un permiso o información imprescindible, o si tú has pedido confirmar cada paso. Esto no modifica los permisos que pide la aplicación.
 
+En Codex, si falta el aviso del modelo, el comando intenta identificarlo automáticamente en el registro del turno actual antes de preguntarte. Con datos compatibles puedes retomar sin declarar el modelo a mano. Esa lectura no cambia tu selección ni aprueba los ganchos; si no puede identificar el turno de forma fiable, lo informa y te consulta cuando haga falta.
+
 Tres hábitos ahorran más que elegir bien el modelo (las reglas completas, con lo observado y lo que no se adopta, están en [AHORRO_DE_CONTEXTO.md](Recursos/Adaptadores/AHORRO_DE_CONTEXTO.md)):
 
 - **Cierra y abre sesiones en vez de alargarlas.** Cada mensaje de una conversación larga vuelve a cargar todo lo anterior. Al terminar una tarea, cierra la sesión y empieza la siguiente en una nueva: el proyecto se retoma desde sus archivos.

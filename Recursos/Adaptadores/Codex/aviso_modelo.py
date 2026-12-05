@@ -2,8 +2,8 @@
 
 Codex ejecuta este script al empezar, reanudar o limpiar una sesión y le pasa por la entrada
 estándar un JSON con, entre otros campos, `model` (el identificador del modelo activo). Lo que el
-script escribe por la salida estándar, Codex lo agrega como contexto para la IA. Así un comando
-del kit puede saber qué modelo se está usando, cosa que Codex no le dice por otro camino.
+script escribe por la salida estándar, Codex lo agrega como contexto para la IA. Si falta el
+aviso, `sesion.py modelo` permite consultar el contexto del turno identificado como respaldo.
 
 El script escribe una sola línea con el identificador y, si lo reconoce, el nivel del kit que le
 corresponde según `MODELOS.md` (traducción provisional: los modelos de Codex cambian de nombre).
@@ -24,7 +24,7 @@ import re
 import sys
 
 # Familia del modelo (una palabra del identificador) -> nivel del kit. Es la lectura de MODELOS.md:
-# no una medición, y ningún modelo de Codex ha pasado todavía una recepción o una adopción.
+# no una medición de capacidad ni una aceptación de todos los usos de ese modelo.
 NIVELES = (
     ("astra", "más capaz"),
     ("sol", "intermedio"),
