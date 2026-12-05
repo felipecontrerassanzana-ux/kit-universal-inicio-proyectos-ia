@@ -14,6 +14,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Cambiado
 
+- Concilia los pendientes cubiertos por los casos reales y registra la mejora de verificación de paquetes ([MK-337](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Concilia cuatro seguimientos aceptados y separa los pendientes particulares de proyectos usuarios ([MK-334](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 
 ### Corregido
