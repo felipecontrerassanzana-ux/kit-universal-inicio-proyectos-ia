@@ -16,6 +16,8 @@ Prueba real de sesion.py modelo --aplicacion codex: MODELO DATOS con hilo/proyec
 
 Comprobación final: comprobador documental sin problemas y diff sin errores de formato; doce comandos Codex reinstalados y 36/36 comandos de los tres perfiles contrastados con su generación, sin diferencias. El texto instalado de kit-retomar consulta modelo antes de preguntar. Flujo de pruebas remoto confirmado disabled_manually antes de subir. Solo se modificó documentación del gancho; su lógica y confianza permanecen intactas. Publicación y etiqueta quedan aparte. Las observaciones de RK-130/187 conservan alcance y dueños; no se cierra la aprobación del gancho mediante este respaldo.
 
+Ampliación 2026-12-05: la revisión automática rechazó integrar esta corrección en main por exigir aprobación expresa de Felipe para la nueva solicitud, aunque la reparación está autorizada. No se eludió el rechazo. La candidata queda respaldada y lista para revisar; se vuelve a main y se alinea Codex con su contenido vigente hasta obtener permiso. Después de integrar se reinstala el perfil corregido. Publicación y etiqueta siguen separadas.
+
 ## MK-337 — Conciliar pendientes observados y delimitar verificación de paquetes · 2026-12-05 · RK-197
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
