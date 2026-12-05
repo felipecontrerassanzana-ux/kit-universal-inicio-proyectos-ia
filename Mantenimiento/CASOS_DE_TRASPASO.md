@@ -8,6 +8,8 @@ Es un registro interno: nombra proyectos reales y no forma parte de lo que se di
 
 | Caso | Fecha | Proyecto | Comando | Resultado |
 |---|---|---|---|---|
+| C-92 | 2026-12-05 | Phoenix Document Manager, OpenCode 2.4.4 | kit-pausar | Pausa explícita y primera acción suspendida; buzón aún declara ejecución y se refresca manifiesto. Completa la observación de RK-07, con mejora de pausa en RK-198 y control de paquetes en RK-197. |
+| C-91 | 2026-12-05 | Phoenix Document Manager, OpenCode 2.4.4 | kit-cierre, dos usos | Cierre incompleto real por Git, decisión humana de inicializarlo y segundo cierre completo sin confirmaciones rutinarias. Cierra RK-194 por continuidad observada; RK-98 conserva condiciones no observadas. |
 | C-90 | 2026-12-05 | Kit Universal, Codex VS Code | kit-retomar e identificación del modelo | Gancho sigue modified tras la mudanza; la pregunta precedía a cualquier lectura automática. MK-338 lee el modelo del turno identificado antes de preguntar; prueba real DATOS, 17 casos correctos y confianza intacta. Retoma nueva pendiente de observación. |
 | C-89 | 2026-12-04 | Phoenix Document Manager, OpenCode 2.4.4 | kit-recibir, kit-adoptar y kit-revisar | Lectura retrospectiva de la conversación y auxiliares: clasificación de modelo sin evidencia, historia confundida con vigencia y ampliaciones de permiso; correcciones posteriores y límites conservados. MK-336 refuerza instrucciones; observación futura RK-195 y detector de versión RK-196. |
 | C-88 | 2026-12-04 | Phoenix Document Manager, OpenCode 2.4.4 | kit-reactivar | Reactivación humana explícita; conciliación inicial incompleta y validador leyendo estado antiguo. Reparado después en aquel uso. MK-336 aclara comando/08; no acredita kit-pausar ni conducta corregida futura. |
@@ -111,6 +113,11 @@ Actualización 2026-12-01, DK-104 / MK-334: Felipe confirma que los contrastes a
 - La entrada más reciente va primero. Una entrada nueva va en el tramo más reciente y su línea en este índice, en la misma pasada.
 - Cuando el tramo más reciente pase de unos 40 KB, la entrada siguiente abre un tramo nuevo con su primer identificador. Un tramo no se renombra, para no romper enlaces.
 - Lo escrito no se reescribe; una corrección se añade con su fecha.
+
+## [C-91 y siguientes](Casos_de_traspaso/C-91_y_siguientes.md)
+
+- C-92 · Pausa real en OpenCode con registros de transición sin conciliar
+- C-91 · Cierres reales de OpenCode sin confirmaciones rutinarias
 
 ## [C-73 y siguientes](Casos_de_traspaso/C-73_y_siguientes.md)
 

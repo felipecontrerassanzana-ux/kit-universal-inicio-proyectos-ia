@@ -4,6 +4,8 @@ Mejoras que salieron del [roadmap](ROADMAP_KIT.md) porque se aplicaron o se desc
 
 | ID | Qué pasó |
 |---|---|
+| RK-07 | Cerrado por observación en MK-339 / C-92: iniciar real en C-67, reactivar real en C-88 y pausar real en C-92, el último con la brecha de conciliación propuesta en RK-198. Cierra el objeto de observación; no acepta toda la conducta ni declara preparado el proyecto. |
+| RK-194 | Cerrado por observación en MK-339 / C-91: dos cierres reales de OpenCode 2.4.4 y la apertura de C-89 sin cuadros de continuar o cancelar por cada paso; el único cuadro correspondió a una decisión material sobre Git. No generaliza a otros clientes, modelos ni comandos, y no acepta la clasificación del modelo por nombre. |
 | RK-190 | Cerrada la observación el 2026-12-01, DK-104: Felipe confirma que los contrastes se hacen bien. MK-305 aplicado; C-75 conserva el fallo histórico. El ajuste particular de Web Tecno sale del seguimiento del kit, sin modificar el proyecto. |
 | RK-32 | Cerrado el seguimiento general el 2026-12-01 por aceptación de Felipe de las pruebas guiadas, DK-104. Se conservan límites por cliente; no se declaran completas guías aún en preparación ni una recepción no observada. |
 | RK-34 | Cerrado el seguimiento general el 2026-12-01 por aceptación de Felipe del instalador, DK-104. Se conservan evidencia local, instalación manual de PSScriptAnalyzer y límites de actualización interactiva; no acredita cada botón o plataforma. |

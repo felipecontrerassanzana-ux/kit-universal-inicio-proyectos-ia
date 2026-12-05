@@ -373,6 +373,7 @@ Los tramos se separaron del archivo único el 2026-11-02 (RK-45), sin cambiar el
 
 ## [Desde MK-328](Registro_mejoras/MK-328_y_siguientes.md)
 
+- MK-339 — Casos C-91 y C-92 de OpenCode registrados: RK-194 y RK-07 cerrados, RK-198 propuesto · 2026-12-05 · RK-198
 - MK-338 — Identificación automática del modelo de Codex antes de preguntar · 2026-12-05
 - MK-337 — Conciliar pendientes observados y delimitar verificación de paquetes · 2026-12-05 · RK-197
 - MK-336 — Casos reales de reactivación y revisión en OpenCode y correcciones de alcance · 2026-12-04 · RK-195

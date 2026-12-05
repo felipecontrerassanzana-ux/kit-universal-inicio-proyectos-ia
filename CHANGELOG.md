@@ -14,6 +14,7 @@ Las entradas desde la 2.6.0 hasta la 3.6.1 conservan el formato con que se escri
 
 ### Cambiado
 
+- Registra los casos C-91 y C-92 de OpenCode (dos cierres y una pausa reales), cierra RK-194 y RK-07 por observación y propone RK-198 para conciliar los registros del proyecto al pausar ([MK-339](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Concilia los pendientes cubiertos por los casos reales y registra la mejora de verificación de paquetes ([MK-337](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 - Concilia cuatro seguimientos aceptados y separa los pendientes particulares de proyectos usuarios ([MK-334](Mantenimiento/REGISTRO_MEJORAS_KIT.md)).
 

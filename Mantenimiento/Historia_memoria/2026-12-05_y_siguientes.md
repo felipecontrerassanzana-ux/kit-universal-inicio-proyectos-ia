@@ -2,6 +2,12 @@
 
 Tramo de la [historia de la memoria](../MEMORIA_HISTORIA_KIT.md). Se conserva el texto de los estados anteriores; los enlaces trasladados se ajustan a su ubicación.
 
+## 2026-12-05 · MK-339, casos C-91 y C-92 de OpenCode registrados
+
+Se registra la unidad de los casos C-91 (cierres reales sin confirmaciones rutinarias) y C-92 (pausa real con registros de transición sin conciliar), observados en OpenCode 2.4.4 sobre un proyecto de Felipe. RK-194 y RK-07 salen del roadmap por observación; RK-198 se propone para la pausa y RK-197 recibe la recurrencia de un manifiesto refrescado durante una pausa sin decisión humana específica. RK-98 y RK-195 siguen abiertos. Unidad solo documental.
+
+Estado que dejó de ser vigente: el estado vigente anterior mantenía RK-194 (observar apertura y cierre de OpenCode) y RK-07 (falta kit-pausar real) como pendientes de observación.
+
 ## 2026-12-05 · Antes del respaldo automático del modelo de Codex
 
 C-90 confirma que la aprobación del gancho sigue invalidada tras la mudanza. MK-338 incorpora lectura del turno abierto antes de preguntar, sin aprobar ganchos ni modificar el modelo.

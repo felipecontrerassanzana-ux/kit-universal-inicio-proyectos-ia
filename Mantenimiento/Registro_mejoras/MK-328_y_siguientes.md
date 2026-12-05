@@ -2,6 +2,14 @@
 
 Continuación del registro; las entradas anteriores conservan sus tramos.
 
+## MK-339 — Casos C-91 y C-92 de OpenCode registrados: RK-194 y RK-07 cerrados, RK-198 propuesto · 2026-12-05 · RK-198
+
+| Problema | Regla existente | Brecha | Cambio | Archivos |
+|---|---|---|---|---|
+| Dos cierres y una pausa reales de OpenCode 2.4.4 en un proyecto de Felipe quedaron leídos en los casos C-91 y C-92 sin registrar la unidad: el roadmap seguía con RK-194 y RK-07 pendientes y RK-198 se nombraba sin existir. | AGENTS.md, «Registro en la misma pasada»: cada resultado de un comando sobre un proyecto real se anota como caso, y cada mejora propuesta y no aplicada se anota en el roadmap con su evidencia. | Los casos se escribieron sin pasar por la unidad: faltaban el registro de mejoras, el CHANGELOG, la memoria, la bitácora, la historia y el roadmap. | Registra la unidad; cierra RK-194 (continuidad del modo reducido corregido, observada en dos cierres) y RK-07 (iniciar en C-67, reactivar en C-88 y pausar en C-92); agrega RK-198 y la recurrencia en RK-197. RK-98 y RK-195 conservan sus condiciones. | Mantenimiento/CASOS_DE_TRASPASO.md; Mantenimiento/Casos_de_traspaso/C-91_y_siguientes.md; roadmap, registros y memoria del mantenimiento. |
+
+Unidad solo documental: sin cambio de código, de comandos ni de versión; no se ejecutaron pruebas de código. La evidencia son los casos C-91 y C-92, leídos enteros en esta sesión; no se leyó ni se escribió en el proyecto de origen. No acepta toda la conducta de OpenCode ni declara preparado el proyecto: RK-195 conserva la observación de reactivar y revisar, y RK-98 no se cierra porque no se observó una retoma con CIERRE_PENDIENTE ni un cierre interrumpido.
+
 ## MK-338 — Identificación automática del modelo de Codex antes de preguntar · 2026-12-05
 
 | Problema | Regla existente | Brecha | Cambio | Archivos |
